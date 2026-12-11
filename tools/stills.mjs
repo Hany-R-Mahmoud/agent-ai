@@ -567,10 +567,16 @@ try {
       // slice-fix-3: capsules 1 and 2 solved, then capsule 3 (a result is missing): the board and the probe slip, and the ruling of capsule 2 (stars so far)
       await jump('S007');
       const T = { timeout: 3000 };
+      // slice-fix-4: capsule 1 is the missing-result case (one move: a pin on the empty End slot), capsule 2 the swapped ids, capsule 3 the clean one
+      await page.locator('button.endspot').click(T);
+      await save('slice-cap1-pinned');
       await page.locator('button.lever').click(T);
       await settle(page);
+      await save('slice-ruling1');
       await page.locator('[data-ga-action="continue"]').click(T);
       await settle(page);
+      await save('slice-cap2');
+      note(`${w}x${h} slice cap2: ${await geo()}`);
       const fix = await page.evaluate(() => {
         const s = window.__abg.state();
         const calls = s.case.messages.flatMap((m) => m.tool_calls ?? []);

@@ -26,6 +26,7 @@ export function mount(root, game) {
   let reader = null;
   let lastKey = null;
   let jumpLine = null; // the book line of the bullet just tapped; the pager opens on the page holding it
+  let jumpText = null; // its text: the pager opens on the page that holds this sentence and marks it
   let bookOpen = false; // ruling: book lines shown instead of the key points
   let openRules = new Set(); // ruling: further rules whose bullets are open
   let indexOpen = false; // the chapter index sheet
@@ -62,7 +63,7 @@ export function mount(root, game) {
     return h('main.screen.title', { 'data-ga-world': '', 'data-ga-art-stage': '' },
       h('picture', null, h('source', { media: '(max-width: 600px)', srcset: 'art/key-art-tall.webp', width: 1080, height: 1920 }), art('key-art.webp', 1600, 1200, 'key')),
       h('section.plate', null,
-        h('span.eyebrow', null, t('title.eyebrow')), h('h1', null, t('title.name')),
+        h('span.area', null, t('title.area')), h('span.eyebrow', null, t('title.eyebrow')), h('h1', null, t('title.name')),
         h('div.lampline', { 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div.lamp'))),
         h('p.how', null, t('title.how')),
         h('button.go', { type: 'button', 'data-primary': '', 'data-ga-action': 'start' }, t('title.go'))));
@@ -103,11 +104,12 @@ export function mount(root, game) {
     // the machine files a bench (points, best) when its last ruling is closed; the header shows that state already while the ruling is open
     const filing = fam && !s.review && s.phase === 'ruling' && s.result.ok && s.caseIdx + 1 >= s.nCases && !s.done.includes(s.step);
     const pts = pointsOf(game, save) + (filing ? 1 : 0);
-    const stars = Math.max(save.best[fam] ?? 0, fam && !s.review && s.caseStars.length ? Math.min(...s.caseStars) : 0);
+    // stars show the saved best; the bench's own stars join them only when its last capsule is won (until then the bench line says "so far")
+    const stars = Math.max(save.best[fam] ?? 0, filing ? Math.min(...s.caseStars) : 0);
     return h('header.bar', null,
       h('h1', null, t('title.name')),
       h('span.where', null, roomName),
-      fam ? h('span.famtag', null, h('span.fnm', null, familyName(fam)), starRun(stars), seals ? h('span.sealchip', { 'aria-label': t('index.seals', { n: seals }) }, h('i.seal'), seals) : null) : null,
+      fam ? h('span.famtag', null, h('span.fnm', null, familyName(fam)), h('span.slbl', null, t('bar.stars')), starRun(stars), seals ? h('span.sealchip', { 'aria-label': t('index.seals', { n: seals }) }, h('i.seal'), seals) : null) : null,
       s.review ? h('span.revtag', { title: t('review.note') }, t('review.tag')) : null,
       h(`span.pts${full ? '.full' : ''}`, null, h('b', null, pts), h('span.u', null, t(pts === 1 ? 'points.unitOne' : 'points.unit'))),
       h('button.pill.idxbtn', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }, t('index.open')));
@@ -178,13 +180,14 @@ export function mount(root, game) {
       const unit = units.get(st.unit);
       if (!unit) chapter.unit(st.unit).then((u) => { units.set(st.unit, u); if (game.state.step === st.step) render(); }).catch(() => {});
       else {
-        reader = readingSheet(game, unit, { room: roomName, points: chapter.keyPoints.units[unit.id]?.points, jump: jumpLine, notes, onClose: () => { sheetOpen = false; render(); } });
-        jumpLine = null;
+        reader = readingSheet(game, unit, { room: roomName, points: chapter.keyPoints.units[unit.id]?.points, jump: jumpLine, jumpText, notes, onClose: () => { sheetOpen = false; render(); } });
+        jumpLine = jumpText = null;
         // the leaflets before the first bench: say how many are left before the player's first move
         const lead = steps.findIndex((x) => x.type === 'challenge');
         const first = steps.slice(0, lead < 0 ? 0 : lead).filter((x) => x.type === 'read');
         const k = first.findIndex((x) => x.step === st.step);
-        if (k >= 0) reader.el.querySelector(':scope > header')?.after(h('p.before', null, t('read.before', { n: k + 1, total: first.length })));
+        const inRoom = steps.filter((x) => x.room === st.room); // the room card counts these
+        if (k >= 0) reader.el.querySelector(':scope > header')?.after(h('p.before', null, t('read.before', { k: inRoom.findIndex((x) => x.step === st.step) + 1, m: inRoom.length, n: k + 1, total: first.length })));
         overlay = reader.el;
       }
     } else if (s.phase === 'question' && sheetOpen) {
@@ -209,6 +212,9 @@ export function mount(root, game) {
     return list.flatMap((u) => u.blocks).filter((b) => b.lines && b.lines[0] <= to && b.lines[1] >= from);
   }
 
+  // a rule shows its name; a rule with no name yet keeps its code
+  const ruleName = (id) => { const n = t(`ruling.name.${id}`); return n === `ruling.name.${id}` ? t('ruling.rule', { id }) : n; };
+
   function rulingSheet(s) {
     const r = s.result;
     // `effects` is optional for a plugin: without it the consequence entries are shown as they come
@@ -232,11 +238,11 @@ export function mount(root, game) {
         list.hidden = !on;
         row.setAttribute('aria-expanded', String(on));
         if (on) openRules.add(it.id); else openRules.delete(it.id);
-      } }, t('ruling.rule', { id: it.id }));
+      } }, ruleName(it.id));
       return h('div.fold', null, row, list);
     };
     const rules = h('section.rules', { hidden: bookOpen },
-      h('article.rule', null, h('h3', null, t('ruling.rule', { id: items[0].id })), h('ul.rpoints', null, ...bullets(items[0]))),
+      h('article.rule', null, h('h3', null, ruleName(items[0].id)), h('ul.rpoints', null, ...bullets(items[0]))),
       ...items.slice(1).map(fold));
     // the book lines, exactly as the ruling showed them before key points came first
     const book = h('section.book', { hidden: !bookOpen }, ...items.map((it) => {
@@ -245,7 +251,7 @@ export function mount(root, game) {
         bookBlocks(rg).then((bs) => box.append(...bs.map((b) => html('div.bk', null, b.html)))).catch(() => {});
         return box;
       });
-      return h('article.rule', null, h('h3', null, t('ruling.rule', { id: it.id })), h('p.statement', null, it.statement), ...lines);
+      return h('article.rule', null, h('h3', null, ruleName(it.id)), h('p.statement', null, it.statement), ...lines);
     }));
     const bookBtn = h('button.tab.back', { type: 'button', 'aria-label': t('ruling.bookAria'), 'aria-pressed': String(bookOpen), onclick: () => {
       bookOpen = !bookOpen;
@@ -259,7 +265,6 @@ export function mount(root, game) {
       h('section.page', null,
         h('h2', null, t(r.ok ? 'ruling.right' : 'ruling.wrong')),
         h('p.verdict', null, s.review ? t(r.ok ? 'review.right' : 'review.wrong') : r.ok ? `${t('ruling.stars', { n: r.stars })}${filing ? ` ${t('ruling.filed')}` : ''}` : `${t('ruling.burn')} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
-        progress(s) && !filing ? h('p.pnote.inpage', null, progress(s)) : null,
         h('ul.effects', null, ...effects.map((e) => h('li', null, e))),
         rules, book),
       h('footer.controls', null, bookBtn, h('button.tab.next.wide', { type: 'button', 'data-ga-action': 'continue' }, goLabel)));
@@ -282,8 +287,8 @@ export function mount(root, game) {
     const el = e.target.closest('[data-ga-action]');
     if (!el || !el.dataset.gaAction) return;
     if (el.dataset.gaAction === 'done' && game.state.phase === 'read' && !fast) return fileIt(); // the stamp thuds first
-    if (el.dataset.line) jumpLine = Number(el.dataset.line);
-    if (!game.act(el.dataset.gaAction)) jumpLine = null;
+    if (el.dataset.line) { jumpLine = Number(el.dataset.line); jumpText = el.dataset.text ?? null; }
+    if (!game.act(el.dataset.gaAction)) jumpLine = jumpText = null;
   });
   document.addEventListener('keydown', (e) => {
     const s = game.state;

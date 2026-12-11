@@ -4,11 +4,18 @@
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { strip } from '../strip.js';
-import { applyBuild } from '../../engine/families/messages.js';
+import { applyBuild, solve } from '../../engine/families/messages.js';
 
 const TONE = { system: 'sys', user: 'usr', assistant: 'ast', tool: 'tol' };
 const NS = 'http://www.w3.org/2000/svg';
 const KEEP_OF = { id_swap: 'K7', missing_result: 'K5', unknown_call_id: 'K5', system_not_first: 'K2', bad_arguments_not_reported: 'K6' };
+
+// Ids are read by sight: each id has its own colour and shape (0 circle, 1 square, 2 diamond, 3 hexagon for an id no call holds), never colour alone.
+const allCalls = (c) => c.messages.filter((m) => m.role === 'assistant').flatMap((m) => m.tool_calls ?? []);
+const idIndex = (c, id) => { const i = allCalls(c).findIndex((x) => x.id === id); return i < 0 || i > 2 ? 3 : i; };
+// the id breaks after "call_", never in the middle of the number
+const idTag = (c, id) => { const [, head = '', rest] = /^(call_)?(.*)$/.exec(id); return h(`span.idt.s${idIndex(c, id)}`, null, h('i.shp', { 'aria-hidden': 'true' }), head, head ? h('wbr') : null, rest); };
+let moved = false; // the first-capsule cue goes away for good after the player's first move
 
 // build = {order: original slip indexes as sent, wires: {tool slip: call id}, pins: [original index, -1 = the end gap]}
 const init = (c) => ({ order: c.messages.map((_, i) => i), wires: {}, pins: [] });
@@ -64,6 +71,7 @@ function act(ctx, id) {
     if (at >= 0) build.pins.splice(at, 1);
     else build.pins.push(o);
   } else return false;
+  moved = true;
   return true;
 }
 
@@ -128,7 +136,7 @@ export default {
   effects,
   after: (root, game) => {
     const desk = root.querySelector('.desk');
-    if (desk && game.state.case) drawRibbons(desk, game);
+    if (desk && game.state.case) { drawRibbons(desk, game); if (desk.querySelector('.capsule.intro')) drawParts(desk); }
   },
 };
 
@@ -139,9 +147,7 @@ function desk(game) {
   const order = s.build.order;
   const pinned = new Set(s.build.pins);
   const len = order.length;
-  // each ribbon keeps its own colour (by tool slip), so a crossing reads as two ribbons, never as a verdict
-  const toolRank = new Map();
-  c.messages.forEach((m, i) => m.role === 'tool' && toolRank.set(i, toolRank.size));
+  // a ribbon takes the colour of the id it is wired to, so it matches the id tags at both ends and a crossing is never a verdict
   const dropOf = (q) => {
     if (held?.kind !== 'slip') return null;
     const to = q > held.pos ? q - 1 : q;
@@ -161,15 +167,15 @@ function desk(game) {
       body = [
         h('code.meta', null, t('bench.calls', { n: m.tool_calls.length })),
         h('div.calls', null, ...m.tool_calls.map((call) => h('div.call', null,
-          h('code.nm', null, call.name), h('code.id', null, call.id),
+          h('code.nm', null, call.name), idTag(c, call.id),
           h('button.hook', { type: 'button', 'data-hook': call.id, 'data-drop': `hook:${call.id}`, 'data-ga-action': held?.kind === 'ribbon' ? `wire:${held.tool}:${call.id}` : null, 'data-target': held?.kind === 'ribbon' ? '1' : null, 'aria-label': t('bench.hook', { id: call.id }) }, h('span.knob'))))),
       ];
     } else if (m.role === 'tool') {
       body = [
         h('code.txt', null, m.content),
-        h('code.rid', { 'data-c': toolRank.get(orig) % 3 }, t('bench.rid', { id: wire })),
+        h('div.ridw', { 'aria-label': t('bench.rid', { id: wire }) }, idTag(c, wire)),
         // picked ribbon: tap it again to put it down; another ribbon while one is picked swaps the pick
-        h('button.ribbon', { type: 'button', 'data-tool': orig, 'data-c': toolRank.get(orig) % 3, 'data-drag': `ribbon:${orig}`, 'data-ga-action': held?.kind === 'slip' ? null : held ? (held.tool === orig ? 'cancel' : `pick:ribbon:${orig}`) : `pick:ribbon:${orig}`, 'aria-pressed': held?.kind === 'ribbon' && held.tool === orig, 'data-held': held?.kind === 'ribbon' && held.tool === orig ? '1' : null, 'aria-label': t('bench.ribbon', { role: t('bench.slip', { n: pos + 1 }) }) }, h('span.knob')),
+        h('button.ribbon', { type: 'button', 'data-tool': orig, 'data-c': idIndex(c, wire), 'data-drag': `ribbon:${orig}`, 'data-ga-action': held?.kind === 'slip' ? null : held ? (held.tool === orig ? 'cancel' : `pick:ribbon:${orig}`) : `pick:ribbon:${orig}`, 'aria-pressed': held?.kind === 'ribbon' && held.tool === orig, 'data-held': held?.kind === 'ribbon' && held.tool === orig ? '1' : null, 'aria-label': t('bench.ribbon', { role: t('bench.slip', { n: pos + 1 }) }) }, h('span.knob')),
       ];
     } else body = [h('span.txt', null, m.content ?? '')];
     return {
@@ -179,18 +185,29 @@ function desk(game) {
   });
 
   const endAct = held?.kind === 'slip' ? dropOf(len) : `pin:${len}`;
-  const end = (cls) => h(`button.endspot${cls}`, { type: 'button', 'data-drop': `slip:${len}`, 'data-ga-action': endAct, 'aria-pressed': pinned.has(-1), 'aria-label': `${t(pinned.has(-1) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.end')}` }, h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t('bench.pinLbl')), t('bench.end'));
-  const tail = [end('')];
+  // the empty place where a result belongs: a dashed slot (with its pin ring) that shows the id of every call no slip answers
+  const answered = new Set(order.filter((o) => c.messages[o].role === 'tool').map((o) => s.build.wires[o] ?? c.messages[o].tool_call_id));
+  const empty = allCalls(c).filter((x) => !answered.has(x.id));
+  // first capsule only: the parts are named, and the one move it needs is shown until the player makes a first move
+  const intro = s.phase === 'bench' && s.caseIdx === 0 && !s.review;
+  const pristine = !s.build.pins.length && !Object.keys(s.build.wires).length && order.every((o, i) => o === i);
+  const defects = solve(c).defects;
+  const cue = intro && !moved && pristine && !c.synthetic && defects.length === 1 && defects[0].defect === 'missing_result';
+  const end = h(`button.endspot${empty.length ? '.hole' : ''}`, { type: 'button', 'data-drop': `slip:${len}`, 'data-ga-action': endAct, 'data-cue': cue ? '1' : null, 'aria-pressed': pinned.has(-1), 'aria-label': `${t(pinned.has(-1) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.end')}` },
+    h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t('bench.pinLbl')),
+    empty.length ? h('span.waits', null, ...empty.map((x) => idTag(c, x.id))) : null,
+    h('span.elbl', null, t('bench.end')),
+    cue ? h('span.cuetxt', null, t('bench.cue')) : null);
+  const tail = [end];
 
   const canProbe = game.legal().some((a) => a.id === 'probe');
   const probeBtn = canProbe ? h('button.putdown.probe', { type: 'button', 'data-ga-action': 'probe' }, t('bench.probeCost')) : null;
-  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t(held.kind === 'ribbon' ? 'bench.cancelPick' : 'bench.cancel'))) : h('p.hint', null, t('bench.hint'), probeBtn);
+  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t(held.kind === 'ribbon' ? 'bench.cancelPick' : 'bench.cancel'))) : h('p.hint', null, h('span.htxt', null, t('bench.hint')), probeBtn);
   const slip = s.probe?.consequence ? h('div.probeslip', { role: 'status' }, h('small', null, t('bench.probeTitle')), h('ul', null, ...effects({ case: c, build: s.build }, s.probe.consequence).map((e) => h('li', null, e)))) : null;
   return h('section.desk', { 'aria-label': t('bench.customer') },
-    strip({ items, tail }),
+    (() => { const cap = strip({ items, tail }); cap.classList.toggle('intro', intro); return cap; })(),
     heldHint,
     slip,
-    end('.alt'),
     h('button.lever', { type: 'button', 'data-ga-action': 'send' },
       h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
       h('span.lbl', null, t('bench.send'))));
@@ -253,4 +270,33 @@ export function drawRibbons(desk, game) {
     dot(svg, x1, y1, 9, c);
   }
   cap.append(svg);
+}
+
+// First capsule: small tags that point at each part the hint names (a slip tag, a pin ring, a hook, a ribbon end, the gap at the end).
+// side = where the tag sits against the part; the tag's pointer faces the part. Placed from live positions, like the ribbons.
+export function drawParts(desk) {
+  const cap = desk.querySelector('.capsule');
+  cap.querySelector('.parts')?.remove();
+  const box = cap.getBoundingClientRect();
+  const phone = matchMedia('(max-width: 600px)').matches;
+  const first = (sel) => cap.querySelector(sel);
+  const plan = [
+    ['slip', '.slip .grab', 'above'],
+    ['pin', '.slip .pinicon', 'above'],
+    ['hook', 'button.hook .knob', phone ? 'above' : 'left'],
+    ['ribbon', 'button.ribbon .knob', phone ? 'above' : 'right'],
+    ['gap', '.slips .endspot', phone ? 'right' : 'above'],
+  ];
+  const layer = h('div.parts', { 'aria-hidden': 'true' });
+  for (const [key, sel, side] of plan) {
+    const el = first(sel);
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    const tag = h(`span.ptag.${side}.k-${key}`, null, t(`bench.part.${key}`));
+    const x = r.left - box.left + cap.scrollLeft;
+    const y = r.top - box.top + cap.scrollTop;
+    Object.assign(tag.style, side === 'above' ? { left: `${x + r.width / 2}px`, top: `${y}px` } : side === 'below' ? { left: `${x + r.width / 2}px`, top: `${y + r.height}px` } : side === 'right' ? { left: `${x + r.width + 8}px`, top: `${y + r.height / 2}px` } : { left: `${x - 8}px`, top: `${y + r.height / 2}px` });
+    layer.append(tag);
+  }
+  cap.append(layer);
 }
