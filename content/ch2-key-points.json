@@ -707,6 +707,18 @@
       ]
     },
     {
+      "id": "K23",
+      "section": "L602-606",
+      "points": [
+        { "text": "For models with prefix binding, the system, the tools and the messages before a block form its check scope.", "lines": [602, 602] },
+        { "text": "Modifying any of that content invalidates the block and every thinking block after it.", "lines": [602, 602] },
+        { "text": "Rewriting the system time or truncating an old tool result in place changes the prefix later blocks are bound to.", "lines": [604, 604] },
+        { "text": "On a failed check the API can return a 400 error or, per prefix_mismatch_behavior, discard the invalidated blocks and continue.", "lines": [604, 604] },
+        { "text": "Keep top-level instructions and tools stable, and append state changes at the end.", "lines": [606, 606] },
+        { "text": "Trimming keeps one contiguous range: remove from the start, the end or all; a middle gap affects later blocks.", "lines": [606, 606] }
+      ]
+    },
+    {
       "id": "K29",
       "section": "L762-772",
       "points": [

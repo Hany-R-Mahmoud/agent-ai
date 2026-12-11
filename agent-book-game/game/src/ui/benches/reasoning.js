@@ -1,10 +1,11 @@
 // Reasoning plugin, part a (S016 passback; K21, K22): read the packed capsule (protocol plate, past replies with their clouds, flags, tool slip role),
 // tap-pick the capsule, tap the door of the service wall where it ends, pull the lever. The test lane holds a copy capsule: tap its parts to flip them, then probe.
-// Part b (S026 prefix-binding, case kinds `edit` and `trim`) adds its own kind here later; until then those cases draw a plain "not built yet" card (interface: ui/benches/index.js).
+// Part b (S026 prefix-binding, case kinds `edit` and `trim`; K23) lives in reasoning-binding.js: the case kind picks the module for init, legal, act, tags, engineBuild, effects and the three panels of the desk.
 // Every control carries data-ga-action; each move is a placement on an object (the capsule on a door, or a flip of a part of the copy).
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { check, kindOf, menuOf } from '../../engine/families/reasoning.js';
+import * as bind from './reasoning-binding.js';
 
 const DOORS = ['ok', 'error_400', 'ignored_by_service', 'breaks_protocol', 'may_be_read_as_new_query', 'read_as_tool_feedback'];
 const NS = 'http://www.w3.org/2000/svg';
@@ -17,10 +18,13 @@ const doorName = (o) => (o == null ? t('think.unset') : t(`think.door.${o}`));
 
 // build = {outcome, copy}: `outcome` is the door (null until placed: unset is wrong); `copy` = the test lane's capsule, the protocol menu's fields (a clone of the real values).
 // `held` = {piece: 'capsule'} while the capsule is in hand. An untouched copy is refused by the engine as `same`, so a probe on it burns no lamp.
-const init = (c) => (isPassback(c) ? { outcome: null, copy: Object.fromEntries(Object.keys(menuOf(c)).map((k) => [k, c[k]])) } : {});
-const engineBuild = ({ build }) => (build.copy ? { ...(build.outcome == null ? {} : { outcome: build.outcome }), copy: build.copy } : {});
+const init = (c) => (isPassback(c) ? { outcome: null, copy: Object.fromEntries(Object.keys(menuOf(c)).map((k) => [k, c[k]])) } : bind.init(c));
+// The build tells its kind: a passback build has `outcome`, an edit `result`, a trim `allowed` (see reasoning-binding.js).
+const engineBuild = ({ build }) => (bind.is(build) ? bind.engineBuild(build) : build.copy ? { ...(build.outcome == null ? {} : { outcome: build.outcome }), copy: build.copy } : {});
 
-function legal({ build, held }) {
+function legal(ctx) {
+  const { build, held } = ctx;
+  if (!isPassback(ctx.case)) return bind.legal(ctx);
   if (!build.copy) return [];
   const out = Object.keys(build.copy).map((f) => ({ id: `flip:${f}` }));
   out.push(held ? { id: 'cancel' } : { id: 'pick:capsule' });
@@ -29,6 +33,7 @@ function legal({ build, held }) {
 }
 
 function act(ctx, id) {
+  if (bind.is(ctx.build)) return bind.act(ctx, id);
   const [kind, a] = id.split(':');
   const { build } = ctx;
   if (kind === 'pick') ctx.held = { piece: a };
@@ -48,6 +53,7 @@ function act(ctx, id) {
 
 // K21 or K22 tag of a door as it would sit once placed, and of the commit. Flips on the copy carry none (the what-if gives no tag).
 function tags(ctx, id) {
+  if (bind.is(ctx.build)) return bind.tags(ctx, id);
   const kind = id.split(':')[0];
   if (kind === 'send') return ctx.fam.actionTags(ctx.case, engineBuild(ctx));
   if (kind !== 'door') return [];
@@ -64,6 +70,7 @@ function probeLines(k) {
 
 // Ruling (`left` is an array): the door, right or wrong against the key with its K rule. Probe slip (`left` null): the lines above.
 export function effects({ case: c, build }, consequence, left = null) {
+  if (!isPassback(c)) return bind.effects({ case: c, build }, consequence, left);
   if (left === null) return consequence ? probeLines(consequence) : [];
   const { fields, answer } = check(c, engineBuild({ build }));
   return [t(fields.outcome ? 'think.right' : build.outcome == null ? 'think.wrongUnset' : 'think.wrong', { set: doorName(build.outcome), key: doorName(answer.outcome), rule: ruleOf(c) })];
@@ -146,22 +153,10 @@ function view(f, live) {
     flags.length ? h('div.th-flags', null, ...flags) : null);
 }
 
-function desk(game) {
-  const s = game.state;
-  const c = s.case;
-  const b = s.build;
-  const lever = h('button.lever', { type: 'button', 'data-ga-action': 'send' },
-    h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
-    h('span.lbl', null, t('bench.send')));
-  if (!isPassback(c)) return h('section.desk', { 'aria-label': t('bench.customer') }, h('div.capsule.th', null, h('p.th-later', null, t('think.later'))));
-  const held = s.held;
-  const canProbe = game.legal().some((a) => a.id === 'probe');
-  const k = s.probe?.consequence ?? null; // the door the copy reached, when the probe has run
-
-  const piece = h('button.th-piece', { type: 'button', 'data-th': 'piece', 'data-ga-action': held ? 'cancel' : 'pick:capsule', 'aria-pressed': String(Boolean(held)), 'aria-label': t('think.pick') }, icon(ICONS.capsule), h('span', null, t('think.piece')));
-  const probeBtn = h('button.th-go', { type: 'button', 'data-th': 'probe', 'data-ga-action': canProbe ? 'probe' : null, disabled: !canProbe, title: canProbe ? null : t('think.probe.none') }, t('bench.probe'));
-  const note = s.probe ? h(`div.th-note${s.probe.refused ? '.refused' : ''}`, { role: 'status' }, ...probeLines(s.probe.refused ? s.probe : k).map((x) => h('p', null, x))) : null;
-
+// Part a's panels: the packed capsule, its copy on the test lane, the six doors of the service wall.
+function passbackSpec(game) {
+  const { case: c, build: b, held, probe } = game.state;
+  const k = probe?.consequence ?? null; // the door the copy reached, when the probe has run
   const door = (o) => {
     const here = b.outcome === o;
     const copyHere = k && k.outcome === o;
@@ -173,23 +168,48 @@ function desk(game) {
       copyHere ? h('span.th-here.copy', null, t('think.here.copy')) : null);
   };
 
+  return {
+    piece: t('think.piece'), pick: t('think.pick'), pickId: 'pick:capsule', pieceIcon: ICONS.capsule,
+    real: t('think.real'), realBody: view(c, false),
+    lane: t('think.lane'), laneBody: view({ ...c, ...b.copy }, true),
+    wall: t('think.wall'), wallBody: h('div.th-doors', null, ...DOORS.map(door)),
+    hint: t('think.hint'), held: t('think.held'),
+  };
+}
+
+// The desk of both parts: the case's ask, three numbered panels (the real piece, the test lane with its probe, the wall), the hint and the lever.
+function desk(game) {
+  const s = game.state;
+  const c = s.case;
+  const sp = isPassback(c) ? passbackSpec(game) : bind.spec(game);
+  const lever = h('button.lever', { type: 'button', 'data-ga-action': 'send' },
+    h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
+    h('span.lbl', null, t('bench.send')));
+  const held = s.held;
+  const canProbe = game.legal().some((a) => a.id === 'probe');
+  const k = s.probe?.consequence ?? null;
+  const lines = (x) => (isPassback(c) ? probeLines(x) : bind.probeLines(c, x));
+
+  const piece = h('button.th-piece', { type: 'button', 'data-th': 'piece', 'data-ga-action': held ? 'cancel' : sp.pickId, 'aria-pressed': String(Boolean(held)), 'aria-label': sp.pick }, icon(sp.pieceIcon ?? ICONS.capsule), h('span', null, sp.piece));
+  const probeBtn = h('button.th-go', { type: 'button', 'data-th': 'probe', 'data-ga-action': canProbe ? 'probe' : null, disabled: !canProbe, title: canProbe ? null : t('think.probe.none') }, t('bench.probe'));
+  const note = s.probe ? h(`div.th-note${s.probe.refused ? '.refused' : ''}`, { role: 'status' }, ...lines(s.probe.refused ? s.probe : k).map((x) => h('p', null, x))) : null;
   const hint = held
-    ? h('p.hint.held.th-hint', null, t('think.held'), h('button.putdown', { type: 'button', 'data-th': 'put', 'data-ga-action': 'cancel' }, t('bench.cancel')))
-    : h('p.hint', null, t('think.hint'));
+    ? h('p.hint.held.th-hint', null, sp.held, h('button.putdown', { type: 'button', 'data-th': 'put', 'data-ga-action': 'cancel' }, t('bench.cancel')))
+    : h('p.hint', null, sp.hint);
   return h('section.desk', { 'aria-label': t('bench.customer') },
     h('div.capsule.th', null,
       h('p.th-ask', null, h('b', null, t('think.asked')), ` ${c.ask}`),
       h('div.th-cols', null,
-        h('section.th-panel.real', { 'aria-label': t('think.real') },
-          h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '1'), t('think.real')), piece),
-          view(c, false)),
-        h('section.th-panel.copy', { 'aria-label': t('think.lane') },
-          h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '2'), t('think.lane')), probeBtn),
-          view({ ...c, ...b.copy }, true),
+        h('section.th-panel.real', { 'aria-label': sp.real },
+          h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '1'), sp.real), piece),
+          sp.realBody),
+        h('section.th-panel.copy', { 'aria-label': sp.lane },
+          h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '2'), sp.lane), probeBtn),
+          sp.laneBody,
           note),
-        h('section.th-panel.wall', { 'aria-label': t('think.wall') },
-          h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '3'), t('think.wall'))),
-          h('div.th-doors', null, ...DOORS.map(door))))),
+        h('section.th-panel.wall', { 'aria-label': sp.wall },
+          h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '3'), sp.wall)),
+          sp.wallBody))),
     hint,
     lever);
 }

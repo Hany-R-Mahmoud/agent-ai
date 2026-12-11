@@ -64,6 +64,13 @@ for (const [name, ok] of [['counter', (c, d) => d % 2 === 1], ['glm', (c, d) => 
   while (!ok(thFam.generate(drawn(seed), 'passback'), drawn(seed))) seed += 1;
   thSeeds[name] = seed;
 }
+// review seeds for the S026 stills (prefix-binding): an odd counter-edit (the edit at the end) and an odd counter-trim (a cut from the start)
+const bindSeeds = {};
+for (const [name, ok] of [['edit', (c) => c.change === 'append'], ['trim', (c) => c.removed?.[0] === 'T1']]) {
+  let seed = 1;
+  while (drawn(seed) % 2 === 0 || !ok(thFam.generate(drawn(seed), 'prefix-binding', 'review'))) seed += 1;
+  bindSeeds[name] = seed;
+}
 
 const settle = async (page) => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(700); };
 const note = (m) => console.error(`note: ${m}`);
@@ -239,6 +246,35 @@ try {
         await ttap('probe');
         await save(`think-${name}`);
         note(`${w}x${h} think ${name}: ${await small()}; ${await page.evaluate(() => window.__abg.state().case.id)}; probe note: ${await page.locator('.th-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      }
+      // S026, the prefix-binding bench (part b): the edit case, the capsule in hand with two blocks cracked, a moved pin probed, a wrong commit's ruling, then the two odd-seed counter-cases.
+      await open();
+      await jump('S026');
+      await save('bind-bench');
+      note(`${w}x${h} bind bench: ${await small()}`);
+      await ttap('crack:T1');
+      await ttap('crack:T2');
+      await ttap('pick:capsule');
+      await save('bind-held');
+      await ttap('cancel');
+      await ttap('pin:m3');
+      await ttap('probe');
+      await save('bind-probe');
+      note(`${w}x${h} bind probe note: ${await page.locator('.th-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await ttap('pick:capsule');
+      await ttap('door:ok');
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('bind-ruling');
+      note(`${w}x${h} bind ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      for (const [name, seed] of [['edit', bindSeeds.edit], ['trim', bindSeeds.trim]]) {
+        await open();
+        await page.evaluate((sd) => { window.__GA__.reset(sd); window.__abg.finishAll(); window.__abg.jump('S026'); }, seed);
+        await settle(page);
+        await ttap(name === 'edit' ? 'pin:m2' : 'cut:T4');
+        await ttap('probe');
+        await save(`bind-counter-${name}`);
+        note(`${w}x${h} bind counter ${name}: ${await small()}; ${await page.evaluate(() => window.__abg.state().case.id)}; probe note: ${await page.locator('.th-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
       }
     };
     if (process.argv.includes('--only=reasoning')) { await thinkStills(); await ctx.close(); continue; }

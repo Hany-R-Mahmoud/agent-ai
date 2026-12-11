@@ -88,8 +88,71 @@ test('the ruling line names the door and its rule', () => {
   assert.equal(effects({ case: c, build }, null).length, 0);
 });
 
-test('the S026 kinds (edit, trim) get no moves until part b lands', () => {
-  const e = caseOf('bind-edit-m3');
-  assert.deepEqual(plugin.init(e), {});
-  assert.deepEqual(plugin.legal({ case: e, build: {}, held: null }), []);
+// ---- part b: S026 prefix-binding (edit and trim)
+const bindBench = () => { const g = make(); g.reset(1, 'S026'); assert.equal(g.state.case.id, 'bind-edit-system'); return g; };
+const ctxOf = (id) => { const c = caseOf(id); return { case: c, build: plugin.init(c), held: null, fam: engine }; };
+
+test('S026 edit: cracks and door start unset, taps toggle blocks in order, a drop needs the capsule in hand', () => {
+  const g = bindBench();
+  assert.deepEqual(g.state.build, { invalidated: null, result: null, copy: { change: 'system' } });
+  assert.equal(g.act('door:ok'), false);
+  tap(g, 'crack:T3', 'crack:T1', 'crack:T3');
+  assert.deepEqual(g.state.build.invalidated, ['T1']);
+  tap(g, 'pick:capsule', 'door:error_400');
+  assert.equal(g.state.held, null);
+  assert.deepEqual(g.sent(), { invalidated: ['T1'], result: 'error_400', copy: { change: 'system' } });
+});
+
+test('S026 edit: an untouched copy is refused with no lamp; a moved pin burns one and shows the copy\'s own cracks', () => {
+  const g = bindBench();
+  tap(g, 'probe');
+  assert.deepEqual(g.state.probe, { refused: 'same' });
+  assert.equal(g.state.lamps, 3);
+  tap(g, 'pin:m3', 'probe');
+  assert.deepEqual(g.state.probe.consequence, { change: 'm3', invalidated: ['T3', 'T4', 'T5'], result: 'error_400' });
+  assert.equal(g.state.lamps, 2);
+  assert.equal(g.act('pin:append'), true); // a changed copy wipes the probe slip
+  assert.equal(g.state.probe, null);
+  assert.equal(g.act('pin:append'), 'same');
+});
+
+test('S026 edit: only the pinned block cracked is the K23 trap; the key build follows', () => {
+  const m = ctxOf('bind-edit-m3');
+  for (const id of ['crack:T3', 'pick:capsule', 'door:discard_invalidated_and_continue']) plugin.act(m, id);
+  assert.deepEqual(plugin.tags(m, 'send'), ['K23:violate']);
+  for (const id of ['crack:T4', 'crack:T5']) plugin.act(m, id);
+  assert.deepEqual(plugin.tags(m, 'send'), ['K23:follow']);
+  const [cracks, door] = effects({ case: m.case, build: m.build }, null, []);
+  assert.match(cracks, /T3, T4, T5\. Right \(K23\)/);
+  assert.match(door, /Right \(K23\)/);
+  const wrong = effects({ case: m.case, build: plugin.init(m.case) }, null, []);
+  assert.match(wrong[0], /you chose none; the edit cracks T3, T4, T5/);
+  assert.match(wrong[1], /not set/);
+});
+
+test('S026 trim: tray unset, cuts toggle on the copy only, a middle-cut tray accepted violates', () => {
+  const t = ctxOf('trim-drop-middle');
+  assert.deepEqual(t.build, { allowed: null, copy: { removed: ['T3'] } });
+  assert.equal(plugin.act(t, 'pick:rack'), 'same');
+  assert.equal(plugin.act(t, 'tray:yes'), true);
+  assert.deepEqual(plugin.tags(t, 'send'), ['K23:violate']);
+  assert.equal(plugin.act(t, 'tray:no'), true);
+  assert.deepEqual(plugin.tags(t, 'send'), ['K23:follow']);
+  plugin.act(t, 'cut:T1');
+  plugin.act(t, 'cut:T3');
+  assert.deepEqual(t.build.copy.removed, ['T1']);
+  assert.equal(engine.consequence(t.case, plugin.engineBuild(t)).allowed, true);
+  assert.match(effects({ case: t.case, build: { ...t.build, allowed: true } }, null, [])[0], /you chose the accepted tray; it should be the refused tray \(K23\)/);
+});
+
+test('S026 legal moves: blocks and lane pins or cuts, the pick, and doors or trays only with the piece in hand', () => {
+  const e = ctxOf('bind-edit-m3');
+  const ids = (c) => plugin.legal(c).map((a) => a.id);
+  assert.equal(ids(e).filter((i) => i.startsWith('crack:')).length, 5);
+  assert.equal(ids(e).filter((i) => i.startsWith('pin:')).length, 8);
+  assert.ok(!ids(e).some((i) => i.startsWith('door:')));
+  assert.equal(ids({ ...e, held: { piece: 'capsule' } }).filter((i) => i.startsWith('door:')).length, 3);
+  const t = ctxOf('trim-drop-all');
+  assert.equal(ids({ ...t, held: { piece: 'rack' } }).filter((i) => i.startsWith('tray:')).length, 2);
+  assert.equal(ids(t).filter((i) => i.startsWith('cut:')).length, 5);
 });
