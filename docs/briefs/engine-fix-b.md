@@ -1,0 +1,21 @@
+Goal: fix the engine review's findings in reasoning, prompt-rules, prefix-cache, compression and status-bar (engine files only). Sized for about 45 tool calls.
+
+Build folder (BF): `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/unpublished/agent-book-game`. You work in the worktree WT = `BF/.worktrees/engine-fix-b` (branch `w/engine-fix-b`); every path below is inside WT unless it says BF. Worker number 39 (port 5449 if you need a server; you shouldn't).
+
+Read first: `WT/docs/reviews/engines.md` — your findings: E-04 and E-09 in `reasoning.js`; E-05 in `prompt-rules.js`; E-07 and E-20 in `prefix-cache.js`; E-14, E-15 and E-16 (compression part) in `compression.js`; E-22 in `status-bar.js`. Each finding names the function and lines, the evidence and a fix. Then only the functions you change in `WT/agent-book-game/game/src/engine/families/<module>.js`, the module's contract in `WT/docs/worker-notes/eng-*.md` (Grep `-n` the module name), its K rules' `verification` in `WT/agent-book-game/design/knowledge.json`, and `WT/tools/check-engine.mjs`. No file read whole over 300 lines.
+
+Files you own: `agent-book-game/game/src/engine/families/reasoning.js`, `prompt-rules.js`, `prefix-cache.js`, `compression.js`, `status-bar.js`; `tests/engine-fix-b.test.mjs` (written, not run); `docs/worker-notes/engine-fix-b.md`. Don't edit benches, `game.js`, `data/`, `content/`, `design/`, `oracle/` or other engines. Two bench workers are building `benches/reasoning.js` (S026) and `benches/prompt-rules.js` (S034) against these engines right now: keep every exported function's name, arguments and return shape; you may change values, add refusals and add fields. If a fix needs a new refusal reason, reuse the existing reasons (`'invalid'`, `'same'`) so no bench needs a new string; write in your notes which bench shows the refusal and what it says.
+
+Fix rules:
+1. Refusals (E-04, E-05, E-07): a what-if copy is refused when its `consequence` would equal the real case's consequence or show the real answer (the real walk, seam, reused count), not only when the inputs are identical. Compare consequences, not input positions. Make sure a useful copy still exists for every case kind (a copy that shows a different, honest result), or note the case where none can.
+2. E-09: DeepSeek and GLM rulings lead with K22 (the tags already use K22). If the order comes from case data you don't own, reorder in the engine's ruling, not in the data; note it.
+3. E-20: generated prefix-cache cases can carry K13 (a block whose id or content is time-varying), so `K13:follow`/`violate` can be tagged on a draw.
+4. E-14: threshold draws never exceed the whole budget; some usage draws let the latest request pass 80% so `latestTriggers` varies. E-15: drop `compression_fails_repeatedly` from the keep counter pool (or fix the comment if the concept wants it; say which).
+5. E-16 compression: add `threshold` to the compared fields only if the bench sends it (no compression bench exists yet: note it for `bench-compression-a`). E-22: if the status-bar costs can come from a dial step that makes floats, compare with the module's rounding; else note it.
+6. Keep `node WT/tools/check-engine.mjs <family>` at 0 mismatches for reasoning, prompt-rules, prefix-cache, compression, status-bar (keys and oracle seeds). If a fix would change a keyed answer, don't make it: the answer key wins; note it.
+
+Check before you report: `node WT/tools/check.mjs` clean; `node WT/tools/check-engine.mjs <family>` for each of your 5 families (log to `BF/.logs/engine-fix-b-<family>.log`, print a grep for `mismatch`); one short node script per finding that shows the before/after; write `tests/engine-fix-b.test.mjs` with those cases (not run).
+
+Rules: no git commits; no sub-agents; no test suites, `ga` commands or browsers. Read files with Read, search with Grep or `rg`; one simple command at a time with absolute paths, no `cd … &&`, loops or `$(…)`. Logs to `BF/.logs/engine-fix-b-<step>.log`, print `tail -n 20` only. Never `pkill`, `killall` or kill by name.
+Step cap: after about 45 tool calls, stop starting new work, write what is done and what remains to your notes, and report.
+Report in 12 lines or fewer: each finding fixed or not (one line each, with the evidence), check-engine for 5 families, refusal reasons a bench must show, open issues.
