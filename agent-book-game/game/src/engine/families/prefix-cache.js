@@ -1,0 +1,179 @@
+// prefix-cache: K12 (reuse everything before the first changed token), K16 (KV work 1+2+..+N against N).
+// K13, K14, K15 and K28 name causes (time stamp, tool order, window, tool placement); all act through K12.
+// Pure, no DOM. `solve` is a line-by-line port of oracle/families/prefix_cache.py.
+// Build (what the bench sends): strip cases {seam} = token offset of the scissors (a block boundary of the new strip, see `boundaries`);
+// kv-work cases {withoutCache, withCache} = the two dials. What-if: `copy` = the altered new strip (blocks[]) or, for kv-work, a position count.
+import { mulberry32, pickInt } from '../rng.js';
+
+const sig = (b) => JSON.stringify([b.id, b.version, b.tokens]); // python compares the (id, version, tokens) tuple
+const sum = (blocks) => blocks.reduce((s, b) => s + b.tokens, 0);
+const isKv = (c) => 'positions' in c;
+
+export function solve(c) {
+  if (isKv(c)) {
+    const n = c.positions;
+    return { withoutCache: (n * (n + 1)) / 2, withCache: n };
+  }
+  const prev = c.previous;
+  const nxt = c.next;
+  const shared = Math.min(prev.length, nxt.length);
+  let first = 0;
+  let broke = false;
+  for (let i = 0; i < shared; i++) {
+    if (sig(prev[i]) !== sig(nxt[i])) {
+      broke = true;
+      break;
+    }
+    first += prev[i].tokens;
+  }
+  if (!broke) first = sum(nxt.slice(0, shared)); // one list ended: everything before the shorter end matches
+  const total = sum(nxt);
+  const reused = first - (first % (c.blockSize ?? 1));
+  return { firstChangeAtToken: first, reusedTokens: reused, recomputedTokens: total - reused, newRequestTokens: total };
+}
+
+// Token offsets of the block boundaries on the new strip: where the scissors can snap.
+export const boundaries = (c) => c.next.reduce((a, b) => [...a, a.at(-1) + b.tokens], [0]);
+
+// The numbers a seam gives (K12 applied to where the player cut).
+function fromSeam(c, seam) {
+  const total = sum(c.next);
+  const reused = seam - (seam % (c.blockSize ?? 1));
+  return { firstChangeAtToken: seam, reusedTokens: reused, recomputedTokens: total - reused, newRequestTokens: total };
+}
+
+// ok when the seam (or both dials) equal solve(c); `fields` says which numbers are right; `placed` is the player's own numbers (null: no valid seam).
+export function check(c, build = {}) {
+  const answer = solve(c);
+  if (isKv(c)) {
+    const fields = { withoutCache: build.withoutCache === answer.withoutCache, withCache: build.withCache === answer.withCache };
+    return { ok: fields.withoutCache && fields.withCache, answer, fields };
+  }
+  const { seam } = build;
+  const placed = Number.isInteger(seam) && seam >= 0 && seam <= sum(c.next) ? fromSeam(c, seam) : null;
+  const fields = Object.fromEntries(Object.keys(answer).map((k) => [k, placed?.[k] === answer[k]]));
+  return { ok: Object.values(fields).every(Boolean), answer, fields, placed };
+}
+
+const NEAR = 3; // concept: a kv-work what-if count must be at least three away from the real one
+const validBlock = (b) => b && typeof b.id === 'string' && b.id && ['string', 'number'].includes(typeof b.version) && Number.isInteger(b.tokens) && b.tokens > 0;
+
+// The case the what-if copy describes (null when the copy is not a strip of blocks, or not a position count).
+export function applyBuild(c, build = {}) {
+  if (build.copy === undefined) return c;
+  if (isKv(c)) return Number.isInteger(build.copy) && build.copy >= 1 && build.copy <= 1e5 ? { ...c, positions: build.copy } : null;
+  return Array.isArray(build.copy) && build.copy.length && build.copy.every(validBlock) ? { ...c, next: build.copy } : null;
+}
+
+// Why the what-if is refused (no lamp burns), or null: not a copy, the real state, or (kv-work) fewer than three positions away.
+export function refusal(c, build = {}) {
+  const copy = applyBuild(c, build);
+  if (!copy) return 'invalid';
+  if (isKv(c)) return copy.positions === c.positions ? 'same' : Math.abs(copy.positions - c.positions) < NEAR ? 'near' : null;
+  return JSON.stringify(copy.next.map(sig)) === JSON.stringify(c.next.map(sig)) ? 'same' : null;
+}
+
+// What the world does with the what-if copy: the seam and the counts of the copy (never the real state's). Without a copy, a strip build
+// with a seam returns the player's own numbers for that seam. null otherwise; {refused} when the lane refuses the copy.
+export function consequence(c, build = {}) {
+  if (build.copy !== undefined) {
+    const refused = refusal(c, build);
+    if (refused) return { refused };
+    const copy = applyBuild(c, build);
+    const answer = solve(copy);
+    if (isKv(c)) return { positions: copy.positions, ...answer };
+    return { ...answer, matchedBlocks: boundaries(copy).filter((b) => b > 0 && b <= answer.firstChangeAtToken).length };
+  }
+  return isKv(c) ? null : check(c, build).placed ?? null;
+}
+
+// The K rule behind a case: K16 for kv-work, K28 for the tool-loading tag, otherwise by what the first changed block shows.
+export function ruleOf(c) {
+  if (isKv(c)) return 'K16';
+  if (c.tag === 'tool-loading') return 'K28';
+  const { previous: p, next: n } = c;
+  const lead = p.findIndex((b, i) => !n[i] || sig(b) !== sig(n[i]));
+  if (lead < 0) return /time/.test(n[p.length]?.id ?? '') ? 'K13' : 'K12'; // the old strip survives whole: something was appended
+  const was = p[lead];
+  const now = n[lead];
+  if (!now) return 'K15'; // dropped from the end
+  if (was.id === now.id) return /time/.test(was.id) ? 'K13' : 'K12'; // edited in place
+  if (n.some((b) => b.id === was.id) && p.some((b) => b.id === now.id)) return 'K14'; // same blocks, new order
+  return n.some((b) => b.id === was.id) ? 'K12' : 'K15'; // inserted, or the old block dropped
+}
+
+// Harness tags: follow = the right seam (or both dials); violate = the K rule's tempting mistake (seam after the first change, "only the
+// changed block is recomputed"; kv-work N squared).
+export function actionTags(c, build = {}) {
+  const rule = ruleOf(c);
+  const r = check(c, build);
+  if (r.ok) return [`${rule}:follow`];
+  const mistake = isKv(c) ? build.withoutCache === c.positions ** 2 : build.seam > r.answer.firstChangeAtToken;
+  return mistake ? [`${rule}:violate`] : [];
+}
+
+// `rules` maps K id -> {statement, ranges: [[from, to]...]}.
+export function ruling(c, answer, rules) {
+  const ids = c.rules?.length ? c.rules : [ruleOf(c)];
+  const items = ids.map((id) => ({ id, ...rules[id] }));
+  return {
+    rules: ids,
+    text: items.map((r) => r.statement).join(' '),
+    lines: items.flatMap((r) => r.ranges),
+    example: Boolean(c.synthetic || c.Note),
+    items,
+  };
+}
+
+const ASK = 'The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?';
+const BASE = ['system-rules', 'tools', 'history-1', 'history-2'];
+const KINDS = ['edit', 'reorder', 'drop', 'append'];
+const WHERE = ['front', 'middle', 'end', 'none'];
+const tok = (r) => 10 + pickInt(r, 4991); // 10 to 5,000
+
+// Same seed, same case. Varies what the family's `replay` names: block sizes, which block changes (front, middle, end, none), and edit, reorder,
+// drop or append. Odd seed = counter-case: the change is at the front (nothing reused) or there is none (all reused); tool-loading: an early
+// insert that costs little, or an append after a long history. Even seed = a plain draw. kv-work (not named by `replay`): only N varies, odd
+// seeds draw a large N where N squared tempts.
+export function generate(seed, tag) {
+  const r = mulberry32(seed);
+  const id = `prefix-cache-s${seed}${tag ? `-${tag}` : ''}`;
+  const odd = seed % 2 === 1;
+  if (tag === 'kv-work') {
+    const n = odd ? 50 + pickInt(r, 101) : 2 + pickInt(r, 149);
+    return { id, tag, rules: ['K16'], ask: `Generating token by token up to position ${n}: how many position computations happen without any KV cache, and with it?`, synthetic: true, positions: n };
+  }
+  const user = () => ({ id: 'user-2', version: 1, tokens: tok(r) });
+  let previous;
+  let next;
+  let story;
+  if (tag === 'tool-loading') {
+    const front = pickInt(r, 2) === 1;
+    const history = odd ? (front ? 10 + pickInt(r, 51) : 3000 + pickInt(r, 2001)) : tok(r);
+    previous = [{ id: 'system-rules', version: 1, tokens: tok(r) }, { id: 'tools', version: 1, tokens: tok(r) }, { id: 'history-1', version: 1, tokens: history }];
+    if (front) {
+      next = previous.map((b) => (b.id === 'tools' ? { ...b, version: 2, tokens: b.tokens + 100 + pickInt(r, 301) } : b));
+      story = 'New tool definition added to the tools set at the start of the request';
+    } else {
+      next = [...previous, { id: 'tool-search-result', version: 1, tokens: 100 + pickInt(r, 401) }];
+      story = 'New tool definition appended after the history';
+    }
+  } else {
+    const n = 3 + pickInt(r, 2);
+    previous = BASE.slice(0, n).map((bid) => ({ id: bid, version: 1, tokens: tok(r) }));
+    const where = odd ? WHERE[pickInt(r, 2) * 3] : WHERE[pickInt(r, 4)]; // odd: front or none
+    const kind = KINDS[pickInt(r, 4)];
+    const at = { front: 0, middle: 1, end: n - 1 }[where];
+    next = previous.map((b) => ({ ...b }));
+    if (where !== 'none') {
+      if (kind === 'edit') next[at] = { ...next[at], version: 2 };
+      else if (kind === 'reorder') [next[Math.min(at, n - 2)], next[Math.min(at, n - 2) + 1]] = [next[Math.min(at, n - 2) + 1], next[Math.min(at, n - 2)]];
+      else if (kind === 'drop') next.splice(at, 1);
+      else next.splice(where === 'end' ? n : at, 0, { id: 'note-1', version: 1, tokens: tok(r) });
+    }
+    story = where === 'none' ? 'Nothing in the old request changes' : `One ${kind} at the ${where} of the request`;
+  }
+  const c = { id, tag: tag ?? 'prefix', story, ask: ASK, blockSize: 1, synthetic: true, previous, next: [...next, user()] };
+  c.rules = [...new Set(['K12', ruleOf(c)])];
+  return c;
+}
