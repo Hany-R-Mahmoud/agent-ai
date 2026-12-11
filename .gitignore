@@ -7,6 +7,7 @@ node_modules/
 .worktrees/
 agent-book-game/qa/shots/
 agent-book-game/qa/media/
+agent-book-game/qa/blind/
 __pycache__/
 *.pyc
 .DS_Store

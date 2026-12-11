@@ -1,0 +1,78 @@
+{
+  "player": "blind-agent-1",
+  "packId": "c9494e71-927a-4dff-9ae3-8900247e16b0",
+  "session": {
+    "id": "1372029f-e181-426e-b2e3-aa2a5097cb33",
+    "buildDigest": "sha256:8fdecf9e235f7017f0743c8d851f846445b035bae4441b219a07c02581db6996"
+  },
+  "source": "agent",
+  "reachedEnding": false,
+  "firstPlay": {
+    "goal": "Title says Chapter 2, The Sorting Hall, The Clerk's Hatch. I guessed I was a clerk handling tube capsules and that the only thing to try was the purple 'Open the hatch' button. Nothing told me what the game is or what I am trying to achieve.",
+    "firstAction": "Tapped 'Open the hatch', then 'Continue' on a 'Now entering: Entry, 2 steps in this room' card, which opened a leaflet with six key points. I tapped one key point to see what it did and it opened a book page that repeated the same text.",
+    "result": "Read six leaflets (S001-S006) by tapping Done on each, earning 1 point per leaflet (6 points). At bench S007 (message list with call_abc123 / call_def456 ribbons) I pulled the Send lever without changing anything and got a clean ruling (2 stars after one Probe, 3 stars without). 'Next capsule' then served a second capsule of the same bench with swapped IDs. I could not find a way to rewire a ribbon (a drag from a tool pin to a hook did nothing), pulled Send and got 'The Clerk sends the capsule back'. Budget ended there on both sizes; S008-S011 (leaflet, second bench, leaflet, lab card) not reached.",
+    "startShot": "qa/blind/play-6fDQ6q/1.png",
+    "resultShot": "qa/blind/play-6fDQ6q/2.png"
+  },
+  "issues": [
+    {
+      "severity": "P1",
+      "repro": "Bench S007 (both sizes): slip says 'Connect each ribbon to its hook, then pull the lever.' Ribbons are already drawn. Capsule 1: pulled Send with no change and was told 'clean capsule'. Capsule 2 (IDs swapped): drag from a tool pin to a hook did nothing visible, tapping hooks/ribbons gave no hint; Send returned 'sends the capsule back'.",
+      "consequence": "I could not tell what my move was. Capsule 1 felt like a yes/no menu ('is it ready to send?') with the answer Send; capsule 2 asked for a rewiring I could not find. Core action unclear or broken for a new player.",
+      "evidence": "qa/blind/play-6fDQ6q/3.png"
+    },
+    {
+      "severity": "P2",
+      "repro": "Bench S007: compare the board for the correct capsule 1 with the wrong capsule 2.",
+      "consequence": "The crossed ribbons look identical whether the pairing is right or wrong, so the board gives no visual way to check a pairing before sending. Only the ruling text reveals the error.",
+      "evidence": "qa/blind/play-6fDQ6q/3.png"
+    },
+    {
+      "severity": "P2",
+      "repro": "Title through S006: Open the hatch, Continue, then Done on each of six leaflets in a row (S001, S002, S003-S006). Each leaflet lists six key points, then a book page that restates them.",
+      "consequence": "About ten screens of dense jargon text before the first thing to do; no line saying what the game is or why I read. Title says 'Chapter 2' with no chapter 1. Tapping a key point silently opens a book page that repeats the same sentences. Easy to tap Done without reading.",
+      "evidence": "qa/blind/play-6fDQ6q/4.png"
+    },
+    {
+      "severity": "P2",
+      "repro": "Bench S007: pull Send (ruling says '2 stars' or '3 stars'), then close the ruling.",
+      "consequence": "The header pill still shows three empty stars and the points stay at 6, so the result does not seem to count. 'Next capsule' (even after 3 stars) serves another capsule of the same bench instead of moving on; hall-map dot for S007 and the later steps (dashed) do not change, and I could not find how many capsules there are or how to leave the bench to S008 within my budget.",
+      "evidence": "qa/blind/play-6fDQ6q/5.png"
+    },
+    {
+      "severity": "P2",
+      "repro": "390x844, bench S007: board is clipped to the top four cards; the second tool card and the full ribbon area are hidden; the ribbons sit squeezed at the right edge; the bottom step strip is cut off (S003 half hidden, S011 off-screen); Send is a small switch at the bottom right.",
+      "consequence": "On a phone I cannot see the whole message list before pulling the lever, so the ribbon puzzle is not playable from the visible screen without finding an inner scroll.",
+      "evidence": "qa/blind/play-6fDQ6q/6.png"
+    },
+    {
+      "severity": "P3",
+      "repro": "Bench S007, tap Probe.",
+      "consequence": "A 'What the Clerk does now' panel covers the lower part of the slip area and hall map, uses jargon ('Calls with no result: 0. Results with no call: 0') and silently spends a lamp (3 lamps to 2, final 2 stars instead of 3). Nothing says Probe has a cost.",
+      "evidence": "qa/blind/play-6fDQ6q/7.png"
+    },
+    {
+      "severity": "P3",
+      "repro": "Ruling after the wrong capsule.",
+      "consequence": "Wording slips: 'The two messages.append calls' reads like a typo; 'The room's cold mark is lit' is unexplained; rule bullet says 'Swap the two call IDs...' describing the mistake, not what to do. Rule box also needs scrolling on mobile to read all four bullets.",
+      "evidence": "qa/blind/play-6fDQ6q/8.png"
+    }
+  ],
+  "observations": "No earlier exposure to the game, build, code or plans. Opened at 1280x800 then 390x844 on a fresh browser profile per run (scripted replay of taps, so each run started from the title). No page errors seen in the console. Visuals are bright, readable and consistent; room intro cards and the step strip (R reading, B bench, L lab) are clear once seen. After the first-bench ruling the loop of capsules was the main uncertainty.",
+  "pending": [
+    "S008-S011 (leaflet, second bench S009, leaflet S010, lab card S011) not reached at 1280x800 or 390x844",
+    "Retry/second capsule outcome after a fixed rewiring not seen (could not find the rewire gesture)",
+    "Real touch gestures (drag with finger) not tested; only mouse taps on a touch-enabled context",
+    "Mobile title and leaflet pages beyond the first screenshot not reviewed; timings not measured"
+  ],
+  "isolated": true,
+  "pack": {
+    "game": "agent-book-game",
+    "version": "0.1.0",
+    "entry": "game/index.html",
+    "digest": "sha256:8fdecf9e235f7017f0743c8d851f846445b035bae4441b219a07c02581db6996",
+    "packId": "c9494e71-927a-4dff-9ae3-8900247e16b0",
+    "pipelineVersion": 2
+  },
+  "shotPathsRelativeTo": "game package root"
+}
