@@ -111,9 +111,9 @@
       "points": [
         { "text": "The KV Cache stores each layer's computed keys and values; the Prompt Cache reuses eligible prefix caches across requests.", "lines": [454, 454] },
         { "text": "With prefix reuse, a timestamp at the prompt's start forces recomputation; appending the time as a message keeps the prefix.", "lines": [456, 458] },
-        { "text": "Keep the reusable prefix stable, append runtime changes toward the end, and organize messages by the model's protocol.", "lines": [460, 464] },
+        { "text": "Keep the reusable prefix stable, append runtime changes toward the end, and organize messages by the model's protocol.", "lines": [462, 464] },
         { "text": "If existing input is modified, states from the first changed position onward are recomputed; the earlier prefix is reusable.", "lines": [466, 466] },
-        { "text": "Experiment 2-2 uses Figures 2-6 and 2-7 to show attention: Query, Key, Value, and heatmaps from Qwen3-0.6B.", "lines": [470, 494] },
+        { "text": "Experiment 2-2: Figure 2-6 illustrates Query, Key, and Value attention; Figure 2-7 shows Qwen3-0.6B's actual attention heatmaps.", "lines": [470, 494] },
         { "text": "Lost in the Middle found mid-context information harder to use, suggesting persistent rules first and current progress last.", "lines": [501, 501] }
       ]
     },
@@ -137,7 +137,7 @@
       "points": [
         { "text": "Prefill processes the input; decode generates tokens one at a time, while the KV Cache stores existing K and V.", "lines": [548, 548] },
         { "text": "A cross-request cache holding an identical prefix lets prefill resume from the first uncached position; Figure 2-10 shows this.", "lines": [550, 552] },
-        { "text": "Each step computes only the new token, appending its K and V, yet still reads all visible K and V.", "lines": [554, 558] },
+        { "text": "Each step computes only the new token, appending its K and V, yet still reads all visible K and V.", "lines": [556, 558] },
         { "text": "When the k-th token changes, earlier positions stay reusable and later ones are rebuilt; earlier updates usually mean more recomputation.", "lines": [560, 562] },
         { "text": "Experiment 2-3 compares a stable append-only baseline with five context modifications, observing cache statistics and the task process.", "lines": [564, 566] },
         { "text": "The sliding window had the highest cache share, 67.9%, but the model never delivered the requested summary.", "lines": [574, 574] }
@@ -189,8 +189,8 @@
       "points": [
         { "text": "With cache reuse understood, the next step is deciding what goes into each round's input and how it is updated.", "lines": [630, 630] },
         { "text": "Prompt engineering and Agent Skills: design the system instruction and tool definitions, then load domain knowledge on demand.", "lines": [632, 632] },
-        { "text": "Defense against prompt injection focuses on where external content enters the context and the boundaries of its instructions.", "lines": [632, 632] },
-        { "text": "The Agent status bar gives the model task progress, environment observation summaries, and call counts, reducing rederiving from long history.", "lines": [633, 633] },
+        { "text": "Defense against prompt injection focuses on the source of external content entering the context and the boundaries of its instructions.", "lines": [632, 632] },
+        { "text": "The Agent status bar provides state such as task progress, environment observation summaries, and call counts, reducing rederiving from history.", "lines": [633, 633] },
         { "text": "Like a phone's time, battery, and network status, it keeps the current runtime situation visible.", "lines": [633, 633] },
         { "text": "Context compression keeps what later decisions need as history grows; it decides when to compress and how to organize summaries.", "lines": [634, 634] }
       ]
@@ -250,7 +250,7 @@
       "points": [
         { "text": "Product and operations define business conventions; the prompt says which fields to obtain, and tools carry out deterministic billing.", "lines": [702, 702] },
         { "text": "The phone-calling Agent example designs three billing types: commission on savings, fixed fee per service, and prepayment for difficult tasks.", "lines": [704, 708] },
-        { "text": "A vague billing rule leaves classification ambiguous, so the prompt states that refunds and cancellations use fixed_fee.", "lines": [710, 712] },
+        { "text": "A vague billing rule leaves classification ambiguous, so the prompt states that refunds and service cancellations use fixed_fee.", "lines": [710, 712] },
         { "text": "Thresholds such as above 60% refundable and below 30% declined must also cover the range between and the boundary values.", "lines": [714, 714] },
         { "text": "Amount calculations must specify units, bases, and rounding order; an avoided price increase cannot automatically count as savings.", "lines": [716, 716] },
         { "text": "The product owner should lead business rule design; engineers implement it in prompts, tool parameters, billing logic, and validation.", "lines": [718, 718] }
