@@ -14,6 +14,7 @@ import * as statusBar from './families/status-bar.js';
 import * as petShop from './families/pet-shop.js';
 import * as reasoning from './families/reasoning.js';
 import * as compression from './families/compression.js';
+import * as promptRules from './families/prompt-rules.js';
 
 export const families = {
   messages,
@@ -31,5 +32,6 @@ export const families = {
   'pet-shop': petShop,
   reasoning,
   compression,
+  'prompt-rules': promptRules,
 };
 export const family = (name) => families[name];
