@@ -103,6 +103,223 @@
         { "text": "When the history grows too long, the Harness compresses older messages first and then assembles the request.", "lines": [413, 413] },
         { "text": "Compression keeps needed information such as decisions, constraints, failures, and citations, and preserves links between call requests and tool results.", "lines": [432, 432] }
       ]
+    },
+    {
+      "id": "how-to-write-a-usable-skill",
+      "step": "S047",
+      "lines": [817, 836],
+      "points": [
+        { "text": "A usable Skill answers four questions: which tasks, what order, which situations need confirmation, and when work is done.", "lines": [819, 819] },
+        { "text": "A writing Skill example has four parts: role and audience, core principles, common mistakes and boundaries, reference material.", "lines": [821, 826] },
+        { "text": "Rules can be written in terms of scope, action, exception, and verification.", "lines": [828, 828] },
+        { "text": "The Agent drafts a first version from three to five articles; the author's recurring revisions are distilled into rules.", "lines": [830, 830] },
+        { "text": "Skills can bundle tools and templates and be tested, updated, and versioned independently; their value is distributed, reusable experience.", "lines": [832, 832] },
+        { "text": "Prefer interaction patterns the model has been trained on; vendors' standard workflows are a good starting point.", "lines": [834, 834] }
+      ]
+    },
+    {
+      "id": "skills-in-context",
+      "step": "S049",
+      "lines": [838, 850],
+      "points": [
+        { "text": "Skills cost context in two parts: the catalog, for discovery, and the body, for the workflow once selected.", "lines": [840, 840] },
+        { "text": "The specification requires on-demand loading; the Harness implements the message roles, wrapping, and update methods.", "lines": [840, 840] },
+        { "text": "Claude Code adds a Skill's instructions to the session as a user message at the point of invocation.", "lines": [842, 842] },
+        { "text": "Figure 2-12: the model issues a Skill call, receives the tool response, then reads the appended Skill body.", "lines": [842, 844] },
+        { "text": "Codex organizes the catalog and selected instructions separately; explicitly selected Skills are added through user context fragments.", "lines": [846, 846] },
+        { "text": "Figure 2-13 shows cache growth under on-demand loading; appending at the point of invocation keeps earlier messages stable.", "lines": [848, 850] }
+      ]
+    },
+    {
+      "id": "relationship-between-skills-and-tools",
+      "step": "S050",
+      "lines": [852, 872],
+      "points": [
+        { "text": "A Skill provides task knowledge and operating workflows; tools handle reading, execution, and retrieving results.", "lines": [854, 854] },
+        { "text": "The same file-reading tool can read a presentation guide or coding standards; the base tool set stays relatively stable.", "lines": [854, 854] },
+        { "text": "A Skill explains when to call specialized tools, how to combine them, and how to check the results.", "lines": [856, 856] },
+        { "text": "Both tool search and Skills must limit always-present information and find a suitable position for newly loaded content.", "lines": [856, 856] }
+      ]
+    },
+    {
+      "id": "agent-status-bar-using-meta-information-to-manage-the-agent",
+      "step": "S053",
+      "lines": [874, 880],
+      "points": [
+        { "text": "The Harness can assemble counts, progress, and items awaiting confirmation into a summary, called the Agent Status Bar.", "lines": [876, 876] },
+        { "text": "Figure 2-14 records three calls; each dial-out uses one quota unit, though only two connected.", "lines": [876, 878] },
+        { "text": "Like a phone's top-of-screen indicators, the summary lets the assistant grasp the current state at a glance.", "lines": [880, 880] },
+        { "text": "From \"limit reached\" and \"awaiting user confirmation\", the assistant can relay the negotiated price and ask whether to accept.", "lines": [880, 880] },
+        { "text": "The Harness can attach the summary when returning a tool result, or append a separate status message.", "lines": [880, 880] }
+      ]
+    },
+    {
+      "id": "from-raw-records-to-explicit-state",
+      "step": "S054",
+      "lines": [882, 914],
+      "points": [
+        { "text": "Without a stored count, the model must find the relevant records, tell merchants apart, and compute the running total.", "lines": [884, 884] },
+        { "text": "The program maintains the call count; the model decides the next step; the execution layer checks later dial-outs.", "lines": [886, 886] },
+        { "text": "Organize in advance the state later decisions need repeatedly, and let code maintain repeated statistics incrementally.", "lines": [888, 888] },
+        { "text": "Context needs a \"distillation layer\": raw records trace back easily, while distilled state is ready for direct use.", "lines": [890, 890] },
+        { "text": "Long trajectories make key information harder to find; put the latest goals, constraints, and progress toward the end.", "lines": [892, 892] },
+        { "text": "In ContextDistill-Bench state queries, explicit state lets frontier models cut thinking, latency, and query cost roughly an order of magnitude.", "lines": [912, 912] }
+      ]
+    },
+    {
+      "id": "composition-of-the-agent-status-bar",
+      "step": "S057",
+      "lines": [916, 926],
+      "points": [
+        { "text": "A status bar usually answers three questions: what needs doing, what just happened, and what the current state is.", "lines": [918, 918] },
+        { "text": "Task planning records the goal, the steps, and their completion, such as a TODO list with status per item.", "lines": [920, 920] },
+        { "text": "Side-channel event information, such as time, location, and the interval since the last reply, is saved with the event.", "lines": [922, 922] },
+        { "text": "A summary of the current environment state gives the current time, working directory, tool call counts, and anomaly alerts.", "lines": [924, 924] },
+        { "text": "Event metadata usually stays stable, while task progress and environment state keep changing, so each follows its own update pattern.", "lines": [926, 926] }
+      ]
+    },
+    {
+      "id": "where-the-agent-status-bar-sits-in-the-context",
+      "step": "S058",
+      "lines": [928, 959],
+      "points": [
+        { "text": "The Harness appends a user message at the end to carry the runtime-generated status summary, tagged for its purpose.", "lines": [930, 930] },
+        { "text": "Other interfaces can use a context block the interface supports, or supply the status with the corresponding tool result.", "lines": [930, 930] },
+        { "text": "Figure 2-15: keeping the original request lets the Agent check what the user wants and its progress.", "lines": [932, 934] },
+        { "text": "Written out, the message list runs: system, user request, tool-call rounds, the follow-up, then the status message.", "lines": [936, 955] },
+        { "text": "The last message gathers the count, limit, time, and progress; earlier call IDs still let the model trace records.", "lines": [957, 957] },
+        { "text": "Appending leaves earlier tokens unchanged, so prefix reuse holds; handling the old status trades context use against cache cost.", "lines": [959, 959] }
+      ]
+    },
+    {
+      "id": "two-implementations-of-status-updates-and-their-cache-costs",
+      "step": "S059",
+      "lines": [961, 993],
+      "points": [
+        { "text": "The Harness updates the status by replacing it each round or by appending a new one persistently.", "lines": [963, 963] },
+        { "text": "Replacing can break the prefix match for messages after the old status; appending keeps the prefix but takes up context.", "lines": [965, 967] },
+        { "text": "A short status with much cached output after it favors keeping it; a long, frequently updated status favors replacing.", "lines": [969, 969] },
+        { "text": "A rough cost model finds the break-even point; in the example, appending adds 450 normal-input-token equivalents and replacing 8100.", "lines": [971, 973] },
+        { "text": "Maintain the status bar by code as much as possible; one wrong \"already called three times\" can change later actions.", "lines": [991, 991] },
+        { "text": "Fields chosen in advance decide which questions the summary answers directly and when the Agent must go back to records.", "lines": [993, 993] }
+      ]
+    },
+    {
+      "id": "context-compression-strategies",
+      "step": "S062",
+      "lines": [995, 997],
+      "points": [
+        { "text": "A research task has read ten long web pages, but the window has room for only two more documents.", "lines": [997, 997] },
+        { "text": "Start by asking what the model still needs to do in the next round.", "lines": [997, 997] },
+        { "text": "If the next round must compare two quotes, keep the quotes, their validity conditions, and their sources.", "lines": [997, 997] },
+        { "text": "If it must re-verify citations, keep the locations from which the original text can be retrieved.", "lines": [997, 997] },
+        { "text": "The bodies of irrelevant checked pages can be archived, freeing space for new input and output.", "lines": [997, 997] },
+        { "text": "Two calculations matter: how much space is freed, and the cost of recovering discarded material needed later.", "lines": [997, 997] }
+      ]
+    },
+    {
+      "id": "three-purposes-of-compression",
+      "step": "S063",
+      "lines": [999, 1007],
+      "points": [
+        { "text": "Controlling length and cost: long web pages and large files can take a substantial share of a 128K-token window.", "lines": [1001, 1001] },
+        { "text": "The Harness has to reserve budget for subsequent input, model output, and tool interactions.", "lines": [1001, 1001] },
+        { "text": "Repeated or contradictory search claims can be organized as \"A and B confirmed; C still lacks evidence\".", "lines": [1003, 1003] },
+        { "text": "A summary should preserve the relationships among facts, their sources, and the unresolved questions.", "lines": [1003, 1003] },
+        { "text": "Context Anxiety: some models that believe the window is about to run out wrap up prematurely.", "lines": [1005, 1005] },
+        { "text": "Anthropic found Sonnet 4.5's behavior could persist after compression, so it adopted structured handoff records and a context reset.", "lines": [1005, 1005] }
+      ]
+    },
+    {
+      "id": "turning-repeated-computation-into-usable-knowledge",
+      "step": "S064",
+      "lines": [1009, 1028],
+      "points": [
+        { "text": "Status bars and summaries both organize scattered information ahead of time so later decisions can use it directly.", "lines": [1011, 1011] },
+        { "text": "Pet shop: one cage needs one record, but counting cats needs all; compute and save repeated totals up front.", "lines": [1013, 1018] },
+        { "text": "A summary's content depends on the task: totals answer counts, but cage 37 needs per-cage records or an index.", "lines": [1020, 1020] },
+        { "text": "Even with window room left, a cluttered context can cause Context Rot: missed facts, reworked problems, outdated state.", "lines": [1022, 1022] },
+        { "text": "Knowledge already used repeatedly should be organized proactively, even when the window still has room.", "lines": [1024, 1024] },
+        { "text": "During inference the model's weights stay fixed; examples influence the output through the current input.", "lines": [1026, 1026] }
+      ]
+    },
+    {
+      "id": "trade-offs-between-compression-and-the-kv-cache",
+      "step": "S066",
+      "lines": [1030, 1068],
+      "points": [
+        { "text": "Compression happens between model calls; replacing history changes the prefix, so its benefit is weighed against cache rebuilding cost.", "lines": [1032, 1032] },
+        { "text": "Keep system instruction and tool definitions stable at the front, so compressing later history can still reuse that prefix.", "lines": [1034, 1034] },
+        { "text": "Compress long tool results and finished exchanges; the cache before the replacement point is reusable, what follows is recomputed.", "lines": [1034, 1034] },
+        { "text": "Compress history in batches rather than rewriting the same prefix every round, keeping recent tool calls paired with results.", "lines": [1036, 1036] },
+        { "text": "Some models bind past thinking to the prefix it was generated under; replacing that history can break the match.", "lines": [1038, 1038] },
+        { "text": "Figure 2-16: individual summarization processes only 10.9% of the characters, yet the main Agent's cumulative tokens are highest of six.", "lines": [1040, 1042] }
+      ]
+    },
+    {
+      "id": "production-grade-layered-compression",
+      "step": "S069",
+      "lines": [1070, 1082],
+      "points": [
+        { "text": "Tool result budgeting: large outputs go to external storage, leaving a preview and a way to read the rest.", "lines": [1074, 1074] },
+        { "text": "Clearing irrelevant content: filter navigation bars and footers on entry; before deleting history, check dependence and cache cost.", "lines": [1075, 1075] },
+        { "text": "API-level context editing: supporting services clear old tool results by rule; the client sets triggers and handles editing information.", "lines": [1076, 1076] },
+        { "text": "Archival summaries record goal, actions, results, and unfinished items by round or task stage, like a change log.", "lines": [1077, 1077] },
+        { "text": "Whole-session compression, when cleanup falls short, writes goal, constraints, facts, decisions, and next steps into a handoff summary.", "lines": [1078, 1078] },
+        { "text": "Layered: entry control reduces one-off large outputs, local cleanup controls daily growth, summaries preserve handoff information for long tasks.", "lines": [1080, 1080] }
+      ]
+    },
+    {
+      "id": "design-principles-for-compression-strategies",
+      "step": "S071",
+      "lines": [1084, 1093],
+      "points": [
+        { "text": "Allocate space by task value: keep the people list, current questions, key evidence with sources; remove navigation bars, ads, duplicates.", "lines": [1088, 1088] },
+        { "text": "Preserve semantic integrity: keep a fact's person, time, action, and organization together, not a fragment like \"Sutskever left\".", "lines": [1089, 1089] },
+        { "text": "Organize around later questions: listing founders needs full coverage, understanding backgrounds needs histories, timelines, and sources.", "lines": [1090, 1090] },
+        { "text": "Verify the summary can support execution: understand the task, remove duplication, and keep conditions and exceptions.", "lines": [1091, 1091] },
+        { "text": "For semantic compression of complex material, prefer a model whose comprehension is close to the main model's.", "lines": [1091, 1091] },
+        { "text": "Long tasks should update a progress document periodically: what was decided, why, what was verified, and what comes next.", "lines": [1093, 1093] }
+      ]
+    },
+    {
+      "id": "sub-agent-context-isolation",
+      "step": "S072",
+      "lines": [1095, 1103],
+      "points": [
+        { "text": "For tasks with clear deliverable boundaries that produce much intermediate material, prefer sub-agent isolation.", "lines": [1097, 1097] },
+        { "text": "A broad search reads much material useful only during exploration; isolating it reduces ongoing interference with the main task.", "lines": [1097, 1097] },
+        { "text": "The sub-agent returns conclusions, evidence locations, and unresolved questions; the main Agent keeps only what later decisions need.", "lines": [1097, 1097] },
+        { "text": "Asked to find a payment-callback function, a sub-agent can return name, module, call sites, and the basis for its conclusion.", "lines": [1099, 1099] },
+        { "text": "The task description should state the goal, scope, constraints, return format, and how to handle ambiguities.", "lines": [1101, 1101] },
+        { "text": "If the request and result are appended to the history, the main Agent's existing prefix can still be reused.", "lines": [1101, 1101] }
+      ]
+    },
+    {
+      "id": "chapter-summary",
+      "step": "S074",
+      "lines": [1105, 1111],
+      "points": [
+        { "text": "After the third call, the next request includes the tool receipt, matched to the dial-out through its call ID.", "lines": [1107, 1107] },
+        { "text": "The status bar updates the count of calls used to three and lists the terms not yet settled.", "lines": [1107, 1107] },
+        { "text": "System rules and tool definitions stay in a stable prefix; a Skill loads only when its business needs handling.", "lines": [1107, 1107] },
+        { "text": "Results can be capped in length, finished parts condensed into summaries with sources, or independent work handed to a sub-agent.", "lines": [1109, 1109] },
+        { "text": "A lasting instruction left only in the call summary may never reach the assistant taking the next request.", "lines": [1111, 1111] },
+        { "text": "Chapter 3 discusses cross-task user memory and shared knowledge bases.", "lines": [1111, 1111] }
+      ]
+    },
+    {
+      "id": "thought-questions",
+      "step": "S075",
+      "lines": [1113, 1123],
+      "points": [
+        { "text": "Q1: from Experiment 2-3's sliding-window log, ask whether truncation caused repeated calls, and design a scheme preserving key state.", "lines": [1115, 1115] },
+        { "text": "Q2: in a ReAct loop of hundreds of rounds, compare trimming, passing back, and prefix-binding handling of past thinking.", "lines": [1116, 1116] },
+        { "text": "Q3 and Q4: compress about 150,000 characters into 2,000, and detect and repair a tool counter that missed one call.", "lines": [1117, 1118] },
+        { "text": "Q5 and Q6: manage versions of a system prompt many people maintain, and design pet-shop records, summary, and query routing.", "lines": [1119, 1120] },
+        { "text": "Q7 and Q8: find why a catalog Skill goes unrecognized, and why a loaded Skill's verification step is skipped.", "lines": [1121, 1122] },
+        { "text": "Q9: arrange fixed definitions, the tool catalog, on-demand loading results, and runtime state for a large, changing tool set.", "lines": [1123, 1123] }
+      ]
     }
   ],
   "rules": [
