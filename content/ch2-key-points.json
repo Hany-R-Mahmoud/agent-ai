@@ -341,7 +341,7 @@
         { "text": "Skills cost context in two parts: the catalog, for discovery, and the body, for the workflow once selected.", "lines": [840, 840] },
         { "text": "The specification requires on-demand loading; the Harness implements the message roles, wrapping, and update methods.", "lines": [840, 840] },
         { "text": "Claude Code adds a Skill's instructions to the session as a user message at the point of invocation.", "lines": [842, 842] },
-        { "text": "Figure 2-12: the model issues a Skill call, receives the tool response, then reads the appended Skill body.", "lines": [842, 844] },
+        { "text": "Figure 2-12 shows one arrangement: the model triggers a Skill, receives the tool response, then reads the appended Skill body.", "lines": [842, 844] },
         { "text": "Codex organizes the catalog and selected instructions separately; explicitly selected Skills are added through user context fragments.", "lines": [846, 846] },
         { "text": "Figure 2-13 shows cache growth under on-demand loading; appending at the point of invocation keeps earlier messages stable.", "lines": [848, 850] }
       ]
@@ -404,7 +404,7 @@
         { "text": "Figure 2-15: keeping the original request lets the Agent check what the user wants and its progress.", "lines": [932, 934] },
         { "text": "Written out, the message list runs: system, user request, tool-call rounds, the follow-up, then the status message.", "lines": [936, 955] },
         { "text": "The last message gathers the count, limit, time, and progress; earlier call IDs still let the model trace records.", "lines": [957, 957] },
-        { "text": "Appending leaves earlier tokens unchanged, so prefix reuse holds; handling the old status trades context use against cache cost.", "lines": [959, 959] }
+        { "text": "Appending leaves earlier tokens unchanged, so prefix reuse stays possible; handling the old status trades context use against cache cost.", "lines": [959, 959] }
       ]
     },
     {
@@ -412,7 +412,7 @@
       "step": "S059",
       "lines": [961, 993],
       "points": [
-        { "text": "The Harness updates the status by replacing it each round or by appending a new one persistently.", "lines": [963, 963] },
+        { "text": "The Harness updates the status by replacing it each round or by appending a new one persistently.", "lines": [963, 967] },
         { "text": "Replacing can break the prefix match for messages after the old status; appending keeps the prefix but takes up context.", "lines": [965, 967] },
         { "text": "A short status with much cached output after it favors keeping it; a long, frequently updated status favors replacing.", "lines": [969, 969] },
         { "text": "A rough cost model finds the break-even point; in the example, appending adds 450 normal-input-token equivalents and replacing 8100.", "lines": [971, 973] },
@@ -481,7 +481,7 @@
         { "text": "Clearing irrelevant content: filter navigation bars and footers on entry; before deleting history, check dependence and cache cost.", "lines": [1075, 1075] },
         { "text": "API-level context editing: supporting services clear old tool results by rule; the client sets triggers and handles editing information.", "lines": [1076, 1076] },
         { "text": "Archival summaries record goal, actions, results, and unfinished items by round or task stage, like a change log.", "lines": [1077, 1077] },
-        { "text": "Whole-session compression, when cleanup falls short, writes goal, constraints, facts, decisions, and next steps into a handoff summary.", "lines": [1078, 1078] },
+        { "text": "Whole-session compression, when cleanup falls short, writes goal, constraints, confirmed facts, key decisions, and next steps into a handoff summary.", "lines": [1078, 1078] },
         { "text": "Layered: entry control reduces one-off large outputs, local cleanup controls daily growth, summaries preserve handoff information for long tasks.", "lines": [1080, 1080] }
       ]
     },
