@@ -2,7 +2,8 @@
 import { h, html } from './dom.js';
 import { t } from '../i18n.js';
 import { LAMPS } from '../game.js';
-import { plugins } from './benches/index.js';
+import { plugins, drags } from './benches/index.js';
+import { initDrag, markDrag } from './drag.js';
 import { readingSheet } from './reading.js';
 import { nextRequired, chapterComplete } from '../seq/sequence.js';
 import { readSave } from '../save.js';
@@ -84,6 +85,7 @@ export function mount(root, game) {
     root.replaceChildren(s.phase === 'title' ? titleView() : roomView(s));
     reader?.layout();
     if (s.family) plugins[s.family].after?.(root, game);
+    if (s.family && s.phase === 'bench') markDrag(root, drags[s.family]);
     const rulingPage = root.querySelector('.sheet.ruling .page');
     if (rulingPage) scrollCue(rulingPage);
     if (indexUi) { indexUi.reveal(); indexUi.focus(); return; }
@@ -313,7 +315,6 @@ export function mount(root, game) {
   }
 
   // ---- input: taps and clicks on data-ga-action, keys, and mouse/touch drags
-  let dragging = null;
   let swallow = 0;
   // A press on Done whose button was replaced by a render before the release gets no click of its own: treat a release at the same spot as the tap.
   let down = null;
@@ -337,47 +338,8 @@ export function mount(root, game) {
     } else if (s.phase === 'read' && sheetOpen && s.view === 'full' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.live) { e.preventDefault(); game.act(e.target.dataset.gaAction); }
   });
-  // drags (messages): a ribbon onto a hook, a slip onto a gap
-  const pairs = (src, dst) => {
-    const [sk, sv] = src.split(':');
-    const [dk, dv] = dst.split(':');
-    if (sk === 'ribbon' && dk === 'hook') return [`pick:ribbon:${sv}`, `wire:${sv}:${dv}`];
-    if (sk === 'slip' && dk === 'slip') {
-      const p = +sv;
-      const q = +dv;
-      const to = q > p ? q - 1 : q;
-      return to === p ? null : [`pick:slip:${p}`, `move:${p}:${to}`];
-    }
-    return null;
-  };
-  root.addEventListener('pointerdown', (e) => {
-    const el = e.target.closest('[data-drag]');
-    if (el && game.state.phase === 'bench') dragging = { src: el.dataset.drag, x: e.clientX, y: e.clientY, moved: false, ghost: null };
-  });
-  document.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    if (!dragging.moved && Math.hypot(e.clientX - dragging.x, e.clientY - dragging.y) > 8) {
-      dragging.moved = true;
-      dragging.ghost = h('div.ghost', { 'aria-hidden': 'true' }, dragging.src.split(':')[0]);
-      document.body.append(dragging.ghost);
-      root.classList.add('dragging');
-    }
-    if (dragging.ghost) Object.assign(dragging.ghost.style, { left: `${e.clientX + 12}px`, top: `${e.clientY + 12}px` });
-  });
-  document.addEventListener('pointerup', (e) => {
-    const d = dragging;
-    dragging = null;
-    if (!d?.moved) return;
-    d.ghost.remove();
-    root.classList.remove('dragging');
-    swallow = Date.now() + 60;
-    const dst = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-drop]');
-    const acts = dst && pairs(d.src, dst.dataset.drop);
-    // a drag that lands nowhere picks the ribbon up, so the hooks light up and the hint says what to tap (never a dead control)
-    if (!acts) return void (d.src.startsWith('ribbon:') && !game.state.held && game.act(`pick:${d.src}`));
-    if (game.state.held) game.act('cancel');
-    if (game.act(acts[0])) game.act(acts[1]);
-  });
+  // drags on every bench: ui/drag.js plays the same action ids as tap-pick then tap-drop (descriptors in benches/index.js)
+  initDrag({ root, game, drags, onDrag: () => { swallow = Date.now() + 60; } });
   addEventListener('resize', () => game.state.phase !== 'title' && document.activeElement?.tagName !== 'TEXTAREA' && render()); // a phone keyboard resizes the window: keep the typing
 
   game.subscribe(render);

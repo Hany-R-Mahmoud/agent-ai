@@ -53,3 +53,35 @@ export const plugins = {
   billing,
   'status-bar': statusBar,
 };
+
+// Drag descriptors, one line per family (helper and contract: ui/drag.js). A piece you can pick up (`pick:*`) is a drag source already;
+// `targets` is what it can be dropped on (the target's own data-ga-action, live once the piece is in hand, is the drop). Compression has
+// controls with no pick state (a tile, a jar, a handle stop), so it also lists `sources` and a `pair` that returns the action ids to play.
+const cmpPair = (src, dst) => {
+  const a = src.dataset.gaAction;
+  const on = src.getAttribute('aria-pressed') === 'true';
+  if (src.matches('.cp-stop')) return dst.matches('.cp-stop') && dst !== src && src.closest('.cp-handle') === dst.closest('.cp-handle') ? [dst.dataset.gaAction] : null;
+  if (src.matches('.cp-tile, .cp-step')) return dst.matches('.cp-dial') ? [a] : null;
+  if (src.matches('.cp-jar')) return (src.closest('.cp-pressbox') ? dst.matches('.cp-block:not(.cp-pressbox)') : dst.matches('.cp-pressbox')) ? [a] : null;
+  if (src.matches('.ck-tile')) return (on ? dst.matches('.ck-trayfact') : dst.matches('.ck-frag')) ? [a] : null;
+  if (src.matches('.ck-card')) return dst.matches('.ck-slot') ? [dst.dataset.gaAction] : null;
+  return null;
+};
+export const drags = {
+  compression: { sources: '.cp-stop, .cp-tile, .cp-step, .cp-jar, .ck-tile, .ck-card', targets: '.cp-stop, .cp-dial, .cp-block, .ck-frag, .ck-trayfact, .ck-slot, .ck-put', pair: cmpPair },
+  skills: { targets: '.sk-tile, .sk-drop' },
+  'prompt-rules': { targets: '.pr-drop, .pr-back' },
+  reasoning: { targets: '.th-door' },
+  messages: { targets: '[data-drop]' },
+  'run-loop': { targets: '[data-rl^="slip-"]' },
+  attention: { targets: '[data-at^="block-"]' },
+  'cache-cost': { targets: '.cc-req.live' },
+  'cache-share': { targets: '[data-sh^="rc-"]' },
+  'pet-shop': { targets: '.ps-src, .ps-slot' },
+  layout: { targets: '.ly-slip, .ly-slot' },
+  injection: { targets: '.ij-target' },
+  'prefix-cache': { targets: '[data-pc^="blk-"], [data-pc^="cut-"], .pc-add' },
+  delegate: { targets: '.dg-zone, .dg-drop' },
+  billing: { targets: '[data-bl^="drop-"]' },
+  'status-bar': { targets: '.st-slot, .st-sock, .st-stub, .sc-drop' },
+};
