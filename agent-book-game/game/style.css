@@ -367,3 +367,22 @@ button.irow:hover { background: var(--violet-tint); }
   .opentext { padding: 14px 18px 4px; }
   .opentext h2 { font-size: var(--fs-xl); }
 }
+
+/* seq-ui-fix: the top bar stays live under a leaflet or ruling sheet, a one-line leaflet label, the hall map and its seal pip on a phone */
+.livebar .bar { z-index: 6; }
+@media (min-width: 601px) {
+  .probeslip { grid-area: auto; position: absolute; left: 36px; right: 148px; bottom: 12px; z-index: 3; box-shadow: var(--shadow-sm); } /* over the capsule's empty foot: the desk has no spare row */
+  .livebar .sheet { top: calc(var(--bar-h) + var(--bw) + 8px); height: calc(100dvh - var(--bar-h) - var(--bw) - 20px); }
+}
+.leaf { white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.probeslip li + li { margin-top: 2px; }
+@media (max-width: 600px) {
+  .leaf .lfw { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hallmap { display: flex; left: 204px; top: 268px; gap: 9px; }
+  .hallmap > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hallmap .lamp { width: 14px; height: 14px; box-shadow: none; }
+  .hallmap .lamp::after { display: none; }
+  .hallmap .here { box-shadow: 0 0 0 2px var(--violet-tint), 0 0 0 4px var(--fg); }
+  .hallmap .lamp.sealed::before { width: 8px; height: 8px; border-width: 2px; right: -5px; top: -5px; }
+  .coldmark { left: 286px; top: 186px; padding: 2px 10px; }
+}

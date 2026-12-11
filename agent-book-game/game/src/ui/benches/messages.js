@@ -4,6 +4,7 @@
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { strip } from '../strip.js';
+import { applyBuild } from '../../engine/families/messages.js';
 
 const TONE = { system: 'sys', user: 'usr', assistant: 'ast', tool: 'tol' };
 const NS = 'http://www.w3.org/2000/svg';
@@ -39,9 +40,16 @@ function legal({ case: c, build, held }) {
 function act(ctx, id) {
   const [kind, a, b] = id.split(':');
   const { build } = ctx;
-  if (kind === 'pick') ctx.held = a === 'ribbon' ? { kind: 'ribbon', tool: +b } : { kind: 'slip', pos: +b };
-  else if (kind === 'cancel') ctx.held = null;
-  else if (kind === 'wire') {
+  // pick and cancel are legal but leave the arrangement as it was ('same'), so a paid probe slip survives them
+  if (kind === 'pick') {
+    ctx.held = a === 'ribbon' ? { kind: 'ribbon', tool: +b } : { kind: 'slip', pos: +b };
+    return 'same';
+  }
+  if (kind === 'cancel') {
+    ctx.held = null;
+    return 'same';
+  }
+  if (kind === 'wire') {
     build.wires[+a] = b;
     ctx.held = null;
   } else if (kind === 'move') {
@@ -78,8 +86,24 @@ function tags(ctx, id) {
   return [];
 }
 
-// What the world does with the capsule: one line per defect it would hit. `left` (commit only) adds the slips held but not at fault.
-export function effects({ case: c, build }, consequence, left = null) {
+// Probe slip: what the Clerk reads and what the tray holds, in the same two lines for every capsule (no slip numbers, no verdict).
+function probeLines({ case: c, build }, consequence) {
+  const by = (k) => consequence.filter((d) => d.defect === k);
+  const missing = new Set(by('missing_result').map((d) => d.call));
+  const msgs = applyBuild(c, build);
+  const result = (call) => (missing.has(call.name) ? null : msgs.find((m) => m.role === 'tool' && m.tool_call_id === call.id)?.content);
+  const read = msgs.flatMap((m) => m.tool_calls ?? []).map((call) => t('probe.pair', { name: call.name, result: result(call) ?? t('probe.nothing') }));
+  return [
+    t('probe.reads', { list: read.join(' · ') }),
+    `${t('probe.tray', { waiting: missing.size, stray: by('unknown_call_id').length })} ${t(by('system_not_first').length ? 'probe.rulesLate' : 'probe.rulesFirst')}`,
+  ];
+}
+
+// Ruling only (`left` is an array): one line per defect the capsule hits, with its slip number, plus the slips held but not at fault.
+// Probe slip (`left` null): probeLines, nothing that names a slip or says clean.
+export function effects(ctx, consequence, left = null) {
+  if (left === null) return probeLines(ctx, consequence);
+  const { case: c, build } = ctx;
   const len = c.messages.length;
   const lines = consequence.map((d) => t(`effect.${d.defect}`, { where: d.index < len ? t('bench.slip', { n: d.index + 1 }) : t('bench.end'), call: d.call, id: d.id, shows: d.shows }));
   if (left) {

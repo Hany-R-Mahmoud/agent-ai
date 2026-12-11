@@ -79,7 +79,7 @@ export function mount(root, game) {
         h('div.pipe'), h('div.tube', null, h(`div.lamp${s.phase === 'ruling' && s.result.ok ? '' : '.dark'}`)),
         h('span.lampcap.l1', null, t('bench.tube')), h('span.lampcap.l2', null, t('bench.lamps')),
         h('div.lamps', { role: 'img', 'aria-label': `${t('bench.lamps')} ${s.lamps} / ${LAMPS}` }, ...Array.from({ length: LAMPS }, (_, i) => h(`div.lamp${i < s.lamps ? '' : '.dark'}`))),
-        s.cold && s.cold === steps.find((x) => x.step === s.step)?.room ? h('span.coldmark', null, t('bench.cold')) : null);
+        s.stake ? h('span.coldmark', null, t('bench.cold')) : null); // the stake this bench opened with, not the mark a wrong commit just lit
     }
     nodes.push(h('div.hallmap', { 'aria-hidden': 'true' }, h('span', null, t('bench.hall')), ...chapter.rooms.map((r, i) => h(`div.lamp${game.roomLit(r.id) ? '' : '.dark'}${i === here ? '.here' : ''}${sealsOfRoom(steps, save, r.id) ? '.sealed' : ''}`))));
     return h('section.hatch', { 'aria-label': t('title.name') }, ...nodes);
@@ -90,12 +90,13 @@ export function mount(root, game) {
     const fam = st.family;
     const seals = fam ? save.seals[fam] ?? 0 : 0;
     const full = chapterComplete(steps, s.done);
+    const pts = pointsOf(game, save);
     return h('header.bar', null,
       h('h1', null, t('title.name')),
       h('span.where', null, roomName),
       fam ? h('span.famtag', null, h('span.fnm', null, familyName(fam)), starRun(save.best[fam] ?? 0), seals ? h('span.sealchip', { 'aria-label': t('index.seals', { n: seals }) }, h('i.seal'), seals) : null) : null,
       s.review ? h('span.revtag', { title: t('review.note') }, t('review.tag')) : null,
-      h(`span.pts${full ? '.full' : ''}`, null, h('b', null, pointsOf(game, save)), h('span.u', null, t('points.unit'))),
+      h(`span.pts${full ? '.full' : ''}`, null, h('b', null, pts), h('span.u', null, t(pts === 1 ? 'points.unitOne' : 'points.unit'))),
       h('button.pill.idxbtn', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }, t('index.open')));
   }
 
@@ -132,7 +133,8 @@ export function mount(root, game) {
         h('p', null, t('lab.note')),
         h('div.cardrow', null,
           lab ? h('a.pill', { href: lab.url, target: '_blank', rel: 'noopener noreferrer' }, t('lab.link')) : null,
-          h('button.pill', { type: 'button', 'data-ga-action': 'mark', 'aria-pressed': String(marked) }, t('lab.mark'))));
+          h('button.pill', { type: 'button', 'data-ga-action': 'mark', 'aria-pressed': String(marked) }, t('lab.mark')),
+          h('button.pill', { type: 'button', 'data-ga-action': 'continue' }, t('lab.continue'))));
     }
     return h('div.stepcard', null, h('small', null, st.step), h('h2', null, st.heading), h('p', null, nextRequired(steps, s.done) ? t('seq.soon') : t('chapter.more')));
   }
@@ -168,7 +170,10 @@ export function mount(root, game) {
       }
     } else if (s.phase === 'ruling') overlay = rulingSheet(s);
     if (overlay) {
-      room.inert = true;
+      // Under a leaflet or ruling sheet only the top bar stays live, so the index button works; the opening and the index freeze everything.
+      const bar = overlay === reader?.el || overlay.classList.contains('ruling');
+      for (const el of room.children) if (!(bar && el.classList.contains('bar'))) el.inert = true;
+      main.classList.toggle('livebar', bar);
       main.append(h('div.dim'), overlay);
     }
     if (!s.saved) main.append(h('p.notsaved', { role: 'status' }, t('save.failed')));
@@ -184,7 +189,8 @@ export function mount(root, game) {
 
   function rulingSheet(s) {
     const r = s.result;
-    const effects = plugins[s.family].effects({ case: s.case, build: s.build }, r.consequence, r.left);
+    // `effects` is optional for a plugin: without it the consequence entries are shown as they come
+    const effects = plugins[s.family].effects?.({ case: s.case, build: s.build }, r.consequence, r.left) ?? (r.consequence ?? []).map((d) => d?.text ?? String(d));
     const more = s.caseIdx + 1 < s.nCases;
     const lineLabel = ([from, to]) => (from === to ? t('ruling.lineOne', { from }) : t('ruling.lines', { from, to }));
     const items = r.ruling.items;

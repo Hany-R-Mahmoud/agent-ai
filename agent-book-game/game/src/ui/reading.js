@@ -15,7 +15,7 @@ export function readingSheet(game, unit, { room, points, jump = null, notes = {}
   const isFull = game.state.view === 'full' || !points?.length;
   const sheet = h(`article.sheet${isFull ? '.book' : '.kp'}`, { 'aria-label': t('read.leaflet', { step: game.state.step, room }) });
   const head = h('header', null,
-    h('span.leaf', null, t('read.leaflet', { step: game.state.step, room })),
+    h('span.leaf', { title: t('read.leaflet', { step: game.state.step, room }) }, h('span.lfw', null, `${t('read.leafWord')} `), `${game.state.step} · ${room}`), // the word is read aloud but hidden on a phone
     h('div.hbtns', null,
       isFull ? h('button.pill', { type: 'button', 'data-ga-action': 'points', 'aria-label': t('kp.pointsAria') }, t('kp.points')) : null,
       h('button.close', { type: 'button', 'aria-label': t('read.close'), onclick: onClose }, '×')));

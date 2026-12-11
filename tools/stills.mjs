@@ -59,7 +59,12 @@ try {
       await page.goto(`http://127.0.0.1:${port}/game/index.html?hook=1`);
       await page.waitForFunction(() => window.__abg && window.__GA__);
     };
-    const jump = async (step) => { await page.evaluate((s) => window.__abg.jump(s), step); await settle(page); };
+    const jump = async (step) => {
+      await page.evaluate((s) => window.__abg.jump(s), step);
+      await settle(page);
+      const go = page.locator('.sheet.opening button.openleaf'); // a room's first visit opens on its art card: continue past it
+      if (await go.count()) { await go.click(); await settle(page); }
+    };
 
     await open();
     await save('title');
@@ -214,6 +219,22 @@ try {
     await atap('probe');
     await save('att-matrix');
     note(`${w}x${h} att matrix capsule: ${await page.evaluate(() => { const c = document.querySelector('.capsule.at'); const small = [...c.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length; return `${c.scrollHeight}/${c.clientHeight} high, ${small} text nodes under 14px`; })}`);
+    // seq-ui-fix: the probe slip (what the Clerk reads and the tray), the leaflet label, the index over an open sheet, a hall map with a seal
+    await jump('S007');
+    await page.locator('button.probe').click({ timeout: 3000 });
+    await save('probe-slip');
+    note(`${w}x${h} probe slip: ${await page.locator('.probeslip').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+    await jump('S008');
+    await page.locator('.sheet .tab.back').click(); // the pager view holds the label and the Points pill side by side
+    await settle(page);
+    note(`${w}x${h} leaflet label: ${await page.evaluate(() => { const r = document.querySelector('.sheet .leaf').getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}, text "${document.querySelector('.sheet .leaf').innerText}"`; })}`);
+    await save('leaflet-label');
+    await page.locator('.idxbtn').click({ timeout: 3000 }); // the bar stays live under the sheet
+    await save('index-over-sheet');
+    await page.evaluate(() => { const k = 'agent-book-game:v1'; localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k) ?? '{}'), v: 1, seals: { messages: 1 } })); });
+    await jump('S007');
+    await save('hall-seal');
+    note(`${w}x${h} hall map: ${await page.evaluate(() => { const m = document.querySelector('.hallmap'); const r = m.getBoundingClientRect(); return `${m.querySelectorAll('.lamp').length} lamps, ${m.querySelectorAll('.lamp.sealed').length} sealed, box ${Math.round(r.left)},${Math.round(r.top)} to ${Math.round(r.right)},${Math.round(r.bottom)}`; })}`);
 
     await jump('S011'); // the lab card stub
     await save('lab');

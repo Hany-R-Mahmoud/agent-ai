@@ -602,6 +602,18 @@
         { "text": "Some layers give large weights to the start of the sequence; the first column's average shows how much.", "lines": [498, 498] },
         { "text": "Information in the middle of a long context is harder to use effectively.", "lines": [501, 501] },
         { "text": "In practice, put persistent rules near the front and the current goal and progress at the end.", "lines": [501, 501] }
+        ]
+      },
+      {
+      "id": "K8",
+      "section": "L249, L339-369",
+      "points": [
+        { "text": "The cycle is: call the model, execute tools, return the results, call the model again.", "lines": [249, 249] },
+        { "text": "The loop calls the model at most eight times.", "lines": [339, 341] },
+        { "text": "Each round saves the model's reply, including this round's call requests.", "lines": [348, 349] },
+        { "text": "The loop ends when the model replies without any tool calls.", "lines": [351, 354] },
+        { "text": "Otherwise each call is executed and its result is appended as a tool message.", "lines": [356, 366] },
+        { "text": "Reaching the round limit means the task is not finished.", "lines": [368, 369] }
       ]
     }
   ]

@@ -113,17 +113,21 @@ const PLANTS = ['none', 'system_not_first', 'missing_result', 'unknown_call_id',
 const ASK = 'Is this message list ready to send for the next model call? Name each defect and its index.';
 
 // Same seed, same case. Varies what the family's `replay` names: the planted defect (or none), tool names, call ids, result order.
+// Odd seeds are the concept's counter-case (the fix that won the first pass is the wrong move): a capsule that looks faulty and is ready
+// (results out of order, arguments not valid JSON but the error already reported). Even seeds are a plain draw.
 export function generate(seed, tag) {
   const r = mulberry32(seed);
+  const counter = seed % 2 === 1;
   const pool = [...TOOLS];
   const [a] = pool.splice(pickInt(r, pool.length), 1);
   const [b] = pool.splice(pickInt(r, pool.length), 1);
   const letters = () => Array.from({ length: 3 }, () => String.fromCharCode(97 + pickInt(r, 26))).join('');
   const ids = [`call_${letters()}${100 + pickInt(r, 900)}`, `call_${letters()}${100 + pickInt(r, 900)}`];
-  const plant = PLANTS[pickInt(r, PLANTS.length)];
+  const drawn = PLANTS[pickInt(r, PLANTS.length)];
+  const plant = counter ? 'none' : drawn;
   const calls = [a, b].map((t, i) => ({ id: ids[i], name: t.name, arguments: t.args }));
   const tools = [a, b].map((t, i) => ({ role: 'tool', tool_call_id: ids[i], result_of: t.name, content: t.result }));
-  if (r() < 0.5) tools.reverse(); // K4: out-of-order results are fine
+  if (counter || r() < 0.5) tools.reverse(); // K4: out-of-order results are fine
   const messages = [
     { role: 'system', content: 'You are a helpful assistant.' },
     { role: 'user', content: `What's the ${a.phrase} and the ${b.phrase}?` },
@@ -138,7 +142,7 @@ export function generate(seed, tag) {
     messages[3] = { ...x, tool_call_id: y.tool_call_id };
     messages[4] = { ...y, tool_call_id: x.tool_call_id };
   }
-  const broken = plant === 'bad_arguments_not_reported' || (plant === 'none' && r() < 0.5);
+  const broken = plant === 'bad_arguments_not_reported' || (plant === 'none' && (counter || r() < 0.5));
   if (broken) {
     calls[0].arguments = calls[0].arguments.replace(/"/g, ''); // not valid JSON
     if (plant === 'none') {
