@@ -9,6 +9,9 @@ import * as layout from './families/layout.js';
 import * as injection from './families/injection.js';
 import * as delegate from './families/delegate.js';
 import * as skills from './families/skills.js';
+import * as billing from './families/billing.js';
+import * as statusBar from './families/status-bar.js';
+import * as petShop from './families/pet-shop.js';
 
 export const families = {
   messages,
@@ -21,5 +24,8 @@ export const families = {
   injection,
   delegate,
   skills,
+  billing,
+  'status-bar': statusBar,
+  'pet-shop': petShop,
 };
 export const family = (name) => families[name];
