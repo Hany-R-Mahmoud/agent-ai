@@ -103,7 +103,7 @@
 | P3 run-loop bench | 1 (81 tool calls, over cap; look partial) | worker play check; check, lint; lead en.json merge |
 
 ## Executor notes
-Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11 (lead 5 resumed after HANDOVER READY: phase 3 after W3, `64c974f`)
+Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11 (lead 6 resumed after HANDOVER READY: phase 3 after W4/W5, `0a13a0b`)
 Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Sign-in: none — no guest entry, banner, role switcher, `GUEST_MODE`, demo pack or `demo:reset` (owner decision; skipped brief items needing a database or sign-in).
