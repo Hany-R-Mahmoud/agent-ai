@@ -386,6 +386,54 @@ try {
       }
     };
     if (process.argv.includes('--only=compress')) { await compressStills(); await ctx.close(); continue; }
+
+    // S070, the compression keep bench (part b): keep-sort with items sorted, its probe, a wrong commit's ruling, the layer case (card sent, failure-path card pinned) and its probe,
+    // the fact fragment with a joined tile and its probe, then one review counter-case. `--only=compress-keep` runs just these.
+    const keepStills = async () => {
+      const tap = (key) => page.locator(`[data-cp="${key}"]`).first().click({ timeout: 3000 });
+      const solve = () => page.evaluate(async () => { const m = await import('/game/src/engine/families/compression.js'); const c = window.__abg.state().case; return { kind: m.kind(c), key: m.solve(c), c }; });
+      const lever = async () => { await page.locator('button.lever').click({ timeout: 3000 }); await settle(page); };
+      const next = async () => { await page.locator('[data-ga-action="continue"]').click({ timeout: 3000 }); await settle(page); };
+      await open();
+      await jump('S070');
+      for (const p of ['keep_stable', 'keep_stable', 'preserve', 'preserve', 'archive_with_locator']) await tap(`put-${p}`);
+      await save('ck-bench');
+      await tap('probe');
+      await save('ck-probe');
+      await tap('item-advertisement'); // picked up: the item in hand is the advertisement
+      await save('ck-hand');
+      await tap('back');
+      await lever();
+      await save('ck-ruling');
+      await next();
+      await open();
+      await jump('S070');
+      const { c: first, key } = await solve();
+      for (const i of first.items) await tap(`put-${key.actions[i]}`);
+      await lever();
+      await next();
+      await tap('pin');
+      await tap('slot-3');
+      await save('ck-layer');
+      await tap('probe');
+      await save('ck-layer-probe');
+      await tap('slot-1');
+      await tap('pin');
+      await lever();
+      await save('ck-layer-ruling');
+      await next();
+      await tap('tile-time');
+      await save('ck-fact');
+      await tap('probe');
+      await save('ck-fact-probe');
+      await open();
+      await page.evaluate(() => window.__GA__.reset(1));
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S070');
+      await save('ck-review');
+      note(`${w}x${h} compression keep review seed 1: ${await page.evaluate(() => window.__abg.state().case.id)}`);
+    };
+    if (process.argv.includes('--only=compress-keep')) { await keepStills(); await ctx.close(); continue; }
     // S016, the reasoning bench (passback): the first-pass case, the capsule in hand, a flipped copy and its probe, a wrong commit's ruling, then three review draws
     // (the odd counter-case, a reordered GLM capsule, an unsigned Claude capsule). `--only=reasoning` runs just these.
     // Workaround: the engine's generate() throws on the machine's 'review'/'retry' tags (see docs/worker-notes/bench-reasoning.md), so the served file gets one line patched here.

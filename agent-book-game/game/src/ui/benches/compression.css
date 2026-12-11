@@ -1,4 +1,5 @@
-/* Compression bench, part a (S068): the window gauge, the press handle, request tiles, jars, the ratio dial. Tokens only; classes start with cp-. Loaded after book.css. */
+/* Compression bench, part a (S068): the window gauge, the press handle, request tiles, jars, the ratio dial. Tokens only; classes start with cp-. Loaded after book.css.
+   Part b (S070, the keep bench) is at the end of this file: every rule sits under .ck (the capsule class) and its classes start with ck-. */
 .capsule.cp { display: flex; flex-direction: column; gap: 12px; padding: 12px 14px; overflow: auto; overscroll-behavior: contain; }
 .cp-row { display: flex; align-items: stretch; gap: 14px; min-width: 0; }
 .cp-row > .cp-gauge, .cp-row > .cp-dial, .cp-row > .cp-last { flex: 1; min-width: 0; }
@@ -58,7 +59,6 @@
 .cp-note { background: var(--white); border: var(--bw) solid var(--fg); border-left: 8px solid var(--amber); border-radius: var(--r-sm); padding: 4px 10px; font-size: var(--fs-sm); line-height: 1.3; }
 .cp-note p { margin: 2px 0; }
 .cp-notehead { display: block; font-size: var(--fs-xs); letter-spacing: .04em; text-transform: uppercase; }
-.cp-later { margin: 0; font: 700 var(--fs-base)/1.3 var(--font-body); }
 .cp-stop:focus-visible, .cp-step:focus-visible, .cp-tile:focus-visible, .cp-jar:focus-visible, .cp-go:focus-visible { outline: 3px solid var(--violet-deep); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -77,4 +77,81 @@
   .cp-state { min-width: 56px; }
   .cp-tile, .cp-jar { min-width: 76px; }
   .cp-big { font-size: var(--fs-md); }
+}
+
+/* ---- keep bench (part b, S070): items sorted into four bays, a layer ladder, a fact fragment with tiles ---- */
+.ck .ck-layer, .ck .ck-fact { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ck .ck-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.ck .ck-none { margin: 0; font-size: var(--fs-sm); font-weight: 700; color: var(--fg); }
+.ck .ck-chip, .ck .ck-tile { min-height: var(--tap); padding: 4px 10px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 700 var(--fs-sm)/1.2 var(--font-body); text-align: left; }
+.ck .ck-chip:hover, .ck .ck-tile:hover { background: var(--amber-tint); }
+.ck .ck-chip[aria-pressed="true"], .ck .ck-tile[aria-pressed="true"] { background: var(--amber); }
+
+/* desktop: the belt (item in hand, then the waiting ones) in a left column, the bays on the right; phone: hand, bays, then the waiting ones */
+.ck .ck-keep { display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); grid-template-areas: "hand bays" "queue bays"; grid-template-rows: auto 1fr; gap: 10px; align-items: start; }
+.ck .ck-hand { grid-area: hand; }
+.ck .ck-queue { grid-area: queue; }
+.ck .ck-bays { grid-area: bays; }
+.ck .ck-hand { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; min-height: 88px; padding: 8px 12px; background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
+.ck .ck-hand-item { font: 800 var(--fs-md)/1.15 var(--font-head); color: var(--fg); }
+.ck .ck-hand-none { font: 700 var(--fs-sm)/1.3 var(--font-body); color: var(--fg); }
+.ck .ck-back { min-width: 0; }
+.ck .ck-queue { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 6px 8px 8px; background: var(--violet-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-md); }
+
+.ck .ck-bays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ck .ck-bay { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 6px 8px 8px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
+.ck .ck-bay .cp-cap { margin: 0; }
+.ck .ck-shelf { grid-column: 1 / -1; background: var(--mint-tint); }
+.ck .ck-bay:nth-child(2) { background: var(--violet-tint); }
+.ck .ck-bay:nth-child(3) { background: var(--amber-tint); }
+.ck .ck-bay:nth-child(4) { background: var(--pink-tint); border-style: dashed; }
+.ck .ck-places { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ck .ck-shelf .ck-places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ck .ck-place { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ck .ck-put { width: 100%; min-height: var(--tap); padding: 4px 8px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-xs)/1.2 var(--font-head); text-align: center; }
+.ck .ck-put:hover:enabled { background: var(--amber-tint); }
+.ck .ck-put:disabled { box-shadow: none; border-style: dashed; }
+
+/* layer ladder: five slots, the situation card rides on the one it was sent to; the failure-path card pins to the situation */
+.ck .ck-tray { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ck .ck-card-tray { display: flex; flex-direction: column; gap: 4px; }
+.ck .ck-card { margin: 0; padding: 8px 12px; background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 700 var(--fs-base)/1.3 var(--font-body); color: var(--fg); }
+.ck .ck-pinned { margin: 0 0 0 16px; padding: 2px 10px; width: fit-content; background: var(--pink-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 800 var(--fs-xs)/1.3 var(--font-head); color: var(--fg); }
+.ck .ck-path { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: var(--tap); padding: 6px 12px; background: var(--pink-tint); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 600 var(--fs-sm)/1.3 var(--font-body); text-align: left; }
+.ck .ck-path b { font: 800 var(--fs-sm)/1.2 var(--font-head); }
+.ck .ck-path[aria-pressed="true"] { background: var(--pink); }
+.ck .ck-state { font: 800 var(--fs-xs)/1.2 var(--font-head); font-style: normal; text-transform: uppercase; letter-spacing: .04em; }
+.ck .ck-slots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ck .ck-slot { width: 100%; min-height: var(--tap); display: flex; align-items: center; gap: 10px; padding: 4px 12px; background: var(--violet-tint); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 700 var(--fs-base)/1.2 var(--font-body); text-align: left; }
+.ck .ck-slot:hover { background: var(--amber-tint); }
+.ck .ck-slot[aria-pressed="true"] { background: var(--violet-deep); color: var(--on-accent); }
+.ck .ck-n { flex: none; width: 28px; height: 28px; display: grid; place-items: center; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-full); font: 800 var(--fs-sm)/1 var(--font-head); }
+.ck .ck-onslot { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 2px 28px; }
+
+/* fact: the fragment as given, the tiles joined onto it, the tray of the rest */
+.ck .ck-frag, .ck .ck-trayfact { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 6px 8px 8px; border: var(--bw) solid var(--fg); border-radius: var(--r-md); }
+.ck .ck-frag { background: var(--amber-tint); }
+.ck .ck-trayfact { background: var(--violet-tint); }
+.ck .ck-frag .cp-cap, .ck .ck-trayfact .cp-cap { margin: 0; }
+.ck .ck-frag .ck-card { font: 800 var(--fs-md)/1.2 var(--font-head); }
+.ck .ck-joined { min-height: var(--tap); display: flex; align-items: center; padding: 4px 6px; border: var(--bw) dashed var(--fg); border-radius: var(--r-sm); background: var(--white); }
+
+.ck .ck-chip:focus-visible, .ck .ck-tile:focus-visible, .ck .ck-put:focus-visible, .ck .ck-slot:focus-visible, .ck .ck-path:focus-visible { outline: 3px solid var(--violet-deep); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ck .ck-chip, .ck .ck-tile, .ck .ck-put, .ck .ck-slot, .ck .ck-path { transition: transform var(--dur) var(--ease-bounce), box-shadow var(--dur) var(--ease-bounce), background-color var(--dur) ease; }
+  .ck .ck-chip:hover, .ck .ck-tile:hover, .ck .ck-put:enabled:hover, .ck .ck-slot:hover, .ck .ck-path:hover { transform: translate(-1px, -1px); }
+  .ck .ck-chip:active, .ck .ck-tile:active, .ck .ck-put:enabled:active, .ck .ck-slot:active, .ck .ck-path:active { transform: translate(2px, 2px); box-shadow: none; }
+}
+
+/* phone 390 x 844: the item in hand first, then the bays; the shelf's four slots in two columns, the three small bays side by side */
+@media (max-width: 600px) {
+  .ck .ck-keep { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hand" "bays" "queue"; grid-template-rows: auto; gap: 6px; }
+  .ck .ck-hand { min-height: 0; padding: 6px 10px; }
+  .ck .ck-hand-item { font-size: var(--fs-base); }
+  .ck .ck-bays { gap: 6px; }
+  .ck .ck-shelf .ck-places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ck .ck-bay { padding: 4px 5px 6px; }
+  .ck .ck-put { padding: 2px 4px; }
+  .ck .ck-chip, .ck .ck-tile { padding: 2px 8px; }
 }
