@@ -30,6 +30,15 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((ok) => server.listen(port, '127.0.0.1', ok));
 
+// review seeds for the attention stills: an odd one (counter-case mask, query first, 6+ tokens) and an even matrix of 6+ rows; the machine draws caseSeed(seed, 1)
+const attFam = await import(path.join(root, 'game/src/engine/families/attention.js'));
+const attSeeds = {};
+for (const [name, ok] of [['mask', (c) => c.query === 0 && c.tokens.length >= 6], ['matrix', (c) => attFam.kindOf(c) === 'matrix' && c.matrix.length >= 6]]) {
+  let seed = 1;
+  while (!ok(attFam.generate((((Math.imul(seed, 2654435761) + 40503) >>> 0) % 2147483646) + 1, 'review'))) seed += 1;
+  attSeeds[name] = seed;
+}
+
 const settle = async (page) => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(700); };
 const note = (m) => console.error(`note: ${m}`);
 const lines = [];
@@ -167,6 +176,44 @@ try {
       await settle(page);
       await save('loop-ruling-book');
     }
+
+    // S014, the attention bench: a wrong bead and a probe on the first-pass row, its ruling, then two review draws (a counter-case mask and a long matrix)
+    await open();
+    await jump('S014');
+    const atap = async (id, n = 1) => { for (let i = 0; i < n; i += 1) await page.locator(`[data-ga-action="${id}"]`).first().click({ timeout: 3000 }); };
+    await atap('bead:10');
+    await atap('bead:1', 2);
+    await save('att-bench');
+    await atap('cbead:10');
+    await atap('cbead:5', 2);
+    await atap('probe');
+    await save('att-probe');
+    note(`${w}x${h} att probe note: ${await page.locator('.at-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}; capsule ${await page.evaluate(() => { const c = document.querySelector('.capsule.at'); return `${c.scrollHeight}/${c.clientHeight}`; })}`);
+    await page.locator('button.lever').click({ timeout: 3000 });
+    await settle(page);
+    await save('att-ruling');
+    note(`${w}x${h} att ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+    const review = async (seed) => {
+      await open();
+      await page.evaluate((sd) => { window.__GA__.reset(sd); window.__abg.finishAll(); window.__abg.jump('S014'); }, seed);
+      await settle(page);
+    };
+    await review(attSeeds.mask);
+    await atap('pick:shutter');
+    await atap('shut:1');
+    await atap('shut:2');
+    await atap('shut:3');
+    await atap('pick:query');
+    await atap('query:3');
+    await atap('probe');
+    await save('att-counter');
+    await review(attSeeds.matrix);
+    await atap('gauge:1000', 3);
+    await atap('row:1:1', 2);
+    await atap('row:2:-1');
+    await atap('probe');
+    await save('att-matrix');
+    note(`${w}x${h} att matrix capsule: ${await page.evaluate(() => { const c = document.querySelector('.capsule.at'); const small = [...c.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length; return `${c.scrollHeight}/${c.clientHeight} high, ${small} text nodes under 14px`; })}`);
 
     await jump('S011'); // the lab card stub
     await save('lab');
