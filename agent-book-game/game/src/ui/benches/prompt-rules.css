@@ -1,6 +1,5 @@
-/* Prompt-rules bench, part a (S032 rule-scope): the rule wall in two tag frames, the action token, the tray, the what-if lane. Tokens only; classes start with pr-. */
+/* Prompt-rules bench. Part a (S032 rule-scope): the rule wall in two tag frames, the action token, the tray, the what-if lane. Tokens only; classes start with pr-. */
 .capsule.pr { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 10px 14px; overflow: auto; overscroll-behavior: contain; align-items: start; }
-.pr-soon { grid-column: 1 / -1; font-size: var(--fs-base); font-weight: 600; padding: 12px; }
 .pr-wall, .pr-mid, .pr-lane { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .pr-mid { gap: 10px; }
 .pr-cap { font: 800 var(--fs-base)/1.1 var(--font-head); color: var(--fg); }
@@ -77,3 +76,69 @@
   .pr-hint { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
   .pr-hint .putdown { margin: 0; }
 }
+
+/* Part b (S034 sop): the file parcel and its attach slot, the shelf of tools, the five-gate rail; the lane reuses the pr- controls. Classes start with sop-. */
+.capsule.pr.sop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr); }
+.sop-left, .sop-parcel, .sop-shelf, .sop-railbox { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sop-left { gap: 10px; }
+.sop-crate { display: flex; flex-direction: column; gap: 4px; padding: 10px; background: var(--violet-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
+.sop-crate.gone { border-style: dashed; box-shadow: none; }
+.sop-line { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 700; }
+.sop-line svg, .sop-tool svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sop-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sop-tool { --tc: var(--violet-deep); display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 10px 0 6px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-left: 8px solid var(--tc); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 700 var(--fs-sm)/1.1 var(--font-body); cursor: pointer; }
+.sop-tool.t-backup { --tc: var(--mint); }
+.sop-tool.t-stream { --tc: var(--pink); }
+.sop-tools .sop-tool { flex-direction: column; justify-content: center; gap: 2px; padding: 4px; border-left-width: var(--bw); border-top: 6px solid var(--tc); font-size: var(--fs-xs); text-align: center; }
+.sop-tool:hover { background: var(--amber-tint); }
+.sop-tool.held, .sop-tool.held:hover { background: var(--amber); box-shadow: 0 0 0 3px var(--violet-deep), var(--shadow-sm); }
+.sop-tool:focus-visible, .sop-step:focus-visible { outline: 3px solid var(--violet-deep); outline-offset: 2px; }
+.sop-ghost { padding: 0 4px; text-align: center; font-size: var(--fs-xs); font-family: var(--font-body); font-weight: 700; }
+.pr-slot .sop-tool { align-self: flex-start; }
+
+/* the rail: one row per gate, a dashed spine behind the numbers, the stop pin on the gate where the parcel ends */
+.sop-rail { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; position: relative; }
+.sop-rail::before { content: ""; position: absolute; left: 15px; top: 14px; bottom: 14px; border-left: var(--bw) dashed var(--fg-soft); }
+.sop-gate { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: var(--tap); position: relative; }
+.sop-n { width: 32px; height: 32px; display: grid; place-items: center; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-full); font: 800 var(--fs-sm)/1 var(--font-head); }
+.sop-gate.on .sop-n { background: var(--amber); }
+.sop-gname { font: 700 var(--fs-sm)/1.2 var(--font-body); overflow-wrap: anywhere; }
+.sop-empty { width: 8px; }
+.sop-dropg { width: auto; min-width: var(--tap); padding: 0 12px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); cursor: pointer; }
+.sop-dropg:hover { background: var(--mint); }
+
+/* the lane: exists and type share a row; the size dial has four steps; the probe slip draws the copy's walk */
+.sop-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+.sop-pair .pr-ctl { grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; }
+.sop-pair .pr-clabel { grid-column: 1 / -1; }
+.sop-pair .pr-btns { grid-column: 1; grid-row: 2; }
+.sop-pair .pr-read { grid-column: 2; grid-row: 2; text-align: left; }
+.sop-lane .pr-btns { flex-wrap: wrap; }
+.sop-lane .pr-go { margin-left: auto; }
+.sop-step { width: auto; min-width: var(--tap); padding: 0 6px; font: 800 var(--fs-sm)/1 var(--font-mono); }
+.sop-walk { display: flex; gap: 4px; padding: 3px 0 4px; }
+.sop-cell { flex: 1; min-width: 0; height: 28px; display: grid; place-items: center; background: var(--muted); color: var(--fg-soft); border: var(--bw) dashed var(--fg-soft); border-radius: var(--r-sm); font: 700 var(--fs-xs)/1 var(--font-mono); }
+.sop-cell.lit { background: var(--mint); color: var(--fg); border: var(--bw) solid var(--fg); }
+.sop-cell.stop { background: var(--amber); }
+.sop-cell svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sop-tool, .sop-dropg, .sop-step { transition: transform var(--dur) var(--ease-bounce), box-shadow var(--dur) var(--ease-bounce), background-color var(--dur) ease; }
+  .sop-tool:hover, .sop-step:hover { transform: translate(-1px, -1px); }
+  .sop-tool:active, .sop-step:active { transform: translate(2px, 2px); box-shadow: none; }
+}
+
+/* phone: the parcel and its attach slot stay pinned on top while the shelf, the rail and the lane scroll under them */
+@media (max-width: 600px) {
+  .sop-left { display: contents; }
+  .capsule.pr.sop { scroll-padding-top: 132px; }
+  .sop-parcel, .sop-shelf, .sop-railbox { flex: none; }
+  .sop-parcel { order: 1; position: sticky; top: 0; z-index: 2; background: var(--white); padding: 8px 0 4px; gap: 4px; border-bottom: var(--bw) solid var(--line-soft); }
+  .sop-parcel .pr-cap { display: none; }
+  .sop-crate { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; padding: 6px 8px; }
+  .sop-shelf { order: 2; }
+  .sop-railbox { order: 3; }
+  .sop .pr-lane { order: 4; }
+}
+.sop-parcel .pr-slot { flex-direction: row; flex-wrap: wrap; }
+.sop-parcel .pr-drop { flex: 1; }

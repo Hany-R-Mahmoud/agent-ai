@@ -1,27 +1,28 @@
 // Prompt-rules plugin, part a (S032 rule-scope, K24): the rule wall holds five rule cards in two tag frames; tap-pick the cards that apply to the
 // action token and tap-drop them in the tray. The what-if lane holds a copy of the token (frame, kind, side-effects lamp), then probe (interface: ui/benches/index.js).
-// Part b (S034 sop) adds its desk for a case with a `file` (see `isSop`); until then that kind shows a plain card and no lever.
+// Part b (S034 sop, K25) lives in prompt-rules-sop.js: a case with a `file` (see `isSop`) is handed to it.
 // Every control carries data-ga-action: pick:<card>, drop:tray, drop:wall, cancel, copy:scope:<tag>, copy:kind:<kind>, copy:side.
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { cards, check } from '../../engine/families/prompt-rules.js';
+import sop, { icon } from './prompt-rules-sop.js';
 
 const KINDS = ['read', 'modify', 'retry'];
-const NS = 'http://www.w3.org/2000/svg';
 
 const isSop = (c) => 'file' in c; // part b's kind
 const scopeName = (scope) => t(`prules.scope.${scope}`);
 
 // rule-scope build = {applies: ruleId[], copy: {scope, kind, externalSideEffects}}: the tray starts empty, the copy starts as the real token
 // (an untouched copy is refused by the engine as `same`, so a probe on it burns no lamp). `held` = {card} while a rule card is in hand.
-// sop build (part b not built yet) = {endsAt, actions}.
+// sop build = {endsAt, actions, copy} (see prompt-rules-sop.js).
 const init = (c) => (isSop(c)
-  ? { endsAt: null, actions: [] }
+  ? sop.init(c)
   : { applies: [], copy: { scope: c.action.scope, kind: c.action.kind, externalSideEffects: Boolean(c.action.externalSideEffects) } });
-const engineBuild = ({ build }) => ('copy' in build ? { applies: [...build.applies], copy: { ...build.copy } } : { endsAt: build.endsAt, actions: [...build.actions] });
+const engineBuild = ({ build }) => ('applies' in build ? { applies: [...build.applies], copy: { ...build.copy } } : sop.engineBuild({ build }));
 
-function legal({ case: c, held }) {
-  if (isSop(c)) return [];
+function legal(ctx) {
+  const { case: c, held } = ctx;
+  if (isSop(c)) return sop.legal(ctx);
   const out = cards(c).filter((k) => k.id !== held?.card).map((k) => ({ id: `pick:${k.id}` }));
   if (held) out.push({ id: 'drop:tray' }, { id: 'drop:wall' }, { id: 'cancel' });
   out.push(...Object.keys(c.prompt).map((x) => ({ id: `copy:scope:${x}` })), ...KINDS.map((x) => ({ id: `copy:kind:${x}` })), { id: 'copy:side' });
@@ -29,6 +30,7 @@ function legal({ case: c, held }) {
 }
 
 function act(ctx, id) {
+  if (isSop(ctx.case)) return sop.act(ctx, id);
   const [kind, a, b] = id.split(':');
   const { build } = ctx;
   if (kind === 'pick') ctx.held = { card: a };
@@ -52,11 +54,12 @@ function act(ctx, id) {
 
 // K24 tags of a commit, and of a drop as the tray would sit after it. Lane edits carry none (the what-if gives no tag).
 function tags(ctx, id) {
+  if (isSop(ctx.case)) return sop.tags(ctx, id);
   const kind = id.split(':')[0];
   if (kind === 'send') return ctx.fam.actionTags(ctx.case, engineBuild(ctx));
-  if (kind !== 'drop' || isSop(ctx.case)) return [];
+  if (kind !== 'drop') return [];
   const next = structuredClone(ctx.build);
-  act({ build: next, held: ctx.held }, id);
+  act({ case: ctx.case, build: next, held: ctx.held }, id);
   return ctx.fam.actionTags(ctx.case, engineBuild({ build: next }));
 }
 
@@ -65,8 +68,8 @@ const probeLines = (k) => (k.refused ? [t(`prules.refused.${k.refused}`)] : [t('
 
 // Ruling (`left` is an array): the tray's extra and missing cards, each named with K24; probe slip (`left` null): the lines above.
 export function effects({ case: c, build }, consequence, left = null) {
+  if (isSop(c)) return sop.effects({ case: c, build }, consequence, left);
   if (left === null) return consequence ? probeLines(consequence) : [];
-  if (isSop(c)) return [];
   const { ok, answer, extra, missing } = check(c, engineBuild({ build }));
   if (ok) return [t(answer.applies.length ? 'prules.right' : 'prules.rightNone', { ids: answer.applies.join(', ') })];
   const frameOf = (id) => cards(c).find((k) => k.id === id).scope;
@@ -88,13 +91,6 @@ export default {
   after: (root, game) => after(root, game),
 };
 
-const icon = (markup) => {
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML = markup;
-  return svg;
-};
 const ICONS = {
   file_operation: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
   network_request: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
@@ -109,7 +105,7 @@ function desk(game) {
   const c = s.case;
   const b = s.build;
   const held = s.held;
-  if (isSop(c)) return h('section.desk', { 'aria-label': t('bench.customer') }, h('div.capsule.pr.soon', null, h('p.pr-soon', null, t('prules.soon'))));
+  if (isSop(c)) return sop.desk(game);
 
   const canProbe = game.legal().some((a) => a.id === 'probe');
   const all = cards(c);
