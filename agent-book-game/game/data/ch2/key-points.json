@@ -1280,7 +1280,7 @@
      ]
     },
     {
-     "text": "Figure 2-12: the model issues a Skill call, receives the tool response, then reads the appended Skill body.",
+     "text": "Figure 2-12 shows one arrangement: the model triggers a Skill, receives the tool response, then reads the appended Skill body.",
      "lines": [
       842,
       844
@@ -1516,7 +1516,7 @@
      ]
     },
     {
-     "text": "Appending leaves earlier tokens unchanged, so prefix reuse holds; handling the old status trades context use against cache cost.",
+     "text": "Appending leaves earlier tokens unchanged, so prefix reuse stays possible; handling the old status trades context use against cache cost.",
      "lines": [
       959,
       959
@@ -1534,7 +1534,7 @@
      "text": "The Harness updates the status by replacing it each round or by appending a new one persistently.",
      "lines": [
       963,
-      963
+      967
      ]
     },
     {
@@ -1809,7 +1809,7 @@
      ]
     },
     {
-     "text": "Whole-session compression, when cleanup falls short, writes goal, constraints, facts, decisions, and next steps into a handoff summary.",
+     "text": "Whole-session compression, when cleanup falls short, writes goal, constraints, confirmed facts, key decisions, and next steps into a handoff summary.",
      "lines": [
       1078,
       1078
