@@ -24,6 +24,7 @@
 - 2026-12-11: GATE 2 verdict, owner's words: "Approve style". Recorded with `ga checkpoint … --verdict approve` (`production/checkpoints.json`); review server stopped. P2: `entry` removed (R1); `ga init --adopt` room-management + ink-and-paper; lint clean; commit `d22b5a0`. Workers greybox and knowledge started (lead context 182k at the P1/P2 boundary).
 - 2026-12-11: knowledge worker: `mechanic`, `verification`, `actionTags` (`K<n>:follow`/`K<n>:violate`) on K1–K47; lint clean; only change to existing lines is 11 trailing commas. For Spec 5: K37 (`todo-valid`/`todo-invalid`) has no TODO-status move on the call-count bench (assumed a status stamp in review draws; else read-only on S059); K45 `layer-*` cases ask one of five mechanisms but compress-keep has four bins plus a join tray: the Spec 5 worker settles the move. Notes `docs/worker-notes/knowledge.md`.
 - 2026-12-11: greybox worker: title → S001 leaflet (2 pages, Figure 2-1, stamp) → greybox jump to S007 (S002–S006 dim on the rail) → messages bench, 3 lamps, cold mark → K7 ruling with book line 267 → generated retry (`Example data`) → first-pass cases 2 and 3 → "Capsules accepted", S006 glows; about 2–2.5 min. `?hook=1` → `window.__abg`. Bakery sample, `zh-CN.json` and the three pack sprites removed; pack font kept. Lead accepted the worker's messages check model as PLAN I-17. `ga shots` hung (see Next); shots taken with Playwright into `qa/shots/greybox/` (git-ignored). Commit `9de8144`. OWNER GATE 3 (first two minutes) opened: `npx ga checkpoint agent-book-game greybox`, log `.logs/gate-greybox.log`.
+- 2026-12-11: lead 2 resumed from `a31c082` (GATE 3 revision). Fonts worker: Outfit 700/800 and Plus Jakarta Sans 400/500/600/700, `@fontsource/*` 5.3.1, latin woff2 75 KB + OFL in `game/fonts/` (`9680757`). PLAN §1, §3, §4 (Key points first, Look), I-18 updated for O-1 to O-3. kp-content: key points for S001–S010 units and K2, K4–K7 in `content/ch2-key-points.json`, checker `tools/check-key-points.mjs` 0 problems (`4587459`). shots-fix: `ga shots` hang = the harness's in-page search calls `snapshot/restore/step` tens of thousands of times and the game redrew on each; fix `withoutNotifications` in `game.js` + `ga-adapter.js` (copy run: exit 0 in 9.9 s, 4 images); dead `agents/` and `ga-kernel.js` removed (loaded only with `env`/`baselines`, not declared); check 18 files 0 failed, lint clean (`8c1ec30`). Workers restyle and kp-review started.
 
 ## Rounds
 | Step | Worker rounds | Review rounds |
@@ -35,6 +36,9 @@
 | P1 style mock-up | 1 | lead looked at both target stills |
 | P2 knowledge | 1 | lead diff check (11 commas only), lint |
 | P2 greybox | 1 | lead looked at 2 shots; check.mjs 18 files 0 failed; lint clean; messages solve 0 of 10 mismatches |
+| G3 rev fonts | 1 | lead read report; sizes and licences in notes |
+| G3 rev key points | 1 author | 1 independent review (kp-review) |
+| G3 rev shots fix | 1 (+ lead 4-line patch) | check, lint |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11 (lead 2 resumed after HANDOVER READY: phase 2, `a31c082`)

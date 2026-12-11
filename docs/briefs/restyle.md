@@ -18,7 +18,7 @@ Read first:
 3. `BF/docs/PLAN.md` section 4, bullets "Look", "Key points first", "Pager", "Accessibility", "Images" (find them with Grep).
 4. `BF/docs/concept.md` lines 116–135 and 170–199 (setting, first two minutes, phone and desktop, image slots).
 5. `game/style.css`, `game/art/slots.css`, `game/index.html`, and the UI files you own.
-6. Shots: `BF/docs/worker-notes/shots-fix.md` says how `npx ga shots agent-book-game` works now.
+6. Shots: `BF/docs/worker-notes/shots-fix.md` says how `npx ga shots agent-book-game` works. The fix (`withoutNotifications` in `game.js` and `ga-adapter.js`) is now in the real package (commit `8c1ec30`), tested so far only on a copy (about 10 s, images `qa/shots/path-*.png`). Before restyling, run it once with a time limit (`timeout 180 npx ga shots agent-book-game`, log `BF/.logs/restyle-shots0.log`) and confirm it finishes; if it doesn't, stop and report.
 
 The look:
 - Cream `#FFFDF5` page, slate `#1E293B` text and 2px borders, violet `#8B5CF6`, pink `#F472B6`, amber `#FBBF24`, mint `#34D399`; hard offset shadows; the radii, patterns and bouncy motion the system describes. Outfit for headings, Plus Jakarta Sans for body, via `game/fonts/fonts.css`. Mono stays a system stack.

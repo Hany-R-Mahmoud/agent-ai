@@ -49,7 +49,7 @@
         { "text": "user holds the task, follow-up questions, and additional requirements.", "lines": [50, 50] },
         { "text": "assistant holds model replies, including text and tool call requests, which the model can read back in the next round.", "lines": [51, 51] },
         { "text": "tool holds tool execution results, which the Harness writes as a tool message linked to its call through tool_call_id.", "lines": [52, 52] },
-        { "text": "Tool definitions go in the top-level tools field; the Harness and runtime decide whether a call can be carried out.", "lines": [54, 56] }
+        { "text": "Tool definitions go in the top-level tools field; the Harness and runtime environment decide whether a call can actually run.", "lines": [54, 56] }
       ]
     },
     {
@@ -75,7 +75,7 @@
         { "text": "The model decides what to call and which arguments to pass; the Harness handles validation and scheduling.", "lines": [191, 191] },
         { "text": "Matching IDs let the Harness pair each result with its request, even if the weather returns before the time.", "lines": [233, 233] },
         { "text": "Calling the model, executing tools, returning results, and calling again is the API implementation of Chapter 1's run loop.", "lines": [249, 249] },
-        { "text": "With the Responses API, each result returns as a function_call_output item under the matching call_id.", "lines": [255, 261] }
+        { "text": "With the Responses API, each result returns as a function_call_output item under the matching call_id.", "lines": [253, 258] }
       ]
     },
     {
@@ -101,7 +101,7 @@
         { "text": "How much earlier computation the next call can reuse depends on the length of the shared prefix.", "lines": [411, 411] },
         { "text": "System instruction and tool definitions, which rarely change, go first; only the current state is appended after the history.", "lines": [413, 413] },
         { "text": "When the history grows too long, the Harness compresses older messages first and then assembles the request.", "lines": [413, 413] },
-        { "text": "Compression keeps decisions, constraints, failures, and citations, and preserves the links between call requests and tool results.", "lines": [432, 432] }
+        { "text": "Compression keeps needed information such as decisions, constraints, failures, and citations, and preserves links between call requests and tool results.", "lines": [432, 432] }
       ]
     }
   ],
