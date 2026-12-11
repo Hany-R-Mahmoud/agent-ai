@@ -1,10 +1,11 @@
 // Prefix-cache plugin, strip kind (S020; S040 draws the same strip desk): read the last capsule's strip and the new one, put the scissors on
 // the block edge where reuse ends, pull the lever. The test lane holds a copy of the new strip: edit, swap, drop or add a block, then probe
-// (interface: ui/benches/index.js). The kv-work kind (S019) is part b's: until it merges the desk shows a short "still being built" card.
+// (interface: ui/benches/index.js). The kv-work kind (S019, cases with `positions`) is prefix-cache-kv.js; the default export dispatches on it.
 // Every control carries data-ga-action (tap a block edge to cut there; tap-pick a lane tool, then tap a block of the copy).
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { check, boundaries, ruleOf } from '../../engine/families/prefix-cache.js';
+import kv from './prefix-cache-kv.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const TOOLS = ['edit', 'swap', 'drop', 'add'];
@@ -16,14 +17,13 @@ const tokens = (n) => n.toLocaleString('en-US');
 const sumOf = (blocks) => blocks.reduce((s, b) => s + b.tokens, 0);
 
 // build = {seam, copy}: `seam` = token offset of the scissors (null until placed: 0 is a real answer), `copy` = the test lane's strip.
-// `held` = {tool} while a lane tool is in hand. The kv-work kind has no moves yet (part b).
-const init = (c) => ({ seam: null, copy: isKv(c) ? null : structuredClone(c.next) });
-const engineBuild = ({ build }) => (build.copy ? { ...(build.seam !== null && { seam: build.seam }), copy: build.copy } : {}); // copy always travels: an untouched one is refused, no lamp
+// `held` = {tool} while a lane tool is in hand.
+const init = (c) => ({ seam: null, copy: structuredClone(c.next) });
+const engineBuild = ({ build }) => ({ ...(build.seam !== null && { seam: build.seam }), copy: build.copy }); // copy always travels: an untouched one is refused, no lamp
 
 const usable = (tool, i, copy) => ({ edit: i < copy.length, swap: i < copy.length - 1, drop: copy.length > 1 && i < copy.length, add: copy.length < MAX_COPY })[tool];
 
 function legal({ case: c, build, held }) {
-  if (isKv(c)) return [];
   const out = boundaries(c).map((_, i) => ({ id: `seam:${i}` }));
   out.push(...TOOLS.filter((x) => x !== held?.tool).map((x) => ({ id: `pick:${x}` })));
   if (held) {
@@ -45,7 +45,6 @@ const fresh = (copy) => {
 function act(ctx, id) {
   const [kind, a] = id.split(':');
   const { build, case: c } = ctx;
-  if (isKv(c)) return false;
   const i = Number(a);
   const { copy } = build;
   if (kind === 'seam') {
@@ -69,7 +68,6 @@ function act(ctx, id) {
 // K12 to K15 tags of a commit, and of the scissors as they would sit. Lane edits carry none (the what-if gives no tag).
 function tags(ctx, id) {
   const kind = id.split(':')[0];
-  if (isKv(ctx.case)) return [];
   if (kind === 'send') return ctx.fam.actionTags(ctx.case, engineBuild(ctx));
   if (kind !== 'seam') return [];
   const next = structuredClone(ctx.build);
@@ -81,7 +79,7 @@ const FIELDS = ['firstChangeAtToken', 'reusedTokens', 'recomputedTokens'];
 
 // Ruling (`left` is an array): each number right or wrong against the key, with the rule behind the case. The desk draws its own probe slip.
 export function effects({ case: c, build }, consequence, left = null) {
-  if (left === null || isKv(c)) return [];
+  if (left === null) return [];
   const { fields, answer, placed } = check(c, engineBuild({ build }));
   const rule = ruleOf(c);
   return FIELDS.map((f) => {
@@ -90,16 +88,19 @@ export function effects({ case: c, build }, consequence, left = null) {
   });
 }
 
+const strip = { init, legal, act, tags, engineBuild, desk: (game) => desk(game), effects, after: (root, game) => after(root, game) };
+const by = (c) => (isKv(c) ? kv : strip);
+
 export default {
-  init,
-  legal,
-  act,
-  tags,
-  engineBuild,
-  desk: (game) => desk(game),
-  maxProbes: 1, // one what-if per case (concept): a copy of the new strip, never the real one
-  effects,
-  after: (root, game) => after(root, game),
+  init: (c) => by(c).init(c),
+  legal: (ctx) => by(ctx.case).legal(ctx),
+  act: (ctx, id) => by(ctx.case).act(ctx, id),
+  tags: (ctx, id) => by(ctx.case).tags(ctx, id),
+  engineBuild: (ctx) => ('withCache' in ctx.build ? kv : strip).engineBuild(ctx),
+  desk: (game) => by(game.state.case).desk(game),
+  maxProbes: 1, // one what-if per case (concept): a copy of the new strip or a position count, never the real one
+  effects: (ctx, consequence, left) => by(ctx.case).effects(ctx, consequence, left),
+  after: (root, game) => game.state.case && by(game.state.case).after(root, game),
 };
 
 const icon = (markup) => {
@@ -148,10 +149,7 @@ function desk(game) {
   const c = s.case;
   const b = s.build;
   const held = s.held;
-  if (isKv(c)) {
-    return h('section.desk', { 'aria-label': t('bench.customer') }, h('div.capsule.pc', null, h('p.pc-later', null, t('pcache.later'))));
-  }
-  const k = s.probe?.consequence ?? null; // the copy's own numbers, when the probe has run
+  const k =s.probe?.consequence ?? null; // the copy's own numbers, when the probe has run
   const canProbe = game.legal().some((a) => a.id === 'probe');
   const marks = boundaries(c);
   const placed = b.seam === null ? null : check(c, { seam: b.seam }).placed;

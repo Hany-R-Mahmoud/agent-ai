@@ -168,6 +168,38 @@ try {
       note(`${w}x${h} prefix review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return `${c.id} ${c.previous.length}/${c.next.length} blocks`; })}`);
     };
     if (process.argv.includes('--only=prefix')) { await prefixStills(); await ctx.close(); continue; }
+
+    // S019, the kv-work kind of the prefix-cache bench: a counter set, a test length probed, a wrong commit, a review draw; then S040's strip desk.
+    // `--only=kv` runs just these.
+    const kvStills = async () => {
+      await open();
+      await jump('S019');
+      const tapK = async (key, n = 1) => { for (let i = 0; i < n; i += 1) await page.locator(`[data-kv="${key}"]`).click({ timeout: 3000 }); };
+      await tapK('withoutCache-up-1', 2);
+      await tapK('copy-up-1', 3);
+      await tapK('probe');
+      await save('kv-probe');
+      note(`${w}x${h} kv probe note: ${await page.locator('.pc-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      note(`${w}x${h} kv bench: ${await page.evaluate(() => {
+        const cap = document.querySelector('.capsule.kv');
+        const small = [...document.querySelectorAll('.capsule.kv *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length;
+        return `capsule ${cap.scrollHeight}/${cap.clientHeight} high, ${small} text nodes under 14px`;
+      })}`);
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('kv-ruling');
+      note(`${w}x${h} kv ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      await open(); // a review draw (the first replay seed is odd): the counter-case, a large N where N squared tempts
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S019');
+      await save('kv-review');
+      note(`${w}x${h} kv review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return `${c.id} N=${c.positions}`; })}`);
+      await open();
+      await jump('S040');
+      await save('tool-bench');
+      note(`${w}x${h} tool-loading case: ${await page.evaluate(() => window.__abg.state().case.id)}`);
+    };
+    if (process.argv.includes('--only=kv')) { await kvStills(); await ctx.close(); continue; }
     // S073, the delegate bench: a parcel in hand and at the annex door, a probe, the ruling, the brief case (a wrong slip added), then a review draw.
     // `--only=delegate` runs just these.
     const delegateStills = async () => {
@@ -610,6 +642,7 @@ try {
 
     await shareStills();
     await prefixStills();
+    await kvStills();
     await thinkStills();
     await open(); // S065, the pet-shop bench: cage 37 first-pass case, the shelf magnifier on a phone, the runner sent to the wall and probed, a wrong commit, then a review draw
     await jump('S065');
