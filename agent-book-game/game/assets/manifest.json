@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "assets: files under game/assets/ (the only folder checkManifest walks), paths relative to it. reuse: the Outfit and Plus Jakarta Sans fonts, paths relative to game/. outside: shipped files that live in game/art/ and game/fonts/temml/, paths relative to game/; same entry shape as assets, kept apart so the harness check does not look for them under game/assets/.",
+  "note": "assets: files under game/assets/ (the only folder checkManifest walks), paths relative to it. reuse: the Outfit, Plus Jakarta Sans and Temml fonts, paths relative to game/. outside: shipped files that live in game/art/, paths relative to game/; same entry shape as assets, kept apart so the harness check does not look for them under game/assets/.",
   "assets": [
     {
       "path": "book/fig2-1.svg",
@@ -273,6 +273,17 @@
         "url": "https://www.npmjs.com/package/@fontsource/plus-jakarta-sans",
         "license": "OFL-1.1"
       }
+    },
+    {
+      "path": "fonts/temml/Temml.woff2",
+      "licenseFile": "fonts/temml/LICENSE",
+      "version": "0.14.1",
+      "source": {
+        "kind": "reuse",
+        "author": "Temml (Ron Kok)",
+        "url": "https://www.npmjs.com/package/temml",
+        "license": "MIT"
+      }
     }
   ],
   "outside": [
@@ -514,19 +525,6 @@
         "holder": "Project owner",
         "scope": "private",
         "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
-      }
-    },
-    {
-      "path": "fonts/temml/Temml.woff2",
-      "kind": "font",
-      "use": "math glyphs, fonts/temml/Temml-Local.css",
-      "source": {
-        "kind": "reuse",
-        "author": "Temml (Ron Kok)",
-        "url": "https://www.npmjs.com/package/temml",
-        "version": "0.14.1",
-        "license": "MIT",
-        "note": "the licence text is not shipped in game/; copy the package LICENSE next to the font"
       }
     }
   ]
