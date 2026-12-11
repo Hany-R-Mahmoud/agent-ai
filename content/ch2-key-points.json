@@ -788,6 +788,29 @@
         ]
       },
       {
+      "id": "K16",
+      "section": "L548-558",
+      "points": [
+        { "text": "A request first runs prefill over the input, then decodes one token at a time.", "lines": [548, 548] },
+        { "text": "During decoding, the KV cache stores the keys and values of existing positions.", "lines": [548, 548] },
+        { "text": "With the cache, each generation step computes states only for the newly input token.", "lines": [556, 556] },
+        { "text": "Without any KV cache, each new token means reprocessing every earlier position.", "lines": [558, 558] },
+        { "text": "Counting only regenerated positions, the work without a cache grows like 1+2+...+N.", "lines": [558, 558] },
+        { "text": "A new position must still read all visible keys and values, so long contexts still cost memory and bandwidth.", "lines": [558, 558] }
+        ]
+      },
+      {
+      "id": "K28",
+      "section": "L734-738",
+      "points": [
+        { "text": "With many tools, full definitions take up much context and blur the difference between similar tools.", "lines": [734, 734] },
+        { "text": "On-demand loading shows a catalog first, then loads the full schema of the relevant tools when needed.", "lines": [734, 734] },
+        { "text": "Definitions appended within a session leave existing content in place, so the earlier prefix stays reusable.", "lines": [738, 738] },
+        { "text": "Under causal attention, each token depends only on itself and earlier content, so additions at the end preserve the prefix.", "lines": [738, 738] },
+        { "text": "New tools added to the tools set at the start force the history after them to be recomputed, though untouched.", "lines": [738, 738] }
+        ]
+      },
+      {
       "id": "K47",
       "section": "L1097-1101",
       "points": [

@@ -1,7 +1,25 @@
 /* Prefix-cache bench (S020): the last capsule's strip, the new strip with cut slots on its block edges, a dashed test lane. Tokens only; classes start with pc-. Loaded after cache-share.css. */
-.capsule.pc { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; overflow: auto; overscroll-behavior: contain; }
+.capsule.pc, .capsule.kv { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; overflow: auto; overscroll-behavior: contain; }
 .pc-story { margin: 0; font-size: var(--fs-sm); font-weight: 700; line-height: 1.3; color: var(--fg); }
-.pc-later { margin: auto; font: 800 var(--fs-base)/1.3 var(--font-head); color: var(--fg); text-align: center; }
+
+/* kv-work kind (S019, prefix-cache-kv.js): the length, two counters and the test lane's length as digit dials (a + and a - on each place) */
+.kv-n { display: flex; align-items: baseline; gap: 8px; margin: 0; font: 800 var(--fs-sm)/1.2 var(--font-head); color: var(--fg); }
+.kv-n b { font: 800 var(--fs-lg)/1 var(--font-mono); }
+.kv-stack { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; }
+.kv-dial { display: flex; flex-direction: column; gap: 2px; align-self: flex-start; max-width: 100%; background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 2px 8px 6px; }
+.kv-dlabel { font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
+.kv-wheels { display: flex; gap: 4px; }
+.kv-wheel { display: flex; flex-direction: column; gap: 3px; }
+.kv-step { width: var(--tap); height: var(--tap); background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-lg)/1 var(--font-head); }
+.kv-step:hover { background: var(--amber-tint); }
+.kv-digit { height: 36px; display: grid; place-items: center; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 800 var(--fs-lg)/1 var(--font-mono); color: var(--fg); }
+.kv-digit.lead { color: var(--fg-soft); }
+.kv-run { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .kv-step { transition: transform var(--dur) var(--ease-bounce), box-shadow var(--dur) var(--ease-bounce), background-color var(--dur) ease; }
+  .kv-step:hover { transform: translate(-1px, -1px); }
+  .kv-step:active { transform: translate(2px, 2px); box-shadow: none; }
+}
 .pc-lanes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; min-width: 0; }
 .pc-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .pc-real { display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow-x: auto; padding-bottom: 2px; }
