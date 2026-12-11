@@ -63,18 +63,18 @@ export function messagesDesk(game) {
       h('span.lbl', null, t('bench.send'))));
 }
 
-const path = (svg, d, ink, w) => {
+const path = (svg, d, cls, w) => {
   const p = document.createElementNS(NS, 'path');
   p.setAttribute('d', d);
   p.setAttribute('fill', 'none');
-  p.setAttribute('stroke', ink);
+  p.setAttribute('class', cls);
   p.setAttribute('stroke-width', w);
   p.setAttribute('stroke-linecap', 'round');
   svg.append(p);
 };
-const dot = (svg, x, y, r, fill) => {
+const dot = (svg, x, y, r) => {
   const d = document.createElementNS(NS, 'circle');
-  Object.entries({ cx: x, cy: y, r, fill, stroke: '#2e3532', 'stroke-width': 1.5 }).forEach(([k, v]) => d.setAttribute(k, v));
+  Object.entries({ cx: x, cy: y, r, class: 'rb-dot' }).forEach(([k, v]) => d.setAttribute(k, v));
   svg.append(d);
 };
 
@@ -103,15 +103,15 @@ export function drawRibbons(desk, game) {
     if (hook) {
       const [x2, y2] = mid(hook);
       const d = phone ? `M${x1} ${y1} C${x1 + 40} ${y1},${x2 + 40} ${y2},${x2} ${y2}` : `M${x1} ${y1} C${x1} ${y1 + 50 + Math.abs(x1 - x2) * 0.1},${x2} ${y2 + 50 + Math.abs(x1 - x2) * 0.1},${x2} ${y2}`;
-      path(svg, d, '#2e3532', 8);
-      path(svg, d, '#9e3b2b', 5);
-      dot(svg, x2, y2, 5, '#e8c273');
+      path(svg, d, 'rb-edge', 8);
+      path(svg, d, 'rb-fill', 5);
+      dot(svg, x2, y2, 6);
     } else {
       const d = phone ? `M${x1} ${y1} C${x1 + 14} ${y1},${x1 + 20} ${y1 + 6},${x1 + 22} ${y1 + 14}` : `M${x1} ${y1} C${x1} ${y1 + 12},${x1 + 6} ${y1 + 18},${x1 + 6} ${y1 + 26}`;
-      path(svg, d, '#2e3532', 8);
-      path(svg, d, '#9e3b2b', 5);
+      path(svg, d, 'rb-edge', 8);
+      path(svg, d, 'rb-fill', 5);
     }
-    dot(svg, x1, y1, 5, '#e8c273');
+    dot(svg, x1, y1, 6);
   }
   cap.append(svg);
 }

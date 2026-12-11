@@ -1,0 +1,98 @@
+/* The Clerk's Hatch: design tokens (Playful Geometric on cream). Every colour, type size, border, radius, shadow and motion value lives here; style.css and art/slots.css only use var(--...). */
+:root {
+  /* colour: base */
+  --bg: #FFFDF5;
+  --white: #FFFFFF;
+  --fg: #1E293B;
+  --fg-soft: #475569;
+  --muted: #F1F5F9;
+  --line-soft: #E2E8F0;
+  --dim: #1E293B99;
+  --slot: #A8A8A8;
+
+  /* colour: the four confetti hues, plus a darker violet for text-bearing fills (white on it is 5.7:1; white on --violet is 4.2:1) */
+  --violet: #8B5CF6;
+  --violet-deep: #7C3AED;
+  --pink: #F472B6;
+  --amber: #FBBF24;
+  --mint: #34D399;
+  --on-accent: #FFFFFF;
+
+  /* colour: light tints for fills that carry slate text, and dot colours for patterns */
+  --violet-tint: #EDE9FE;
+  --pink-tint: #FCE7F3;
+  --amber-tint: #FEF3C7;
+  --mint-tint: #D1FAE5;
+  --dot-violet: #C4B5FD;
+  --dot-slate: #CBD5E1;
+
+  /* message roles: system, user, assistant, tool (each also carries its role word) */
+  --role-sys: var(--mint);   --role-sys-tint: var(--mint-tint);   --role-sys-on: var(--fg);
+  --role-usr: var(--amber);  --role-usr-tint: var(--amber-tint);  --role-usr-on: var(--fg);
+  --role-ast: var(--violet-deep); --role-ast-tint: var(--violet-tint); --role-ast-on: var(--on-accent);
+  --role-tol: var(--pink);   --role-tol-tint: var(--pink-tint);   --role-tol-on: var(--fg);
+
+  /* type */
+  --font-head: "Outfit", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: 14px;
+  --fs-sm: 15px;
+  --fs-base: 17px;
+  --fs-read: 18px;
+  --fs-md: 21px;
+  --fs-lg: 26px;
+  --fs-xl: 33px;
+  --fs-2xl: 42px;
+  --fs-3xl: 52px;
+  --fs-4xl: 64px;
+
+  /* size */
+  --tap: 44px;
+  --bar-h: 44px;
+  --rail-h: 62px;
+  --hatch-h: 340px;
+  --sheet-w: 720px;
+  --bw: 2px;
+
+  /* radius */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-full: 9999px;
+  --r-leaf: 16px 16px 16px 0;
+
+  /* hard offset shadows: no blur */
+  --shadow-sm: 2px 2px 0 0 var(--fg);
+  --shadow-pop: 4px 4px 0 0 var(--fg);
+  --shadow-hover: 6px 6px 0 0 var(--fg);
+  --shadow-press: 2px 2px 0 0 var(--fg);
+  --shadow-card: 8px 8px 0 0 var(--line-soft);
+  --shadow-pink: 8px 8px 0 0 var(--pink);
+  --shadow-violet: 8px 8px 0 0 var(--violet);
+  --shadow-focus: 4px 4px 0 0 var(--violet-deep);
+
+  /* patterns (decoration only) */
+  --dots-size: 22px 22px;
+  --dots: radial-gradient(circle, var(--dot-slate) 1.5px, transparent 1.6px);
+  --dots-violet: radial-gradient(circle, var(--dot-violet) 1.5px, transparent 1.6px);
+  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23F472B6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --squiggle-size: 24px 8px;
+
+  /* motion (used only under prefers-reduced-motion: no-preference) */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur: 300ms;
+  --dur-slow: 450ms;
+}
+
+/* phone: smaller pop shadows */
+@media (max-width: 600px) {
+  :root {
+    --shadow-pop: 3px 3px 0 0 var(--fg);
+    --shadow-hover: 4px 4px 0 0 var(--fg);
+    --shadow-card: 4px 4px 0 0 var(--line-soft);
+    --shadow-pink: 4px 4px 0 0 var(--pink);
+    --shadow-violet: 4px 4px 0 0 var(--violet);
+    --hatch-h: 294px;
+  }
+}

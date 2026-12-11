@@ -30,19 +30,17 @@
   },
   "look": {
     "dimension": "2.5d",
-    "style": "ink-wash",
-    "stylisation": "Flat paper slips, brass fittings and lamplight on fibrous paper.",
+    "style": "paper-cut",
+    "stylisation": "Playful Geometric: flat sticker-like cut-outs on a cream page, slate outlines, hard offset shadows, violet, pink, amber and mint accents, circles and dot grids.",
     "palette": [
-      "#e3d0a6",
-      "#f5e6c5",
-      "#2e3532",
-      "#9e3b2b",
-      "#ffffff",
-      "#9e3b2b",
-      "#50654c",
-      "#798d7a",
-      "#353d35",
-      "#d9c296"
+      "#FFFDF5",
+      "#1E293B",
+      "#8B5CF6",
+      "#7C3AED",
+      "#F472B6",
+      "#FBBF24",
+      "#34D399",
+      "#FFFFFF"
     ],
     "camera": "A lamplit hatch and a long desk seen from the Dispatcher's chair, slips laid flat in the capsule.",
     "conceit": "The Night Exchange"
@@ -99,8 +97,5 @@
         "New capsule"
       ]
     }
-  },
-  "style": {
-    "pack": "ink-and-paper"
   }
 }
