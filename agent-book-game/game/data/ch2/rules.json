@@ -1,0 +1,605 @@
+{
+ "K1": {
+  "id": "K1",
+  "statement": "The context at step t is the interaction history up to now (observations and actions), and the next action depends on it. Context quality decides whether a model can bring its ability to the task.",
+  "section": "L17, L29-35",
+  "lines": [
+   [
+    17,
+    17
+   ],
+   [
+    29,
+    35
+   ]
+  ]
+ },
+ "K2": {
+  "id": "K2",
+  "statement": "A request's message list uses four roles in this chapter: system (developer instructions, at the front), user, assistant (text and tool call requests) and tool (results linked by tool_call_id). Tool definitions go in the top-level tools field.",
+  "section": "L47-54",
+  "lines": [
+   [
+    47,
+    54
+   ]
+  ]
+ },
+ "K3": {
+  "id": "K3",
+  "statement": "With a stateless interface the Harness supplies all the context each call needs; continuing a conversation means sending the relevant history again.",
+  "section": "L97",
+  "lines": [
+   [
+    97,
+    97
+   ]
+  ]
+ },
+ "K4": {
+  "id": "K4",
+  "statement": "Each tool message carries the id of the call it answers. Results are matched to requests by that id, not by arrival order, so results may come back in any order.",
+  "section": "L52, L191, L233",
+  "lines": [
+   [
+    52,
+    52
+   ],
+   [
+    191,
+    191
+   ],
+   [
+    233,
+    233
+   ]
+  ]
+ },
+ "K5": {
+  "id": "K5",
+  "statement": "Every call in the latest assistant message gets its tool result before the next model call; a tool message whose id matches no open call is a defect.",
+  "section": "L195, L357-367, L372",
+  "lines": [
+   [
+    195,
+    195
+   ],
+   [
+    357,
+    367
+   ],
+   [
+    372,
+    372
+   ]
+  ]
+ },
+ "K6": {
+  "id": "K6",
+  "statement": "Call arguments arrive as a JSON-encoded string. The executor parses and validates them first; arguments that are not valid JSON produce an error result instead of running the tool.",
+  "section": "L191, L358-361",
+  "lines": [
+   [
+    191,
+    191
+   ],
+   [
+    358,
+    361
+   ]
+  ]
+ },
+ "K7": {
+  "id": "K7",
+  "statement": "Swapping call ids makes the model read the wrong result: the 'get time' query would appear to return 13.2 degrees Celsius.",
+  "section": "L267",
+  "lines": [
+   [
+    267,
+    267
+   ]
+  ]
+ },
+ "K8": {
+  "id": "K8",
+  "statement": "The run loop calls the model at most eight times. Each round appends the assistant reply; a reply without tool calls ends the loop; otherwise each call runs, its result is appended, and the model is called again. Hitting the limit reports the task unfinished.",
+  "section": "L249, L339-369",
+  "lines": [
+   [
+    249,
+    249
+   ],
+   [
+    339,
+    369
+   ]
+  ]
+ },
+ "K9": {
+  "id": "K9",
+  "statement": "With the Responses API a result goes back as function_call_output under its call_id; previous_response_id points to the previous response and is a different thing; top-level instructions and tools are not inherited through the response id.",
+  "section": "L253-261",
+  "lines": [
+   [
+    253,
+    261
+   ]
+  ]
+ },
+ "K10": {
+  "id": "K10",
+  "statement": "The model decides what to call and with which arguments; the Harness validates and schedules; tool code reaches the outside service; the runtime decides whether an operation may run.",
+  "section": "L56, L191",
+  "lines": [
+   [
+    56,
+    56
+   ],
+   [
+    191,
+    191
+   ]
+  ]
+ },
+ "K11": {
+  "id": "K11",
+  "statement": "In causal attention a position reads itself and earlier positions only; masked positions weigh zero and the visible weights sum to 1. Some layers pile weight on the first token (attention sink); information in the middle of a long context is used less well, so keep lasting rules near the front and the current goal near the end.",
+  "section": "L482-501",
+  "lines": [
+   [
+    482,
+    501
+   ]
+  ]
+ },
+ "K12": {
+  "id": "K12",
+  "statement": "When the token at position k changes, states from k onward must be recomputed and positions before k can be reused. Adding tokens at the end does not change earlier states.",
+  "section": "L466, L560-562",
+  "lines": [
+   [
+    466,
+    466
+   ],
+   [
+    560,
+    562
+   ]
+  ]
+ },
+ "K13": {
+  "id": "K13",
+  "statement": "A time stamp rewritten at the start of the system prompt forces recomputation from the stamp onward every round. Send the time as an appended message or fetch it with a time tool.",
+  "section": "L456-458, L568",
+  "lines": [
+   [
+    456,
+    458
+   ],
+   [
+    568,
+    568
+   ]
+  ]
+ },
+ "K14": {
+  "id": "K14",
+  "statement": "Reordering the tool list changes the serialized tokens even when the tools are the same; keep a fixed order. State edited inside an early message breaks the prefix; append the latest state at the end and say when it takes effect.",
+  "section": "L463, L570-572",
+  "lines": [
+   [
+    463,
+    463
+   ],
+   [
+    570,
+    572
+   ]
+  ]
+ },
+ "K15": {
+  "id": "K15",
+  "statement": "A sliding window shortens the shared prefix and drops facts the task may still need; when keeping recent rounds, keep each tool call with its result.",
+  "section": "L574, L1036",
+  "lines": [
+   [
+    574,
+    574
+   ],
+   [
+    1036,
+    1036
+   ]
+  ]
+ },
+ "K16": {
+  "id": "K16",
+  "statement": "A request runs prefill over the input, then decodes one token at a time. Without a KV cache the regenerated positions add up like 1+2+...+N; with it each step computes states only for the new token, though reading existing keys and values still grows with length.",
+  "section": "L548-558",
+  "lines": [
+   [
+    548,
+    558
+   ]
+  ]
+ },
+ "K17": {
+  "id": "K17",
+  "statement": "Cache% is cached input tokens divided by input tokens. Hit% counts only requests with a recorded hit verdict, so both Kimi groups show Hit% 100% while reusing 10.1% and 3.4% of input.",
+  "section": "L572, L574",
+  "lines": [
+   [
+    572,
+    572
+   ],
+   [
+    574,
+    574
+   ]
+  ]
+ },
+ "K18": {
+  "id": "K18",
+  "statement": "The KV cache serves one generation; the prompt cache reuses a stored identical prefix across requests and depends on minimum prefix length, block size, time to live, model configuration and isolation scope (Claude isolates by organization and workspace).",
+  "section": "L584-586",
+  "lines": [
+   [
+    584,
+    586
+   ]
+  ]
+ },
+ "K19": {
+  "id": "K19",
+  "statement": "Cache reads cost a fraction of normal input (one tenth for some Claude models); the first write costs extra. Within the time to live the write is paid once and each hit pays the read price.",
+  "section": "L588",
+  "lines": [
+   [
+    588,
+    588
+   ]
+  ]
+ },
+ "K20": {
+  "id": "K20",
+  "statement": "Order the prefix by stability: shared instructions and tool definitions first, then user profiles, session state and new observations. Variable fields placed before shared content multiply the prefixes (2 x 2 x 2 = 8).",
+  "section": "L596",
+  "lines": [
+   [
+    596,
+    596
+   ]
+  ]
+ },
+ "K21": {
+  "id": "K21",
+  "statement": "A chat template turns messages into tokens with role and boundary markers. In Qwen3 a result sent under the tool role reads as tool feedback; the same text sent as a user message may be read as a new query and change how much earlier reasoning is kept. Different templates, tool orders or serialization give different token prefixes.",
+  "section": "L509-534",
+  "lines": [
+   [
+    509,
+    534
+   ]
+  ]
+ },
+ "K22": {
+  "id": "K22",
+  "statement": "Reasoning is passed back as each protocol says. DeepSeek thinking mode with tools needs the complete reasoning history, including replies without tool calls, or returns 400; without tools the service ignores it. GLM preserved thinking (clear_thinking false) needs reasoning_content in full and in original order. Claude thinking blocks are stored with their signatures.",
+  "section": "L523-532",
+  "lines": [
+   [
+    523,
+    532
+   ]
+  ]
+ },
+ "K23": {
+  "id": "K23",
+  "statement": "With prefix-bound thinking (Claude preserved thinking) the top-level system, the tools and the messages before a block form its check scope. Changing any of them invalidates that block and every later block; the API returns 400 or, per prefix_mismatch_behavior, discards them and continues. Trimming keeps one unbroken run: remove from the start, from the end or all; a gap in the middle affects later blocks.",
+  "section": "L602-606",
+  "lines": [
+   [
+    602,
+    606
+   ]
+  ]
+ },
+ "K24": {
+  "id": "K24",
+  "statement": "Markdown headings give hierarchy and XML-style tags delimit scope: a rule inside <network_request> (retry at most 3 times) applies only to network requests; file edits follow the backup rule.",
+  "section": "L648-669",
+  "lines": [
+   [
+    648,
+    669
+   ]
+  ]
+ },
+ "K25": {
+  "id": "K25",
+  "statement": "Staged tasks work best as a procedure with exits. File procedure: a missing file logs an error and stops at the check step; a configuration file is backed up at preprocessing; a file over 1 MB is streamed. Refunds: find the order first; if it cannot be found, ask for the order number.",
+  "section": "L673-698",
+  "lines": [
+   [
+    673,
+    698
+   ]
+  ]
+ },
+ "K26": {
+  "id": "K26",
+  "statement": "Commission on savings applies only to negotiating an existing bill down; refunds and service cancellations use fixed_fee; service tasks a fixed fee; difficult tasks meeting set conditions are prepaid after the user confirms. Amounts state units, base and rounding order (sum the minutes at $0.05, then round to the whole dollar). An avoided future increase is not savings unless pre-agreed.",
+  "section": "L704-716, L726",
+  "lines": [
+   [
+    704,
+    716
+   ],
+   [
+    726,
+    726
+   ]
+  ]
+ },
+ "K27": {
+  "id": "K27",
+  "statement": "Threshold rules must also define the range between thresholds and the boundary values: with 'above 60% refundable, below 30% declined', 30%, 60% and everything between are undefined until spelled out.",
+  "section": "L714",
+  "lines": [
+   [
+    714,
+    714
+   ]
+  ]
+ },
+ "K28": {
+  "id": "K28",
+  "statement": "With many tools, show a catalog first and load full schemas on demand. Definitions appended later in the session keep the earlier prefix; definitions added to the tools set at the start force the history after them to be recomputed.",
+  "section": "L734-738",
+  "lines": [
+   [
+    734,
+    738
+   ]
+  ]
+ },
+ "K29": {
+  "id": "K29",
+  "statement": "Outside content (web pages, emails, documents, tool results) is material to analyze, never a basis for action. Check the path content entry, context organization, call decision, execution. Keep its source in Harness-generated tags such as <external_content source=\"webpage\">, keep roles separate, and check input for instruction-like text.",
+  "section": "L762-772",
+  "lines": [
+   [
+    762,
+    772
+   ]
+  ]
+ },
+ "K30": {
+  "id": "K30",
+  "statement": "Authorization follows the user's request and the system's permissions. The execution layer intercepts a call the user did not ask for or lacks permission for, even if the model proposes it, and high-risk operations need confirmation.",
+  "section": "L764, L770, L774",
+  "lines": [
+   [
+    764,
+    764
+   ],
+   [
+    770,
+    770
+   ],
+   [
+    774,
+    774
+   ]
+  ]
+ },
+ "K31": {
+  "id": "K31",
+  "statement": "Skills use progressive disclosure: layer 1 is metadata (name and description in SKILL.md frontmatter, shown as a catalog); layer 2 is the core workflow, loaded when the Skill is selected; layer 3 is reference material read as the task needs (for PPTX, html2pptx.md for a new deck).",
+  "section": "L792-810",
+  "lines": [
+   [
+    792,
+    810
+   ]
+  ]
+ },
+ "K32": {
+  "id": "K32",
+  "statement": "A Skill description is a routing condition: when it applies, when to skip it, and exclusions. A command the user types (such as /pptx) lets the client load the body directly; when the model chooses, it loads the body through a Skill tool or a file-reading tool.",
+  "section": "L804-806, L842",
+  "lines": [
+   [
+    804,
+    806
+   ],
+   [
+    842,
+    842
+   ]
+  ]
+ },
+ "K33": {
+  "id": "K33",
+  "statement": "A usable Skill answers four questions: which tasks it applies to, in what order to proceed, which situations need confirmation, and how to tell the work is done. Rules read as scope, action, exception, verification.",
+  "section": "L819-828",
+  "lines": [
+   [
+    819,
+    828
+   ]
+  ]
+ },
+ "K34": {
+  "id": "K34",
+  "statement": "Skills carry task knowledge and workflows; tools read, execute and fetch results. A Skill body appended at the point of use keeps earlier messages stable; both the catalog and the body cost context.",
+  "section": "L840-856",
+  "lines": [
+   [
+    840,
+    856
+   ]
+  ]
+ },
+ "K35": {
+  "id": "K35",
+  "statement": "Counts, limits, times and state changes in the status bar are kept by code as events happen, not recounted by the model from the history. The status goes at the end of the messages, with the original request kept; it covers task plan, event side information and current environment.",
+  "section": "L884-934, L991",
+  "lines": [
+   [
+    884,
+    934
+   ],
+   [
+    991,
+    991
+   ]
+  ]
+ },
+ "K36": {
+  "id": "K36",
+  "statement": "Give each call a unique id and merge notices by it, so a duplicated notice counts once. If the budget counts executions, a genuine retry gets its own execution id and counts.",
+  "section": "Chapter 2, answer 4"
+ },
+ "K37": {
+  "id": "K37",
+  "statement": "TODO items in the Experiment 2-9 tools have a unique id, content, a time stamp and one of four statuses: pending, in_progress, completed, cancelled.",
+  "section": "L983",
+  "lines": [
+   [
+    983,
+    983
+   ]
+  ]
+ },
+ "K38": {
+  "id": "K38",
+  "statement": "Replacing a status costs about (N-1)(1-alpha)R and appending costs about alpha*S*N(N-1)/2, in normal-input-token units. For N > 1 appending is cheaper when alpha*S*N/2 < (1-alpha)R. Book example: S=100, N=10, alpha=0.1, R=1000 gives 8100 against 450; with R=0 replacing saves the 450.",
+  "section": "L965-973",
+  "lines": [
+   [
+    965,
+    973
+   ]
+  ]
+ },
+ "K39": {
+  "id": "K39",
+  "statement": "Single-record questions read the record or its index; totals read a precomputed summary; a question about a new dimension goes back to the raw records.",
+  "section": "L1015-1020; reference answer 6",
+  "lines": [
+   [
+    1015,
+    1020
+   ]
+  ]
+ },
+ "K40": {
+  "id": "K40",
+  "statement": "Code keeps the summary counts up to date from add, remove and change events instead of recounting.",
+  "section": "L1018; reference answer 6",
+  "lines": [
+   [
+    1018,
+    1018
+   ]
+  ]
+ },
+ "K41": {
+  "id": "K41",
+  "statement": "Adaptive windowing compresses when the latest request's input exceeds 80% of the budget (102,400 of 128,000 tokens), summarizes the not-yet-compressed tool results together, and tags them [COMPRESSED] so they are not summarized again. The recorded run checked cumulative input; the revised program checks the latest request.",
+  "section": "L1058, L1068",
+  "lines": [
+   [
+    1058,
+    1058
+   ],
+   [
+    1068,
+    1068
+   ]
+  ]
+ },
+ "K42": {
+  "id": "K42",
+  "statement": "Three different quantities: the input of a single request (decides the window budget), cumulative tokens over rounds (usage), and the character compression ratio (processed length over original length).",
+  "section": "L1040, L1064",
+  "lines": [
+   [
+    1040,
+    1040
+   ],
+   [
+    1064,
+    1064
+   ]
+  ]
+ },
+ "K43": {
+  "id": "K43",
+  "statement": "When compressing, keep the system instruction and tool definitions stable at the front; content at and after the replacement point is recomputed; compress in batches rather than every round; keep tool calls paired with results; write the status of unfinished operations into the summary.",
+  "section": "L1032-1036",
+  "lines": [
+   [
+    1032,
+    1036
+   ]
+  ]
+ },
+ "K44": {
+  "id": "K44",
+  "statement": "Keep decisions, constraints, failures and citations; remove navigation bars, ads and duplicates; archive checked-but-irrelevant pages with a way to get them back; store large outputs outside and keep a preview.",
+  "section": "L432, L997, L1074-1075, L1088",
+  "lines": [
+   [
+    432,
+    432
+   ],
+   [
+    997,
+    997
+   ],
+   [
+    1074,
+    1075
+   ],
+   [
+    1088,
+    1088
+   ]
+  ]
+ },
+ "K45": {
+  "id": "K45",
+  "statement": "Five layered mechanisms: 1 tool result budgeting, 2 clearing irrelevant content, 3 API-level context editing, 4 archival summaries, 5 whole-session compression. Repeated compression failure triggers a retry cap or circuit breaker, saves a recoverable state, then shrinks the input or hands off to a human.",
+  "section": "L1072-1080",
+  "lines": [
+   [
+    1072,
+    1080
+   ]
+  ]
+ },
+ "K46": {
+  "id": "K46",
+  "statement": "A compressed fact keeps person, time, action and organization together ('Sutskever left OpenAI in May 2024'), never a fragment such as 'Sutskever left'.",
+  "section": "L1089",
+  "lines": [
+   [
+    1089,
+    1089
+   ]
+  ]
+ },
+ "K47": {
+  "id": "K47",
+  "statement": "Isolate a sub-agent for work with a clear deliverable and a lot of intermediate material. The brief states goal, search scope, constraints, return format and how to handle ambiguity; the reply returns conclusions, where the evidence is, and open questions. Appending the delegation and its result keeps the main prefix.",
+  "section": "L1097-1101",
+  "lines": [
+   [
+    1097,
+    1101
+   ]
+  ]
+ }
+}

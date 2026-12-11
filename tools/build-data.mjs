@@ -5,6 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { checkKeyPoints } from './check-key-points.mjs';
+import { buildChapter } from './build-chapter.mjs';
 
 const bf = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(bf, 'agent-book-game', 'game', 'data', 'ch2');
@@ -13,6 +14,8 @@ const { kp, problems } = checkKeyPoints();
 for (const p of problems) console.log(p);
 console.log(`${problems.length} problems`);
 if (problems.length) process.exit(1);
+
+buildChapter(bf, outDir); // chapter part (Spec 2a): steps, rules, rooms, first-pass, cases; exits 1 on a problem before writing
 
 const points = (list) => list.map(({ text, lines }) => ({ text, lines }));
 const out = {
