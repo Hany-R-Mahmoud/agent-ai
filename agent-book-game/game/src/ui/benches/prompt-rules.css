@@ -33,7 +33,8 @@
 .pr-slot.live { border-style: solid; background: var(--mint); }
 .pr-drop { min-height: var(--tap); width: 100%; padding: 0 10px; background: transparent; color: var(--fg); border: 0; font: 700 var(--fs-sm)/1.2 var(--font-body); }
 .pr-drop:disabled { color: var(--fg-soft); cursor: default; }
-.pr-slot.live .pr-drop { background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); cursor: pointer; }
+.pr-slot.live .pr-drop, .pr-none { background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); cursor: pointer; }
+.pr-none:focus-visible { outline: 3px solid var(--violet-deep); outline-offset: 2px; }
 
 /* the what-if lane: three controls and the probe */
 .pr-lane { padding: 8px; background: var(--pink-tint); border: var(--bw) dashed var(--fg); border-radius: var(--r-md); }

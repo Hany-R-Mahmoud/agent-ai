@@ -1,7 +1,7 @@
 // Prompt-rules plugin, part a (S032 rule-scope, K24): the rule wall holds five rule cards in two tag frames; tap-pick the cards that apply to the
 // action token and tap-drop them in the tray. The what-if lane holds a copy of the token (frame, kind, side-effects lamp), then probe (interface: ui/benches/index.js).
 // Part b (S034 sop, K25) lives in prompt-rules-sop.js: a case with a `file` (see `isSop`) is handed to it.
-// Every control carries data-ga-action: pick:<card>, drop:tray, drop:wall, cancel, copy:scope:<tag>, copy:kind:<kind>, copy:side.
+// Every control carries data-ga-action: pick:<card>, drop:tray, drop:wall, cancel, none:apply, copy:scope:<tag>, copy:kind:<kind>, copy:side.
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { cards, check } from '../../engine/families/prompt-rules.js';
@@ -12,19 +12,21 @@ const KINDS = ['read', 'modify', 'retry'];
 const isSop = (c) => 'file' in c; // part b's kind
 const scopeName = (scope) => t(`prules.scope.${scope}`);
 
-// rule-scope build = {applies: ruleId[], copy: {scope, kind, externalSideEffects}}: the tray starts empty, the copy starts as the real token
+// rule-scope build = {applies: ruleId[], touched, copy: {scope, kind, externalSideEffects}}: the tray starts empty and unanswered (`touched` false: the engine gets
+// `applies: undefined`, so an untouched tray never wins a "no rule" draw; a move or the none:apply tap sets it), the copy starts as the real token
 // (an untouched copy is refused by the engine as `same`, so a probe on it burns no lamp). `held` = {card} while a rule card is in hand.
 // sop build = {endsAt, actions, copy} (see prompt-rules-sop.js).
 const init = (c) => (isSop(c)
   ? sop.init(c)
-  : { applies: [], copy: { scope: c.action.scope, kind: c.action.kind, externalSideEffects: Boolean(c.action.externalSideEffects) } });
-const engineBuild = ({ build }) => ('applies' in build ? { applies: [...build.applies], copy: { ...build.copy } } : sop.engineBuild({ build }));
+  : { applies: [], touched: false, copy: { scope: c.action.scope, kind: c.action.kind, externalSideEffects: Boolean(c.action.externalSideEffects) } });
+const engineBuild = ({ build }) => ('applies' in build ? { applies: build.touched ? [...build.applies] : undefined, copy: { ...build.copy } } : sop.engineBuild({ build }));
 
 function legal(ctx) {
   const { case: c, held } = ctx;
   if (isSop(c)) return sop.legal(ctx);
   const out = cards(c).filter((k) => k.id !== held?.card).map((k) => ({ id: `pick:${k.id}` }));
   if (held) out.push({ id: 'drop:tray' }, { id: 'drop:wall' }, { id: 'cancel' });
+  else if (!ctx.build.touched) out.push({ id: 'none:apply' });
   out.push(...Object.keys(c.prompt).map((x) => ({ id: `copy:scope:${x}` })), ...KINDS.map((x) => ({ id: `copy:kind:${x}` })), { id: 'copy:side' });
   return out;
 }
@@ -42,6 +44,10 @@ function act(ctx, id) {
     if (a === 'tray' && !has) build.applies.push(card);
     else if (a === 'wall' && has) build.applies = build.applies.filter((x) => x !== card);
     else return 'same'; // dropped where it already sits
+    build.touched = true;
+  } else if (kind === 'none') {
+    if (build.touched) return 'same';
+    build.touched = true; // the explicit answer "no rule applies": an empty tray, now answered
   } else if (kind === 'copy') {
     const was = { ...build.copy };
     if (a === 'scope') build.copy.scope = b;
@@ -139,8 +145,10 @@ function desk(game) {
     h(`div.pr-slot${live ? '.live' : ''}`, null,
       ...trayCards.map((k) => card(k, 'tray')),
       live || !trayCards.length
-        ? h('button.pr-drop', { type: 'button', 'data-pr': 'drop', 'data-ga-action': live ? 'drop:tray' : null, disabled: !live, 'aria-label': t('prules.dropAria') }, t(live ? 'prules.dropHere' : 'prules.trayEmpty'))
-        : null));
+        ? h('button.pr-drop', { type: 'button', 'data-pr': 'drop', 'data-ga-action': live ? 'drop:tray' : null, disabled: !live, 'aria-label': t('prules.dropAria') }, t(live ? 'prules.dropHere' : b.touched ? 'prules.noneAria' : 'prules.trayEmpty'))
+        : null,
+      // an untouched tray is no answer: "no rule applies" is its own tap
+      !live && !trayCards.length && !held && !b.touched ? h('button.pr-drop.pr-none', { type: 'button', 'data-pr': 'none', 'data-ga-action': 'none:apply', 'aria-label': t('prules.noneAria') }, t('prules.none')) : null));
 
   // the what-if lane: the copy of the token, set by three controls (frame, kind, side-effects lamp), then probe
   const cp = b.copy;
