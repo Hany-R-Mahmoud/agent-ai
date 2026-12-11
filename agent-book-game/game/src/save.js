@@ -29,7 +29,13 @@ function normalize(j) {
 let ok = true; // false after a storage call failed, true again after a write went through
 export const isSaved = () => ok;
 
+// Test runs (`?step=`, `?hook=1`) keep their save in memory: reads and writes never reach localStorage.
+let mem = null;
+export const isScratch = () => mem !== null;
+export const scratch = (on, from = null) => { mem = on ? normalize(from ?? blank()) : null; };
+
 export function readSave() {
+  if (mem) return normalize(mem);
   let raw = null;
   try {
     raw = localStorage.getItem(KEY);
@@ -47,6 +53,10 @@ export function readSave() {
 // `update(save)` returns the new save; the save is re-read first so another tab's progress is not lost.
 // Returns true when stored, false when not (private mode, quota, blocked storage).
 export function writeSave(update) {
+  if (mem) {
+    mem = normalize(update(readSave()));
+    return (ok = true);
+  }
   try {
     localStorage.setItem(KEY, JSON.stringify(normalize(update(readSave()))));
     ok = true;
