@@ -683,6 +683,30 @@
       ]
     },
     {
+      "id": "K21",
+      "section": "L509-534",
+      "points": [
+        { "text": "A chat template converts messages into tokens by adding role and boundary markers.", "lines": [509, 509] },
+        { "text": "In the Qwen3 template, a tool result gets an extra pair of tool-response tags that a user message lacks.", "lines": [519, 519] },
+        { "text": "A result returned under the tool role can be recognized as tool feedback within the current task.", "lines": [521, 521] },
+        { "text": "The same result written as an ordinary user message may be treated as a new query.", "lines": [521, 521] },
+        { "text": "That can change how much of the earlier reasoning is retained.", "lines": [521, 521] },
+        { "text": "Different templates, tool orders, or serialization methods can produce different token prefixes.", "lines": [534, 534] }
+      ]
+    },
+    {
+      "id": "K22",
+      "section": "L523-532",
+      "points": [
+        { "text": "How reasoning is passed back is determined by the model's protocol.", "lines": [525, 525] },
+        { "text": "DeepSeek with tools: later requests must pass back the complete reasoning history, including replies that called no tool.", "lines": [527, 527] },
+        { "text": "A missing reasoning field in a DeepSeek request with tools triggers a 400 error.", "lines": [527, 527] },
+        { "text": "For DeepSeek requests without tools, the service ignores any reasoning history passed back.", "lines": [527, 527] },
+        { "text": "GLM preserved thinking (clear_thinking false): reasoning_content must be passed back in full and in its original order.", "lines": [529, 529] },
+        { "text": "Claude thinking blocks must be stored together with their signatures.", "lines": [530, 530] }
+      ]
+    },
+    {
       "id": "K29",
       "section": "L762-772",
       "points": [

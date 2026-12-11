@@ -22,9 +22,11 @@ import petShop from './pet-shop.js';
 import cacheShare from './cache-share.js';
 import layout from './layout.js';
 import injection from './injection.js';
+import reasoning from './reasoning.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
+  reasoning,
   messages,
   'run-loop': runLoop,
   attention,
