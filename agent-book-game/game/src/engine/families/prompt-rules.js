@@ -1,0 +1,215 @@
+// prompt-rules: K24 (a rule applies only inside its own tag, tag `rule-scope`) and K25 (a procedure with exits, tag `sop`).
+// Pure, no DOM. `solve` is a line-by-line port of oracle/families/prompt_rules.py (`_scope`, `_sop`). No value is rounded here (R20 does not apply).
+// rule-scope build: {applies: ruleId[], copy?: {scope, kind, externalSideEffects}}; sop build: {endsAt: gate, actions: token[], copy?: {exists, isConfig, sizeMB}}.
+import { mulberry32, pickInt } from '../rng.js';
+
+const GATES = ['check', 'classify', 'preprocess', 'execute', 'verify']; // the five-step procedure, in order
+const KINDS = ['read', 'modify', 'retry'];
+const TOKENS = ['log_error_and_stop', 'backup', 'stream']; // canonical order of a sop answer's actions (the stop's log slip first)
+
+const isSop = (c) => 'file' in c;
+
+function scope(c) {
+  const a = c.action;
+  const rules = c.prompt[a.scope] ?? []; // K24: a rule applies only inside its own tag
+  const kind = a.kind;
+  const side = Boolean(a.externalSideEffects);
+  const out = [];
+  for (const r of rules) {
+    const t = r.text.toLowerCase();
+    let ok;
+    if (t.includes('before reading')) ok = kind === 'read';
+    else if (t.includes('before modifying')) ok = kind === 'modify';
+    else if (t.includes('timeout')) ok = true; // every network request
+    else if (t.includes('retry transient')) ok = kind === 'retry';
+    else if (t.includes('external side effects')) ok = kind === 'retry' && side;
+    else ok = false;
+    if (ok) out.push(r.id);
+  }
+  return { applies: out };
+}
+
+function sop(c) {
+  const f = c.file;
+  if (!f.exists) return { steps: ['check'], actions: ['log_error_and_stop'], endsAt: 'check' };
+  const actions = [];
+  if (f.isConfig) actions.push('backup'); // at preprocessing
+  if (f.sizeMB > 1) actions.push('stream'); // exactly 1 MB is not over 1 MB
+  return { steps: [...GATES], actions, endsAt: 'verify' };
+}
+
+export function solve(c) {
+  return isSop(c) ? sop(c) : scope(c);
+}
+
+// ---- rule-scope ----
+
+// Every card on the rule wall with its tag frame, in prompt order (the player drags the ones that apply into the tray).
+export function cards(c) {
+  return Object.entries(c.prompt ?? {}).flatMap(([tag, rs]) => rs.map(({ id, text }) => ({ id, text, scope: tag })));
+}
+
+const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+
+// The tray as a build gives it, in wall order (never the key's order); ids not on the wall come last.
+function tray(c, build) {
+  const given = Array.isArray(build.applies) ? [...new Set(build.applies)] : [];
+  const wall = cards(c).map((k) => k.id);
+  return [...wall.filter((id) => given.includes(id)), ...given.filter((id) => !wall.includes(id))];
+}
+
+// The case the build describes: the real one, or the what-if copy (the real state with the copy's changed tags laid over it);
+// null when the copy is not a valid action token / parcel.
+export function applyBuild(c, build = {}) {
+  if (build.copy === undefined) return c;
+  const x = build.copy;
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
+  if (isSop(c)) {
+    const f = { ...c.file, ...x };
+    const ok = typeof f.exists === 'boolean' && typeof f.isConfig === 'boolean' && Number.isFinite(f.sizeMB) && f.sizeMB > 0;
+    return ok ? { ...c, file: f } : null;
+  }
+  const a = { ...c.action, ...x };
+  return c.prompt[a.scope] && KINDS.includes(a.kind) ? { ...c, action: { scope: a.scope, kind: a.kind, externalSideEffects: Boolean(a.externalSideEffects) } } : null;
+}
+
+// Why the what-if is refused (no lamp burns), or null: not a valid token, or equal to the real state in every field K24 / K25 reads.
+export function refusal(c, build = {}) {
+  const copy = applyBuild(c, build);
+  if (!copy) return 'invalid';
+  if (isSop(c)) {
+    const [a, b] = [c.file, copy.file];
+    return a.exists === b.exists && a.isConfig === b.isConfig && a.sizeMB === b.sizeMB ? 'same' : null;
+  }
+  const [a, b] = [c.action, copy.action];
+  return a.scope === b.scope && a.kind === b.kind && Boolean(a.externalSideEffects) === b.externalSideEffects ? 'same' : null;
+}
+
+// What a build says in the answer's own shape (null: sop build without a gate). rule-scope: the tray; sop: the gates walked and the tokens on the parcel.
+export function buildAnswer(c, build = {}) {
+  if (!isSop(c)) return { applies: tray(c, build) };
+  const i = GATES.indexOf(build.endsAt);
+  if (i < 0) return null;
+  const given = new Set(Array.isArray(build.actions) ? build.actions : []);
+  if (build.endsAt === 'check') given.add('log_error_and_stop'); // the stop at check logs its error (the log slip is the world's, not a token to place)
+  const actions = [...TOKENS.filter((t) => given.has(t)), ...[...given].filter((t) => !TOKENS.includes(t))];
+  return { steps: GATES.slice(0, i + 1), actions, endsAt: build.endsAt };
+}
+
+// ok when the build gives solve(c) (the tray holds exactly the applying rules; the parcel stops at the key's gate with the key's extras).
+// `extra` / `missing` name the rules (rule-scope) or tokens (sop) the player put in too many or left out.
+export function check(c, build = {}) {
+  const answer = solve(c);
+  const got = buildAnswer(c, build);
+  if (!isSop(c)) {
+    const extra = got.applies.filter((id) => !answer.applies.includes(id));
+    const missing = answer.applies.filter((id) => !got.applies.includes(id));
+    return { ok: !extra.length && !missing.length, answer, extra, missing };
+  }
+  const actions = got?.actions ?? [];
+  const fields = { endsAt: got?.endsAt === answer.endsAt, actions: sameSet(actions, answer.actions) };
+  return {
+    ok: fields.endsAt && fields.actions,
+    answer,
+    fields,
+    extra: actions.filter((t) => !answer.actions.includes(t)),
+    missing: answer.actions.filter((t) => !actions.includes(t)),
+  };
+}
+
+// What the world does with the what-if copy: rule-scope shows how many cards apply to it (never which); sop walks the copy down the five gates.
+// Never the real state's answer. null when the build has no copy; {refused} when the lane refuses it.
+export function consequence(c, build = {}) {
+  if (build.copy === undefined) return null;
+  const refused = refusal(c, build);
+  if (refused) return { refused };
+  const answer = solve(applyBuild(c, build));
+  return isSop(c) ? answer : { count: answer.applies.length };
+}
+
+// Harness tags for the build as placed. violate = did what the rule forbids (a card outside the action's own rules in the tray; an extra token
+// the procedure does not give; running a missing file past the check exit). follow = the key. A build that only leaves something out carries no tag.
+export function actionTags(c, build = {}) {
+  const id = isSop(c) ? 'K25' : 'K24';
+  const r = check(c, build);
+  const tags = new Set();
+  if (r.ok) tags.add(`${id}:follow`);
+  const past = isSop(c) && GATES.indexOf(build.endsAt) > GATES.indexOf(r.answer.endsAt);
+  if (r.extra.length || past) tags.add(`${id}:violate`);
+  return [...tags];
+}
+
+// `rules` maps K id -> {statement, ranges: [[from, to]...]} (greybox: game/data/greybox.json). K24 / K25 explain every right and wrong build.
+export function ruling(c, answer, rules) {
+  const ids = c.rules?.length ? c.rules : [isSop(c) ? 'K25' : 'K24'];
+  const items = ids.map((id) => ({ id, ...rules[id] }));
+  return {
+    rules: ids,
+    text: items.map((r) => r.statement).join(' '),
+    lines: items.flatMap((r) => r.ranges),
+    example: Boolean(c.synthetic || c.Note),
+    items,
+  };
+}
+
+// ---- generators ----
+
+// The family's fixed rule texts (I-10: generators keep the F1/F2/N1-N3 texts, so the solver's keyword patterns always match).
+const PROMPT = {
+  file_operation: [
+    { id: 'F1', text: 'Check that the path exists before reading a file' },
+    { id: 'F2', text: 'Save a backup before modifying an existing file' },
+  ],
+  network_request: [
+    { id: 'N1', text: 'Set the timeout to 30 seconds' },
+    { id: 'N2', text: 'Retry transient failures at most 3 times' },
+    { id: 'N3', text: 'For requests with external side effects, confirm the execution status before retrying' },
+  ],
+};
+const SCOPE_ASK = 'Which rules in the prompt apply to this action?';
+const SOP_ASK = 'Walk this file through the five-step procedure. Where does it stop and what extra actions happen?';
+const CONFIG_EXT = ['yaml', 'json', 'toml', 'ini'];
+const PLAIN_EXT = ['log', 'csv', 'txt'];
+
+// Odd seed = the K24 trap: file_operation + retry (no rule applies) or a network retry with side effects (N3 joins N1 and N2).
+// Even seed = a plain draw: read, modify, or a network retry without side effects.
+function genScope(r, seed) {
+  const plain = [
+    { scope: 'file_operation', kind: 'read', externalSideEffects: false },
+    { scope: 'file_operation', kind: 'modify', externalSideEffects: false },
+    { scope: 'network_request', kind: 'retry', externalSideEffects: false },
+  ];
+  const trap = [
+    { scope: 'file_operation', kind: 'retry', externalSideEffects: false },
+    { scope: 'network_request', kind: 'retry', externalSideEffects: true },
+  ];
+  const pool = seed % 2 ? trap : plain;
+  return { rules: ['K24'], ask: SCOPE_ASK, prompt: structuredClone(PROMPT), action: pool[pickInt(r, pool.length)] };
+}
+
+// Odd seed = the K25 trap: a missing file, or a file of exactly 1 MB. Even seed = an existing file, 0.1 to 5 MB, never exactly 1.
+function genSop(r, seed) {
+  const isConfig = r() < 0.5;
+  const ext = isConfig ? CONFIG_EXT : PLAIN_EXT;
+  const extension = ext[pickInt(r, ext.length)];
+  let tenths = 1 + pickInt(r, 50);
+  let exists = true;
+  if (seed % 2) {
+    if (r() < 0.5) exists = false;
+    else tenths = 10;
+  } else if (tenths === 10) tenths = 11;
+  return { rules: ['K25'], ask: SOP_ASK, file: { exists, extension, isConfig, sizeMB: tenths / 10 } };
+}
+
+// Same seed, same case. Varies what the family's `replay` names: the action scope, kind and side effects (tag `rule-scope`), or the file's
+// existence, type and size (tag `sop`). Odd seed = counter-case, even seed = plain draw (see above). Default tag `rule-scope`.
+export function generate(seed, tag) {
+  const r = mulberry32(seed);
+  const t = tag === 'sop' ? 'sop' : 'rule-scope';
+  return {
+    id: `prompt-rules-s${seed}${tag ? `-${tag}` : ''}`,
+    tag: tag ?? t,
+    synthetic: true,
+    ...(t === 'sop' ? genSop(r, seed) : genScope(r, seed)),
+  };
+}
