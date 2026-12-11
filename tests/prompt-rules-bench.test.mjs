@@ -19,7 +19,7 @@ const bench = () => { const g = make(); g.reset(1, 'S032'); assert.equal(g.state
 
 test('the tray starts empty and the copy starts as the real token; an untouched probe is refused and burns no lamp', () => {
   const g = bench();
-  assert.deepEqual(g.sent(), { applies: [], copy: { scope: 'file_operation', kind: 'read', externalSideEffects: false } });
+  assert.deepEqual(g.sent(), { applies: undefined, copy: { scope: 'file_operation', kind: 'read', externalSideEffects: false } }); // unanswered until a move or none:apply
   tap(g, 'probe');
   assert.equal(g.state.probe.refused, 'same');
   assert.equal(g.state.lamps, LAMPS);
@@ -63,9 +63,27 @@ test('a wrong commit burns a lamp and returns a new case; the key tray on each f
   assert.equal(g.state.case.id, 'scope-post-payment-timed-out');
   tap(g, 'pick:N1', 'drop:tray', 'pick:N2', 'drop:tray', 'pick:N3', 'drop:tray', 'send', 'continue');
   assert.equal(g.state.case.id, 'scope-file-write-failed-retry');
-  tap(g, 'send', 'continue'); // no rule applies: the empty tray is the key
+  tap(g, 'none:apply', 'send', 'continue'); // no rule applies: the answered empty tray is the key
   assert.ok(g.state.finished);
   assert.ok(g.state.best['prompt-rules'] >= 1);
+});
+
+test('an untouched tray loses the "no rule" draw; none:apply or a card moved in and out answers it; a moved tray still wins its case', () => {
+  const g = make();
+  g.reset(1, 'S032');
+  tap(g, 'pick:F1', 'drop:tray', 'send', 'continue', 'pick:N1', 'drop:tray', 'pick:N2', 'drop:tray', 'pick:N3', 'drop:tray', 'send', 'continue');
+  assert.equal(g.state.case.id, 'scope-file-write-failed-retry');
+  assert.ok(g.legal().some((a) => a.id === 'none:apply'));
+  tap(g, 'send', 'continue'); // untouched: refused, a lamp burns
+  assert.equal(g.state.lamps, LAMPS - 1);
+  assert.ok(!g.state.finished);
+  g.reset(1, 'S032');
+  tap(g, 'pick:F1', 'drop:tray', 'send', 'continue', 'pick:N1', 'drop:tray', 'pick:N2', 'drop:tray', 'pick:N3', 'drop:tray', 'send', 'continue');
+  tap(g, 'pick:F1', 'drop:tray', 'pick:F1', 'drop:wall'); // a move in and back out is also an answer: an empty array
+  assert.deepEqual(g.sent().applies, []);
+  assert.ok(!g.legal().some((a) => a.id === 'none:apply'));
+  tap(g, 'send', 'continue');
+  assert.ok(g.state.finished);
 });
 
 // ---- part b (S034 sop, K25) ----

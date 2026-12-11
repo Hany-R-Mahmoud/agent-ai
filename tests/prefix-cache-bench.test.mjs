@@ -82,6 +82,18 @@ test('lane moves: edit bumps a version, swap trades with the next block, drop ke
   assert.match(g.state.build.copy[0].id, /^extra-/);
 });
 
+test('undo puts a changed block back to the old strip\'s version: only a changed block takes it, and the copy then probes (S020 time stamp)', () => {
+  const g = bench();
+  tap(g, 'pick:undo');
+  assert.deepEqual(g.legal().filter((a) => a.id.startsWith('undo:')).map((a) => a.id), ['undo:0'], 'only the time stamp differs from the old strip');
+  tap(g, 'undo:0');
+  assert.equal(g.state.build.copy[0].version, '10:00');
+  tap(g, 'cancel', 'probe');
+  assert.equal(g.state.probe.refused, undefined);
+  assert.equal(g.state.probe.consequence.firstChangeAtToken, 6510); // the old strip's 6,510 tokens are reused; only the new message is redone
+  assert.equal(g.state.lamps, 2);
+});
+
 test('ruling lines name each number right or wrong with the case rule', () => {
   const g = bench();
   tap(g, cutAt(g, 2010));

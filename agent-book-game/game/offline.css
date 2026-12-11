@@ -6,6 +6,11 @@
 .updbtn:active { box-shadow: none; translate: 1px 1px; }
 .updbtn:disabled { background: var(--muted); box-shadow: none; cursor: default; }
 .updtx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* a 320 px bar has no free space: while the notice is up, the bar starts after the icon and drops its place chip (the rail shows the place) */
+@media (max-width: 360px) {
+  body:has(.upd) .bar { padding-left: calc(max(8px, env(safe-area-inset-left)) + var(--tap) + 4px); }
+  body:has(.upd) .bar .where { display: none; }
+}
 @media (min-width: 601px) {
   .upd { left: 50%; translate: -50% 0; }
   .updbtn { padding: 0 18px; }

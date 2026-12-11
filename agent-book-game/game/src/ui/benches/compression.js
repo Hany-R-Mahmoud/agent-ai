@@ -152,11 +152,12 @@ function desk(game) {
   // the window gauge: the fill is the request's input, the painted line is the threshold
   const gauge = (input) => {
     const at = (x) => `${Math.min(100, (x / c.budget) * 100)}%`;
+    const put = (el, prop, v) => { el.style.setProperty(prop, v); return el; }; // CSSOM, not a style attribute: the CSP forbids inline styles
     return h('div.cp-gauge', { role: 'img', 'aria-label': t('cmp.gauge', { used: fmt(input), budget: fmt(c.budget), line: fmt(lineOf(c)) }) },
       h('div.cp-track', null,
-        h('span.cp-fill', { style: `width:${at(input)}` }),
-        h('span.cp-line', { style: `left:${at(lineOf(c))}` }),
-        h('span.cp-linelabel', { style: `right:${100 - Math.min(100, (lineOf(c) / c.budget) * 100)}%` }, t('cmp.line', { pct: Math.round(c.thresholdShare * 100), n: fmt(lineOf(c)) }))),
+        put(h('span.cp-fill'), 'width', at(input)),
+        put(h('span.cp-line'), 'left', at(lineOf(c))),
+        put(h('span.cp-linelabel', null, t('cmp.line', { pct: Math.round(c.thresholdShare * 100), n: fmt(lineOf(c)) })), 'right', `${100 - Math.min(100, (lineOf(c) / c.budget) * 100)}%`)),
       h('div.cp-scale', null, h('span', null, '0'), h('span', null, t('cmp.window', { n: fmt(c.budget) }))),
       h('output.cp-read', null, t('cmp.read', { n: fmt(input) })));
   };

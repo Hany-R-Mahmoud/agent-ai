@@ -90,7 +90,9 @@ export function mount(root, game) {
     if (rulingPage) scrollCue(rulingPage);
     if (indexUi) { indexUi.reveal(); indexUi.focus(); return; }
     if (openUi) { openUi.focus(); return; }
-    (root.querySelector('.sheet .pt') ?? root.querySelector('.sheet [data-focus]') ?? root.querySelector('.sheet .tab.next'))?.focus({ preventScroll: true });
+    const stepHead = root.querySelector('.stepcard h2'); // lab and soon cards have no sheet: focus lands on their heading, not the page body
+    if (stepHead) stepHead.tabIndex = -1;
+    (root.querySelector('.sheet .pt') ?? root.querySelector('.sheet [data-focus]') ?? root.querySelector('.sheet .tab.next') ?? stepHead)?.focus({ preventScroll: true });
     // the rail opens on the current step, fully in view (the earlier chips are a swipe back)
     const nav = root.querySelector('.rail');
     const here = nav?.querySelector('.here');

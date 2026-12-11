@@ -1,5 +1,5 @@
 // Prefix-cache plugin, strip kind (S020; S040 draws the same strip desk): read the last capsule's strip and the new one, put the scissors on
-// the block edge where reuse ends, pull the lever. The test lane holds a copy of the new strip: edit, swap, drop or add a block, then probe
+// the block edge where reuse ends, pull the lever. The test lane holds a copy of the new strip: edit a block, undo its change (back to the old strip's version), swap, drop or add a block, then probe
 // (interface: ui/benches/index.js). The kv-work kind (S019, cases with `positions`) is prefix-cache-kv.js; the default export dispatches on it.
 // Every control carries data-ga-action (tap a block edge to cut there; tap-pick a lane tool, then tap a block of the copy).
 import { h } from '../dom.js';
@@ -8,7 +8,7 @@ import { check, boundaries, ruleOf } from '../../engine/families/prefix-cache.js
 import kv from './prefix-cache-kv.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-const TOOLS = ['edit', 'swap', 'drop', 'add'];
+const TOOLS = ['edit', 'undo', 'swap', 'drop', 'add'];
 const MAX_COPY = 10; // blocks on the test lane
 const NEW_TOKENS = 100; // size of a block added on the lane
 
@@ -21,13 +21,15 @@ const sumOf = (blocks) => blocks.reduce((s, b) => s + b.tokens, 0);
 const init = (c) => ({ seam: null, copy: structuredClone(c.next) });
 const engineBuild = ({ build }) => ({ ...(build.seam !== null && { seam: build.seam }), copy: build.copy }); // copy always travels: an untouched one is refused, no lamp
 
-const usable = (tool, i, copy) => ({ edit: i < copy.length, swap: i < copy.length - 1, drop: copy.length > 1 && i < copy.length, add: copy.length < MAX_COPY })[tool];
+// the old strip's block with the same id, when the copy's block differs from it (what the undo tool puts back)
+const was = (c, b) => c.previous.find((p) => p.id === b.id && (p.version !== b.version || p.tokens !== b.tokens)) ?? null;
+const usable = (tool, i, copy, c) => ({ edit: i < copy.length, undo: i < copy.length && Boolean(was(c, copy[i])), swap: i < copy.length - 1, drop: copy.length > 1 && i < copy.length, add: copy.length < MAX_COPY })[tool];
 
 function legal({ case: c, build, held }) {
   const out = boundaries(c).map((_, i) => ({ id: `seam:${i}` }));
   out.push(...TOOLS.filter((x) => x !== held?.tool).map((x) => ({ id: `pick:${x}` })));
   if (held) {
-    for (let i = 0; i <= build.copy.length; i += 1) usable(held.tool, i, build.copy) && out.push({ id: `${held.tool}:${i}` });
+    for (let i = 0; i <= build.copy.length; i += 1) usable(held.tool, i, build.copy, c) && out.push({ id: `${held.tool}:${i}` });
     out.push({ id: 'cancel' });
   }
   return out;
@@ -55,8 +57,9 @@ function act(ctx, id) {
   }
   if (kind === 'pick' && TOOLS.includes(a)) ctx.held = { tool: a };
   else if (kind === 'cancel') ctx.held = null;
-  else if (TOOLS.includes(kind) && usable(kind, i, copy)) {
+  else if (TOOLS.includes(kind) && usable(kind, i, copy, c)) {
     if (kind === 'edit') copy[i] = { ...copy[i], version: bump(copy[i].version) };
+    else if (kind === 'undo') copy[i] = { ...was(c, copy[i]) };
     else if (kind === 'swap') [copy[i], copy[i + 1]] = [copy[i + 1], copy[i]];
     else if (kind === 'drop') copy.splice(i, 1);
     else copy.splice(i, 0, fresh(copy));
@@ -114,6 +117,7 @@ const ICONS = {
   edit: '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',
   swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
   drop: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  undo: '<path d="M9 5 4 10l5 5"/><path d="M4 10h10a6 6 0 0 1 0 12h-3"/>',
   add: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
   cut: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 19M8.5 16.5 20 5"/>',
 };
@@ -178,15 +182,15 @@ function desk(game) {
   let note = null;
   if (s.probe?.refused) note = h('div.pc-note.refused', { role: 'status' }, h('p', null, t(`pcache.refused.${s.probe.refused}`)));
   else if (k) note = h('div.pc-note', { role: 'status' }, h('p', null, t('pcache.probe.reads', { first: tokens(k.firstChangeAtToken), reused: tokens(k.reusedTokens), redone: tokens(k.recomputedTokens), total: tokens(k.newRequestTokens) })));
-  const slot = (i) => (held?.tool === 'add' && usable('add', i, b.copy)
+  const slot = (i) => (held?.tool === 'add' && usable('add', i, b.copy, c)
     ? h('li.pc-cell.slot', null, h('button.pc-add', { type: 'button', 'data-pc': `slot-${i}`, 'data-ga-action': `add:${i}`, 'aria-label': t('pcache.act.add', { n: i + 1 }) }, icon(ICONS.add)))
     : null);
   const copyLane = h('section.pc-lane.copy', { 'aria-label': t('pcache.lane') },
     h('div.pc-head', null, h('h3.pc-cap', null, t('pcache.lane'), h('span.pc-sum', null, t('pcache.sum', { n: tokens(sumOf(b.copy)) }))), h('div.pc-tools', null, ...TOOLS.map(tool), probeBtn)),
     h('ol.pc-strip', { 'aria-label': t('pcache.laneAria', { n: b.copy.length }) },
       ...b.copy.flatMap((x, i) => [slot(i), h('li.pc-cell', null, tile(x, i, {
-        act: held && held.tool !== 'add' && usable(held.tool, i, b.copy) ? `${held.tool}:${i}` : null,
-        label: held && held.tool !== 'add' ? t(`pcache.act.${held.tool}`, { n: i + 1 }) : blockLabel(x, i),
+        act: held && held.tool !== 'add' && usable(held.tool, i, b.copy, c) ? `${held.tool}:${i}` : null,
+        label: held && held.tool === 'undo' && !usable('undo', i, b.copy, c) ? blockLabel(x, i) : held && held.tool !== 'add' ? t(`pcache.act.${held.tool}`, { n: i + 1 }) : blockLabel(x, i),
         state: k && !s.probe?.refused ? (i < k.matchedBlocks ? 'kept' : 'redo') : null,
       }))]),
       slot(b.copy.length)),
