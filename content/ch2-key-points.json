@@ -961,6 +961,51 @@
         { "text": "Cumulative usage counts the main Agent's request input and output each round, not the separate summary requests.", "lines": [1064, 1064] },
         { "text": "Individual summarization's processed character count is only 10.9% of the original, yet its cumulative token usage is highest of six.", "lines": [1040, 1040] }
       ]
+    },
+    {
+      "id": "K43",
+      "section": "L1032-1036",
+      "points": [
+        { "text": "Keep the still-applicable system instruction and tool definitions stable at the front, so later compression can reuse that prefix.", "lines": [1034, 1034] },
+        { "text": "Cache before the replacement point is reusable; content at and after it is processed under the new prefix.", "lines": [1034, 1034] },
+        { "text": "Replacing history changes the prefix, so compression's benefit is weighed against the cost of rebuilding the cache.", "lines": [1032, 1032] },
+        { "text": "Compress history in batches where possible, rather than rewriting the same stretch of prefix every round.", "lines": [1036, 1036] },
+        { "text": "When keeping the most recent rounds, check that tool calls and their return values remain paired.", "lines": [1036, 1036] },
+        { "text": "Write the status of any unfinished operation into the summary.", "lines": [1036, 1036] }
+      ]
+    },
+    {
+      "id": "K44",
+      "section": "L432, L997, L1074-1075, L1088",
+      "points": [
+        { "text": "Compression keeps what later work needs: decisions, constraints, failures and citations.", "lines": [432, 432] },
+        { "text": "Bodies of pages that were checked but turned out irrelevant can be archived, freeing space for new input.", "lines": [997, 997] },
+        { "text": "To re-verify citations, keep the locations from which the original text can be retrieved.", "lines": [997, 997] },
+        { "text": "Large tool outputs are saved externally; the context keeps a summary preview and a way to read the rest.", "lines": [1074, 1074] },
+        { "text": "Web navigation bars and repeated footers can be filtered out before the result enters the context.", "lines": [1075, 1075] },
+        { "text": "Navigation bars, ads and duplicate content can be removed.", "lines": [1088, 1088] }
+      ]
+    },
+    {
+      "id": "K45",
+      "section": "L1072-1080",
+      "points": [
+        { "text": "Tool result budgeting saves large outputs externally; clearing irrelevant content filters navigation bars and footers.", "lines": [1074, 1075] },
+        { "text": "API-level context editing lets a service clear old tool results by rule; the client configures the trigger conditions.", "lines": [1076, 1076] },
+        { "text": "Archival summaries record goal, actions, results and unfinished items by round or stage, like a change log.", "lines": [1077, 1077] },
+        { "text": "Whole-session compression writes a handoff summary when local cleanup still cannot meet the budget.", "lines": [1078, 1078] },
+        { "text": "Repeated failure triggers a retry cap or circuit breaker, a saved recoverable state, then a smaller input or human hand-off.", "lines": [1078, 1078] },
+        { "text": "The mechanisms work in layers: entry control reduces one-off large outputs, local cleanup controls day-to-day growth.", "lines": [1080, 1080] }
+      ]
+    },
+    {
+      "id": "K46",
+      "section": "L1089",
+      "points": [
+        { "text": "In \"Sutskever left OpenAI in May 2024\", the person, time, action and organization together make a single fact.", "lines": [1089, 1089] },
+        { "text": "Compression should keep all of these elements.", "lines": [1089, 1089] },
+        { "text": "A fragment such as \"Sutskever left\" is hard to interpret.", "lines": [1089, 1089] }
+      ]
     }
   ]
 }

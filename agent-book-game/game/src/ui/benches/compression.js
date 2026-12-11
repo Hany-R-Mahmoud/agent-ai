@@ -3,11 +3,12 @@
 //   usage      request tiles added to a running-total dial, one handle on the total and one on the latest request
 //   tagged     jars tapped into the press (a tagged jar bounces back)
 //   ratio      a one-decimal dial
-// Part b (S070 compress-keep: keep, layer, fact) is a later worker: add its kinds to the switches below, or a `compression-keep.js` imported here.
-// Until then a keep, layer or fact case shows a short note and the lever only. Interface: ui/benches/index.js.
+// Part b (S070 compress-keep: keep, layer, fact) lives in compression-keep.js: a case of those kinds (see `bench.isKeep`) is handed to it; the hint, probe slip and lever stay here.
+// Interface: ui/benches/index.js.
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { check, kind as kindOf } from '../../engine/families/compression.js';
+import * as bench from './compression-keep.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const TRIGGER = ['threshold', 'usage', 'tagged', 'ratio'];
@@ -23,7 +24,7 @@ const totalOf = (c, b) => (b.tiles.length ? b.tiles.reduce((a, i) => a + c.reque
 const handles = (w) => ['pull', 'hold'].map((p) => ({ id: `handle:${w}:${p}` }));
 
 // build per shape (null = not placed yet: a dial never starts at 0 or at the answer; a handle starts unset)
-const init = (c) => ({
+const init = (c) => (bench.isKeep(c) ? bench.init(c) : {
   threshold: { compress: null },
   usage: { tiles: [], cumulativeTriggers: null, latestTriggers: null },
   tagged: { summarizeTogether: [] }, // shortcut: [] is the key only when every jar is tagged (never on a first-pass case); upgrade if the lead wants an explicit "press nothing" stop
@@ -31,7 +32,9 @@ const init = (c) => ({
 }[kindOf(c)] ?? {});
 
 const placed = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null));
-function engineBuild({ case: c, build: b }) {
+function engineBuild(ctx) {
+  const { case: c, build: b } = ctx;
+  if (bench.isKeep(c)) return bench.engineBuild(ctx);
   switch (kindOf(c)) {
     case 'threshold': return placed({ compress: b.compress });
     case 'usage': return placed({ cumulative: totalOf(c, b), cumulativeTriggers: b.cumulativeTriggers, latestTriggers: b.latestTriggers });
@@ -41,7 +44,9 @@ function engineBuild({ case: c, build: b }) {
   }
 }
 
-function legal({ case: c }) {
+function legal(ctx) {
+  const c = ctx.case;
+  if (bench.isKeep(c)) return bench.legal(ctx);
   switch (kindOf(c)) {
     case 'threshold': return handles('press');
     case 'usage': return [...c.requestInputs.map((_, i) => ({ id: `tile:${i}` })), ...handles('total'), ...handles('latest')];
@@ -52,7 +57,9 @@ function legal({ case: c }) {
 }
 
 const toggle = (list, x) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
-function act({ build: b }, id) {
+function act(ctx, id) {
+  if (bench.isKeep(ctx.case)) return bench.act(ctx, id);
+  const { build: b } = ctx;
   const [kind, a, p] = id.split(':');
   if (kind === 'handle' && HANDLES[a]) {
     const same = b[HANDLES[a]] === (p === 'pull');
@@ -72,11 +79,12 @@ function act({ build: b }, id) {
 
 // K41 and K42 tags of a commit, and of a handle, tile, jar or dial move as it would sit once placed.
 function tags(ctx, id) {
+  if (bench.isKeep(ctx.case)) return bench.tags(ctx, id);
   const kind = id.split(':')[0];
   if (kind === 'send') return ctx.fam.actionTags(ctx.case, engineBuild(ctx));
   if (!['handle', 'tile', 'jar', 'dial'].includes(kind)) return [];
   const next = structuredClone(ctx.build);
-  act({ build: next }, id);
+  act({ case: ctx.case, build: next }, id);
   return ctx.fam.actionTags(ctx.case, engineBuild({ case: ctx.case, build: next }));
 }
 
@@ -105,6 +113,7 @@ const showField = (f, v) => {
 
 // Ruling (`left` is an array): each field right or wrong against the key with its K rule, nothing more. Probe slip (`left` null): the consequence lines.
 export function effects({ case: c, build }, consequence, left = null) {
+  if (bench.isKeep(c)) return bench.effects({ case: c, build }, consequence, left);
   if (!isTrigger(c)) return [];
   if (left === null) return consequence ? probeLines(c, consequence) : [];
   const set = engineBuild({ case: c, build });
@@ -119,7 +128,7 @@ export default {
   tags,
   engineBuild,
   desk: (game) => desk(game),
-  maxProbes: 1, // route bench: one probe at most (concept)
+  maxProbes: ({ case: c }) => (bench.isKeep(c) ? 3 : 1), // compress-keep is a build bench (three probes), compress-trigger a route bench (one)
   effects,
   after: (root, game) => after(root, game),
 };
@@ -197,13 +206,13 @@ function desk(game) {
         h('span.cp-dlabel', null, t('cmp.ratio')),
         h('output.cp-big', { 'aria-label': v === null ? t('cmp.unset') : null }, v === null ? '–' : `${v}%`),
         h('div.cp-steps', null, ...RATIO_STEPS.map(step))));
-  } else panel = null; // part b's kinds (keep, layer, fact): the hint says the bench is not open
+  } else panel = bench.panel(game);
 
   const probeBtn = h('button.cp-go.probe', { type: 'button', 'data-cp': 'probe', 'data-ga-action': canProbe ? 'probe' : null, disabled: !canProbe, title: canProbe ? null : t('cmp.probe.none') }, t('bench.probe'));
   const note = s.probe?.consequence ? h('div.cp-note', { role: 'status' }, h('b.cp-notehead', null, t('bench.probeTitle')), ...effects({ case: c, build: b }, s.probe.consequence).map((x) => h('p', null, x))) : null;
   return h('section.desk', { 'aria-label': t('bench.customer') },
     // the hint sits in the capsule (the shared `.hint` slot would run into a long customer slip)
-    h('div.capsule.cp', null, h('p.cp-hint', null, t(`cmp.hint.${isTrigger(c) ? k : 'later'}`)), panel, isTrigger(c) ? h('div.cp-foot', null, probeBtn, note) : null),
+    h(bench.isKeep(c) ? 'div.capsule.cp.ck' : 'div.capsule.cp', null, h('p.cp-hint', null, t(`cmp.hint.${k}`)), panel, h('div.cp-foot', null, probeBtn, note)),
     h('button.lever', { type: 'button', 'data-ga-action': 'send' },
       h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
       h('span.lbl', null, t('bench.send'))));
