@@ -92,19 +92,14 @@ export function applyBuild(c, build = {}) {
   return Array.isArray(copy.removed) && copy.removed.every((t) => isBlock(c, t)) ? { ...c, removed: removedSet(c, copy.removed) } : null;
 }
 
-// The state a what-if can move, to tell a copy that changes nothing.
-function stateOf(c) {
-  const kind = kindOf(c);
-  if (kind === 'passback') return Object.keys(menuOf(c) ?? {}).map((k) => c[k]);
-  return kind === 'edit' ? c.change : removedSet(c, c.removed);
-}
-
-// Why the what-if is refused (no lamp burns), or null: 'invalid' (not a move this case has), 'same' (equals the real state).
-// No near-copy limit: these benches are not numeric (concept: one or two moves from the real state, never the real state).
+// Why the what-if is refused (no lamp burns), or null: 'invalid' (not a move this case has), 'same' (the copy solves to the real answer).
+// Outcomes are compared, not inputs (E-04): a different pin or menu move that ends in the real door, cracks or tray would show the key.
+// No near-copy limit: these benches are not numeric. A copy with another answer always exists: every menu move has a partner (passback),
+// `append` / `system` / `m<k>` differ in cracks (edit), a middle cut against a run flips the tray (trim).
 export function refusal(c, build = {}) {
   const copy = applyBuild(c, build);
   if (!copy) return 'invalid';
-  return JSON.stringify(stateOf(copy)) === JSON.stringify(stateOf(c)) ? 'same' : null;
+  return JSON.stringify(solve(copy)) === JSON.stringify(solve(c)) ? 'same' : null;
 }
 
 const sameSet = (a, b) => Array.isArray(a) && Array.isArray(b) && JSON.stringify([...new Set(a)].sort()) === JSON.stringify([...new Set(b)].sort());
@@ -158,7 +153,9 @@ export function actionTags(c, build = {}) {
 
 // `rules` maps K id -> {statement, ranges: [[from, to]...]} (greybox: game/data/greybox.json): K21 L509-534, K22 L523-532, K23 L602-606.
 export function ruling(c, answer, rules) {
-  const ids = c.rules?.length ? c.rules : { passback: ['K21', 'K22'], edit: ['K23'], trim: ['K23'] }[kindOf(c)];
+  const listed = c.rules?.length ? c.rules : { passback: ['K21', 'K22'], edit: ['K23'], trim: ['K23'] }[kindOf(c)];
+  const lead = kindOf(c) === 'passback' ? (c.protocol === 'qwen3-template' ? 'K21' : 'K22') : null; // E-09: the protocol's own rule first (data lists K21 first for all)
+  const ids = listed.includes(lead) ? [lead, ...listed.filter((id) => id !== lead)] : listed;
   const items = ids.map((id) => ({ id, ...rules[id] }));
   return {
     rules: ids,
@@ -212,7 +209,7 @@ export function generate(seed, tag, variant) {
   return {
     id: `reasoning-s${seed}${sfx ? `-${sfx}` : ''}`,
     tag: family,
-    rules: family === 'passback' ? ['K21', 'K22'] : ['K23'],
+    rules: family === 'passback' ? (body.protocol === 'qwen3-template' ? ['K21', 'K22'] : ['K22', 'K21']) : ['K23'], // the protocol's own rule leads
     ask: ask ?? PASSBACK_ASK,
     synthetic: true,
     ...rest,

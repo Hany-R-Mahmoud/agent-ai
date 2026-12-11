@@ -73,16 +73,16 @@ export function applyBuild(c, build = {}) {
   return c.prompt[a.scope] && KINDS.includes(a.kind) ? { ...c, action: { scope: a.scope, kind: a.kind, externalSideEffects: Boolean(a.externalSideEffects) } } : null;
 }
 
-// Why the what-if is refused (no lamp burns), or null: not a valid token, or equal to the real state in every field K24 / K25 reads.
+// Why the what-if is refused (no lamp burns), or null: not a valid token, or its consequence equals the real case's (E-05: outcomes, not tags).
+// sop: the copy's walk (steps, actions, stop) equals the real walk, so a missing file refuses every isConfig / sizeMB flip and "exactly 1 MB"
+// refuses any size up to 1 MB. rule-scope: the copy's count equals the real count (the consequence is the count only).
+// A copy with another consequence always exists: sop has a missing file against an existing one and the config / size steps in between;
+// rule-scope counts run 0 (file retry), 1 (a read, a modify, a network read), 2 and 3 (network retry), so a partner exists for every case.
 export function refusal(c, build = {}) {
   const copy = applyBuild(c, build);
   if (!copy) return 'invalid';
-  if (isSop(c)) {
-    const [a, b] = [c.file, copy.file];
-    return a.exists === b.exists && a.isConfig === b.isConfig && a.sizeMB === b.sizeMB ? 'same' : null;
-  }
-  const [a, b] = [c.action, copy.action];
-  return a.scope === b.scope && a.kind === b.kind && Boolean(a.externalSideEffects) === b.externalSideEffects ? 'same' : null;
+  if (isSop(c)) return JSON.stringify(solve(copy)) === JSON.stringify(solve(c)) ? 'same' : null;
+  return solve(copy).applies.length === solve(c).applies.length ? 'same' : null;
 }
 
 // What a build says in the answer's own shape (null: sop build without a gate). rule-scope: the tray; sop: the gates walked and the tokens on the parcel.

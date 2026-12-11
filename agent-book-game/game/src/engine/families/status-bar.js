@@ -72,10 +72,18 @@ export function buildAnswer(c, build = {}) {
   return board(counts, c.limitPerMerchant);
 }
 
+// E-22: a slider float (0.1 + 0.2 on a 0.05 dial) counts as its own last decimal place; the key has the decimals of alpha (`costParts().s`).
+const dial = (x, s) => (typeof x === 'number' && Number.isFinite(x) ? Number(x.toFixed(s)) : x);
+
 // ok when every field equals solve(c); `fields` says which are right (a field left unset is wrong).
 export function check(c, build = {}) {
   const answer = solve(c);
   const placed = buildAnswer(c, build);
+  if (kindOf(c) === 'cost') {
+    const { s } = costParts(c);
+    placed.replaceCost = dial(placed.replaceCost, s);
+    placed.appendCost = dial(placed.appendCost, s);
+  }
   const fields = Object.fromEntries(Object.keys(answer).map((f) => [f, same(answer[f], placed[f])]));
   return { ok: Object.values(fields).every(Boolean), answer, fields };
 }
