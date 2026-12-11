@@ -66,13 +66,15 @@ export function applyBuild(c, build = {}) {
 }
 
 // Why the what-if is refused (no lamp burns), or null: not a copy, the real state, or (kv-work) fewer than three positions away.
-// Strip: a copy whose four numbers equal the real strip's is refused too (the real strip itself, or a change after the first one),
-// because the lane never shows the real state's answer (concept line 13).
+// Strip: a copy with the real strip's seam or reused count is refused too (E-07): the real strip itself, or any change after the first one
+// (a later block's tokens or version), because the lane never shows the real seam or reused count (concept line 13).
+// A copy with another seam always exists (cut at another block boundary), except when blockSize exceeds the whole strip (reused is 0 for every copy).
 export function refusal(c, build = {}) {
   const copy = applyBuild(c, build);
   if (!copy) return 'invalid';
   if (isKv(c)) return copy.positions === c.positions ? 'same' : Math.abs(copy.positions - c.positions) < NEAR ? 'near' : null;
-  return JSON.stringify(solve(copy)) === JSON.stringify(solve(c)) ? 'same' : null;
+  const [real, got] = [solve(c), solve(copy)];
+  return real.firstChangeAtToken === got.firstChangeAtToken || real.reusedTokens === got.reusedTokens ? 'same' : null;
 }
 
 // What the world does with the what-if copy: the seam and the counts of the copy (never the real state's). Without a copy, a strip build
@@ -150,6 +152,7 @@ export function generate(seed, tag, variant) {
   let previous;
   let next;
   let story;
+  let stampAt = -1; // index of the edited block, when a plain edit may turn out to be a time stamp (K13)
   if (tag === 'tool-loading') {
     const front = pickInt(r, 2) === 1;
     const history = odd ? (front ? 10 + pickInt(r, 51) : 3000 + pickInt(r, 2001)) : tok(r);
@@ -169,14 +172,23 @@ export function generate(seed, tag, variant) {
     const at = { front: 0, middle: 1, end: n - 1 }[where];
     next = previous.map((b) => ({ ...b }));
     if (where !== 'none') {
-      if (kind === 'edit') next[at] = { ...next[at], version: 2 };
-      else if (kind === 'reorder') [next[Math.min(at, n - 2)], next[Math.min(at, n - 2) + 1]] = [next[Math.min(at, n - 2) + 1], next[Math.min(at, n - 2)]];
+      if (kind === 'edit') {
+        next[at] = { ...next[at], version: 2 };
+        stampAt = at;
+      } else if (kind === 'reorder') [next[Math.min(at, n - 2)], next[Math.min(at, n - 2) + 1]] = [next[Math.min(at, n - 2) + 1], next[Math.min(at, n - 2)]];
       else if (kind === 'drop') next.splice(at, 1);
       else next.splice(where === 'end' ? n : at, 0, { id: 'note-1', version: 1, tokens: tok(r) });
     }
     story = where === 'none' ? 'Nothing in the old request changes' : `One ${kind} at the ${where} of the request`;
   }
   const c = { id, tag: tag ?? 'prefix', story, ask: ASK, blockSize: 1, synthetic: true, previous, next: [...next, user()] };
+  // E-20: drawn after every other value (earlier draws keep their numbers). In 2 of 5 plain edits the edited block is a clock line, so ruleOf gives K13.
+  if (stampAt >= 0 && r() < 0.4) {
+    const stamp = (list) => list.map((b, i) => (i === stampAt ? { ...b, id: 'current-time' } : b));
+    c.previous = stamp(c.previous);
+    c.next = stamp(c.next);
+    c.story = `${story}: the block holds the current time, so its version changes every request`;
+  }
   c.rules = [...new Set(['K12', ruleOf(c)])];
   return c;
 }

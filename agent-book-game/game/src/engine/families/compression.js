@@ -249,11 +249,12 @@ function generateTrigger(r, counter) {
     return { rules: ['K41'], ask: askThr, ...share, latestRequestInput: thr - off };
   }
   if (shape === 'threshold') {
-    const latest = pickInt(r, 4) ? Math.floor(budget * (0.4 + 0.8 * r())) : thr + pickInt(r, 3) - 1; // anywhere, or one either side of the line
+    const latest = pickInt(r, 4) ? Math.floor(budget * (0.4 + 0.6 * r())) : thr + pickInt(r, 3) - 1; // anywhere, or one either side of the line
     return { rules: ['K41'], ask: askThr, ...share, latestRequestInput: latest };
   }
   if (shape === 'usage') {
     const inputs = Array.from({ length: 2 + pickInt(r, 5) }, () => Math.floor(budget * (0.05 + 0.35 * r())));
+    if (r() < 0.4) inputs[inputs.length - 1] = Math.floor(budget * (0.75 + 0.25 * r())); // E-14: in 2 of 5 draws the latest request reaches the line (or just under it), so latestTriggers varies
     return { rules: ['K41', 'K42'], ask: `Budget ${fmt(budget)} tokens, ${SHARE_TEXT}. The recorded run checked cumulative input; the revised program checks the latest request. Which one triggers here?`, ...share, requestInputs: inputs };
   }
   if (shape === 'tagged') {
@@ -279,7 +280,7 @@ function generateKeep(r, counter) {
     return { rules: ['K43', 'K44'], ask: 'Compressing the history: what happens to each item?', items: shuffle(r, [...must, ...rest.slice(0, Math.max(0, n - must.length))]) };
   }
   if (shape === 'layer') { // counter-case: not the one summary step that handles everything
-    const pool = counter ? ['one_large_tool_output', 'service_supports_rule_based_clearing', 'compression_fails_repeatedly'] : Object.keys(SITUATIONS);
+    const pool = counter ? ['one_large_tool_output', 'service_supports_rule_based_clearing'] : Object.keys(SITUATIONS); // E-15: compression_fails_repeatedly is mechanism 5 (whole-session), the concept's non-counter
     return { rules: ['K45'], ask: 'Which of the five compression mechanisms handles this?', situation: pool[pickInt(r, pool.length)] };
   }
   const facts = FACTS[pickInt(r, FACTS.length)];
