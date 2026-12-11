@@ -19,7 +19,7 @@ const walk = (game, rel) => fs.readdirSync(path.join(game, rel), { withFileTypes
 });
 
 export function precacheFiles(game = defaultGame) {
-  const top = fs.readdirSync(game).filter((n) => n.endsWith('.css') || n === 'index.html' || n === 'manifest.webmanifest');
+  const top = fs.readdirSync(game).filter((n) => n.endsWith('.css') || n === 'index.html' || n === 'manifest.webmanifest' || n === 'LICENSE-book.txt');
   return [...top, ...FOLDERS.flatMap((f) => walk(game, f))].filter((f) => !SKIP.has(f)).sort();
 }
 

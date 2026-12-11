@@ -23,7 +23,7 @@ test('the precache list covers every file under the listed folders (and nothing 
   assert.ok(need.length > 150, 'the folders hold the chapter');
   assert.deepEqual(need.filter((f) => !listed.includes(f)), [], 'every file is listed');
   assert.ok(!listed.includes('art/social.png'));
-  for (const f of ['index.html', 'manifest.webmanifest', ...fs.readdirSync(game).filter((n) => n.endsWith('.css'))]) assert.ok(listed.includes(f), `${f} is listed`);
+  for (const f of ['index.html', 'manifest.webmanifest', 'LICENSE-book.txt', ...fs.readdirSync(game).filter((n) => n.endsWith('.css'))]) assert.ok(listed.includes(f), `${f} is listed`);
   assert.deepEqual(listed.filter((f) => !fs.existsSync(path.join(game, f))), [], 'no listed file is missing');
 });
 

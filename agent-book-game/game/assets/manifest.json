@@ -1,4 +1,533 @@
 {
   "version": 1,
-  "assets": []
+  "note": "assets: files under game/assets/ (the only folder checkManifest walks), paths relative to it. reuse: the Outfit and Plus Jakarta Sans fonts, paths relative to game/. outside: shipped files that live in game/art/ and game/fonts/temml/, paths relative to game/; same entry shape as assets, kept apart so the harness check does not look for them under game/assets/.",
+  "assets": [
+    {
+      "path": "book/fig2-1.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-2.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-3.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-4.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-5.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-6.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-7.webp",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-8.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-9.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-10.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-11.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-12.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-13.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-14.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-15.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-16.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    },
+    {
+      "path": "book/fig2-17.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+      }
+    }
+  ],
+  "reuse": [
+    {
+      "path": "fonts/outfit-latin-700-normal.woff2",
+      "licenseFile": "fonts/OFL-Outfit.txt",
+      "version": "5.3.1",
+      "source": {
+        "kind": "reuse",
+        "author": "The Outfit Project Authors",
+        "url": "https://www.npmjs.com/package/@fontsource/outfit",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "fonts/outfit-latin-800-normal.woff2",
+      "licenseFile": "fonts/OFL-Outfit.txt",
+      "version": "5.3.1",
+      "source": {
+        "kind": "reuse",
+        "author": "The Outfit Project Authors",
+        "url": "https://www.npmjs.com/package/@fontsource/outfit",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "fonts/plus-jakarta-sans-latin-400-normal.woff2",
+      "licenseFile": "fonts/OFL-PlusJakartaSans.txt",
+      "version": "5.3.1",
+      "source": {
+        "kind": "reuse",
+        "author": "The Plus Jakarta Sans Project Authors",
+        "url": "https://www.npmjs.com/package/@fontsource/plus-jakarta-sans",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "fonts/plus-jakarta-sans-latin-500-normal.woff2",
+      "licenseFile": "fonts/OFL-PlusJakartaSans.txt",
+      "version": "5.3.1",
+      "source": {
+        "kind": "reuse",
+        "author": "The Plus Jakarta Sans Project Authors",
+        "url": "https://www.npmjs.com/package/@fontsource/plus-jakarta-sans",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "fonts/plus-jakarta-sans-latin-600-normal.woff2",
+      "licenseFile": "fonts/OFL-PlusJakartaSans.txt",
+      "version": "5.3.1",
+      "source": {
+        "kind": "reuse",
+        "author": "The Plus Jakarta Sans Project Authors",
+        "url": "https://www.npmjs.com/package/@fontsource/plus-jakarta-sans",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "fonts/plus-jakarta-sans-latin-700-normal.woff2",
+      "licenseFile": "fonts/OFL-PlusJakartaSans.txt",
+      "version": "5.3.1",
+      "source": {
+        "kind": "reuse",
+        "author": "The Plus Jakarta Sans Project Authors",
+        "url": "https://www.npmjs.com/package/@fontsource/plus-jakarta-sans",
+        "license": "OFL-1.1"
+      }
+    }
+  ],
+  "outside": [
+    {
+      "path": "art/area-ch2.webp",
+      "kind": "background",
+      "size": {
+        "w": 1600,
+        "h": 1200
+      },
+      "use": "area opening card (chapter 2), room-open.js",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/cast-clerk.webp",
+      "kind": "sprite",
+      "size": {
+        "w": 900,
+        "h": 1200
+      },
+      "use": "the Clerk at the hatch",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/chapter-end.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "chapter end screen",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/icon-192.png",
+      "kind": "icon",
+      "size": {
+        "w": 192,
+        "h": 192
+      },
+      "use": "tab and home-screen icon",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/icon-512.png",
+      "kind": "icon",
+      "size": {
+        "w": 512,
+        "h": 512
+      },
+      "use": "web app icon",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/icon-maskable-512.png",
+      "kind": "icon",
+      "size": {
+        "w": 512,
+        "h": 512
+      },
+      "use": "web app icon, maskable",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/key-art-tall.webp",
+      "kind": "background",
+      "size": {
+        "w": 1080,
+        "h": 1920
+      },
+      "use": "title screen, phone",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/key-art.webp",
+      "kind": "background",
+      "size": {
+        "w": 1600,
+        "h": 1200
+      },
+      "use": "title screen, wide",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/part-api.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "opening card of part \"api\", room-open.js",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/part-cache.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "opening card of part \"cache\", room-open.js",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/part-compression.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "opening card of part \"compression\", room-open.js",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/part-prompts.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "opening card of part \"prompts\", room-open.js",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/part-skills.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "opening card of part \"skills\", room-open.js",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/part-status.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "opening card of part \"status\", room-open.js",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "art/social.png",
+      "kind": "ui",
+      "size": {
+        "w": 1200,
+        "h": 630
+      },
+      "use": "share card, only if the owner publishes",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+      }
+    },
+    {
+      "path": "fonts/temml/Temml.woff2",
+      "kind": "font",
+      "use": "math glyphs, fonts/temml/Temml-Local.css",
+      "source": {
+        "kind": "reuse",
+        "author": "Temml (Ron Kok)",
+        "url": "https://www.npmjs.com/package/temml",
+        "version": "0.14.1",
+        "license": "MIT",
+        "note": "the licence text is not shipped in game/; copy the package LICENSE next to the font"
+      }
+    }
+  ]
 }

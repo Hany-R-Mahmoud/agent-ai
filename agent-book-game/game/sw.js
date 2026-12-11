@@ -1,8 +1,10 @@
 // Offline cache. The VERSION and FILES between the markers are written by tools/build-sw.mjs: re-run it after any change to a listed file.
 // Cache-first for listed files of this origin only; lab links, other origins and unlisted URLs go to the network untouched. Never reads localStorage.
 /* build-sw:start */
-const VERSION = '26ff42031024';
+const VERSION = '8af8cf8ca569';
 const FILES = [
+  'LICENSE-book.txt',
+  'art.css',
   'art/area-ch2.webp',
   'art/cast-clerk.webp',
   'art/chapter-end.webp',
@@ -98,11 +100,13 @@ const FILES = [
   'data/ch2/cases/status-bar.json',
   'data/ch2/first-pass.json',
   'data/ch2/key-points.json',
+  'data/ch2/lab-stars.json',
   'data/ch2/labs.json',
   'data/ch2/questions.json',
   'data/ch2/rooms.json',
   'data/ch2/rules.json',
   'data/ch2/steps.json',
+  'end.css',
   'fonts/OFL-Outfit.txt',
   'fonts/OFL-PlusJakartaSans.txt',
   'fonts/fonts.css',
@@ -116,6 +120,7 @@ const FILES = [
   'fonts/temml/Temml.woff2',
   'i18n/en.json',
   'index.html',
+  'lab.css',
   'manifest.webmanifest',
   'offline.css',
   'question.css',
@@ -185,8 +190,11 @@ const FILES = [
   'src/ui/benches/status-bar-cost.js',
   'src/ui/benches/status-bar.css',
   'src/ui/benches/status-bar.js',
+  'src/ui/chapter-end.js',
+  'src/ui/credits.js',
   'src/ui/dom.js',
   'src/ui/index-view.js',
+  'src/ui/lab-card.js',
   'src/ui/progress-view.js',
   'src/ui/question.js',
   'src/ui/reading.js',
