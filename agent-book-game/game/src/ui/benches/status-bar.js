@@ -1,10 +1,11 @@
 // Status-bar plugin, part a (S056 call-count, K35 and K36): a spike of dockets, a peg per merchant, the tally board.
 // Tap-pick a docket, then tap its merchant's peg (it stands as its own docket) or the docket it repeats (it merges into it).
 // A TODO stamp (K37, a review or retry draw) is the same pick-and-drop onto an accept or refuse socket. Every control carries data-ga-action.
-// The status-cost kind (S061) is part b: until it merges the desk shows a card with no moves (see docs/worker-notes/bench-status-bar.md).
+// The status-cost kind (S061, K38, part b) lives in status-bar-cost.js: this file dispatches to it by the case's kind.
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { check, buildAnswer, actionTags } from '../../engine/families/status-bar.js';
+import * as cost from './status-bar-cost.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -26,14 +27,14 @@ function settle(c, d) {
   });
 }
 
-// build = {dockets: [{peg, merged}|null per event]} (null until placed), {valid: null|boolean} for a TODO stamp, {} for status-cost (part b).
+// build = {dockets: [{peg, merged}|null per event]} (null until placed), {valid: null|boolean} for a TODO stamp, {cheaper, replaceCost, appendCost} for status-cost.
 // `held` = {i} while a docket is in hand.
-const init = (c) => ({ count: { dockets: c.events?.map(() => null) }, todo: { valid: null }, cost: {} })[kindOf(c)];
-const engineBuild = ({ build }) => (build.valid === null ? {} : build);
+const init = (c) => ({ count: { dockets: c.events?.map(() => null) }, todo: { valid: null }, cost: cost.init() })[kindOf(c)];
+const engineBuild = ({ build }) => ('cheaper' in build ? cost.engineBuild({ build }) : build.valid === null ? {} : build);
 
 function legal({ case: c, build, held }) {
   const k = kindOf(c);
-  if (k === 'cost') return [];
+  if (k === 'cost') return cost.legal({ held });
   const picks = (k === 'todo' ? [0] : c.events.map((_, i) => i)).filter((i) => i !== held?.i).map((i) => ({ id: `pick:${i}` }));
   if (!held) return picks;
   const drops = k === 'todo' ? ['accept', 'refuse'].map((v) => ({ id: `put:${v}` })) : [...pegsOf(c).map((m) => ({ id: `put:${m}` })), ...targets(c, build.dockets, held.i).map((j) => ({ id: `merge:${j}` }))];
@@ -41,6 +42,7 @@ function legal({ case: c, build, held }) {
 }
 
 function act(ctx, id) {
+  if (kindOf(ctx.case) === 'cost') return cost.act(ctx, id);
   const [verb, a] = id.split(':');
   const { build: b, case: c } = ctx;
   if (verb === 'cancel') ctx.held = null;
@@ -68,6 +70,7 @@ function act(ctx, id) {
 
 // K35 and K36 tags of a commit, and of a drop as it would sit once placed. Pick and cancel carry none.
 function tags(ctx, id) {
+  if (kindOf(ctx.case) === 'cost') return cost.tags(ctx, id);
   const verb = id.split(':')[0];
   if (verb === 'send') return ctx.fam.actionTags(ctx.case, engineBuild(ctx));
   if (verb !== 'put' && verb !== 'merge') return [];
@@ -85,6 +88,7 @@ function probeLines(k) {
 
 // Probe slip (`left` null): the board for the pegs as placed. Ruling (`left` an array): each merchant's count against the key, then the rule each fault breaks.
 export function effects({ case: c, build }, cons, left = null) {
+  if (kindOf(c) === 'cost') return cost.effects({ case: c, build }, cons, left);
   if (left === null) return cons ? probeLines(cons) : [];
   const eb = engineBuild({ build });
   const { answer } = check(c, eb);
@@ -109,7 +113,7 @@ export default {
   tags,
   engineBuild,
   desk: (game) => desk(game),
-  maxProbes: 3, // build bench: three probes, the board for the pegs as placed (the lamp is the price); a TODO stamp has no probe button
+  maxProbes: ({ case: c }) => (kindOf(c) === 'cost' ? 1 : 3), // call-count is a build bench (three probes, the lamp is the price; a TODO stamp has no probe button); status-cost is a route bench (one probe)
   effects,
   after: (root, game) => after(root, game),
 };
@@ -132,6 +136,7 @@ function desk(game) {
   const b = s.build;
   const held = s.held;
   const k = kindOf(c);
+  if (k === 'cost') return cost.desk(game);
   const cons = s.probe?.consequence ?? null;
   const canProbe = k === 'count' && b.dockets.some(Boolean) && game.legal().some((a) => a.id === 'probe');
   const ev = (e) => t(`stat.ev.${e.event}`);
@@ -180,9 +185,6 @@ function desk(game) {
     work = h('div.st-work.todo', null,
       h('button.st-piece', { type: 'button', 'data-st': 'piece', 'data-ga-action': mine ? 'cancel' : 'pick:0', 'aria-pressed': String(mine), 'aria-label': t('stat.piece', { status: c.status }) }, h('span.st-token', { 'aria-hidden': 'true' }), t('stat.piece', { status: c.status })),
       h('div.st-socks', null, sock('accept'), sock('refuse')));
-  } else {
-    ticket = h('section.st-ticket', null, h('h3.st-cap', null, t('stat.ticket')));
-    work = h('p.st-later', { role: 'status' }, t('stat.later'));
   }
 
   const note = cons ? h('div.st-note', { role: 'status' }, ...probeLines(cons).map((x) => h('p', null, x))) : null;

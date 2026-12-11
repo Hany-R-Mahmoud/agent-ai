@@ -17,7 +17,7 @@ Status: part a built and play-checked. Not committed. Tests written, not run: `t
 
 ## Other kinds (part a's only STEPS = S056)
 - TODO stamp (K37, `todo-valid`/`todo-invalid` and the generator's even-seed draws, which include retry draws after a wrong commit in first pass): built interactive in every phase, not read-only, because a retry draw can be a TODO and a read-only desk would be a dead end. Pick the status docket, drop it on an accept or refuse socket (`{valid}`); no probe button (consequence is `null`).
-- status-cost (S061, K38): part b. Now `legal` returns no moves and the desk shows a card "This bench is not built yet. Come back later."; Send commits an empty build (wrong, burns a lamp). The lead should not merge part a ahead of part b into a profile that has to pass S061, or should gate S061 as `soon` until part b merges.
+- status-cost (S061, K38): was part b's; the "not built yet" card is gone, see "Part b" below (the history of part a alone: `legal` returned no moves, Send committed an empty build).
 - Part b: add the cost kind in the same file or `status-bar-cost.js` imported by it; `init` already returns `{}` for cost, `engineBuild` passes it through, and `desk` has the `else` branch to replace.
 
 ## Checks (logs in `BF/.logs/bench-status-a-*.log`)
@@ -35,3 +35,34 @@ Status: part a built and play-checked. Not committed. Tests written, not run: `t
 ## Strings added
 45 keys with the prefix `stat.`: ticket, facts, basis, event words, spike and board labels, docket and peg labels, drop slot, hints (count, todo, cost), held lines, probe none, gate open and shut, ruling lines (right, wrong, unset, K35, K36, TODO right and wrong), TODO sockets, "not built yet".
 - Not done: `npx ga shots .worktrees/bench-status-a/agent-book-game` was started in the background and had not finished (empty log `BF/.logs/bench-status-a-shots.log`) when this worker stopped at the tool cap; run it once and open its opening, mid-play and result images. Also not opened: the 1280 and 390 `status-todo`, `status-ruling`, `status-bench` and the 1280 review stills.
+
+# Part b (S061 status-cost, K38; worker 28, bench-status-b)
+
+Status: built and play-checked. Not committed. Tests written, not run: `tests/status-bar-cost-bench.test.mjs` (`node --check` only). S061 now has no `soon` phase and no "not built yet" card; part a's S056 play check passes again on this worktree.
+
+## Files
+- `game/src/ui/benches/status-bar-cost.js` (new): the cost kind `{init, legal, act, tags, engineBuild, effects, desk}`. `status-bar.js` imports it and dispatches by `kindOf(c) === 'cost'` in `init`, `engineBuild` (by the build's `cheaper` key), `legal`, `act`, `tags`, `effects`, `desk`; `maxProbes` is now a function of ctx (1 for cost, 3 for call-count and TODO). The `else` card branch and `stat.later` are gone.
+- `status-bar.css`: `.st-later` removed, a `.sc-` block appended (all under the capsule's own `.capsule.st.sc`; no global `.pile` or `.hint`: the hint is a `p.sc-hint` inside the capsule, with its own cancel button). No new `<link>`.
+- `game/i18n/en.json`: `stat.later` removed, `stat.hint.cost` reworded, 34 new keys `stat.cost.*`.
+- `content/ch2-key-points.json`: `rules` K38 (6 bullets, L965 to L973); `check-key-points.mjs` 0 problems.
+- `tools/stills.mjs`: `statusCostStills` behind `--only=status-cost`.
+
+## How it plays
+- Build `{cheaper, replaceCost, appendCost}`, each `null` at the start (dials show a dash, never 0; 0 is a real answer when R = 0). `engineBuild` drops the nulls.
+- Moves: `pick:chip` / `cancel`; `put:replace` (old spot on the tape), `put:append` (tail), `put:equal` (the pivot, break-even); `dial:<field>:<step>` with steps 10000, 1000, 100, 10, 1 and 0.05, plus and minus (12 buttons per dial, 44 px). 0.05 is the finest step because alpha is on a 0.05 grid, so both costs are too (shortcut: a case with a finer alpha needs a finer step). Dial range 0 to 300,000 (draws top out near 220,000).
+- Ticket: S, N, alpha and R as read-only figures, plus the unit line. Probe: one lamp, `consequence` only: "The till for <lane> prints an extra <cost>." (the cost of the lane the chip sits in, never the other lane, never the key); no probe while the chip is unplaced or on the pivot.
+- Ruling: three lines (replace cost, append cost, cheaper lane), each right or wrong with K38; key points (6 bullets) come from the K38 `rules` entry once the lead regenerates `data/ch2/key-points.json`.
+- `status-cost-long-status`: replace is right (3420 against 9500), append is the trap and tags `K38:violate`; `knowledge.json` K38 verification wording is still the engine note's open issue (not mine to edit).
+
+## Checks (logs `BF/.logs/bench-status-b-*.log`)
+- `tools/check.mjs`: 63 files, 0 failed. `ga spec-check .worktrees/bench-status-b/agent-book-game --lint`: well formed. `check-engine.mjs status-bar`: 11/11 keys, 400/400 seeds, 0 mismatches.
+- Play check `bench-status-b-playcheck.mjs` (fresh profile, 1280x800, port 5438, `__abg.jump('S061')`): the three first-pass cases with the key build (book 450 append, long status 3420 replace, break-even on the pivot), probe on the first two (lane till printed, lamp 3 to 2), commit to a ruling each, S061 done with `best['status-bar']` 2 and the machine walked on (to S001, the first unfinished required step of the scratch profile); a review counter-case (`status-bar-s506992619-review`, append wins) with the wrong lane: ruling with three lines, lamps 3 to 2, new seed `status-bar-s547495619-retry`, then the key build right; a fresh dial shows a dash; 0 console errors. No what-if, so no refused-copy check.
+- Part a re-run (`bench-status-b-s056check.mjs`, copy of part a's script): all ok, 0 console errors.
+- Stills `BF/agent-book-game/qa/shots/bench-status-b/` (both sizes): `statuscost-hand`, `-bench`, `-probe`, `-ruling`, `-review`. Opened: bench 1280, hand 390, probe 1280, probe 390. Look notes: no text under 14 px; on phone the ticket, the held line, the chip, the tape and the pivot fill the first screen and the dials follow by scrolling (Send stays in the lower row); on 1280x800 the capsule scrolls (the dials and probe bar sit below the fold, as in part a's review case). The probe slip was only checked in the scrolled state.
+
+## Not done / items for other owners
+- `npx ga shots .worktrees/bench-status-b/agent-book-game` was not run (cap); its default path does not reach S061 anyway.
+- Not opened: `statuscost-ruling` and `statuscost-review` stills (both sizes), and the 390 bench still.
+- Lead: `data/ch2/key-points.json` regenerates from `content/ch2-key-points.json` (`tools/build-data.mjs`) at merge; until then the ruling shows the K38 statement as one bullet.
+- Lead: K38 `verification` line in `design/knowledge.json` still says replace-by-habit is the trap on `status-cost-long-status` (it is the append lane there). Engine notes already list it.
+- No `refusal` is needed: a probe with no lane placed is `null` and the desk disables the button (only `__GA__` legalActions can still send `probe`, which burns a lamp for `null`, same note as part a).
