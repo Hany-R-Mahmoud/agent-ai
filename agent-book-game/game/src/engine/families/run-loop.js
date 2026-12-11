@@ -99,15 +99,17 @@ const MAX_ROUNDS = 8;
 
 // Same seed, same case. Varies what the family's `replay` names: tool rounds before the final reply (0 to 12), tool calls per round (1 to 4).
 // Odd seed = counter-case: the final reply comes on call nine or later, so K8 stops the loop first. Even seed = a plain draw.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
+  const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
-  const rounds = seed % 2 ? MAX_ROUNDS + pickInt(r, 5) : pickInt(r, 13);
+  const rounds = odd ? MAX_ROUNDS + pickInt(r, 5) : pickInt(r, 13);
   const modelReplies = Array.from({ length: rounds }, () => ({
     tool_calls: Array.from({ length: 1 + pickInt(r, 4) }, () => TOOLS[pickInt(r, TOOLS.length)]),
   }));
   modelReplies.push('final');
   return {
-    id: `run-loop-s${seed}${tag ? `-${tag}` : ''}`,
+    id: `run-loop-s${seed}${sfx ? `-${sfx}` : ''}`,
     tag: tag ?? 'run-loop',
     rules: ['K8'],
     maxRounds: MAX_ROUNDS,

@@ -160,16 +160,18 @@ function cents(r, n) {
 // Same seed, same case. Varies what the family's `replay` names: token count (3 to 8), visible weights (two decimals, sum 1), query position.
 // Odd seed = counter-case (concept): a mask case with the query at the first position (all later blocks masked) or, on 8 tokens, at the last (none masked).
 // Even seed = a plain draw of any of the three kinds.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
+  const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
-  const base = { id: `attention-s${seed}${tag ? `-${tag}` : ''}`, tag: tag ?? 'attention', rules: ['K11'], synthetic: true };
+  const base = { id: `attention-s${seed}${sfx ? `-${sfx}` : ''}`, tag: tag ?? 'attention', rules: ['K11'], synthetic: true };
   const mask = (n, q) => ({
     ...base,
     ask: `Which positions can the query at position ${q} (${WORDS[q]}) read?`,
     tokens: WORDS.slice(0, n),
     query: q,
   });
-  if (seed % 2) return pickInt(r, 2) ? mask(8, 7) : mask(3 + pickInt(r, 6), 0);
+  if (odd) return pickInt(r, 2) ? mask(8, 7) : mask(3 + pickInt(r, 6), 0);
   const n = 3 + pickInt(r, 6);
   const kind = pickInt(r, 3);
   if (kind === 0) {

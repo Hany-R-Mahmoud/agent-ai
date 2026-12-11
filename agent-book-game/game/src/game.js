@@ -82,7 +82,7 @@ export function createGame({ chapter, cases, labs = [] }) {
         Object.assign(s, { caseIdx: 0, nCases: s.review ? 1 : list.length, caseStars: [], retries: 0, stake: !s.review && s.cold === st.room ? 1 : 0 });
         s.lamps = LAMPS - s.stake; // a lit cold mark starts every case of a later bench in this room with one lamp burnt
         const seed = s.review ? caseSeed((readSave().reviews[id] ?? 0) + 1) : 0;
-        startCase(s.review ? fam().generate(seed, 'review') : pool.find((c) => c.id === list[0]), seed % 2 === 1);
+        startCase(s.review ? fam().generate(seed, st.tag, 'review') : pool.find((c) => c.id === list[0]), seed % 2 === 1);
       } else s.phase = 'soon'; // an empty or missing first-pass case: the step stops here instead of throwing
     } else s.phase = 'soon'; // no plugin for this family yet (and question steps): the run stops here
     persist();
@@ -165,7 +165,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     const st = stepOf(s.step);
     if (!s.result.ok) {
       s.retries += 1;
-      startCase(fam().generate(caseSeed(1000 + s.retries), 'retry')); // same slot, new seed, one lamp lighter
+      startCase(fam().generate(caseSeed(1000 + s.retries), st.tag, 'retry')); // same slot, new seed, one lamp lighter
     } else if (s.caseIdx + 1 < s.nCases) {
       s.caseIdx += 1;
       s.lamps = LAMPS - s.stake; // each case of a bench opens with fresh lamps

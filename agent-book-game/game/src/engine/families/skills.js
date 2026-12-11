@@ -115,21 +115,23 @@ const ASK = {
 // Same seed, same case; `tag` picks the shape ('skill-routing' by default, or 'skill-draft').
 // Odd seed = counter-case: routing, a typed command that loads the body directly or a task no spine matches; draft, one that needs no extra clause.
 // Even seed = a plain draw.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
+  const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
   const t = tag ?? 'skill-routing';
-  const base = { id: `skills-s${seed}${tag ? `-${tag}` : ''}`, tag: t, synthetic: true };
+  const base = { id: `skills-s${seed}${sfx ? `-${sfx}` : ''}`, tag: t, synthetic: true };
   if (t === 'skill-draft') {
-    const present = seed % 2 ? [...DRAFT_PARTS] : DRAFT_PARTS.filter(() => r() < 0.7);
+    const present = odd ? [...DRAFT_PARTS] : DRAFT_PARTS.filter(() => r() < 0.7);
     return { ...base, rules: ['K33'], ask: ASK.skillDraft, present };
   }
   const catalog = BOOK.filter((_, i) => i === 0 || r() < 0.75).map((s) => ({ name: s.name, use: [...s.use], skip: [...s.skip] }));
   let taskIntent;
   let typed;
-  if (seed % 2 && pickInt(r, 2) === 0) {
+  if (odd && pickInt(r, 2) === 0) {
     const uses = catalog.flatMap((s) => s.use);
     [taskIntent, typed] = [uses[pickInt(r, uses.length)], true];
-  } else if (seed % 2) {
+  } else if (odd) {
     [taskIntent, typed] = [SKIPS[pickInt(r, SKIPS.length)], false];
   } else {
     [taskIntent, typed] = [INTENTS[pickInt(r, INTENTS.length)], r() < 0.25];

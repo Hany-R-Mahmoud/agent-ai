@@ -111,11 +111,13 @@ const ASK = 'What is Cache% for this run? If hit records are given, what is Hit%
 
 // Same seed, same case. Varies what the family's `replay` names: cached and input tokens, requests with a hit, with a miss, and unknown (blank).
 // Odd seed = counter-case (concept): Hit% 100 (no misses) with Cache% 5 to 15 and blank receipts present. Even seed = a plain draw (one case in three has no receipts).
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
+  const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
-  const base = { id: `cache-share-s${seed}${tag ? `-${tag}` : ''}`, tag: tag ?? 'cache-share', rules: ['K17'], synthetic: true, ask: ASK };
+  const base = { id: `cache-share-s${seed}${sfx ? `-${sfx}` : ''}`, tag: tag ?? 'cache-share', rules: ['K17'], synthetic: true, ask: ASK };
   const inputTokens = 1000 + pickInt(r, 9000);
-  if (seed % 2) {
+  if (odd) {
     const hits = 1 + pickInt(r, 3);
     const cachedTokens = Math.floor((inputTokens * (5 + pickInt(r, 11))) / 100);
     return { ...base, cachedTokens, inputTokens, requestsWithHit: hits, requestsWithMiss: 0, requests: hits + 1 + pickInt(r, 3) };
