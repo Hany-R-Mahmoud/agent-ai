@@ -33,6 +33,8 @@ export function checkKeyPoints() {
   const unitIds = new Set(sections.units.map((u) => u.id));
   const readSteps = new Map(); // unit id -> coverage-map read step
   for (const s of coverage.steps) if (s.type === 'read') readSteps.set(s.unit, s);
+  // I-1: a unit with no read step (thought-questions) opens its first question step (S075); lines from sections.json
+  for (const s of coverage.steps) if (s.type === 'question' && !readSteps.has(s.unit)) readSteps.set(s.unit, { step: s.step, lines: sections.units.find((u) => u.id === s.unit)?.lines });
   const ruleById = new Map(rules.rules.map((r) => [r.id, r]));
 
   const problems = [];
