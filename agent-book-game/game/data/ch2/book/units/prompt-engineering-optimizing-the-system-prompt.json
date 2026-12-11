@@ -1,0 +1,14 @@
+{
+ "id": "prompt-engineering-optimizing-the-system-prompt",
+ "heading": "Prompt Engineering: Optimizing the System Prompt",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Prompt engineering uses instructions, workflows, and examples to guide a model through a specific task. This section focuses on the <strong>system prompt</strong>: like an employee handbook, it describes the Agent's identity, goals, behavioral rules, and workflow. In this chapter's API examples, this content is provided through the <code>system</code> message.</p>",
+   "lines": [
+    638,
+    638
+   ]
+  }
+ ]
+}

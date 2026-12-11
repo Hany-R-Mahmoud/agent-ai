@@ -1,0 +1,38 @@
+{
+ "id": "from-cache-mechanics-to-designing-context-content",
+ "heading": "From Cache Mechanics to Designing Context Content",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>With an understanding of how the cache reuses computation, the next step is to decide what goes into each round's input and how that content is updated. The rest of the chapter has three parts:</p>",
+   "lines": [
+    630,
+    630
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Prompt engineering and Agent Skills</strong>: First design the system instruction and tool definitions, which state the goal, the rules, and how to operate; then load domain knowledge on demand through progressive disclosure. Defense against prompt injection focuses on the source of external content entering the context and the boundaries of its instructions.</li></ul>",
+   "lines": [
+    632,
+    632
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>The Agent status bar</strong>: Provides the model with state such as task progress, a summary of environment observations, and call counts, reducing the cost of rederiving them from a long history. Like the time, battery, and network status on a phone, it keeps the current runtime situation visible.</li></ul>",
+   "lines": [
+    633,
+    633
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Context compression</strong>: Keeps the information later decisions need as the history grows, and decides when to compress, how to organize summaries, and how to handle cache recomputation and task continuation.</li></ul>",
+   "lines": [
+    634,
+    634
+   ]
+  }
+ ]
+}

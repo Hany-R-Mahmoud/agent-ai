@@ -1,0 +1,540 @@
+[
+ {
+  "id": "intro",
+  "heading": "Context Engineering",
+  "lines": [
+   1,
+   5
+  ],
+  "blocks": 2,
+  "figures": [
+   "fig2-1.svg"
+  ],
+  "notes": []
+ },
+ {
+  "id": "context-putting-model-capability-to-work-on-a-specific-task",
+  "heading": "Context: Putting Model Capability to Work on a Specific Task",
+  "lines": [
+   7,
+   39
+  ],
+  "blocks": 13,
+  "figures": [],
+  "notes": [
+   "ch2-linux",
+   "ch2-weng",
+   "ch2-react"
+  ]
+ },
+ {
+  "id": "how-agents-call-llms-the-api-level-context-structure",
+  "heading": "How Agents Call LLMs: The API-Level Context Structure",
+  "lines": [
+   41,
+   43
+  ],
+  "blocks": 1,
+  "figures": [],
+  "notes": [
+   "ch2-chat-api"
+  ]
+ },
+ {
+  "id": "the-four-message-roles-in-the-example",
+  "heading": "The Four Message Roles in the Example",
+  "lines": [
+   45,
+   58
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "single-turn-request-the-simplest-api-call",
+  "heading": "Single-Turn Request: The Simplest API Call",
+  "lines": [
+   60,
+   97
+  ],
+  "blocks": 6,
+  "figures": [
+   "fig2-2.svg"
+  ],
+  "notes": []
+ },
+ {
+  "id": "multi-turn-interaction-with-tool-calls-the-core-loop-of-an-a",
+  "heading": "Multi-Turn Interaction with Tool Calls: The Core Loop of an Agent",
+  "lines": [
+   99,
+   263
+  ],
+  "blocks": 21,
+  "figures": [
+   "fig2-3.svg"
+  ],
+  "notes": [
+   "ch2-responses-loop"
+  ]
+ },
+ {
+  "id": "implementing-the-agent-s-core-loop-in-code",
+  "heading": "Implementing the Agent's Core Loop in Code",
+  "lines": [
+   265,
+   403
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "how-context-is-composed-at-the-api-level",
+  "heading": "How Context Is Composed at the API Level",
+  "lines": [
+   405,
+   450
+  ],
+  "blocks": 15,
+  "figures": [
+   "fig2-4.svg",
+   "fig2-5.svg"
+  ],
+  "notes": []
+ },
+ {
+  "id": "kv-cache-friendly-context-design",
+  "heading": "KV Cache-Friendly Context Design",
+  "lines": [
+   452,
+   505
+  ],
+  "blocks": 24,
+  "figures": [
+   "fig2-6.svg",
+   "fig2-7.webp"
+  ],
+  "notes": [
+   "ch2-kv-basics",
+   "ch2-attention-sinks",
+   "lost-in-the-middle"
+  ]
+ },
+ {
+  "id": "from-api-messages-to-model-tokens-chat-template",
+  "heading": "From API Messages to Model Tokens: Chat Template",
+  "lines": [
+   507,
+   544
+  ],
+  "blocks": 15,
+  "figures": [
+   "fig2-8.svg",
+   "fig2-9.svg"
+  ],
+  "notes": [
+   "ch2-qwen-template",
+   "ch2-r1-template",
+   "ch2-deepseek-thinking",
+   "ch2-kimi-thinking",
+   "ch2-glm-thinking"
+  ]
+ },
+ {
+  "id": "principles-and-constraints-of-kv-cache",
+  "heading": "Principles and Constraints of KV Cache",
+  "lines": [
+   546,
+   580
+  ],
+  "blocks": 17,
+  "figures": [
+   "fig2-10.svg"
+  ],
+  "notes": []
+ },
+ {
+  "id": "kv-cache-and-prompt-cache-two-levels-of-caching",
+  "heading": "KV Cache and Prompt Cache: Two Levels of Caching",
+  "lines": [
+   582,
+   590
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "ch2-prompt-cache"
+  ]
+ },
+ {
+  "id": "caching-as-an-architectural-constraint",
+  "heading": "Caching as an Architectural Constraint",
+  "lines": [
+   592,
+   610
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "ch2-preserved-thinking"
+  ]
+ },
+ {
+  "id": "research-extension-editable-and-composable-kv-cache",
+  "heading": "Research Extension: Editable and Composable KV Cache",
+  "lines": [
+   612,
+   626
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch2-2"
+  ]
+ },
+ {
+  "id": "from-cache-mechanics-to-designing-context-content",
+  "heading": "From Cache Mechanics to Designing Context Content",
+  "lines": [
+   628,
+   634
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "prompt-engineering-optimizing-the-system-prompt",
+  "heading": "Prompt Engineering: Optimizing the System Prompt",
+  "lines": [
+   636,
+   638
+  ],
+  "blocks": 1,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "tone-and-style-how-to-address-the-user",
+  "heading": "Tone and Style: How to Address the User",
+  "lines": [
+   640,
+   644
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "structured-prompts-hierarchy-and-content-boundaries",
+  "heading": "Structured Prompts: Hierarchy and Content Boundaries",
+  "lines": [
+   646,
+   669
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "organizing-rules-as-a-workflow",
+  "heading": "Organizing Rules as a Workflow",
+  "lines": [
+   671,
+   698
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "refining-business-rules-spelling-out-product-conventions",
+  "heading": "Refining Business Rules: Spelling Out Product Conventions",
+  "lines": [
+   700,
+   718
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "few-shot-examples-showing-the-desired-behavior",
+  "heading": "Few-Shot Examples: Showing the Desired Behavior",
+  "lines": [
+   720,
+   726
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "designing-tool-definitions",
+  "heading": "Designing Tool Definitions",
+  "lines": [
+   728,
+   758
+  ],
+  "blocks": 12,
+  "figures": [],
+  "notes": [
+   "ch2-toolsearch-oai",
+   "ch2-toolsearch-cc",
+   "ch2-toolsearch-codex",
+   "ch2-tau-bench"
+  ]
+ },
+ {
+  "id": "prompt-injection-the-core-threat-to-context-security",
+  "heading": "Prompt Injection: The Core Threat to Context Security",
+  "lines": [
+   760,
+   786
+  ],
+  "blocks": 13,
+  "figures": [],
+  "notes": [
+   "ch2-injection-defense"
+  ]
+ },
+ {
+  "id": "dynamic-prompts-and-agent-skills",
+  "heading": "Dynamic Prompts and Agent Skills",
+  "lines": [
+   788,
+   794
+  ],
+  "blocks": 3,
+  "figures": [
+   "fig2-11.svg"
+  ],
+  "notes": []
+ },
+ {
+  "id": "skills-composable-units-of-domain-capability",
+  "heading": "Skills: Composable Units of Domain Capability",
+  "lines": [
+   796,
+   815
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch2-3",
+   "ch2-4"
+  ]
+ },
+ {
+  "id": "how-to-write-a-usable-skill",
+  "heading": "How to Write a Usable Skill",
+  "lines": [
+   817,
+   836
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": [
+   "ch2-baoyu-remove-ai-writing-flavor"
+  ]
+ },
+ {
+  "id": "skills-in-context",
+  "heading": "Skills in Context",
+  "lines": [
+   838,
+   850
+  ],
+  "blocks": 6,
+  "figures": [
+   "fig2-12.svg",
+   "fig2-13.svg"
+  ],
+  "notes": [
+   "ch2-cc-skill-inject",
+   "ch2-codex-skills"
+  ]
+ },
+ {
+  "id": "relationship-between-skills-and-tools",
+  "heading": "Relationship Between Skills and Tools",
+  "lines": [
+   852,
+   872
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "agent-status-bar-using-meta-information-to-manage-the-agent",
+  "heading": "Agent Status Bar: Using Meta-Information to Manage the Agent Trajectory",
+  "lines": [
+   874,
+   880
+  ],
+  "blocks": 3,
+  "figures": [
+   "fig2-14.svg"
+  ],
+  "notes": []
+ },
+ {
+  "id": "from-raw-records-to-explicit-state",
+  "heading": "From Raw Records to Explicit State",
+  "lines": [
+   882,
+   914
+  ],
+  "blocks": 12,
+  "figures": [],
+  "notes": [
+   "ch2-8"
+  ]
+ },
+ {
+  "id": "composition-of-the-agent-status-bar",
+  "heading": "Composition of the Agent Status Bar",
+  "lines": [
+   916,
+   926
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "where-the-agent-status-bar-sits-in-the-context",
+  "heading": "Where the Agent Status Bar Sits in the Context",
+  "lines": [
+   928,
+   959
+  ],
+  "blocks": 7,
+  "figures": [
+   "fig2-15.svg"
+  ],
+  "notes": []
+ },
+ {
+  "id": "two-implementations-of-status-updates-and-their-cache-costs",
+  "heading": "Two Implementations of Status Updates and Their Cache Costs",
+  "lines": [
+   961,
+   993
+  ],
+  "blocks": 16,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "context-compression-strategies",
+  "heading": "Context Compression Strategies",
+  "lines": [
+   995,
+   997
+  ],
+  "blocks": 1,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "three-purposes-of-compression",
+  "heading": "Three Purposes of Compression",
+  "lines": [
+   999,
+   1007
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "ch2-7"
+  ]
+ },
+ {
+  "id": "turning-repeated-computation-into-usable-knowledge",
+  "heading": "Turning Repeated Computation into Usable Knowledge",
+  "lines": [
+   1009,
+   1028
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "ch2-6"
+  ]
+ },
+ {
+  "id": "trade-offs-between-compression-and-the-kv-cache",
+  "heading": "Trade-offs Between Compression and the KV Cache",
+  "lines": [
+   1030,
+   1068
+  ],
+  "blocks": 18,
+  "figures": [
+   "fig2-16.svg",
+   "fig2-17.svg"
+  ],
+  "notes": [
+   "ch2-compression-results"
+  ]
+ },
+ {
+  "id": "production-grade-layered-compression",
+  "heading": "Production-Grade Layered Compression",
+  "lines": [
+   1070,
+   1082
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "design-principles-for-compression-strategies",
+  "heading": "Design Principles for Compression Strategies",
+  "lines": [
+   1084,
+   1093
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sub-agent-context-isolation",
+  "heading": "Sub-Agent Context Isolation",
+  "lines": [
+   1095,
+   1103
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "chapter-summary",
+  "heading": "Chapter Summary",
+  "lines": [
+   1105,
+   1111
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "thought-questions",
+  "heading": "Thought Questions",
+  "lines": [
+   1113,
+   1123
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": []
+ }
+]

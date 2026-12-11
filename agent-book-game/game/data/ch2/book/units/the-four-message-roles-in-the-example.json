@@ -1,0 +1,62 @@
+{
+ "id": "the-four-message-roles-in-the-example",
+ "heading": "The Four Message Roles in the Example",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The <strong>message list</strong> (<code>messages</code>) in a request stores the interaction in order. Each message carries a <strong>role</strong> (<code>role</code>) that marks its source and purpose. This section uses four roles:</p>",
+   "lines": [
+    47,
+    47
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>system</strong>: The system prompt. Here it carries the identity, behavioral rules, and constraints supplied by the developer, and it sits at the front of the message list. Some model APIs use a <code>developer</code> role for developer instructions.</li></ul>",
+   "lines": [
+    49,
+    49
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>user</strong>: User messages, which hold the task, follow-up questions, and additional requirements.</li></ul>",
+   "lines": [
+    50,
+    50
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>assistant</strong>: Model replies, including text and tool call requests. When these messages are fed back into the next round's input, the model can read its earlier answers and action requests.</li></ul>",
+   "lines": [
+    51,
+    51
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>tool</strong>: Tool execution results. After the Harness receives a return value, it writes it as a tool message and links it to the specific call through <code>tool_call_id</code>.</li></ul>",
+   "lines": [
+    52,
+    52
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tool definitions are passed in through the top-level <code>tools</code> field of the request, which lists each available tool's name, purpose, and parameter format.</p>",
+   "lines": [
+    54,
+    54
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The model constructs call requests based on the tool definitions. Whether the operation can actually be carried out is decided by the Harness and the runtime environment.</p>",
+   "lines": [
+    56,
+    56
+   ]
+  }
+ ]
+}

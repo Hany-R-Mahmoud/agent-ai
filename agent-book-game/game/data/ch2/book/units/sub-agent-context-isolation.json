@@ -1,0 +1,38 @@
+{
+ "id": "sub-agent-context-isolation",
+ "heading": "Sub-Agent Context Isolation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>For tasks with clear deliverable boundaries that produce a lot of intermediate material, I prefer sub-agent isolation.</strong> A broad search reads in a great deal of material that is useful only during exploration, and isolating it up front reduces its ongoing interference with the main task. The main Agent hands the task to a sub-agent with its own context; the sub-agent reads the intermediate results and returns conclusions, the locations of supporting evidence, and unresolved questions. The main Agent's context therefore needs to keep only the information later decisions require.</p>",
+   "lines": [
+    1097,
+    1097
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, to &quot;find the function that handles payment callbacks,&quot; the main Agent searching on its own might need to read a dozen or more files. When the task is handed to a search sub-agent instead, it can be asked to return the function name, its module, its call sites, and the basis for its conclusion. Its reply might be &quot;<code>handle_callback</code> in the payment module handles callbacks, and there are two other call sites,&quot; with references that can be located. The main Agent uses these results to decide whether to read the related code further.</p>",
+   "lines": [
+    1099,
+    1099
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The task description should be complete enough to state the goal, the scope of the search, the constraints to follow, the return format, and how to handle ambiguities. If both the delegation request and the returned result are appended to the history, the main Agent's existing prefix can still be reused.</p>",
+   "lines": [
+    1101,
+    1101
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Chapter 4 discusses the interface design of sub-agents as tools, and Chapter 10 goes further into the division of context in multi-agent systems.</p>",
+   "lines": [
+    1103,
+    1103
+   ]
+  }
+ ]
+}

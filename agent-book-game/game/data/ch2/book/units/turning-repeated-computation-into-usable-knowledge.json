@@ -1,0 +1,74 @@
+{
+ "id": "turning-repeated-computation-into-usable-knowledge",
+ "heading": "Turning Repeated Computation into Usable Knowledge",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The status bar maintains counts and progress in advance, and a summary goes further by organizing the facts and relationships in long texts. Both organize scattered information ahead of time so later decisions can use it directly.</p>",
+   "lines": [
+    1011,
+    1011
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Consider an example of inspecting a pet shop:</p>",
+   "lines": [
+    1013,
+    1013
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Cage 1: black cat. Cage 2: white cat. Cage 3: black cat. Cage 4: black cat. Cage 5: white cat.\n… (100 cages in total, containing 90 black cats and 10 white cats)</p>",
+   "lines": [
+    1015,
+    1016
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Answering &quot;What cat is in cage 37?&quot; requires locating the corresponding record; answering &quot;How many black cats and white cats are there?&quot; requires aggregating all the records. If the totals will be used repeatedly later, it makes sense to compute and save &quot;90 black cats, 10 white cats&quot; up front rather than counting from scratch each time. A program is well suited to this kind of deterministic aggregation, and the model can then answer business questions based on the statistics.</p>",
+   "lines": [
+    1018,
+    1018
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>What goes into a summary should depend on the task. Keeping only the totals for the two kinds of cats is enough to answer the quantity question; answering about cage 37 also requires per-cage records or a corresponding index.</p>",
+   "lines": [
+    1020,
+    1020
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Even when the window still has room, an overly long or cluttered context can impair how information is used: the model misses key facts, reworks problems already solved, or applies outdated state to the current decision. This kind of performance degradation that appears as context grows is commonly called <strong>Context Rot</strong>. It shows up as worse task performance; when a request exceeds the capacity limit, a window overflow occurs.</p>",
+   "lines": [
+    1022,
+    1022
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Even when the window still has room, knowledge that is already used repeatedly should be organized proactively.</strong> If key judgments could already be summarized but the model is still left to search the long history for them over and over, the cost in computation keeps mounting and so does the risk of omissions. A search task can save confirmed facts, sources, and open questions; a programming task can save architectural decisions, the scope of changes, test results, and the causes of failures.</p>",
+   "lines": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Examples in the context also affect how the model handles new problems. Starting from how attention layers and MLPs combine in a Transformer, research by Dherin et al. expresses certain forward computations as context-dependent low-rank weight updates, offering a theoretical explanation of in-context learning<sup class=\"fn\" data-fn=\"ch2-6\"></sup>. During actual inference, the model's weights stay fixed, and examples influence the output through the current input. To reuse this kind of experience in later sessions, it can be organized into memories, examples, or Skills and loaded according to the task; Chapter 9 discusses further how experience is accumulated.</p>",
+   "lines": [
+    1026,
+    1026
+   ],
+   "notes": [
+    "ch2-6"
+   ]
+  }
+ ]
+}

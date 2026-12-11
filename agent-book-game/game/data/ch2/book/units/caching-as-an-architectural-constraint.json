@@ -1,0 +1,73 @@
+{
+ "id": "caching-as-an-architectural-constraint",
+ "heading": "Caching as an Architectural Constraint",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>In production systems, caching has become an architectural constraint.</strong> How prompts are ordered, where sub-agents start, and how sessions are resumed all affect how much computation can be reused. <strong>Cache boundaries should be planned from the start of the design.</strong> Deciding first which content can be shared and which state will change, and then organizing the prompts and session structure accordingly, reduces repeated recomputation at runtime. If these structures are adjusted only after the latency and cost of long-horizon tasks have already become a problem, the changes often ripple into state management, sub-agents, and session resumption.</p>",
+   "lines": [
+    594,
+    594
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Order the prefix by stability.</strong> Instructions and tool definitions shared by many tasks can go at the front, followed by user profiles, session state, and new observations, grouped by the scope to which they apply. For example, with two operating system choices (macOS/Linux), two run modes (normal/debug), and two languages (Chinese/English), three independent conditions produce up to <math><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn></mrow></math> prefix combinations. Moving the more variable fields after the shared portion increases the chances that the common prefix will be reused. How widely the common portion is shared must also respect the service's organization, workspace, and privacy boundaries.</p>",
+   "lines": [
+    596,
+    596
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Choose a reusable starting point for sub-agents.</strong> If a sub-agent inherits the parent Agent's task background, it can reuse the prefix the two have in common and then append its own subtask. The prompt, tool order, model, and related configuration together determine how much can be reused. A sub-agent that needs an independent role or an isolated context builds its input for its own task, and the designer then checks which common parts are suitable for sharing.</p>",
+   "lines": [
+    598,
+    598
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Save what has already been sent.</strong> After a large tool output is compressed into a summary or a preview, save the version that was actually sent to the model. Replaying this record when a session is resumed rebuilds a consistent message sequence; regenerating the summary on every resumption can introduce new wording and a changed prefix. When a summary is updated, publish a new version and make clear where the cache will be rebuilt from afterward.</p>",
+   "lines": [
+    600,
+    600
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Preserving reasoning must also satisfy protocol constraints.</strong> Claude's preserved thinking offers a concrete example. Its documentation describes this mechanism as a defense against distillation: the service checks a thinking block's signature, the model that generated it, and its prefix. For models that support prefix binding, such as Claude Fable 5.1 and Claude Opus 5.5, the top-level <code>system</code>, the <code>tools</code>, and the messages before the block together form the scope of the check; modifying any of that content invalidates the block and every thinking block after it<sup class=\"fn\" data-fn=\"ch2-preserved-thinking\"></sup>.</p>",
+   "lines": [
+    602,
+    602
+   ],
+   "notes": [
+    "ch2-preserved-thinking"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, rewriting the system time every round, re-rendering the environment information in the first message, or truncating an old tool result in place all change the prefix to which later reasoning blocks are bound. When the check is triggered, the API can return a 400 error, or, depending on the <code>prefix_mismatch_behavior</code> setting, discard the invalidated blocks and continue processing the request. In the latter case, the model can still use the retained task information and tool results, but the invalidated reasoning no longer takes part in this input. Prefix checking is enabled by default for accounts created on or after August 31, 2026; for older accounts, the protocol documentation explains how to enable it.</p>",
+   "lines": [
+    604,
+    604
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When integrating with this kind of protocol, keep the session's top-level instructions and tool set stable and append state changes at the end. When instructions or tools need to be updated midway, use the interfaces the service provides for this, such as in-conversation system messages and tool-change blocks. Trimming thinking blocks must also keep a contiguous range in the original order: blocks may be removed from the beginning or the end, or removed entirely; leaving a gap in the middle affects later blocks, and blocks that have been deliberately removed should stay removed.</p>",
+   "lines": [
+    606,
+    606
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When switching models midway, the service also checks whether the target model can read the original model's reasoning blocks. The client should keep the original history and let the service handle it according to its compatibility rules; if the client deletes the blocks itself, they cannot be recovered when switching back to the original model later.</p>",
+   "lines": [
+    608,
+    608
+   ]
+  }
+ ]
+}

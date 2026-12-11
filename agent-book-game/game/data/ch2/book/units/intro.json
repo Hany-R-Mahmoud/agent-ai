@@ -1,0 +1,24 @@
+{
+ "id": "intro",
+ "heading": "Context Engineering",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Chapter 1 compared context to an Agent's &quot;current field of view for decision-making&quot;: every judgment the model makes rests on the information it receives at that moment. <strong>Context engineering</strong> is the work of selecting, organizing, and updating that information, which includes system instructions, tool definitions, user requests, message history, and task state. Before each model call, the Harness has to assemble the task background and the latest progress into an input. Figure 2-1 uses concrete content to show how the context window is composed.</p>",
+   "lines": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-1.svg\" width=\"900\" height=\"841\" alt=\"Figure 2-1: Overview of the Context Window Composition\" loading=\"lazy\"><figcaption>Figure 2-1: Overview of the Context Window Composition</figcaption></figure>",
+   "lines": [
+    5,
+    5
+   ],
+   "w": 900,
+   "h": 841
+  }
+ ]
+}

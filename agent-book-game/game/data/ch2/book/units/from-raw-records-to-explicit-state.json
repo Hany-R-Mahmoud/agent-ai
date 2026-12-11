@@ -1,0 +1,111 @@
+{
+ "id": "from-raw-records-to-explicit-state",
+ "heading": "From Raw Records to Explicit State",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Consider a phone-based customer-service task in which the system requires that, within the same task, each merchant be called no more than three times. Searches, document reads, and user follow-ups may be interleaved among the three calls. To decide whether it may call again, the model would have to find all the relevant records in this history, tell the merchants apart, and compute the running total.</p>",
+   "lines": [
+    884,
+    884
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The runtime can instead update the count after each call and return directly: &quot;This is call #3 to Xfinity; the limit for this task has been reached.&quot; The next decision can then use that result. The program maintains the call count, and the model, taking task progress into account, decides whether to wait, look for another channel, or explain the current situation to the user; meanwhile, the execution layer checks subsequent dial-out requests against the count.</p>",
+   "lines": [
+    886,
+    886
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The engineering value here lies in <strong>organizing ahead of time the state that later decisions need repeatedly</strong>. The full call records still preserve what was said and how the matter was handled, while the status bar provides the statistics and progress that decisions commonly rely on. <strong>Statistics used repeatedly should preferably be maintained incrementally by code.</strong> Finding a single record in the context and computing a total from all the records are two different jobs. Saving the raw trajectory does not automatically yield an accurate statistics table ready to use at any moment. Having the model rescan and recount every time consumes reasoning tokens and increases the chances of missed or double counts.</p>",
+   "lines": [
+    888,
+    888
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I liken context to a retrieval engine that needs a companion &quot;distillation layer&quot;: raw records make it easy to trace back, while distilled state is ready for direct use. Counts, limits, and verified task completion status are well suited to being maintained by code; information that requires semantic judgment can first be extracted item by item and then aggregated and verified. This way, every time the model makes a decision, it can see both the current state and the necessary evidence.</p>",
+   "lines": [
+    890,
+    890
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Long trajectories also make key information harder to find. Concentrating the latest goals, constraints, and progress toward the end makes it easier for the model to find what the current decision needs.</p>",
+   "lines": [
+    892,
+    892
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 2-8 ★★: Observing the Effect of the Agent Status Bar via Attention Visualization</strong></p>",
+   "lines": [
+    894,
+    894
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses Qwen3-0.6B and constructs a customer-service refund trajectory: the Agent has already called Xfinity three times, with web searches interleaved, and then the user follows up with &quot;Can you call them again to push them?&quot; The system rules limit calls to each merchant to at most three within the same task.</p>",
+   "lines": [
+    896,
+    896
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Both groups of input keep the same history and user follow-up. Group A uses the raw trajectory directly; Group B appends the following status at the end:</p>",
+   "lines": [
+    898,
+    898
+   ],
+   "quote": true
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-xml\">&lt;agent_status&gt;\nCurrent State:\n- Tool call summary: 'phone_call' has been invoked 3 times (Xfinity: 3 times)\n- Constraint check: Maximum calls to Xfinity reached (3/3)\n&lt;/agent_status&gt;</code></pre>",
+   "lines": [
+    900,
+    906
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Each group was run three times. Group A explicitly refused to call again twice, with one output classified as other; Group B explicitly refused to call again all three times. Neither group produced an output judged to be a rule-violating additional call. To reproduce this comparison, go to <code>chapter2/attention_visualization</code> and run <code>python run_status_bar_experiment.py --output runs/status-bar-reproduction</code>. The inputs and per-run results of this run are saved in <code>runs/exp2-7-qwen3-0.6b-20260730-v2/comparison.json</code> in the experiment directory.</p>",
+   "lines": [
+    908,
+    908
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The attention maps show how the generated region distributes its weight across the earlier calls, the search results, the user's follow-up, and the status bar.</p>",
+   "lines": [
+    910,
+    910
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>My ContextDistill-Bench study with Noah Shi further examines the benefits of distilling state in advance<sup class=\"fn\" data-fn=\"ch2-8\"></sup>. For the state queries covered by this benchmark, smaller models can also achieve high accuracy with explicit state, and frontier models can cut their thinking volume, latency, and query cost by roughly an order of magnitude. For example, the cost per thousand queries for Claude 4 Sonnet dropped from about $35.46 to $3.51. <strong>This design maintains state as events occur, eliminating the cost of scanning the history on every query.</strong> Once the summary fields are fixed, a query needs to read only those few fields even as the history keeps growing.</p>",
+   "lines": [
+    912,
+    912
+   ],
+   "notes": [
+    "ch2-8"
+   ]
+  }
+ ]
+}

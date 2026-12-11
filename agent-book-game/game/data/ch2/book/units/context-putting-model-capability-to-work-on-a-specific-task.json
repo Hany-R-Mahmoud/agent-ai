@@ -1,0 +1,119 @@
+{
+ "id": "context-putting-model-capability-to-work-on-a-specific-task",
+ "heading": "Context: Putting Model Capability to Work on a Specific Task",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Imagine an experienced engineer who has just joined a team. Their first assignment is &quot;change the configuration according to our conventions.&quot; They know how to program, but they do not yet know which file is the real source of the configuration, which fields may be changed, or how to verify the result. Even with the entire codebase in hand, they might edit the wrong file. An Agent taking over an unfamiliar project lacks the same background.</p>",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take the request &quot;Help me fix this bug.&quot; A Coding Agent typically needs three kinds of background:</p>",
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Live code context</strong>: The directory structure, module responsibilities, core data structures, and coding standards. Suppose the change lands in an auto-generated configuration file: even if it works locally, the next generation run will overwrite it. Only by knowing which module generates the file can the Agent find the right place to make the change.</li></ul>",
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Process conventions</strong>: The Git branching strategy, commit conventions, code review process, and CI/CD requirements. The Agent uses these to plan its edits, tests, and commits, while the runtime system carries out those operations according to its permissions.</li></ul>",
+   "lines": [
+    14,
+    14
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Environment information</strong>: The development setup, how to connect to the test database, how the test environment is deployed, and how API keys are managed. This information helps the Agent pick the correct runtime environment and understand how the local and test environments differ.</li></ul>",
+   "lines": [
+    15,
+    15
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The project code and the test database both lie outside the model's context. In the auto-generated configuration example, the Agent learns where to start only after a search tool lets it read the generation script. <strong>The quality of the context determines whether the model can bring its existing capabilities to bear on the problem at hand.</strong> <strong>For tasks that depend on a great deal of background information, a sufficiently capable model with complete and accurate context can outperform a stronger model that lacks the necessary material.</strong></p>",
+   "lines": [
+    17,
+    17
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Building an AI-native team starts with documenting key knowledge.</strong> If only veteran employees remember why a particular database was chosen, and changes to business rules were mentioned only in private chats, then new colleagues and Agents alike will hit the same wall when they take over: the code shows what the team did, but not why it was done that way.</p>",
+   "lines": [
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Teams that work well remotely tend to work well with Agents, too.</strong> Linux kernel developers discuss patches and exchange review comments on mailing lists, and the development process documentation explains how patches are submitted, reviewed, and merged<sup class=\"fn\" data-fn=\"ch2-linux\"></sup>. A newcomer who runs into a surprising change can follow the patch back to the debate that produced it; an Agent checking the background can use the same record.</p>",
+   "lines": [
+    21,
+    21
+   ],
+   "notes": [
+    "ch2-linux"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After listening to Jiayi Weng's interview on WhynotTV, I summarize one of his points this way: <strong>both humans and models depend on Context.</strong> A person can go back to a colleague who took part in a decision and ask a follow-up question. What background a model can read depends on what records the team has left behind and on what the Harness puts into the current request.<sup class=\"fn\" data-fn=\"ch2-weng\"></sup></p>",
+   "lines": [
+    23,
+    23
+   ],
+   "notes": [
+    "ch2-weng"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The ReAct paper uses a formal expression to describe how interaction history enters into decisions<sup class=\"fn\" data-fn=\"ch2-react\"></sup>. At time step <math><mi>t</mi></math>, the Agent receives an observation <math><mrow><msub><mi>o</mi><mi>t</mi></msub><mo>∈</mo><mi class=\"mathcal\">𝒪</mi></mrow></math> from the environment and chooses an action <math><mrow><msub><mi>a</mi><mi>t</mi></msub><mo>∈</mo><mi class=\"mathcal\">𝒜</mi></mrow></math> according to a policy <math><mrow><mi>π</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><msub><mi>c</mi><mi>t</mi></msub><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math>, where the context is:</p>",
+   "lines": [
+    29,
+    29
+   ],
+   "notes": [
+    "ch2-react"
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><msub><mi>c</mi><mi>t</mi></msub><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>o</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>a</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><mi>…</mi><mo separator=\"true\">,</mo><msub><mi>o</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator=\"true\">,</mo><msub><mi>a</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator=\"true\">,</mo><msub><mi>o</mi><mi>t</mi></msub><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math>",
+   "lines": [
+    31,
+    33
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This expression says that <strong>an Agent's next action depends on the interaction history up to the present moment.</strong> Which files the Agent has already read and which errors its tools have returned, for example, both influence what it does next. For an LLM Agent, user input and tool results supply observations, while tool calls and replies to the outside world record actions; system instructions and tool definitions further specify the task rules and the available interfaces.</p>",
+   "lines": [
+    35,
+    35
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This chapter starts with a stateless request style: in each round, the Harness assembles the messages and tool definitions and then calls the model. Keeping the full message history makes it easy to preserve task progress; as the history grows, retrieval, state records, and compression can keep the information that later decisions need inside the window. Context layout, the status bar, and compression techniques all revolve around one question: within a limited context, how do we put into <math><msub><mi>c</mi><mi>t</mi></msub></math> the information the model needs for this step?</p>",
+   "lines": [
+    37,
+    37
+   ]
+  }
+ ]
+}

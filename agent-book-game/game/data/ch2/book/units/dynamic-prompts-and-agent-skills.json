@@ -1,0 +1,32 @@
+{
+ "id": "dynamic-prompts-and-agent-skills",
+ "heading": "Dynamic Prompts and Agent Skills",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose an Agent handles refunds, code changes, and document organization. If every request attaches all three complete manuals, then processing a single refund means filling the window with irrelevant coding standards and formatting rules. Which instructions should be sent every time, and which can wait until the model has settled on a task? This question leads to dynamic prompts and Skills.</p>",
+   "lines": [
+    790,
+    790
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When handling a refund, the model can first find the refund manual in a catalog, read it, and then decide whether to look up the special fare table it references. Figure 2-11 applies the same approach to building a presentation: the model picks PPTX from the catalog, and only after reading the workflow for creating a new deck does it consult the HTML conversion guide. If the task is to edit an existing deck, it can follow a different path to the XML reference.</p>",
+   "lines": [
+    792,
+    792
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-11.svg\" width=\"900\" height=\"760\" alt=\"Figure 2-11: Progressive Disclosure in Skills\" loading=\"lazy\"><figcaption>Figure 2-11: Progressive Disclosure in Skills</figcaption></figure>",
+   "lines": [
+    794,
+    794
+   ],
+   "w": 900,
+   "h": 760
+  }
+ ]
+}

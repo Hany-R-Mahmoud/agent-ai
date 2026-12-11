@@ -1,0 +1,227 @@
+{
+ "id": "kv-cache-friendly-context-design",
+ "heading": "KV Cache-Friendly Context Design",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Consecutive Agent requests usually share a large amount of information: the system instruction, the tool definitions, and the interactions that have already taken place. If the inference engine can reuse the intermediate results computed for this content, more computation can go to the new information. The <strong>KV Cache</strong> stores the keys (Key) and values (Value) already computed in each layer's attention for use by later tokens; the <strong>Prompt Cache</strong> goes a step further and reuses eligible prefix caches across requests<sup class=\"fn\" data-fn=\"ch2-kv-basics\"></sup>.</p>",
+   "lines": [
+    454,
+    454
+   ],
+   "notes": [
+    "ch2-kv-basics"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Consider a customer-service Agent. To let the model know the current time, the developer adds <code>Current time: {{now}}</code> at the start of the system prompt and updates it on every request. The business rules and tool definitions that follow stay unchanged, yet the actual input now changes starting at the timestamp. For a service that reuses KV across identical prefixes, this forces the timestamp and everything after it to be recomputed, increasing input processing time and cost.</p>",
+   "lines": [
+    456,
+    456
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Writing the time as an appended message, or calling a time tool when needed, preserves the existing prefix. The two layouts provide similar information but trigger very different amounts of recomputation.</p>",
+   "lines": [
+    458,
+    458
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Three practices are worth remembering up front; the principles and experiments that follow explain each of them:</p>",
+   "lines": [
+    460,
+    460
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Keep the reusable prefix stable.</strong> Use fixed content and a fixed order for the system instruction and commonly used tool definitions.</li></ol>",
+   "lines": [
+    462,
+    462
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Append runtime changes toward the end.</strong> The time, account balance, call counts, and task progress can be supplied through new messages or tool results. The latest state should note when it takes effect, so the model can tell which record applies to the current decision.</li></ol>",
+   "lines": [
+    463,
+    463
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Organize messages according to the model's protocol.</strong> Use the correct roles, call IDs, and tool result formats, and let the corresponding chat template generate the model input. The cache matches the processed prefix and the related configuration, and the message protocol also determines how the model recognizes instructions, user requests, and tool return values.</li></ol>",
+   "lines": [
+    464,
+    464
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the causal-attention models assumed in this section, adding later tokens does not change the states already computed for earlier positions. When existing input is modified, the states at the first changed position and everything after it must be recomputed; the prefix before the change can still be reused. The server also decides the actual hit range based on the cache block size, the retention period, and the runtime configuration.</p>",
+   "lines": [
+    466,
+    466
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 2-2 ★: Attention Mechanism Visualization</strong></p>",
+   "lines": [
+    470,
+    470
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Start with the phrase &quot;Beijing's weather today?&quot; to understand a single attention computation. For ease of illustration, Figure 2-6 splits this phrase into four semantic units, &quot;Beijing,&quot; &quot;'s,&quot; &quot;weather,&quot; and &quot;today?&quot;; an actual model splits its input with a tokenizer. When processing the position of &quot;today?&quot;, the attention layer has to assemble a representation for the current position from the information already available. The Query, Key, and Value play the roles of querying, matching, and aggregating information, respectively.</p>",
+   "lines": [
+    472,
+    472
+   ],
+   "quote": true
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Vector</th>\n<th>Role</th>\n<th>Intuition in this example</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Query</strong></td>\n<td>The vector the current position uses to match against other positions</td>\n<td>&quot;today?&quot; needs to find the relevant information in the existing content</td>\n</tr>\n<tr>\n<td><strong>Key</strong></td>\n<td>The vector each position contributes to the matching</td>\n<td>Positions such as &quot;Beijing&quot; and &quot;weather&quot; provide representations to match against</td>\n</tr>\n<tr>\n<td><strong>Value</strong></td>\n<td>The information vector aggregated by weight</td>\n<td>Information such as the location and the weather flows into the current representation in proportion to its weight</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    474,
+    478
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>You can think of the Key as a label used for retrieval and the Value as the content retrieved. In a model, these vectors are numbers computed from hidden representations, and training shapes how they match.</p>",
+   "lines": [
+    480,
+    480
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>One computation takes three steps. First, the current position produces a Query. Next, the Query is dot-multiplied with each position's Key, and after scaling, causal masking, and softmax, this yields attention weights that sum to 1. Finally, these weights are used to take a weighted sum of the Values. A dot product multiplies two lists of numbers element by element and adds up the results; softmax converts the scores of the visible positions into normalized weights. Each position's Value contributes to the aggregation according to its weight, and together they form the output of this attention head.</p>",
+   "lines": [
+    482,
+    482
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Read across the last row of Figure 2-6: the position of &quot;today?&quot; assigns a weight of 0.55 to &quot;weather.&quot; This number multiplies the Value at the position of &quot;weather,&quot; and only after adding the contributions of the other three positions do we get this attention head's output at &quot;today?&quot;. Why does the row for &quot;weather&quot; have an extra cross on the right? Because when this position is computed, the sequence has not yet reached &quot;today?&quot;.</p>",
+   "lines": [
+    484,
+    484
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-6.svg\" width=\"900\" height=\"655\" alt=\"Figure 2-6: An Intuitive View of the Attention Mechanism\" loading=\"lazy\"><figcaption>Figure 2-6: An Intuitive View of the Attention Mechanism</figcaption></figure>",
+   "lines": [
+    486,
+    486
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 655
+  },
+  {
+   "kind": "p",
+   "html": "<p>Arranging the weights for every position into a matrix produces an <strong>attention heatmap</strong>. Each row corresponds to a Query, each column to a Key, and the shade of a cell indicates the size of the weight. The causal mask lets the current position read itself and the positions before it; the figure marks the masked positions with ×, and their weights after softmax are zero. This structure applies both to input processing and to subsequent generation.</p>",
+   "lines": [
+    488,
+    488
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This also shows what the K/V cache is for: as generation proceeds, each new position still reads the Keys and Values of existing positions. Once these vectors are stored, a new position can use them directly for matching and aggregation, avoiding recomputation for the historical positions.</p>",
+   "lines": [
+    490,
+    490
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>With these illustrative weights in mind, use Qwen3-0.6B to examine the attention distributions the model actually computes. The experiment records a short sentence and a generated sequence containing both reasoning and a final answer, and compares the attention matrices of different layers. Figure 2-7 shows layers 0, 13, and 27: the left column is a nine-token short sentence, and the right column is the sequence the model generated while computing 17 × 23, with position ranges labeled as input, reasoning, and answer. The grayscale uses a logarithmic scale so that strong and weak attention weights are visible at the same time.</p>",
+   "lines": [
+    492,
+    492
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-7.webp\" width=\"1600\" height=\"2636\" alt=\"Figure 2-7: Attention Heatmap Visualization\" loading=\"lazy\"><figcaption>Figure 2-7: Attention Heatmap Visualization</figcaption></figure>",
+   "lines": [
+    494,
+    494
+   ],
+   "quote": true,
+   "w": 1600,
+   "h": 2636
+  },
+  {
+   "kind": "p",
+   "html": "<p>Four lines of inquiry help when reading the figure:</p>",
+   "lines": [
+    496,
+    496
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Attention Sink.</strong> Some layers assign large weights to the beginning of the sequence, even though the opening token carries little meaning. Look at the short sentence in the left column of Figure 2-7. Each panel has already been averaged over the attention heads of the same layer. Taking the average of the nine numbers in the matrix's first column gives how much weight the nine positions assign to the first token on average. For layers 0, 13, and 27, this is 14.7%, 73.9%, and 83.2%, respectively. In the longer generated sequence in the right column, the figure for layer 13 becomes 28.0%. Because softmax requires the weights across positions to sum to 1, the model can learn a relatively stable position to absorb surplus weight; StreamingLLM studies this phenomenon and its role in streaming inference in detail<sup class=\"fn\" data-fn=\"ch2-attention-sinks\"></sup>.</li></ol>",
+   "lines": [
+    498,
+    498
+   ],
+   "quote": true,
+   "notes": [
+    "ch2-attention-sinks"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>The reasoning region.</strong> Mark the generated span corresponding to <code>&lt;think&gt;</code>, and read along those rows to see which prompts, tool descriptions, or earlier reasoning the model attended to. The triangle shape comes from the causal mask; only the shading inside the triangle reflects differences in the weights across positions.</li></ol>",
+   "lines": [
+    499,
+    499
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>The answer region.</strong> Then mark the generated span of the final answer, and compare how it allocates weight between the original input and the earlier reasoning. This helps locate which existing information entered the current attention aggregation.</li></ol>",
+   "lines": [
+    500,
+    500
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Positional differences.</strong> <em>Lost in the Middle</em> observed in long-context question answering and key-value retrieval that information in the middle of the context is harder to use effectively<sup class=\"fn\" data-fn=\"lost-in-the-middle\"></sup>. In engineering practice, this suggests putting persistent rules near the front and the current goal and progress at the end.</li></ol>",
+   "lines": [
+    501,
+    501
+   ],
+   "quote": true,
+   "notes": [
+    "lost-in-the-middle"
+   ]
+  }
+ ]
+}

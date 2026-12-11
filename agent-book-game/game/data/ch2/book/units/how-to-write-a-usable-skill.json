@@ -1,0 +1,89 @@
+{
+ "id": "how-to-write-a-usable-skill",
+ "heading": "How to Write a Usable Skill",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A usable Skill must answer four questions: which tasks it applies to, in what order to proceed, which situations require confirmation, and how to tell when the work is done. The author of a Skill needs to turn their own experience into executable steps and pair the key judgments with examples.</p>",
+   "lines": [
+    819,
+    819
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take a writing Skill as an example. You can draw on Baoyu's approach of improving AI writing starting from one's personal habits of expression<sup class=\"fn\" data-fn=\"ch2-baoyu-remove-ai-writing-flavor\"></sup>, and organize the content into four parts:</p>",
+   "lines": [
+    821,
+    821
+   ],
+   "notes": [
+    "ch2-baoyu-remove-ai-writing-flavor"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Role and audience</strong>: State who is being served, the type of task, and the requirements for the finished piece.</li></ul>",
+   "lines": [
+    823,
+    823
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Core principles</strong>: Start with three to five commonly used judgments, each paired with a concrete before-and-after rewrite.</li></ul>",
+   "lines": [
+    824,
+    824
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Common mistakes and boundaries</strong>: Record typical problems of expression, actions that overstep authority, and exceptions.</li></ul>",
+   "lines": [
+    825,
+    825
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Reference material</strong>: Collect glossaries, templates, model texts, and topic-specific notes for consultation during execution.</li></ul>",
+   "lines": [
+    826,
+    826
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Rules can be written in terms of &quot;scope, action, exception, verification.&quot; For example, a rule for compressing long sentences should state which paragraphs it applies to, how to split them, and how to check afterward that the conditions and conclusions are still intact.</p>",
+   "lines": [
+    828,
+    828
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To get started, pick three to five original articles you are happy with, have the Agent summarize their word choice, sentence patterns, paragraph structure, and tone, and generate a first version of about twenty lines. Then use it on a new topic and have the author revise the output sentence by sentence. The differences between the before and after versions provide more concrete feedback: which words are superfluous, which sentences need to be split, where facts are missing, and where technical details should be restored. Distill recurring revisions into rules, keeping the corresponding examples and the scope in which they apply.</p>",
+   "lines": [
+    830,
+    830
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A Skill can also come with execution tools and templates. The PPTX Skill, for example, bundles operating instructions, parsing scripts, generation scripts, and layout resources so that the model can call the right resources by following the instructions. Each Skill can be tested, updated, and versioned independently, and team members can keep adding experience around the same workflow. <strong>The long-term value of Skills is that domain experience can be accumulated in a distributed way, published independently, and reused.</strong> As a team extends its Agent's capabilities, members can each maintain the Skills they know best, gradually forming a package ecosystem similar to pip or npm. These Skills can share the discovery, loading, and execution mechanisms provided by the main system.</p>",
+   "lines": [
+    832,
+    832
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When designing interaction patterns, prefer patterns the model has already been trained on and adapted to.</strong> Role divisions, tool result formats, and the way Skills are loaded all affect how the model carries a task forward. The standard workflows provided by vendors make a good starting point and spare the model the burden of re-inferring meaning from unfamiliar formats.</p>",
+   "lines": [
+    834,
+    834
+   ]
+  }
+ ]
+}

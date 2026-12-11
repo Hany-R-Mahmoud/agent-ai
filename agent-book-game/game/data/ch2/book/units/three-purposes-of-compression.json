@@ -1,0 +1,33 @@
+{
+ "id": "three-purposes-of-compression",
+ "heading": "Three Purposes of Compression",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Controlling length and cost.</strong> In a 128K-token window, for example, long web pages and large files can occupy a substantial share of the space. The Harness has to reserve budget for subsequent input, model output, and tool interactions.</p>",
+   "lines": [
+    1001,
+    1001
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Organizing the knowledge later decisions need.</strong> A dozen or more rounds of searching may mention the same event repeatedly or leave behind contradictory claims. Organizing them into &quot;A and B confirmed; C still lacks evidence&quot; lets the model pick up the unfinished questions. A summary should preserve the relationships among facts, their sources, and the unresolved questions, so that later decisions have a clear basis.</p>",
+   "lines": [
+    1003,
+    1003
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Sustaining progress on long tasks.</strong> Some models, when they believe the window is about to run out, wrap up prematurely; this phenomenon is called <strong>Context Anxiety</strong>. In long-task testing of Sonnet 4.5, Anthropic found that this behavior could persist even after compression, so it adopted structured handoff records and continued execution after resetting the context<sup class=\"fn\" data-fn=\"ch2-7\"></sup>.</p>",
+   "lines": [
+    1005,
+    1005
+   ],
+   "notes": [
+    "ch2-7"
+   ]
+  }
+ ]
+}

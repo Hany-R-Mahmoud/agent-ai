@@ -1,0 +1,86 @@
+{
+ "id": "implementing-the-agent-s-core-loop-in-code",
+ "heading": "Implementing the Agent's Core Loop in Code",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The two <code>messages.append</code> calls in the loop save the model's reply and the tool results, respectively. Both the time and the temperature come from Vancouver; swap the two call IDs, and in the next round the model would read that the &quot;get time&quot; query returned 13.2 degrees Celsius.</p>",
+   "lines": [
+    267,
+    267
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The example connects to a compatible server through the OpenAI Python SDK. The default address is <code>http://localhost:8000/v1</code> on the local machine, which suits a local server that is already running and needs no authentication. These defaults correspond to the vLLM backend in Experiment 2-1. If you use that experiment's Ollama backend, set the address to <code>http://localhost:11434/v1</code> and change the model name to <code>qwen3:0.6b</code>. To connect to another service, set the environment variables <code>LLM_BASE_URL</code> and <code>LLM_API_KEY</code> as needed, and make the <code>model</code> below match the name of the actual deployment. For now the time and weather tools reuse the fixed data from the previous example so the messages can be compared side by side; replace the implementations of these two tools when wiring in real data.</p>",
+   "lines": [
+    269,
+    269
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">import json\nimport os\n\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=os.getenv(&quot;LLM_BASE_URL&quot;, &quot;http://localhost:8000/v1&quot;),\n    api_key=os.getenv(&quot;LLM_API_KEY&quot;, &quot;EMPTY&quot;),\n)\n\n# Tool definitions: name, purpose, and parameter schema\ntools = [\n    {\n        &quot;type&quot;: &quot;function&quot;,\n        &quot;function&quot;: {\n            &quot;name&quot;: &quot;get_current_time&quot;,\n            &quot;description&quot;: &quot;Get the current date and time in a specific timezone&quot;,\n            &quot;parameters&quot;: {\n                &quot;type&quot;: &quot;object&quot;,\n                &quot;properties&quot;: {\n                    &quot;timezone&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Timezone name, e.g. America/Vancouver&quot;}\n                },\n                &quot;required&quot;: [&quot;timezone&quot;],\n            },\n        },\n    },\n    {\n        &quot;type&quot;: &quot;function&quot;,\n        &quot;function&quot;: {\n            &quot;name&quot;: &quot;get_weather&quot;,\n            &quot;description&quot;: &quot;Get the current weather for a specific city&quot;,\n            &quot;parameters&quot;: {\n                &quot;type&quot;: &quot;object&quot;,\n                &quot;properties&quot;: {\n                    &quot;city&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;City name&quot;},\n                    &quot;unit&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;celsius&quot;, &quot;fahrenheit&quot;]},\n                },\n                &quot;required&quot;: [&quot;city&quot;, &quot;unit&quot;],\n            },\n        },\n    },\n]\n\n# The example tools return fixed data whose arguments match the Vancouver query above.\ndef execute_tool(name, arguments):\n    args = json.loads(arguments)\n    if name == &quot;get_current_time&quot; and args == {&quot;timezone&quot;: &quot;America/Vancouver&quot;}:\n        result = {\n            &quot;timezone&quot;: &quot;America/Vancouver&quot;,\n            &quot;datetime&quot;: &quot;2025-09-13T05:18:47&quot;,\n            &quot;day_of_week&quot;: &quot;Saturday&quot;,\n        }\n    elif name == &quot;get_weather&quot; and args == {&quot;city&quot;: &quot;Vancouver&quot;, &quot;unit&quot;: &quot;celsius&quot;}:\n        result = {\n            &quot;city&quot;: &quot;Vancouver&quot;, &quot;temperature&quot;: 13.2,\n            &quot;unit&quot;: &quot;celsius&quot;, &quot;conditions&quot;: &quot;clear&quot;, &quot;humidity&quot;: 93,\n        }\n    else:\n        result = {&quot;error&quot;: &quot;This example only provides Vancouver time and Celsius weather data&quot;}\n    return json.dumps(result, ensure_ascii=False)\n\n# Initial messages: instructions and the user's task\nmessages = [\n    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a helpful assistant. Use tools to get real-time information when needed.&quot;},\n    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What's the current time and weather in Vancouver?&quot;},\n]\n\n# Run loop: call the model at most eight times\nrounds = 0\nwhile rounds &lt; 8:\n    rounds += 1\n    response = client.chat.completions.create(\n        model=&quot;Qwen3-0.6B&quot;, messages=messages, tools=tools\n    )\n    assistant_message = response.choices[0].message\n\n    # Save the model's reply, including this round's call requests\n    messages.append(assistant_message.model_dump(exclude_none=True))\n\n    # This example ends when the model replies without any tool calls\n    if not assistant_message.tool_calls:\n        print(assistant_message.content)\n        break\n\n    # Execute each call and append its result; independent calls could also be dispatched in parallel\n    for tool_call in assistant_message.tool_calls:\n        try:\n            result = execute_tool(tool_call.function.name, tool_call.function.arguments)\n        except json.JSONDecodeError:\n            result = json.dumps({&quot;error&quot;: &quot;Tool arguments must be valid JSON&quot;})\n        messages.append({\n            &quot;role&quot;: &quot;tool&quot;,\n            &quot;tool_call_id&quot;: tool_call.id,\n            &quot;content&quot;: result,\n        })\n    # The next round uses the message list with the results appended\nelse:\n    print(&quot;Reached the round limit; the task is not finished.&quot;)</code></pre>",
+   "lines": [
+    271,
+    370
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose the model requests both the time and the weather in the first round. The <code>for</code> loop here queries the time first and appends the result to <code>messages</code>, then queries the weather and appends the second result. Only after both have run does the program return to the top of the <code>while</code> loop and send the second model request. Expanding the contents of <code>messages</code> at each of these steps shows exactly what the model receives each time.</p>",
+   "lines": [
+    372,
+    372
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Initial state (before the 1st call):</strong></p>",
+   "lines": [
+    374,
+    374
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">messages = [\n  { role: &quot;system&quot;,  content: &quot;You are a helpful assistant...&quot; },     # Written by the developer\n  { role: &quot;user&quot;,    content: &quot;What's the current time and weather in Vancouver?&quot; },  # User input\n]</code></pre>",
+   "lines": [
+    375,
+    380
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>After the 1st model call and tool execution:</strong></p>",
+   "lines": [
+    382,
+    382
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">messages = [\n  { role: &quot;system&quot;,    content: &quot;...&quot; },\n  { role: &quot;user&quot;,      content: &quot;What's the current time...&quot; },\n  { role: &quot;assistant&quot;, tool_calls: [get_current_time, get_weather] },  # Call requests generated by the model\n  { role: &quot;tool&quot;,      tool_call_id: &quot;call_abc123&quot;, content: &quot;{time...}&quot; },  # Written by the Harness after the tool runs\n  { role: &quot;tool&quot;,      tool_call_id: &quot;call_def456&quot;, content: &quot;{weather...}&quot; },  # Written by the Harness after the tool runs\n]</code></pre>",
+   "lines": [
+    383,
+    391
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>After the 2nd call (the model returns its final reply and the loop ends):</strong></p>",
+   "lines": [
+    393,
+    393
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">messages = [\n  { role: &quot;system&quot;,    content: &quot;...&quot; },\n  { role: &quot;user&quot;,      content: &quot;What's the current time...&quot; },\n  { role: &quot;assistant&quot;, tool_calls: [get_current_time, get_weather] },\n  { role: &quot;tool&quot;,      tool_call_id: &quot;call_abc123&quot;, content: &quot;{time...}&quot; },\n  { role: &quot;tool&quot;,      tool_call_id: &quot;call_def456&quot;, content: &quot;{weather...}&quot; },\n  { role: &quot;assistant&quot;, content: &quot;It's currently Saturday, Sep 13, 2025 in Vancouver...&quot; },  # Final reply\n]</code></pre>",
+   "lines": [
+    394,
+    403
+   ]
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "id": "trade-offs-between-compression-and-the-kv-cache",
+ "heading": "Trade-offs Between Compression and the KV Cache",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Compression usually happens between two model calls. Based on the remaining budget and task progress, the Harness organizes the messages the next request needs and then sends them to the model. Replacing history changes the prefix, so the benefit of compression has to be weighed against the cost of rebuilding the cache.</p>",
+   "lines": [
+    1032,
+    1032
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>First, keep the still-applicable system instruction and tool definitions stable. They sit at the front, so compression of the later history can keep reusing this part of the prefix. Second, choose what specifically to compress: long tool results can be replaced with summaries, and completed multi-turn exchanges can be merged into stage records. The cache before the replacement point can still be reused, while the content at and after the replacement point must be processed under the new prefix.</p>",
+   "lines": [
+    1034,
+    1034
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Compress history in batches where possible, rather than rewriting the same stretch of prefix every round.</strong> After compression, each round's input becomes shorter, but the compression call and the recomputation of the suffix also consume resources. The timing can be decided from window usage, the expected number of remaining rounds, and the task stage: consolidating in a batch after a cluster of long tool results arrives, or saving a handoff summary after completing a stage, both reduce the overhead of frequently modifying history. When keeping the most recent few rounds, check that tool calls and their return values remain paired, and write the status of any unfinished operation into the summary.</p>",
+   "lines": [
+    1036,
+    1036
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Compression must also respect the protocol for passing back reasoning. For some models, past thinking is bound to the prefix that was in place when it was generated. If the history before these blocks is replaced, the retained thinking may no longer match the new prefix. With such a protocol, the session can be condensed into a summary and the affected old thinking cleared, letting the model continue reasoning from the summary; alternatively, a server-supported compaction or context-editing mechanism can be used.</p>",
+   "lines": [
+    1038,
+    1038
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Start with individual summarization in Figure 2-16: the processed character count is only 10.9% of the original, yet the main Agent's cumulative token usage is the highest of the six groups. To see how both numbers can hold at once, track which material was compressed and in how many rounds of requests that material was sent to the model.</p>",
+   "lines": [
+    1040,
+    1040
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-16.svg\" width=\"900\" height=\"675\" alt=\"Figure 2-16: Comparison of Context Compression Strategies\" loading=\"lazy\"><figcaption>Figure 2-16: Comparison of Context Compression Strategies</figcaption></figure>",
+   "lines": [
+    1042,
+    1042
+   ],
+   "w": 900,
+   "h": 675
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 2-10 ★★★: Comparison of Context Compression Strategies</strong></p>",
+   "lines": [
+    1044,
+    1044
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses Kimi K3 to research the career status of OpenAI's co-founders. The task requires gradually building a list of people, looking up their histories and job changes, and then matching the relevant facts to their sources. To observe compression and overflow handling, the experiment sets the application-side context budget to 128,000 tokens, keeps an uncompressed baseline, and compares five ways of handling the context, each running for at most 15 rounds<sup class=\"fn\" data-fn=\"ch2-compression-results\"></sup>.</p>",
+   "lines": [
+    1046,
+    1046
+   ],
+   "quote": true,
+   "notes": [
+    "ch2-compression-results"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Strategy 1: No compression.</strong> The results of searches and page reads enter the history in full. Seven tool calls accounted for 367,246 raw characters. The program triggered its safeguard and stopped in the fifth round, with the main Agent's cumulative usage at 166,043 tokens. The old version triggered the safeguard on the sum of input tokens across all requests, so the 165,227 in the error message is cumulative input. For instance, if the same stretch of history is sent once in each of three requests, it is counted three times.</p>",
+   "lines": [
+    1048,
+    1048
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Strategy 2: Individual summarization.</strong> Each search result gets its own two- to three-paragraph summary that keeps the main content of each page. This approach parallelizes easily and makes it easy to preserve page boundaries; when several pages describe the same event, however, the duplicate information still enters the history. This configuration produced its final reply in twelve rounds, with the main Agent using 276,608 tokens cumulatively and a character compression ratio of 10.9%.</p>",
+   "lines": [
+    1050,
+    1050
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Strategy 3: Combined summarization.</strong> A batch of search results is merged and then summarized together, which makes it easier to consolidate duplicate facts and the relationships among different sources. This configuration produced its final reply in ten rounds, with the main Agent using 93,449 tokens cumulatively and a character compression ratio of 4.3%.</p>",
+   "lines": [
+    1052,
+    1052
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Strategy 4: Context-aware summarization.</strong> Compression is given both the current query and the information already gathered, for example by adding <code>Given the search query: {query}</code> and <code>Current context: {context}</code> to the prompt. The model then keeps the facts relevant to the current question and prioritizes filling gaps in the existing summary. This configuration produced its final reply in seven rounds, with the main Agent using 40,157 tokens cumulatively and a character compression ratio of 3.0%. In one compression, about 150,000 characters were condensed into about 2,000 characters while retaining people's names and job changes.</p>",
+   "lines": [
+    1054,
+    1054
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Strategy 5: Context-aware summarization with citations.</strong> The task-relevant summary keeps the source link for each fact. This configuration produced its final reply in ten rounds, with the main Agent using 222,992 tokens cumulatively. Aggregated from the tool records, the processed material came to 52,891 characters and the original to 1,295,044 characters, a ratio of about 4.1%.</p>",
+   "lines": [
+    1056,
+    1056
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Strategy 6: Adaptive windowing.</strong> Raw material is kept early on, and once the input reaches a threshold, it is consolidated in a batch. The experiment uses three mechanisms: compression is triggered when the input exceeds 80% of the budget; tool results not yet compressed are summarized together; and processed results are tagged with <code>[COMPRESSED]</code> to avoid summarizing them again. With this experiment's 128,000-token budget, the trigger threshold is 102,400 tokens. This configuration produced its final reply in seven rounds, with the main Agent using 174,601 tokens cumulatively. The recorded run triggered the threshold based on cumulative input; the program was later changed to check the input size of the most recent request.</p>",
+   "lines": [
+    1058,
+    1058
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 2-17 compares the inputs and outputs of the six strategies.</p>",
+   "lines": [
+    1060,
+    1060
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-17.svg\" width=\"900\" height=\"850\" alt=\"Figure 2-17: Processing Flow of the Six Compression Strategies\" loading=\"lazy\"><figcaption>Figure 2-17: Processing Flow of the Six Compression Strategies</figcaption></figure>",
+   "lines": [
+    1062,
+    1062
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 850
+  },
+  {
+   "kind": "p",
+   "html": "<p>When comparing the numbers in Figure 2-16, distinguish three quantities: the input of a single request determines whether the window budget is reached; cumulative tokens reflect usage across multiple rounds of calls; and the character compression ratio describes the ratio of the processed length to the original length of the material counted. The cumulative usage here comes from the input and output of the main Agent's requests in each round; the separate model requests that generate summaries are not included in this field.</p>",
+   "lines": [
+    1064,
+    1064
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>To reproduce the experiment, configure the model and a real search service according to the accompanying instructions, and run <code>python experiment.py -m kimi-k3 -n 15 -o results/reproduction.json</code> in the experiment directory. Read each strategy's <code>metrics</code>: recompute the character ratio with <code>total_compressed_size / total_original_size</code>, then compare <code>total_tokens</code> and <code>iterations</code>. The uncompressed baseline also adds formatting such as titles and URLs to search bodies, so its processed character count can be slightly higher than the original. The experiment program marks a group as completed as soon as it receives a final reply. Try looking up the same person in two of the finished outputs: the citation group gives Pamela Vagata's employer as Pebblebed, while the windowing group's summary table says Stripe. The first answer mentions the organization's website but gives no link that can be opened. Both groups delivered a summary table, yet the profiles they give contradict each other.</p>",
+   "lines": [
+    1066,
+    1066
+   ],
+   "quote": true
+  }
+ ]
+}

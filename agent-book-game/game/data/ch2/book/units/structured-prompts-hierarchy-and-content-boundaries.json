@@ -1,0 +1,38 @@
+{
+ "id": "structured-prompts-hierarchy-and-content-boundaries",
+ "heading": "Structured Prompts: Hierarchy and Content Boundaries",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Headings, lists, and tags help organize longer prompts. Markdown headings suit sections and steps, while XML-style tags suit separating blocks of content with different purposes, for example wrapping working-directory information in <code>&lt;working_directory&gt;</code>. Tag names should state the purpose of their content directly so the model can easily recognize how the blocks relate to one another.</p>",
+   "lines": [
+    648,
+    648
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A single prompt can combine both styles:</p>",
+   "lines": [
+    650,
+    650
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\"># Tool Usage Guidelines\n\n## File Operations\n&lt;file_operation&gt;\n- Check that the path exists before reading a file\n- Save a backup before modifying an existing file\n&lt;/file_operation&gt;\n\n## Network Requests\n&lt;network_request&gt;\n- Set the timeout to 30 seconds\n- Retry transient failures at most 3 times\n- For requests with external side effects, confirm the execution status before retrying\n&lt;/network_request&gt;</code></pre>",
+   "lines": [
+    652,
+    667
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Markdown provides a readable hierarchy, and <code>&lt;file_operation&gt;</code> and <code>&lt;network_request&gt;</code> delimit the scope of each set of rules. For example, &quot;retry at most 3 times&quot; applies only to network requests; editing a file follows the backup rule in the previous group.</p>",
+   "lines": [
+    669,
+    669
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "tone-and-style-how-to-address-the-user",
+ "heading": "Tone and Style: How to Address the User",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Requirements about tone should be turned into concrete expression. For short Q&amp;A, for example, the prompt can require &quot;You MUST answer concisely with fewer than 4 lines,&quot; meaning the answer must fit in fewer than four lines. When a task is blocked, it can require &quot;keep your response to 1–2 sentences,&quot; so that one or two sentences state the current situation and the next step and the user can see directly what needs attention.</p>",
+   "lines": [
+    642,
+    642
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>All-caps emphasis such as &quot;NEVER do X&quot; can be used to highlight critical requirements. More important is stating when a requirement applies and what action should be taken.</p>",
+   "lines": [
+    644,
+    644
+   ]
+  }
+ ]
+}

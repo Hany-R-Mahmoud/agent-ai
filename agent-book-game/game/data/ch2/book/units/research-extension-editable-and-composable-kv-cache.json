@@ -1,0 +1,63 @@
+{
+ "id": "research-extension-editable-and-composable-kv-cache",
+ "heading": "Research Extension: Editable and Composable KV Cache",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>All the designs above reuse computation by matching prefixes. I would like to go further: can the information already stored in the KV be edited and composed directly, so that the cache adapts to changes in the context? In <em>Models Take Notes at Prefill</em>, I liken this information to the model's &quot;notes&quot;<sup class=\"fn\" data-fn=\"ch2-2\"></sup>: after prefill passes through many layers of attention, a field's influence has already entered the representations of later positions. For example, &quot;User's city: Beijing&quot; may influence later judgments about location; replacing only that field's own K and V may still leave later states holding conclusions derived from the old city.</p>",
+   "lines": [
+    614,
+    614
+   ],
+   "quote": true,
+   "notes": [
+    "ch2-2"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Through interventions, the paper separates the role of a field's own KV from that of the downstream states. In the decisions tested, the direct contribution of a field's own KV was below 1%, with the main influence stored in downstream representations. Around these &quot;notes&quot; left downstream, two ways of using the cache can be explored.</p>",
+   "lines": [
+    616,
+    616
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Editing</strong> uses explicitly corrected information to push later computation to update existing judgments. The paper also found that, in the 8B-model tasks tested, when an explicit chain of thought is present, editing the field alone can recover the target decision at a computational cost of about 1% of full recomputation; without that reasoning process, the old downstream states may keep influencing the decision, making the field edit hard to take effect.</p>",
+   "lines": [
+    618,
+    618
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Composition</strong> plugs precomputed skill caches into a new context. For models that use rotary position embedding (RoPE), the position representations in the cache must first be adjusted before concatenation. Think of it as renumbering a page of existing notes so it can be attached after another set of material. The paper compares twelve models; the cosine similarity of the output logits between concatenation and full recomputation is 0.90–0.999. Cache relocation and concatenation themselves can be done in time linear in length, reducing attention recomputation over the whole context.</p>",
+   "lines": [
+    620,
+    620
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Appending corrective information can also work together with existing prefix caching. In the paper's online vLLM benchmark, this combination retained a prefix cache hit rate of about 98.5%, with p90 time to first token about 1/398 to 1/53 of the baseline.</p>",
+   "lines": [
+    622,
+    622
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>I am optimistic about this line of research because it promises to let context updates retain more of the existing computation.</strong> Agents frequently update memory fields, add state, or replace tool definitions; if the related states could be corrected and spliced like notes, the cost of maintaining long contexts could drop substantially.</p>",
+   "lines": [
+    624,
+    624
+   ],
+   "quote": true
+  }
+ ]
+}
