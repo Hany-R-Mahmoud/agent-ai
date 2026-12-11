@@ -4,7 +4,10 @@ import { t } from '../i18n.js';
 import { LAMPS } from '../game.js';
 import { plugins } from './benches/index.js';
 import { readingSheet } from './reading.js';
-import { nextRequired } from '../seq/sequence.js';
+import { nextRequired, chapterComplete } from '../seq/sequence.js';
+import { readSave } from '../save.js';
+import { indexView, starRun, familyName, pointsOf, maxPoints, sealsOfRoom } from './index-view.js';
+import { openingFor, roomOpening } from './room-open.js';
 
 // Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
 const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
@@ -22,6 +25,12 @@ export function mount(root, game) {
   let jumpLine = null; // the book line of the bullet just tapped; the pager opens on the page holding it
   let bookOpen = false; // ruling: book lines shown instead of the key points
   let openRules = new Set(); // ruling: further rules whose bullets are open
+  let indexOpen = false; // the chapter index sheet
+  let indexUi = null;
+  let openUi = null; // a room opening, when one is due
+  let save = readSave(); // read once per render: best, seals, reviews, answers
+
+  const showIndex = (on) => { indexOpen = on; render(); };
 
   function render() {
     const s = game.state;
@@ -30,12 +39,18 @@ export function mount(root, game) {
       sheetOpen = true;
       bookOpen = false;
       openRules = new Set();
+      indexOpen = false;
     }
     lastKey = key;
     reader = null;
+    indexUi = null;
+    openUi = null;
+    save = readSave();
     root.replaceChildren(s.phase === 'title' ? titleView() : roomView(s));
     reader?.layout();
     if (s.family) plugins[s.family].after?.(root, game);
+    if (indexUi) { indexUi.reveal(); indexUi.focus(); return; }
+    if (openUi) { openUi.focus(); return; }
     (root.querySelector('.sheet .pt') ?? root.querySelector('.sheet .tab.next'))?.focus({ preventScroll: true });
     root.querySelector('.rail .here')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
@@ -66,8 +81,22 @@ export function mount(root, game) {
         h('div.lamps', { role: 'img', 'aria-label': `${t('bench.lamps')} ${s.lamps} / ${LAMPS}` }, ...Array.from({ length: LAMPS }, (_, i) => h(`div.lamp${i < s.lamps ? '' : '.dark'}`))),
         s.cold && s.cold === steps.find((x) => x.step === s.step)?.room ? h('span.coldmark', null, t('bench.cold')) : null);
     }
-    nodes.push(h('div.hallmap', { 'aria-hidden': 'true' }, h('span', null, t('bench.hall')), ...chapter.rooms.map((r, i) => h(`div.lamp${game.roomLit(r.id) ? '' : '.dark'}${i === here ? '.here' : ''}`))));
+    nodes.push(h('div.hallmap', { 'aria-hidden': 'true' }, h('span', null, t('bench.hall')), ...chapter.rooms.map((r, i) => h(`div.lamp${game.roomLit(r.id) ? '' : '.dark'}${i === here ? '.here' : ''}${sealsOfRoom(steps, save, r.id) ? '.sealed' : ''}`))));
     return h('section.hatch', { 'aria-label': t('title.name') }, ...nodes);
+  }
+
+  // Top bar: title, room name, the family tag on a bench (stars from `best`, brass seal count), the review mark, points, the index.
+  function bar(s, st, roomName) {
+    const fam = st.family;
+    const seals = fam ? save.seals[fam] ?? 0 : 0;
+    const full = chapterComplete(steps, s.done);
+    return h('header.bar', null,
+      h('h1', null, t('title.name')),
+      h('span.where', null, roomName),
+      fam ? h('span.famtag', null, h('span.fnm', null, familyName(fam)), starRun(save.best[fam] ?? 0), seals ? h('span.sealchip', { 'aria-label': t('index.seals', { n: seals }) }, h('i.seal'), seals) : null) : null,
+      s.review ? h('span.revtag', { title: t('review.note') }, t('review.tag')) : null,
+      h(`span.pts${full ? '.full' : ''}`, null, h('b', null, pointsOf(game, save)), h('span.u', null, t('points.unit'))),
+      h('button.pill.idxbtn', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }, t('index.open')));
   }
 
   // The current room's steps: R read, B bench, L lab. A done or open tag opens its step.
@@ -86,7 +115,8 @@ export function mount(root, game) {
         'data-ga-action': st !== 'later' && !here ? `open:${x.step}` : null,
       }, h('b', null, t(`rail.${LETTER[x.type]}`)), x.step);
     };
-    return h('nav.rail', { 'aria-label': t('rail.label') }, ...steps.filter((x) => x.room === cur?.room).map(tag));
+    const all = h('button.tag.idx', { type: 'button', 'aria-label': t('index.title'), onclick: () => showIndex(true) }, h('b', null, '≡'), t('index.rail'));
+    return h('nav.rail', { 'aria-label': t('rail.label') }, ...steps.filter((x) => x.room === cur?.room).map(tag), all);
   }
 
   // lab and soon steps show a card on the desk, so the rail stays usable
@@ -117,11 +147,18 @@ export function mount(root, game) {
     else if (s.phase === 'lab' || s.phase === 'soon') desk = h('section.desk', null, card(s));
     else desk = h('section.desk', null, h('div.capsule.empty'), !sheetOpen ? h('button.openleaf', { type: 'button', onclick: () => { sheetOpen = true; render(); } }, t('read.open', { step: st.step })) : null);
     const room = h('div.room', null,
-      h('header.bar', null, h('h1', null, t('title.name')), h('span.where', null, roomName)),
+      bar(s, st, roomName),
       hatch(s), desk, rail(s));
     const main = h('main.screen.bench', { 'data-ga-world': '', 'data-ga-art-stage': '' }, room);
     let overlay = null;
-    if (s.phase === 'read' && sheetOpen) {
+    const due = openingFor(chapter, s);
+    if (due) {
+      openUi = roomOpening(chapter, due, render);
+      overlay = openUi.el;
+    } else if (indexOpen) {
+      indexUi = indexView(game, { onClose: () => showIndex(false), onPick: (id) => { indexOpen = false; game.openStep(id); render(); } });
+      overlay = indexUi.el;
+    } else if (s.phase === 'read' && sheetOpen) {
       const unit = units.get(st.unit);
       if (!unit) chapter.unit(st.unit).then((u) => { units.set(st.unit, u); if (game.state.step === st.step) render(); }).catch(() => {});
       else {
@@ -187,7 +224,7 @@ export function mount(root, game) {
       h('header', null, h('span.leaf', null, t('ruling.title'))),
       h('section.page', null,
         h('h2', null, t(r.ok ? 'ruling.right' : 'ruling.wrong')),
-        h('p.verdict', null, r.ok ? t('ruling.stars', { n: r.stars }) : `${t('ruling.burn')} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
+        h('p.verdict', null, s.review ? t(r.ok ? 'review.right' : 'review.wrong') : r.ok ? t('ruling.stars', { n: r.stars }) : `${t('ruling.burn')} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
         h('ul.effects', null, ...effects.map((e) => h('li', null, e))),
         rules, book),
       h('footer.controls', null, bookBtn, h('button.tab.next.wide', { type: 'button', 'data-ga-action': 'continue' }, t(!r.ok ? 'ruling.retry' : more ? 'ruling.next' : 'ruling.finish'))));
@@ -216,7 +253,9 @@ export function mount(root, game) {
   document.addEventListener('keydown', (e) => {
     const s = game.state;
     if (e.key === 'Escape') {
-      if (s.held) game.act('cancel');
+      if (openUi) openUi.go();
+      else if (indexOpen) showIndex(false);
+      else if (s.held) game.act('cancel');
       else if (s.phase === 'read' && sheetOpen) { sheetOpen = false; render(); }
     } else if (s.phase === 'read' && sheetOpen && s.view === 'full' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.live) { e.preventDefault(); game.act(e.target.dataset.gaAction); }
