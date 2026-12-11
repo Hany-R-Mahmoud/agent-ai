@@ -20,6 +20,7 @@
 - 2026-12-11: concepts round 1: Hatch 14, Wharf 13 (both 1 on real decisions). Round 2 (Hatch only): 16/16, pass line 13, no hard-constraint failure (`c2e0291`). Lead rejected the author's "player picks order inside a bench run" (D5); fixed book order (I-16). First-pass case list and star model in PLAN I-15. Gate pack `docs/gate-1-concept.md`.
 - 2026-12-11: OWNER GATE 1 (concept) opened.
 - 2026-12-11: GATE 1 verdict, owner's words: "The Clerk's Hatch". Recorded in `docs/concept.md` (moved from `agent-book-game/design/`, R7). Title set in `ga.json`; template `room-management`, style `ink-and-paper`. Open decisions not answered → lead defaults: book order (no S007 override, I-14); `cast-clerk.webp` slot kept (D-1). Both can change at a later gate. Lead continued after compaction (context 126k < 200k).
+- 2026-12-11: dispatcher told the world is chosen (shared note `agent-book-game-world.md`). Style mock-up worker: 6 stills (bench, reading sheet, title × 1280×800 and 390×844), target set = the two bench stills; real S007 case data and book lines 1-5; Clerk and key art are grey slots (D-1). Commit `6182ad1`. OWNER GATE 2 (style) opened: `npx ga checkpoint agent-book-game style` in the background, log `.logs/gate-style.log`, server PIDs 41371 41372 41412.
 
 ## Rounds
 | Step | Worker rounds | Review rounds |
@@ -28,6 +29,7 @@
 | P1 oracle A/B | 1 + 1 (+1 rounding) | lead re-run |
 | P1 concept | 1 author + 2 revisions + gate-pack fixes | 3 independent reviews (r0, r1, r2) |
 | P1 red-team | 1 | 43 findings applied |
+| P1 style mock-up | 1 | lead looked at both target stills |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11
@@ -51,6 +53,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | F-2 | §0 `requirements.json` | `ruleSources` from `data/knowledge-rules.json` | its `scope` is free text; the Game-Anything schema needs `public`/`private` | `public`, text moved to `summary` |
 | F-3 | data | `sections.json` `footnoteRefs` | `research-extension-editable-and-composable-kv-cache` lists `[]` but its text cites `ch2-2` | refs built from the text (R13) |
 
+Waiting on owner: style, http://127.0.0.1:52561/, revision 3c09259bb0041379a729b68367c11cbc56618b5e83ca8617700a47315029d075, still /Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/unpublished/agent-book-game/agent-book-game/production/evidence/target-set.json
+
 ## Next
-- Tell the dispatcher the world is chosen (visual-assets stage 2: art direction + `key-art.webp` prompt is the writer's job, not the build's).
-- P1 style mock-up worker (stills 1280×800 and 390×844 en, grey shapes for key art, `production/evidence/target-set.json`), then OWNER GATE 2 via `npx ga checkpoint agent-book-game style` in the background.
+- On the owner's style verdict: `npx ga checkpoint agent-book-game style --revision 3c09259bb0041379a729b68367c11cbc56618b5e83ca8617700a47315029d075 --verdict approve|revise --note "<owner's exact words>"`; remove the `Waiting on owner:` line; stop the server by PID (41412, then 41372, 41371). After `revise`: fix the mock-up, new revision, same gate.
+- After approve: P2 foundation. Remove `entry` from `ga.json` (R1), `npx ga init agent-book-game --adopt --id agent-book-game --title "The Clerk's Hatch" --template room-management --style ink-and-paper`, then greybox (S007 through the test hook) and OWNER GATE 3.
