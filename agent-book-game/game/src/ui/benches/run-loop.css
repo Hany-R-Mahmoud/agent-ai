@@ -75,6 +75,19 @@
   .rl-go { grid-column: auto; min-width: 88px; }
   .rl-slip { width: 124px; }
   .rl-dial { padding-right: 6px; }
+  /* first screen: roll, three dials and the ending flag fit without a scroll; the test lane peeks below as the cue to scroll */
+  .capsule.rl { gap: 6px; background: /* a soft edge at the bottom while there is more to scroll to */
+    linear-gradient(transparent, var(--white) 60%) 0 100% / 100% 30px local no-repeat,
+    radial-gradient(farthest-side at 50% 100%, var(--fg-soft), transparent) 0 100% / 100% 12px scroll no-repeat,
+    var(--white); }
+  .rl-lane.roll .rl-slip { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 4px; }
+  .rl-dials { gap: 5px; }
+  .rl-dial { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; column-gap: 4px; padding: 3px 6px 4px; }
+  .rl-dial .rl-dlabel { letter-spacing: 0; text-transform: none; line-height: 1.1; }
+  .rl-dialrow { gap: 3px; }
+  .rl-read { min-width: 48px; }
+  .rl-flag { padding: 2px 8px; }
+  .rl-strip { padding: 4px 8px 6px 6px; }
   .rl-hint { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
   .rl-hint .putdown { margin: 0; }
 }

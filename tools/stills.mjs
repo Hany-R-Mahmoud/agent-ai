@@ -140,6 +140,8 @@ try {
       await settle(page);
       await save(`reading-${id.toLowerCase()}-full`);
     }
+    for (let i = 0; i < 6 && !(await page.locator('.sheet .page pre').count()); i += 1) { await page.locator('.sheet .tab.next').click(); await settle(page); } // slice-look: S008's page with the long code frame
+    await save('reading-s008-code');
 
     await jump('S007');
     try {
