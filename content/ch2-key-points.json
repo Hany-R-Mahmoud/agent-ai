@@ -603,6 +603,17 @@
         { "text": "Information in the middle of a long context is harder to use effectively.", "lines": [501, 501] },
         { "text": "In practice, put persistent rules near the front and the current goal and progress at the end.", "lines": [501, 501] }
       ]
+    },
+    {
+      "id": "K20",
+      "section": "L596",
+      "points": [
+        { "text": "Order the prefix by stability: shared instructions and tool definitions first, then user profiles, session state, and new observations.", "lines": [596, 596] },
+        { "text": "Group the items by the scope to which they apply.", "lines": [596, 596] },
+        { "text": "Two operating systems, two run modes, and two languages give up to 2×2×2=8 prefix combinations.", "lines": [596, 596] },
+        { "text": "Moving the more variable fields after the shared portion increases the chances that the common prefix is reused.", "lines": [596, 596] },
+        { "text": "How widely the common portion is shared must respect the service's organization, workspace, and privacy boundaries.", "lines": [596, 596] }
+      ]
     }
   ]
 }

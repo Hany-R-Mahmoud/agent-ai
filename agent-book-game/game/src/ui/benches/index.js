@@ -17,5 +17,6 @@
 import messages from './messages.js';
 import runLoop from './run-loop.js';
 import attention from './attention.js';
+import layout from './layout.js';
 
-export const plugins = { messages, 'run-loop': runLoop, attention };
+export const plugins = { messages, 'run-loop': runLoop, attention, layout };
