@@ -14,12 +14,14 @@
 ## Phase notes
 - Entries up to `604e26e` (11 more lines, after the `9ca012c` batch) moved word for word to `docs/progress-archive.md`.
 - Lead 10 entries (8 lines, `9fcf97f` to HANDOVER READY: phase 4) moved word for word to `docs/progress-archive.md` under "Lead 10".
+- 2026-12-12 lead 11: `e2e-c` merged (`6cfdaa8`). Open: `tests/reasoning.test.mjs:156` prefix-binding what-if fails at :171 (`consequence(middle,{copy:{removed:['T3','T4']}})` returns `{refused:'same'}`; `refusal()` in `engine/families/reasoning.js` sees `allowed:false` both ways); goes to the verify-1 fix groups.
 
 ## Rounds
 Rows up to `604e26e` (10 more rows, after the `9ca012c` batch) moved word for word to `docs/progress-archive.md`.
 Lead 10 rows (7) moved word for word to `docs/progress-archive.md` under "Lead 10".
 | Step | Worker rounds | Review rounds |
 |---|---|---|
+| e2e-c (`6cfdaa8`) | 1 (J8 offline PASS 390/1280; 4 unit-test fixes; KV bench test 9/9) | diff stat (tests only), check 75/0 |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 11 resumed after HANDOVER READY: phase 4, `112c7b3`)
