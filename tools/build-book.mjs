@@ -233,6 +233,23 @@ export function buildBook() {
   return { units, footnotes, index, problems };
 }
 
+// The nine thought questions (Spec 6a), rendered with the same markdown-it rules as the units: the question inline, the reference answer unchanged as blocks.
+export function buildQuestions() {
+  const problems = [];
+  const env = { problems };
+  const md = makeMd();
+  const load = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
+  const heading = Object.fromEntries(load('data/sections.json').units.map((u) => [u.id, u.heading]));
+  const questions = load('data/thought-questions.json').questions.map((q) => {
+    for (const u of q.relatedUnits) if (!heading[u]) problems.push(`${q.id}: related unit ${u} is not a unit`);
+    const html = md.render(q.referenceAnswer, env);
+    if (/\sstyle\s*=/i.test(html) || /<svg/i.test(html)) problems.push(`${q.id}: style attribute or <svg in the answer`);
+    return { id: q.id, stars: q.stars, question: md.renderInline(q.question, env), answer: html, related: q.relatedUnits.map((id) => ({ id, heading: heading[id] })) };
+  });
+  if (questions.length !== 9) problems.push(`expected 9 questions, found ${questions.length}`);
+  return { questions, problems };
+}
+
 // Command line: node tools/build-book.mjs prints the problem list and the counts; writes nothing.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { units, footnotes, index, problems } = buildBook();

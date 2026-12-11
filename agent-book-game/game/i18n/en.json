@@ -1206,5 +1206,15 @@
   "cmp.tileJoin": "{part} tile. Tap to join it onto the fragment.",
   "cmp.tileOff": "{part} tile, joined. Tap to take it off.",
   "cmp.probe.says": "The kept fragment now says: {says}.",
-  "cmp.f.missing": "Tiles joined"
+  "cmp.f.missing": "Tiles joined",
+  "question.slip": "Thought question {n}",
+  "question.no": "Question {n}",
+  "question.stars": "{n} of 3 stars",
+  "question.field": "Your answer",
+  "question.save": "Save",
+  "question.next": "Next",
+  "question.full": "Full",
+  "question.fullAria": "Show the book's full answer",
+  "question.related": "Read again",
+  "question.open": "Question {step}"
 }

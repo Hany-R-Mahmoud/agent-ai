@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { checkKeyPoints } from './check-key-points.mjs';
-import { buildBook } from './build-book.mjs';
+import { buildBook, buildQuestions } from './build-book.mjs';
 import { buildChapter } from './build-chapter.mjs';
 
 const bf = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,6 +14,8 @@ const outDir = join(bf, 'agent-book-game', 'game', 'data', 'ch2');
 const { kp, problems } = checkKeyPoints();
 const book = buildBook();
 problems.push(...book.problems);
+const qs = buildQuestions();
+problems.push(...qs.problems);
 for (const p of problems) console.log(p);
 console.log(`${problems.length} problems`);
 if (problems.length) process.exit(1);
@@ -38,4 +40,5 @@ const put = (path, data) => writeFileSync(path, `${JSON.stringify(data, null, 1)
 for (const u of book.units) put(join(bookDir, 'units', `${u.id}.json`), u);
 put(join(bookDir, 'footnotes.json'), book.footnotes);
 put(join(bookDir, 'index.json'), book.index);
+put(join(outDir, 'questions.json'), { v: 1, questions: qs.questions }); // Spec 6a: the thought questions and their reference answers as html
 console.log(`wrote ${bookDir.replace(`${bf}/`, '')}: ${book.units.length} units, ${Object.keys(book.footnotes).length} notes`);

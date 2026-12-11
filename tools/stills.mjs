@@ -596,6 +596,28 @@ try {
     };
     if (process.argv.includes('--only=slice')) { await sliceStills(); await ctx.close(); continue; }
 
+    // Spec 6a: S075's opening pages, Q1 empty (question.min), Q1 saved with the book's answer, Q1 reopened with its related links. `--only=questions` runs just these.
+    const questionStills = async () => {
+      const T = { timeout: 3000 };
+      const skipIntro = async () => { await page.locator('.sheet .tab.next').click(T); await settle(page); }; // Done on the key points: on to the question
+      await open();
+      await jump('S075');
+      await save('q-open');
+      await skipIntro();
+      await save('q-q1-empty');
+      await page.locator('#qa').fill('x'.repeat(19));
+      note(`${w}x${h} q1 at 19 code points: save disabled=${await page.locator('.qsave').isDisabled()}`);
+      await save('q-q1-19');
+      await page.locator('#qa').fill('Keep the task and the key state in every round, then compare repeats with the full history.');
+      await page.locator('.qsave').click(T);
+      await save('q-q1-saved');
+      await jump('S075');
+      await skipIntro();
+      await save('q-q1-reopen');
+      note(`${w}x${h} q1 related links: ${await page.locator('.pill.rel').allInnerTexts().then((x) => x.join(' | '))}`);
+    };
+    if (process.argv.includes('--only=questions')) { await questionStills(); await ctx.close(); continue; }
+
     // S034, the prompt-rules bench (sop): the stop pin in hand, pin and backup stamp placed with a copy parcel walked at 1.1 MB, a wrong ruling (stream coil too), then a review draw.
     // `--only=sop` runs just these.
     const sopStills = async () => {
