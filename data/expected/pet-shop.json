@@ -1,0 +1,57 @@
+{
+  "family": "pet-shop",
+  "answers": [
+    {
+      "id": "pet-cage-37",
+      "route": "record_index",
+      "answer": "black"
+    },
+    {
+      "id": "pet-cage-5",
+      "route": "record_index",
+      "answer": "white"
+    },
+    {
+      "id": "pet-totals",
+      "route": "summary",
+      "answer": {
+        "black": 90,
+        "white": 10
+      }
+    },
+    {
+      "id": "pet-odd-cages",
+      "route": "raw_records",
+      "answer": 50
+    },
+    {
+      "id": "pet-white-in-first-twenty",
+      "route": "raw_records",
+      "answer": 3
+    },
+    {
+      "id": "pet-events-swap-37",
+      "totals": {
+        "black": 89,
+        "white": 11
+      },
+      "summaryUpdates": 1
+    },
+    {
+      "id": "pet-events-add-and-remove",
+      "totals": {
+        "black": 91,
+        "white": 9
+      },
+      "summaryUpdates": 2
+    },
+    {
+      "id": "pet-events-three-events",
+      "totals": {
+        "black": 90,
+        "white": 10
+      },
+      "summaryUpdates": 3
+    }
+  ]
+}

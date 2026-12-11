@@ -1,0 +1,102 @@
+{
+  "family": "attention",
+  "replay": "Vary the token count (3 to 8), the visible weights (two decimals, summing to 1) and the query position.",
+  "cases": [
+    {
+      "id": "att-missing-today",
+      "tag": "attention",
+      "rules": [
+        "K11"
+      ],
+      "synthetic": true,
+      "ask": "One weight in this attention row is hidden. What must it be?",
+      "tokens": [
+        "Beijing",
+        "'s",
+        "weather",
+        "today?"
+      ],
+      "weights": [
+        0.2,
+        0.1,
+        0.55,
+        null
+      ]
+    },
+    {
+      "id": "att-missing-short",
+      "tag": "attention",
+      "rules": [
+        "K11"
+      ],
+      "synthetic": true,
+      "ask": "One weight in this attention row is hidden. What must it be?",
+      "tokens": [
+        "A",
+        "B",
+        "C"
+      ],
+      "weights": [
+        0.7,
+        null,
+        0.1
+      ]
+    },
+    {
+      "id": "att-mask-1",
+      "tag": "attention",
+      "rules": [
+        "K11"
+      ],
+      "ask": "Which positions can the query at position 1 ('s) read?",
+      "tokens": [
+        "Beijing",
+        "'s",
+        "weather",
+        "today?"
+      ],
+      "query": 1
+    },
+    {
+      "id": "att-mask-3",
+      "tag": "attention",
+      "rules": [
+        "K11"
+      ],
+      "ask": "Which positions can the query at position 3 (today?) read?",
+      "tokens": [
+        "Beijing",
+        "'s",
+        "weather",
+        "today?"
+      ],
+      "query": 3
+    },
+    {
+      "id": "att-sink",
+      "tag": "attention",
+      "rules": [
+        "K11"
+      ],
+      "synthetic": true,
+      "ask": "Averaged over all rows, how much weight goes to the first token?",
+      "matrix": [
+        [
+          1.0,
+          0,
+          0
+        ],
+        [
+          0.6,
+          0.4,
+          0
+        ],
+        [
+          0.5,
+          0.2,
+          0.3
+        ]
+      ]
+    }
+  ]
+}

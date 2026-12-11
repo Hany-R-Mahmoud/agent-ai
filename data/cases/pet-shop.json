@@ -1,0 +1,131 @@
+{
+  "family": "pet-shop",
+  "replay": "Shuffle which cages hold white cats (keep 100 cages), vary the queries and add, remove and change events.",
+  "cases": [
+    {
+      "id": "pet-cage-37",
+      "tag": "pet-shop",
+      "rules": [
+        "K39"
+      ],
+      "cagesFile": "cases/petshop-cages.json",
+      "ask": "Which source answers this fastest, and what is the answer?",
+      "query": {
+        "type": "single",
+        "cage": 37
+      }
+    },
+    {
+      "id": "pet-cage-5",
+      "tag": "pet-shop",
+      "rules": [
+        "K39"
+      ],
+      "cagesFile": "cases/petshop-cages.json",
+      "ask": "Which source answers this fastest, and what is the answer?",
+      "query": {
+        "type": "single",
+        "cage": 5
+      }
+    },
+    {
+      "id": "pet-totals",
+      "tag": "pet-shop",
+      "rules": [
+        "K39"
+      ],
+      "cagesFile": "cases/petshop-cages.json",
+      "ask": "Which source answers this fastest, and what is the answer?",
+      "query": {
+        "type": "count"
+      }
+    },
+    {
+      "id": "pet-odd-cages",
+      "tag": "pet-shop",
+      "rules": [
+        "K39"
+      ],
+      "cagesFile": "cases/petshop-cages.json",
+      "ask": "Which source answers this fastest, and what is the answer?",
+      "query": {
+        "type": "new_dimension",
+        "question": "How many cats live in odd-numbered cages?"
+      }
+    },
+    {
+      "id": "pet-white-in-first-twenty",
+      "tag": "pet-shop",
+      "rules": [
+        "K39"
+      ],
+      "cagesFile": "cases/petshop-cages.json",
+      "ask": "Which source answers this fastest, and what is the answer?",
+      "query": {
+        "type": "new_dimension",
+        "question": "How many white cats are in cages 1-20?"
+      }
+    },
+    {
+      "id": "pet-events-swap-37",
+      "tag": "pet-shop",
+      "rules": [
+        "K40"
+      ],
+      "cagesFile": "cases/petshop-cages.json",
+      "ask": "Code keeps the totals up to date on each event. What do they read after these events?",
+      "events": [
+        {
+          "op": "change",
+          "cage": 37,
+          "cat": "white"
+        }
+      ]
+    },
+    {
+      "id": "pet-events-add-and-remove",
+      "tag": "pet-shop",
+      "rules": [
+        "K40"
+      ],
+      "cagesFile": "cases/petshop-cages.json",
+      "ask": "Code keeps the totals up to date on each event. What do they read after these events?",
+      "events": [
+        {
+          "op": "add",
+          "cage": 101,
+          "cat": "black"
+        },
+        {
+          "op": "remove",
+          "cage": 2
+        }
+      ]
+    },
+    {
+      "id": "pet-events-three-events",
+      "tag": "pet-shop",
+      "rules": [
+        "K40"
+      ],
+      "cagesFile": "cases/petshop-cages.json",
+      "ask": "Code keeps the totals up to date on each event. What do they read after these events?",
+      "events": [
+        {
+          "op": "change",
+          "cage": 5,
+          "cat": "black"
+        },
+        {
+          "op": "add",
+          "cage": 101,
+          "cat": "white"
+        },
+        {
+          "op": "remove",
+          "cage": 1
+        }
+      ]
+    }
+  ]
+}

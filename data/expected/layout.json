@@ -1,0 +1,33 @@
+{
+  "family": "layout",
+  "answers": [
+    {
+      "id": "layout-order",
+      "order": [
+        "tool-definitions",
+        "system-rules",
+        "team-glossary",
+        "user-profile",
+        "session-state",
+        "current-time",
+        "new-observation"
+      ]
+    },
+    {
+      "id": "layout-variants-book-three-before",
+      "prefixVariants": 8
+    },
+    {
+      "id": "layout-variants-moved-after",
+      "prefixVariants": 1
+    },
+    {
+      "id": "layout-variants-one-before",
+      "prefixVariants": 2
+    },
+    {
+      "id": "layout-variants-four-fields",
+      "prefixVariants": 24
+    }
+  ]
+}

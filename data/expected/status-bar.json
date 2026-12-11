@@ -1,0 +1,100 @@
+{
+  "family": "status-bar",
+  "answers": [
+    {
+      "id": "count-book-xfinity",
+      "counts": {
+        "Xfinity": 3
+      },
+      "statusLines": [
+        "phone_call invoked 3 times (Xfinity: 3/3 max)"
+      ],
+      "mayCallAgain": {
+        "Xfinity": false
+      }
+    },
+    {
+      "id": "count-duplicate-notice",
+      "counts": {
+        "Xfinity": 2
+      },
+      "statusLines": [
+        "phone_call invoked 2 times (Xfinity: 2/3 max)"
+      ],
+      "mayCallAgain": {
+        "Xfinity": true
+      }
+    },
+    {
+      "id": "count-retry-counts-executions",
+      "counts": {
+        "Comcast": 3
+      },
+      "statusLines": [
+        "phone_call invoked 3 times (Comcast: 3/3 max)"
+      ],
+      "mayCallAgain": {
+        "Comcast": false
+      }
+    },
+    {
+      "id": "count-retry-counts-calls",
+      "counts": {
+        "Comcast": 2
+      },
+      "statusLines": [
+        "phone_call invoked 2 times (Comcast: 2/3 max)"
+      ],
+      "mayCallAgain": {
+        "Comcast": true
+      }
+    },
+    {
+      "id": "count-two-merchants",
+      "counts": {
+        "Xfinity": 3,
+        "Verizon": 1
+      },
+      "statusLines": [
+        "phone_call invoked 1 times (Verizon: 1/3 max)",
+        "phone_call invoked 3 times (Xfinity: 3/3 max)"
+      ],
+      "mayCallAgain": {
+        "Verizon": true,
+        "Xfinity": false
+      }
+    },
+    {
+      "id": "todo-valid",
+      "valid": true
+    },
+    {
+      "id": "todo-invalid",
+      "valid": false
+    },
+    {
+      "id": "status-cost-book",
+      "replaceCost": 8100.0,
+      "appendCost": 450.0,
+      "cheaper": "append"
+    },
+    {
+      "id": "status-cost-book-r0",
+      "replaceCost": 0.0,
+      "appendCost": 450.0,
+      "cheaper": "replace"
+    },
+    {
+      "id": "status-cost-long-status",
+      "replaceCost": 3420.0,
+      "appendCost": 9500.0,
+      "cheaper": "replace"
+    },
+    {
+      "id": "status-cost-break-even",
+      "replaceCost": 2250.0,
+      "appendCost": 2250.0,
+      "cheaper": "equal"
+    }
+  ]
+}

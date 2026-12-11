@@ -1,0 +1,736 @@
+{
+  "rule": "One sequence in book order. Every required step must be done to finish the chapter. A read step is done when the player reaches its last page and presses Done. Labs are optional and run outside the game.",
+  "unitCount": 42,
+  "stepCount": 83,
+  "requiredSteps": 73,
+  "linesCovered": "1-1123 (blank lines between units excluded)",
+  "steps": [
+    {
+      "step": "S001",
+      "type": "read",
+      "unit": "intro",
+      "lines": [
+        1,
+        5
+      ],
+      "required": true
+    },
+    {
+      "step": "S002",
+      "type": "read",
+      "unit": "context-putting-model-capability-to-work-on-a-specific-task",
+      "lines": [
+        7,
+        39
+      ],
+      "required": true
+    },
+    {
+      "step": "S003",
+      "type": "read",
+      "unit": "how-agents-call-llms-the-api-level-context-structure",
+      "lines": [
+        41,
+        43
+      ],
+      "required": true
+    },
+    {
+      "step": "S004",
+      "type": "read",
+      "unit": "the-four-message-roles-in-the-example",
+      "lines": [
+        45,
+        58
+      ],
+      "required": true
+    },
+    {
+      "step": "S005",
+      "type": "read",
+      "unit": "single-turn-request-the-simplest-api-call",
+      "lines": [
+        60,
+        97
+      ],
+      "required": true
+    },
+    {
+      "step": "S006",
+      "type": "read",
+      "unit": "multi-turn-interaction-with-tool-calls-the-core-loop-of-an-a",
+      "lines": [
+        99,
+        263
+      ],
+      "required": true
+    },
+    {
+      "step": "S007",
+      "type": "challenge",
+      "unit": "multi-turn-interaction-with-tool-calls-the-core-loop-of-an-a",
+      "family": "messages",
+      "tag": null,
+      "required": true
+    },
+    {
+      "step": "S008",
+      "type": "read",
+      "unit": "implementing-the-agent-s-core-loop-in-code",
+      "lines": [
+        265,
+        403
+      ],
+      "required": true
+    },
+    {
+      "step": "S009",
+      "type": "challenge",
+      "unit": "implementing-the-agent-s-core-loop-in-code",
+      "family": "run-loop",
+      "tag": null,
+      "required": true
+    },
+    {
+      "step": "S010",
+      "type": "read",
+      "unit": "how-context-is-composed-at-the-api-level",
+      "lines": [
+        405,
+        450
+      ],
+      "required": true
+    },
+    {
+      "step": "S011",
+      "type": "lab",
+      "unit": "how-context-is-composed-at-the-api-level",
+      "lab": "2-1",
+      "required": false
+    },
+    {
+      "step": "S012",
+      "type": "read",
+      "unit": "kv-cache-friendly-context-design",
+      "lines": [
+        452,
+        505
+      ],
+      "required": true
+    },
+    {
+      "step": "S013",
+      "type": "lab",
+      "unit": "kv-cache-friendly-context-design",
+      "lab": "2-2",
+      "required": false
+    },
+    {
+      "step": "S014",
+      "type": "challenge",
+      "unit": "kv-cache-friendly-context-design",
+      "family": "attention",
+      "tag": null,
+      "required": true
+    },
+    {
+      "step": "S015",
+      "type": "read",
+      "unit": "from-api-messages-to-model-tokens-chat-template",
+      "lines": [
+        507,
+        544
+      ],
+      "required": true
+    },
+    {
+      "step": "S016",
+      "type": "challenge",
+      "unit": "from-api-messages-to-model-tokens-chat-template",
+      "family": "reasoning",
+      "tag": "passback",
+      "required": true
+    },
+    {
+      "step": "S017",
+      "type": "read",
+      "unit": "principles-and-constraints-of-kv-cache",
+      "lines": [
+        546,
+        580
+      ],
+      "required": true
+    },
+    {
+      "step": "S018",
+      "type": "lab",
+      "unit": "principles-and-constraints-of-kv-cache",
+      "lab": "2-3",
+      "required": false
+    },
+    {
+      "step": "S019",
+      "type": "challenge",
+      "unit": "principles-and-constraints-of-kv-cache",
+      "family": "prefix-cache",
+      "tag": "kv-work",
+      "required": true
+    },
+    {
+      "step": "S020",
+      "type": "challenge",
+      "unit": "principles-and-constraints-of-kv-cache",
+      "family": "prefix-cache",
+      "tag": "prefix",
+      "required": true
+    },
+    {
+      "step": "S021",
+      "type": "challenge",
+      "unit": "principles-and-constraints-of-kv-cache",
+      "family": "cache-share",
+      "tag": null,
+      "required": true
+    },
+    {
+      "step": "S022",
+      "type": "read",
+      "unit": "kv-cache-and-prompt-cache-two-levels-of-caching",
+      "lines": [
+        582,
+        590
+      ],
+      "required": true
+    },
+    {
+      "step": "S023",
+      "type": "challenge",
+      "unit": "kv-cache-and-prompt-cache-two-levels-of-caching",
+      "family": "cache-cost",
+      "tag": null,
+      "required": true
+    },
+    {
+      "step": "S024",
+      "type": "read",
+      "unit": "caching-as-an-architectural-constraint",
+      "lines": [
+        592,
+        610
+      ],
+      "required": true
+    },
+    {
+      "step": "S025",
+      "type": "challenge",
+      "unit": "caching-as-an-architectural-constraint",
+      "family": "layout",
+      "tag": null,
+      "required": true
+    },
+    {
+      "step": "S026",
+      "type": "challenge",
+      "unit": "caching-as-an-architectural-constraint",
+      "family": "reasoning",
+      "tag": "prefix-binding",
+      "required": true
+    },
+    {
+      "step": "S027",
+      "type": "read",
+      "unit": "research-extension-editable-and-composable-kv-cache",
+      "lines": [
+        612,
+        626
+      ],
+      "required": true
+    },
+    {
+      "step": "S028",
+      "type": "read",
+      "unit": "from-cache-mechanics-to-designing-context-content",
+      "lines": [
+        628,
+        634
+      ],
+      "required": true
+    },
+    {
+      "step": "S029",
+      "type": "read",
+      "unit": "prompt-engineering-optimizing-the-system-prompt",
+      "lines": [
+        636,
+        638
+      ],
+      "required": true
+    },
+    {
+      "step": "S030",
+      "type": "read",
+      "unit": "tone-and-style-how-to-address-the-user",
+      "lines": [
+        640,
+        644
+      ],
+      "required": true
+    },
+    {
+      "step": "S031",
+      "type": "read",
+      "unit": "structured-prompts-hierarchy-and-content-boundaries",
+      "lines": [
+        646,
+        669
+      ],
+      "required": true
+    },
+    {
+      "step": "S032",
+      "type": "challenge",
+      "unit": "structured-prompts-hierarchy-and-content-boundaries",
+      "family": "prompt-rules",
+      "tag": "rule-scope",
+      "required": true
+    },
+    {
+      "step": "S033",
+      "type": "read",
+      "unit": "organizing-rules-as-a-workflow",
+      "lines": [
+        671,
+        698
+      ],
+      "required": true
+    },
+    {
+      "step": "S034",
+      "type": "challenge",
+      "unit": "organizing-rules-as-a-workflow",
+      "family": "prompt-rules",
+      "tag": "sop",
+      "required": true
+    },
+    {
+      "step": "S035",
+      "type": "read",
+      "unit": "refining-business-rules-spelling-out-product-conventions",
+      "lines": [
+        700,
+        718
+      ],
+      "required": true
+    },
+    {
+      "step": "S036",
+      "type": "challenge",
+      "unit": "refining-business-rules-spelling-out-product-conventions",
+      "family": "billing",
+      "tag": null,
+      "required": true
+    },
+    {
+      "step": "S037",
+      "type": "read",
+      "unit": "few-shot-examples-showing-the-desired-behavior",
+      "lines": [
+        720,
+        726
+      ],
+      "required": true
+    },
+    {
+      "step": "S038",
+      "type": "read",
+      "unit": "designing-tool-definitions",
+      "lines": [
+        728,
+        758
+      ],
+      "required": true
+    },
+    {
+      "step": "S039",
+      "type": "lab",
+      "unit": "designing-tool-definitions",
+      "lab": "2-4",
+      "required": false
+    },
+    {
+      "step": "S040",
+      "type": "challenge",
+      "unit": "designing-tool-definitions",
+      "family": "prefix-cache",
+      "tag": "tool-loading",
+      "required": true
+    },
+    {
+      "step": "S041",
+      "type": "read",
+      "unit": "prompt-injection-the-core-threat-to-context-security",
+      "lines": [
+        760,
+        786
+      ],
+      "required": true
+    },
+    {
+      "step": "S042",
+      "type": "lab",
+      "unit": "prompt-injection-the-core-threat-to-context-security",
+      "lab": "2-5",
+      "required": false
+    },
+    {
+      "step": "S043",
+      "type": "challenge",
+      "unit": "prompt-injection-the-core-threat-to-context-security",
+      "family": "injection",
+      "tag": null,
+      "required": true
+    },
+    {
+      "step": "S044",
+      "type": "read",
+      "unit": "dynamic-prompts-and-agent-skills",
+      "lines": [
+        788,
+        794
+      ],
+      "required": true
+    },
+    {
+      "step": "S045",
+      "type": "read",
+      "unit": "skills-composable-units-of-domain-capability",
+      "lines": [
+        796,
+        815
+      ],
+      "required": true
+    },
+    {
+      "step": "S046",
+      "type": "challenge",
+      "unit": "skills-composable-units-of-domain-capability",
+      "family": "skills",
+      "tag": "skill-routing",
+      "required": true
+    },
+    {
+      "step": "S047",
+      "type": "read",
+      "unit": "how-to-write-a-usable-skill",
+      "lines": [
+        817,
+        836
+      ],
+      "required": true
+    },
+    {
+      "step": "S048",
+      "type": "challenge",
+      "unit": "how-to-write-a-usable-skill",
+      "family": "skills",
+      "tag": "skill-draft",
+      "required": true
+    },
+    {
+      "step": "S049",
+      "type": "read",
+      "unit": "skills-in-context",
+      "lines": [
+        838,
+        850
+      ],
+      "required": true
+    },
+    {
+      "step": "S050",
+      "type": "read",
+      "unit": "relationship-between-skills-and-tools",
+      "lines": [
+        852,
+        872
+      ],
+      "required": true
+    },
+    {
+      "step": "S051",
+      "type": "lab",
+      "unit": "relationship-between-skills-and-tools",
+      "lab": "2-6",
+      "required": false
+    },
+    {
+      "step": "S052",
+      "type": "lab",
+      "unit": "relationship-between-skills-and-tools",
+      "lab": "2-7",
+      "required": false
+    },
+    {
+      "step": "S053",
+      "type": "read",
+      "unit": "agent-status-bar-using-meta-information-to-manage-the-agent",
+      "lines": [
+        874,
+        880
+      ],
+      "required": true
+    },
+    {
+      "step": "S054",
+      "type": "read",
+      "unit": "from-raw-records-to-explicit-state",
+      "lines": [
+        882,
+        914
+      ],
+      "required": true
+    },
+    {
+      "step": "S055",
+      "type": "lab",
+      "unit": "from-raw-records-to-explicit-state",
+      "lab": "2-8",
+      "required": false
+    },
+    {
+      "step": "S056",
+      "type": "challenge",
+      "unit": "from-raw-records-to-explicit-state",
+      "family": "status-bar",
+      "tag": "call-count",
+      "required": true
+    },
+    {
+      "step": "S057",
+      "type": "read",
+      "unit": "composition-of-the-agent-status-bar",
+      "lines": [
+        916,
+        926
+      ],
+      "required": true
+    },
+    {
+      "step": "S058",
+      "type": "read",
+      "unit": "where-the-agent-status-bar-sits-in-the-context",
+      "lines": [
+        928,
+        959
+      ],
+      "required": true
+    },
+    {
+      "step": "S059",
+      "type": "read",
+      "unit": "two-implementations-of-status-updates-and-their-cache-costs",
+      "lines": [
+        961,
+        993
+      ],
+      "required": true
+    },
+    {
+      "step": "S060",
+      "type": "lab",
+      "unit": "two-implementations-of-status-updates-and-their-cache-costs",
+      "lab": "2-9",
+      "required": false
+    },
+    {
+      "step": "S061",
+      "type": "challenge",
+      "unit": "two-implementations-of-status-updates-and-their-cache-costs",
+      "family": "status-bar",
+      "tag": "status-cost",
+      "required": true
+    },
+    {
+      "step": "S062",
+      "type": "read",
+      "unit": "context-compression-strategies",
+      "lines": [
+        995,
+        997
+      ],
+      "required": true
+    },
+    {
+      "step": "S063",
+      "type": "read",
+      "unit": "three-purposes-of-compression",
+      "lines": [
+        999,
+        1007
+      ],
+      "required": true
+    },
+    {
+      "step": "S064",
+      "type": "read",
+      "unit": "turning-repeated-computation-into-usable-knowledge",
+      "lines": [
+        1009,
+        1028
+      ],
+      "required": true
+    },
+    {
+      "step": "S065",
+      "type": "challenge",
+      "unit": "turning-repeated-computation-into-usable-knowledge",
+      "family": "pet-shop",
+      "tag": null,
+      "required": true
+    },
+    {
+      "step": "S066",
+      "type": "read",
+      "unit": "trade-offs-between-compression-and-the-kv-cache",
+      "lines": [
+        1030,
+        1068
+      ],
+      "required": true
+    },
+    {
+      "step": "S067",
+      "type": "lab",
+      "unit": "trade-offs-between-compression-and-the-kv-cache",
+      "lab": "2-10",
+      "required": false
+    },
+    {
+      "step": "S068",
+      "type": "challenge",
+      "unit": "trade-offs-between-compression-and-the-kv-cache",
+      "family": "compression",
+      "tag": "compress-trigger",
+      "required": true
+    },
+    {
+      "step": "S069",
+      "type": "read",
+      "unit": "production-grade-layered-compression",
+      "lines": [
+        1070,
+        1082
+      ],
+      "required": true
+    },
+    {
+      "step": "S070",
+      "type": "challenge",
+      "unit": "production-grade-layered-compression",
+      "family": "compression",
+      "tag": "compress-keep",
+      "required": true
+    },
+    {
+      "step": "S071",
+      "type": "read",
+      "unit": "design-principles-for-compression-strategies",
+      "lines": [
+        1084,
+        1093
+      ],
+      "required": true
+    },
+    {
+      "step": "S072",
+      "type": "read",
+      "unit": "sub-agent-context-isolation",
+      "lines": [
+        1095,
+        1103
+      ],
+      "required": true
+    },
+    {
+      "step": "S073",
+      "type": "challenge",
+      "unit": "sub-agent-context-isolation",
+      "family": "delegate",
+      "tag": null,
+      "required": true
+    },
+    {
+      "step": "S074",
+      "type": "read",
+      "unit": "chapter-summary",
+      "lines": [
+        1105,
+        1111
+      ],
+      "required": true
+    },
+    {
+      "step": "S075",
+      "type": "question",
+      "unit": "thought-questions",
+      "question": "Q1",
+      "required": true
+    },
+    {
+      "step": "S076",
+      "type": "question",
+      "unit": "thought-questions",
+      "question": "Q2",
+      "required": true
+    },
+    {
+      "step": "S077",
+      "type": "question",
+      "unit": "thought-questions",
+      "question": "Q3",
+      "required": true
+    },
+    {
+      "step": "S078",
+      "type": "question",
+      "unit": "thought-questions",
+      "question": "Q4",
+      "required": true
+    },
+    {
+      "step": "S079",
+      "type": "question",
+      "unit": "thought-questions",
+      "question": "Q5",
+      "required": true
+    },
+    {
+      "step": "S080",
+      "type": "question",
+      "unit": "thought-questions",
+      "question": "Q6",
+      "required": true
+    },
+    {
+      "step": "S081",
+      "type": "question",
+      "unit": "thought-questions",
+      "question": "Q7",
+      "required": true
+    },
+    {
+      "step": "S082",
+      "type": "question",
+      "unit": "thought-questions",
+      "question": "Q8",
+      "required": true
+    },
+    {
+      "step": "S083",
+      "type": "question",
+      "unit": "thought-questions",
+      "question": "Q9",
+      "required": true
+    }
+  ]
+}

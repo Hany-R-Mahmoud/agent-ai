@@ -1,0 +1,69 @@
+{
+  "family": "prefix-cache",
+  "answers": [
+    {
+      "id": "cache-time-in-system",
+      "firstChangeAtToken": 0,
+      "reusedTokens": 0,
+      "recomputedTokens": 6560,
+      "newRequestTokens": 6560
+    },
+    {
+      "id": "cache-time-appended",
+      "firstChangeAtToken": 6500,
+      "reusedTokens": 6500,
+      "recomputedTokens": 60,
+      "newRequestTokens": 6560
+    },
+    {
+      "id": "cache-tools-reordered",
+      "firstChangeAtToken": 2000,
+      "reusedTokens": 2000,
+      "recomputedTokens": 4550,
+      "newRequestTokens": 6550
+    },
+    {
+      "id": "cache-balance-in-first-message",
+      "firstChangeAtToken": 3500,
+      "reusedTokens": 3500,
+      "recomputedTokens": 3170,
+      "newRequestTokens": 6670
+    },
+    {
+      "id": "cache-tool-appended-in-session",
+      "firstChangeAtToken": 6500,
+      "reusedTokens": 6500,
+      "recomputedTokens": 450,
+      "newRequestTokens": 6950
+    },
+    {
+      "id": "cache-tool-added-to-front-set",
+      "firstChangeAtToken": 2000,
+      "reusedTokens": 2000,
+      "recomputedTokens": 4950,
+      "newRequestTokens": 6950
+    },
+    {
+      "id": "cache-sliding-window",
+      "firstChangeAtToken": 3500,
+      "reusedTokens": 3500,
+      "recomputedTokens": 1150,
+      "newRequestTokens": 4650
+    },
+    {
+      "id": "kv-work-4",
+      "withoutCache": 10,
+      "withCache": 4
+    },
+    {
+      "id": "kv-work-5",
+      "withoutCache": 15,
+      "withCache": 5
+    },
+    {
+      "id": "kv-work-100",
+      "withoutCache": 5050,
+      "withCache": 100
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "note": "Cages 1-5 and the 90/10 totals are from the book; which other cages hold the white cats is synthetic.",
+  "cages": [
+    {
+      "cage": 1,
+      "cat": "black"
+    },
+    {
+      "cage": 2,
+      "cat": "white"
+    },
+    {
+      "cage": 3,
+      "cat": "black"
+    },
+    {
+      "cage": 4,
+      "cat": "black"
+    },
+    {
+      "cage": 5,
+      "cat": "white"
+    },
+    {
+      "cage": 6,
+      "cat": "black"
+    },
+    {
+      "cage": 7,
+      "cat": "black"
+    },
+    {
+      "cage": 8,
+      "cat": "black"
+    },
+    {
+      "cage": 9,
+      "cat": "black"
+    },
+    {
+      "cage": 10,
+      "cat": "black"
+    },
+    {
+      "cage": 11,
+      "cat": "black"
+    },
+    {
+      "cage": 12,
+      "cat": "black"
+    },
+    {
+      "cage": 13,
+      "cat": "black"
+    },
+    {
+      "cage": 14,
+      "cat": "white"
+    },
+    {
+      "cage": 15,
+      "cat": "black"
+    },
+    {
+      "cage": 16,
+      "cat": "black"
+    },
+    {
+      "cage": 17,
+      "cat": "black"
+    },
+    {
+      "cage": 18,
+      "cat": "black"
+    },
+    {
+      "cage": 19,
+      "cat": "black"
+    },
+    {
+      "cage": 20,
+      "cat": "black"
+    },
+    {
+      "cage": 21,
+      "cat": "black"
+    },
+    {
+      "cage": 22,
+      "cat": "black"
+    },
+    {
+      "cage": 23,
+      "cat": "black"
+    },
+    {
+      "cage": 24,
+      "cat": "black"
+    },
+    {
+      "cage": 25,
+      "cat": "black"
+    },
+    {
+      "cage": 26,
+      "cat": "black"
+    },
+    {
+      "cage": 27,
+      "cat": "black"
+    },
+    {
+      "cage": 28,
+      "cat": "black"
+    },
+    {
+      "cage": 29,
+      "cat": "white"
+    },
+    {
+      "cage": 30,
+      "cat": "black"
+    },
+    {
+      "cage": 31,
+      "cat": "black"
+    },
+    {
+      "cage": 32,
+      "cat": "black"
+    },
+    {
+      "cage": 33,
+      "cat": "black"
+    },
+    {
+      "cage": 34,
+      "cat": "black"
+    },
+    {
+      "cage": 35,
+      "cat": "black"
+    },
+    {
+      "cage": 36,
+      "cat": "black"
+    },
+    {
+      "cage": 37,
+      "cat": "black"
+    },
+    {
+      "cage": 38,
+      "cat": "black"
+    },
+    {
+      "cage": 39,
+      "cat": "black"
+    },
+    {
+      "cage": 40,
+      "cat": "black"
+    },
+    {
+      "cage": 41,
+      "cat": "white"
+    },
+    {
+      "cage": 42,
+      "cat": "black"
+    },
+    {
+      "cage": 43,
+      "cat": "black"
+    },
+    {
+      "cage": 44,
+      "cat": "black"
+    },
+    {
+      "cage": 45,
+      "cat": "black"
+    },
+    {
+      "cage": 46,
+      "cat": "black"
+    },
+    {
+      "cage": 47,
+      "cat": "black"
+    },
+    {
+      "cage": 48,
+      "cat": "black"
+    },
+    {
+      "cage": 49,
+      "cat": "black"
+    },
+    {
+      "cage": 50,
+      "cat": "black"
+    },
+    {
+      "cage": 51,
+      "cat": "black"
+    },
+    {
+      "cage": 52,
+      "cat": "black"
+    },
+    {
+      "cage": 53,
+      "cat": "black"
+    },
+    {
+      "cage": 54,
+      "cat": "black"
+    },
+    {
+      "cage": 55,
+      "cat": "black"
+    },
+    {
+      "cage": 56,
+      "cat": "white"
+    },
+    {
+      "cage": 57,
+      "cat": "black"
+    },
+    {
+      "cage": 58,
+      "cat": "black"
+    },
+    {
+      "cage": 59,
+      "cat": "black"
+    },
+    {
+      "cage": 60,
+      "cat": "black"
+    },
+    {
+      "cage": 61,
+      "cat": "black"
+    },
+    {
+      "cage": 62,
+      "cat": "black"
+    },
+    {
+      "cage": 63,
+      "cat": "white"
+    },
+    {
+      "cage": 64,
+      "cat": "black"
+    },
+    {
+      "cage": 65,
+      "cat": "black"
+    },
+    {
+      "cage": 66,
+      "cat": "black"
+    },
+    {
+      "cage": 67,
+      "cat": "black"
+    },
+    {
+      "cage": 68,
+      "cat": "black"
+    },
+    {
+      "cage": 69,
+      "cat": "black"
+    },
+    {
+      "cage": 70,
+      "cat": "black"
+    },
+    {
+      "cage": 71,
+      "cat": "black"
+    },
+    {
+      "cage": 72,
+      "cat": "black"
+    },
+    {
+      "cage": 73,
+      "cat": "black"
+    },
+    {
+      "cage": 74,
+      "cat": "black"
+    },
+    {
+      "cage": 75,
+      "cat": "black"
+    },
+    {
+      "cage": 76,
+      "cat": "black"
+    },
+    {
+      "cage": 77,
+      "cat": "black"
+    },
+    {
+      "cage": 78,
+      "cat": "white"
+    },
+    {
+      "cage": 79,
+      "cat": "black"
+    },
+    {
+      "cage": 80,
+      "cat": "black"
+    },
+    {
+      "cage": 81,
+      "cat": "black"
+    },
+    {
+      "cage": 82,
+      "cat": "black"
+    },
+    {
+      "cage": 83,
+      "cat": "black"
+    },
+    {
+      "cage": 84,
+      "cat": "black"
+    },
+    {
+      "cage": 85,
+      "cat": "white"
+    },
+    {
+      "cage": 86,
+      "cat": "black"
+    },
+    {
+      "cage": 87,
+      "cat": "black"
+    },
+    {
+      "cage": 88,
+      "cat": "black"
+    },
+    {
+      "cage": 89,
+      "cat": "black"
+    },
+    {
+      "cage": 90,
+      "cat": "black"
+    },
+    {
+      "cage": 91,
+      "cat": "black"
+    },
+    {
+      "cage": 92,
+      "cat": "black"
+    },
+    {
+      "cage": 93,
+      "cat": "black"
+    },
+    {
+      "cage": 94,
+      "cat": "black"
+    },
+    {
+      "cage": 95,
+      "cat": "black"
+    },
+    {
+      "cage": 96,
+      "cat": "black"
+    },
+    {
+      "cage": 97,
+      "cat": "white"
+    },
+    {
+      "cage": 98,
+      "cat": "black"
+    },
+    {
+      "cage": 99,
+      "cat": "black"
+    },
+    {
+      "cage": 100,
+      "cat": "black"
+    }
+  ]
+}

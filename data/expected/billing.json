@@ -1,0 +1,80 @@
+{
+  "family": "billing",
+  "answers": [
+    {
+      "id": "bill-type-negotiate-80-to-60",
+      "billingType": "percentage_based_one_time"
+    },
+    {
+      "id": "bill-type-cancel-80-service",
+      "billingType": "fixed_fee"
+    },
+    {
+      "id": "bill-type-return-clothes",
+      "billingType": "fixed_fee"
+    },
+    {
+      "id": "bill-type-restaurant-booking",
+      "billingType": "fixed_fee"
+    },
+    {
+      "id": "bill-type-hard-task-meets-conditions",
+      "billingType": "prepayment"
+    },
+    {
+      "id": "bill-commission",
+      "savingsUSD": 20,
+      "commissionUSD": 4.0
+    },
+    {
+      "id": "bill-avoided-increase",
+      "countedSavingsUSD": 0
+    },
+    {
+      "id": "bill-phone-three-calls",
+      "exactUSD": 4.35,
+      "chargedUSD": 4,
+      "wrongPerCallRoundingUSD": 5
+    },
+    {
+      "id": "bill-phone-two-calls",
+      "exactUSD": 3.7,
+      "chargedUSD": 4,
+      "wrongPerCallRoundingUSD": 4
+    },
+    {
+      "id": "bill-phone-one-call",
+      "exactUSD": 6.4,
+      "chargedUSD": 6,
+      "wrongPerCallRoundingUSD": 6
+    },
+    {
+      "id": "bill-threshold-75",
+      "mode": "refundable"
+    },
+    {
+      "id": "bill-threshold-20",
+      "mode": "decline"
+    },
+    {
+      "id": "bill-threshold-45",
+      "mode": "undefined_needs_rule"
+    },
+    {
+      "id": "bill-threshold-60",
+      "mode": "undefined_needs_rule"
+    },
+    {
+      "id": "bill-threshold-30",
+      "mode": "undefined_needs_rule"
+    },
+    {
+      "id": "bill-threshold-61",
+      "mode": "refundable"
+    },
+    {
+      "id": "bill-threshold-29",
+      "mode": "decline"
+    }
+  ]
+}

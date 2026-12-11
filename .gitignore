@@ -1,0 +1,12 @@
+node_modules/
+.ga-tmp/
+.agents/
+.claude/
+.codebuddy/
+.logs/
+.worktrees/
+agent-book-game/qa/shots/
+agent-book-game/qa/media/
+__pycache__/
+*.pyc
+.DS_Store

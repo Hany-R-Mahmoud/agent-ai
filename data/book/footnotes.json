@@ -1,0 +1,122 @@
+{
+  "ch2-linux": {
+    "line": 25,
+    "text": "Linux kernel documentation, \"How the development process works.\""
+  },
+  "ch2-weng": {
+    "line": 27,
+    "text": "WhynotTV, \"Jiayi Weng: OpenAI, GPT, Reinforcement Learning, Infra, Post-Training, Tianshou, tuixue, Open Source, CMU, Tsinghua,\" Podcast #4."
+  },
+  "ch2-react": {
+    "line": 39,
+    "text": "Yao, Shunyu, et al., \"ReAct: Synergizing Reasoning and Acting in Language Models,\" ICLR 2023."
+  },
+  "ch2-chat-api": {
+    "line": 58,
+    "text": "OpenAI, Chat Completions API reference, covering message roles, tool definitions, and tool result fields; Qwen, Function Calling, covering tool calling and templates in compatible servers."
+  },
+  "ch2-responses-loop": {
+    "line": 263,
+    "text": "OpenAI, Migrating to the Responses API, Function Calling, and the parameter reference for creating a response."
+  },
+  "ch2-kv-basics": {
+    "line": 468,
+    "text": "Hugging Face, \"How caching works,\" describing how K and V are stored and reused layer by layer."
+  },
+  "ch2-attention-sinks": {
+    "line": 503,
+    "text": "Xiao et al., \"Efficient Streaming Language Models with Attention Sinks,\" ICLR 2024."
+  },
+  "lost-in-the-middle": {
+    "line": 505,
+    "text": "Liu et al., \"Lost in the Middle: How Language Models Use Long Contexts,\" TACL 2024."
+  },
+  "ch2-qwen-template": {
+    "line": 536,
+    "text": "The tokenizer configuration file `tokenizer_config.json` of Qwen3-0.6B stores the chat template, including the logic for handling user queries, reasoning content, and tool responses."
+  },
+  "ch2-r1-template": {
+    "line": 538,
+    "text": "The official DeepSeek-R1 chat template keeps the content after `</think>` in ordinary past answers; the rules for passing back reasoning in later tool calls are in DeepSeek's Thinking Mode documentation."
+  },
+  "ch2-deepseek-thinking": {
+    "line": 540,
+    "text": "DeepSeek, Thinking Mode."
+  },
+  "ch2-kimi-thinking": {
+    "line": 542,
+    "text": "Moonshot AI, official Kimi K2.5 repository, section \"Interleaved Thinking and Multi-Step Tool Call.\""
+  },
+  "ch2-glm-thinking": {
+    "line": 544,
+    "text": "Z.ai, Thinking Mode, covering interleaved thinking, preserved thinking, and endpoint defaults."
+  },
+  "ch2-prompt-cache": {
+    "line": 590,
+    "text": "Anthropic, Prompt caching, covering cache matching, isolation, time to live, and billing."
+  },
+  "ch2-preserved-thinking": {
+    "line": 610,
+    "text": "Anthropic, Preserved thinking, covering models, prefix binding, invalidation handling, and rules for trimming reasoning blocks; for in-conversation update interfaces, see Mid-conversation system messages and tool changes."
+  },
+  "ch2-2": {
+    "line": 626,
+    "text": "Li, Bojie, \"Models Take Notes at Prefill: KV Cache Can Be Editable and Composable,\" 2026. The editing, composition, and online caching experiments use different tasks and metrics; see the paper for the specific setups."
+  },
+  "ch2-toolsearch-oai": {
+    "line": 740,
+    "text": "OpenAI, Tool search, Responses API documentation."
+  },
+  "ch2-toolsearch-cc": {
+    "line": 741,
+    "text": "Anthropic, Scale with MCP tool search, Claude Code documentation."
+  },
+  "ch2-toolsearch-codex": {
+    "line": 742,
+    "text": "OpenAI Codex, tool discovery template for Apps/Connectors."
+  },
+  "ch2-tau-bench": {
+    "line": 758,
+    "text": "Yao et al., \"τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains,\" 2024."
+  },
+  "ch2-injection-defense": {
+    "line": 776,
+    "text": "Anthropic, How we contain Claude across products."
+  },
+  "ch2-3": {
+    "line": 812,
+    "text": "Anthropic, \"Equipping Agents for the Real World with Agent Skills,\" 2025; Agent Skills, How to add skills support to your agent."
+  },
+  "ch2-4": {
+    "line": 813,
+    "text": "Anthropic, PPTX Skill. This book's experiments pin a version that includes the HTML conversion workflow; see the accompanying experiment README for the specific version and how to run it."
+  },
+  "ch2-codex-skills": {
+    "line": 814,
+    "text": "OpenAI, Build skills; the Skills implementation in OpenAI Codex's public repository."
+  },
+  "ch2-cc-skill-inject": {
+    "line": 815,
+    "text": "Claude Code, How Claude Code uses prompt caching, Invoking skills and commands; Agent Skills, How to add skills support to your agent, User-explicit activation."
+  },
+  "ch2-baoyu-remove-ai-writing-flavor": {
+    "line": 836,
+    "text": "Baoyu, \"Stop Using Prompts to Remove the AI Flavor: The Direction Is Wrong,\" February 14, 2026."
+  },
+  "ch2-8": {
+    "line": 914,
+    "text": "Li, Bojie and Noah Shi. *Distill, Don't Retrieve: Inference-Time Context Distillation for LLM Agent Reasoning.* 2026."
+  },
+  "ch2-7": {
+    "line": 1007,
+    "text": "Prithvi Rajasekaran, \"Harness design for long-running application development,\" Anthropic Engineering, 2026."
+  },
+  "ch2-6": {
+    "line": 1028,
+    "text": "Benoit Dherin et al., \"Learning without training: The implicit dynamics of in-context learning,\" 2025."
+  },
+  "ch2-compression-results": {
+    "line": 1068,
+    "text": "The results file for Experiment 2-10, `kimi_k3_real_20260718.json`, stores each strategy's statistics fields, final answer, and timestamps, so the character ratios can be recomputed directly. The July 18, 2026 run used the old safeguard condition; a code revision on July 22 (commit `aea4d72`) changed cumulative input to the input of the most recent request."
+  }
+}

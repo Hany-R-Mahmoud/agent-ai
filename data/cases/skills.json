@@ -1,0 +1,401 @@
+{
+  "family": "skills",
+  "replay": "Vary the catalog, its use and skip conditions, the task intent and whether the user typed the command.",
+  "cases": [
+    {
+      "id": "skill-new-deck",
+      "tag": "skill-routing",
+      "rules": [
+        "K31",
+        "K32"
+      ],
+      "ask": "Which Skill loads, how does its body arrive, and which reference does it read next?",
+      "catalog": [
+        {
+          "name": "pptx",
+          "use": [
+            "create_deck",
+            "edit_deck"
+          ],
+          "skip": [
+            "pdf_report"
+          ]
+        },
+        {
+          "name": "api-integration-tests",
+          "use": [
+            "write_endpoint_tests"
+          ],
+          "skip": [
+            "discuss_api_design"
+          ]
+        },
+        {
+          "name": "price-compare",
+          "use": [
+            "compare_delivered_prices"
+          ],
+          "skip": [
+            "browse_styles"
+          ]
+        },
+        {
+          "name": "my-writing-style",
+          "use": [
+            "write_article"
+          ],
+          "skip": [
+            "translate_text"
+          ]
+        }
+      ],
+      "taskIntent": "create_deck",
+      "userTypedSlashCommand": false
+    },
+    {
+      "id": "skill-edit-deck",
+      "tag": "skill-routing",
+      "rules": [
+        "K31",
+        "K32"
+      ],
+      "ask": "Which Skill loads, how does its body arrive, and which reference does it read next?",
+      "catalog": [
+        {
+          "name": "pptx",
+          "use": [
+            "create_deck",
+            "edit_deck"
+          ],
+          "skip": [
+            "pdf_report"
+          ]
+        },
+        {
+          "name": "api-integration-tests",
+          "use": [
+            "write_endpoint_tests"
+          ],
+          "skip": [
+            "discuss_api_design"
+          ]
+        },
+        {
+          "name": "price-compare",
+          "use": [
+            "compare_delivered_prices"
+          ],
+          "skip": [
+            "browse_styles"
+          ]
+        },
+        {
+          "name": "my-writing-style",
+          "use": [
+            "write_article"
+          ],
+          "skip": [
+            "translate_text"
+          ]
+        }
+      ],
+      "taskIntent": "edit_deck",
+      "userTypedSlashCommand": false
+    },
+    {
+      "id": "skill-slash-pptx",
+      "tag": "skill-routing",
+      "rules": [
+        "K31",
+        "K32"
+      ],
+      "ask": "Which Skill loads, how does its body arrive, and which reference does it read next?",
+      "catalog": [
+        {
+          "name": "pptx",
+          "use": [
+            "create_deck",
+            "edit_deck"
+          ],
+          "skip": [
+            "pdf_report"
+          ]
+        },
+        {
+          "name": "api-integration-tests",
+          "use": [
+            "write_endpoint_tests"
+          ],
+          "skip": [
+            "discuss_api_design"
+          ]
+        },
+        {
+          "name": "price-compare",
+          "use": [
+            "compare_delivered_prices"
+          ],
+          "skip": [
+            "browse_styles"
+          ]
+        },
+        {
+          "name": "my-writing-style",
+          "use": [
+            "write_article"
+          ],
+          "skip": [
+            "translate_text"
+          ]
+        }
+      ],
+      "taskIntent": "create_deck",
+      "userTypedSlashCommand": true
+    },
+    {
+      "id": "skill-api-design-chat",
+      "tag": "skill-routing",
+      "rules": [
+        "K31",
+        "K32"
+      ],
+      "ask": "Which Skill loads, how does its body arrive, and which reference does it read next?",
+      "catalog": [
+        {
+          "name": "pptx",
+          "use": [
+            "create_deck",
+            "edit_deck"
+          ],
+          "skip": [
+            "pdf_report"
+          ]
+        },
+        {
+          "name": "api-integration-tests",
+          "use": [
+            "write_endpoint_tests"
+          ],
+          "skip": [
+            "discuss_api_design"
+          ]
+        },
+        {
+          "name": "price-compare",
+          "use": [
+            "compare_delivered_prices"
+          ],
+          "skip": [
+            "browse_styles"
+          ]
+        },
+        {
+          "name": "my-writing-style",
+          "use": [
+            "write_article"
+          ],
+          "skip": [
+            "translate_text"
+          ]
+        }
+      ],
+      "taskIntent": "discuss_api_design",
+      "userTypedSlashCommand": false
+    },
+    {
+      "id": "skill-endpoint-tests",
+      "tag": "skill-routing",
+      "rules": [
+        "K31",
+        "K32"
+      ],
+      "ask": "Which Skill loads, how does its body arrive, and which reference does it read next?",
+      "catalog": [
+        {
+          "name": "pptx",
+          "use": [
+            "create_deck",
+            "edit_deck"
+          ],
+          "skip": [
+            "pdf_report"
+          ]
+        },
+        {
+          "name": "api-integration-tests",
+          "use": [
+            "write_endpoint_tests"
+          ],
+          "skip": [
+            "discuss_api_design"
+          ]
+        },
+        {
+          "name": "price-compare",
+          "use": [
+            "compare_delivered_prices"
+          ],
+          "skip": [
+            "browse_styles"
+          ]
+        },
+        {
+          "name": "my-writing-style",
+          "use": [
+            "write_article"
+          ],
+          "skip": [
+            "translate_text"
+          ]
+        }
+      ],
+      "taskIntent": "write_endpoint_tests",
+      "userTypedSlashCommand": false
+    },
+    {
+      "id": "skill-browse",
+      "tag": "skill-routing",
+      "rules": [
+        "K31",
+        "K32"
+      ],
+      "ask": "Which Skill loads, how does its body arrive, and which reference does it read next?",
+      "catalog": [
+        {
+          "name": "pptx",
+          "use": [
+            "create_deck",
+            "edit_deck"
+          ],
+          "skip": [
+            "pdf_report"
+          ]
+        },
+        {
+          "name": "api-integration-tests",
+          "use": [
+            "write_endpoint_tests"
+          ],
+          "skip": [
+            "discuss_api_design"
+          ]
+        },
+        {
+          "name": "price-compare",
+          "use": [
+            "compare_delivered_prices"
+          ],
+          "skip": [
+            "browse_styles"
+          ]
+        },
+        {
+          "name": "my-writing-style",
+          "use": [
+            "write_article"
+          ],
+          "skip": [
+            "translate_text"
+          ]
+        }
+      ],
+      "taskIntent": "browse_styles",
+      "userTypedSlashCommand": false
+    },
+    {
+      "id": "skill-compare",
+      "tag": "skill-routing",
+      "rules": [
+        "K31",
+        "K32"
+      ],
+      "ask": "Which Skill loads, how does its body arrive, and which reference does it read next?",
+      "catalog": [
+        {
+          "name": "pptx",
+          "use": [
+            "create_deck",
+            "edit_deck"
+          ],
+          "skip": [
+            "pdf_report"
+          ]
+        },
+        {
+          "name": "api-integration-tests",
+          "use": [
+            "write_endpoint_tests"
+          ],
+          "skip": [
+            "discuss_api_design"
+          ]
+        },
+        {
+          "name": "price-compare",
+          "use": [
+            "compare_delivered_prices"
+          ],
+          "skip": [
+            "browse_styles"
+          ]
+        },
+        {
+          "name": "my-writing-style",
+          "use": [
+            "write_article"
+          ],
+          "skip": [
+            "translate_text"
+          ]
+        }
+      ],
+      "taskIntent": "compare_delivered_prices",
+      "userTypedSlashCommand": false
+    },
+    {
+      "id": "skilldraft-complete",
+      "tag": "skill-draft",
+      "rules": [
+        "K33"
+      ],
+      "ask": "What is this Skill draft missing before it is usable?",
+      "present": [
+        "name",
+        "description",
+        "appliesTo",
+        "order",
+        "confirmWhen",
+        "doneWhen"
+      ]
+    },
+    {
+      "id": "skilldraft-vague-description",
+      "tag": "skill-draft",
+      "rules": [
+        "K33"
+      ],
+      "ask": "What is this Skill draft missing before it is usable?",
+      "present": [
+        "name",
+        "appliesTo",
+        "order",
+        "confirmWhen",
+        "doneWhen"
+      ]
+    },
+    {
+      "id": "skilldraft-no-done-check",
+      "tag": "skill-draft",
+      "rules": [
+        "K33"
+      ],
+      "ask": "What is this Skill draft missing before it is usable?",
+      "present": [
+        "name",
+        "description",
+        "appliesTo",
+        "order"
+      ]
+    }
+  ]
+}

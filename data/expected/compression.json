@@ -1,0 +1,109 @@
+{
+  "family": "compression",
+  "answers": [
+    {
+      "id": "trig-90k",
+      "threshold": 102400,
+      "compress": false
+    },
+    {
+      "id": "trig-at-threshold",
+      "threshold": 102400,
+      "compress": false
+    },
+    {
+      "id": "trig-one-over",
+      "threshold": 102400,
+      "compress": true
+    },
+    {
+      "id": "trig-over-window",
+      "threshold": 102400,
+      "compress": true
+    },
+    {
+      "id": "trig-cumulative-vs-latest",
+      "cumulative": 150000,
+      "cumulativeTriggers": true,
+      "latestTriggers": false
+    },
+    {
+      "id": "trig-tagged",
+      "summarizeTogether": [
+        "r1",
+        "r3",
+        "r5"
+      ]
+    },
+    {
+      "id": "ratio-citations",
+      "ratioPercent": 4.1
+    },
+    {
+      "id": "keep-sort",
+      "actions": {
+        "system_instruction": "keep_stable",
+        "tool_definitions": "keep_stable",
+        "decision": "preserve",
+        "constraint": "preserve",
+        "failure": "preserve",
+        "citation": "preserve",
+        "recent_tool_call_with_result": "keep_pair_together",
+        "nav_bar_or_footer": "drop",
+        "advertisement": "drop",
+        "duplicate_content": "drop",
+        "checked_irrelevant_page": "archive_with_locator",
+        "large_tool_output": "store_outside_keep_preview",
+        "unfinished_operation": "write_status_into_summary"
+      }
+    },
+    {
+      "id": "layer-2mb-log",
+      "mechanism": 1,
+      "name": "tool result budgeting"
+    },
+    {
+      "id": "layer-nav-bars",
+      "mechanism": 2,
+      "name": "clearing irrelevant content"
+    },
+    {
+      "id": "layer-service-clears",
+      "mechanism": 3,
+      "name": "API-level context editing"
+    },
+    {
+      "id": "layer-stage-done",
+      "mechanism": 4,
+      "name": "archival summaries"
+    },
+    {
+      "id": "layer-still-over",
+      "mechanism": 5,
+      "name": "whole-session compression"
+    },
+    {
+      "id": "layer-keeps-failing",
+      "mechanism": 5,
+      "name": "whole-session compression",
+      "also": "retry cap or circuit breaker, save a recoverable state, then shrink the input or hand off to a human"
+    },
+    {
+      "id": "fact-whole",
+      "missing": []
+    },
+    {
+      "id": "fact-fragment",
+      "missing": [
+        "time",
+        "organization"
+      ]
+    },
+    {
+      "id": "fact-no-time",
+      "missing": [
+        "time"
+      ]
+    }
+  ]
+}

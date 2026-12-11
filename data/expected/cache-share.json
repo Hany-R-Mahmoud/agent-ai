@@ -1,0 +1,21 @@
+{
+  "family": "cache-share",
+  "answers": [
+    {
+      "id": "share-kimi-baseline",
+      "cachePercent": 10.1,
+      "hitPercent": 100.0,
+      "requestsWithoutVerdict": 1
+    },
+    {
+      "id": "share-kimi-reordered",
+      "cachePercent": 3.4,
+      "hitPercent": 100.0,
+      "requestsWithoutVerdict": 2
+    },
+    {
+      "id": "share-sliding-window",
+      "cachePercent": 67.9
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "family": "prompt-rules",
+  "answers": [
+    {
+      "id": "scope-read-config",
+      "applies": [
+        "F1"
+      ]
+    },
+    {
+      "id": "scope-edit-existing",
+      "applies": [
+        "F2"
+      ]
+    },
+    {
+      "id": "scope-get-timed-out",
+      "applies": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "id": "scope-post-payment-timed-out",
+      "applies": [
+        "N1",
+        "N2",
+        "N3"
+      ]
+    },
+    {
+      "id": "scope-file-write-failed-retry",
+      "applies": []
+    },
+    {
+      "id": "sop-missing",
+      "steps": [
+        "check"
+      ],
+      "actions": [
+        "log_error_and_stop"
+      ],
+      "endsAt": "check"
+    },
+    {
+      "id": "sop-config",
+      "steps": [
+        "check",
+        "classify",
+        "preprocess",
+        "execute",
+        "verify"
+      ],
+      "actions": [
+        "backup"
+      ],
+      "endsAt": "verify"
+    },
+    {
+      "id": "sop-big-log",
+      "steps": [
+        "check",
+        "classify",
+        "preprocess",
+        "execute",
+        "verify"
+      ],
+      "actions": [
+        "stream"
+      ],
+      "endsAt": "verify"
+    },
+    {
+      "id": "sop-exactly-1mb",
+      "steps": [
+        "check",
+        "classify",
+        "preprocess",
+        "execute",
+        "verify"
+      ],
+      "actions": [],
+      "endsAt": "verify"
+    },
+    {
+      "id": "sop-big-config",
+      "steps": [
+        "check",
+        "classify",
+        "preprocess",
+        "execute",
+        "verify"
+      ],
+      "actions": [
+        "backup",
+        "stream"
+      ],
+      "endsAt": "verify"
+    }
+  ]
+}

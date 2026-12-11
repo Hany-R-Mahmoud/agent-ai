@@ -1,0 +1,237 @@
+{
+  "family": "status-bar",
+  "replay": "Vary merchants, duplicate notices, retries, the counting basis, and S (20 to 1,000), N (2 to 30), alpha (0.05 to 0.5), R (0 to 5,000).",
+  "cases": [
+    {
+      "id": "count-book-xfinity",
+      "tag": "call-count",
+      "rules": [
+        "K35",
+        "K36"
+      ],
+      "ask": "Limit: three calls per merchant per task. What does the status bar show, and may the agent call again?",
+      "limitPerMerchant": 3,
+      "budgetCounts": "calls",
+      "events": [
+        {
+          "callId": "c1",
+          "merchant": "Xfinity",
+          "event": "accepted"
+        },
+        {
+          "callId": "c2",
+          "merchant": "Xfinity",
+          "event": "accepted"
+        },
+        {
+          "callId": "c3",
+          "merchant": "Xfinity",
+          "event": "accepted"
+        }
+      ],
+      "eventMeaning": {
+        "accepted": "executor accepted the call (a repeated notice with the same callId is a duplicate)",
+        "retry": "a genuine retry of that call with its own execution"
+      }
+    },
+    {
+      "id": "count-duplicate-notice",
+      "tag": "call-count",
+      "rules": [
+        "K35",
+        "K36"
+      ],
+      "ask": "Limit: three calls per merchant per task. What does the status bar show, and may the agent call again?",
+      "limitPerMerchant": 3,
+      "budgetCounts": "calls",
+      "events": [
+        {
+          "callId": "c1",
+          "merchant": "Xfinity",
+          "event": "accepted"
+        },
+        {
+          "callId": "c1",
+          "merchant": "Xfinity",
+          "event": "accepted"
+        },
+        {
+          "callId": "c2",
+          "merchant": "Xfinity",
+          "event": "accepted"
+        }
+      ],
+      "eventMeaning": {
+        "accepted": "executor accepted the call (a repeated notice with the same callId is a duplicate)",
+        "retry": "a genuine retry of that call with its own execution"
+      }
+    },
+    {
+      "id": "count-retry-counts-executions",
+      "tag": "call-count",
+      "rules": [
+        "K35",
+        "K36"
+      ],
+      "ask": "Limit: three calls per merchant per task. What does the status bar show, and may the agent call again?",
+      "limitPerMerchant": 3,
+      "budgetCounts": "executions",
+      "events": [
+        {
+          "callId": "c1",
+          "merchant": "Comcast",
+          "event": "accepted"
+        },
+        {
+          "callId": "c1",
+          "merchant": "Comcast",
+          "event": "retry"
+        },
+        {
+          "callId": "c2",
+          "merchant": "Comcast",
+          "event": "accepted"
+        }
+      ],
+      "eventMeaning": {
+        "accepted": "executor accepted the call (a repeated notice with the same callId is a duplicate)",
+        "retry": "a genuine retry of that call with its own execution"
+      }
+    },
+    {
+      "id": "count-retry-counts-calls",
+      "tag": "call-count",
+      "rules": [
+        "K35",
+        "K36"
+      ],
+      "ask": "Limit: three calls per merchant per task. What does the status bar show, and may the agent call again?",
+      "limitPerMerchant": 3,
+      "budgetCounts": "calls",
+      "events": [
+        {
+          "callId": "c1",
+          "merchant": "Comcast",
+          "event": "accepted"
+        },
+        {
+          "callId": "c1",
+          "merchant": "Comcast",
+          "event": "retry"
+        },
+        {
+          "callId": "c2",
+          "merchant": "Comcast",
+          "event": "accepted"
+        }
+      ],
+      "eventMeaning": {
+        "accepted": "executor accepted the call (a repeated notice with the same callId is a duplicate)",
+        "retry": "a genuine retry of that call with its own execution"
+      }
+    },
+    {
+      "id": "count-two-merchants",
+      "tag": "call-count",
+      "rules": [
+        "K35",
+        "K36"
+      ],
+      "ask": "Limit: three calls per merchant per task. What does the status bar show, and may the agent call again?",
+      "limitPerMerchant": 3,
+      "budgetCounts": "calls",
+      "events": [
+        {
+          "callId": "c1",
+          "merchant": "Xfinity",
+          "event": "accepted"
+        },
+        {
+          "callId": "c2",
+          "merchant": "Verizon",
+          "event": "accepted"
+        },
+        {
+          "callId": "c3",
+          "merchant": "Xfinity",
+          "event": "accepted"
+        },
+        {
+          "callId": "c4",
+          "merchant": "Xfinity",
+          "event": "accepted"
+        }
+      ],
+      "eventMeaning": {
+        "accepted": "executor accepted the call (a repeated notice with the same callId is a duplicate)",
+        "retry": "a genuine retry of that call with its own execution"
+      }
+    },
+    {
+      "id": "todo-valid",
+      "tag": "call-count",
+      "rules": [
+        "K37"
+      ],
+      "ask": "Is this a valid TODO status?",
+      "status": "in_progress"
+    },
+    {
+      "id": "todo-invalid",
+      "tag": "call-count",
+      "rules": [
+        "K37"
+      ],
+      "ask": "Is this a valid TODO status?",
+      "status": "blocked"
+    },
+    {
+      "id": "status-cost-book",
+      "tag": "status-cost",
+      "rules": [
+        "K38"
+      ],
+      "ask": "Replace the status each round or append it? Give both extra costs in normal-input-token units.",
+      "statusTokens": 100,
+      "injections": 10,
+      "cachedPriceFactor": 0.1,
+      "cachedSuffixTokens": 1000
+    },
+    {
+      "id": "status-cost-book-r0",
+      "tag": "status-cost",
+      "rules": [
+        "K38"
+      ],
+      "ask": "Replace the status each round or append it? Give both extra costs in normal-input-token units.",
+      "statusTokens": 100,
+      "injections": 10,
+      "cachedPriceFactor": 0.1,
+      "cachedSuffixTokens": 0
+    },
+    {
+      "id": "status-cost-long-status",
+      "tag": "status-cost",
+      "rules": [
+        "K38"
+      ],
+      "ask": "Replace the status each round or append it? Give both extra costs in normal-input-token units.",
+      "statusTokens": 500,
+      "injections": 20,
+      "cachedPriceFactor": 0.1,
+      "cachedSuffixTokens": 200
+    },
+    {
+      "id": "status-cost-break-even",
+      "tag": "status-cost",
+      "rules": [
+        "K38"
+      ],
+      "ask": "Replace the status each round or append it? Give both extra costs in normal-input-token units.",
+      "statusTokens": 100,
+      "injections": 10,
+      "cachedPriceFactor": 0.5,
+      "cachedSuffixTokens": 500
+    }
+  ]
+}

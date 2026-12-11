@@ -1,0 +1,158 @@
+{
+  "family": "run-loop",
+  "answers": [
+    {
+      "id": "loop-vancouver",
+      "modelCalls": 2,
+      "toolMessages": 2,
+      "totalMessages": 6,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool",
+        "assistant"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "loop-answer-at-once",
+      "modelCalls": 1,
+      "toolMessages": 0,
+      "totalMessages": 3,
+      "roles": [
+        "system",
+        "user",
+        "assistant"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "loop-three-rounds",
+      "modelCalls": 4,
+      "toolMessages": 4,
+      "totalMessages": 10,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "tool",
+        "assistant"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "loop-never-final",
+      "modelCalls": 8,
+      "toolMessages": 8,
+      "totalMessages": 18,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "outcome": "round_limit"
+    },
+    {
+      "id": "loop-ten-rounds-of-calls",
+      "modelCalls": 8,
+      "toolMessages": 8,
+      "totalMessages": 18,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "outcome": "round_limit"
+    },
+    {
+      "id": "loop-final-on-call-eight",
+      "modelCalls": 8,
+      "toolMessages": 7,
+      "totalMessages": 17,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "loop-final-on-call-nine",
+      "modelCalls": 8,
+      "toolMessages": 8,
+      "totalMessages": 18,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "outcome": "round_limit"
+    }
+  ]
+}

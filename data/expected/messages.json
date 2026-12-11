@@ -1,0 +1,97 @@
+{
+  "family": "messages",
+  "answers": [
+    {
+      "id": "msg-ok-before-second-call",
+      "ready": true,
+      "defects": []
+    },
+    {
+      "id": "msg-ok-finished",
+      "ready": true,
+      "defects": []
+    },
+    {
+      "id": "msg-system-not-first",
+      "ready": false,
+      "defects": [
+        {
+          "index": 1,
+          "defect": "system_not_first"
+        }
+      ]
+    },
+    {
+      "id": "msg-missing-result",
+      "ready": false,
+      "defects": [
+        {
+          "index": 4,
+          "defect": "missing_result"
+        }
+      ]
+    },
+    {
+      "id": "msg-unknown-id",
+      "ready": false,
+      "defects": [
+        {
+          "index": 4,
+          "defect": "unknown_call_id"
+        },
+        {
+          "index": 5,
+          "defect": "missing_result"
+        }
+      ]
+    },
+    {
+      "id": "msg-swapped-ids",
+      "ready": false,
+      "defects": [
+        {
+          "index": 3,
+          "defect": "id_swap"
+        },
+        {
+          "index": 4,
+          "defect": "id_swap"
+        }
+      ]
+    },
+    {
+      "id": "msg-bad-json-no-error",
+      "ready": false,
+      "defects": [
+        {
+          "index": 3,
+          "defect": "bad_arguments_not_reported"
+        }
+      ]
+    },
+    {
+      "id": "msg-bad-json-with-error",
+      "ready": true,
+      "defects": []
+    },
+    {
+      "id": "msg-results-out-of-order-ok",
+      "ready": true,
+      "defects": []
+    },
+    {
+      "id": "msg-result-before-call",
+      "ready": false,
+      "defects": [
+        {
+          "index": 2,
+          "defect": "unknown_call_id"
+        },
+        {
+          "index": 5,
+          "defect": "missing_result"
+        }
+      ]
+    }
+  ]
+}

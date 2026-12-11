@@ -1,0 +1,47 @@
+{
+  "family": "delegate",
+  "answers": [
+    {
+      "id": "iso-payment-callback-search",
+      "decision": "sub_agent"
+    },
+    {
+      "id": "iso-one-line-fix",
+      "decision": "main_agent"
+    },
+    {
+      "id": "iso-open-brainstorm",
+      "decision": "main_agent"
+    },
+    {
+      "id": "brief-complete",
+      "missing": []
+    },
+    {
+      "id": "brief-no-format",
+      "missing": [
+        "returnFormat"
+      ]
+    },
+    {
+      "id": "brief-goal-only",
+      "missing": [
+        "scope",
+        "constraints",
+        "returnFormat",
+        "ambiguityHandling"
+      ]
+    },
+    {
+      "id": "reply-book-example",
+      "missing": []
+    },
+    {
+      "id": "reply-conclusion-only",
+      "missing": [
+        "evidenceLocations",
+        "unresolvedQuestions"
+      ]
+    }
+  ]
+}

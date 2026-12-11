@@ -1,0 +1,64 @@
+{
+  "family": "skills",
+  "answers": [
+    {
+      "id": "skill-new-deck",
+      "skill": "pptx",
+      "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+      "nextReference": "html2pptx.md"
+    },
+    {
+      "id": "skill-edit-deck",
+      "skill": "pptx",
+      "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+      "nextReference": "XML reference"
+    },
+    {
+      "id": "skill-slash-pptx",
+      "skill": "pptx",
+      "bodyArrives": "client_expands_body_directly",
+      "nextReference": "html2pptx.md"
+    },
+    {
+      "id": "skill-api-design-chat",
+      "skill": null,
+      "bodyArrives": "none",
+      "nextReference": null
+    },
+    {
+      "id": "skill-endpoint-tests",
+      "skill": "api-integration-tests",
+      "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+      "nextReference": null
+    },
+    {
+      "id": "skill-browse",
+      "skill": null,
+      "bodyArrives": "none",
+      "nextReference": null
+    },
+    {
+      "id": "skill-compare",
+      "skill": "price-compare",
+      "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+      "nextReference": null
+    },
+    {
+      "id": "skilldraft-complete",
+      "missing": []
+    },
+    {
+      "id": "skilldraft-vague-description",
+      "missing": [
+        "description"
+      ]
+    },
+    {
+      "id": "skilldraft-no-done-check",
+      "missing": [
+        "confirmWhen",
+        "doneWhen"
+      ]
+    }
+  ]
+}

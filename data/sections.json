@@ -1,0 +1,920 @@
+{
+  "source": "book/chapter2.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+  "units": [
+    {
+      "id": "intro",
+      "level": 1,
+      "heading": "Context Engineering",
+      "part": null,
+      "lines": [
+        1,
+        5
+      ],
+      "words": 95,
+      "figures": [
+        {
+          "figure": "Figure 2-1",
+          "caption": "Overview of the Context Window Composition",
+          "file": "book/images/revised/fig2-1.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "context-putting-model-capability-to-work-on-a-specific-task",
+      "level": 2,
+      "heading": "Context: Putting Model Capability to Work on a Specific Task",
+      "part": "Context: Putting Model Capability to Work on a Specific Task",
+      "lines": [
+        7,
+        39
+      ],
+      "words": 772,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-linux",
+        "ch2-react",
+        "ch2-weng"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false
+    },
+    {
+      "id": "how-agents-call-llms-the-api-level-context-structure",
+      "level": 2,
+      "heading": "How Agents Call LLMs: The API-Level Context Structure",
+      "part": "How Agents Call LLMs: The API-Level Context Structure",
+      "lines": [
+        41,
+        43
+      ],
+      "words": 63,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-chat-api"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "the-four-message-roles-in-the-example",
+      "level": 3,
+      "heading": "The Four Message Roles in the Example",
+      "part": "How Agents Call LLMs: The API-Level Context Structure",
+      "lines": [
+        45,
+        58
+      ],
+      "words": 223,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "single-turn-request-the-simplest-api-call",
+      "level": 3,
+      "heading": "Single-Turn Request: The Simplest API Call",
+      "part": "How Agents Call LLMs: The API-Level Context Structure",
+      "lines": [
+        60,
+        97
+      ],
+      "words": 236,
+      "figures": [
+        {
+          "figure": "Figure 2-2",
+          "caption": "Request and Response Structure of a Single-Turn API Call",
+          "file": "book/images/revised/fig2-2.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "multi-turn-interaction-with-tool-calls-the-core-loop-of-an-a",
+      "level": 3,
+      "heading": "Multi-Turn Interaction with Tool Calls: The Core Loop of an Agent",
+      "part": "How Agents Call LLMs: The API-Level Context Structure",
+      "lines": [
+        99,
+        263
+      ],
+      "words": 1233,
+      "figures": [
+        {
+          "figure": "Figure 2-3",
+          "caption": "Complete Interaction Sequence for Two Model API Calls",
+          "file": "book/images/revised/fig2-3.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-responses-loop"
+      ],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "implementing-the-agent-s-core-loop-in-code",
+      "level": 3,
+      "heading": "Implementing the Agent's Core Loop in Code",
+      "part": "How Agents Call LLMs: The API-Level Context Structure",
+      "lines": [
+        265,
+        403
+      ],
+      "words": 805,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "how-context-is-composed-at-the-api-level",
+      "level": 3,
+      "heading": "How Context Is Composed at the API Level",
+      "part": "How Agents Call LLMs: The API-Level Context Structure",
+      "lines": [
+        405,
+        450
+      ],
+      "words": 790,
+      "figures": [
+        {
+          "figure": "Figure 2-4",
+          "caption": "Context Composition Each Time the Agent Calls the Model",
+          "file": "book/images/revised/fig2-4.svg"
+        },
+        {
+          "figure": "Figure 2-5",
+          "caption": "Local LLM Tool Calling Architecture",
+          "file": "book/images/revised/fig2-5.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "2-1",
+          "stars": 1,
+          "title": "Local LLM Service Deployment and Tool Calling"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "kv-cache-friendly-context-design",
+      "level": 2,
+      "heading": "KV Cache-Friendly Context Design",
+      "part": "KV Cache-Friendly Context Design",
+      "lines": [
+        452,
+        505
+      ],
+      "words": 1391,
+      "figures": [
+        {
+          "figure": "Figure 2-6",
+          "caption": "An Intuitive View of the Attention Mechanism",
+          "file": "book/images/revised/fig2-6.svg"
+        },
+        {
+          "figure": "Figure 2-7",
+          "caption": "Attention Heatmap Visualization",
+          "file": "book/images/revised/fig2-7.png"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "2-2",
+          "stars": 1,
+          "title": "Attention Mechanism Visualization"
+        }
+      ],
+      "footnoteRefs": [
+        "ch2-attention-sinks",
+        "ch2-kv-basics",
+        "lost-in-the-middle"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true
+    },
+    {
+      "id": "from-api-messages-to-model-tokens-chat-template",
+      "level": 3,
+      "heading": "From API Messages to Model Tokens: Chat Template",
+      "part": "KV Cache-Friendly Context Design",
+      "lines": [
+        507,
+        544
+      ],
+      "words": 897,
+      "figures": [
+        {
+          "figure": "Figure 2-8",
+          "caption": "Token Structure of a Chat Template",
+          "file": "book/images/revised/fig2-8.svg"
+        },
+        {
+          "figure": "Figure 2-9",
+          "caption": "A User Message and a Tool Result in the Qwen3 Template",
+          "file": "book/images/revised/fig2-9.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-deepseek-thinking",
+        "ch2-glm-thinking",
+        "ch2-kimi-thinking",
+        "ch2-qwen-template",
+        "ch2-r1-template"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "principles-and-constraints-of-kv-cache",
+      "level": 3,
+      "heading": "Principles and Constraints of KV Cache",
+      "part": "KV Cache-Friendly Context Design",
+      "lines": [
+        546,
+        580
+      ],
+      "words": 1207,
+      "figures": [
+        {
+          "figure": "Figure 2-10",
+          "caption": "Prompt Cache: Reusing the KV Cache of a Prefix Across Requests",
+          "file": "book/images/revised/fig2-10.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "2-3",
+          "stars": 2,
+          "title": "Comparing Context Management Approaches"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false
+    },
+    {
+      "id": "kv-cache-and-prompt-cache-two-levels-of-caching",
+      "level": 3,
+      "heading": "KV Cache and Prompt Cache: Two Levels of Caching",
+      "part": "KV Cache-Friendly Context Design",
+      "lines": [
+        582,
+        590
+      ],
+      "words": 241,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-prompt-cache"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "caching-as-an-architectural-constraint",
+      "level": 3,
+      "heading": "Caching as an Architectural Constraint",
+      "part": "KV Cache-Friendly Context Design",
+      "lines": [
+        592,
+        610
+      ],
+      "words": 728,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-preserved-thinking"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false
+    },
+    {
+      "id": "research-extension-editable-and-composable-kv-cache",
+      "level": 3,
+      "heading": "Research Extension: Editable and Composable KV Cache",
+      "part": "KV Cache-Friendly Context Design",
+      "lines": [
+        612,
+        626
+      ],
+      "words": 463,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "from-cache-mechanics-to-designing-context-content",
+      "level": 3,
+      "heading": "From Cache Mechanics to Designing Context Content",
+      "part": "KV Cache-Friendly Context Design",
+      "lines": [
+        628,
+        634
+      ],
+      "words": 176,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "prompt-engineering-optimizing-the-system-prompt",
+      "level": 2,
+      "heading": "Prompt Engineering: Optimizing the System Prompt",
+      "part": "Prompt Engineering: Optimizing the System Prompt",
+      "lines": [
+        636,
+        638
+      ],
+      "words": 56,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "tone-and-style-how-to-address-the-user",
+      "level": 3,
+      "heading": "Tone and Style: How to Address the User",
+      "part": "Prompt Engineering: Optimizing the System Prompt",
+      "lines": [
+        640,
+        644
+      ],
+      "words": 111,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "structured-prompts-hierarchy-and-content-boundaries",
+      "level": 3,
+      "heading": "Structured Prompts: Hierarchy and Content Boundaries",
+      "part": "Prompt Engineering: Optimizing the System Prompt",
+      "lines": [
+        646,
+        669
+      ],
+      "words": 172,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "organizing-rules-as-a-workflow",
+      "level": 3,
+      "heading": "Organizing Rules as a Workflow",
+      "part": "Prompt Engineering: Optimizing the System Prompt",
+      "lines": [
+        671,
+        698
+      ],
+      "words": 274,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "refining-business-rules-spelling-out-product-conventions",
+      "level": 3,
+      "heading": "Refining Business Rules: Spelling Out Product Conventions",
+      "part": "Prompt Engineering: Optimizing the System Prompt",
+      "lines": [
+        700,
+        718
+      ],
+      "words": 507,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false
+    },
+    {
+      "id": "few-shot-examples-showing-the-desired-behavior",
+      "level": 3,
+      "heading": "Few-Shot Examples: Showing the Desired Behavior",
+      "part": "Prompt Engineering: Optimizing the System Prompt",
+      "lines": [
+        720,
+        726
+      ],
+      "words": 222,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false
+    },
+    {
+      "id": "designing-tool-definitions",
+      "level": 3,
+      "heading": "Designing Tool Definitions",
+      "part": "Prompt Engineering: Optimizing the System Prompt",
+      "lines": [
+        728,
+        758
+      ],
+      "words": 808,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "2-4",
+          "stars": 2,
+          "title": "Ablation Study in Prompt Engineering"
+        }
+      ],
+      "footnoteRefs": [
+        "ch2-tau-bench",
+        "ch2-toolsearch-cc",
+        "ch2-toolsearch-codex",
+        "ch2-toolsearch-oai"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "prompt-injection-the-core-threat-to-context-security",
+      "level": 3,
+      "heading": "Prompt Injection: The Core Threat to Context Security",
+      "part": "Prompt Engineering: Optimizing the System Prompt",
+      "lines": [
+        760,
+        786
+      ],
+      "words": 707,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "2-5",
+          "stars": 2,
+          "title": "Prompt Injection Attack and Defense Experiment"
+        }
+      ],
+      "footnoteRefs": [
+        "ch2-injection-defense"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "dynamic-prompts-and-agent-skills",
+      "level": 2,
+      "heading": "Dynamic Prompts and Agent Skills",
+      "part": "Dynamic Prompts and Agent Skills",
+      "lines": [
+        788,
+        794
+      ],
+      "words": 157,
+      "figures": [
+        {
+          "figure": "Figure 2-11",
+          "caption": "Progressive Disclosure in Skills",
+          "file": "book/images/revised/fig2-11.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "skills-composable-units-of-domain-capability",
+      "level": 3,
+      "heading": "Skills: Composable Units of Domain Capability",
+      "part": "Dynamic Prompts and Agent Skills",
+      "lines": [
+        796,
+        815
+      ],
+      "words": 663,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-3",
+        "ch2-4"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "how-to-write-a-usable-skill",
+      "level": 3,
+      "heading": "How to Write a Usable Skill",
+      "part": "Dynamic Prompts and Agent Skills",
+      "lines": [
+        817,
+        836
+      ],
+      "words": 497,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-baoyu-remove-ai-writing-flavor"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "skills-in-context",
+      "level": 3,
+      "heading": "Skills in Context",
+      "part": "Dynamic Prompts and Agent Skills",
+      "lines": [
+        838,
+        850
+      ],
+      "words": 353,
+      "figures": [
+        {
+          "figure": "Figure 2-12",
+          "caption": "Complete Structure of an Agent Trajectory with Skills Enabled",
+          "file": "book/images/revised/fig2-12.svg"
+        },
+        {
+          "figure": "Figure 2-13",
+          "caption": "Evolution of the KV Cache as the Agent Trajectory Grows",
+          "file": "book/images/revised/fig2-13.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-cc-skill-inject",
+        "ch2-codex-skills"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "relationship-between-skills-and-tools",
+      "level": 3,
+      "heading": "Relationship Between Skills and Tools",
+      "part": "Dynamic Prompts and Agent Skills",
+      "lines": [
+        852,
+        872
+      ],
+      "words": 501,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "2-6",
+          "stars": 2,
+          "title": "Generate a Presentation from a Paper Using Agent Skills"
+        },
+        {
+          "id": "2-7",
+          "stars": 2,
+          "title": "Creating a Writing Skill That Avoids Generic AI Phrasing, from Your Own Writing"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "agent-status-bar-using-meta-information-to-manage-the-agent",
+      "level": 2,
+      "heading": "Agent Status Bar: Using Meta-Information to Manage the Agent Trajectory",
+      "part": "Agent Status Bar: Using Meta-Information to Manage the Agent Trajectory",
+      "lines": [
+        874,
+        880
+      ],
+      "words": 197,
+      "figures": [
+        {
+          "figure": "Figure 2-14",
+          "caption": "Agent Status Bar Architecture",
+          "file": "book/images/revised/fig2-14.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false
+    },
+    {
+      "id": "from-raw-records-to-explicit-state",
+      "level": 3,
+      "heading": "From Raw Records to Explicit State",
+      "part": "Agent Status Bar: Using Meta-Information to Manage the Agent Trajectory",
+      "lines": [
+        882,
+        914
+      ],
+      "words": 733,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "2-8",
+          "stars": 2,
+          "title": "Observing the Effect of the Agent Status Bar via Attention Visualization"
+        }
+      ],
+      "footnoteRefs": [
+        "ch2-8"
+      ],
+      "hasCode": true,
+      "hasMath": true,
+      "hasTable": false
+    },
+    {
+      "id": "composition-of-the-agent-status-bar",
+      "level": 3,
+      "heading": "Composition of the Agent Status Bar",
+      "part": "Agent Status Bar: Using Meta-Information to Manage the Agent Trajectory",
+      "lines": [
+        916,
+        926
+      ],
+      "words": 276,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "where-the-agent-status-bar-sits-in-the-context",
+      "level": 3,
+      "heading": "Where the Agent Status Bar Sits in the Context",
+      "part": "Agent Status Bar: Using Meta-Information to Manage the Agent Trajectory",
+      "lines": [
+        928,
+        959
+      ],
+      "words": 391,
+      "figures": [
+        {
+          "figure": "Figure 2-15",
+          "caption": "Insertion Position of the Agent Status Bar in the API Message List",
+          "file": "book/images/revised/fig2-15.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "two-implementations-of-status-updates-and-their-cache-costs",
+      "level": 3,
+      "heading": "Two Implementations of Status Updates and Their Cache Costs",
+      "part": "Agent Status Bar: Using Meta-Information to Manage the Agent Trajectory",
+      "lines": [
+        961,
+        993
+      ],
+      "words": 1254,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "2-9",
+          "stars": 2,
+          "title": "Several Useful Agent Status Bar Techniques"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false
+    },
+    {
+      "id": "context-compression-strategies",
+      "level": 2,
+      "heading": "Context Compression Strategies",
+      "part": "Context Compression Strategies",
+      "lines": [
+        995,
+        997
+      ],
+      "words": 122,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "three-purposes-of-compression",
+      "level": 3,
+      "heading": "Three Purposes of Compression",
+      "part": "Context Compression Strategies",
+      "lines": [
+        999,
+        1007
+      ],
+      "words": 175,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-7"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "turning-repeated-computation-into-usable-knowledge",
+      "level": 3,
+      "heading": "Turning Repeated Computation into Usable Knowledge",
+      "part": "Context Compression Strategies",
+      "lines": [
+        1009,
+        1028
+      ],
+      "words": 465,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch2-6"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "trade-offs-between-compression-and-the-kv-cache",
+      "level": 3,
+      "heading": "Trade-offs Between Compression and the KV Cache",
+      "part": "Context Compression Strategies",
+      "lines": [
+        1030,
+        1068
+      ],
+      "words": 1285,
+      "figures": [
+        {
+          "figure": "Figure 2-16",
+          "caption": "Comparison of Context Compression Strategies",
+          "file": "book/images/revised/fig2-16.svg"
+        },
+        {
+          "figure": "Figure 2-17",
+          "caption": "Processing Flow of the Six Compression Strategies",
+          "file": "book/images/revised/fig2-17.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "2-10",
+          "stars": 3,
+          "title": "Comparison of Context Compression Strategies"
+        }
+      ],
+      "footnoteRefs": [
+        "ch2-compression-results"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "production-grade-layered-compression",
+      "level": 3,
+      "heading": "Production-Grade Layered Compression",
+      "part": "Context Compression Strategies",
+      "lines": [
+        1070,
+        1082
+      ],
+      "words": 440,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "design-principles-for-compression-strategies",
+      "level": 3,
+      "heading": "Design Principles for Compression Strategies",
+      "part": "Context Compression Strategies",
+      "lines": [
+        1084,
+        1093
+      ],
+      "words": 341,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "sub-agent-context-isolation",
+      "level": 3,
+      "heading": "Sub-Agent Context Isolation",
+      "part": "Context Compression Strategies",
+      "lines": [
+        1095,
+        1103
+      ],
+      "words": 263,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "chapter-summary",
+      "level": 2,
+      "heading": "Chapter Summary",
+      "part": "Chapter Summary",
+      "lines": [
+        1105,
+        1111
+      ],
+      "words": 221,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    },
+    {
+      "id": "thought-questions",
+      "level": 2,
+      "heading": "Thought Questions",
+      "part": "Thought Questions",
+      "lines": [
+        1113,
+        1123
+      ],
+      "words": 408,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false
+    }
+  ]
+}

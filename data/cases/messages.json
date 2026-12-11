@@ -1,0 +1,462 @@
+{
+  "family": "messages",
+  "replay": "Vary which defect is planted (none, system_not_first, missing_result, unknown_call_id, id_swap, bad_arguments_not_reported), the tool names, the call IDs and the result order.",
+  "cases": [
+    {
+      "id": "msg-ok-before-second-call",
+      "tag": "messages",
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant."
+        },
+        {
+          "role": "user",
+          "content": "What's the current time and weather in Vancouver?"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_abc123",
+              "name": "get_current_time",
+              "arguments": "{\"timezone\": \"America/Vancouver\"}"
+            },
+            {
+              "id": "call_def456",
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Vancouver\", \"unit\": \"celsius\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_abc123",
+          "result_of": "get_current_time",
+          "content": "{\"datetime\": \"2025-09-13T05:18:47\"}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_def456",
+          "result_of": "get_weather",
+          "content": "{\"temperature\": 13.2}"
+        }
+      ]
+    },
+    {
+      "id": "msg-ok-finished",
+      "tag": "messages",
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant."
+        },
+        {
+          "role": "user",
+          "content": "What's the current time and weather in Vancouver?"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_abc123",
+              "name": "get_current_time",
+              "arguments": "{\"timezone\": \"America/Vancouver\"}"
+            },
+            {
+              "id": "call_def456",
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Vancouver\", \"unit\": \"celsius\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_abc123",
+          "result_of": "get_current_time",
+          "content": "{\"datetime\": \"2025-09-13T05:18:47\"}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_def456",
+          "result_of": "get_weather",
+          "content": "{\"temperature\": 13.2}"
+        },
+        {
+          "role": "assistant",
+          "content": "It's 5:18 AM and 13.2 °C."
+        }
+      ]
+    },
+    {
+      "id": "msg-system-not-first",
+      "tag": "messages",
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What's the current time and weather in Vancouver?"
+        },
+        {
+          "role": "system",
+          "content": "You are a helpful assistant."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_abc123",
+              "name": "get_current_time",
+              "arguments": "{\"timezone\": \"America/Vancouver\"}"
+            },
+            {
+              "id": "call_def456",
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Vancouver\", \"unit\": \"celsius\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_abc123",
+          "result_of": "get_current_time",
+          "content": "{\"datetime\": \"2025-09-13T05:18:47\"}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_def456",
+          "result_of": "get_weather",
+          "content": "{\"temperature\": 13.2}"
+        }
+      ]
+    },
+    {
+      "id": "msg-missing-result",
+      "tag": "messages",
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant."
+        },
+        {
+          "role": "user",
+          "content": "What's the current time and weather in Vancouver?"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_abc123",
+              "name": "get_current_time",
+              "arguments": "{\"timezone\": \"America/Vancouver\"}"
+            },
+            {
+              "id": "call_def456",
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Vancouver\", \"unit\": \"celsius\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_abc123",
+          "result_of": "get_current_time",
+          "content": "{\"datetime\": \"2025-09-13T05:18:47\"}"
+        }
+      ]
+    },
+    {
+      "id": "msg-unknown-id",
+      "tag": "messages",
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant."
+        },
+        {
+          "role": "user",
+          "content": "What's the current time and weather in Vancouver?"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_abc123",
+              "name": "get_current_time",
+              "arguments": "{\"timezone\": \"America/Vancouver\"}"
+            },
+            {
+              "id": "call_def456",
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Vancouver\", \"unit\": \"celsius\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_abc123",
+          "result_of": "get_current_time",
+          "content": "{\"datetime\": \"2025-09-13T05:18:47\"}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_xyz999",
+          "result_of": "get_weather",
+          "content": "{\"temperature\": 13.2}"
+        }
+      ]
+    },
+    {
+      "id": "msg-swapped-ids",
+      "tag": "messages",
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant."
+        },
+        {
+          "role": "user",
+          "content": "What's the current time and weather in Vancouver?"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_abc123",
+              "name": "get_current_time",
+              "arguments": "{\"timezone\": \"America/Vancouver\"}"
+            },
+            {
+              "id": "call_def456",
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Vancouver\", \"unit\": \"celsius\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_abc123",
+          "result_of": "get_weather",
+          "content": "{\"temperature\": 13.2}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_def456",
+          "result_of": "get_current_time",
+          "content": "{\"datetime\": \"2025-09-13T05:18:47\"}"
+        }
+      ]
+    },
+    {
+      "id": "msg-bad-json-no-error",
+      "tag": "messages",
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant."
+        },
+        {
+          "role": "user",
+          "content": "What's the current time and weather in Vancouver?"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_w1",
+              "name": "get_weather",
+              "arguments": "{city: Vancouver}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_w1",
+          "result_of": "get_weather",
+          "content": "{\"temperature\": 13.2}"
+        }
+      ]
+    },
+    {
+      "id": "msg-bad-json-with-error",
+      "tag": "messages",
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant."
+        },
+        {
+          "role": "user",
+          "content": "What's the current time and weather in Vancouver?"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_w1",
+              "name": "get_weather",
+              "arguments": "{city: Vancouver}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_w1",
+          "result_of": "error",
+          "content": "{\"error\": \"Tool arguments must be valid JSON\"}"
+        }
+      ]
+    },
+    {
+      "id": "msg-results-out-of-order-ok",
+      "tag": "messages",
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant."
+        },
+        {
+          "role": "user",
+          "content": "What's the current time and weather in Vancouver?"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_abc123",
+              "name": "get_current_time",
+              "arguments": "{\"timezone\": \"America/Vancouver\"}"
+            },
+            {
+              "id": "call_def456",
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Vancouver\", \"unit\": \"celsius\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_def456",
+          "result_of": "get_weather",
+          "content": "{\"temperature\": 13.2}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_abc123",
+          "result_of": "get_current_time",
+          "content": "{\"datetime\": \"2025-09-13T05:18:47\"}"
+        }
+      ]
+    },
+    {
+      "id": "msg-result-before-call",
+      "tag": "messages",
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant."
+        },
+        {
+          "role": "user",
+          "content": "What's the current time and weather in Vancouver?"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_abc123",
+          "result_of": "get_current_time",
+          "content": "{\"datetime\": \"2025-09-13T05:18:47\"}"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_abc123",
+              "name": "get_current_time",
+              "arguments": "{\"timezone\": \"America/Vancouver\"}"
+            },
+            {
+              "id": "call_def456",
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Vancouver\", \"unit\": \"celsius\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "call_def456",
+          "result_of": "get_weather",
+          "content": "{\"temperature\": 13.2}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "family": "delegate",
+  "replay": "Vary task shape and which brief and reply fields are present.",
+  "cases": [
+    {
+      "id": "iso-payment-callback-search",
+      "tag": "delegate",
+      "rules": [
+        "K47"
+      ],
+      "ask": "Hand this to a sub-agent with its own context, or keep it in the main agent?",
+      "clearDeliverable": true,
+      "muchIntermediateMaterial": true
+    },
+    {
+      "id": "iso-one-line-fix",
+      "tag": "delegate",
+      "rules": [
+        "K47"
+      ],
+      "ask": "Hand this to a sub-agent with its own context, or keep it in the main agent?",
+      "clearDeliverable": true,
+      "muchIntermediateMaterial": false
+    },
+    {
+      "id": "iso-open-brainstorm",
+      "tag": "delegate",
+      "rules": [
+        "K47"
+      ],
+      "ask": "Hand this to a sub-agent with its own context, or keep it in the main agent?",
+      "clearDeliverable": false,
+      "muchIntermediateMaterial": true
+    },
+    {
+      "id": "brief-complete",
+      "tag": "delegate",
+      "rules": [
+        "K47"
+      ],
+      "ask": "What is this delegation brief missing?",
+      "briefHas": [
+        "goal",
+        "scope",
+        "constraints",
+        "returnFormat",
+        "ambiguityHandling"
+      ]
+    },
+    {
+      "id": "brief-no-format",
+      "tag": "delegate",
+      "rules": [
+        "K47"
+      ],
+      "ask": "What is this delegation brief missing?",
+      "briefHas": [
+        "goal",
+        "scope",
+        "constraints",
+        "ambiguityHandling"
+      ]
+    },
+    {
+      "id": "brief-goal-only",
+      "tag": "delegate",
+      "rules": [
+        "K47"
+      ],
+      "ask": "What is this delegation brief missing?",
+      "briefHas": [
+        "goal"
+      ]
+    },
+    {
+      "id": "reply-book-example",
+      "tag": "delegate",
+      "rules": [
+        "K47"
+      ],
+      "ask": "What is this sub-agent reply missing?",
+      "replyHas": [
+        "conclusions",
+        "evidenceLocations",
+        "unresolvedQuestions"
+      ]
+    },
+    {
+      "id": "reply-conclusion-only",
+      "tag": "delegate",
+      "rules": [
+        "K47"
+      ],
+      "ask": "What is this sub-agent reply missing?",
+      "replyHas": [
+        "conclusions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "format": "AB1-<base64url of canonical JSON, no padding>-<crc32 of the JSON bytes, 8 lowercase hex>",
+  "canonicalJson": "sorted keys, no spaces, UTF-8",
+  "samples": [
+    {
+      "progress": {
+        "v": 1,
+        "done": [
+          "S001",
+          "S002",
+          "S003"
+        ],
+        "best": {
+          "messages": 3
+        },
+        "answers": {
+          "Q1": "Keep tool pairs."
+        }
+      },
+      "code": "AB1-eyJhbnN3ZXJzIjp7IlExIjoiS2VlcCB0b29sIHBhaXJzLiJ9LCJiZXN0Ijp7Im1lc3NhZ2VzIjozfSwiZG9uZSI6WyJTMDAxIiwiUzAwMiIsIlMwMDMiXSwidiI6MX0-73694996"
+    },
+    {
+      "progress": {
+        "v": 1,
+        "done": [
+          "S001",
+          "S004"
+        ],
+        "best": {
+          "messages": 5,
+          "run-loop": 2
+        },
+        "answers": {
+          "Q1": "Keep tool call and result pairs together.",
+          "Q2": "Budget the reasoning."
+        }
+      },
+      "code": "AB1-eyJhbnN3ZXJzIjp7IlExIjoiS2VlcCB0b29sIGNhbGwgYW5kIHJlc3VsdCBwYWlycyB0b2dldGhlci4iLCJRMiI6IkJ1ZGdldCB0aGUgcmVhc29uaW5nLiJ9LCJiZXN0Ijp7Im1lc3NhZ2VzIjo1LCJydW4tbG9vcCI6Mn0sImRvbmUiOlsiUzAwMSIsIlMwMDQiXSwidiI6MX0-9f534c6f"
+    }
+  ],
+  "mergeRule": "union of done steps; highest best score per family; for each thought question keep the longer saved answer",
+  "merged": {
+    "v": 1,
+    "done": [
+      "S001",
+      "S002",
+      "S003",
+      "S004"
+    ],
+    "best": {
+      "messages": 5,
+      "run-loop": 2
+    },
+    "answers": {
+      "Q1": "Keep tool call and result pairs together.",
+      "Q2": "Budget the reasoning."
+    }
+  },
+  "mergedCode": "AB1-eyJhbnN3ZXJzIjp7IlExIjoiS2VlcCB0b29sIGNhbGwgYW5kIHJlc3VsdCBwYWlycyB0b2dldGhlci4iLCJRMiI6IkJ1ZGdldCB0aGUgcmVhc29uaW5nLiJ9LCJiZXN0Ijp7Im1lc3NhZ2VzIjo1LCJydW4tbG9vcCI6Mn0sImRvbmUiOlsiUzAwMSIsIlMwMDIiLCJTMDAzIiwiUzAwNCJdLCJ2IjoxfQ-22febc2e",
+  "rejects": [
+    "AB1-eyJhbnN3ZXJzIjp7IlExIjoiS2VlcCB0b29sIHBhaXJzLiJ9LCJiZXN0Ijp7Im1lc3NhZ2VzIjozfSwiZG9uZSI6WyJTMDAxIiwiUzAwMiIsIlMwMDMiXSwidiI6MX0-00000000",
+    "AB0-xyz-00000000",
+    ""
+  ]
+}

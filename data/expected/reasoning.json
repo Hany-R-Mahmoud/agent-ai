@@ -1,0 +1,107 @@
+{
+  "family": "reasoning",
+  "answers": [
+    {
+      "id": "think-deepseek-tools-missing",
+      "outcome": "error_400"
+    },
+    {
+      "id": "think-deepseek-tools-full",
+      "outcome": "ok"
+    },
+    {
+      "id": "think-deepseek-chat-full",
+      "outcome": "ignored_by_service"
+    },
+    {
+      "id": "think-deepseek-tools-skips-no-tool-reply",
+      "outcome": "error_400"
+    },
+    {
+      "id": "think-glm-preserved-reordered",
+      "outcome": "breaks_protocol"
+    },
+    {
+      "id": "think-glm-preserved-full",
+      "outcome": "ok"
+    },
+    {
+      "id": "think-claude-no-signature",
+      "outcome": "breaks_protocol"
+    },
+    {
+      "id": "think-qwen-tool-as-user",
+      "outcome": "may_be_read_as_new_query"
+    },
+    {
+      "id": "think-qwen-tool-as-tool",
+      "outcome": "read_as_tool_feedback"
+    },
+    {
+      "id": "bind-edit-system",
+      "invalidated": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "result": "error_400"
+    },
+    {
+      "id": "bind-edit-m3",
+      "invalidated": [
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "result": "discard_invalidated_and_continue"
+    },
+    {
+      "id": "bind-append-m6",
+      "invalidated": [],
+      "result": "ok"
+    },
+    {
+      "id": "bind-edit-tools",
+      "invalidated": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "result": "discard_invalidated_and_continue"
+    },
+    {
+      "id": "trim-drop-first-two",
+      "allowed": true,
+      "why": "kept blocks stay one unbroken run"
+    },
+    {
+      "id": "trim-drop-last",
+      "allowed": true,
+      "why": "kept blocks stay one unbroken run"
+    },
+    {
+      "id": "trim-drop-all",
+      "allowed": true,
+      "why": "kept blocks stay one unbroken run"
+    },
+    {
+      "id": "trim-drop-middle",
+      "allowed": false,
+      "why": "a gap in the middle affects later blocks"
+    },
+    {
+      "id": "trim-drop-first-and-last",
+      "allowed": true,
+      "why": "kept blocks stay one unbroken run"
+    },
+    {
+      "id": "trim-keep-all",
+      "allowed": true,
+      "why": "kept blocks stay one unbroken run"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "family": "cache-cost",
+  "answers": [
+    {
+      "id": "cost-five-in-ttl",
+      "perRequest": [
+        {
+          "minute": 0,
+          "prefix": "write",
+          "cost": 12700.0
+        },
+        {
+          "minute": 1,
+          "prefix": "read",
+          "cost": 1200.0
+        },
+        {
+          "minute": 2,
+          "prefix": "read",
+          "cost": 1300.0
+        },
+        {
+          "minute": 3,
+          "prefix": "read",
+          "cost": 1100.0
+        },
+        {
+          "minute": 4,
+          "prefix": "read",
+          "cost": 1200.0
+        }
+      ],
+      "total": 17500.0,
+      "noCacheTotal": 51000,
+      "saved": 33500.0
+    },
+    {
+      "id": "cost-gap-over-ttl",
+      "perRequest": [
+        {
+          "minute": 0,
+          "prefix": "write",
+          "cost": 12700.0
+        },
+        {
+          "minute": 2,
+          "prefix": "read",
+          "cost": 1200.0
+        },
+        {
+          "minute": 20,
+          "prefix": "write",
+          "cost": 12700.0
+        },
+        {
+          "minute": 21,
+          "prefix": "read",
+          "cost": 1200.0
+        }
+      ],
+      "total": 27800.0,
+      "noCacheTotal": 40800,
+      "saved": 13000.0
+    },
+    {
+      "id": "cost-single-request",
+      "perRequest": [
+        {
+          "minute": 0,
+          "prefix": "write",
+          "cost": 13000.0
+        }
+      ],
+      "total": 13000.0,
+      "noCacheTotal": 10500,
+      "saved": -2500.0
+    },
+    {
+      "id": "cost-hour-ttl",
+      "perRequest": [
+        {
+          "minute": 0,
+          "prefix": "write",
+          "cost": 40100.0
+        },
+        {
+          "minute": 15,
+          "prefix": "read",
+          "cost": 2100.0
+        },
+        {
+          "minute": 30,
+          "prefix": "read",
+          "cost": 2100.0
+        },
+        {
+          "minute": 45,
+          "prefix": "read",
+          "cost": 2100.0
+        }
+      ],
+      "total": 46400.0,
+      "noCacheTotal": 80400,
+      "saved": 34000.0
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "family": "attention",
+  "answers": [
+    {
+      "id": "att-missing-today",
+      "missing": 0.15
+    },
+    {
+      "id": "att-missing-short",
+      "missing": 0.2
+    },
+    {
+      "id": "att-mask-1",
+      "visible": [
+        0,
+        1
+      ],
+      "masked": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "att-mask-3",
+      "visible": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked": []
+    },
+    {
+      "id": "att-sink",
+      "firstColumnAverage": 0.7
+    }
+  ]
+}
