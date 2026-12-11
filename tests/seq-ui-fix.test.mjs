@@ -43,11 +43,11 @@ test('the messages probe slip names no slip and never says clean', () => {
 
 test('odd seeds draw the counter-case (ready, looks faulty), even seeds a plain draw', () => {
   for (let seed = 1; seed <= 40; seed += 2) {
-    const c = generate(seed, 'review');
+    const c = generate(seed, 'messages', 'review'); // generate(seed, tag, variant): 'review' is the variant, not the tag
     assert.equal(solve(c).ready, true);
     assert.ok(c.messages.some((m) => m.result_of === 'error'));
   }
-  assert.deepEqual(generate(2, 'review'), generate(2, 'review'));
+  assert.deepEqual(generate(2, 'messages', 'review'), generate(2, 'messages', 'review'));
 });
 
 test('K8 key points: 3 to 6 bullets, at most 20 words, each tied to book lines', () => {

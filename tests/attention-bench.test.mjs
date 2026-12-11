@@ -48,7 +48,7 @@ test('the shutters: toggling, the look-ahead tag, the key build', () => {
 });
 
 test('counter-case: the query last on 8 tokens is right with no shutter', () => {
-  const c = att.generate(1, 'review');
+  const c = att.generate(1, 'attention', 'review'); // generate(seed, tag, variant)
   assert.ok(c.query === 0 || (c.query === 7 && c.tokens.length === 8));
   const build = plugin.init(c);
   const ids = plugin.legal({ case: c, build, held: { tool: 'shutter' } }).map((x) => x.id);

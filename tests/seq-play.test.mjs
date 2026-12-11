@@ -9,6 +9,7 @@ const store = new Map();
 globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
 const { createGame, LAMPS } = await import('../agent-book-game/game/src/game.js');
 const { plugins } = await import('../agent-book-game/game/src/ui/benches/index.js');
+const { readSave } = await import('../agent-book-game/game/src/save.js');
 
 const chapter = { steps: json('steps.json'), rules: json('rules.json'), rooms: json('rooms.json'), firstPass: json('first-pass.json'), keyPoints: json('key-points.json'), unit: async () => ({ blocks: [] }), cases: async (f) => json(`cases/${f}.json`) };
 const make = () => { store.clear(); return createGame({ chapter, cases: { messages: json('cases/messages.json') }, labs: json('labs.json').labs }); };
@@ -80,9 +81,9 @@ test('S009 (no plugin yet) stops at soon; a lab shows its card and the mark togg
   g.jump('S011');
   assert.equal(g.state.phase, 'lab');
   g.act('mark');
-  assert.deepEqual(JSON.parse(store.get('agent-book-game:v1')).labs, ['S011']);
+  assert.deepEqual(readSave().labs, ['S011']); // a `reset(1, step)` run keeps its save in memory, not in localStorage
   g.act('mark');
-  assert.deepEqual(JSON.parse(store.get('agent-book-game:v1')).labs, []);
+  assert.deepEqual(readSave().labs, []);
 });
 
 test('finishAll marks all 83 steps; legalActions always has exactly one idle', () => {

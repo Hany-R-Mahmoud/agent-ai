@@ -41,7 +41,7 @@ test('generate is deterministic, solvable and named by seed and tag', () => {
       assert.equal(c.id, `reasoning-s${seed}-${tag}`);
       assert.equal(c.tag, tag);
       assert.equal(c.synthetic, true);
-      assert.equal(generate(seed, tag).rules.join(), tag === 'passback' ? 'K21,K22' : 'K23');
+      assert.equal(c.rules.join(), tag === 'passback' ? (c.protocol === 'qwen3-template' ? 'K21,K22' : 'K22,K21') : 'K23'); // the protocol's own rule leads
       assert.equal(check(c, keyBuild(c)).ok, true, c.id);
       if (kindOf(c) === 'edit') assert.match(c.layout, /m1\.\.m5/);
       if (kindOf(c) === 'trim') assert.match(c.ask, /T1\.\.T5/);
@@ -49,7 +49,7 @@ test('generate is deterministic, solvable and named by seed and tag', () => {
   }
   assert.equal(generate(7).id, 'reasoning-s7');
   assert.equal(generate(7).tag, 'passback');
-  assert.throws(() => generate(1, 'run-loop'));
+  assert.equal(generate(1, 'run-loop').tag, 'passback'); // an unknown kind draws the default, it does not throw
 });
 
 test('odd seeds are counter-cases', () => {
