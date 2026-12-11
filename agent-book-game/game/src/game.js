@@ -1,5 +1,5 @@
 // The step machine over the chapter's steps, in book order. No DOM. The UI and window.__GA__ both drive it through act(actionId).
-// Phases: title, read, bench, ruling, lab, soon. A bench family plugs in through ui/benches/index.js (interface written there).
+// Phases: title, read, question, bench, ruling, lab, soon. A bench family plugs in through ui/benches/index.js (interface written there).
 // The machine owns lamps, probes, commits, the ruling, retry, the first-pass list, stars, `best`, the room's cold mark and the save.
 import { families } from './engine/index.js';
 import { plugins } from './ui/benches/index.js';
@@ -7,6 +7,9 @@ import { readSave, writeSave, union, isSaved, onSaveChange, scratch, isScratch }
 import { nextRequired, isOpen, roomOf, roomLit } from './seq/sequence.js';
 
 export const LAMPS = 3;
+// A3: a thought answer counts at 20 code points or more after trimming (code points, never UTF-16 units)
+export const enough = (text) => [...String(text ?? '').trim()].length >= 20;
+const SAMPLE = 'Keep the task and the key state in every round, then compare repeats against the full history.'; // what the `type` move writes
 // the bench fields kept per step in `state.mem` while the session lives, so leaving a step and coming back refunds no lamp (a reload resets them)
 const BENCH = ['phase', 'family', 'caseIdx', 'nCases', 'caseStars', 'retries', 'stake', 'lamps', 'case', 'build', 'held', 'probe', 'probes', 'result', 'counter', 'sealed'];
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -28,6 +31,8 @@ export function createGame({ chapter, cases, labs = [] }) {
     family: null, review: false, caseIdx: 0, nCases: 0, case: null, build: null, held: null, probe: null, probes: 0,
     lamps: LAMPS, stake: 0, cold: null, caseStars: [], result: null, counter: false, sealed: false,
     done: [], best: {}, labs: [], saved: true, mem: {},
+    get answers() { return readSave().answers; }, // read-only view of the saved answers for __abg.state()
+    drafts: {}, revealed: false, full: false, intro: false, ret: null, // questions: typed text per question id, the book's answer open, its full text open, S075's opening pages, the question a related unit returns to
   });
 
   const fam = () => families[s.family];
@@ -37,9 +42,10 @@ export function createGame({ chapter, cases, labs = [] }) {
   const room = () => (s.step ? roomOf(steps, s.step) : null);
   const openable = (id) => s.done.includes(id) || isOpen(steps, s.done, id);
 
-  function persist({ unit, review, seal, step = s.step } = {}) {
+  function persist({ unit, review, seal, answer, step = s.step } = {}) {
     s.saved = writeSave((cur) => ({
       ...cur,
+      answers: answer ? { ...cur.answers, [answer[0]]: answer[1] } : cur.answers,
       done: union(cur.done, s.done),
       best: Object.fromEntries(Object.keys({ ...cur.best, ...s.best }).map((k) => [k, Math.max(cur.best[k] ?? 0, s.best[k] ?? 0)])),
       at: { step, block: s.block },
@@ -65,14 +71,20 @@ export function createGame({ chapter, cases, labs = [] }) {
   }
 
   // Opens any step. A finished step reopens: reading from page 1, or a seeded replay of its bench.
-  function open(id, { resume = 0 } = {}) {
+  function open(id, { resume = 0, skipIntro = false, ret = null } = {}) {
     const st = stepOf(id);
     if (!st) return false;
     if (s.step && s.step !== id && !s.review && (s.phase === 'bench' || s.phase === 'ruling')) s.mem[s.step] = clone(Object.fromEntries(BENCH.map((k) => [k, s[k]])));
     if (s.cold && s.cold !== st.room) s.cold = null; // the mark goes out at the next room's door
-    Object.assign(s, { step: id, finished: false, view: resume > 0 ? 'full' : 'points', page: 0, block: resume, result: null, case: null, build: null, held: null, probe: null, family: null, review: s.done.includes(id) });
+    Object.assign(s, { step: id, finished: false, view: resume > 0 ? 'full' : 'points', page: 0, block: resume, result: null, case: null, build: null, held: null, probe: null, family: null, review: s.done.includes(id), ret, intro: false, revealed: false, full: false });
     if (st.type === 'read') s.phase = 'read';
     else if (st.type === 'lab') s.phase = 'lab';
+    else if (st.type === 'question') {
+      // Q1's step opens on the `thought-questions` unit as paged reading (PLAN I-1); a reopened answer shows the book's answer at once
+      s.revealed = enough(readSave().answers[st.question]);
+      s.intro = st.question === 'Q1' && !skipIntro;
+      s.phase = s.intro ? 'read' : 'question';
+    }
     else if (st.type === 'challenge' && plugins[st.family] && cases[st.family]) {
       const list = st.firstPass ?? [];
       const pool = cases[st.family].cases;
@@ -124,7 +136,42 @@ export function createGame({ chapter, cases, labs = [] }) {
     s.best = save.best;
     s.labs = save.labs;
     s.saved = isSaved();
-    if (save.at.step && stepOf(save.at.step)) open(save.at.step, { resume: save.at.block });
+    // a reload on Q1 after its opening pages were read goes straight to the question (block 0 and a read on file)
+    if (save.at.step && stepOf(save.at.step)) open(save.at.step, { resume: save.at.block, skipIntro: save.at.block === 0 && (save.reads['thought-questions'] ?? 0) > 0 });
+  }
+
+  // ---- thought questions (Spec 6a). Related-unit data comes from the UI (data/ch2/questions.json) through setQuestions.
+  let related = {}; // question id -> [unit ids that are read steps]
+  const draftOf = (q) => s.drafts[q] ?? readSave().answers[q] ?? '';
+
+  // Save: the answer goes into `answers`, the step is done (the point is derived from `answers`, so a second save adds none), the book's answer opens.
+  function saveAnswer(st) {
+    const text = draftOf(st.question).trim();
+    s.drafts[st.question] = text;
+    s.done = union(s.done, [st.step]);
+    s.revealed = true;
+    persist({ answer: [st.question, text] });
+  }
+
+  // Continue after a question: a reopened one counts one review pass; then on to the next required step.
+  function afterQuestion(st) {
+    if (s.review) persist({ review: st.step });
+    if (s.solo) s.finished = true;
+    else goOn(s.review ? null : labAfter(st.step));
+  }
+
+  // A related unit reopens from page 1 (the reopen path); its Done returns to the question that sent the player.
+  function openUnit(unit) {
+    const rs = steps.find((x) => x.type === 'read' && x.unit === unit);
+    if (rs) open(rs.step, { ret: s.step });
+  }
+
+  // Done with a return address: the read counts, then back to the question with its draft.
+  function readBack(st) {
+    const back = s.ret;
+    s.done = union(s.done, [st.step]);
+    persist({ unit: st.unit });
+    open(back, { skipIntro: true });
   }
 
   function reset(seed = 1, step = null) {
@@ -203,16 +250,22 @@ export function createGame({ chapter, cases, labs = [] }) {
     const st = stepOf(s.step);
     if (kind === 'idle') return true;
     if (kind === 'start') open(nextRequired(steps, s.done) ?? steps[0].step);
-    else if (kind === 'open') open(a);
+    else if (kind === 'open') { if (stepOf(a)) open(a); else openUnit(a); }
     else if (kind === 'full') Object.assign(s, { view: 'full', page: 0 });
     else if (kind === 'points') s.view = 'points';
     else if (kind === 'next') s.page += 1;
     else if (kind === 'back') s.page -= 1;
-    else if (kind === 'done') finish(st, { unit: st.unit });
+    else if (kind === 'done') {
+      if (s.intro) { Object.assign(s, { intro: false, phase: 'question', block: 0 }); persist({ unit: st.unit }); } // the opening pages are read: on to Q1
+      else if (s.ret) readBack(st);
+      else finish(st, { unit: st.unit });
+    } else if (kind === 'type') s.drafts[st.question] = SAMPLE;
+    else if (kind === 'save') saveAnswer(st);
+    else if (kind === 'reveal') s.full = !s.full;
     else if (kind === 'mark') mark(st);
     else if (kind === 'probe') probe();
     else if (kind === 'send') send();
-    else if (kind === 'continue') { if (s.phase === 'lab') leaveLab(); else next(); }
+    else if (kind === 'continue') { if (s.phase === 'lab') leaveLab(); else if (s.phase === 'question') afterQuestion(st); else next(); }
     else { const moved = plug().act(ctx(), key); if (moved && moved !== 'same') s.probe = null; } // only a changed arrangement wipes the probe slip
     emit();
     return true;
@@ -228,6 +281,10 @@ export function createGame({ chapter, cases, labs = [] }) {
       // key points: Done counts the leaflet as read; the pager is one tap away and Back on its first page returns here
       if (s.view === 'points') return [{ id: 'full' }, { id: 'done' }, ...opens, idle];
       return [...(s.page > 0 ? [{ id: 'back' }] : []), { id: 'points' }, ...(s.page < s.pages - 1 ? [{ id: 'next' }] : [{ id: 'done' }]), ...opens, idle];
+    }
+    if (s.phase === 'question') {
+      const q = stepOf(s.step).question;
+      return [{ id: 'type' }, ...(enough(draftOf(q)) ? [{ id: 'save' }] : []), ...(s.revealed ? [{ id: 'reveal' }, { id: 'continue' }] : []), ...(related[q] ?? []).map((u) => ({ id: `open:${u}` })), ...opens, idle];
     }
     if (s.phase === 'ruling') return [{ id: 'continue' }, idle];
     if (s.phase !== 'bench') return [...(s.phase === 'lab' ? [{ id: 'continue' }, { id: 'mark' }] : []), ...opens, idle];
@@ -261,6 +318,10 @@ export function createGame({ chapter, cases, labs = [] }) {
     setPages: (k, at = s.page) => { s.pages = Math.max(1, k); s.page = Math.min(at, s.pages - 1); },
     // reading.js calls this on every page turn with the first block on the page; saved as `at.block`
     atBlock: (i) => { s.block = i; persist(); },
+    // questions: the typed text per question id (no redraw, the textarea keeps focus); the UI hands over data/ch2/questions.json
+    setDraft: (text) => { const q = stepOf(s.step)?.question; if (q) s.drafts[q] = text; },
+    draftOf: (q) => draftOf(q),
+    setQuestions: (list) => { related = Object.fromEntries(list.map((x) => [x.id, x.related.map((r) => r.id).filter((u) => steps.some((y) => y.type === 'read' && y.unit === u))])); },
     snapshot: () => JSON.parse(JSON.stringify(s)),
     restore: (snap) => { s = JSON.parse(JSON.stringify(snap)); emit(); },
     withoutNotifications: (run) => { const was = quiet; quiet = true; try { return run(); } finally { quiet = was; } },

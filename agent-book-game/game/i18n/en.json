@@ -1100,5 +1100,15 @@
   "cmp.f.ratioPercent": "Ratio",
   "cmp.right": "{field}: right ({rule}).",
   "cmp.wrong": "{field}: you set {set}, the key is {key} ({rule}).",
-  "cmp.wrongUnset": "{field}: not set, the key is {key} ({rule})."
+  "cmp.wrongUnset": "{field}: not set, the key is {key} ({rule}).",
+  "question.slip": "Thought question {n}",
+  "question.no": "Question {n}",
+  "question.stars": "{n} of 3 stars",
+  "question.field": "Your answer",
+  "question.save": "Save",
+  "question.next": "Next",
+  "question.full": "Full",
+  "question.fullAria": "Show the book's full answer",
+  "question.related": "Read again",
+  "question.open": "Question {step}"
 }

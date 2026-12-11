@@ -8,15 +8,18 @@ import { nextRequired, chapterComplete } from '../seq/sequence.js';
 import { readSave } from '../save.js';
 import { indexView, starRun, familyName, pointsOf, maxPoints, sealsOfRoom } from './index-view.js';
 import { openingFor, roomOpening } from './room-open.js';
+import { questionSheet, loadQuestions } from './question.js';
 
 // Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
 const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
 // The book's footnotes, parsed once; a missing file leaves the notes out.
 const notes = await fetch('data/ch2/book/footnotes.json').then((r) => r.json()).catch(() => ({}));
 const LETTER = { read: 'r', challenge: 'b', lab: 'l', question: 'r' };
+const questions = await loadQuestions(); // the thought questions (Spec 6a); the machine takes their related units from it
 
 export function mount(root, game) {
   const { chapter } = game;
+  game.setQuestions(questions);
   const steps = chapter.steps;
   const units = new Map(); // rendered units, loaded when a leaflet opens
   let sheetOpen = true;
@@ -51,7 +54,7 @@ export function mount(root, game) {
     if (s.family) plugins[s.family].after?.(root, game);
     if (indexUi) { indexUi.reveal(); indexUi.focus(); return; }
     if (openUi) { openUi.focus(); return; }
-    (root.querySelector('.sheet .pt') ?? root.querySelector('.sheet .tab.next'))?.focus({ preventScroll: true });
+    (root.querySelector('.sheet .pt') ?? root.querySelector('.sheet [data-focus]') ?? root.querySelector('.sheet .tab.next'))?.focus({ preventScroll: true });
     root.querySelector('.rail .here')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
 
@@ -158,7 +161,7 @@ export function mount(root, game) {
     let desk;
     if (s.phase === 'bench' || s.phase === 'ruling') desk = plug.desk(game);
     else if (s.phase === 'lab' || s.phase === 'soon') desk = h('section.desk', null, card(s));
-    else desk = h('section.desk', null, h('div.capsule.empty'), !sheetOpen ? h('button.openleaf', { type: 'button', onclick: () => { sheetOpen = true; render(); } }, t('read.open', { step: st.step })) : null);
+    else desk = h('section.desk', null, h('div.capsule.empty'), !sheetOpen ? h('button.openleaf', { type: 'button', onclick: () => { sheetOpen = true; render(); } }, t(s.phase === 'question' ? 'question.open' : 'read.open', { step: st.step })) : null);
     const room = h('div.room', null,
       bar(s, st, roomName),
       hatch(s), desk, rail(s));
@@ -184,10 +187,13 @@ export function mount(root, game) {
         if (k >= 0) reader.el.querySelector(':scope > header')?.after(h('p.before', null, t('read.before', { n: k + 1, total: first.length })));
         overlay = reader.el;
       }
+    } else if (s.phase === 'question' && sheetOpen) {
+      const q = questions.find((x) => x.id === st.question);
+      if (q) overlay = questionSheet(game, q, { room: roomName, points: chapter.keyPoints.answers?.[q.id]?.points, onClose: () => { sheetOpen = false; render(); } });
     } else if (s.phase === 'ruling') overlay = rulingSheet(s);
     if (overlay) {
-      // Under a leaflet or ruling sheet only the top bar stays live, so the index button works; the opening and the index freeze everything.
-      const bar = overlay === reader?.el || overlay.classList.contains('ruling');
+      // Under a leaflet, question or ruling sheet only the top bar stays live, so the index button works; the opening and the index freeze everything.
+      const bar = overlay === reader?.el || overlay.classList.contains('ruling') || overlay.classList.contains('qsheet');
       for (const el of room.children) if (!(bar && el.classList.contains('bar'))) el.inert = true;
       main.classList.toggle('livebar', bar);
       main.append(h('div.dim'), overlay);
@@ -285,7 +291,7 @@ export function mount(root, game) {
       if (openUi) openUi.go();
       else if (indexOpen) showIndex(false);
       else if (s.held) game.act('cancel');
-      else if (s.phase === 'read' && sheetOpen) { sheetOpen = false; render(); }
+      else if ((s.phase === 'read' || s.phase === 'question') && sheetOpen) { sheetOpen = false; render(); }
     } else if (s.phase === 'read' && sheetOpen && s.view === 'full' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.live) { e.preventDefault(); game.act(e.target.dataset.gaAction); }
   });
@@ -330,7 +336,7 @@ export function mount(root, game) {
     if (game.state.held) game.act('cancel');
     if (game.act(acts[0])) game.act(acts[1]);
   });
-  addEventListener('resize', () => game.state.phase !== 'title' && render());
+  addEventListener('resize', () => game.state.phase !== 'title' && document.activeElement?.tagName !== 'TEXTAREA' && render()); // a phone keyboard resizes the window: keep the typing
 
   game.subscribe(render);
   render();
