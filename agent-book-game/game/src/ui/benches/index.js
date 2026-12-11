@@ -23,6 +23,7 @@ import cacheShare from './cache-share.js';
 import layout from './layout.js';
 import injection from './injection.js';
 import prefixCache from './prefix-cache.js';
+import delegate from './delegate.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
@@ -35,4 +36,5 @@ export const plugins = {
   layout,
   injection,
   'prefix-cache': prefixCache,
+  delegate,
 };

@@ -2787,6 +2787,52 @@
      ]
     }
    ]
+  },
+  "K47": {
+   "points": [
+    {
+     "text": "Tasks with clear deliverable boundaries that produce a lot of intermediate material are better isolated in a sub-agent.",
+     "lines": [
+      1097,
+      1097
+     ]
+    },
+    {
+     "text": "A broad search reads much material useful only during exploration; isolating it reduces its interference with the main task.",
+     "lines": [
+      1097,
+      1097
+     ]
+    },
+    {
+     "text": "The sub-agent returns conclusions, evidence locations, and unresolved questions; the main Agent keeps only what later decisions need.",
+     "lines": [
+      1097,
+      1097
+     ]
+    },
+    {
+     "text": "For finding the payment-callback function, the reply gives the function name, module, call sites, and the basis for the conclusion.",
+     "lines": [
+      1099,
+      1099
+     ]
+    },
+    {
+     "text": "The task description states the goal, search scope, constraints, return format, and how to handle ambiguities.",
+     "lines": [
+      1101,
+      1101
+     ]
+    },
+    {
+     "text": "Appending the delegation request and its result to the history leaves the main Agent's existing prefix reusable.",
+     "lines": [
+      1101,
+      1101
+     ]
+    }
+   ]
   }
  }
 }
