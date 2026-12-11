@@ -1,0 +1,80 @@
+/* Run-loop bench (S009): the roll, the test lane, three brass dials, the flag lamp. Tokens only; classes start with rl-. Loaded after book.css. */
+.capsule.rl { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 16px; padding: 10px 12px; overflow: auto; overscroll-behavior: contain; }
+.rl-lanes { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rl-lane { display: grid; grid-template-columns: 144px minmax(0, 1fr); grid-template-rows: auto auto; gap: 6px 10px; min-width: 0; }
+.rl-lane > .rl-note { grid-column: 1 / -1; }
+.rl-side { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rl-cap { font: 800 var(--fs-base)/1.1 var(--font-head); color: var(--fg); }
+.rl-count { font-size: var(--fs-xs); font-weight: 700; color: var(--fg-soft); }
+
+/* the trays that hold the slips: the real roll is solid, the test lane is a dashed copy */
+.rl-strip { list-style: none; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 6px 10px 8px 6px; min-height: 0; scrollbar-width: thin; border: var(--bw) solid var(--fg); border-radius: var(--r-md); background: var(--violet-tint); }
+.rl-lane.copy .rl-strip { border-style: dashed; background: var(--pink-tint); }
+.rl-strip > li { display: flex; flex: none; }
+.rl-slip { width: 132px; display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 4px 6px 5px 6px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-left: 8px solid var(--c); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: inherit; }
+.rl-slip.shut { background: var(--muted); border-style: dashed; box-shadow: none; }
+.rl-slip.end { box-shadow: 0 0 0 3px var(--violet-deep), var(--shadow-sm); }
+.rl-slip.live { cursor: pointer; outline: var(--bw) dashed var(--fg); outline-offset: 2px; }
+.rl-slip.live:focus-visible { outline: 3px solid var(--violet-deep); }
+.rl-slip.live:hover { background: var(--amber-tint); }
+.rl-head { display: flex; align-items: center; justify-content: space-between; min-height: 22px; }
+.rl-n { min-width: 22px; height: 22px; display: grid; place-items: center; padding: 0 5px; border-radius: var(--r-full); background: var(--c); color: var(--on); font: 800 var(--fs-xs)/1 var(--font-head); }
+.rl-mark { font-size: var(--fs-xs); font-weight: 800; background: var(--pink); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 0 8px; line-height: 1.3; }
+.rl-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+.rl-tag { font-size: var(--fs-xs); font-weight: 700; line-height: 1.15; padding: 1px 7px; background: var(--amber-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-full); }
+.rl-tag.fin { background: var(--mint); }
+
+/* lane tools: scissors, stamp, tag up, tag down, probe */
+.rl-tools { display: grid; grid-template-columns: repeat(3, var(--tap)); gap: 4px; }
+.rl-tool { width: var(--tap); height: var(--tap); display: grid; place-items: center; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); }
+.rl-tool svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rl-tool[aria-pressed="true"] { background: var(--amber); }
+.rl-tool:hover { background: var(--amber-tint); }
+.rl-tool[aria-pressed="true"]:hover { background: var(--amber); }
+.rl-go { grid-column: span 2; min-height: var(--tap); padding: 0 12px; background: var(--violet-deep); color: var(--on-accent); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 700 var(--fs-sm)/1 var(--font-body); }
+.rl-go:disabled { background: var(--muted); color: var(--fg-soft); border-style: dashed; box-shadow: none; cursor: default; }
+.rl-note { background: var(--white); border: var(--bw) solid var(--fg); border-left: 8px solid var(--amber); border-radius: var(--r-sm); padding: 3px 10px; font-size: var(--fs-sm); line-height: 1.3; }
+.rl-note.refused { border-left-color: var(--pink); }
+
+/* dials and the flag lamp */
+.rl-dials { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rl-dial { background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 2px 8px 5px; }
+.rl-dlabel { display: block; font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
+.rl-dialrow { display: flex; align-items: center; gap: 4px; }
+.rl-step { width: var(--tap); height: var(--tap); flex: none; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-sm)/1 var(--font-head); }
+.rl-step:hover { background: var(--amber-tint); }
+.rl-read { flex: 1; min-width: 56px; height: var(--tap); display: grid; place-items: center; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 800 var(--fs-lg)/1 var(--font-mono); color: var(--fg); }
+.rl-flag { display: flex; align-items: center; gap: 10px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 8px; }
+.rl-flag .rl-dlabel { flex: 1; }
+.rl-lamp { width: var(--tap); height: var(--tap); flex: none; display: grid; place-items: center; border-radius: 50%; border: var(--bw) dashed var(--fg); background: var(--muted); }
+.rl-lamp[aria-pressed="true"] { border-style: solid; box-shadow: var(--shadow-sm); }
+.rl-lamp.answered[aria-pressed="true"] { background: var(--mint); }
+.rl-lamp.round_limit[aria-pressed="true"] { background: var(--amber); }
+.rl-lamp:hover { background: var(--amber-tint); }
+.rl-glyph { display: block; }
+.rl-lamp.answered .rl-glyph { width: 11px; height: 20px; margin-top: -4px; border: solid var(--fg); border-width: 0 4px 4px 0; transform: rotate(45deg); }
+.rl-lamp.round_limit .rl-glyph { width: 18px; height: 18px; border-radius: 3px; background: var(--fg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rl-step, .rl-tool, .rl-go, .rl-lamp, .rl-slip.live { transition: transform var(--dur) var(--ease-bounce), box-shadow var(--dur) var(--ease-bounce), background-color var(--dur) ease; }
+  .rl-step:hover, .rl-tool:hover, .rl-go:enabled:hover, .rl-lamp:hover { transform: translate(-1px, -1px); }
+  .rl-step:active, .rl-tool:active, .rl-go:active, .rl-lamp:active { transform: translate(2px, 2px); box-shadow: none; }
+}
+
+/* phone 390 x 844: one column, the capsule scrolls; roll, dials, then the test lane */
+@media (max-width: 600px) {
+  .capsule.rl { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+  .rl-lanes { display: contents; }
+  .rl-lane.roll { order: 1; }
+  .rl-dials { order: 2; }
+  .rl-lane.copy { order: 3; }
+  .rl-lane { grid-template-columns: minmax(0, 1fr); flex: none; }
+  .rl-side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .rl-lane.copy .rl-side { flex-direction: column; align-items: flex-start; }
+  .rl-tools { grid-template-columns: repeat(5, auto); }
+  .rl-go { grid-column: auto; min-width: 88px; }
+  .rl-slip { width: 124px; }
+  .rl-dial { padding-right: 6px; }
+  .rl-hint { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+  .rl-hint .putdown { margin: 0; }
+}
