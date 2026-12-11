@@ -22,6 +22,7 @@ import petShop from './pet-shop.js';
 import cacheShare from './cache-share.js';
 import layout from './layout.js';
 import injection from './injection.js';
+import prefixCache from './prefix-cache.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
@@ -33,4 +34,5 @@ export const plugins = {
   'pet-shop': petShop,
   layout,
   injection,
+  'prefix-cache': prefixCache,
 };
