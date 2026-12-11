@@ -1,0 +1,85 @@
+{
+ "source": "chapter2/README.en.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+ "labs": [
+  {
+   "id": "2-1",
+   "title": "Local LLM service deployment and tool calling",
+   "unit": "how-context-is-composed-at-the-api-level",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter2/local_llm_serving",
+   "optional": true,
+   "runsOutsideTheGame": true
+  },
+  {
+   "id": "2-2",
+   "title": "Attention mechanism visualization",
+   "unit": "kv-cache-friendly-context-design",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter2/attention_visualization",
+   "optional": true,
+   "runsOutsideTheGame": true
+  },
+  {
+   "id": "2-3",
+   "title": "Comparing context management approaches",
+   "unit": "principles-and-constraints-of-kv-cache",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter2/kv-cache",
+   "optional": true,
+   "runsOutsideTheGame": true
+  },
+  {
+   "id": "2-4",
+   "title": "Ablation study in prompt engineering",
+   "unit": "designing-tool-definitions",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter2/prompt-engineering",
+   "optional": true,
+   "runsOutsideTheGame": true
+  },
+  {
+   "id": "2-5",
+   "title": "Prompt injection attack and defense",
+   "unit": "prompt-injection-the-core-threat-to-context-security",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter2/prompt-injection",
+   "optional": true,
+   "runsOutsideTheGame": true
+  },
+  {
+   "id": "2-6",
+   "title": "Generate a presentation from a paper using Agent Skills",
+   "unit": "relationship-between-skills-and-tools",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter2/agent-skills-ppt",
+   "optional": true,
+   "runsOutsideTheGame": true
+  },
+  {
+   "id": "2-7",
+   "title": "Create a writing Skill from your own writing (text exercise, no code)",
+   "unit": "relationship-between-skills-and-tools",
+   "url": null,
+   "optional": true,
+   "runsOutsideTheGame": true
+  },
+  {
+   "id": "2-8",
+   "title": "Status bar effect seen through attention maps",
+   "unit": "from-raw-records-to-explicit-state",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter2/attention_visualization",
+   "optional": true,
+   "runsOutsideTheGame": true
+  },
+  {
+   "id": "2-9",
+   "title": "Several useful status bar techniques",
+   "unit": "two-implementations-of-status-updates-and-their-cache-costs",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter2/system-hint",
+   "optional": true,
+   "runsOutsideTheGame": true
+  },
+  {
+   "id": "2-10",
+   "title": "Comparison of context compression strategies",
+   "unit": "trade-offs-between-compression-and-the-kv-cache",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter2/context-compression",
+   "optional": true,
+   "runsOutsideTheGame": true
+  }
+ ]
+}

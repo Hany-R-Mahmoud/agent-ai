@@ -1,8 +1,9 @@
-// Stills of four screens at two sizes. Usage: node tools/stills.mjs <out-folder> [port]
-// Serves agent-book-game/ on 127.0.0.1:<port> (default 5412), opens game/index.html?hook=1, writes
-// style-<title|reading|bench|ruling>-<w>x<h>-en.png (device scale 1, locale en), stops its server, prints one line per file.
-// Layout checks go to stderr as "note:" lines. With --extra it also writes style-reading-full, style-ruling-row and
-// style-ruling-book (the pager, an opened further rule, the book lines); the evidence folder never gets those.
+// Stills of six screens at two sizes. Usage: node tools/stills.mjs <out-folder> [port]
+// Serves agent-book-game/ on 127.0.0.1:<port> (default 5412), opens game/index.html?hook=1, jumps with window.__abg.jump(step), writes
+// style-<title|reading|reading-s002|bench|ruling|lab>-<w>x<h>-en.png (device scale 1, locale en): title, S001 key points, S002 leaflet,
+// S007 bench, S007 ruling, S011 lab card. Stops its server, prints one line per file.
+// Layout checks go to stderr as "note:" lines. With --extra it also writes style-reading-full, style-probe, style-ruling-row,
+// style-ruling-book and style-soon (the pager, a probe slip, an opened further rule, the book lines, the S009 card); the evidence folder never gets those.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -79,12 +80,19 @@ try {
       return n.length;
     })}`);
 
+    await jump('S002'); // a leaflet in the second room step, opened by the step machine
+    await save('reading-s002');
+
     await jump('S007');
     try {
       await page.locator('button.ribbon').first().click({ timeout: 3000 });
       await page.locator('button.hook[data-ga-action]').first().click({ timeout: 3000 });
     } catch (e) { note(`${w}x${h} bench: ribbon not connected (${e.message.split('\n')[0]})`); await jump('S007'); }
     await save('bench');
+    if (extra) {
+      await page.locator('button.probe').click({ timeout: 3000 });
+      await save('probe');
+    }
 
     await jump('S007');
     // a wrong send: put the first ribbon on the last hook (the ids cross)
@@ -119,6 +127,13 @@ try {
       await page.locator('.sheet.ruling .tab.back').click();
       await settle(page);
       await save('ruling-book');
+    }
+    await jump('S011'); // the lab card stub
+    await save('lab');
+    note(`${w}x${h} lab card: ${await page.locator('.stepcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+    if (extra) {
+      await jump('S009'); // no run-loop plugin yet: the soon card
+      await save('soon');
     }
     await ctx.close();
   }

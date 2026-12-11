@@ -76,6 +76,8 @@ export function buildChapter(bf, outDir) {
     'rules.json': pretty(Object.fromEntries(knowledge.map(({ id, statement, section }) => [id, { id, statement, section, ...(lineRanges(section).length && { lines: lineRanges(section) }) }]))),
     'rooms.json': pretty(rooms),
     'first-pass.json': pretty(firstPass),
+    // lab cards (title, link at the pinned commit); the game reads it for the lab stub
+    'labs.json': pretty(readJson(join(bf, 'data/labs.json'))),
     ...Object.fromEntries(Object.entries(families).map(([f, j]) => [`cases/${f}.json`, `${JSON.stringify({ family: j.family, replay: j.replay, cases: j.cases })}\n`])),
     // The pet-shop cases name this file as `cagesFile`; shipped unchanged beside them.
     'cases/petshop-cages.json': `${JSON.stringify(readJson(join(bf, 'data/cases/petshop-cages.json')))}\n`,

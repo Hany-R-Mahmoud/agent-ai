@@ -1,0 +1,17 @@
+// Bench plugin registry: one line per family. The step machine (src/game.js) runs every bench; a family only supplies what is its own.
+// `plugins[family]` is `{ init, legal, act, tags, engineBuild, desk, maxProbes, rulingAnswer?, effects?, after? }`, `ctx` = { case, build, held, fam }:
+//   init(c) -> build                  fresh build for a case (kept in state, JSON only)
+//   legal(ctx) -> [{id}]              the family's own moves; the machine adds `probe`, `send` (commit), `idle` and the rail's `open:<step>`
+//   act(ctx, id) -> bool              applies one family move to ctx.build / ctx.held; false when id is not the family's
+//   tags(ctx, id) -> ['K4:follow']    K-rule tags of an action as it would play now ('send' included)
+//   engineBuild(ctx) -> engine build  the object engine check / consequence / refusal / applyBuild take
+//   desk(game) -> DOM                 the bench view (reads game.state: case, build, held, probe; controls carry data-ga-action)
+//   maxProbes                         probes per case (prediction 1, route 1, build 3); the machine refuses one that would burn the last lamp
+//   rulingAnswer(r)?                  answer passed to engine ruling (default check().answer)
+//   effects(ctx, consequence, left)?  plain lines for the ruling and the probe slip
+//   after(root, game)?                runs after each render (messages draws its ribbons)
+// Engine side (engine/families/<f>.js): check, consequence, ruling, generate, and `refusal(c, build)` when a probe can be refused (no lamp burnt).
+// The run-loop plugin (S009) and the 14 later families add one import and one line below.
+import messages from './messages.js';
+
+export const plugins = { messages };
