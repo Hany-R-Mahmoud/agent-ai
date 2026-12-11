@@ -119,6 +119,39 @@ try {
     };
     if (process.argv.includes('--only=share')) { await shareStills(); await ctx.close(); continue; }
 
+    // S020, the prefix-cache bench: the scissors placed, a block added on the test lane and probed, a wrong commit, then a review draw (odd seed = counter-case).
+    // `--only=prefix` runs just these.
+    const prefixStills = async () => {
+      await open();
+      await jump('S020');
+      const tapP = async (key) => page.locator(`[data-pc="${key}"]`).click({ timeout: 3000 });
+      await tapP('cut-2');
+      await save('prefix-bench');
+      note(`${w}x${h} prefix bench: ${await page.evaluate(() => {
+        const cap = document.querySelector('.capsule.pc');
+        const hint = document.querySelector('.hint').getBoundingClientRect();
+        const hall = document.querySelector('.hallmap')?.getBoundingClientRect();
+        const small = [...document.querySelectorAll('.capsule.pc *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length;
+        return `capsule ${cap.scrollHeight}/${cap.clientHeight} high, hint bottom ${Math.round(hint.bottom)} vs hallmap top ${hall ? Math.round(hall.top) : 'n/a'}, ${small} text nodes under 14px`;
+      })}`);
+      await tapP('tool-add');
+      await tapP('slot-0');
+      await tapP('put');
+      await tapP('probe');
+      await save('prefix-probe');
+      note(`${w}x${h} prefix probe note: ${await page.locator('.pc-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('prefix-ruling');
+      note(`${w}x${h} prefix ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      await open(); // a review draw (the first replay seed is odd): the counter-case, a change at the front or none at all
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S020');
+      await save('prefix-review');
+      note(`${w}x${h} prefix review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return `${c.id} ${c.previous.length}/${c.next.length} blocks`; })}`);
+    };
+    if (process.argv.includes('--only=prefix')) { await prefixStills(); await ctx.close(); continue; }
+
     await open();
     await save('title');
 
@@ -338,6 +371,7 @@ try {
     }
 
     await shareStills();
+    await prefixStills();
     await open(); // S065, the pet-shop bench: cage 37 first-pass case, the shelf magnifier on a phone, the runner sent to the wall and probed, a wrong commit, then a review draw
     await jump('S065');
     await save('pet-bench');

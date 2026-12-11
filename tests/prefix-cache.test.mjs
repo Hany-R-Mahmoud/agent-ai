@@ -104,9 +104,20 @@ test('what-if on a strip: the real strip is refused, a changed copy shows its ow
   const copy = c.next.map((b, i) => (i === 0 ? { ...b, version: 2 } : b)); // edit the first block of the new strip
   assert.equal(refusal(c, { copy }), null);
   assert.deepEqual(consequence(c, { copy }), { firstChangeAtToken: 0, reusedTokens: 0, recomputedTokens: 6560, newRequestTokens: 6560, matchedBlocks: 0 });
-  const late = c.next.map((b, i) => (i === 4 ? { ...b, version: 2 } : b)); // edit the last block: seam stays at the old end
-  assert.equal(consequence(c, { copy: late }).firstChangeAtToken, 6500);
-  assert.equal(consequence(c, { copy: late }).matchedBlocks, 3);
+  const mid = c.next.map((b, i) => (i === 2 ? { ...b, version: 2 } : b)); // edit the third block: the seam moves to 3,500
+  assert.equal(consequence(c, { copy: mid }).firstChangeAtToken, 3500);
+  assert.equal(consequence(c, { copy: mid }).matchedBlocks, 2);
+});
+
+test('what-if refusal: a copy that reads the real strip\'s four numbers is refused, so the lane never shows the real answer', () => {
+  const c = byId('cache-time-appended'); // real seam 6,500: the old strip survives whole, a time block and the user block are new
+  const late = c.next.map((b, i) => (i === 4 ? { ...b, version: 2 } : b)); // edit after the first change: same four numbers as the real strip
+  assert.deepEqual(solve({ ...c, next: late }), solve(c));
+  assert.equal(refusal(c, { copy: late }), 'same');
+  assert.deepEqual(consequence(c, { copy: late }), { refused: 'same' });
+  const swapped = [c.next[3], c.next[4], ...c.next.slice(0, 3)]; // blocks moved to the front: different numbers
+  assert.equal(refusal(c, { copy: swapped }), null);
+  assert.notDeepEqual(consequence(c, { copy: swapped }).reusedTokens, solve(c).reusedTokens);
 });
 
 test('what-if on kv-work: a count within two of the real one is refused', () => {

@@ -66,11 +66,13 @@ export function applyBuild(c, build = {}) {
 }
 
 // Why the what-if is refused (no lamp burns), or null: not a copy, the real state, or (kv-work) fewer than three positions away.
+// Strip: a copy whose four numbers equal the real strip's is refused too (the real strip itself, or a change after the first one),
+// because the lane never shows the real state's answer (concept line 13).
 export function refusal(c, build = {}) {
   const copy = applyBuild(c, build);
   if (!copy) return 'invalid';
   if (isKv(c)) return copy.positions === c.positions ? 'same' : Math.abs(copy.positions - c.positions) < NEAR ? 'near' : null;
-  return JSON.stringify(copy.next.map(sig)) === JSON.stringify(c.next.map(sig)) ? 'same' : null;
+  return JSON.stringify(solve(copy)) === JSON.stringify(solve(c)) ? 'same' : null;
 }
 
 // What the world does with the what-if copy: the seam and the counts of the copy (never the real state's). Without a copy, a strip build
