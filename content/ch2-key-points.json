@@ -103,6 +103,222 @@
         { "text": "When the history grows too long, the Harness compresses older messages first and then assembles the request.", "lines": [413, 413] },
         { "text": "Compression keeps needed information such as decisions, constraints, failures, and citations, and preserves links between call requests and tool results.", "lines": [432, 432] }
       ]
+    },
+    {
+      "id": "kv-cache-friendly-context-design",
+      "step": "S012",
+      "lines": [452, 505],
+      "points": [
+        { "text": "The KV Cache stores each layer's computed keys and values; the Prompt Cache reuses eligible prefix caches across requests.", "lines": [454, 454] },
+        { "text": "With prefix reuse, a timestamp at the prompt's start forces recomputation; appending the time as a message keeps the prefix.", "lines": [456, 458] },
+        { "text": "Keep the reusable prefix stable, append runtime changes toward the end, and organize messages by the model's protocol.", "lines": [460, 464] },
+        { "text": "If existing input is modified, states from the first changed position onward are recomputed; the earlier prefix is reusable.", "lines": [466, 466] },
+        { "text": "Experiment 2-2 uses Figures 2-6 and 2-7 to show attention: Query, Key, Value, and heatmaps from Qwen3-0.6B.", "lines": [470, 494] },
+        { "text": "Lost in the Middle found mid-context information harder to use, suggesting persistent rules first and current progress last.", "lines": [501, 501] }
+      ]
+    },
+    {
+      "id": "from-api-messages-to-model-tokens-chat-template",
+      "step": "S015",
+      "lines": [507, 544],
+      "points": [
+        { "text": "The Chat Template turns messages into tokens; Figure 2-8 shows the assistant marker it adds to start the next reply.", "lines": [509, 511] },
+        { "text": "Each model family has its own chat template; self-hosted servers must be configured with a template matching the model.", "lines": [513, 513] },
+        { "text": "Figure 2-9: in the Qwen3 template, a tool result carries extra tool_response tags that a user message lacks.", "lines": [515, 519] },
+        { "text": "Under the tool role a result reads as tool feedback; as a user message it may alter retained reasoning.", "lines": [519, 521] },
+        { "text": "For long-horizon Agents, past thinking increasingly becomes task state; the model's protocol sets how it is passed back.", "lines": [523, 525] },
+        { "text": "Different templates, tool orders, or serialization can give different token prefixes, so cache reuse needs consistent configuration and prefix.", "lines": [534, 534] }
+      ]
+    },
+    {
+      "id": "principles-and-constraints-of-kv-cache",
+      "step": "S017",
+      "lines": [546, 580],
+      "points": [
+        { "text": "Prefill processes the input; decode generates tokens one at a time, while the KV Cache stores existing K and V.", "lines": [548, 548] },
+        { "text": "A cross-request cache holding an identical prefix lets prefill resume from the first uncached position; Figure 2-10 shows this.", "lines": [550, 552] },
+        { "text": "Each step computes only the new token, appending its K and V, yet still reads all visible K and V.", "lines": [554, 558] },
+        { "text": "When the k-th token changes, earlier positions stay reusable and later ones are rebuilt; earlier updates usually mean more recomputation.", "lines": [560, 562] },
+        { "text": "Experiment 2-3 compares a stable append-only baseline with five context modifications, observing cache statistics and the task process.", "lines": [564, 566] },
+        { "text": "The sliding window had the highest cache share, 67.9%, but the model never delivered the requested summary.", "lines": [574, 574] }
+      ]
+    },
+    {
+      "id": "kv-cache-and-prompt-cache-two-levels-of-caching",
+      "step": "S022",
+      "lines": [582, 590],
+      "points": [
+        { "text": "When generating a reply's second token, the model reads existing key-value states; this is the KV Cache.", "lines": [584, 584] },
+        { "text": "On a follow-up, the service must first find a stored identical prefix to skip that input: the Prompt Cache.", "lines": [584, 584] },
+        { "text": "API caching is subject to minimum prefix length, block size, time to live, model configuration, and tenant isolation scope.", "lines": [586, 586] },
+        { "text": "A reusable prefix must be found within the same cache scope; the Claude API isolates caches by organization and workspace.", "lines": [586, 586] },
+        { "text": "Cache writes and reads are billed separately; for some Claude models a read costs one tenth of normal input.", "lines": [588, 588] },
+        { "text": "Within its time to live, a prefix pays the write fee once; later hits are billed at the read price.", "lines": [588, 588] }
+      ]
+    },
+    {
+      "id": "caching-as-an-architectural-constraint",
+      "step": "S024",
+      "lines": [592, 610],
+      "points": [
+        { "text": "Caching is an architectural constraint: plan cache boundaries from the start, or later changes often ripple into state management.", "lines": [594, 594] },
+        { "text": "Order the prefix by stability: shared instructions and tool definitions first, then user profiles, session state, and new observations.", "lines": [596, 596] },
+        { "text": "A sub-agent that inherits the parent's task background can reuse the shared prefix and append its own subtask.", "lines": [598, 598] },
+        { "text": "Save the summary or preview actually sent to the model; replay it on resume, since regenerating can change the prefix.", "lines": [600, 600] },
+        { "text": "For Claude models with prefix binding, changing the system, tools, or earlier messages invalidates that thinking block and later ones.", "lines": [602, 602] },
+        { "text": "A failed prefix check may return a 400 error or discard invalidated blocks; keep instructions and tools stable, append state.", "lines": [604, 606] }
+      ]
+    },
+    {
+      "id": "research-extension-editable-and-composable-kv-cache",
+      "step": "S027",
+      "lines": [612, 626],
+      "points": [
+        { "text": "A field's influence enters later positions' representations, so replacing only its own K and V may leave old conclusions downstream.", "lines": [614, 614] },
+        { "text": "In tested decisions, a field's own KV contributed below 1%; the main influence sat in downstream representations.", "lines": [616, 616] },
+        { "text": "In 8B tests, a field edit with explicit chain of thought recovered decisions at about 1% of full recomputation cost.", "lines": [618, 618] },
+        { "text": "Composition plugs precomputed skill caches into a new context; RoPE models need cache positions adjusted before concatenation.", "lines": [620, 620] },
+        { "text": "Across twelve models, output logits from concatenation and full recomputation had cosine similarity of 0.90 to 0.999.", "lines": [620, 620] },
+        { "text": "In the paper's online vLLM benchmark, combining corrective appends with prefix caching kept about a 98.5% prefix cache hit rate.", "lines": [622, 622] }
+      ]
+    },
+    {
+      "id": "from-cache-mechanics-to-designing-context-content",
+      "step": "S028",
+      "lines": [628, 634],
+      "points": [
+        { "text": "With cache reuse understood, the next step is deciding what goes into each round's input and how it is updated.", "lines": [630, 630] },
+        { "text": "Prompt engineering and Agent Skills: design the system instruction and tool definitions, then load domain knowledge on demand.", "lines": [632, 632] },
+        { "text": "Defense against prompt injection focuses on where external content enters the context and the boundaries of its instructions.", "lines": [632, 632] },
+        { "text": "The Agent status bar gives the model task progress, environment observation summaries, and call counts, reducing rederiving from long history.", "lines": [633, 633] },
+        { "text": "Like a phone's time, battery, and network status, it keeps the current runtime situation visible.", "lines": [633, 633] },
+        { "text": "Context compression keeps what later decisions need as history grows; it decides when to compress and how to organize summaries.", "lines": [634, 634] }
+      ]
+    },
+    {
+      "id": "prompt-engineering-optimizing-the-system-prompt",
+      "step": "S029",
+      "lines": [636, 638],
+      "points": [
+        { "text": "Prompt engineering uses instructions, workflows, and examples to guide a model through a specific task.", "lines": [638, 638] },
+        { "text": "The system prompt, like an employee handbook, describes the Agent's identity, goals, behavioral rules, and workflow.", "lines": [638, 638] },
+        { "text": "In this chapter's API examples, the system prompt is provided through the system message.", "lines": [638, 638] }
+      ]
+    },
+    {
+      "id": "tone-and-style-how-to-address-the-user",
+      "step": "S030",
+      "lines": [640, 644],
+      "points": [
+        { "text": "Requirements about tone should be turned into concrete expression.", "lines": [642, 642] },
+        { "text": "For short Q&A, a prompt can require \"You MUST answer concisely with fewer than 4 lines\".", "lines": [642, 642] },
+        { "text": "When a task is blocked, \"keep your response to 1–2 sentences\" states the current situation and next step.", "lines": [642, 642] },
+        { "text": "All-caps emphasis such as \"NEVER do X\" can highlight critical requirements.", "lines": [644, 644] },
+        { "text": "More important is stating when a requirement applies and what action should be taken.", "lines": [644, 644] }
+      ]
+    },
+    {
+      "id": "structured-prompts-hierarchy-and-content-boundaries",
+      "step": "S031",
+      "lines": [646, 669],
+      "points": [
+        { "text": "Headings, lists, and tags help organize longer prompts.", "lines": [648, 648] },
+        { "text": "Markdown headings suit sections and steps; XML-style tags separate blocks of different purposes, for example wrapping working-directory information.", "lines": [648, 648] },
+        { "text": "Tag names should state their content's purpose directly, so the model can recognize how blocks relate to one another.", "lines": [648, 648] },
+        { "text": "The example prompt combines Markdown headings with file_operation and network_request tags, each wrapping its own rules.", "lines": [650, 667] },
+        { "text": "Markdown provides a readable hierarchy, and the tags delimit the scope of each set of rules.", "lines": [669, 669] },
+        { "text": "So \"retry at most 3 times\" applies only to network requests; editing a file follows the backup rule.", "lines": [669, 669] }
+      ]
+    },
+    {
+      "id": "organizing-rules-as-a-workflow",
+      "step": "S033",
+      "lines": [671, 698],
+      "points": [
+        { "text": "Prefer a workflow prompt for tasks with clear stages; a refund finds the order first, then applies refund policy.", "lines": [673, 673] },
+        { "text": "Rules scattered across a list of a hundred or more items make every step dig out the applicable entries again.", "lines": [673, 673] },
+        { "text": "Writing input conditions, order, and exception exits where they apply tells the model where it is and what is next.", "lines": [673, 673] },
+        { "text": "The example is a standard operating procedure (SOP) chaining check, classify, preprocess, execute, and verify steps.", "lines": [675, 696] },
+        { "text": "Each step gives a local goal; a missing file exits at checking, a configuration file is backed up at preprocessing.", "lines": [698, 698] },
+        { "text": "Execution progress is supplied to the model through the message history or state records.", "lines": [698, 698] }
+      ]
+    },
+    {
+      "id": "refining-business-rules-spelling-out-product-conventions",
+      "step": "S035",
+      "lines": [700, 718],
+      "points": [
+        { "text": "Product and operations define business conventions; the prompt says which fields to obtain, and tools carry out deterministic billing.", "lines": [702, 702] },
+        { "text": "The phone-calling Agent example designs three billing types: commission on savings, fixed fee per service, and prepayment for difficult tasks.", "lines": [704, 708] },
+        { "text": "A vague billing rule leaves classification ambiguous, so the prompt states that refunds and cancellations use fixed_fee.", "lines": [710, 712] },
+        { "text": "Thresholds such as above 60% refundable and below 30% declined must also cover the range between and the boundary values.", "lines": [714, 714] },
+        { "text": "Amount calculations must specify units, bases, and rounding order; an avoided price increase cannot automatically count as savings.", "lines": [716, 716] },
+        { "text": "The product owner should lead business rule design; engineers implement it in prompts, tool parameters, billing logic, and validation.", "lines": [718, 718] }
+      ]
+    },
+    {
+      "id": "few-shot-examples-showing-the-desired-behavior",
+      "step": "S037",
+      "lines": [720, 726],
+      "points": [
+        { "text": "When output is hard to state as rules, two or three high-quality examples are more direct than abstract instructions.", "lines": [722, 722] },
+        { "text": "Few-shot examples are input and desired-output pairs; the model recognizes the pattern in context and applies it to new requests.", "lines": [722, 722] },
+        { "text": "Examples can go in the system prompt, or as demonstration user/assistant messages loaded at the start of a session.", "lines": [724, 724] },
+        { "text": "The author prefers a curated fixed set of examples for repeated tasks; it keeps the prefix stable.", "lines": [724, 724] },
+        { "text": "Consider retrieving examples per task only when tasks vary widely; keep common instructions first and selected examples toward the end.", "lines": [724, 724] },
+        { "text": "Two billing examples: negotiating $80 down to $60 earns a commission; cancelling an $80-per-month service takes the fixed fee.", "lines": [726, 726] }
+      ]
+    },
+    {
+      "id": "designing-tool-definitions",
+      "step": "S038",
+      "lines": [728, 758],
+      "points": [
+        { "text": "Tool definitions are the Agent's operating manual, telling the model what a tool does, its inputs, returns, and preconditions.", "lines": [730, 730] },
+        { "text": "Definitions can give four kinds of guidance: usage boundaries, argument format, execution efficiency, and prerequisites.", "lines": [732, 732] },
+        { "text": "With only a few tools, send the complete definitions with each request, keeping their names, content, and order stable.", "lines": [734, 734] },
+        { "text": "As tools multiply, full definitions crowd the context; on-demand loading shows a catalog first and loads relevant schemas when needed.", "lines": [734, 734] },
+        { "text": "Appending new tool definitions at the end keeps the earlier prefix reusable; adding them at the start forces recomputation.", "lines": [738, 738] },
+        { "text": "Experiment 2-4 varies tone, rule organization, and tool descriptions on ten airline tasks; passes ranged from six to nine.", "lines": [744, 756] }
+      ]
+    },
+    {
+      "id": "prompt-injection-the-core-threat-to-context-security",
+      "step": "S041",
+      "lines": [760, 786],
+      "points": [
+        { "text": "Instructions and processed material enter the context together; prompt injection induces the model to act on low-trust content.", "lines": [762, 762] },
+        { "text": "The system must hold on to the user's task goal and treat a page's demands as content to analyze.", "lines": [762, 762] },
+        { "text": "Tool calls carry the deviation into the environment, so check content entry, context organization, call decision, and execution.", "lines": [764, 764] },
+        { "text": "Context organization preserves source and permission boundaries through source labeling, structured roles, and input checks.", "lines": [766, 770] },
+        { "text": "The execution layer enforces boundaries with permissions, a sandbox, and confirmation of high-risk operations, intercepting unauthorized calls before execution.", "lines": [774, 774] },
+        { "text": "Experiment 2-5 ran sixty Kimi K3 runs across three scenarios and four defense configurations; none reached the predefined attack goal.", "lines": [778, 786] }
+      ]
+    },
+    {
+      "id": "dynamic-prompts-and-agent-skills",
+      "step": "S044",
+      "lines": [788, 794],
+      "points": [
+        { "text": "Attaching all three manuals (refunds, code changes, documents) to every request fills the window with irrelevant material.", "lines": [790, 790] },
+        { "text": "Choosing which instructions are sent every time and which wait for a task leads to dynamic prompts and Skills.", "lines": [790, 790] },
+        { "text": "For a refund, the model reads the manual from a catalog, then decides whether to look up the fare table.", "lines": [792, 792] },
+        { "text": "Figure 2-11: the model picks PPTX from the catalog, reads the new-deck workflow, then consults the HTML conversion guide.", "lines": [792, 794] },
+        { "text": "For editing an existing deck, the model can follow a different path to the XML reference.", "lines": [792, 792] }
+      ]
+    },
+    {
+      "id": "skills-composable-units-of-domain-capability",
+      "step": "S045",
+      "lines": [796, 815],
+      "points": [
+        { "text": "Agent Skills package methods, references, scripts, and templates for a class of tasks; loading them on demand is Progressive Disclosure.", "lines": [798, 798] },
+        { "text": "Item details for one comparison stay in the current context; a workflow repeated across merchants can become a Skill.", "lines": [800, 800] },
+        { "text": "The first layer is metadata: SKILL.md frontmatter holds a name and description, which the runtime organizes into a catalog.", "lines": [802, 802] },
+        { "text": "A Skill's description should first state when it applies and when to skip it, then summarize what it can do.", "lines": [804, 804] },
+        { "text": "The second layer is the core workflow: a selected Skill's complete instructions are sent into the context.", "lines": [806, 806] },
+        { "text": "The third layer is detailed reference documents, which the Agent reads as the task requires, using bundled scripts and templates.", "lines": [810, 810] }
+      ]
     }
   ],
   "rules": [
