@@ -3,10 +3,13 @@
 // The machine owns lamps, probes, commits, the ruling, retry, the first-pass list, stars, `best`, the room's cold mark and the save.
 import { families } from './engine/index.js';
 import { plugins } from './ui/benches/index.js';
-import { readSave, writeSave, union, isSaved } from './save.js';
+import { readSave, writeSave, union, isSaved, onSaveChange, scratch, isScratch } from './save.js';
 import { nextRequired, isOpen, roomOf, roomLit } from './seq/sequence.js';
 
 export const LAMPS = 3;
+// the bench fields kept per step in `state.mem` while the session lives, so leaving a step and coming back refunds no lamp (a reload resets them)
+const BENCH = ['phase', 'family', 'caseIdx', 'nCases', 'caseStars', 'retries', 'stake', 'lamps', 'case', 'build', 'held', 'probe', 'probes', 'result', 'counter', 'sealed'];
+const clone = (x) => JSON.parse(JSON.stringify(x));
 
 // chapter: loadChapter() result; cases: {family: {cases}} for every family that has a plugin; labs: data/labs.json `labs`.
 export function createGame({ chapter, cases, labs = [] }) {
@@ -23,8 +26,8 @@ export function createGame({ chapter, cases, labs = [] }) {
     phase: 'title', step: null, seed, solo: false, finished: false, retries: 0,
     view: 'points', page: 0, pages: 2, block: 0, // a leaflet opens on its key points; 'full' is the pager; `block` = the block to resume at
     family: null, review: false, caseIdx: 0, nCases: 0, case: null, build: null, held: null, probe: null, probes: 0,
-    lamps: LAMPS, stake: 0, cold: null, caseStars: [], result: null, stars: 0, counter: false, sealed: false,
-    done: [], best: {}, labs: [], saved: true,
+    lamps: LAMPS, stake: 0, cold: null, caseStars: [], result: null, counter: false, sealed: false,
+    done: [], best: {}, labs: [], saved: true, mem: {},
   });
 
   const fam = () => families[s.family];
@@ -65,32 +68,54 @@ export function createGame({ chapter, cases, labs = [] }) {
   function open(id, { resume = 0 } = {}) {
     const st = stepOf(id);
     if (!st) return false;
+    if (s.step && s.step !== id && !s.review && (s.phase === 'bench' || s.phase === 'ruling')) s.mem[s.step] = clone(Object.fromEntries(BENCH.map((k) => [k, s[k]])));
     if (s.cold && s.cold !== st.room) s.cold = null; // the mark goes out at the next room's door
     Object.assign(s, { step: id, finished: false, view: resume > 0 ? 'full' : 'points', page: 0, block: resume, result: null, case: null, build: null, held: null, probe: null, family: null, review: s.done.includes(id) });
     if (st.type === 'read') s.phase = 'read';
     else if (st.type === 'lab') s.phase = 'lab';
     else if (st.type === 'challenge' && plugins[st.family] && cases[st.family]) {
-      s.family = st.family;
       const list = st.firstPass ?? [];
-      Object.assign(s, { caseIdx: 0, nCases: s.review ? 1 : list.length, caseStars: [], retries: 0, stake: !s.review && s.cold === st.room ? 1 : 0 });
-      s.lamps = LAMPS - s.stake; // a lit cold mark starts every case of a later bench in this room with one lamp burnt
-      const seed = s.review ? caseSeed((readSave().reviews[id] ?? 0) + 1) : 0;
-      startCase(s.review ? fam().generate(seed, 'review') : cases[st.family].cases.find((c) => c.id === list[0]), seed % 2 === 1);
+      const pool = cases[st.family].cases;
+      if (!s.review && s.mem[id]) Object.assign(s, clone(s.mem[id])); // back on a step left mid-bench: same case, same lamps
+      else if (s.review || (list.length && list.every((c) => pool.some((x) => x.id === c)))) {
+        s.family = st.family;
+        Object.assign(s, { caseIdx: 0, nCases: s.review ? 1 : list.length, caseStars: [], retries: 0, stake: !s.review && s.cold === st.room ? 1 : 0 });
+        s.lamps = LAMPS - s.stake; // a lit cold mark starts every case of a later bench in this room with one lamp burnt
+        const seed = s.review ? caseSeed((readSave().reviews[id] ?? 0) + 1) : 0;
+        startCase(s.review ? fam().generate(seed, 'review') : pool.find((c) => c.id === list[0]), seed % 2 === 1);
+      } else s.phase = 'soon'; // an empty or missing first-pass case: the step stops here instead of throwing
     } else s.phase = 'soon'; // no plugin for this family yet (and question steps): the run stops here
     persist();
     return true;
   }
 
-  // Done on a step: counts, saves, then walks on to the next required step (a `?step=` run stays and reports won).
+  // The lab card that follows a step in book order (S011 after S010), or null.
+  const labAfter = (id) => {
+    const x = steps[steps.findIndex((y) => y.step === id) + 1];
+    return x?.type === 'lab' ? x.step : null;
+  };
+
+  // Walks on: to `lab` when given, else to the next required step; none left ends the chapter.
+  function goOn(lab) {
+    const n = lab ?? nextRequired(steps, s.done);
+    if (n) open(n);
+    else Object.assign(s, { phase: 'soon', finished: true });
+  }
+
+  // Done on a step: counts, saves, then walks on to its lab card (first time only) or the next required step (a `?step=` run stays and reports won).
   function finish(st, { unit, review, seal } = {}) {
+    const first = !s.done.includes(st.step);
     s.done = union(s.done, [st.step]);
     persist({ unit, review, seal });
     if (s.solo) s.finished = true;
-    else {
-      const n = nextRequired(steps, s.done);
-      if (n) open(n);
-      else Object.assign(s, { phase: 'soon', finished: true });
-    }
+    else goOn(first ? labAfter(st.step) : null);
+    delete s.mem[st.step]; // after goOn: leaving the finished bench parks it first
+  }
+
+  // A lab is never required: Continue goes to the next lab in a row, else the next required step.
+  function leaveLab() {
+    if (s.solo) s.finished = true;
+    else goOn(labAfter(s.step));
   }
 
   function resume() {
@@ -104,7 +129,9 @@ export function createGame({ chapter, cases, labs = [] }) {
 
   function reset(seed = 1, step = null) {
     s = fresh(Number.isInteger(seed) && seed > 0 ? seed : 1);
-    if (step && stepOf(step)) {
+    const solo = Boolean(step && stepOf(step));
+    scratch(solo); // a `?step=` run starts on a blank save kept in memory, never localStorage
+    if (solo) {
       s.solo = true;
       open(step);
     }
@@ -128,7 +155,7 @@ export function createGame({ chapter, cases, labs = [] }) {
       s.lamps = Math.max(0, s.lamps - 1);
       if (!s.review) s.cold = st.room; // lights the room's cold mark for later benches, not for the next case of this bench
     }
-    s.result = { ok: r.ok, left: r.left ?? [], key: r.answer, consequence, ruling, stars, lamps: s.lamps, retry: s.retries > 0 && s.case.synthetic === true };
+    s.result = { ok: r.ok, left: r.left ?? [], consequence, ruling, stars };
     s.held = null;
     s.probe = null;
     s.phase = 'ruling';
@@ -145,8 +172,8 @@ export function createGame({ chapter, cases, labs = [] }) {
       startCase(cases[s.family].cases.find((c) => c.id === st.firstPass[s.caseIdx]));
     } else if (s.review) finish(st, { review: st.step, seal: s.sealed ? s.family : null }); // a replay: no new points, one more in `reviews`
     else {
-      s.stars = Math.min(...s.caseStars); // the step's stars = the lowest of its cases
-      s.best[s.family] = Math.max(s.best[s.family] ?? 0, s.stars);
+      const stars = Math.min(...s.caseStars); // the step's stars = the lowest of its cases
+      s.best[s.family] = Math.max(s.best[s.family] ?? 0, stars);
       finish(st);
     }
   }
@@ -185,8 +212,8 @@ export function createGame({ chapter, cases, labs = [] }) {
     else if (kind === 'mark') mark(st);
     else if (kind === 'probe') probe();
     else if (kind === 'send') send();
-    else if (kind === 'continue') next();
-    else if (plug().act(ctx(), key)) s.probe = null; // a move changes the arrangement: the probe slip is wiped
+    else if (kind === 'continue') { if (s.phase === 'lab') leaveLab(); else next(); }
+    else { const moved = plug().act(ctx(), key); if (moved && moved !== 'same') s.probe = null; } // only a changed arrangement wipes the probe slip
     emit();
     return true;
   }
@@ -194,7 +221,7 @@ export function createGame({ chapter, cases, labs = [] }) {
   function legal() {
     const idle = { id: 'idle', label: 'Wait', idle: true };
     if (s.phase === 'title') return [{ id: 'start' }, idle];
-    if (s.finished) return [idle];
+    if (s.finished && s.solo) return [idle]; // a `?step=` run ends here; at the chapter's end the steps stay open
     const r = room();
     const opens = steps.filter((x) => x.room === r && x.step !== s.step && openable(x.step)).map((x) => ({ id: `open:${x.step}` }));
     if (s.phase === 'read') {
@@ -203,7 +230,7 @@ export function createGame({ chapter, cases, labs = [] }) {
       return [...(s.page > 0 ? [{ id: 'back' }] : []), { id: 'points' }, ...(s.page < s.pages - 1 ? [{ id: 'next' }] : [{ id: 'done' }]), ...opens, idle];
     }
     if (s.phase === 'ruling') return [{ id: 'continue' }, idle];
-    if (s.phase !== 'bench') return [...(s.phase === 'lab' ? [{ id: 'mark' }] : []), ...opens, idle];
+    if (s.phase !== 'bench') return [...(s.phase === 'lab' ? [{ id: 'continue' }, { id: 'mark' }] : []), ...opens, idle];
     const canProbe = plug().maxProbes > s.probes && s.lamps > 1; // a probe never burns the last lamp
     return [...plug().legal(ctx()), ...(canProbe ? [{ id: 'probe' }] : []), { id: 'send' }, ...opens, idle];
   }
@@ -212,6 +239,16 @@ export function createGame({ chapter, cases, labs = [] }) {
 
   reset(1);
   resume();
+  // another tab changed the save: take its progress in (our own writes re-read first, so nothing is lost). reviews and seals are read from the save when drawn.
+  onSaveChange((save) => {
+    if (isScratch()) return;
+    s.done = union(s.done, save.done);
+    for (const [k, v] of Object.entries(save.best)) s.best[k] = Math.max(s.best[k] ?? 0, v);
+    s.labs = save.labs;
+    emit();
+  });
+  // the builder hooks work on a copy of the save in memory
+  const sandbox = () => { if (!isScratch()) scratch(true, readSave()); };
   return {
     get state() { return s; },
     chapter, labs, rules,
@@ -229,8 +266,9 @@ export function createGame({ chapter, cases, labs = [] }) {
     // the chapter index opens any done or open step (a finished one starts review mode)
     openStep: (id) => { if (!openable(id)) return false; s.solo = false; const ok = open(id); emit(); return ok; },
     // builder hooks (?hook=1)
-    jump: (id) => { s.solo = false; const ok = open(id); emit(); return ok; },
+    jump: (id) => { sandbox(); s.solo = false; const ok = open(id); emit(); return ok; },
     finishAll: () => {
+      sandbox();
       s.done = steps.map((x) => x.step);
       for (const x of steps) if (x.family) s.best[x.family] = 3;
       Object.assign(s, { step: steps.at(-1).step, block: 0, phase: 'soon', finished: true, case: null });

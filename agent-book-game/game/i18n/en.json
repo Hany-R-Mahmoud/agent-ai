@@ -116,6 +116,7 @@
   "rail.open": "open",
   "lab.label": "Lab {id}",
   "lab.note": "Optional. It runs outside the game and never blocks the next step.",
+  "lab.continue": "Continue",
 
   "index.title": "Chapter index",
   "index.open": "Index",

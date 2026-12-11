@@ -2,7 +2,9 @@
 // `plugins[family]` is `{ init, legal, act, tags, engineBuild, desk, maxProbes, rulingAnswer?, effects?, after? }`, `ctx` = { case, build, held, fam }:
 //   init(c) -> build                  fresh build for a case (kept in state, JSON only)
 //   legal(ctx) -> [{id}]              the family's own moves; the machine adds `probe`, `send` (commit), `idle` and the rail's `open:<step>`
-//   act(ctx, id) -> bool              applies one family move to ctx.build / ctx.held; false when id is not the family's
+//   act(ctx, id) -> false|true|'same' applies one family move to ctx.build / ctx.held; false when id is not the family's,
+//                                     true when the arrangement changed (the machine wipes the probe slip),
+//                                     'same' when it was legal but nothing changed (pick, cancel): the probe slip stays
 //   tags(ctx, id) -> ['K4:follow']    K-rule tags of an action as it would play now ('send' included)
 //   engineBuild(ctx) -> engine build  the object engine check / consequence / refusal / applyBuild take
 //   desk(game) -> DOM                 the bench view (reads game.state: case, build, held, probe; controls carry data-ga-action)

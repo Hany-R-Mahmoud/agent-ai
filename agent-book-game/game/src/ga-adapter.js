@@ -14,8 +14,9 @@ export function installGA(game) {
       game.reset(want, params.get('step'));
     },
     state: jsonState,
-    // won when the current step is done: a `?step=` run stops there; a full run walks on to the next step
-    status: () => (game.state.finished || game.state.done.includes(game.state.step) ? 'won' : 'playing'),
+    // won when the current step is done in this run: a `?step=` run stops there; a full run walks on to the next step.
+    // A finished step reopened for review is still being played, so `done` alone does not count.
+    status: () => (game.state.finished || (game.state.done.includes(game.state.step) && !game.state.review) ? 'won' : 'playing'),
     legalActions: () => game.legal().map((a) => ({ id: a.id, label: a.label ?? a.id, type: a.id.split(':')[0], ...(a.idle ? { idle: true } : {}) })),
     step: (a) => game.act(idOf(a)),
     progress: () => {
@@ -29,7 +30,7 @@ export function installGA(game) {
   };
   window.__GA__ = api;
   if (params.get('step')) api.reset(); // a plain load keeps the game createGame() resumed from the save
-  // Builder-only test hook (?hook=1): jump to any step, finish all 83 in order, read the state.
+  // Builder-only test hook (?hook=1): jump to any step, finish all 83 in order, read the state. Both work on an in-memory copy of the save.
   if (params.get('hook') === '1') {
     window.__abg = { jump: (step) => game.jump(step), finishAll: () => game.finishAll(), state: jsonState };
   }
