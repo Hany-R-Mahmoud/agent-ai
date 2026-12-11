@@ -23,6 +23,7 @@
 - 2026-12-11: dispatcher told the world is chosen (shared note `agent-book-game-world.md`). Style mock-up worker: 6 stills (bench, reading sheet, title × 1280×800 and 390×844), target set = the two bench stills; real S007 case data and book lines 1-5; Clerk and key art are grey slots (D-1). Commit `6182ad1`. OWNER GATE 2 (style) opened: `npx ga checkpoint agent-book-game style` in the background, log `.logs/gate-style.log`, server PIDs 41371 41372 41412.
 - 2026-12-11: GATE 2 verdict, owner's words: "Approve style". Recorded with `ga checkpoint … --verdict approve` (`production/checkpoints.json`); review server stopped. P2: `entry` removed (R1); `ga init --adopt` room-management + ink-and-paper; lint clean; commit `d22b5a0`. Workers greybox and knowledge started (lead context 182k at the P1/P2 boundary).
 - 2026-12-11: knowledge worker: `mechanic`, `verification`, `actionTags` (`K<n>:follow`/`K<n>:violate`) on K1–K47; lint clean; only change to existing lines is 11 trailing commas. For Spec 5: K37 (`todo-valid`/`todo-invalid`) has no TODO-status move on the call-count bench (assumed a status stamp in review draws; else read-only on S059); K45 `layer-*` cases ask one of five mechanisms but compress-keep has four bins plus a join tray: the Spec 5 worker settles the move. Notes `docs/worker-notes/knowledge.md`.
+- 2026-12-11: greybox worker: title → S001 leaflet (2 pages, Figure 2-1, stamp) → greybox jump to S007 (S002–S006 dim on the rail) → messages bench, 3 lamps, cold mark → K7 ruling with book line 267 → generated retry (`Example data`) → first-pass cases 2 and 3 → "Capsules accepted", S006 glows; about 2–2.5 min. `?hook=1` → `window.__abg`. Bakery sample, `zh-CN.json` and the three pack sprites removed; pack font kept. Lead accepted the worker's messages check model as PLAN I-17. `ga shots` hung (see Next); shots taken with Playwright into `qa/shots/greybox/` (git-ignored). Commit `9de8144`. OWNER GATE 3 (first two minutes) opened: `npx ga checkpoint agent-book-game greybox`, log `.logs/gate-greybox.log`.
 
 ## Rounds
 | Step | Worker rounds | Review rounds |
@@ -32,6 +33,8 @@
 | P1 concept | 1 author + 2 revisions + gate-pack fixes | 3 independent reviews (r0, r1, r2) |
 | P1 red-team | 1 | 43 findings applied |
 | P1 style mock-up | 1 | lead looked at both target stills |
+| P2 knowledge | 1 | lead diff check (11 commas only), lint |
+| P2 greybox | 1 | lead looked at 2 shots; check.mjs 18 files 0 failed; lint clean; messages solve 0 of 10 mismatches |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11
@@ -55,5 +58,10 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | F-2 | §0 `requirements.json` | `ruleSources` from `data/knowledge-rules.json` | its `scope` is free text; the Game-Anything schema needs `public`/`private` | `public`, text moved to `summary` |
 | F-3 | data | `sections.json` `footnoteRefs` | `research-extension-editable-and-composable-kv-cache` lists `[]` but its text cites `ch2-2` | refs built from the text (R13) |
 
+Waiting on owner: first two minutes, http://127.0.0.1:51360/, revision e1df551b83b94e48a16a1a8652415501293376c8be17940bc0725e1e0225ba6e, still /Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/unpublished/agent-book-game/agent-book-game/game/index.html
+
 ## Next
-- Running: workers `greybox` (brief `docs/briefs/greybox.md`) and `knowledge` (`docs/briefs/knowledge.md`), separate files. On their reports: review the greybox diff, look at the shots, commit, then OWNER GATE 3: `npx ga checkpoint agent-book-game greybox` in the background (log `.logs/gate-greybox.log`).
+- HANDOVER READY: phase 2 (lead context 212k > 200k at GATE 3; no workers running, nothing uncommitted). A fresh lead resumes here.
+- On the owner's greybox verdict: `npx ga checkpoint agent-book-game greybox --revision e1df551b83b94e48a16a1a8652415501293376c8be17940bc0725e1e0225ba6e --verdict approve|revise --note "<owner's exact words>"`; remove the `Waiting on owner:` line; stop the review server by PID (59301, then 59255, 59253; check with `ps -o pid= -p …`). After `revise`: fix, new revision, same gate.
+- Before P3 (one small worker, then commit): (1) `npx ga shots agent-book-game` hangs with no output (a run was stopped after 10 min, PIDs 53549/53550/53585): the template's `agents/informed.mjs` still reads the deleted `game/data/rules.json`, and `claims.agents` is false. Write a small browser `informed` policy (or whatever `ga shots`/`ga verify` need) so shots work, as game mode requires shots after each visible change. (2) Decide on the unused `game/ga-kernel.js`, `game/style-pack/` and the bakery `agents/` folder: remove only what `ga verify` does not need. (3) Phone ruling sheet: the "New capsule" button covers the end of the book lines (`qa/shots/greybox/6-ruling-wrong-390.png`).
+- Then P3: Specs 1–8 in PLAN order (section 7); the greybox jump S001 → S007 is replaced by the real rail in Spec 2 (book order, I-14).
