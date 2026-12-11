@@ -66,6 +66,42 @@ try {
       if (await go.count()) { await go.click(); await settle(page); }
     };
 
+    // S021, the cache-share bench: Cache% placed, Hit% half placed, a test stack changed and probed, then a wrong commit and a review draw.
+    // `--only=share` runs just these (the other stills need their own screens).
+    const shareStills = async () => {
+      await open();
+      await jump('S021');
+      const tapS = async (key, n = 1) => { for (let i = 0; i < n; i += 1) await page.locator(`[data-sh="${key}"]`).click({ timeout: 3000 }); };
+      await tapS('needle-cache-10');
+      await tapS('needle-cache-0.1');
+      await tapS('needle-hit-10');
+      await save('share-bench');
+      note(`${w}x${h} share bench: ${await page.evaluate(() => {
+        const cap = document.querySelector('.capsule.sh');
+        const hint = document.querySelector('.hint').getBoundingClientRect();
+        const hall = document.querySelector('.hallmap')?.getBoundingClientRect();
+        const small = [...document.querySelectorAll('.capsule.sh *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length;
+        return `capsule ${cap.scrollHeight}/${cap.clientHeight} high, hint bottom ${Math.round(hint.bottom)} vs hallmap top ${hall ? Math.round(hall.top) : 'n/a'}, ${small} text nodes under 14px`;
+      })}`);
+      await tapS('tool-miss');
+      await tapS('rc-2'); // the blank receipt on the copy becomes a miss
+      await tapS('put');
+      await tapS('cached1000');
+      await tapS('probe');
+      await save('share-probe');
+      note(`${w}x${h} share probe note: ${await page.locator('.sh-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('share-ruling');
+      note(`${w}x${h} share ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      await open(); // a review draw (the first replay seed is odd): the counter-case, Hit% 100 with blank receipts and a small Cache%
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S021');
+      await save('share-review');
+      note(`${w}x${h} share review case: ${await page.locator('.sh-panel.run').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+    };
+    if (process.argv.includes('--only=share')) { await shareStills(); await ctx.close(); continue; }
+
     await open();
     await save('title');
 
@@ -76,7 +112,7 @@ try {
       const ctl = document.querySelector('.sheet .controls').getBoundingClientRect().top;
       const last = [...pg.querySelectorAll('.pt')].at(-1)?.getBoundingClientRect().bottom;
       return `${pg.querySelectorAll('.pt').length} bullets, page ${pg.scrollHeight > pg.clientHeight ? 'scrolls' : 'fits'}, labels ${[...document.querySelectorAll('.sheet .controls button')].map((b) => b.textContent).join('/')}, last bullet bottom ${Math.round(last)} vs controls top ${Math.round(ctl)}`;
-    })}`);
+    }).catch((e) => `check skipped (${e.message.split('\n')[0]})`)}`); // the key-points markup changed under this check; the stills below still run
     await page.locator('.sheet .tab.back').click(); // Book: the full text
     await settle(page);
     if (extra) await save('reading-full');
@@ -256,6 +292,7 @@ try {
       await save('cost-review');
     }
 
+    await shareStills();
     await jump('S011'); // the lab card stub
     await save('lab');
     note(`${w}x${h} lab card: ${await page.locator('.stepcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);

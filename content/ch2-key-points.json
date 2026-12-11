@@ -636,6 +636,18 @@
         { "text": "The first write carries an extra charge.", "lines": [588, 588] },
         { "text": "If the same prefix is used repeatedly within its time to live, the write fee is paid only once.", "lines": [588, 588] },
         { "text": "Every later request that hits the cache is billed at the read price.", "lines": [588, 588] }
+        ]
+      },
+      {
+      "id": "K17",
+      "section": "L572, L574",
+      "points": [
+        { "text": "Dividing cached tokens by input tokens gives the Cache% column.", "lines": [572, 572] },
+        { "text": "Baseline: 768 of 7,567 input tokens hit, 10.1%. Reordered tools: 256 of 7,568, 3.4%.", "lines": [572, 572] },
+        { "text": "Hit% counts only requests for which a hit determination was recorded.", "lines": [572, 572] },
+        { "text": "Both groups recorded zero misses, so both show a Hit% of 100%.", "lines": [572, 572] },
+        { "text": "For the remaining requests, the record alone cannot tell whether they hit.", "lines": [572, 572] },
+        { "text": "The sliding-window group reused 1,510 of 2,224 input tokens, a Cache% of 67.9%.", "lines": [574, 574] }
       ]
     }
   ]

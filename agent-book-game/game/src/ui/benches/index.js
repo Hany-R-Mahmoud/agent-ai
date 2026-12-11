@@ -19,4 +19,13 @@ import messages from './messages.js';
 import runLoop from './run-loop.js';
 import attention from './attention.js';
 
-export const plugins = { messages, 'run-loop': runLoop, attention, 'cache-cost': cacheCost };
+import cacheShare from './cache-share.js';
+
+// One plugin per line, so parallel bench branches merge without a conflict here.
+export const plugins = {
+  messages,
+  'run-loop': runLoop,
+  attention,
+  'cache-cost': cacheCost,
+  'cache-share': cacheShare,
+};

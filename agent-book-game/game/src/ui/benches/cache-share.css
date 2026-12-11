@@ -1,0 +1,90 @@
+/* Cache-share bench (S021): the run's totals and receipts, a dashed test stack, two needle gauges. Tokens only; classes start with sh-. Loaded after run-loop.css. */
+.capsule.sh { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 16px; padding: 10px 12px; overflow: auto; overscroll-behavior: contain; }
+.sh-left { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 10px; min-width: 0; align-items: start; }
+.sh-panel { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 6px 8px 8px; border: var(--bw) solid var(--fg); border-radius: var(--r-md); background: var(--violet-tint); }
+.sh-panel.copy { border-style: dashed; background: var(--pink-tint); }
+.sh-cap { font: 800 var(--fs-base)/1.1 var(--font-head); color: var(--fg); }
+.sh-thead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sh-tlabel { display: block; font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
+.sh-of { text-transform: none; letter-spacing: 0; font-weight: 700; color: var(--fg-soft); }
+
+/* totals and receipts */
+.sh-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sh-total { display: flex; flex-direction: column; gap: 2px; padding: 3px 8px 4px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); }
+.sh-tval { font: 800 var(--fs-lg)/1.1 var(--font-mono); color: var(--fg); }
+.sh-none { font-size: var(--fs-sm); font-weight: 700; line-height: 1.3; color: var(--fg); background: var(--white); border: var(--bw) dashed var(--fg); border-radius: var(--r-sm); padding: 4px 8px; }
+.sh-rbox { display: flex; flex-direction: column; gap: 4px; }
+.sh-stack { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; }
+.sh-stack > li { display: flex; }
+.sh-rc { width: 64px; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 4px 4px; color: var(--fg); background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: inherit; }
+.sh-rc svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sh-rc.hit { background: var(--mint-tint); }
+.sh-rc.miss { background: var(--pink-tint); }
+.sh-rc.blank { background: var(--muted); border-style: dashed; }
+.sh-word { font-size: var(--fs-xs); font-weight: 800; line-height: 1.1; }
+.sh-rc.live { cursor: pointer; outline: var(--bw) dashed var(--fg); outline-offset: 2px; }
+.sh-rc.live:focus-visible { outline: 3px solid var(--violet-deep); }
+.sh-rc.live:hover { background: var(--amber-tint); }
+
+/* test stack: cached-token dial, stamps, probe, the copy's readings */
+.sh-cached { display: flex; flex-direction: column; gap: 2px; }
+.sh-row { display: flex; align-items: center; gap: 4px; }
+.sh-step { min-width: var(--tap); height: var(--tap); flex: none; padding: 0 4px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-sm)/1 var(--font-head); }
+.sh-step:hover { background: var(--amber-tint); }
+.sh-read { flex: 1; min-width: 56px; height: var(--tap); display: grid; place-items: center; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 800 var(--fs-md)/1 var(--font-mono); color: var(--fg); }
+.sh-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.sh-tools .sh-go { margin-left: auto; }
+.sh-tool { width: var(--tap); height: var(--tap); display: grid; place-items: center; color: var(--fg); background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); }
+.sh-tool svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sh-tool[aria-pressed="true"] { background: var(--amber); }
+.sh-tool:hover { background: var(--amber-tint); }
+.sh-tool[aria-pressed="true"]:hover { background: var(--amber); }
+.sh-go { min-height: var(--tap); padding: 0 14px; background: var(--violet-deep); color: var(--on-accent); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 700 var(--fs-sm)/1 var(--font-body); }
+.sh-go:disabled { background: var(--muted); color: var(--fg-soft); border-style: dashed; box-shadow: none; cursor: default; }
+.sh-note { background: var(--white); border: var(--bw) solid var(--fg); border-left: 8px solid var(--amber); border-radius: var(--r-sm); padding: 3px 10px 6px; font-size: var(--fs-sm); line-height: 1.3; }
+.sh-note.refused { border-left-color: var(--pink); }
+.sh-note p { margin: 0; }
+.sh-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin-top: 2px; }
+.sh-mini { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "l r" "t t"; align-items: center; gap: 3px 6px; }
+.sh-mlabel { grid-area: l; font-size: var(--fs-xs); font-weight: 800; color: var(--fg); }
+.sh-mread { grid-area: r; font: 800 var(--fs-sm)/1 var(--font-mono); color: var(--fg); }
+.sh-mini .sh-track { grid-area: t; }
+
+/* the two gauges: a bar, the fill up to the needle, a scale, six buttons */
+.sh-gauges { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sh-gauge { background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 10px 8px; }
+.sh-ghead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sh-ghead .sh-read { flex: none; min-width: 84px; height: 34px; }
+.sh-dlabel { font: 800 var(--fs-base)/1.2 var(--font-head); color: var(--fg); }
+.sh-track { position: relative; height: 18px; margin: 12px 6px 2px; border: var(--bw) solid var(--fg); border-radius: var(--r-full); background: var(--white); }
+.sh-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--at, 0) * 1%); border-radius: var(--r-full); background: var(--violet); opacity: .45; }
+.sh-track.hit .sh-fill { background: var(--mint); opacity: .8; }
+.sh-needle { position: absolute; top: -10px; bottom: -10px; left: calc(var(--at, 0) * 1%); width: 4px; margin-left: -2px; border-radius: 2px; background: var(--fg); }
+.sh-needle::before { content: ""; position: absolute; top: -4px; left: -5px; border: 7px solid transparent; border-top: 9px solid var(--fg); border-bottom: 0; }
+.sh-track.unset .sh-fill, .sh-track.unset .sh-needle { display: none; }
+.sh-scale { display: flex; justify-content: space-between; margin: 0 2px; font: 700 var(--fs-xs)/1.2 var(--font-mono); color: var(--fg); }
+.sh-steps { display: grid; grid-template-columns: repeat(6, minmax(var(--tap), 1fr)); gap: 4px; margin-top: 4px; }
+.sh-steps .sh-step { min-width: 0; padding: 0; }
+.sh-mini .sh-track { margin: 0; height: 14px; }
+.sh-mini .sh-needle { top: -5px; bottom: -5px; }
+.sh-mini .sh-needle::before { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sh-step, .sh-tool, .sh-go, .sh-rc.live { transition: transform var(--dur) var(--ease-bounce), box-shadow var(--dur) var(--ease-bounce), background-color var(--dur) ease; }
+  .sh-step:hover, .sh-tool:hover, .sh-go:enabled:hover { transform: translate(-1px, -1px); }
+  .sh-step:active, .sh-tool:active, .sh-go:active { transform: translate(2px, 2px); box-shadow: none; }
+}
+
+/* phone 390 x 844: one column, the capsule scrolls; the run, the two gauges, then the test stack */
+@media (max-width: 600px) {
+  .capsule.sh { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+  .sh-left { display: contents; }
+  .sh-panel.run { order: 1; }
+  .sh-gauges { order: 2; }
+  .sh-panel.copy { order: 3; }
+  .sh-panel { flex: none; }
+  .sh-rc { width: 58px; }
+  .sh-gauge, .sh-gauges { flex: none; }
+  .sh-hint { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+  .sh-hint .putdown { margin: 0; }
+}
