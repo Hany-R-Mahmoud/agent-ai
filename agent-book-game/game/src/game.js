@@ -12,7 +12,8 @@ export function createGame({ data }) {
   const listeners = new Set();
   let s;
 
-  const emit = () => listeners.forEach((f) => f(s));
+  let quiet = false;
+  const emit = () => { if (!quiet) listeners.forEach((f) => f(s)); };
   const fresh = (seed) => ({
     phase: 'title', step: 'title', seed, retries: 0,
     page: 0, pages: 2,
@@ -198,6 +199,7 @@ export function createGame({ data }) {
     setPages: (k) => { s.pages = Math.max(1, k); s.page = Math.min(s.page, s.pages - 1); },
     snapshot: () => JSON.parse(JSON.stringify(s)),
     restore: (snap) => { s = JSON.parse(JSON.stringify(snap)); emit(); },
+    withoutNotifications: (run) => { const was = quiet; quiet = true; try { return run(); } finally { quiet = was; } },
     finishAll: () => { s.done = ['S001', 'S007']; s.stars = 3; s.best.messages = Math.max(s.best.messages ?? 0, 3); s.phase = 'done'; s.step = 'S007'; persist(); emit(); },
   };
 }

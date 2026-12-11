@@ -7,6 +7,7 @@ export function installGA(game) {
   const idOf = (a) => (typeof a === 'string' ? a : a?.id);
   const api = {
     version: 1,
+    withoutNotifications: (run) => game.withoutNotifications(run),
     reset(seed) {
       const want = Number.isInteger(seed) ? seed : Number(params.get('seed')) || 1;
       game.reset(want, params.get('step'));
