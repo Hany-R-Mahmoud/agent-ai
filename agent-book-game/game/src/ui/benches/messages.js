@@ -94,7 +94,7 @@ function probeLines({ case: c, build }, consequence) {
   const missing = new Set(by('missing_result').map((d) => d.call));
   const msgs = applyBuild(c, build);
   const result = (call) => (missing.has(call.name) ? null : msgs.find((m) => m.role === 'tool' && m.tool_call_id === call.id)?.content);
-  const read = msgs.flatMap((m) => m.tool_calls ?? []).map((call) => t('probe.pair', { name: call.name, result: result(call) ?? t('probe.nothing') }));
+  const read = msgs.flatMap((m) => m.tool_calls ?? []).map((call) => { const got = result(call); return got == null ? t('probe.pairNone', { name: call.name, id: call.id }) : t('probe.pair', { name: call.name, result: got }); });
   return [
     t('probe.reads', { list: read.join(' · ') }),
     `${t('probe.tray', { waiting: missing.size, stray: by('unknown_call_id').length })} ${t(by('system_not_first').length ? 'probe.rulesLate' : 'probe.rulesFirst')}`,
@@ -139,6 +139,9 @@ function desk(game) {
   const order = s.build.order;
   const pinned = new Set(s.build.pins);
   const len = order.length;
+  // each ribbon keeps its own colour (by tool slip), so a crossing reads as two ribbons, never as a verdict
+  const toolRank = new Map();
+  c.messages.forEach((m, i) => m.role === 'tool' && toolRank.set(i, toolRank.size));
   const dropOf = (q) => {
     if (held?.kind !== 'slip') return null;
     const to = q > held.pos ? q - 1 : q;
@@ -151,7 +154,7 @@ function desk(game) {
     const drop = dropOf(pos);
     const head = [
       h('button.grab', { type: 'button', 'data-ga-action': held ? null : `pick:slip:${pos}`, 'data-drag': `slip:${pos}`, 'aria-label': `${m.role} · ${t('bench.slip', { n: pos + 1 })}` }, m.role),
-      h('button.pinbtn', { type: 'button', 'data-ga-action': `pin:${pos}`, 'aria-pressed': pinned.has(orig), 'aria-label': `${t(pinned.has(orig) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.slip', { n: pos + 1 })}` }, h('span.pinicon')),
+      h('button.pinbtn', { type: 'button', 'data-ga-action': `pin:${pos}`, 'aria-pressed': pinned.has(orig), 'aria-label': `${t(pinned.has(orig) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.slip', { n: pos + 1 })}` }, h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t('bench.pinLbl'))),
     ];
     let body;
     if (m.role === 'assistant' && m.tool_calls) {
@@ -164,9 +167,9 @@ function desk(game) {
     } else if (m.role === 'tool') {
       body = [
         h('code.txt', null, m.content),
-        h('code.rid', null, t('bench.rid', { id: wire })),
+        h('code.rid', { 'data-c': toolRank.get(orig) % 3 }, t('bench.rid', { id: wire })),
         // picked ribbon: tap it again to put it down; another ribbon while one is picked swaps the pick
-        h('button.ribbon', { type: 'button', 'data-tool': orig, 'data-drag': `ribbon:${orig}`, 'data-ga-action': held?.kind === 'slip' ? null : held ? (held.tool === orig ? 'cancel' : `pick:ribbon:${orig}`) : `pick:ribbon:${orig}`, 'aria-pressed': held?.kind === 'ribbon' && held.tool === orig, 'data-held': held?.kind === 'ribbon' && held.tool === orig ? '1' : null, 'aria-label': t('bench.ribbon', { role: t('bench.slip', { n: pos + 1 }) }) }, h('span.knob')),
+        h('button.ribbon', { type: 'button', 'data-tool': orig, 'data-c': toolRank.get(orig) % 3, 'data-drag': `ribbon:${orig}`, 'data-ga-action': held?.kind === 'slip' ? null : held ? (held.tool === orig ? 'cancel' : `pick:ribbon:${orig}`) : `pick:ribbon:${orig}`, 'aria-pressed': held?.kind === 'ribbon' && held.tool === orig, 'data-held': held?.kind === 'ribbon' && held.tool === orig ? '1' : null, 'aria-label': t('bench.ribbon', { role: t('bench.slip', { n: pos + 1 }) }) }, h('span.knob')),
       ];
     } else body = [h('span.txt', null, m.content ?? '')];
     return {
@@ -176,7 +179,7 @@ function desk(game) {
   });
 
   const endAct = held?.kind === 'slip' ? dropOf(len) : `pin:${len}`;
-  const end = (cls) => h(`button.endspot${cls}`, { type: 'button', 'data-drop': `slip:${len}`, 'data-ga-action': endAct, 'aria-pressed': pinned.has(-1) }, h('span.pinicon'), t('bench.end'));
+  const end = (cls) => h(`button.endspot${cls}`, { type: 'button', 'data-drop': `slip:${len}`, 'data-ga-action': endAct, 'aria-pressed': pinned.has(-1), 'aria-label': `${t(pinned.has(-1) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.end')}` }, h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t('bench.pinLbl')), t('bench.end'));
   const tail = [end('')];
 
   const canProbe = game.legal().some((a) => a.id === 'probe');
@@ -202,10 +205,17 @@ const path = (svg, d, cls, w) => {
   p.setAttribute('stroke-linecap', 'round');
   svg.append(p);
 };
-const dot = (svg, x, y, r) => {
+const dot = (svg, x, y, r, c) => {
   const d = document.createElementNS(NS, 'circle');
-  Object.entries({ cx: x, cy: y, r, class: 'rb-dot' }).forEach(([k, v]) => d.setAttribute(k, v));
+  Object.entries({ cx: x, cy: y, r, class: `rb-dot c${c}` }).forEach(([k, v]) => d.setAttribute(k, v));
   svg.append(d);
+};
+
+// A white halo under each ribbon: where a later ribbon crosses an earlier one it passes over it with a clean gap (a bridge), so a crossing looks deliberate.
+const ribbon = (svg, d, c) => {
+  path(svg, d, 'rb-halo', 15);
+  path(svg, d, 'rb-edge', 10);
+  path(svg, d, `rb-fill c${c}`, 6);
 };
 
 // Ribbons are drawn from the live DOM positions so the strip can hold any number of slips.
@@ -230,18 +240,17 @@ export function drawRibbons(desk, game) {
     const id = s.build.wires[tool] ?? s.case.messages[tool].tool_call_id;
     const hook = [...cap.querySelectorAll('[data-hook]')].find((e) => e.dataset.hook === id);
     const [x1, y1] = mid(rb);
+    const c = rb.dataset.c;
     if (hook) {
       const [x2, y2] = mid(hook);
       const d = phone ? `M${x1} ${y1} C${x1 + 40} ${y1},${x2 + 40} ${y2},${x2} ${y2}` : `M${x1} ${y1} C${x1} ${y1 + 50 + Math.abs(x1 - x2) * 0.1},${x2} ${y2 + 50 + Math.abs(x1 - x2) * 0.1},${x2} ${y2}`;
-      path(svg, d, 'rb-edge', 8);
-      path(svg, d, 'rb-fill', 5);
-      dot(svg, x2, y2, 6);
+      ribbon(svg, d, c);
+      dot(svg, x2, y2, 9, c);
     } else {
       const d = phone ? `M${x1} ${y1} C${x1 + 14} ${y1},${x1 + 20} ${y1 + 6},${x1 + 22} ${y1 + 14}` : `M${x1} ${y1} C${x1} ${y1 + 12},${x1 + 6} ${y1 + 18},${x1 + 6} ${y1 + 26}`;
-      path(svg, d, 'rb-edge', 8);
-      path(svg, d, 'rb-fill', 5);
+      ribbon(svg, d, c);
     }
-    dot(svg, x1, y1, 6);
+    dot(svg, x1, y1, 9, c);
   }
   cap.append(svg);
 }

@@ -435,6 +435,29 @@ try {
       await page.locator('button.lever').click({ timeout: 3000 });
       await settle(page);
       await save('slice-ruling');
+      // slice-fix-3: capsules 1 and 2 solved, then capsule 3 (a result is missing): the board and the probe slip, and the ruling of capsule 2 (stars so far)
+      await jump('S007');
+      const T = { timeout: 3000 };
+      await page.locator('button.lever').click(T);
+      await settle(page);
+      await page.locator('[data-ga-action="continue"]').click(T);
+      await settle(page);
+      const fix = await page.evaluate(() => {
+        const s = window.__abg.state();
+        const calls = s.case.messages.flatMap((m) => m.tool_calls ?? []);
+        return s.case.messages.flatMap((m, i) => (m.role === 'tool' ? [[i, calls.find((x) => x.name === m.result_of)?.id]] : []));
+      });
+      for (const [i, id] of fix) { await page.locator(`button.ribbon[data-tool="${i}"]`).click(T); await page.locator(`button.hook[data-hook="${id}"]`).click(T); }
+      await page.locator('button.lever').click(T);
+      await settle(page);
+      await save('slice-ruling2');
+      await page.locator('[data-ga-action="continue"]').click(T);
+      await settle(page);
+      await save('slice-cap3');
+      note(`${w}x${h} slice cap3: ${await geo()}`);
+      await page.locator('button.probe').click(T);
+      await save('slice-cap3-probe');
+      note(`${w}x${h} slice cap3 probe: ${await geo()}`);
       await jump('S008');
       await save('slice-s008');
       await jump('S009'); // the second bench shares the compact phone board
