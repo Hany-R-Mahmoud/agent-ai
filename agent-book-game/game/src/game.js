@@ -23,7 +23,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     phase: 'title', step: null, seed, solo: false, finished: false, retries: 0,
     view: 'points', page: 0, pages: 2, block: 0, // a leaflet opens on its key points; 'full' is the pager; `block` = the block to resume at
     family: null, review: false, caseIdx: 0, nCases: 0, case: null, build: null, held: null, probe: null, probes: 0,
-    lamps: LAMPS, stake: 0, cold: null, caseStars: [], result: null, stars: 0,
+    lamps: LAMPS, stake: 0, cold: null, caseStars: [], result: null, stars: 0, counter: false, sealed: false,
     done: [], best: {}, labs: [], saved: true,
   });
 
@@ -34,7 +34,7 @@ export function createGame({ chapter, cases, labs = [] }) {
   const room = () => (s.step ? roomOf(steps, s.step) : null);
   const openable = (id) => s.done.includes(id) || isOpen(steps, s.done, id);
 
-  function persist({ unit, review, step = s.step } = {}) {
+  function persist({ unit, review, seal, step = s.step } = {}) {
     s.saved = writeSave((cur) => ({
       ...cur,
       done: union(cur.done, s.done),
@@ -42,12 +42,16 @@ export function createGame({ chapter, cases, labs = [] }) {
       at: { step, block: s.block },
       reads: unit ? { ...cur.reads, [unit]: (cur.reads[unit] ?? 0) + 1 } : cur.reads,
       reviews: review ? { ...cur.reviews, [review]: (cur.reviews[review] ?? 0) + 1 } : cur.reviews,
+      seals: seal ? { ...cur.seals, [seal]: (cur.seals[seal] ?? 0) + 1 } : cur.seals, // a beaten counter-case (I-15); local only
     }));
   }
 
   const caseSeed = (n) => (((Math.imul(s.seed, 2654435761) + n * 40503) >>> 0) % 2147483646) + 1;
 
-  function startCase(c) {
+  // `counter`: the replay seed is odd (a counter-case); only the bench's first replay case counts for a seal
+  function startCase(c, counter = false) {
+    s.counter = counter;
+    s.sealed = false;
     s.case = c;
     s.build = plug().init(c);
     s.held = null;
@@ -70,17 +74,17 @@ export function createGame({ chapter, cases, labs = [] }) {
       const list = st.firstPass ?? [];
       Object.assign(s, { caseIdx: 0, nCases: s.review ? 1 : list.length, caseStars: [], retries: 0, stake: !s.review && s.cold === st.room ? 1 : 0 });
       s.lamps = LAMPS - s.stake; // a lit cold mark starts every case of a later bench in this room with one lamp burnt
-      const first = s.review ? fam().generate(caseSeed((readSave().reviews[id] ?? 0) + 1), 'review') : cases[st.family].cases.find((c) => c.id === list[0]);
-      startCase(first);
+      const seed = s.review ? caseSeed((readSave().reviews[id] ?? 0) + 1) : 0;
+      startCase(s.review ? fam().generate(seed, 'review') : cases[st.family].cases.find((c) => c.id === list[0]), seed % 2 === 1);
     } else s.phase = 'soon'; // no plugin for this family yet (and question steps): the run stops here
     persist();
     return true;
   }
 
   // Done on a step: counts, saves, then walks on to the next required step (a `?step=` run stays and reports won).
-  function finish(st, { unit, review } = {}) {
+  function finish(st, { unit, review, seal } = {}) {
     s.done = union(s.done, [st.step]);
-    persist({ unit, review });
+    persist({ unit, review, seal });
     if (s.solo) s.finished = true;
     else {
       const n = nextRequired(steps, s.done);
@@ -119,6 +123,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     if (r.ok) {
       stars = Math.max(1, s.lamps);
       if (!s.review) s.caseStars.push(stars);
+      else if (s.counter && s.retries === 0) s.sealed = true; // beaten on the first send; saved with the replay count at Continue
     } else {
       s.lamps = Math.max(0, s.lamps - 1);
       if (!s.review) s.cold = st.room; // lights the room's cold mark for later benches, not for the next case of this bench
@@ -138,7 +143,7 @@ export function createGame({ chapter, cases, labs = [] }) {
       s.caseIdx += 1;
       s.lamps = LAMPS - s.stake; // each case of a bench opens with fresh lamps
       startCase(cases[s.family].cases.find((c) => c.id === st.firstPass[s.caseIdx]));
-    } else if (s.review) finish(st, { review: st.step }); // a replay: no new points, one more in `reviews`
+    } else if (s.review) finish(st, { review: st.step, seal: s.sealed ? s.family : null }); // a replay: no new points, one more in `reviews`
     else {
       s.stars = Math.min(...s.caseStars); // the step's stars = the lowest of its cases
       s.best[s.family] = Math.max(s.best[s.family] ?? 0, s.stars);
@@ -221,6 +226,8 @@ export function createGame({ chapter, cases, labs = [] }) {
     snapshot: () => JSON.parse(JSON.stringify(s)),
     restore: (snap) => { s = JSON.parse(JSON.stringify(snap)); emit(); },
     withoutNotifications: (run) => { const was = quiet; quiet = true; try { return run(); } finally { quiet = was; } },
+    // the chapter index opens any done or open step (a finished one starts review mode)
+    openStep: (id) => { if (!openable(id)) return false; s.solo = false; const ok = open(id); emit(); return ok; },
     // builder hooks (?hook=1)
     jump: (id) => { s.solo = false; const ok = open(id); emit(); return ok; },
     finishAll: () => {
