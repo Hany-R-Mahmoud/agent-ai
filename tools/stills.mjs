@@ -168,6 +168,27 @@ try {
       await save('loop-ruling-book');
     }
 
+    await open(); // S023, the cache-cost bench: stamps placed, a probe, a wrong commit, then a review counter-case (odd seed = a single request or gaps over the time to live)
+    await jump('S023');
+    const stampReq = async (kind, i) => { await page.locator(`[data-cc="stamp-${kind}"]`).click({ timeout: 3000 }); await page.locator(`[data-cc="req-${i}"]`).click({ timeout: 3000 }); };
+    await stampReq('write', 0);
+    await stampReq('read', 1);
+    await stampReq('plain', 2);
+    await save('cost-bench');
+    await page.locator('[data-cc="probe"]').click({ timeout: 3000 });
+    await save('cost-probe');
+    note(`${w}x${h} cost probe: ${await page.locator('.cc-till').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+    await page.locator('button.lever').click({ timeout: 3000 });
+    await settle(page);
+    await save('cost-ruling');
+    note(`${w}x${h} cost ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+    if (extra) {
+      await page.evaluate(() => { window.__abg.finishAll(); window.__abg.jump('S023'); }); // finished step reopened: a review draw
+      await settle(page);
+      note(`${w}x${h} cost review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return `${c.id} ${c.requests.length} requests, ttl ${c.timeToLiveMinutes}`; })}`);
+      await save('cost-review');
+    }
+
     await jump('S011'); // the lab card stub
     await save('lab');
     note(`${w}x${h} lab card: ${await page.locator('.stepcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);

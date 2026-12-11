@@ -14,7 +14,8 @@
 //   after(root, game)?                runs after each render (messages draws its ribbons)
 // Engine side (engine/families/<f>.js): check, consequence, ruling, generate, and `refusal(c, build)` when a probe can be refused (no lamp burnt).
 // The run-loop plugin (S009) and the 14 later families add one import and one line below.
+import cacheCost from './cache-cost.js';
 import messages from './messages.js';
 import runLoop from './run-loop.js';
 
-export const plugins = { messages, 'run-loop': runLoop };
+export const plugins = { messages, 'run-loop': runLoop, 'cache-cost': cacheCost };

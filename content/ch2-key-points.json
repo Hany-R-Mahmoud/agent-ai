@@ -591,6 +591,28 @@
         { "text": "Swap the two call IDs, and the model would read that the \"get time\" query returned 13.2 degrees Celsius.", "lines": [267, 267] },
         { "text": "The wrong reading would appear in the next round.", "lines": [267, 267] }
       ]
+    },
+    {
+      "id": "K18",
+      "section": "L584-586",
+      "points": [
+        { "text": "The KV cache serves one generation: later tokens read the key-value states of earlier positions in the same request.", "lines": [584, 584] },
+        { "text": "The prompt cache serves a later request: the service finds a previously stored identical prefix and skips computing it.", "lines": [584, 584] },
+        { "text": "The prompt cache additionally needs a mechanism for storing and matching a prefix across requests.", "lines": [584, 584] },
+        { "text": "API caching is subject to a minimum prefix length, block size, time to live, model configuration, and tenant isolation scope.", "lines": [586, 586] },
+        { "text": "A reusable prefix must be found within the same cache scope; Claude isolates caches by organization and workspace.", "lines": [586, 586] }
+      ]
+    },
+    {
+      "id": "K19",
+      "section": "L588",
+      "points": [
+        { "text": "Billing accounts for cache writes and cache reads separately.", "lines": [588, 588] },
+        { "text": "For some Claude models, the cache read price is one tenth of the normal input price.", "lines": [588, 588] },
+        { "text": "The first write carries an extra charge.", "lines": [588, 588] },
+        { "text": "If the same prefix is used repeatedly within its time to live, the write fee is paid only once.", "lines": [588, 588] },
+        { "text": "Every later request that hits the cache is billed at the read price.", "lines": [588, 588] }
+      ]
     }
   ]
 }
