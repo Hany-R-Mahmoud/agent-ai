@@ -42,8 +42,7 @@ export function refusal(c, build = {}) {
   if (build.before === undefined) return null;
   const b = build.before;
   if (!Array.isArray(b) || new Set(b).size !== b.length || !b.every((f) => f in c.optionsPerField)) return 'invalid';
-  const real = c.fieldsBeforeSharedContent;
-  return b.length === real.length && real.every((f) => b.includes(f)) ? 'same' : null;
+  return product(b, c.optionsPerField) === solve(c).prefixVariants ? 'same' : null; // the same shelf count would show the key, whichever fields make it
 }
 
 // What the cache sees for the arrangement as it stands: magnitudes only, never the key.
@@ -77,7 +76,7 @@ export function actionTags(c, build = {}) {
   const scope = new Map(c.items.map((it) => [it.name, it.scope]));
   const r = got.order.filter((n) => scope.has(n)).map((n) => rank.get(scope.get(n)));
   if (r.some((x, i) => i && r[i - 1] > x)) return ['K20:violate'];
-  return got.order.length === c.items.length ? ['K20:follow'] : [];
+  return check(c, build).ok ? ['K20:follow'] : []; // a swap inside one scope breaks no stability rule but is not the key either
 }
 
 // `rules` maps K id -> {statement, ranges: [[from, to]...]}. K20 explains every right and wrong build.

@@ -64,44 +64,53 @@ export function solve(c) {
 const commission = (savings, rate) => roundHalfUp(num(mul(dec(savings), dec(rate))), 2);
 
 const kindOf = (c) => ('taskKind' in c ? 'type' : 'oldMonthlyUSD' in c ? 'commission' : 'currentUSD' in c ? 'avoided' : 'minutes' in c ? 'phone' : 'threshold');
-const FIELDS = { type: ['billingType'], commission: ['savingsUSD', 'commissionUSD'], avoided: ['countedSavingsUSD'], phone: ['chargedUSD'], threshold: ['mode'] };
+const FIELDS = { type: ['billingType'], commission: ['savingsUSD', 'commissionUSD'], avoided: ['countedSavingsUSD'], phone: ['chargedUSD', 'rounding'], threshold: ['mode'] };
 
 // The answer the placed build gives. Phone: the wheel decides which sum is charged (after the adder = K26, before = per-call rounding).
 export function buildAnswer(c, build = {}) {
   const key = solve(c);
   if (kindOf(c) !== 'phone') return { ...key, ...Object.fromEntries(FIELDS[kindOf(c)].map((f) => [f, build[f]])) };
   const charged = { after: key.chargedUSD, before: key.wrongPerCallRoundingUSD }[build.rounding];
-  return { ...key, chargedUSD: charged };
+  return { ...key, chargedUSD: charged, rounding: build.rounding };
 }
 
 // ok when every field the bench asks for equals solve(c) (numbers compared numerically); a field left unset is wrong.
+// Phone: K26 names the order, so the wheel must be 'after' even when both orders print the same sum (the answer then also carries rounding: 'after').
 export function check(c, build = {}) {
-  const answer = solve(c);
+  const phone = kindOf(c) === 'phone';
+  const answer = phone ? { ...solve(c), rounding: 'after' } : solve(c);
   const placed = buildAnswer(c, build);
   const fields = Object.fromEntries(FIELDS[kindOf(c)].map((f) => [f, placed[f] === answer[f]]));
   return { ok: Object.values(fields).every(Boolean), answer, fields };
 }
 
-// What the chosen till prints for this ticket (the one probe): the K-rule function of the placed build, never the key or another till.
-// null when nothing is placed yet.
+// What each till prints on a stock ticket: $100 of savings (only a bill negotiated down has any), a $25 flat fee, a $25 prepaid hold (only a ticket with set conditions).
+// `print` names the till's own mechanism, the same for every ticket; the amount (`chargeUSD`) is the ticket-dependent quantity. Never a fit or fault label.
+const TILLS = {
+  percentage_based_one_time: (kindOfTask) => ({ print: 'commission_on_savings', chargeUSD: kindOfTask === 'negotiate_existing_bill_down' ? 20 : 0 }),
+  fixed_fee: () => ({ print: 'flat_fee', chargeUSD: 25 }),
+  prepayment: (kindOfTask) => ({ print: 'prepaid_hold', chargeUSD: kindOfTask === 'difficult_task_meeting_conditions' ? 25 : 0 }),
+};
+
+// What the chosen till, dial or zone prints for this ticket (the one probe): observable quantities of the placed build, never the key, a verdict or another till.
+// null when nothing is placed yet (or the placed number is not finite).
 export function consequence(c, build = {}) {
   const kind = kindOf(c);
   if (kind === 'type') {
-    if (!build.billingType) return null;
-    const print = { percentage_based_one_time: c.taskKind === 'negotiate_existing_bill_down' ? 'commission_on_savings' : 'no_savings_base', fixed_fee: 'flat_fee', prepayment: c.taskKind === 'difficult_task_meeting_conditions' ? 'prepaid_hold' : 'no_conditions_set' }[build.billingType];
-    return print && { till: build.billingType, print };
+    const till = TILLS[build.billingType];
+    return till ? { till: build.billingType, ...till(c.taskKind) } : null;
   }
-  if (kind === 'commission') return build.savingsUSD === undefined ? null : { savingsUSD: build.savingsUSD, commissionUSD: commission(build.savingsUSD, c.rate) };
+  if (kind === 'commission') return Number.isFinite(build.savingsUSD) ? { savingsUSD: build.savingsUSD, commissionUSD: commission(build.savingsUSD, c.rate) } : null;
   if (kind === 'avoided') return build.countedSavingsUSD === undefined ? null : { preAgreedDefinition: Boolean(c.preAgreedDefinition) };
   if (kind === 'phone') {
     if (!build.rounding) return null;
     const a = buildAnswer(c, build);
     return a.chargedUSD === undefined ? null : { rounding: build.rounding, exactUSD: a.exactUSD, printedUSD: a.chargedUSD };
   }
-  if (!build.mode) return null;
-  const p = c.successLikelihood;
-  const lit = { refundable: p > 0.6, decline: p < 0.3, undefined_needs_rule: !(p > 0.6) && !(p < 0.3) }[build.mode];
-  return lit === undefined ? null : { mode: build.mode, lit };
+  // threshold: the needle in percent and its signed gap to both lines (points); the placed zone is echoed, it changes nothing here
+  if (!['refundable', 'decline', 'undefined_needs_rule'].includes(build.mode)) return null;
+  const percent = num(mul(dec(c.successLikelihood), dec(100)));
+  return { mode: build.mode, likelihoodPercent: percent, gapToRefundableLine: roundHalfUp(percent - 60, 2), gapToDeclineLine: roundHalfUp(percent - 30, 2) };
 }
 
 // Harness tags: follow = the build is right; violate = K26's tempting mistake (a commission on money that was not saved, rounding each call,
@@ -139,7 +148,8 @@ const ASK_PHONE = 'Phone charges are $0.05 a minute, summed, then rounded to the
 const ASK_THRESHOLD = 'Rules: above 60% goes into the refundable mode; below 30% is declined. Which mode?';
 
 // Same seed, same case. Varies what the family's `replay` names: task kinds, bills, minutes per call (1 to 180), success likelihood.
-// Odd seed = counter-case: the likelihood is exactly 0.30 or 0.60 (undefined, not "above 60%"). Even seed = a plain draw of one of the five kinds.
+// Odd seed = counter-case, one of four: the likelihood exactly 0.30 or 0.60, a likelihood between the lines (31 to 59), an avoided increase, or a phone sum whose
+// per-call rounding differs. Even seed = a plain draw of one of the five kinds (the phone draw also differs between the two orders).
 export function generate(seed, tag, variant) {
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
@@ -147,23 +157,37 @@ export function generate(seed, tag, variant) {
   const id = `billing-s${seed}${sfx ? `-${sfx}` : ''}`;
   const head = { id, tag: tag ?? 'billing', synthetic: true };
   const threshold = (pct) => ({ ...head, rules: ['K27'], ask: ASK_THRESHOLD, successLikelihood: pct / 100 });
-  if (odd) return threshold(pickInt(r, 2) ? 60 : 30);
+  const avoided = () => {
+    const now = 50 + pickInt(r, 251);
+    const later = now + 1 + pickInt(r, 100);
+    const ask = `The bill is ${now} and might rise to ${later} next year. The assistant keeps it at ${now}. With no pre-agreed definition, what counts as savings?`;
+    return { ...head, rules: ['K26'], ask, currentUSD: now, possibleFutureUSD: later, preAgreedDefinition: false };
+  };
+  const phone = () => {
+    let c;
+    // the wheel only matters when it changes the bill, so draw again until the two orders differ (a lone call never does; 40 tries is far more than needed)
+    for (let i = 0; i < 40; i++) {
+      const minutes = Array.from({ length: 1 + pickInt(r, 3) }, () => 1 + pickInt(r, 180));
+      c = { ...head, rules: ['K26'], ask: ASK_PHONE, minutes, usdPerMinute: 0.05, rounding: 'after summing, half up' };
+      const a = solve(c);
+      if (a.chargedUSD !== a.wrongPerCallRoundingUSD) break;
+    }
+    return c;
+  };
+  if (odd) {
+    const k = pickInt(r, 4);
+    if (k === 0) return threshold(pickInt(r, 2) ? 60 : 30);
+    if (k === 1) return threshold(31 + pickInt(r, 29));
+    return k === 2 ? avoided() : phone();
+  }
   const kind = pickInt(r, 5);
   if (kind === 0) return { ...head, rules: ['K26'], ask: ASK_TYPE, taskKind: KINDS[pickInt(r, KINDS.length)] };
   if (kind === 1) {
     const old = 40 + pickInt(r, 161);
     return { ...head, rules: ['K26'], ask: ASK_COMMISSION, oldMonthlyUSD: old, newMonthlyUSD: old - 1 - pickInt(r, old - 1), rate: 0.2, basis: 'one month' };
   }
-  if (kind === 2) {
-    const now = 50 + pickInt(r, 251);
-    const later = now + 1 + pickInt(r, 100);
-    const ask = `The bill is $${now} and might rise to $${later} next year. The assistant keeps it at $${now}. With no pre-agreed definition, what counts as savings?`;
-    return { ...head, rules: ['K26'], ask, currentUSD: now, possibleFutureUSD: later, preAgreedDefinition: false };
-  }
-  if (kind === 3) {
-    const minutes = Array.from({ length: 1 + pickInt(r, 3) }, () => 1 + pickInt(r, 180));
-    return { ...head, rules: ['K26'], ask: ASK_PHONE, minutes, usdPerMinute: 0.05, rounding: 'after summing, half up' };
-  }
+  if (kind === 2) return avoided();
+  if (kind === 3) return phone();
   const pct = pickInt(r, 99); // 0 to 98, then skip 30 and 60
   return threshold(pct + (pct >= 30) + (pct + (pct >= 30) >= 60));
 }
