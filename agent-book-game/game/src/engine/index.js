@@ -7,6 +7,8 @@ import * as prefixCache from './families/prefix-cache.js';
 import * as cacheCost from './families/cache-cost.js';
 import * as layout from './families/layout.js';
 import * as injection from './families/injection.js';
+import * as delegate from './families/delegate.js';
+import * as skills from './families/skills.js';
 
 export const families = {
   messages,
@@ -17,5 +19,7 @@ export const families = {
   'cache-cost': cacheCost,
   layout,
   injection,
+  delegate,
+  skills,
 };
 export const family = (name) => families[name];
