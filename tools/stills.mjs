@@ -2,8 +2,10 @@
 // Serves agent-book-game/ on 127.0.0.1:<port> (default 5412), opens game/index.html?hook=1, jumps with window.__abg.jump(step), writes
 // style-<title|reading|reading-s002|bench|ruling|lab>-<w>x<h>-en.png (device scale 1, locale en): title, S001 key points, S002 leaflet,
 // S007 bench, S007 ruling, S011 lab card. Stops its server, prints one line per file.
+// It also writes style-reading-s002-full, style-reading-s008-full (the pager's full text, S008's long code frame) and the S009 run-loop
+// bench: style-loop-bench, style-loop-probe, style-loop-ruling (placed dials, a stamped test lane and its probe, a wrong commit).
 // Layout checks go to stderr as "note:" lines. With --extra it also writes style-reading-full, style-probe, style-ruling-row,
-// style-ruling-book and style-soon (the pager, a probe slip, an opened further rule, the book lines, the S009 card); the evidence folder never gets those.
+// style-ruling-book, style-loop-ruling-book and style-soon (the pager, a probe slip, an opened further rule, the book lines, a question step's card); the evidence folder never gets those.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -82,6 +84,12 @@ try {
 
     await jump('S002'); // a leaflet in the second room step, opened by the step machine
     await save('reading-s002');
+    for (const id of ['S002', 'S008']) { // the slice look: the pager's full text, S008 with the long code frame
+      await jump(id);
+      await page.locator('.sheet .tab.back').click();
+      await settle(page);
+      await save(`reading-${id.toLowerCase()}-full`);
+    }
 
     await jump('S007');
     try {
@@ -128,11 +136,43 @@ try {
       await settle(page);
       await save('ruling-book');
     }
+    await open(); // S009, the run-loop bench: placed dials, a test lane stamped long, the probe, then a wrong commit
+    await jump('S009');
+    const tap = async (key, n = 1) => { for (let i = 0; i < n; i += 1) await page.locator(`[data-rl="${key}"]`).click({ timeout: 3000 }); };
+    await tap('dial-modelCalls-5');
+    await tap('dial-toolMessages-5');
+    await tap('dial-toolMessages-1', 2);
+    await tap('dial-totalMessages-5', 2);
+    await tap('flag-answered');
+    await save('loop-bench');
+    note(`${w}x${h} loop bench: ${await page.evaluate(() => {
+      const cap = document.querySelector('.capsule.rl');
+      const hint = document.querySelector('.hint').getBoundingClientRect();
+      const hall = document.querySelector('.hallmap')?.getBoundingClientRect();
+      const small = [...document.querySelectorAll('.capsule.rl *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length;
+      return `capsule ${cap.scrollHeight}/${cap.clientHeight} high, hint bottom ${Math.round(hint.bottom)} vs hallmap top ${hall ? Math.round(hall.top) : 'n/a'}, ${small} text nodes under 14px`;
+    })}`);
+    await tap('tool-stamp');
+    await tap('slip-0', 3); // two replies stamped to five: three longer than the roll
+    await tap('probe');
+    await save('loop-probe');
+    note(`${w}x${h} loop probe note: ${await page.locator('.rl-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+    await tap('put');
+    await page.locator('button.lever').click({ timeout: 3000 });
+    await settle(page);
+    await save('loop-ruling');
+    note(`${w}x${h} loop ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+    if (extra) {
+      await page.locator('.sheet.ruling .tab.back').click();
+      await settle(page);
+      await save('loop-ruling-book');
+    }
+
     await jump('S011'); // the lab card stub
     await save('lab');
     note(`${w}x${h} lab card: ${await page.locator('.stepcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
     if (extra) {
-      await jump('S009'); // no run-loop plugin yet: the soon card
+      await jump('S075'); // a question step: the soon card
       await save('soon');
     }
     await ctx.close();

@@ -13,5 +13,6 @@
 // Engine side (engine/families/<f>.js): check, consequence, ruling, generate, and `refusal(c, build)` when a probe can be refused (no lamp burnt).
 // The run-loop plugin (S009) and the 14 later families add one import and one line below.
 import messages from './messages.js';
+import runLoop from './run-loop.js';
 
-export const plugins = { messages };
+export const plugins = { messages, 'run-loop': runLoop };
