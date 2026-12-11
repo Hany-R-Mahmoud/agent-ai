@@ -689,6 +689,28 @@ try {
       }
     };
     if (process.argv.includes('--only=offline')) { await offlineStills(); await ctx.close(); continue; }
+    // Spec 8 art: the area opening (S001) and each part's opening (first step S003, S012, S029, S044, S053, S062), each on a fresh page so the card shows.
+    // It logs the card's picture (file, loading, natural size, status, box) and whether the Continue button sits inside the viewport. `--only=art` runs just these.
+    const artStills = async () => {
+      for (const [step, name] of [['S001', 'area'], ['S003', 'api'], ['S012', 'cache'], ['S029', 'prompts'], ['S044', 'skills'], ['S053', 'status'], ['S062', 'compression']]) {
+        const seenImg = [];
+        page.removeAllListeners('response');
+        page.on('response', (r) => { if (r.url().includes('/art/')) seenImg.push(`${path.basename(r.url())} ${r.status()} ${r.headers()['content-type']}`); });
+        await open();
+        await page.evaluate((s) => window.__abg.jump(s), step);
+        await settle(page);
+        const info = await page.evaluate(() => {
+          const img = document.querySelector('.sheet.opening img.openart');
+          const btn = document.querySelector('.sheet.opening button.openleaf');
+          if (!img || !btn) return 'no opening card';
+          const b = btn.getBoundingClientRect(), i = img.getBoundingClientRect();
+          return `${img.getAttribute('src')} loading=${img.getAttribute('loading')} alt="${img.alt}" attr ${img.getAttribute('width')}x${img.getAttribute('height')} natural ${img.naturalWidth}x${img.naturalHeight} box ${Math.round(i.width)}x${Math.round(i.height)}; Continue ${Math.round(b.width)}x${Math.round(b.height)} bottom ${Math.round(b.bottom)}/${innerHeight}${b.bottom <= innerHeight && b.top >= 0 ? ' in view' : ' NOT IN VIEW'}`;
+        });
+        note(`${w}x${h} ${name} ${step}: ${info}; network ${seenImg.join(', ')}`);
+        await save(`art-${name}`);
+      }
+    };
+    if (process.argv.includes('--only=art')) { await artStills(); await ctx.close(); continue; }
 
     // S034, the prompt-rules bench (sop): the stop pin in hand, pin and backup stamp placed with a copy parcel walked at 1.1 MB, a wrong ruling (stream coil too), then a review draw.
     // `--only=sop` runs just these.

@@ -4,6 +4,8 @@ import { h } from './dom.js';
 import { t } from '../i18n.js';
 
 const seen = new Set();
+// File sizes as delivered: the area image is 1600x1200, every part image 1200x900. CSS only fits them (object-fit), the files are never cropped.
+const SIZE = { 'area-ch2.webp': [1600, 1200] };
 
 // The room whose opening is due for game state `s`, or null. A `?step=` run, a resumed page and a finished step never get one.
 export function openingFor(chapter, s) {
@@ -15,9 +17,11 @@ export function openingFor(chapter, s) {
 export function roomOpening(chapter, room, onContinue) {
   const go = () => { seen.add(room.id); onContinue(); };
   const n = chapter.steps.filter((x) => x.room === room.id).length;
+  const [width, height] = SIZE[room.art] ?? [1200, 900];
   const btn = h('button.openleaf', { type: 'button', 'data-primary': '', onclick: go }, t('roomOpen.continue'));
   const el = h('article.sheet.compact.opening', { 'aria-label': t(room.nameKey) },
-    h('img.openart', { src: `art/${room.art}`, width: 1200, height: 900, alt: '' }),
+    // The first room (the area opening) loads at once; later openings load lazily.
+    h('img.openart', { src: `art/${room.art}`, width, height, alt: t(room.nameKey), loading: room === chapter.rooms[0] ? null : 'lazy' }),
     h('div.opentext', null,
       h('span.eyebrow', null, t('roomOpen.eyebrow')),
       h('h2', null, t(room.nameKey)),

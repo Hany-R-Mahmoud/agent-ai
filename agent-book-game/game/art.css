@@ -1,0 +1,4 @@
+/* spec8-art: the area and part opening card (room-open.js). The picture keeps its 4:3 file ratio and is fitted by CSS only; the card scrolls rather than hide its text or Continue on a short screen. */
+.sheet.opening { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+.openart { background: var(--muted); }
+@media (max-height: 560px) { .openart { max-height: 36dvh; } }
