@@ -64,11 +64,16 @@ export function applyBuild(c, build = {}) {
   return copy;
 }
 
-// Why the what-if is refused (no lamp burns), or null: not a stack, or the real stack unchanged.
+// Why the what-if is refused (no lamp burns), or null: not a stack, or a copy whose two gauges read what the real stack's read (within one tenth, the needle step).
+// Compared on the rounded readings, so a removed blank receipt or one more cached token that moves neither gauge is refused too.
 export function refusal(c, build = {}) {
   const copy = applyBuild(c, build);
   if (!copy) return 'invalid';
-  return COPY.every((f) => copy[f] === c[f]) ? 'same' : null;
+  const real = solve(c);
+  const seen = solve(copy);
+  const tenths = (x) => Math.round(x * 10);
+  const close = (f) => (f in real) === (f in seen) && (!(f in real) || Math.abs(tenths(seen[f]) - tenths(real[f])) <= 1);
+  return close('cachePercent') && close('hitPercent') ? 'same' : null;
 }
 
 // What the world does with the what-if copy: both gauges read on it (and the blank receipts left), never the real stack's answer.

@@ -84,19 +84,21 @@ export function check(c, build = {}) {
 
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const differing = (a, b) => a.filter((x, i) => x !== b[i]).length;
-const nearOrSame = (d) => (d === 0 ? 'same' : d <= NEAR ? 'near' : null);
+// 'same' when the copy's gauge reads what the case's own reads (compared on the rounded readings, not on positions), else 'near' one position away.
+const nearOrSame = (d, sameGauge) => (sameGauge ? 'same' : d <= NEAR ? 'near' : null);
+const knownSum = (w) => roundHalfUp(pySum(w.filter((x) => x !== null)), 2); // the rod's sum without the gap: what a bead is added to
 
 // Why the what-if is refused (no lamp burns), or null.
-//   weights: copy = {weights: (number|null)[], bead?}: a stock row of the same length with exactly one gap, not the case's row (equal or one weight apart).
+//   weights: copy = {weights: (number|null)[], bead?}: a stock row of the same length with exactly one gap whose known weights do not sum to the case's (any permutation does) and are not one weight apart.
 //   mask:    copy = {query}: another position of the case's own row.
-//   matrix:  copy = {matrix}: a stock square matrix of the same size whose first column is not the case's (equal or one row apart).
+//   matrix:  copy = {matrix}: a stock square matrix of the same size whose first-column average is not the case's and whose first column is not one row apart.
 export function refusal(c, build = {}) {
   const k = build.copy ?? {};
   if ('weights' in c) {
     const w = k.weights;
     const ok = Array.isArray(w) && w.length === c.weights.length && w.filter((x) => x === null).length === 1 && w.every((x) => x === null || isNum(x));
     if (!ok || (k.bead !== undefined && !isNum(k.bead))) return 'invalid';
-    return nearOrSame(differing(w, c.weights));
+    return nearOrSame(differing(w, c.weights), knownSum(w) === knownSum(c.weights));
   }
   if ('query' in c) {
     if (!Number.isInteger(k.query) || k.query < 0 || k.query >= c.tokens.length) return 'invalid';
@@ -105,7 +107,7 @@ export function refusal(c, build = {}) {
   const n = c.matrix.length;
   const m = k.matrix;
   if (!Array.isArray(m) || m.length !== n || !m.every((r) => Array.isArray(r) && r.length === n && r.every(isNum))) return 'invalid';
-  return nearOrSame(differing(m.map((r) => r[0]), c.matrix.map((r) => r[0])));
+  return nearOrSame(differing(m.map((r) => r[0]), c.matrix.map((r) => r[0])), solve({ ...c, matrix: m }).firstColumnAverage === solve(c).firstColumnAverage);
 }
 
 // What the world does with the what-if copy: only what the K11 functions show on the copy, never the real case's answer.

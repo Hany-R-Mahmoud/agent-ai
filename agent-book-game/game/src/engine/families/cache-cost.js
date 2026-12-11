@@ -76,7 +76,7 @@ export function check(c, build = {}) {
 // What the till shows for the stamps as they stand (the coin count against the no-cache line); never the key. null when no stamps are placed.
 export function consequence(c, build = {}) {
   if (build.stamps === undefined) return null;
-  const { live, ...built } = price(c, build.stamps);
+  const { live, misses, ...built } = price(c, build.stamps); // `misses` (the faulty read stamps) stays in check().built for the ruling
   return { ...built, unstamped: c.requests.filter((_, i) => build.stamps[i] === undefined).length };
 }
 
