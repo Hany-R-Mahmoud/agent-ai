@@ -1,7 +1,7 @@
 // Offline cache. The VERSION and FILES between the markers are written by tools/build-sw.mjs: re-run it after any change to a listed file.
 // Cache-first for listed files of this origin only; lab links, other origins and unlisted URLs go to the network untouched. Never reads localStorage.
 /* build-sw:start */
-const VERSION = '0d254f8b0bd5';
+const VERSION = '662e3b452152';
 const FILES = [
   'LICENSE-book.txt',
   'art.css',
@@ -106,6 +106,7 @@ const FILES = [
   'data/ch2/rooms.json',
   'data/ch2/rules.json',
   'data/ch2/steps.json',
+  'drag.css',
   'end.css',
   'fonts/OFL-Outfit.txt',
   'fonts/OFL-PlusJakartaSans.txt',
@@ -194,6 +195,7 @@ const FILES = [
   'src/ui/chapter-end.js',
   'src/ui/credits.js',
   'src/ui/dom.js',
+  'src/ui/drag.js',
   'src/ui/index-view.js',
   'src/ui/lab-card.js',
   'src/ui/progress-view.js',
