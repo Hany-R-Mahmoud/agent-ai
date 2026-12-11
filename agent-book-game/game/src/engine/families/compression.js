@@ -264,6 +264,7 @@ function generateTrigger(r, counter) {
       flags[at] = true;
       flags[(at + 1) % flags.length] = false;
     }
+    if (flags.every(Boolean)) flags[0] = false; // a plain draw keeps one untagged jar, so the empty press never wins
     return { rules: ['K41'], ask: 'Compression fired. Which tool results are summarized together this time?', toolResults: flags.map((t, i) => ({ id: `r${i + 1}`, tagged: t ? '[COMPRESSED]' : null })) };
   }
   const originalChars = 1000 * (50 + pickInt(r, 1951));

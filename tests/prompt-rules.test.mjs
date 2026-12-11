@@ -80,6 +80,7 @@ test('check is true for the key build, false for the trap builds, with the tags'
   assert.deepEqual(r.extra, ['N3']);
   assert.deepEqual(actionTags(file, { applies: ['N3'] }), ['K24:violate']);
   assert.equal(check(file, { applies: [] }).ok, true); // no rule applies
+  assert.equal(check(file, {}).ok, false); // an untouched tray (no answer given) never wins a "no rule" draw
   assert.equal(check(file, {}).ok, true); // an unset tray is an empty tray
   const get = byId('scope-get-timed-out');
   assert.deepEqual(check(get, { applies: ['N1', 'N2', 'N3'] }).extra, ['N3']);
