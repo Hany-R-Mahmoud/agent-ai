@@ -1,0 +1,574 @@
+{
+ "v": 1,
+ "units": {
+  "intro": {
+   "lines": [
+    1,
+    5
+   ],
+   "points": [
+    {
+     "text": "Chapter 1 compared context to an Agent's \"current field of view for decision-making\".",
+     "lines": [
+      3,
+      3
+     ]
+    },
+    {
+     "text": "Every judgment the model makes rests on the information it receives at that moment.",
+     "lines": [
+      3,
+      3
+     ]
+    },
+    {
+     "text": "Context engineering is the work of selecting, organizing, and updating that information.",
+     "lines": [
+      3,
+      3
+     ]
+    },
+    {
+     "text": "That information includes system instructions, tool definitions, user requests, message history, and task state.",
+     "lines": [
+      3,
+      3
+     ]
+    },
+    {
+     "text": "Before each model call, the Harness assembles the task background and latest progress into an input.",
+     "lines": [
+      3,
+      3
+     ]
+    },
+    {
+     "text": "Figure 2-1 shows how the context window is composed.",
+     "lines": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  "context-putting-model-capability-to-work-on-a-specific-task": {
+   "lines": [
+    7,
+    39
+   ],
+   "points": [
+    {
+     "text": "A Coding Agent typically needs three kinds of background: live code context, process conventions, and environment information.",
+     "lines": [
+      11,
+      15
+     ]
+    },
+    {
+     "text": "The quality of the context determines whether the model can bring its existing capabilities to bear.",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "text": "On background-heavy tasks, a sufficiently capable model with complete, accurate context can outperform a stronger model lacking necessary material.",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "text": "Building an AI-native team starts with documenting key knowledge, because code shows what the team did but not why.",
+     "lines": [
+      19,
+      19
+     ]
+    },
+    {
+     "text": "Both humans and models depend on Context; a model's readable background comes from team records and the Harness.",
+     "lines": [
+      23,
+      23
+     ]
+    },
+    {
+     "text": "An Agent's next action depends on the interaction history up to the present moment.",
+     "lines": [
+      35,
+      35
+     ]
+    }
+   ]
+  },
+  "how-agents-call-llms-the-api-level-context-structure": {
+   "lines": [
+    41,
+    43
+   ],
+   "points": [
+    {
+     "text": "A simple greeting comes first, to show the message format.",
+     "lines": [
+      43,
+      43
+     ]
+    },
+    {
+     "text": "A question about the time and weather in Vancouver then leads to two tool calls.",
+     "lines": [
+      43,
+      43
+     ]
+    },
+    {
+     "text": "The section uses a Chat Completions–compatible interface with Qwen3-0.6B running locally.",
+     "lines": [
+      43,
+      43
+     ]
+    },
+    {
+     "text": "It finishes by chaining the rounds of requests together in Python.",
+     "lines": [
+      43,
+      43
+     ]
+    }
+   ]
+  },
+  "the-four-message-roles-in-the-example": {
+   "lines": [
+    45,
+    58
+   ],
+   "points": [
+    {
+     "text": "The message list (messages) stores the interaction in order; this section uses four roles: system, user, assistant, tool.",
+     "lines": [
+      47,
+      47
+     ]
+    },
+    {
+     "text": "system holds the developer's identity, behavioral rules, and constraints, and sits at the front of the message list.",
+     "lines": [
+      49,
+      49
+     ]
+    },
+    {
+     "text": "user holds the task, follow-up questions, and additional requirements.",
+     "lines": [
+      50,
+      50
+     ]
+    },
+    {
+     "text": "assistant holds model replies, including text and tool call requests, which the model can read back in the next round.",
+     "lines": [
+      51,
+      51
+     ]
+    },
+    {
+     "text": "tool holds tool execution results, which the Harness writes as a tool message linked to its call through tool_call_id.",
+     "lines": [
+      52,
+      52
+     ]
+    },
+    {
+     "text": "Tool definitions go in the top-level tools field; the Harness and runtime environment decide whether a call can actually run.",
+     "lines": [
+      54,
+      56
+     ]
+    }
+   ]
+  },
+  "single-turn-request-the-simplest-api-call": {
+   "lines": [
+    60,
+    97
+   ],
+   "points": [
+    {
+     "text": "A single-turn call sends the system instruction and the user's question together, then reads the reply.",
+     "lines": [
+      62,
+      62
+     ]
+    },
+    {
+     "text": "The system instruction comes from the developer, the user message from user input, and the reply from the model.",
+     "lines": [
+      74,
+      90
+     ]
+    },
+    {
+     "text": "The request contains one system message and one user message.",
+     "lines": [
+      97,
+      97
+     ]
+    },
+    {
+     "text": "In the response, choices[0].message holds the assistant message generated by the model.",
+     "lines": [
+      97,
+      97
+     ]
+    },
+    {
+     "text": "With this stateless interface, the Harness is responsible for supplying the context each call needs.",
+     "lines": [
+      97,
+      97
+     ]
+    },
+    {
+     "text": "To continue the conversation, the next request must carry the relevant history.",
+     "lines": [
+      97,
+      97
+     ]
+    }
+   ]
+  },
+  "multi-turn-interaction-with-tool-calls-the-core-loop-of-an-a": {
+   "lines": [
+    99,
+    263
+   ],
+   "points": [
+    {
+     "text": "The developer defines the tools list in advance; the model chooses which tools to call and fills in arguments.",
+     "lines": [
+      157,
+      157
+     ]
+    },
+    {
+     "text": "arguments is a JSON-encoded string; the executing side must parse it, then validate the fields and values.",
+     "lines": [
+      191,
+      191
+     ]
+    },
+    {
+     "text": "The model decides what to call and which arguments to pass; the Harness handles validation and scheduling.",
+     "lines": [
+      191,
+      191
+     ]
+    },
+    {
+     "text": "Matching IDs let the Harness pair each result with its request, even if the weather returns before the time.",
+     "lines": [
+      233,
+      233
+     ]
+    },
+    {
+     "text": "Calling the model, executing tools, returning results, and calling again is the API implementation of Chapter 1's run loop.",
+     "lines": [
+      249,
+      249
+     ]
+    },
+    {
+     "text": "With the Responses API, each result returns as a function_call_output item under the matching call_id.",
+     "lines": [
+      253,
+      258
+     ]
+    }
+   ]
+  },
+  "implementing-the-agent-s-core-loop-in-code": {
+   "lines": [
+    265,
+    403
+   ],
+   "points": [
+    {
+     "text": "Swapping the two call IDs would make the model read that the \"get time\" query returned 13.2 degrees Celsius.",
+     "lines": [
+      267,
+      267
+     ]
+    },
+    {
+     "text": "The run loop calls the model at most eight times; at the limit it reports the task unfinished.",
+     "lines": [
+      339,
+      369
+     ]
+    },
+    {
+     "text": "Each model reply is saved to messages; if it has no tool calls, the loop prints it and ends.",
+     "lines": [
+      348,
+      354
+     ]
+    },
+    {
+     "text": "Each tool call runs and its result is appended as a tool message with the call's id.",
+     "lines": [
+      357,
+      366
+     ]
+    },
+    {
+     "text": "Arguments that are not valid JSON produce an error result.",
+     "lines": [
+      358,
+      361
+     ]
+    },
+    {
+     "text": "Both results are appended before the program returns to the top of the loop and sends the second model request.",
+     "lines": [
+      372,
+      372
+     ]
+    }
+   ]
+  },
+  "how-context-is-composed-at-the-api-level": {
+   "lines": [
+    405,
+    450
+   ],
+   "points": [
+    {
+     "text": "Figure 2-4 splits a request into two parts: a prefix and the message history.",
+     "lines": [
+      407,
+      407
+     ]
+    },
+    {
+     "text": "After the two queries complete, the history also holds the proposed tool calls and the two tool results.",
+     "lines": [
+      407,
+      407
+     ]
+    },
+    {
+     "text": "How much earlier computation the next call can reuse depends on the length of the shared prefix.",
+     "lines": [
+      411,
+      411
+     ]
+    },
+    {
+     "text": "System instruction and tool definitions, which rarely change, go first; only the current state is appended after the history.",
+     "lines": [
+      413,
+      413
+     ]
+    },
+    {
+     "text": "When the history grows too long, the Harness compresses older messages first and then assembles the request.",
+     "lines": [
+      413,
+      413
+     ]
+    },
+    {
+     "text": "Compression keeps needed information such as decisions, constraints, failures, and citations, and preserves links between call requests and tool results.",
+     "lines": [
+      432,
+      432
+     ]
+    }
+   ]
+  }
+ },
+ "rules": {
+  "K2": {
+   "points": [
+    {
+     "text": "The request's message list (messages) uses four roles here: system, user, assistant, and tool.",
+     "lines": [
+      47,
+      47
+     ]
+    },
+    {
+     "text": "system holds the developer's identity, behavioral rules, and constraints, and sits at the front of the message list.",
+     "lines": [
+      49,
+      49
+     ]
+    },
+    {
+     "text": "user holds the task, follow-up questions, and additional requirements.",
+     "lines": [
+      50,
+      50
+     ]
+    },
+    {
+     "text": "assistant holds model replies, including text and tool call requests.",
+     "lines": [
+      51,
+      51
+     ]
+    },
+    {
+     "text": "tool holds tool execution results, linked to the specific call through tool_call_id.",
+     "lines": [
+      52,
+      52
+     ]
+    },
+    {
+     "text": "Tool definitions are passed in the top-level tools field, listing each tool's name, purpose, and parameter format.",
+     "lines": [
+      54,
+      54
+     ]
+    }
+   ]
+  },
+  "K4": {
+   "points": [
+    {
+     "text": "The Harness writes each return value as a tool message and links it to the specific call through tool_call_id.",
+     "lines": [
+      52,
+      52
+     ]
+    },
+    {
+     "text": "Each request in tool_calls has its own id, tool name, and arguments.",
+     "lines": [
+      191,
+      191
+     ]
+    },
+    {
+     "text": "The tool message uses the same ID as the call in the assistant message to send back its result.",
+     "lines": [
+      233,
+      233
+     ]
+    },
+    {
+     "text": "Even if the weather comes back before the time, the Harness can still match each result to its request.",
+     "lines": [
+      233,
+      233
+     ]
+    }
+   ]
+  },
+  "K5": {
+   "points": [
+    {
+     "text": "After validating the requests, the Harness dispatches both tools and writes their return values as tool messages.",
+     "lines": [
+      195,
+      195
+     ]
+    },
+    {
+     "text": "It then hands the existing history, together with the new results, to the model.",
+     "lines": [
+      195,
+      195
+     ]
+    },
+    {
+     "text": "The loop executes each tool call and appends its result as a tool message.",
+     "lines": [
+      357,
+      366
+     ]
+    },
+    {
+     "text": "The next round uses the message list with the results appended.",
+     "lines": [
+      367,
+      367
+     ]
+    },
+    {
+     "text": "Both tools run and both results are appended before the second model request is sent.",
+     "lines": [
+      372,
+      372
+     ]
+    }
+   ]
+  },
+  "K6": {
+   "points": [
+    {
+     "text": "arguments is a JSON-encoded string.",
+     "lines": [
+      191,
+      191
+     ]
+    },
+    {
+     "text": "The executing side must parse it first and then validate the fields and values.",
+     "lines": [
+      191,
+      191
+     ]
+    },
+    {
+     "text": "The model decides which arguments to pass; the Harness handles validation and scheduling.",
+     "lines": [
+      191,
+      191
+     ]
+    },
+    {
+     "text": "Arguments that are not valid JSON produce an error result: \"Tool arguments must be valid JSON\".",
+     "lines": [
+      358,
+      361
+     ]
+    }
+   ]
+  },
+  "K7": {
+   "points": [
+    {
+     "text": "The two messages.append calls in the loop save the model's reply and the tool results, respectively.",
+     "lines": [
+      267,
+      267
+     ]
+    },
+    {
+     "text": "Both the time and the temperature come from Vancouver.",
+     "lines": [
+      267,
+      267
+     ]
+    },
+    {
+     "text": "Swap the two call IDs, and the model would read that the \"get time\" query returned 13.2 degrees Celsius.",
+     "lines": [
+      267,
+      267
+     ]
+    },
+    {
+     "text": "The wrong reading would appear in the next round.",
+     "lines": [
+      267,
+      267
+     ]
+    }
+   ]
+  }
+ }
+}

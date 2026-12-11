@@ -1,7 +1,8 @@
 // Stills of four screens at two sizes. Usage: node tools/stills.mjs <out-folder> [port]
 // Serves agent-book-game/ on 127.0.0.1:<port> (default 5412), opens game/index.html?hook=1, writes
 // style-<title|reading|bench|ruling>-<w>x<h>-en.png (device scale 1, locale en), stops its server, prints one line per file.
-// Layout checks go to stderr as "note:" lines.
+// Layout checks go to stderr as "note:" lines. With --extra it also writes style-reading-full, style-ruling-row and
+// style-ruling-book (the pager, an opened further rule, the book lines); the evidence folder never gets those.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,9 +11,11 @@ import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../agent-book-game');
-const out = path.resolve(process.argv[2] ?? '');
-const port = Number(process.argv[3] ?? 5412);
-if (!process.argv[2]) { console.error('usage: node tools/stills.mjs <out-folder> [port]'); process.exit(2); }
+const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const extra = process.argv.includes('--extra');
+const out = path.resolve(args[0] ?? '');
+const port = Number(args[1] ?? 5412);
+if (!args[0]) { console.error('usage: node tools/stills.mjs <out-folder> [port] [--extra]'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ogg': 'audio/ogg', '.txt': 'text/plain' };
@@ -34,6 +37,7 @@ try {
     const page = await ctx.newPage();
     const save = async (name) => {
       await settle(page);
+      await page.evaluate(() => document.activeElement?.blur()); // stills show the resting look, not the script-set focus ring
       const file = path.join(out, `style-${name}-${w}x${h}-en.png`);
       await page.screenshot({ path: file, animations: 'disabled', caret: 'hide' });
       lines.push(`${file} ${fs.statSync(file).size} bytes`);
@@ -50,6 +54,15 @@ try {
 
     await jump('S001');
     await save('reading');
+    note(`${w}x${h} key points: ${await page.evaluate(() => {
+      const pg = document.querySelector('.sheet .page');
+      const ctl = document.querySelector('.sheet .controls').getBoundingClientRect().top;
+      const last = [...pg.querySelectorAll('.pt')].at(-1)?.getBoundingClientRect().bottom;
+      return `${pg.querySelectorAll('.pt').length} bullets, page ${pg.scrollHeight > pg.clientHeight ? 'scrolls' : 'fits'}, labels ${[...document.querySelectorAll('.sheet .controls button')].map((b) => b.textContent).join('/')}, last bullet bottom ${Math.round(last)} vs controls top ${Math.round(ctl)}`;
+    })}`);
+    await page.locator('.sheet .tab.back').click(); // Book: the full text
+    await settle(page);
+    if (extra) await save('reading-full');
     note(`${w}x${h} fonts: outfit=${await page.evaluate(() => document.fonts.check('800 20px Outfit'))} jakarta=${await page.evaluate(() => document.fonts.check('500 17px "Plus Jakarta Sans"'))}`);
     note(`${w}x${h} reading chars on first line of first block: ${await page.evaluate(() => {
       const p = document.querySelector('.sheet .page .block');
@@ -84,7 +97,7 @@ try {
     note(`${w}x${h} ruling overlap: ${await page.evaluate(() => {
       const pg = document.querySelector('.sheet.ruling .page');
       pg.scrollTop = pg.scrollHeight;
-      const last = [...pg.querySelectorAll('.bookline, .rule')].at(-1).getBoundingClientRect().bottom;
+      const last = [...pg.querySelectorAll('.bookline, .rule, .rulerow, .rpoints li')].filter((e) => e.offsetParent).at(-1).getBoundingClientRect().bottom;
       const tab = document.querySelector('.sheet.ruling .tab').getBoundingClientRect().top;
       return last <= tab ? `ok (last line ends ${Math.round(last)}, button starts ${Math.round(tab)})` : `FAIL (last line ends ${Math.round(last)}, button starts ${Math.round(tab)})`;
     })}`);
@@ -99,6 +112,14 @@ try {
       }
       return bad.length ? bad.slice(0, 6).join(', ') : 'none';
     })}`);
+    if (extra) {
+      await page.evaluate(() => { document.querySelector('.sheet.ruling .page').scrollTop = 0; });
+      await page.locator('.sheet.ruling .rulerow').first().click();
+      await save('ruling-row');
+      await page.locator('.sheet.ruling .tab.back').click();
+      await settle(page);
+      await save('ruling-book');
+    }
     await ctx.close();
   }
 } finally {

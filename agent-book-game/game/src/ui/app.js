@@ -7,22 +7,31 @@ import { readingSheet } from './reading.js';
 
 const slot = (file, size, cls = '') => h(`div.slot${cls}`, null, h('b', null, t('slot.file', { file })), h('i', null, t('slot.size', { size })), h('i', null, t('slot.note')));
 const phoneMq = matchMedia('(max-width: 600px)');
+// Key points built by tools/build-data.mjs: {units:{<unit id>:{lines, points}}, rules:{<K id>:{points}}}. A missing file leaves the full text.
+const kp = await fetch('data/ch2/key-points.json').then((r) => r.json()).catch(() => ({ units: {}, rules: {} }));
 
 export function mount(root, game, data) {
   let sheetOpen = true;
   let reader = null;
   let lastPhase = null;
+  let jumpLine = null; // the book line of the bullet just tapped; the pager opens on the page holding it
+  let bookOpen = false; // ruling: book lines shown instead of the key points
+  let openRules = new Set(); // ruling: further rules whose bullets are open
 
   function render() {
     const s = game.state;
-    if (s.phase !== lastPhase) sheetOpen = true;
+    if (s.phase !== lastPhase) {
+      sheetOpen = true;
+      bookOpen = false;
+      openRules = new Set();
+    }
     lastPhase = s.phase;
     reader = null;
     root.replaceChildren(s.phase === 'title' ? titleView() : roomView(s));
     reader?.layout();
     const desk = root.querySelector('.desk');
     if (desk && s.case && (s.phase === 'bench' || s.phase === 'ruling')) drawRibbons(desk, game);
-    root.querySelector('.sheet .tab.next')?.focus({ preventScroll: true });
+    (root.querySelector('.sheet .pt') ?? root.querySelector('.sheet .tab.next'))?.focus({ preventScroll: true });
   }
 
   function titleView() {
@@ -76,7 +85,8 @@ export function mount(root, game, data) {
     const main = h('main.screen.bench', { 'data-ga-world': '', 'data-ga-art-stage': '' }, room);
     let overlay = null;
     if (s.phase === 'read' && sheetOpen) {
-      reader = readingSheet(game, data.s001, { room: t('room.entry'), onClose: () => { sheetOpen = false; render(); } });
+      reader = readingSheet(game, data.s001, { room: t('room.entry'), points: kp.units[data.s001.id]?.points, jump: jumpLine, onClose: () => { sheetOpen = false; render(); } });
+      jumpLine = null;
       overlay = reader.el;
     } else if (s.phase === 'ruling') overlay = rulingSheet(s);
     else if (s.phase === 'done') overlay = doneSheet(s);
@@ -106,16 +116,42 @@ export function mount(root, game, data) {
     if (!effects.length) effects.push(t('effect.clean'));
     const more = s.caseIdx + 1 < s.nCases;
     const lineLabel = (l) => (l.from === l.to ? t('ruling.lineOne', { from: l.from }) : t('ruling.lines', { from: l.from, to: l.to }));
+    const items = r.ruling.items;
+    const bullets = (it) => (kp.rules[it.id]?.points ?? [{ text: it.statement }]).map((p) => h('li', null, p.text));
+    // the first rule shows its key points; each further rule is a collapsed row
+    const fold = (it) => {
+      const open = openRules.has(it.id);
+      const list = h('ul.rpoints', { id: `rp-${it.id}`, hidden: !open }, ...bullets(it));
+      const row = h('button.rulerow', { type: 'button', 'aria-expanded': String(open), 'aria-controls': `rp-${it.id}`, onclick: () => {
+        const on = list.hidden;
+        list.hidden = !on;
+        row.setAttribute('aria-expanded', String(on));
+        if (on) openRules.add(it.id); else openRules.delete(it.id);
+      } }, t('ruling.rule', { id: it.id }));
+      return h('div.fold', null, row, list);
+    };
+    const rules = h('section.rules', { hidden: bookOpen },
+      h('article.rule', null, h('h3', null, t('ruling.rule', { id: items[0].id })), h('ul.rpoints', null, ...bullets(items[0]))),
+      ...items.slice(1).map(fold));
+    // the book lines, exactly as the ruling showed them before key points came first
+    const book = h('section.book', { hidden: !bookOpen }, ...items.map((it) => h('article.rule', null,
+      h('h3', null, t('ruling.rule', { id: it.id })), h('p.statement', null, it.statement),
+      ...it.lines.map((l) => h('div.bookline', null, h('small', null, lineLabel(l)), l.kind === 'code' ? h('pre', null, l.text) : html('p', null, l.html))))));
+    const bookBtn = h('button.tab.back', { type: 'button', 'aria-label': t('ruling.bookAria'), 'aria-pressed': String(bookOpen), onclick: () => {
+      bookOpen = !bookOpen;
+      rules.hidden = bookOpen;
+      book.hidden = !bookOpen;
+      bookBtn.setAttribute('aria-pressed', String(bookOpen));
+      (bookOpen ? book : rules).scrollIntoView({ block: 'start' });
+    } }, t('ruling.book'));
     return h('article.sheet.ruling', { 'aria-label': t('ruling.title') },
       h('header', null, h('span.leaf', null, t('ruling.title'))),
       h('section.page', null,
         h('h2', null, t(r.ok ? 'ruling.right' : 'ruling.wrong')),
         h('p.verdict', null, r.ok ? t('ruling.stars', { n: r.stars }) : `${t('ruling.burn')} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
         h('ul.effects', null, ...effects.map((e) => h('li', null, e))),
-        ...r.ruling.items.map((it) => h('article.rule', null,
-          h('h3', null, t('ruling.rule', { id: it.id })), h('p.statement', null, it.statement),
-          ...it.lines.map((l) => h('div.bookline', null, h('small', null, lineLabel(l)), l.kind === 'code' ? h('pre', null, l.text) : html('p', null, l.html)))))),
-      h('footer.controls', null, h('button.tab.next.wide', { type: 'button', 'data-ga-action': 'continue' }, t(!r.ok ? 'ruling.retry' : more ? 'ruling.next' : 'ruling.finish'))));
+        rules, book),
+      h('footer.controls', null, bookBtn, h('button.tab.next.wide', { type: 'button', 'data-ga-action': 'continue' }, t(!r.ok ? 'ruling.retry' : more ? 'ruling.next' : 'ruling.finish'))));
   }
 
   function doneSheet(s) {
@@ -141,14 +177,15 @@ export function mount(root, game, data) {
     const el = e.target.closest('[data-ga-action]');
     if (!el || !el.dataset.gaAction) return;
     if (el.dataset.gaAction === 'done' && game.state.phase === 'read' && !fast) return fileIt(); // the stamp thuds first
-    game.act(el.dataset.gaAction);
+    if (el.dataset.line) jumpLine = Number(el.dataset.line);
+    if (!game.act(el.dataset.gaAction)) jumpLine = null;
   });
   document.addEventListener('keydown', (e) => {
     const s = game.state;
     if (e.key === 'Escape') {
       if (s.held) game.act('cancel');
       else if (s.phase === 'read' && sheetOpen) { sheetOpen = false; render(); }
-    } else if (s.phase === 'read' && sheetOpen && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
+    } else if (s.phase === 'read' && sheetOpen && s.view === 'full' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.live) { e.preventDefault(); game.act(e.target.dataset.gaAction); }
   });
   const pairs = (src, dst) => {

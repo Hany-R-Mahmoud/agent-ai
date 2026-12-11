@@ -238,5 +238,45 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
   .go { width: 280px; }
 }
 /* the ruling sheet keeps its button in the flow, so the book lines scroll fully above it */
-.sheet.ruling .controls { height: auto; flex: none; justify-content: flex-end; padding: 10px 22px calc(12px + env(safe-area-inset-bottom)); border-top: var(--bw) solid var(--line-soft); }
+.sheet.ruling .controls { height: auto; flex: none; justify-content: space-between; padding: 10px 22px calc(12px + env(safe-area-inset-bottom)); border-top: var(--bw) solid var(--line-soft); }
 .sheet.ruling .tab { position: static; }
+
+/* key points first: the leaflet card and the ruling's rules */
+[hidden] { display: none !important; }
+.hbtns { display: flex; align-items: center; gap: 8px; }
+.pill { min-width: var(--tap); min-height: var(--tap); padding: 0 16px; border: var(--bw) solid var(--fg); border-radius: var(--r-full); background: var(--white); color: var(--fg); font: 700 var(--fs-base)/1 var(--font-body); box-shadow: var(--shadow-sm); }
+.pill:hover, .tab.back[aria-pressed="true"] { background: var(--amber); }
+.sheet.kp .page { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 16px; }
+.kplabel { display: inline-block; margin-right: 10px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--mint); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 2px 14px; }
+.kphint { display: inline; font-size: var(--fs-sm); color: var(--fg-soft); }
+.points { list-style: none; counter-reset: pt; display: flex; flex-direction: column; gap: 10px; margin: 12px 0 6px; padding-right: 4px; }
+.pt { width: 100%; min-height: var(--tap); display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; text-align: left; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 8px 14px 8px 10px; font-size: var(--fs-read); font-weight: 600; line-height: 1.4; }
+.pt::before { counter-increment: pt; content: counter(pt); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: var(--bw) solid var(--fg); background: var(--amber); color: var(--fg); font: 800 var(--fs-sm)/1 var(--font-head); }
+.points li:nth-child(4n+2) .pt::before { background: var(--mint); }
+.points li:nth-child(4n+3) .pt::before { background: var(--pink); }
+.points li:nth-child(4n+4) .pt::before { background: var(--violet-deep); color: var(--on-accent); }
+.pt:hover { background: var(--violet-tint); }
+.rpoints { list-style: none; margin: 6px 0 4px; }
+.rpoints li { position: relative; padding-left: 26px; margin-bottom: 8px; font-size: var(--fs-read); line-height: 1.45; font-weight: 600; }
+.rpoints li::before { content: ""; position: absolute; left: 4px; top: .5em; width: 12px; height: 12px; border-radius: 50%; border: var(--bw) solid var(--fg); background: var(--mint); }
+.fold { margin-bottom: 12px; }
+.rulerow { width: 100%; min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); color: var(--violet-deep); font: 800 var(--fs-base)/1 var(--font-head); letter-spacing: .04em; text-transform: uppercase; }
+.rulerow::after { content: "+"; font-size: var(--fs-lg); line-height: 1; color: var(--fg); }
+.rulerow[aria-expanded="true"]::after { content: "\2212"; }
+.rulerow:hover { background: var(--violet-tint); }
+.fold .rpoints { margin: 10px 4px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .pt, .pill, .rulerow { transition: transform var(--dur) var(--ease-bounce), box-shadow var(--dur) var(--ease-bounce), background-color var(--dur) ease; }
+  .pt:hover, .rulerow:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-pop); }
+  .pt:active, .rulerow:active { transform: translate(2px, 2px); box-shadow: none; }
+  .pill:hover { transform: scale(1.08); }
+}
+@media (max-width: 600px) {
+  .pt { grid-template-columns: 30px 1fr; gap: 10px; padding: 8px 10px 8px 8px; font-size: var(--fs-base); line-height: 1.4; }
+  .pt::before { width: 30px; height: 30px; }
+  .points { gap: 8px; margin-top: 10px; }
+  .rpoints li, .kphint { font-size: var(--fs-base); }
+  .sheet header { padding-right: 6px; }
+  .pill { padding: 0 12px; }
+  .sheet.kp { top: 9%; height: 91%; }
+}

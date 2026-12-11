@@ -16,7 +16,7 @@ export function createGame({ data }) {
   const emit = () => { if (!quiet) listeners.forEach((f) => f(s)); };
   const fresh = (seed) => ({
     phase: 'title', step: 'title', seed, retries: 0,
-    page: 0, pages: 2,
+    view: 'points', page: 0, pages: 2, // a leaflet opens on its key points; 'full' is the pager
     caseIdx: 0, nCases: data.firstPass.messages.length, case: null, build: null, held: null,
     lamps: LAMPS, cold: false, caseStars: [], result: null, stars: 0,
     done: [], best: {}, saved: true,
@@ -120,7 +120,9 @@ export function createGame({ data }) {
     const ok = legal().some((x) => x.id === (id?.id ?? id));
     if (!ok) return false;
     if (kind === 'idle') return true;
-    if (kind === 'start') Object.assign(s, { phase: 'read', step: 'S001', page: 0 });
+    if (kind === 'start') Object.assign(s, { phase: 'read', step: 'S001', view: 'points', page: 0 });
+    else if (kind === 'full') Object.assign(s, { view: 'full', page: 0 });
+    else if (kind === 'points') s.view = 'points';
     else if (kind === 'next') s.page += 1;
     else if (kind === 'back') s.page -= 1;
     else if (kind === 'done') {
@@ -148,7 +150,9 @@ export function createGame({ data }) {
     const idle = { id: 'idle', label: 'Wait', idle: true };
     if (s.phase === 'title') return [{ id: 'start' }, idle];
     if (s.phase === 'read') {
-      return [...(s.page > 0 ? [{ id: 'back' }] : []), ...(s.page < s.pages - 1 ? [{ id: 'next' }] : [{ id: 'done' }]), idle];
+      // key points: Done counts the leaflet as read; the pager is one tap away and Back on its first page returns here
+      if (s.view === 'points') return [{ id: 'full' }, { id: 'done' }, idle];
+      return [...(s.page > 0 ? [{ id: 'back' }] : []), { id: 'points' }, ...(s.page < s.pages - 1 ? [{ id: 'next' }] : [{ id: 'done' }]), idle];
     }
     if (s.phase === 'ruling') return [{ id: 'continue' }, idle];
     if (s.phase !== 'bench') return [idle];
@@ -196,7 +200,7 @@ export function createGame({ data }) {
   return {
     get state() { return s; },
     reset, act, legal, tags, sent, subscribe: (f) => (listeners.add(f), () => listeners.delete(f)),
-    setPages: (k) => { s.pages = Math.max(1, k); s.page = Math.min(s.page, s.pages - 1); },
+    setPages: (k, at = s.page) => { s.pages = Math.max(1, k); s.page = Math.min(at, s.pages - 1); },
     snapshot: () => JSON.parse(JSON.stringify(s)),
     restore: (snap) => { s = JSON.parse(JSON.stringify(snap)); emit(); },
     withoutNotifications: (run) => { const was = quiet; quiet = true; try { return run(); } finally { quiet = was; } },

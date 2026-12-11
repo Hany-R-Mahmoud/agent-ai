@@ -1,0 +1,27 @@
+// Builds the game's chapter data. Only this script writes agent-book-game/game/data/ch2/ (PLAN R40).
+// Part 1 (this file today): key points. Spec 1 adds the book part (units, footnotes, figures).
+// Usage: node tools/build-data.mjs   (exit 1 and no output files if the key-points check finds a problem)
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { checkKeyPoints } from './check-key-points.mjs';
+
+const bf = join(dirname(fileURLToPath(import.meta.url)), '..');
+const outDir = join(bf, 'agent-book-game', 'game', 'data', 'ch2');
+
+const { kp, problems } = checkKeyPoints();
+for (const p of problems) console.log(p);
+console.log(`${problems.length} problems`);
+if (problems.length) process.exit(1);
+
+const points = (list) => list.map(({ text, lines }) => ({ text, lines }));
+const out = {
+  v: 1,
+  units: Object.fromEntries(kp.units.map((u) => [u.id, { lines: u.lines, points: points(u.points) }])),
+  rules: Object.fromEntries(kp.rules.map((r) => [r.id, { points: points(r.points) }])),
+};
+
+mkdirSync(outDir, { recursive: true });
+const file = join(outDir, 'key-points.json');
+writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`);
+console.log(`wrote ${file.replace(`${bf}/`, '')}: ${kp.units.length} units, ${kp.rules.length} rules`);

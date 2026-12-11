@@ -91,5 +91,14 @@
   "done.title": "Capsules accepted",
   "done.stars": "{n} stars on this bench",
   "done.next": "Next: S006, the full account of this loop.",
-  "done.skip": "Greybox: S002 to S006 were skipped for now."
+  "done.skip": "Greybox: S002 to S006 were skipped for now.",
+
+  "kp.label": "Key points",
+  "kp.hint": "Tap a point to read it in the book.",
+  "kp.book": "Book",
+  "kp.full": "Book: full text",
+  "kp.points": "Points",
+  "kp.pointsAria": "Back to the key points",
+  "ruling.book": "Book",
+  "ruling.bookAria": "Book lines"
 }

@@ -13,7 +13,8 @@ export function installGA(game) {
       game.reset(want, params.get('step'));
     },
     state: jsonState,
-    status: () => (game.state.phase === 'done' ? 'won' : 'playing'),
+    // A read step (?step=S001) is won at Done, from the key points or the last page; the greybox then walks on to the bench.
+    status: () => (game.state.phase === 'done' || (params.get('step') === 'S001' && game.state.done.includes('S001')) ? 'won' : 'playing'),
     legalActions: () => game.legal().map((a) => ({ id: a.id, label: a.label ?? a.id, type: a.id.split(':')[0], ...(a.idle ? { idle: true } : {}) })),
     step: (a) => game.act(idOf(a)),
     progress: () => ({ title: 0, read: 0.1, bench: 0.3 + (0.2 * game.state.caseIdx) / game.state.nCases, ruling: 0.5, done: 1 })[game.state.phase],
