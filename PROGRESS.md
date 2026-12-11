@@ -29,6 +29,7 @@
 - 2026-12-11: OWNER GATE 2 (style) re-opened as revision 2 of the owner's GATE 3 feedback: `npx ga checkpoint agent-book-game style` in the background, log `.logs/gate-style-r2.log`, server PID 41746. Lead context 212k at the gate (over 200k): handover check below.
 - 2026-12-11: GATE 2 (style, revision 2) verdict, owner's words: "Approve style". Recorded with `ga checkpoint … style --revision e4352bc6… --verdict approve`; server 41746 stopped. OWNER GATE 3 (greybox) re-opened as revision 2: `npx ga checkpoint agent-book-game greybox` in the background, log `.logs/gate-greybox-r2.log`, server PID 43304. No new worker needed.
 - 2026-12-11: GATE 3 (greybox, revision 2) verdict, owner's words: "Approve greybox". Recorded with `ga checkpoint … greybox --revision 4d5df586… --verdict approve`; server 43304 stopped. Gates 1–3 passed; P2 done. Lead 2 context over 200k: handover before P3.
+- 2026-12-11: owner asked for the assets prompt. The package's `visual-assets-prompt.md` was still stage 1 (manifest only). Lead wrote the stage 2 build copy `docs/visual-assets-prompt.md` (package not edited): manifest + `cast-clerk.webp` row, art direction for the Playful Geometric look (O-2), the `key-art.webp` prompt with negative prompt, checks and how to send. Stage 3 prompts wait for the owner's approval of the key art. Dispatcher notes in that file: add `cast-clerk.webp` to the package manifest after the run; O-2 replaces the concept's dark night key art.
 
 ## Rounds
 | Step | Worker rounds | Review rounds |
