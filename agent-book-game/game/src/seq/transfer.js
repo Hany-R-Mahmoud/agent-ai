@@ -1,0 +1,78 @@
+// Transfer code (D11, PLAN section 4): AB1-<base64url(canonical JSON, no padding)>-<crc32 hex8>. Pure: no DOM, no storage.
+// Only `v`, `done`, `best` and `answers` travel; seals, reads, reviews, labs and the resume point stay on the device (data/expected/transfer-code.json).
+const PREFIX = 'AB1-';
+const TABLE = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+
+const crc32 = (bytes) => {
+  let c = 0xffffffff;
+  for (const b of bytes) c = TABLE[(c ^ b) & 0xff] ^ (c >>> 8);
+  return ((c ^ 0xffffffff) >>> 0).toString(16).padStart(8, '0'); // unsigned, 8 lowercase hex, zero-padded
+};
+
+// Sorted keys at every level, no spaces. Built as a string, so integer-like keys keep their sorted place.
+// shortcut: keys sort by UTF-16 unit, the same order as code points for the ASCII ids the game uses; revisit if a key ever holds an astral character.
+const canon = (x) => (Array.isArray(x)
+  ? `[${x.map(canon).join(',')}]`
+  : x && typeof x === 'object'
+    ? `{${Object.keys(x).sort().map((k) => `${JSON.stringify(k)}:${canon(x[k])}`).join(',')}}`
+    : JSON.stringify(x));
+
+const toB64u = (bytes) => {
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b); // bytes, never text: the text went through TextEncoder first
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const fromB64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0));
+
+export function encode(save) {
+  const bytes = new TextEncoder().encode(canon({ v: 1, done: save.done, best: save.best, answers: save.answers }));
+  return `${PREFIX}${toB64u(bytes)}-${crc32(bytes)}`;
+}
+
+const strings = (a) => Array.isArray(a) && a.every((x) => typeof x === 'string');
+const mapOf = (m, ok) => m && typeof m === 'object' && !Array.isArray(m) && Object.values(m).every(ok);
+// Only the shape: never A3 (the 20-code-point rule) or whether the steps follow each other (R29, R30).
+const shaped = (p) => p && typeof p === 'object' && !Array.isArray(p) && p.v === 1 && strings(p.done) && mapOf(p.best, Number.isInteger) && mapOf(p.answers, (x) => typeof x === 'string');
+
+// Objects come out with no prototype, so a `__proto__` key in a pasted code is plain data.
+const bare = (_, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.assign(Object.create(null), v) : v);
+
+// {ok: true, data} or {ok: false, error: 'prefix' | 'encoding' | 'checksum' | 'shape'}
+export function decode(code) {
+  const text = String(code ?? '').trim();
+  if (!text.startsWith(PREFIX)) return { ok: false, error: 'prefix' };
+  const rest = text.slice(PREFIX.length);
+  const cut = rest.lastIndexOf('-'); // base64url may hold "-", so the checksum is what follows the last one
+  const body = rest.slice(0, cut);
+  const crc = rest.slice(cut + 1);
+  if (cut < 0 || !/^[0-9a-f]{8}$/.test(crc) || !/^[A-Za-z0-9_-]+$/.test(body)) return { ok: false, error: 'encoding' };
+  let bytes;
+  let data;
+  try {
+    bytes = fromB64u(body);
+  } catch {
+    return { ok: false, error: 'encoding' };
+  }
+  if (crc32(bytes) !== crc) return { ok: false, error: 'checksum' };
+  try {
+    data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes), bare);
+  } catch {
+    return { ok: false, error: 'encoding' };
+  }
+  return shaped(data) ? { ok: true, data } : { ok: false, error: 'shape' };
+}
+
+const len = (s) => [...s].length; // code points, not UTF-16 units
+
+// Union of done (sorted); highest best per family; the longer answer per question by code points, a tie keeps this device's (`local`).
+export function merge(local, incoming) {
+  const best = Object.assign(Object.create(null), local.best);
+  for (const [f, n] of Object.entries(incoming.best)) best[f] = Math.max(best[f] ?? n, n);
+  const answers = Object.assign(Object.create(null), local.answers);
+  for (const [q, text] of Object.entries(incoming.answers)) if (len(text) > len(answers[q] ?? '')) answers[q] = text;
+  return { v: 1, done: [...new Set([...local.done, ...incoming.done])].sort(), best, answers };
+}

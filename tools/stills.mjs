@@ -618,6 +618,41 @@ try {
     };
     if (process.argv.includes('--only=questions')) { await questionStills(); await ctx.close(); continue; }
 
+    // Spec 7a: the index with Export and Import, an Export page (a short code, then the long code of a finished chapter), the Import page empty,
+    // a bad code, a good code (summary and the question), and the index after Yes. `--only=transfer` runs just these.
+    const transferStills = async () => {
+      const T = { timeout: 3000 };
+      const index = async () => { await page.locator('.idxbtn').click(T); await settle(page); };
+      await open();
+      await jump('S003');
+      await index();
+      await save('transfer-index');
+      await page.locator('.pbtn[data-p="export"]').click(T);
+      await save('transfer-export');
+      await open();
+      await page.evaluate(() => window.__abg.finishAll());
+      await settle(page);
+      await index();
+      await page.locator('.pbtn[data-p="export"]').click(T);
+      await save('transfer-export-full');
+      await open();
+      await jump('S003');
+      await index();
+      const code = await page.evaluate(async () => (await import('/game/src/seq/transfer.js')).encode({ done: ['S001', 'S002', 'S003'], best: { messages: 3 }, answers: { Q1: 'Keep tool pairs.' } }));
+      await page.locator('.pbtn[data-p="import"]').click(T);
+      await save('transfer-import');
+      await page.locator('#pcode').fill(`${code.slice(0, 20)}x${code.slice(21)}`);
+      await page.locator('.pcheck').click(T);
+      await save('transfer-bad');
+      await page.locator('#pcode').fill(code);
+      await page.locator('.pcheck').click(T);
+      await save('transfer-good');
+      await page.locator('.pyes').click(T);
+      await settle(page);
+      await save('transfer-merged');
+    };
+    if (process.argv.includes('--only=transfer')) { await transferStills(); await ctx.close(); continue; }
+
     // S034, the prompt-rules bench (sop): the stop pin in hand, pin and backup stamp placed with a copy parcel walked at 1.1 MB, a wrong ruling (stream coil too), then a review draw.
     // `--only=sop` runs just these.
     const sopStills = async () => {
