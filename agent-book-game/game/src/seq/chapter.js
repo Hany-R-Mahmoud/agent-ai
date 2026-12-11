@@ -24,7 +24,7 @@ export async function loadChapter(base = 'data/ch2/') {
     rules, // {K1: {id, statement, section, lines?}}
     rooms, // hall order: {id, nameKey, steps: [first, last], art}
     firstPass, // {stepId: [caseId, ...]}
-    keyPoints, // {v, units: {unitId: {lines, points}}, rules: {Kn: {points}}}
+    keyPoints, // {v, units: {unitId: {lines, points}}, rules: {Kn: {points}}, answers: {questionId: {points}}}
     unit: (id) => get(`book/units/${id}.json`), // rendered unit: {id, heading, blocks}
     cases: (family) => get(`cases/${family}.json`), // {family, replay, cases}
   };

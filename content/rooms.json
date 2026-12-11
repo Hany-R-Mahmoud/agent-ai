@@ -6,5 +6,5 @@
  { "id": "skills", "nameKey": "room.skills", "steps": ["S044", "S052"], "art": "part-skills.webp" },
  { "id": "status", "nameKey": "room.status", "steps": ["S053", "S061"], "art": "part-status.webp" },
  { "id": "compression", "nameKey": "room.compression", "steps": ["S062", "S073"], "art": "part-compression.webp" },
- { "id": "close", "nameKey": "room.close", "steps": ["S074", "S083"], "art": "area-ch2.webp" }
+ { "id": "close", "nameKey": "room.close", "steps": ["S074", "S083"], "art": "chapter-end.webp" }
 ]

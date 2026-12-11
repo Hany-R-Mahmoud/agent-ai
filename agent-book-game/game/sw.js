@@ -1,7 +1,7 @@
 // Offline cache. The VERSION and FILES between the markers are written by tools/build-sw.mjs: re-run it after any change to a listed file.
 // Cache-first for listed files of this origin only; lab links, other origins and unlisted URLs go to the network untouched. Never reads localStorage.
 /* build-sw:start */
-const VERSION = '8af8cf8ca569';
+const VERSION = '0ee11a6074b3';
 const FILES = [
   'LICENSE-book.txt',
   'art.css',
@@ -116,6 +116,7 @@ const FILES = [
   'fonts/plus-jakarta-sans-latin-500-normal.woff2',
   'fonts/plus-jakarta-sans-latin-600-normal.woff2',
   'fonts/plus-jakarta-sans-latin-700-normal.woff2',
+  'fonts/temml/LICENSE',
   'fonts/temml/Temml-Local.css',
   'fonts/temml/Temml.woff2',
   'i18n/en.json',
