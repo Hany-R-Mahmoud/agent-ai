@@ -45,4 +45,4 @@ Why the Hatch leads: it is the only one that passes. Every turn has a price on b
 
 ## Where the details are
 
-Full concept file (shared rules, the first-pass case list, both concepts, all review rounds): `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/unpublished/agent-book-game/agent-book-game/design/concept.md`
+Full concept file (shared rules, the first-pass case list, both concepts, all review rounds): `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/unpublished/agent-book-game/docs/concept.md` (moved there after GATE 1)

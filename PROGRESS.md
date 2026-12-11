@@ -19,6 +19,7 @@
 - 2026-12-11: red-team `docs/red-team.md`, 43 findings, all accepted into `docs/PLAN.md` (commit `606df20`). Adjusted: R7 — `concept.md` moves to `docs/` after GATE 1 (not mid-review); R32 — service worker registers only off localhost or with `?sw=1`. Oracle rounding switched to half-up (R20) by worker oracle-round; still 0 of 151 (`548dea6`).
 - 2026-12-11: concepts round 1: Hatch 14, Wharf 13 (both 1 on real decisions). Round 2 (Hatch only): 16/16, pass line 13, no hard-constraint failure (`c2e0291`). Lead rejected the author's "player picks order inside a bench run" (D5); fixed book order (I-16). First-pass case list and star model in PLAN I-15. Gate pack `docs/gate-1-concept.md`.
 - 2026-12-11: OWNER GATE 1 (concept) opened.
+- 2026-12-11: GATE 1 verdict, owner's words: "The Clerk's Hatch". Recorded in `docs/concept.md` (moved from `agent-book-game/design/`, R7). Title set in `ga.json`; template `room-management`, style `ink-and-paper`. Open decisions not answered → lead defaults: book order (no S007 override, I-14); `cast-clerk.webp` slot kept (D-1). Both can change at a later gate. Lead continued after compaction (context 126k < 200k).
 
 ## Rounds
 | Step | Worker rounds | Review rounds |
@@ -41,7 +42,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 ## Appendix D — Deferred blockers
 | # | Blocker | Evidence | Unlock |
 |---|---|---|---|
-| D-1 | 0 of 14 owner images in `assets/`: `icon-512.png` 512×512, `icon-192.png` 192×192, `icon-maskable-512.png` 512×512, `key-art.webp` 1600×1200, `key-art-tall.webp` 1080×1920, `area-ch2.webp` 1600×1200, `part-api.webp`, `part-cache.webp`, `part-prompts.webp`, `part-skills.webp`, `part-status.webp`, `part-compression.webp`, `chapter-end.webp` (each 1200×900), `social.png` 1200×630. Grey placeholder shapes stand in (D9). | `assets/` empty at start (dispatcher brief). Prompts written only after OWNER GATE 1 (`visual-assets-prompt.md`). | Owner sends images; dispatcher runs `/orchestrator-workflow assets agent-book-game`. |
+| D-1 | 0 of 14 owner images in `assets/`: `icon-512.png` 512×512, `icon-192.png` 192×192, `icon-maskable-512.png` 512×512, `key-art.webp` 1600×1200, `key-art-tall.webp` 1080×1920, `area-ch2.webp` 1600×1200, `part-api.webp`, `part-cache.webp`, `part-prompts.webp`, `part-skills.webp`, `part-status.webp`, `part-compression.webp`, `chapter-end.webp` (each 1200×900), `social.png` 1200×630; plus the concept's added slot `cast-clerk.webp` 900×1200 transparent (GATE 1, kept by default). Grey placeholder shapes stand in (D9). | `assets/` empty at start (dispatcher brief). Prompts written only after OWNER GATE 1 (`visual-assets-prompt.md`). | Owner sends images; dispatcher runs `/orchestrator-workflow assets agent-book-game`. |
 
 ## Prompt findings
 | # | Spec section | Prompt says | Data needs | Built |
@@ -50,10 +51,6 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | F-2 | §0 `requirements.json` | `ruleSources` from `data/knowledge-rules.json` | its `scope` is free text; the Game-Anything schema needs `public`/`private` | `public`, text moved to `summary` |
 | F-3 | data | `sections.json` `footnoteRefs` | `research-extension-editable-and-composable-kv-cache` lists `[]` but its text cites `ch2-2` | refs built from the text (R13) |
 
-Waiting on owner: concept, docs/gate-1-concept.md (no review server for this gate), revision c2e0291+, still /Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/unpublished/agent-book-game/docs/gate-1-concept.md
-
 ## Next
-- HANDOVER READY: phase 1 (lead context 257k > 200k at GATE 1; no workers running, nothing uncommitted). A fresh lead resumes here with the continue brief; owner decisions are all in this file and the dispatcher brief.
-- On the owner's concept verdict: record it in `agent-book-game/design/concept.md` (`## Owner verdict, GATE 1`, exact words); remove the `Waiting on owner:` line; apply decision 2 (I-14) and decision 4 (image slots: update D-1 list); set the final `title` in `ga.json`, re-run `npx ga spec-check agent-book-game --lint`; move `concept.md` to `docs/concept.md` (R7) and fix references.
-- Then: tell the dispatcher the world is chosen (visual-assets stage 2: art direction + `key-art.webp` prompt is the writer's job, not the build's).
-- Then P1 style mock-up worker (stills 1280×800 and 390×844 en, grey shapes for key art, `production/evidence/target-set.json`), then OWNER GATE 2 via `npx ga checkpoint agent-book-game style` in the background.
+- Tell the dispatcher the world is chosen (visual-assets stage 2: art direction + `key-art.webp` prompt is the writer's job, not the build's).
+- P1 style mock-up worker (stills 1280×800 and 390×844 en, grey shapes for key art, `production/evidence/target-set.json`), then OWNER GATE 2 via `npx ga checkpoint agent-book-game style` in the background.

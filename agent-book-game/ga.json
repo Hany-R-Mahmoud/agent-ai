@@ -1,6 +1,6 @@
 {
   "id": "agent-book-game",
-  "title": "Agent Book",
+  "title": "The Clerk's Hatch",
   "version": "0.1.0",
   "entry": "game/index.html",
   "claims": { "knowledge": true, "agents": false },

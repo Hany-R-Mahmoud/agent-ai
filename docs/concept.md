@@ -708,3 +708,13 @@ Medium-high, unchanged. The what-if is a second `solve`/`consequence` call on an
 ### Ready for the owner's concept gate?
 
 **Yes.** 16 of 16 against 13, dimension 3 at 2, no hard-constraint failure. The five fixes are text and plan edits; fixes 1 and 2 should land before the gate pack so the first-pass trap claim and the star model stay true, because dimension 3 depends on them. No further revision round is needed for the score.
+
+## Owner verdict, GATE 1
+
+Owner's exact words (2026-12-11): "The Clerk's Hatch"
+
+Applied by the lead:
+1. Concept: The Clerk's Hatch. Template `room-management`, style pack `ink-and-paper`, teardown `management-sim.md`. Stack Wharf and Fault Desk are dropped.
+2. S007 before S006: the owner did not pick the override, so book order stands (PLAN I-14). The greybox reaches S007 through the test hook. The owner can still choose the override at a later gate.
+3. Title: "The Clerk's Hatch" (the owner's words, also the first title candidate).
+4. Image slot `cast-clerk.webp` (900 x 1200, transparent): kept, added to D-1. Until the owner sends it, the Clerk is a grey shape. The owner can drop it at any gate.
