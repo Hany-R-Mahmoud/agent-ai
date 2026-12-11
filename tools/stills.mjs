@@ -313,6 +313,25 @@ try {
       await save('pet-review');
     }
 
+    await open(); // S036, the billing bench: the type case (ticket and three tills), the ticket dropped in the commission till and probed, a wrong commit, then a review draw (a threshold gauge)
+    await jump('S036');
+    await save('bill-bench');
+    await page.locator('[data-bl="piece"]').click({ timeout: 3000 });
+    await page.locator('[data-bl="drop-percentage_based_one_time"]').click({ timeout: 3000 });
+    await page.locator('[data-bl="probe"]').click({ timeout: 3000 });
+    await save('bill-probe');
+    note(`${w}x${h} bill probe: ${await page.locator('.bl-probe').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+    await page.locator('button.lever').click({ timeout: 3000 });
+    await settle(page);
+    await save('bill-ruling');
+    note(`${w}x${h} bill ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+    if (extra) {
+      await page.evaluate(() => { window.__abg.finishAll(); window.__abg.jump('S036'); }); // finished step reopened: a review draw
+      await settle(page);
+      note(`${w}x${h} bill review case: ${await page.evaluate(() => { const s = window.__abg.state(); return `${s.case.id} counter=${s.counter} ${Object.keys(s.case).join(',')}`; })}`);
+      await save('bill-review');
+    }
+
     await jump('S011'); // the lab card stub
     await save('lab');
     note(`${w}x${h} lab card: ${await page.locator('.stepcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
