@@ -4,6 +4,7 @@ import { t } from '../i18n.js';
 import { plugins } from './benches/index.js';
 import { readSave } from '../save.js';
 import { points, chapterComplete } from '../seq/sequence.js';
+import { progressUi } from './progress-view.js';
 
 const KIND = { read: 'read', challenge: 'bench', question: 'question', lab: 'lab' };
 // a step the machine can play today: a leaflet, a lab card, or a bench whose family has a plugin
@@ -76,5 +77,7 @@ export function indexView(game, { onPick, onClose }) {
       h('span', null, t('points.of', { n: pointsOf(game, save), total: maxPoints(steps) })),
       complete ? h('b.icomplete', { role: 'status' }, t('index.complete', { n: required.length })) : null),
     h('div.ibody', null, ...rooms.map(group)));
-  return { el, focus: () => (el.querySelector('button.irow.here') ?? back).focus({ preventScroll: true }), reveal: () => el.querySelector('.irow.here')?.scrollIntoView({ block: 'center' }) };
+  const prog = progressUi(game, el); // Export and Import (Spec 7a): two buttons in the summary row, and the page they open over this sheet
+  el.querySelector('.isum').append(prog.actions);
+  return { el, focus: () => prog.focus() || (el.querySelector('button.irow.here') ?? back).focus({ preventScroll: true }), reveal: () => el.querySelector('.irow.here')?.scrollIntoView({ block: 'center' }) };
 }
