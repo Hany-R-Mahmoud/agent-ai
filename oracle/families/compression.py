@@ -1,6 +1,8 @@
 """compression: K41/K42 (trigger, ratio), K43/K44 (what to keep), K45 (five mechanisms), K46 (whole fact)."""
 from fractions import Fraction
 
+from num import round_half_up
+
 ACTIONS = {  # K43, K44
     "system_instruction": "keep_stable",
     "tool_definitions": "keep_stable",
@@ -45,7 +47,7 @@ def solve(case, ctx):
     if "toolResults" in case:
         return {"summarizeTogether": [r["id"] for r in case["toolResults"] if not r["tagged"]]}  # tagged ones are not summarized again
     if "processedChars" in case:
-        return {"ratioPercent": round(case["processedChars"] / case["originalChars"] * 100, 1)}
+        return {"ratioPercent": round_half_up(case["processedChars"] / case["originalChars"] * 100, 1)}
     if "items" in case:
         return {"actions": {i: ACTIONS[i] for i in case["items"]}}
     if "situation" in case:

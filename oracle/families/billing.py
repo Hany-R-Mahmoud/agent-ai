@@ -2,6 +2,8 @@
 import math
 from fractions import Fraction
 
+from num import round_half_up
+
 TYPES = {
     "negotiate_existing_bill_down": "percentage_based_one_time",
     "cancel_service": "fixed_fee",
@@ -20,7 +22,7 @@ def solve(case, ctx):
         return {"billingType": TYPES[case["taskKind"]]}
     if "oldMonthlyUSD" in case:  # commission only on savings from an existing bill
         savings = case["oldMonthlyUSD"] - case["newMonthlyUSD"]
-        return {"savingsUSD": savings, "commissionUSD": round(float(Fraction(str(savings)) * Fraction(str(case["rate"]))), 2)}
+        return {"savingsUSD": savings, "commissionUSD": round_half_up(float(Fraction(str(savings)) * Fraction(str(case["rate"]))), 2)}
     if "currentUSD" in case:  # avoided increase counts only if pre-agreed
         extra = case["possibleFutureUSD"] - case["currentUSD"] if case.get("preAgreedDefinition") else 0
         return {"countedSavingsUSD": extra}
@@ -28,7 +30,7 @@ def solve(case, ctx):
         rate = Fraction(str(case["usdPerMinute"]))
         exact = sum(case["minutes"]) * rate
         per_call = sum(_half_up(m * rate) for m in case["minutes"])
-        return {"exactUSD": round(float(exact), 2), "chargedUSD": _half_up(exact), "wrongPerCallRoundingUSD": per_call}
+        return {"exactUSD": round_half_up(float(exact), 2), "chargedUSD": _half_up(exact), "wrongPerCallRoundingUSD": per_call}
     p = case["successLikelihood"]  # K27: 30%, 60% and between are undefined
     if p > 0.6:
         return {"mode": "refundable"}
