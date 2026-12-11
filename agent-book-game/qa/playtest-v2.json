@@ -1,77 +1,83 @@
 {
-  "player": "blind-agent-1",
-  "packId": "c9494e71-927a-4dff-9ae3-8900247e16b0",
   "session": {
-    "id": "1372029f-e181-426e-b2e3-aa2a5097cb33",
-    "buildDigest": "sha256:8fdecf9e235f7017f0743c8d851f846445b035bae4441b219a07c02581db6996"
+    "id": "13f911f5-d914-4ced-a1db-a943e89a9884",
+    "buildDigest": "sha256:ca28576dcce077b1919cbd03e28d3afad292c477d0951b8701c521c206052576"
   },
+  "packId": "e1d6fbe5-75be-4105-bc09-c7a8a037edf9",
+  "player": "blind-agent-2026-12-11",
   "source": "agent",
   "reachedEnding": false,
   "firstPlay": {
-    "goal": "Title says Chapter 2, The Sorting Hall, The Clerk's Hatch. I guessed I was a clerk handling tube capsules and that the only thing to try was the purple 'Open the hatch' button. Nothing told me what the game is or what I am trying to achieve.",
-    "firstAction": "Tapped 'Open the hatch', then 'Continue' on a 'Now entering: Entry, 2 steps in this room' card, which opened a leaflet with six key points. I tapped one key point to see what it did and it opened a book page that repeated the same text.",
-    "result": "Read six leaflets (S001-S006) by tapping Done on each, earning 1 point per leaflet (6 points). At bench S007 (message list with call_abc123 / call_def456 ribbons) I pulled the Send lever without changing anything and got a clean ruling (2 stars after one Probe, 3 stars without). 'Next capsule' then served a second capsule of the same bench with swapped IDs. I could not find a way to rewire a ribbon (a drag from a tool pin to a hook did nothing), pulled Send and got 'The Clerk sends the capsule back'. Budget ended there on both sizes; S008-S011 (leaflet, second bench, leaflet, lab card) not reached.",
-    "startShot": "qa/blind/play-6fDQ6q/1.png",
-    "resultShot": "qa/blind/play-6fDQ6q/2.png"
+    "goal": "At about five seconds: I am at a clerk's hatch in a sorting hall. I should read some leaflets, then check capsules that come down a tube. The one visible control is the big purple 'Open the hatch' button, so that is what I tried first. I was fairly sure what to do on the title card, but I did not know what 'check a capsule' would mean yet.",
+    "firstAction": "Tapped 'Open the hatch', then 'Continue' on the 'Now entering: Entry, 2 steps in this room' card. I expected a game screen and got a leaflet: a 'Context Engineering' key-points list with a 'Done' button. I tapped a key point to see what happens: it opened a book page with the phrase highlighted, and a Points button to go back. Tapping Done printed a FILED stamp and moved to the next leaflet; the points counter went from 0 to 1. By 60 seconds I was still reading leaflets and had not touched a game yet. Six leaflets (S001 to S006) come before the first capsule.",
+    "result": "At 1280x800 I played the six leaflets, then the first bench (S007, 'Customer slip, capsule 1 of 3: is this message list ready to send?'). Capsule 1 was already right, so pulling Send gave 3 stars and a ruling card with rules K4 and K5. Capsule 2 had its two tool results attached to the wrong call ids. I tapped a ribbon end then the hook it belongs to, twice, which swapped the ids; Send then gave 3 stars. Capsule 3 had one tool result missing and I could not find a move to fix it, so I pulled Send: the Clerk sent it back, one lamp burned out and the room 'turns cold' for every later bench. A retry gave a new capsule with the same missing-result shape; I used Probe (costs 1 lamp) and ended with 1 of 3 lamps lit and still no clear move. I stopped there, before S008 to S011, so I did not see the second bench or the lab card. At 390x844 I played the same path through the capsule 1 ruling: layout fits, the board is vertical and usable by touch.",
+    "startShot": "qa/blind/play-DGQTWH/1.png",
+    "resultShot": "qa/blind/play-DGQTWH/2.png"
   },
   "issues": [
     {
       "severity": "P1",
-      "repro": "Bench S007 (both sizes): slip says 'Connect each ribbon to its hook, then pull the lever.' Ribbons are already drawn. Capsule 1: pulled Send with no change and was told 'clean capsule'. Capsule 2 (IDs swapped): drag from a tool pin to a hook did nothing visible, tapping hooks/ribbons gave no hint; Send returned 'sends the capsule back'.",
-      "consequence": "I could not tell what my move was. Capsule 1 felt like a yes/no menu ('is it ready to send?') with the answer Send; capsule 2 asked for a rewiring I could not find. Core action unclear or broken for a new player.",
-      "evidence": "qa/blind/play-6fDQ6q/3.png"
+      "repro": "S007 bench, capsule 3 of 3: the tray holds only one tool result and the second hook (call_def456) has an empty ring. Question: 'Is this message list ready to send?'. Visible moves: Send, Probe (costs 1 lamp), and a ribbon end that has nothing to connect to.",
+      "consequence": "I could not tell the right move. The only way to answer 'no' is not on screen. Pulling Send was the obvious try and cost a lamp for the rest of the room; Probe cost another. A new player ends with 1 of 3 lamps before the second bench and feels punished for a question that gave no choice. The hint line 'A capsule may already be right: then just pull Send' hides that the other case is not wiring.",
+      "evidence": "qa/blind/play-DGQTWH/3.png"
+    },
+    {
+      "severity": "P1",
+      "repro": "After the failed Send and 'Try a new capsule', press Probe on the new capsule 3.",
+      "consequence": "Probe text reads 'get_exchange_rate answered by nothing ... The Clerk reads the rules before anything else.' It says what is wrong but not what to do, so it spends a lamp and still leaves the move unknown. Lamps showed 1 lit and 2 dark afterwards.",
+      "evidence": "qa/blind/play-DGQTWH/4.png"
     },
     {
       "severity": "P2",
-      "repro": "Bench S007: compare the board for the correct capsule 1 with the wrong capsule 2.",
-      "consequence": "The crossed ribbons look identical whether the pairing is right or wrong, so the board gives no visual way to check a pairing before sending. Only the ruling text reveals the error.",
-      "evidence": "qa/blind/play-6fDQ6q/3.png"
+      "repro": "S007 capsule 1: two ribbons cross each other, and this was the correct capsule. In capsule 2 the ribbons looked neat and nested after I swapped them, and that was also correct.",
+      "consequence": "Crossed ribbons read as 'tangled, so wrong' to a new player, but here they meant right. Ribbon ends are small circles under the cards, easy to miss, and it was unclear which end to tap first. I only solved capsule 2 by reading the text ids on the tool cards, not from the ribbons.",
+      "evidence": "qa/blind/play-DGQTWH/5.png"
     },
     {
       "severity": "P2",
-      "repro": "Title through S006: Open the hatch, Continue, then Done on each of six leaflets in a row (S001, S002, S003-S006). Each leaflet lists six key points, then a book page that restates them.",
-      "consequence": "About ten screens of dense jargon text before the first thing to do; no line saying what the game is or why I read. Title says 'Chapter 2' with no chapter 1. Tapping a key point silently opens a book page that repeats the same sentences. Easy to tap Done without reading.",
-      "evidence": "qa/blind/play-6fDQ6q/4.png"
+      "repro": "From the title, tap through Entry and Tube Room: six leaflets in a row (S001 to S006), each a list of 6 key points plus a second book layer, before any capsule appears.",
+      "consequence": "About a minute of reading with only a Done button to press. Pressing Done gives a point for no check that the text was read. Long titles such as 'Context: Putting Model Capability to Work on a Specific Task' wrap to three lines on the card. A player who wants to play, not read, will tap Done blindly.",
+      "evidence": "qa/blind/play-DGQTWH/6.png"
     },
     {
       "severity": "P2",
-      "repro": "Bench S007: pull Send (ruling says '2 stars' or '3 stars'), then close the ruling.",
-      "consequence": "The header pill still shows three empty stars and the points stay at 6, so the result does not seem to count. 'Next capsule' (even after 3 stars) serves another capsule of the same bench instead of moving on; hall-map dot for S007 and the later steps (dashed) do not change, and I could not find how many capsules there are or how to leave the bench to S008 within my budget.",
-      "evidence": "qa/blind/play-6fDQ6q/5.png"
-    },
-    {
-      "severity": "P2",
-      "repro": "390x844, bench S007: board is clipped to the top four cards; the second tool card and the full ribbon area are hidden; the ribbons sit squeezed at the right edge; the bottom step strip is cut off (S003 half hidden, S011 off-screen); Send is a small switch at the bottom right.",
-      "consequence": "On a phone I cannot see the whole message list before pulling the lever, so the ribbon puzzle is not playable from the visible screen without finding an inner scroll.",
-      "evidence": "qa/blind/play-6fDQ6q/6.png"
+      "repro": "Pull Send on any capsule at 1280x800: a ruling card opens with a stars line, a one-line verdict, then rule K4 open and rule K5 collapsed.",
+      "consequence": "Each ruling covers the board with about 80 words of rules text before the next capsule, so the reward for a right answer is a reading task. The header points counter still read 6 after two 3-star capsules, so I could not see what the stars earned.",
+      "evidence": "qa/blind/play-DGQTWH/2.png"
     },
     {
       "severity": "P3",
-      "repro": "Bench S007, tap Probe.",
-      "consequence": "A 'What the Clerk does now' panel covers the lower part of the slip area and hall map, uses jargon ('Calls with no result: 0. Results with no call: 0') and silently spends a lamp (3 lamps to 2, final 2 stars instead of 3). Nothing says Probe has a cost.",
-      "evidence": "qa/blind/play-6fDQ6q/7.png"
+      "repro": "Title card says 'Chapter 2 . The Sorting Hall'; the first leaflet says 'Chapter 1 compared context to...'.",
+      "consequence": "A new player lands in the middle of a book with no Chapter 1 and no hint of what the game is called. Mild.",
+      "evidence": "qa/blind/play-DGQTWH/1.png"
     },
     {
       "severity": "P3",
-      "repro": "Ruling after the wrong capsule.",
-      "consequence": "Wording slips: 'The two messages.append calls' reads like a typo; 'The room's cold mark is lit' is unexplained; rule bullet says 'Swap the two call IDs...' describing the mistake, not what to do. Rule box also needs scrolling on mobile to read all four bullets.",
-      "evidence": "qa/blind/play-6fDQ6q/8.png"
+      "repro": "Look at the bottom step strip: chips read 'R S001', 'B S007', 'L S011' with no legend, and 'Index' appears both top right and at the end of the strip. At 390x844 the strip is cut off: S003 starts off-screen left and S011 is off-screen right.",
+      "consequence": "The letters R, B and L are not explained, and a phone player cannot see the lab card chip without scrolling the strip.",
+      "evidence": "qa/blind/play-DGQTWH/7.png"
+    },
+    {
+      "severity": "P3",
+      "repro": "At 390x844 the how-to line ('Tap a ribbon end, then tap the hook it belongs to...') sits below the board in small text next to Probe and End.",
+      "consequence": "Easy to miss on a phone; the vertical board is otherwise clear and fits without scrolling.",
+      "evidence": "qa/blind/play-DGQTWH/7.png"
     }
   ],
-  "observations": "No earlier exposure to the game, build, code or plans. Opened at 1280x800 then 390x844 on a fresh browser profile per run (scripted replay of taps, so each run started from the title). No page errors seen in the console. Visuals are bright, readable and consistent; room intro cards and the step strip (R reading, B bench, L lab) are clear once seen. After the first-bench ruling the loop of capsules was the main uncertainty.",
+  "observations": "Fresh profile each run. Opening guidance was on. I did not see anything before this run. I drove the game with Playwright: tapping visible text and buttons; at 390x844 with touch emulation. Timing: the title, room card, leaflet and first capsule all fit on screen at both sizes; no horizontal scroll at either size; no console errors seen. The art and tone are clear and friendly; room intro cards ('Now entering, 2 steps in this room') helped. What felt like a menu: the key-points list on each leaflet offers six items to tap but gives no reason to tap any; the first capsule says 'just pull Send', which reads like a quiz with Send as the only answer button. Retry: after the failed capsule 3 I used 'Try a new capsule'; the board reset to a new capsule of the same shape with 'Example data' label and lamps stayed burnt. Steps reached: S001 to S006 leaflets and S007 (capsules 1, 2, 3) at 1280x800; S001 to S007 capsule 1 ruling at 390x844. Not reached: S008 leaflet, S009 bench, S010 leaflet, S011 lab card.",
   "pending": [
-    "S008-S011 (leaflet, second bench S009, leaflet S010, lab card S011) not reached at 1280x800 or 390x844",
-    "Retry/second capsule outcome after a fixed rewiring not seen (could not find the rewire gesture)",
-    "Real touch gestures (drag with finger) not tested; only mouse taps on a touch-enabled context",
-    "Mobile title and leaflet pages beyond the first screenshot not reviewed; timings not measured"
+    "S008 to S011 (leaflet, second bench, leaflet, lab card) at 1280x800 and at 390x844",
+    "Capsules 2 and 3 of S007 at 390x844 (ribbon wiring by touch not tested)",
+    "Keyboard play not tested",
+    "Sound and settings not tested"
   ],
   "isolated": true,
   "pack": {
     "game": "agent-book-game",
     "version": "0.1.0",
     "entry": "game/index.html",
-    "digest": "sha256:8fdecf9e235f7017f0743c8d851f846445b035bae4441b219a07c02581db6996",
-    "packId": "c9494e71-927a-4dff-9ae3-8900247e16b0",
+    "digest": "sha256:ca28576dcce077b1919cbd03e28d3afad292c477d0951b8701c521c206052576",
+    "packId": "e1d6fbe5-75be-4105-bc09-c7a8a037edf9",
     "pipelineVersion": 2
   },
   "shotPathsRelativeTo": "game package root"
