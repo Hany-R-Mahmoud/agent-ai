@@ -67,7 +67,7 @@
 | G3 rev kp-wire | 1 (+ lead aria-label fix) | lead looked at reading still; build-data 0 problems, check, lint |
 
 ## Executor notes
-Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11 (lead 3 resumed after HANDOVER READY: phase 2, `14ed236`)
+Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11 (lead 4 resumed after HANDOVER READY: phase 3 after W2, `8bfcab1`)
 Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Sign-in: none — no guest entry, banner, role switcher, `GUEST_MODE`, demo pack or `demo:reset` (owner decision; skipped brief items needing a database or sign-in).
