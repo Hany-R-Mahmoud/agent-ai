@@ -410,7 +410,7 @@
     {
      "text": "Keep the reusable prefix stable, append runtime changes toward the end, and organize messages by the model's protocol.",
      "lines": [
-      460,
+      462,
       464
      ]
     },
@@ -422,7 +422,7 @@
      ]
     },
     {
-     "text": "Experiment 2-2 uses Figures 2-6 and 2-7 to show attention: Query, Key, Value, and heatmaps from Qwen3-0.6B.",
+     "text": "Experiment 2-2: Figure 2-6 illustrates Query, Key, and Value attention; Figure 2-7 shows Qwen3-0.6B's actual attention heatmaps.",
      "lines": [
       470,
       494
@@ -510,7 +510,7 @@
     {
      "text": "Each step computes only the new token, appending its K and V, yet still reads all visible K and V.",
      "lines": [
-      554,
+      556,
       558
      ]
     },
@@ -708,14 +708,14 @@
      ]
     },
     {
-     "text": "Defense against prompt injection focuses on where external content enters the context and the boundaries of its instructions.",
+     "text": "Defense against prompt injection focuses on the source of external content entering the context and the boundaries of its instructions.",
      "lines": [
       632,
       632
      ]
     },
     {
-     "text": "The Agent status bar gives the model task progress, environment observation summaries, and call counts, reducing rederiving from long history.",
+     "text": "The Agent status bar provides state such as task progress, environment observation summaries, and call counts, reducing rederiving from history.",
      "lines": [
       633,
       633
@@ -930,7 +930,7 @@
      ]
     },
     {
-     "text": "A vague billing rule leaves classification ambiguous, so the prompt states that refunds and cancellations use fixed_fee.",
+     "text": "A vague billing rule leaves classification ambiguous, so the prompt states that refunds and service cancellations use fixed_fee.",
      "lines": [
       710,
       712
