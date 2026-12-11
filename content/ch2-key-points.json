@@ -681,6 +681,30 @@
         { "text": "Moving the more variable fields after the shared portion increases the chances that the common prefix is reused.", "lines": [596, 596] },
         { "text": "How widely the common portion is shared must respect the service's organization, workspace, and privacy boundaries.", "lines": [596, 596] }
       ]
+    },
+    {
+      "id": "K29",
+      "section": "L762-772",
+      "points": [
+        { "text": "Prompt injection works because instructions and the material being processed enter the model's context together.", "lines": [762, 762] },
+        { "text": "A page may ask for an operation that has nothing to do with the user's summary request.", "lines": [762, 762] },
+        { "text": "The system holds on to the user's task goal and treats the page's demands as content to analyze.", "lines": [762, 762] },
+        { "text": "Keep the source of a web page, email or document, and wrap the content in clear boundaries.", "lines": [768, 768] },
+        { "text": "The Harness generates the tag, such as <external_content source=\"webpage\">; external text sits in a controlled data region.", "lines": [768, 768] },
+        { "text": "Detect instruction-like content that deviates from the task; authorization still follows the user's request and the system's permissions.", "lines": [770, 770] }
+      ]
+    },
+    {
+      "id": "K30",
+      "section": "L764, L770, L774",
+      "points": [
+        { "text": "Tool calls carry a deviation out into the external environment.", "lines": [764, 764] },
+        { "text": "Unauthorized file changes, sent emails and data disclosures directly change system state.", "lines": [764, 764] },
+        { "text": "Check the path layer by layer: content entry, context organization, call decision, actual execution.", "lines": [764, 764] },
+        { "text": "Authorization decisions follow the user's request and the system's permissions.", "lines": [770, 770] },
+        { "text": "Even if the model proposes an unauthorized call, the Harness and the environment should intercept it before execution.", "lines": [774, 774] },
+        { "text": "High-risk operations require confirmation according to the rules.", "lines": [774, 774] }
+      ]
     }
   ]
 }
