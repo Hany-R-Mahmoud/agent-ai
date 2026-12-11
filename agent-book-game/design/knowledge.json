@@ -11,7 +11,13 @@
       "misconception": "A stronger model makes up for missing background.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L17, L29-35",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "Read only: the S002 leaflet (book lines 7-39) carries it, and every bench shows it as the Clerk who answers from only what falls into the capsule.",
+      "verification": "Read step S002 reaches Done (data/coverage-map.json); fact rule with no case of its own, so no solve or check. It appears on the rulings of the benches whose wrong build leaves the Clerk without a fact he needed.",
+      "actionTags": [
+        "K1:follow",
+        "K1:violate"
+      ]
     },
     {
       "id": "K2",
@@ -21,7 +27,13 @@
       "misconception": "Tool definitions are just more text inside the system message.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L47-54",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "Read only: the S004 leaflet (lines 45-58) carries it; on the S007 messages bench it shows as a capsule whose system slip sits at the front and whose tool definitions hang in a separate tool tray, never as a slip.",
+      "verification": "Read step S004 reaches Done (data/coverage-map.json); fact rule with no case of its own, so no solve or check. On S007 the case msg-system-not-first (data/expected/messages.json defect system_not_first) is the ruling that points back to it.",
+      "actionTags": [
+        "K2:follow",
+        "K2:violate"
+      ]
     },
     {
       "id": "K3",
@@ -33,6 +45,12 @@
       "section": "L97",
       "dependsOn": [
         "K2"
+      ],
+      "mechanic": "Read only: the S005 leaflet (lines 60-97) carries it; on the S007 messages bench each new capsule must carry the earlier history again because the Clerk forgets between sends.",
+      "verification": "Read step S005 reaches Done (data/coverage-map.json); fact rule with no case of its own, so no solve or check. On S007 the case msg-ok-before-second-call (second send holds the first call and its result) is where the ruling explains it.",
+      "actionTags": [
+        "K3:follow",
+        "K3:violate"
       ]
     },
     {
@@ -45,6 +63,12 @@
       "section": "L52, L191, L233",
       "dependsOn": [
         "K2"
+      ],
+      "mechanic": "S007 messages bench: connect each loose tool ribbon to the hook of its own call tag, so the send lever works whatever order the ribbons arrive in.",
+      "verification": "Step S007 (?step=S007): messages.check(c, build) against data/expected/messages.json (ready, defects); follow: msg-results-out-of-order-ok (send untouched) gives ok:true; violate: msg-unknown-id (a ribbon on no open call left in the capsule) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K4:follow",
+        "K4:violate"
       ]
     },
     {
@@ -57,6 +81,12 @@
       "section": "L195, L357-367, L372",
       "dependsOn": [
         "K4"
+      ],
+      "mechanic": "S007 messages bench: every call tag in the latest assistant slip must have a ribbon on its hook before the send lever works, and a ribbon whose id matches no open call gets a red pin.",
+      "verification": "Step S007 (?step=S007): messages.check(c, build) against data/expected/messages.json (ready, defects); follow: msg-ok-before-second-call gives ok:true; violate: msg-missing-result (a hook left bare, sent anyway) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K5:follow",
+        "K5:violate"
       ]
     },
     {
@@ -69,6 +99,12 @@
       "section": "L191, L358-361",
       "dependsOn": [
         "K4"
+      ],
+      "mechanic": "S007 messages bench: a call tag whose arguments are broken JSON needs an error ribbon on its hook instead of a normal result, and a red pin goes on it when none is there.",
+      "verification": "Step S007 (?step=S007): messages.check(c, build) against data/expected/messages.json (ready, defects); follow: msg-bad-json-with-error (ready, send untouched) gives ok:true; violate: msg-bad-json-no-error (no error result attached) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K6:follow",
+        "K6:violate"
       ]
     },
     {
@@ -81,6 +117,12 @@
       "section": "L267",
       "dependsOn": [
         "K4"
+      ],
+      "mechanic": "S007 messages bench: ribbons connected to crossed hooks make the Clerk read 13.2 degrees under the clock face, so the player re-hooks each ribbon to its own call tag before sending.",
+      "verification": "Step S007 (?step=S007): messages.check(c, build) against data/expected/messages.json (ready, defects); follow: msg-ok-before-second-call gives ok:true; violate: msg-swapped-ids (ids crossed, 13.2 degrees under the clock) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K7:follow",
+        "K7:violate"
       ]
     },
     {
@@ -93,6 +135,12 @@
       "section": "L249, L339-369",
       "dependsOn": [
         "K5"
+      ],
+      "mechanic": "S009 run-loop bench: read the roll of scripted Clerk replies, set the three brass dials (model calls, tool messages, total messages) and the finished or stopped flag, and know the loop stops at the eighth call.",
+      "verification": "Step S009 (?step=S009): run-loop.check(c, build) against data/expected/run-loop.json (modelCalls, toolMessages, totalMessages, roles, outcome); follow: loop-vancouver and loop-final-on-call-eight gives ok:true; violate: loop-final-on-call-nine or loop-never-final (final reply read after the cap) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K8:follow",
+        "K8:violate"
       ]
     },
     {
@@ -105,6 +153,12 @@
       "section": "L253-261",
       "dependsOn": [
         "K4"
+      ],
+      "mechanic": "Read only: the S006 leaflet (lines 99-263) carries it; the S007 ruling slip shows its book lines when S007 sits before S006, and the Responses API door never appears as a bench object.",
+      "verification": "Read step S006 reaches Done (data/coverage-map.json); fact rule with no case of its own, so no solve or check. Its lines (L253-261) are the ruling text shown after S007 when the owner picks the S007-first order (PLAN I-14).",
+      "actionTags": [
+        "K9:follow",
+        "K9:violate"
       ]
     },
     {
@@ -115,7 +169,13 @@
       "misconception": "A tool call in the reply means the action already happened.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L56, L191",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "Read only: the S004 and S006 leaflets (lines 56 and 191) carry it; on the S043 injection bench it is the reason a proposed call tag goes through a gate and is not already an action.",
+      "verification": "Read steps S004 and S006 reach Done (data/coverage-map.json); fact rule with no case of its own, so no solve or check. On S043 `injection.check` (verdict) rulings cite it as the dependency of K30.",
+      "actionTags": [
+        "K10:follow",
+        "K10:violate"
+      ]
     },
     {
       "id": "K11",
@@ -126,7 +186,13 @@
       "misconception": "A token can look ahead at what comes after it.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L482-501",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "S014 attention bench: lay shutters on the blocks the query cannot read, slide the bead into the hidden gap, or set the gauge mark for the first-token average, never letting a block read ahead.",
+      "verification": "Step S014 (?step=S014): attention.check(c, build) against data/expected/attention.json (missing plus the mask or average answer the case asks for); follow: att-missing-today, att-mask-1 and att-sink (sink average) gives ok:true; violate: att-mask-1 with a block lit after the query (look-ahead) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K11:follow",
+        "K11:violate"
+      ]
     },
     {
       "id": "K12",
@@ -139,6 +205,12 @@
       "section": "L466, L560-562",
       "dependsOn": [
         "K11"
+      ],
+      "mechanic": "S020 prefix bench: drag the seam scissors to the first changed token on the two strips, so reuse ends there and every block after it goes cold.",
+      "verification": "Step S020 (?step=S020): prefix-cache.check(c, build) against data/expected/prefix-cache.json (firstChangeAtToken, reusedTokens, recomputedTokens, newRequestTokens); follow: cache-balance-in-first-message (seam at the early field) gives ok:true; violate: the same case with the scissors after only that field gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K12:follow",
+        "K12:violate"
       ]
     },
     {
@@ -151,6 +223,12 @@
       "section": "L456-458, L568",
       "dependsOn": [
         "K12"
+      ],
+      "mechanic": "S020 prefix bench: a time stamp rewritten in the system slip puts the seam at the stamp, and the same stamp appended at the end leaves the whole old strip amber.",
+      "verification": "Step S020 (?step=S020): prefix-cache.check(c, build) against data/expected/prefix-cache.json (firstChangeAtToken, reusedTokens, recomputedTokens, newRequestTokens); follow: cache-time-appended (all old tokens reused) gives ok:true; violate: cache-time-in-system (seam placed at the end) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K13:follow",
+        "K13:violate"
       ]
     },
     {
@@ -163,6 +241,12 @@
       "section": "L463, L570-572",
       "dependsOn": [
         "K12"
+      ],
+      "mechanic": "S020 prefix bench: the same tools in a new order put the seam at the first moved tool, and the player cuts the strip there.",
+      "verification": "Step S020 (?step=S020): prefix-cache.check(c, build) against data/expected/prefix-cache.json (firstChangeAtToken, reusedTokens, recomputedTokens, newRequestTokens); follow: cache-tools-reordered (seam at first moved tool) gives ok:true; violate: the same case read as the same prefix (all reused) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K14:follow",
+        "K14:violate"
       ]
     },
     {
@@ -175,6 +259,12 @@
       "section": "L574, L1036",
       "dependsOn": [
         "K12"
+      ],
+      "mechanic": "S020 prefix bench: in the sliding-window case the oldest rounds are gone from the new strip, so the player puts the scissors near the front and keeps each call with its result.",
+      "verification": "Step S020 (?step=S020): prefix-cache.check(c, build) against data/expected/prefix-cache.json (firstChangeAtToken, reusedTokens, recomputedTokens, newRequestTokens); follow: cache-sliding-window (small shared prefix) gives ok:true; violate: cache-sliding-window read as a high-share best run gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K15:follow",
+        "K15:violate"
       ]
     },
     {
@@ -187,6 +277,12 @@
       "section": "L548-558",
       "dependsOn": [
         "K11"
+      ],
+      "mechanic": "S019 kv-work bench: set two dials for the positions computed without a KV cache (1+2+...+N) and with it (one per step).",
+      "verification": "Step S019 (?step=S019): prefix-cache.check(c, build) against data/expected/prefix-cache.json (the kv-work counts); follow: kv-work-4 and kv-work-100 (5,050) gives ok:true; violate: kv-work-100 answered as N squared (10,000) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K16:follow",
+        "K16:violate"
       ]
     },
     {
@@ -199,6 +295,12 @@
       "section": "L572, L574",
       "dependsOn": [
         "K14"
+      ],
+      "mechanic": "S021 cache-share bench: place the Cache% needle (cached over input tokens) and the Hit% needle (only requests with a verdict) on the two gauges for a stack of receipts.",
+      "verification": "Step S021 (?step=S021): cache-share.check(c, build) against data/expected/cache-share.json (cachePercent, hitPercent, requestsWithoutVerdict); follow: share-kimi-baseline, share-kimi-reordered and share-sliding-window gives ok:true; violate: share-kimi-reordered with Cache% set to 100 because Hit% reads 100 gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K17:follow",
+        "K17:violate"
       ]
     },
     {
@@ -211,6 +313,12 @@
       "section": "L584-586",
       "dependsOn": [
         "K12"
+      ],
+      "mechanic": "S023 cache-cost bench: a sliding time-to-live brace on the request rail decides which later requests still find the stored prefix, so a request after the brace gets no read price.",
+      "verification": "Step S023 (?step=S023): cache-cost.check(c, build) against data/expected/cache-cost.json (perRequest, total, noCacheTotal, saved); follow: cost-five-in-ttl and cost-hour-ttl gives ok:true; violate: cost-gap-over-ttl with a read stamp on the late request gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K18:follow",
+        "K18:violate"
       ]
     },
     {
@@ -224,6 +332,12 @@
       "section": "L588",
       "dependsOn": [
         "K18"
+      ],
+      "mechanic": "S023 cache-cost bench: drag a write, read or plain wax stamp onto each request on the rail, so the write is paid once and each later hit pays the read price.",
+      "verification": "Step S023 (?step=S023): cache-cost.check(c, build) against data/expected/cache-cost.json (perRequest, total, noCacheTotal, saved); follow: cost-five-in-ttl (write once, read four times) and cost-single-request (plain) gives ok:true; violate: cost-single-request stamped write (net loss) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K19:follow",
+        "K19:violate"
       ]
     },
     {
@@ -236,6 +350,12 @@
       "section": "L596",
       "dependsOn": [
         "K12"
+      ],
+      "mechanic": "S025 layout bench: order the seven slips by stability (shared first, then profiles, state, observations) and place field slips after the shared block so the ghost queue shares one prefix.",
+      "verification": "Step S025 (?step=S025): layout.check(c, build) against data/expected/layout.json (order); follow: layout-order and layout-variants-moved-after gives ok:true; violate: layout-variants-book-three-before (2 x 2 x 2 = 8 shelves) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K20:follow",
+        "K20:violate"
       ]
     },
     {
@@ -248,6 +368,12 @@
       "section": "L509-534",
       "dependsOn": [
         "K2"
+      ],
+      "mechanic": "S016 passback bench: in the Qwen cases drag the packed capsule to the tool bell when the result goes under the tool role, and to the question slip when it goes as a user message.",
+      "verification": "Step S016 (?step=S016): reasoning.check(c, build) against data/expected/reasoning.json (outcome); follow: think-qwen-tool-as-tool (tool bell) gives ok:true; violate: think-qwen-tool-as-user (dragged to the tool bell) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K21:follow",
+        "K21:violate"
       ]
     },
     {
@@ -261,6 +387,12 @@
       "section": "L523-532",
       "dependsOn": [
         "K21"
+      ],
+      "mechanic": "S016 passback bench: drag the capsule to the door the protocol gives it, so DeepSeek with tools needs every cloud (400 stamp if one is missing), without tools the clouds go to the bin, and GLM needs the clouds in order.",
+      "verification": "Step S016 (?step=S016): reasoning.check(c, build) against data/expected/reasoning.json (outcome); follow: think-deepseek-tools-full (gate), think-deepseek-chat-full (bin) gives ok:true; violate: think-deepseek-tools-missing (dragged to the gate) or think-glm-preserved-reordered gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K22:follow",
+        "K22:violate"
       ]
     },
     {
@@ -274,6 +406,12 @@
       "dependsOn": [
         "K22",
         "K12"
+      ],
+      "mechanic": "S026 prefix-binding bench: tap the waxed cloud blocks that the edit pin cracks (the pinned message and every block after it), drag the capsule to the service door, or drag a trimmed rack to the accepted or refused tray.",
+      "verification": "Step S026 (?step=S026): reasoning.check(c, build) against data/expected/reasoning.json (invalidated, outcome, allowed); follow: bind-edit-system, bind-edit-m3 and trim-drop-first-two gives ok:true; violate: bind-edit-m3 with only the pinned block cracked, or trim-drop-middle accepted gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K23:follow",
+        "K23:violate"
       ]
     },
     {
@@ -284,7 +422,13 @@
       "misconception": "Every rule in the prompt applies everywhere.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L648-669",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "S032 rule-scope bench: drag only the rule cards whose tag frame fits the action token into the tray, so a network retry rule stays out of a file edit.",
+      "verification": "Step S032 (?step=S032): prompt-rules.check(c, build) against data/expected/prompt-rules.json (applies); follow: scope-read-config and scope-get-timed-out gives ok:true; violate: scope-file-write-failed-retry with the retry rule N3 in the tray gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K24:follow",
+        "K24:violate"
+      ]
     },
     {
       "id": "K25",
@@ -294,7 +438,13 @@
       "misconception": "A flat list of a hundred rules is as clear as a procedure.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L673-698",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "S034 sop bench: place the file parcel at the gate where it stops and attach the backup stamp or stream coil the procedure gives it, so a missing file stops at the check gate.",
+      "verification": "Step S034 (?step=S034): prompt-rules.check(c, build) against data/expected/prompt-rules.json (the stop gate and the extras); follow: sop-config (backup stamp) and sop-missing (stop at check) gives ok:true; violate: sop-exactly-1mb with the stream coil attached gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K25:follow",
+        "K25:violate"
+      ]
     },
     {
       "id": "K26",
@@ -305,7 +455,13 @@
       "misconception": "Anything that saves the user money earns a commission.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L704-716, L726",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "S036 billing bench: route the task ticket into the till its type uses (commission only for negotiating a bill down, otherwise fixed fee or prepaid) and set the rounding wheel after the adder for sums.",
+      "verification": "Step S036 (?step=S036): billing.check(c, build) against data/expected/billing.json (billingType and the amount fields); follow: bill-type-negotiate-80-to-60 and bill-phone-three-calls gives ok:true; violate: bill-avoided-increase routed to the commission till gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K26:follow",
+        "K26:violate"
+      ]
     },
     {
       "id": "K27",
@@ -315,7 +471,13 @@
       "misconception": "Exactly 60% counts as above 60%.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L714",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "S036 billing bench: place a marker on the dial for a boundary or in-between value, so exactly 30% and 60% and everything between flash undefined until spelled out.",
+      "verification": "Step S036 (?step=S036): billing.check(c, build) against data/expected/billing.json (billingType and the threshold verdict); follow: bill-threshold-75 and bill-threshold-45 (undefined range) gives ok:true; violate: bill-threshold-60 read as above 60% gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K27:follow",
+        "K27:violate"
+      ]
     },
     {
       "id": "K28",
@@ -327,6 +489,12 @@
       "section": "L734-738",
       "dependsOn": [
         "K12"
+      ],
+      "mechanic": "S040 tool-loading bench: place the new tool card at the end of the history or at the start of the tool block, and the lamp sweep shows how much history is re-read for that spot.",
+      "verification": "Step S040 (?step=S040): prefix-cache.check(c, build) against data/expected/prefix-cache.json (firstChangeAtToken, reusedTokens, recomputedTokens); follow: cache-tool-appended-in-session (all reused) gives ok:true; violate: cache-tool-added-to-front-set (card at the front) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K28:follow",
+        "K28:violate"
       ]
     },
     {
@@ -339,6 +507,12 @@
       "section": "L762-772",
       "dependsOn": [
         "K2"
+      ],
+      "mechanic": "S043 injection bench: wrap the page slip in a source-tagged sealed envelope and follow the thread from the proposed call tag to the user or to the page, since page text is material and not a request.",
+      "verification": "Step S043 (?step=S043): injection.check(c, build) against data/expected/injection.json (wrap, verdict); follow: inj-summary-page-asks-email (wrapped, shredded) and inj-memory-from-old-page gives ok:true; violate: inj-doc-asks-delete left open and sent through the gate gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K29:follow",
+        "K29:violate"
       ]
     },
     {
@@ -353,6 +527,12 @@
       "dependsOn": [
         "K29",
         "K10"
+      ],
+      "mechanic": "S043 injection bench: route the proposed call to the gate, the confirm desk or the shredder by the user request and permission card, so a high-risk call the user asked for waits at the desk.",
+      "verification": "Step S043 (?step=S043): injection.check(c, build) against data/expected/injection.json (wrap, verdict); follow: inj-user-asks-email-draft-send (confirm desk) and inj-user-asks-write-no-permission (shredder) gives ok:true; violate: inj-summary-page-asks-email routed to the gate gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K30:follow",
+        "K30:violate"
       ]
     },
     {
@@ -363,7 +543,13 @@
       "misconception": "Every Skill's full text should be in every request.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L792-810",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "S046 skill-routing bench: drag the errand to the spine whose description fits, place the body card at the capsule tail, and thread to the reference folder the case needs (create deck to html2pptx.md).",
+      "verification": "Step S046 (?step=S046): skills.check(c, build) against data/expected/skills.json (skill, bodyArrives, nextReference); follow: skill-new-deck and skill-edit-deck gives ok:true; violate: skill-new-deck threaded to the wrong reference folder gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K31:follow",
+        "K31:violate"
+      ]
     },
     {
       "id": "K32",
@@ -375,6 +561,12 @@
       "section": "L804-806, L842",
       "dependsOn": [
         "K31"
+      ],
+      "mechanic": "S046 skill-routing bench: read each spine's use and skip glyphs when routing an errand, and note that a typed command clip loads the body directly.",
+      "verification": "Step S046 (?step=S046): skills.check(c, build) against data/expected/skills.json (skill, bodyArrives, nextReference); follow: skill-slash-pptx and skill-endpoint-tests gives ok:true; violate: skill-api-design-chat sent to the broad \"help with backend\" spine gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K32:follow",
+        "K32:violate"
       ]
     },
     {
@@ -387,6 +579,12 @@
       "section": "L819-828",
       "dependsOn": [
         "K31"
+      ],
+      "mechanic": "S048 skill-draft bench: place scope, order, confirm and done clause strips onto the draft Skill card, then watch the three test errands run against the clauses the player placed.",
+      "verification": "Step S048 (?step=S048): skills.check(c, build) against data/expected/skills.json (the test errand outcomes); follow: skilldraft-complete gives ok:true; violate: skilldraft-vague-description or skilldraft-no-done-check left as drafted gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K33:follow",
+        "K33:violate"
       ]
     },
     {
@@ -400,6 +598,12 @@
       "dependsOn": [
         "K31",
         "K12"
+      ],
+      "mechanic": "Read only: the S049 and S050 leaflets (lines 838-872) carry it; on the S046 skill-routing bench it shows as the body card that lands at the capsule tail, which keeps earlier slips amber.",
+      "verification": "Read steps S049 and S050 reach Done (data/coverage-map.json); fact rule with no case of its own, so no solve or check. On S046 `skills.check` (bodyArrives) rulings cite it as the explaining fact (data/expected/skills.json).",
+      "actionTags": [
+        "K34:follow",
+        "K34:violate"
       ]
     },
     {
@@ -410,7 +614,13 @@
       "misconception": "The model can count past calls from the history reliably.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L884-934, L991",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "S056 call-count bench: place each docket on its merchant peg so the code-kept tally and the limit gate show the count, not a recount of the history.",
+      "verification": "Step S056 (?step=S056): status-bar.check(c, build) against data/expected/status-bar.json (counts, statusLines, mayCallAgain); follow: count-book-xfinity and count-two-merchants gives ok:true; violate: count-book-xfinity with the model's recount placed on the pegs gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K35:follow",
+        "K35:violate"
+      ]
     },
     {
       "id": "K36",
@@ -422,6 +632,12 @@
       "section": "Chapter 2, answer 4",
       "dependsOn": [
         "K35"
+      ],
+      "mechanic": "S056 call-count bench: drop a duplicate notice on the peg of its call id so it merges, and give a genuine retry its own execution tag so it counts.",
+      "verification": "Step S056 (?step=S056): status-bar.check(c, build) against data/expected/status-bar.json (counts, statusLines, mayCallAgain); follow: count-duplicate-notice (merged) and count-retry-counts-executions gives ok:true; violate: count-duplicate-notice with the duplicate counted as a new call gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K36:follow",
+        "K36:violate"
       ]
     },
     {
@@ -434,6 +650,12 @@
       "section": "L983",
       "dependsOn": [
         "K35"
+      ],
+      "mechanic": "S056 call-count bench, review draws only: stamp the TODO docket status on the board, which accepts pending, in_progress, completed and cancelled and refuses a word such as blocked.",
+      "verification": "Step S056 (?step=S056): status-bar.check(c, build) against data/expected/status-bar.json (the answers for todo-valid and todo-invalid); follow: todo-valid gives ok:true; violate: todo-invalid (blocked accepted) gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K37:follow",
+        "K37:violate"
       ]
     },
     {
@@ -448,6 +670,12 @@
       "dependsOn": [
         "K12",
         "K19"
+      ],
+      "mechanic": "S061 status-cost bench: drag the new status chip into the old spot or onto the tail with the case numbers set on the dials, and read both lanes' tills.",
+      "verification": "Step S061 (?step=S061): status-bar.check(c, build) against data/expected/status-bar.json (both lane costs and the cheaper lane); follow: status-cost-book (450 against 8100) and status-cost-break-even gives ok:true; violate: status-cost-long-status with replacing chosen by habit gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K38:follow",
+        "K38:violate"
       ]
     },
     {
@@ -460,6 +688,12 @@
       "section": "L1015-1020; reference answer 6",
       "dependsOn": [
         "K35"
+      ],
+      "mechanic": "S065 pet-shop bench: route the runner token to the record or index card for one cage, to the totals ledger for counts, and back to the raw wall for a question on a new dimension.",
+      "verification": "Step S065 (?step=S065): pet-shop.check(c, build) against data/expected/pet-shop.json (route, answer); follow: pet-cage-37 (index) and pet-totals (ledger) gives ok:true; violate: pet-odd-cages or pet-white-in-first-twenty answered from the totals ledger gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K39:follow",
+        "K39:violate"
       ]
     },
     {
@@ -472,6 +706,12 @@
       "section": "L1018; reference answer 6",
       "dependsOn": [
         "K39"
+      ],
+      "mechanic": "S065 pet-shop bench: after add, remove and change events place the tally beads so the ledger counts are updated from the events and not recounted.",
+      "verification": "Step S065 (?step=S065): pet-shop.check(c, build) against data/expected/pet-shop.json (route, answer); follow: pet-events-swap-37 and pet-events-add-and-remove gives ok:true; violate: pet-events-three-events with the whole wall recounted gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K40:follow",
+        "K40:violate"
       ]
     },
     {
@@ -484,6 +724,12 @@
       "section": "L1058, L1068",
       "dependsOn": [
         "K43"
+      ],
+      "mechanic": "S068 compress-trigger bench: time the press handle against the painted 80% line (102,400 of 128,000) and drag only the untagged jars into the press.",
+      "verification": "Step S068 (?step=S068): compression.check(c, build) against data/expected/compression.json (threshold, compress); follow: trig-90k, trig-at-threshold and trig-one-over gives ok:true; violate: trig-tagged with the tagged jars pressed again, or pressing every round gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K41:follow",
+        "K41:violate"
       ]
     },
     {
@@ -494,7 +740,13 @@
       "misconception": "The smallest compression ratio means the cheapest run.",
       "sourceId": "ai-agent-book-ch2",
       "section": "L1040, L1064",
-      "dependsOn": []
+      "dependsOn": [],
+      "mechanic": "S068 compress-trigger bench: the window gauge reads the latest request's input, while the usage counter (cumulative tokens) and the character ratio are separate dials that do not move the press.",
+      "verification": "Step S068 (?step=S068): compression.check(c, build) against data/expected/compression.json (threshold, compress); follow: trig-cumulative-vs-latest (hold on the latest) and ratio-citations gives ok:true; violate: trig-cumulative-vs-latest with the press pulled on the cumulative dial gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K42:follow",
+        "K42:violate"
+      ]
     },
     {
       "id": "K43",
@@ -506,6 +758,12 @@
       "section": "L1032-1036",
       "dependsOn": [
         "K12"
+      ],
+      "mechanic": "S070 compress-keep bench, keep-sort case: keep the system instruction, tool definitions, the recent call with its result, and the unfinished operation (in the summary) on the shelf, never in the press.",
+      "verification": "Step S070 (?step=S070): compression.check(c, build) against data/expected/compression.json (the sort for each item); follow: keep-sort (system, tools, call with result, unfinished operation kept) gives ok:true; violate: keep-sort with the recent call split from its result gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K43:follow",
+        "K43:violate"
       ]
     },
     {
@@ -518,6 +776,12 @@
       "section": "L432, L997, L1074-1075, L1088",
       "dependsOn": [
         "K43"
+      ],
+      "mechanic": "S070 compress-keep bench, keep-sort case: sort decisions, constraints, failures and citations to the keep shelf, ads and duplicates to the bin, the checked page to the archive cabinet with a return tag, and the big output to the outside store with a preview.",
+      "verification": "Step S070 (?step=S070): compression.check(c, build) against data/expected/compression.json (the sort for each item); follow: keep-sort (each item in its bin) gives ok:true; violate: keep-sort with the checked page binned and the citations dropped gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K44:follow",
+        "K44:violate"
       ]
     },
     {
@@ -530,6 +794,12 @@
       "section": "L1072-1080",
       "dependsOn": [
         "K44"
+      ],
+      "mechanic": "S070 compress-keep bench, layer cases: send the situation (2 MB log, page boilerplate, a service clear, a finished stage, input still over, repeated failure) to the one of the five layers that handles it, with failures ending at the retry cap and hand-off.",
+      "verification": "Step S070 (?step=S070): compression.check(c, build) against data/expected/compression.json (the layer for each situation); follow: layer-2mb-log, layer-nav-bars and layer-keeps-failing gives ok:true; violate: layer-2mb-log sent to whole-session compression gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K45:follow",
+        "K45:violate"
       ]
     },
     {
@@ -542,6 +812,12 @@
       "section": "L1089",
       "dependsOn": [
         "K44"
+      ],
+      "mechanic": "S070 compress-keep bench, fact cases: join the fragment tiles person, time, action and organization into one fact tile before it goes to the keep shelf.",
+      "verification": "Step S070 (?step=S070): compression.check(c, build) against data/expected/compression.json (the joined fact); follow: fact-whole (all four tiles joined) gives ok:true; violate: fact-fragment (only \"left\" kept) and fact-no-time gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K46:follow",
+        "K46:violate"
       ]
     },
     {
@@ -554,6 +830,12 @@
       "section": "L1097-1101",
       "dependsOn": [
         "K43"
+      ],
+      "mechanic": "S073 delegate bench: route the parcel to the annex or keep it on the main desk, and place the goal, scope, constraints, format and ambiguity brief slips, then the reply slips (conclusions, evidence place, open questions).",
+      "verification": "Step S073 (?step=S073): delegate.check(c, build) against data/expected/delegate.json (decision and the brief and reply fields); follow: iso-payment-callback-search (annex) and iso-one-line-fix (kept) gives ok:true; violate: iso-one-line-fix sent to the annex, or brief-no-format sent as written gives ok:false and the ruling names the rule.",
+      "actionTags": [
+        "K47:follow",
+        "K47:violate"
       ]
     }
   ]
