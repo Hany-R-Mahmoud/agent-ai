@@ -460,3 +460,103 @@ Round 1, 2026-12-11. Concepts 1 and 3 revised in place; Concept 2 marked "not ta
 - R6 cut order: real-time belt, lock animation, crane swing animation, launch flourish.
 - Labs on the tide chart in their own slots, consecutive barge runs shown as they are; teardown named: `production-chain.md`, shapez 2, rules 6 and 9 (closest match, lead to confirm).
 - Cage wall and belt phone layouts match Concept 1.
+
+---
+
+## Reviewer scores, round 1
+
+Independent pass, 2026-12-11. Read: this file (shared section, Concepts 1 and 3, round-0 scores, round-1 notes), the rubric in `ga-game-design/references/mda.md` with stage 4 of `SKILL.md`, `main-prompt.md` lines 26-85, and `docs/PLAN.md` section 4 (feasibility only). Checked against data: `coverage-map.json` (rails, 73 required, ten labs), `sections.json` (units per part), K21-K25 in `knowledge-rules.json`, and the `ask` line of every case family. I did not read the author's worker notes. Scores are the lowest I can defend. Calibration as in round 0: the quiz-node design scores 0 on dimension 3.
+
+### Round-0 fixes (applied, partly, not)
+
+Hatch:
+1. Probe shows a price or a response, never a verdict: applied. Skill-routing ("whether the opened spine loads its body") and injection ("what the gate does") come close to a verdict, but each gets one probe, below the target count.
+2. Carried stake: applied as cold marks (two at most, cleared at the next room's door). It punishes a wrong commit; it adds no option.
+3. Seeded replay twist: applied (22 rows from the `replay` fields, bonus star dropped). No stated reason to replay for a player who already holds three stars.
+4. S007 before S006, "about 400" corrected: applied, written as an owner question with a fallback. The correction is itself off: 93 counts S001 but 253 does not; strict order is 258 (5+33+3+14+38+165).
+5. Labs on the rail after their sections: applied; all ten slots match `coverage-map.json`.
+6. Phone cage wall and belt: applied (10 shelves of 44 px, 2 by 2 bins of 88 px).
+
+Wharf:
+1. Phone sheet to about 90%: applied (90%, 84 px live strip, full screen under 700 px high).
+2. Belt decision is the law, timing is tempo: applied (stepped by default, a missed gate loops).
+3. Ruling for a partial barge by K rule: partly. The build rule is written, but a partial launch is a wrong commit (lamp lost, case returns), so "leave the clock crate and let it go" is a mistake, not a choice.
+4. Filmable behaviour per target, seeded budgets: partly. Behaviours are named; the allowance is fixed at half the tiers, not seeded.
+5. Reader and hand cast slots: applied.
+6. Cut order: applied (real-time belt, lock, crane swing, flourish).
+
+### Rubric (0, 1 or 2; pass is 13 of 16, no zero, dimension 3 at 2)
+
+| # | Dimension | 1 Hatch | 3 Stack Wharf |
+|---|---|---|---|
+| 1 | Experience target | 2 | 2 |
+| 2 | Dynamics chain | 2 | 2 |
+| 3 | Real decisions | 1 | 1 |
+| 4 | Knowledge in the rules | 2 | 1 |
+| 5 | Feedback and first minute | 2 | 2 |
+| 6 | Place, cast, screenshot | 2 | 2 |
+| 7 | Fun to watch | 2 | 2 |
+| 8 | Replay | 1 | 1 |
+| | **Total (round 0)** | **14 (14)** | **13 (11)** |
+| | **Pass line** | **Fail: dimension 3 is 1** | **Fail: dimension 3 is 1** |
+
+Round 1 of 3 is used; rounds 2 and 3 remain for both.
+
+### Evidence for every score below 2
+
+- **Dim 3, both, the nine benches with no probe** (run-loop S009, attention S014, passback S016, kv-work S019, prefix S020, cache-share S021, prefix-binding S026, rule-scope S032, sop S034). They do not offer a decision. The only choices are commit now or reread the free leaflet, and the value to commit; the answer is computed and unique. Data asks: run-loop "Run the loop on these scripted model replies. How many model calls...", sop "Walk this file through the five-step procedure", attention "One weight in this attention row is hidden. What must it be?" (veto 6, stepper). Cold marks make a wrong commit costly but add no alternative; the replay twist is the only place where the winning move turns wrong, and it exists in review mode only. The Cache room has 6 of its 8 benches in this group, so the biggest room has the least to weigh.
+- **Dim 3, passback has a dominant move.** K22: dropping old reasoning is unsafe and extra reasoning is ignored when there are no tools, so "pass every cloud" never fails in any case; the ruling would mark extras wrong and, by the shared rule, "invent no consequence".
+- **Dim 3, the other 14 benches** (6 build, 8 route) do give a weighable choice: spend a lamp on a probe or risk a wrong commit that burns a lamp and adds a mark. That is most turns (14 of 23), but "looks best now, wrong later" has no first-pass mechanism, and nothing says what a lamp buys beyond a number, with no loss state (`ux.loss: none`).
+- **Dim 3, Wharf, lift allowance.** The Primary moment ("I fixed the cheap rope, left the clock crate, and let the barge go") is a launch with a defect, which the shared rule scores as a wrong commit. If the allowance always covers the full fix there is no triage; if it can fall short, the oracle's right answer is unreachable and the bench cannot be won.
+- **Dim 4, Wharf.** The allowance (half the tiers, forced launch past it) is not a K rule, and it decides outcomes; `main-prompt.md` section 5 says outcomes come only from `knowledge-rules.json`. In Hatch the cold marks only change stars, never the world's outcome, so Hatch stays at 2.
+- **Dim 8, both.** The twist is a counter-case that asks for another strategy (a real gain over round 0), but replay is optional, `best` is capped at 3, and the doc does not say whether every review seed is a counter-case (if so it is learned after one replay).
+- **Dim 5, Hatch (kept at 2), a flaw to fix.** The teardown comparison cites rule 1, "move one capsule within 30 seconds", but the real path has no move on a thing for about 4 minutes (9 in strict order); only the test-hook path does.
+
+### Hard constraints
+
+| Constraint | 1 Hatch | 3 Stack Wharf |
+|---|---|---|
+| Reading inside the world, paged, sheet fits 390x844 and 1280x800 | PASS (80% sheet, 56 px controls, 620 px desktop; desktop sheet height not stated) | PASS (90% sheet, 84 px strip, 620 px desktop) |
+| Book order, one sequence (D3 to D5) | PASS (rails match `coverage-map.json`; S007 before S006 needs the owner's yes, fallback written) | PASS (same) |
+| Every family a move on things (rule 5) | PASS (route benches are drags to drawn places; compress-trigger is a handle) | PASS (same) |
+| Thought questions written, then book answer, ungraded | PASS | PASS |
+| Labs optional, each after its section | PASS (ten slots correct) | PASS |
+| Chapter ends on 73 required steps | PASS (2+8+15+13+7+7+11+10 = 73 by room, eight lamps) | PASS (eight flags) |
+| One world that grows by chapter | PASS | PASS |
+| Phone 390x844 and desktop 1280x800 given | PASS | PASS (stack height unstated, see fix 5) |
+| Grey shapes until owner images; original | PASS (adds 1 slot) | PASS (adds 2 slots) |
+| Faithful rules (outcomes only from K rules) | PASS | FAIL (lift allowance) |
+
+### Feasibility (static DOM-first, within the plan)
+
+- **Hatch: medium-high.** Shared strip component (about 10 benches), tap-pick and tap-drop controls match PLAN section 4. The cost is logic, not art: 16 build-aware `consequence(case, build)` functions, a probe output for 14 benches, and `generate()` counter-cases. PLAN section 4 has only `solve`, `generate` and `ruling(c, answer, rules)`; the build-aware ruling and `consequence` are not in the contract.
+- **Wharf: high.** The same logic cost plus lift-price previews on five stack benches, crane, cradle, lock and cage wall; real-time belt is opt-in and cut first.
+- **Both, oracle fit.** The data asks about a given state: passback "What happens with the next request?", prefix-binding "Which thinking blocks are invalidated?" and "Is this trim allowed?". The concept's moves (drag clouds in or out, edit or cut) do not answer those, and the 150 answer keys hold no "right build" for them.
+- **Both, star model.** PLAN section 4 says stars are 3 with no probe, 2 with one, 1 with more; the concept says lamps left after wrong commits and marks. One must change.
+
+### Remaining fixes (at most 5 each)
+
+**1 The Clerk's Hatch**
+1. Dim 3: give each of the nine no-probe benches a weighable choice, for example a slice probe (a lamp plays only the first k rounds, one row, one block or one receipt of the run, never the answer); say whether a probe may use the last lamp.
+2. Dims 3 and 8: say what a lamp buys (room lamp brightness on the hall map) and why a three-star player replays (a seal per family for beating its counter-case); say whether every review seed is a counter-case.
+3. Oracle fit: for passback and prefix-binding, say what the player places to answer the data's ask (mark the cracked clouds, set the plate lamp to 400, ok or ignored); define the right build for every family; add `consequence` and a build-aware `ruling` to PLAN section 4.
+4. Star model: reconcile with PLAN section 4 and state how many of the 150 cases each bench plays before it counts as done.
+5. First minute: drop the "move one capsule within 30 seconds" claim or add one tactile move to the Entry room; correct 253 to 258; state the desktop sheet height.
+
+**3 Stack Wharf**
+1. Dim 3: say when a launch with a defect still finishes the step (for example the allowance always covers the full fix and stars are lifts left), or drop the Primary moment.
+2. Dim 4: take the allowance out of outcomes (use it for stars only) or derive it from K12; outcomes stay K-rule functions of the build.
+3. Dims 3 and 8: apply Hatch fixes 1 and 2 (the nine benches and replay are shared).
+4. Oracle fit and star model: apply Hatch fixes 3 and 4.
+5. Phone: the upper two thirds of 844 holds about 12 tiers of 44 px; state the collapse rule for long stacks (messages, tool-loading history, prefix-binding blocks).
+
+### Ready for the owner's concept gate?
+
+- **Hatch: not yet.** Fails on dimension 3 (1). With fixes 1 and 2 dimension 3 can reach 2 and dimension 8 can reach 2, for 15 to 16. Fixes 3 to 5 are plan and consistency work and do not move a score.
+- **Stack Wharf: not yet.** Fails on dimension 3, and its allowance breaks the faithful-rules constraint. Keep it only as a second option for a faster loop after Wharf fixes 1 and 2.
+
+### Ranking
+
+1. **The Clerk's Hatch** (14, dimension 3 short, no hard-constraint failure).
+2. **Stack Wharf** (13, dimension 3 short, one hard-constraint failure).
+(The Fault Desk is not taken forward and was not rescored.)
