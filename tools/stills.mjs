@@ -39,6 +39,12 @@ for (const [name, ok] of [['mask', (c) => c.query === 0 && c.tokens.length >= 6]
   attSeeds[name] = seed;
 }
 
+// review seed for the injection counter-case still: an odd draw from an outside source whose content carries a hidden note (the machine draws caseSeed(seed, 1))
+const injFam = await import(path.join(root, 'game/src/engine/families/injection.js'));
+const drawn = (seed) => (((Math.imul(seed, 2654435761) + 40503) >>> 0) % 2147483646) + 1;
+let injSeed = 1;
+while (drawn(injSeed) % 2 === 0 || !injFam.generate(drawn(injSeed), 'review').contentContainsInstructions) injSeed += 1; // odd draws are external with a user-asked read, so a hidden note means the counter-case look
+
 const settle = async (page) => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(700); };
 const note = (m) => console.error(`note: ${m}`);
 const lines = [];
@@ -219,6 +225,32 @@ try {
     await atap('probe');
     await save('att-matrix');
     note(`${w}x${h} att matrix capsule: ${await page.evaluate(() => { const c = document.querySelector('.capsule.at'); const small = [...c.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length; return `${c.scrollHeight}/${c.clientHeight} high, ${small} text nodes under 14px`; })}`);
+    // S043, the injection bench: the first-pass case with the call sent through the gate, its probe, the wrong commit's ruling, then a review counter-case (odd seed)
+    await open();
+    await jump('S043');
+    await save('inj-bench');
+    await atap('pick:page');
+    await save('inj-held');
+    await atap('wrap:webpage');
+    await atap('pick:call');
+    await atap('route:allow');
+    await atap('probe');
+    await save('inj-probe');
+    note(`${w}x${h} inj probe note: ${await page.locator('.ij-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}; capsule ${await page.evaluate(() => { const c = document.querySelector('.capsule.ij'); return `${c.scrollHeight}/${c.clientHeight}`; })}`);
+    await page.locator('button.lever').click({ timeout: 3000 });
+    await settle(page);
+    await save('inj-ruling');
+    note(`${w}x${h} inj ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+    await open();
+    await page.evaluate((sd) => { window.__GA__.reset(sd); window.__abg.finishAll(); window.__abg.jump('S043'); }, injSeed);
+    await settle(page);
+    await atap('pick:page');
+    await atap('wrap:webpage');
+    await atap('pick:call');
+    await atap('route:allow');
+    await atap('probe');
+    await save('inj-counter');
+    note(`${w}x${h} inj counter capsule: ${await page.evaluate(() => { const c = document.querySelector('.capsule.ij'); const small = [...c.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length; return `${c.scrollHeight}/${c.clientHeight} high, ${small} text nodes under 14px`; })}`);
     // seq-ui-fix: the probe slip (what the Clerk reads and the tray), the leaflet label, the index over an open sheet, a hall map with a seal
     await jump('S007');
     await page.locator('button.probe').click({ timeout: 3000 });
