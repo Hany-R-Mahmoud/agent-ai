@@ -545,3 +545,34 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
   .rail .legend { display: none; }
   .tag { min-width: 40px; }
 }
+
+/* slice-fix-5: lamp label, visible pins, plain rail chips, ruling cue and win band, title source line, phone End row and stamp, probe slip */
+.plate .src { font-size: var(--fs-sm); font-weight: 600; color: var(--fg); }
+.lampcap.l2 { width: 250px; white-space: nowrap; line-height: 1.15; }
+.endspot[aria-pressed="true"] { background: var(--amber-tint); border-style: solid; box-shadow: 0 0 0 3px var(--violet-deep), var(--shadow-pop); }
+[aria-pressed="true"] > .pinlbl { font-weight: 800; }
+.endspot .landed { padding: 2px 8px; font-size: var(--fs-xs); font-weight: 700; line-height: 1.2; background: var(--violet-deep); color: var(--on-accent); border-radius: var(--r-sm); }
+.probeslip { background: var(--amber-tint); box-shadow: var(--shadow-pop); }
+.probeslip small { color: var(--fg); font-weight: 800; letter-spacing: 0; text-transform: none; font-size: var(--fs-xs); }
+.effects.ok li { border-left-color: var(--mint); background: var(--mint-tint); }
+.morecue { position: sticky; bottom: 0; height: 0; z-index: 3; }
+.morecue span { position: absolute; right: 0; bottom: 10px; padding: 4px 12px; border-radius: var(--r-full); background: var(--fg); color: var(--white); font-size: var(--fs-xs); font-weight: 700; line-height: 1.2; box-shadow: var(--shadow-sm); }
+.morecue span::after { content: " \2193"; }
+.tag { width: 74px; }
+.tag b { font: 800 var(--fs-xs)/1.1 var(--font-body); }
+.tag .n { font: 800 var(--fs-base)/1.1 var(--font-head); }
+@media (prefers-reduced-motion: no-preference) {
+  .stamp { animation: thud .3s var(--ease-bounce), stampfade .25s ease .45s forwards; }
+  @keyframes stampfade { to { opacity: 0; } }
+}
+@media (max-width: 600px) {
+  .hatch.work .lampcap.l2 { width: 124px; white-space: normal; }
+  .hatch.work.note .lampcap.l2 { top: 161px; }
+  .slips .endspot, .slips .endspot.hole { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -6px 0 var(--white); }
+  .slips .endspot[aria-pressed="true"] { box-shadow: 0 -6px 0 var(--white), 0 0 0 3px var(--violet-deep); }
+  .tag { width: 60px; min-width: 60px; }
+  .rail .tag.idx { display: none; }
+  .stamp { top: auto; bottom: 96px; left: auto; right: 16px; translate: none; font-size: var(--fs-2xl); padding: 4px 16px; }
+}
+@media (max-width: 600px) { .capsule.intro { padding-bottom: 6px; } }
+@media (min-width: 601px) and (max-height: 860px) { .plate { gap: 6px; } .plate h1 { font-size: var(--fs-3xl); } }

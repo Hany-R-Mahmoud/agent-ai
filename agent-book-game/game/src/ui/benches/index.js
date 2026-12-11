@@ -1,5 +1,5 @@
 // Bench plugin registry: one line per family. The step machine (src/game.js) runs every bench; a family only supplies what is its own.
-// `plugins[family]` is `{ init, legal, act, tags, engineBuild, desk, maxProbes, rulingAnswer?, effects?, after? }`, `ctx` = { case, build, held, fam }:
+// `plugins[family]` is `{ init, legal, act, tags, engineBuild, desk, maxProbes, rulingAnswer?, effects?, won?, after? }`, `ctx` = { case, build, held, fam }:
 //   init(c) -> build                  fresh build for a case (kept in state, JSON only)
 //   legal(ctx) -> [{id}]              the family's own moves; the machine adds `probe`, `send` (commit), `idle` and the rail's `open:<step>`
 //   act(ctx, id) -> false|true|'same' applies one family move to ctx.build / ctx.held; false when id is not the family's,
@@ -11,6 +11,7 @@
 //   maxProbes                         probes per case (prediction 1, route 1, build 3); the machine refuses one that would burn the last lamp
 //   rulingAnswer(r)?                  answer passed to engine ruling (default check().answer)
 //   effects(ctx, consequence, left)?  plain lines for the ruling and the probe slip
+//   won(ctx, consequence)?            win ruling only: plain lines on what the player's move fixed (first block of the ruling)
 //   after(root, game)?                runs after each render (messages draws its ribbons)
 // Engine side (engine/families/<f>.js): check, consequence, ruling, generate, and `refusal(c, build)` when a probe can be refused (no lamp burnt).
 // `generate(seed, kind, variant)`: `kind` is the step's `tag` in steps.json (unknown or missing = the family's default kind); `variant` is 'review',
