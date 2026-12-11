@@ -102,6 +102,51 @@ try {
     };
     if (process.argv.includes('--only=share')) { await shareStills(); await ctx.close(); continue; }
 
+    // S073, the delegate bench: a parcel in hand and at the annex door, a probe, the ruling, the brief case (a wrong slip added), then a review draw.
+    // `--only=delegate` runs just these.
+    const delegateStills = async () => {
+      await open();
+      await jump('S073');
+      const tapD = (key) => page.locator(`[data-dg="${key}"]`).click({ timeout: 3000 });
+      const ruleLines = () => page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '));
+      await tapD('parcel');
+      await save('dg-hand');
+      await tapD('zone-annex');
+      await save('dg-bench');
+      await tapD('probe');
+      await save('dg-probe');
+      note(`${w}x${h} delegate probe note: ${await page.locator('.dg-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('dg-ruling');
+      note(`${w}x${h} delegate ruling lines: ${await ruleLines()}`);
+      await page.locator('[data-ga-action="continue"]').click({ timeout: 3000 }); // the one-line fix stays on the main desk
+      await tapD('parcel');
+      await tapD('zone-main');
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await page.locator('[data-ga-action="continue"]').click({ timeout: 3000 }); // brief-no-format: add the goal (already there, wrong) and the format
+      await settle(page);
+      await tapD('slip-goal');
+      await tapD('drop');
+      await tapD('slip-returnFormat');
+      await tapD('drop');
+      await save('dg-brief');
+      await tapD('probe');
+      await save('dg-brief-probe');
+      note(`${w}x${h} delegate brief probe note: ${await page.locator('.dg-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('dg-brief-ruling');
+      note(`${w}x${h} delegate brief ruling lines: ${await ruleLines()}`);
+      await open(); // a review draw (the first replay seed is odd): a counter-case
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S073');
+      await save('dg-review');
+      note(`${w}x${h} delegate review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return JSON.stringify({ id: c.id, ask: c.ask, briefHas: c.briefHas, replyHas: c.replyHas, clear: c.clearDeliverable, much: c.muchIntermediateMaterial }); })}`);
+    };
+    if (process.argv.includes('--only=delegate')) { await delegateStills(); await ctx.close(); continue; }
+
     await open();
     await save('title');
 
@@ -293,6 +338,7 @@ try {
     }
 
     await shareStills();
+    await delegateStills();
     await jump('S011'); // the lab card stub
     await save('lab');
     note(`${w}x${h} lab card: ${await page.locator('.stepcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
