@@ -1,38 +1,43 @@
-// Screens: title, the room (hatch, desk, order rail), the leaflet sheet, the ruling slip, the finish slip.
+// Screens: title, the room (hatch, desk, order rail), the leaflet sheet, the ruling slip, the lab card and the "soon" card.
 import { h, html } from './dom.js';
 import { t } from '../i18n.js';
-import { RAIL, LAMPS } from '../game.js';
-import { messagesDesk, drawRibbons } from './benches/messages.js';
+import { LAMPS } from '../game.js';
+import { plugins } from './benches/index.js';
 import { readingSheet } from './reading.js';
+import { nextRequired } from '../seq/sequence.js';
 
 // Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
 const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
-const phoneMq = matchMedia('(max-width: 600px)');
-// Key points built by tools/build-data.mjs: {units:{<unit id>:{lines, points}}, rules:{<K id>:{points}}}. A missing file leaves the full text.
-const kp = await fetch('data/ch2/key-points.json').then((r) => r.json()).catch(() => ({ units: {}, rules: {} }));
+// The book's footnotes, parsed once; a missing file leaves the notes out.
+const notes = await fetch('data/ch2/book/footnotes.json').then((r) => r.json()).catch(() => ({}));
+const LETTER = { read: 'r', challenge: 'b', lab: 'l', question: 'r' };
 
-export function mount(root, game, data) {
+export function mount(root, game) {
+  const { chapter } = game;
+  const steps = chapter.steps;
+  const units = new Map(); // rendered units, loaded when a leaflet opens
   let sheetOpen = true;
   let reader = null;
-  let lastPhase = null;
+  let lastKey = null;
   let jumpLine = null; // the book line of the bullet just tapped; the pager opens on the page holding it
   let bookOpen = false; // ruling: book lines shown instead of the key points
   let openRules = new Set(); // ruling: further rules whose bullets are open
 
   function render() {
     const s = game.state;
-    if (s.phase !== lastPhase) {
+    const key = `${s.phase}:${s.step}`;
+    if (key !== lastKey) {
       sheetOpen = true;
       bookOpen = false;
       openRules = new Set();
     }
-    lastPhase = s.phase;
+    lastKey = key;
     reader = null;
     root.replaceChildren(s.phase === 'title' ? titleView() : roomView(s));
     reader?.layout();
-    const desk = root.querySelector('.desk');
-    if (desk && s.case && (s.phase === 'bench' || s.phase === 'ruling')) drawRibbons(desk, game);
+    if (s.family) plugins[s.family].after?.(root, game);
     (root.querySelector('.sheet .pt') ?? root.querySelector('.sheet .tab.next'))?.focus({ preventScroll: true });
+    root.querySelector('.rail .here')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
 
   function titleView() {
@@ -48,6 +53,7 @@ export function mount(root, game, data) {
     const bench = s.phase === 'bench' || s.phase === 'ruling';
     const c = s.case;
     const ask = c ? c.ask.split(/(?<=[.?!]) /)[0] : '';
+    const here = chapter.rooms.findIndex((r) => r.steps && steps.find((x) => x.step === s.step)?.room === r.id);
     const nodes = [
       h('div.window', null, art('cast-clerk.webp', 900, 1200, 'clerk')),
       h('div.sill', null, h('div.pile')),
@@ -58,39 +64,72 @@ export function mount(root, game, data) {
         h('div.pipe'), h('div.tube', null, h(`div.lamp${s.phase === 'ruling' && s.result.ok ? '' : '.dark'}`)),
         h('span.lampcap.l1', null, t('bench.tube')), h('span.lampcap.l2', null, t('bench.lamps')),
         h('div.lamps', { role: 'img', 'aria-label': `${t('bench.lamps')} ${s.lamps} / ${LAMPS}` }, ...Array.from({ length: LAMPS }, (_, i) => h(`div.lamp${i < s.lamps ? '' : '.dark'}`))),
-        s.cold ? h('span.coldmark', null, t('bench.cold')) : null);
+        s.cold && s.cold === steps.find((x) => x.step === s.step)?.room ? h('span.coldmark', null, t('bench.cold')) : null);
     }
-    nodes.push(h('div.hallmap', { 'aria-hidden': 'true' }, h('span', null, t('bench.hall')), ...Array.from({ length: 8 }, (_, i) => h(`div.lamp.dark${i === 0 ? '.here' : ''}`))));
+    nodes.push(h('div.hallmap', { 'aria-hidden': 'true' }, h('span', null, t('bench.hall')), ...chapter.rooms.map((r, i) => h(`div.lamp${game.roomLit(r.id) ? '' : '.dark'}${i === here ? '.here' : ''}`))));
     return h('section.hatch', { 'aria-label': t('title.name') }, ...nodes);
   }
 
+  // The current room's steps: R read, B bench, L lab. A done or open tag opens its step.
   function rail(s) {
-    const next = s.phase === 'read' ? 'S001' : s.phase === 'done' ? 'S006' : 'S007';
-    const state = (id) => (s.done.includes(id) ? 'done' : id === next ? 'next' : 'later');
-    const doneN = RAIL.filter(([id]) => state(id) === 'done').length;
-    let rest = RAIL.filter(([id]) => state(id) !== 'done');
-    if (phoneMq.matches) rest = rest.slice(0, doneN ? 6 : 7);
-    const tag = ([id, k]) => h(`div.tag.${state(id)}${k === 'L' ? '.lab' : ''}`, { 'aria-label': `${id} ${t(`rail.${state(id)}`)}` }, h('b', null, t(`rail.${k.toLowerCase()}`)), id);
-    return h('nav.rail', { 'aria-label': t('rail.label') },
-      h('span.skipnote', null, t('rail.skip')),
-      doneN && phoneMq.matches ? h('div.tag.grp.done', null, h('b', null, `✓ ${doneN}`), t('rail.done')) : null,
-      ...(phoneMq.matches ? rest : RAIL).map(tag));
+    const cur = steps.find((x) => x.step === s.step);
+    const front = nextRequired(steps, s.done);
+    const state = (id) => (s.done.includes(id) ? 'done' : id === front ? 'next' : game.isOpen(id) ? 'open' : 'later');
+    const tag = (x) => {
+      const st = state(x.step);
+      const here = x.step === s.step;
+      return h(`button.tag.${st}${x.type === 'lab' ? '.lab' : ''}${here ? '.here' : ''}`, {
+        type: 'button',
+        disabled: st === 'later',
+        'aria-current': here ? 'step' : null,
+        'aria-label': `${x.step} ${t(`rail.${st}`)}`,
+        'data-ga-action': st !== 'later' && !here ? `open:${x.step}` : null,
+      }, h('b', null, t(`rail.${LETTER[x.type]}`)), x.step);
+    };
+    return h('nav.rail', { 'aria-label': t('rail.label') }, ...steps.filter((x) => x.room === cur?.room).map(tag));
+  }
+
+  // lab and soon steps show a card on the desk, so the rail stays usable
+  function card(s) {
+    const st = steps.find((x) => x.step === s.step);
+    if (s.phase === 'lab') {
+      const lab = game.labs.find((l) => l.id === st.lab);
+      const marked = s.labs.includes(st.step);
+      return h('div.stepcard', null,
+        h('small', null, t('lab.label', { id: st.lab })),
+        h('h2', null, lab?.title ?? st.heading),
+        lab?.stars ? h('p.stars', null, lab.stars) : null,
+        h('p', null, t('lab.note')),
+        h('div.cardrow', null,
+          lab ? h('a.pill', { href: lab.url, target: '_blank', rel: 'noopener noreferrer' }, t('lab.link')) : null,
+          h('button.pill', { type: 'button', 'data-ga-action': 'mark', 'aria-pressed': String(marked) }, t('lab.mark'))));
+    }
+    return h('div.stepcard', null, h('small', null, st.step), h('h2', null, st.heading), h('p', null, nextRequired(steps, s.done) ? t('seq.soon') : t('chapter.more')));
   }
 
   function roomView(s) {
+    const st = steps.find((x) => x.step === s.step);
+    const roomMeta = chapter.rooms.find((r) => r.id === st.room);
+    const roomName = t(roomMeta.nameKey);
+    const plug = plugins[s.family];
+    let desk;
+    if (s.phase === 'bench' || s.phase === 'ruling') desk = plug.desk(game);
+    else if (s.phase === 'lab' || s.phase === 'soon') desk = h('section.desk', null, card(s));
+    else desk = h('section.desk', null, h('div.capsule.empty'), !sheetOpen ? h('button.openleaf', { type: 'button', onclick: () => { sheetOpen = true; render(); } }, t('read.open', { step: st.step })) : null);
     const room = h('div.room', null,
-      h('header.bar', null, h('h1', null, t('title.name')), h('span.where', null, t(s.step === 'S001' ? 'room.entry' : 'room.api'))),
-      hatch(s),
-      s.phase === 'bench' || s.phase === 'ruling' ? messagesDesk(game) : h('section.desk', null, h('div.capsule.empty'), !sheetOpen && s.phase === 'read' ? h('button.openleaf', { type: 'button', onclick: () => { sheetOpen = true; render(); } }, t('read.open', { step: 'S001' })) : null),
-      rail(s));
+      h('header.bar', null, h('h1', null, t('title.name')), h('span.where', null, roomName)),
+      hatch(s), desk, rail(s));
     const main = h('main.screen.bench', { 'data-ga-world': '', 'data-ga-art-stage': '' }, room);
     let overlay = null;
     if (s.phase === 'read' && sheetOpen) {
-      reader = readingSheet(game, data.s001, { room: t('room.entry'), points: kp.units[data.s001.id]?.points, jump: jumpLine, onClose: () => { sheetOpen = false; render(); } });
-      jumpLine = null;
-      overlay = reader.el;
+      const unit = units.get(st.unit);
+      if (!unit) chapter.unit(st.unit).then((u) => { units.set(st.unit, u); if (game.state.step === st.step) render(); }).catch(() => {});
+      else {
+        reader = readingSheet(game, unit, { room: roomName, points: chapter.keyPoints.units[unit.id]?.points, jump: jumpLine, notes, onClose: () => { sheetOpen = false; render(); } });
+        jumpLine = null;
+        overlay = reader.el;
+      }
     } else if (s.phase === 'ruling') overlay = rulingSheet(s);
-    else if (s.phase === 'done') overlay = doneSheet(s);
     if (overlay) {
       room.inert = true;
       main.append(h('div.dim'), overlay);
@@ -99,26 +138,20 @@ export function mount(root, game, data) {
     return main;
   }
 
-  function effectText(s, d) {
-    const len = s.case.messages.length;
-    const where = d.index < len ? t('bench.slip', { n: d.index + 1 }) : t('bench.end');
-    return t(`effect.${d.defect}`, { where, call: d.call, id: d.id, shows: d.shows });
+  // Book lines a rule cites: the blocks of the read unit that holds the range, loaded when the ruling opens.
+  async function bookBlocks([from, to]) {
+    const ids = steps.filter((x) => x.type === 'read' && x.lines && x.lines[0] <= to && x.lines[1] >= from).map((x) => x.unit);
+    const list = await Promise.all(ids.map((id) => chapter.unit(id)));
+    return list.flatMap((u) => u.blocks).filter((b) => b.lines && b.lines[0] <= to && b.lines[1] >= from);
   }
 
   function rulingSheet(s) {
     const r = s.result;
-    const len = s.case.messages.length;
-    const heldPos = s.build.pins.map((o) => (o === -1 ? len : s.build.order.indexOf(o)));
-    const left = new Set(r.left.map((d) => d.index));
-    const effects = [
-      ...r.consequence.map((d) => effectText(s, d)),
-      ...heldPos.filter((p) => !left.has(p)).map((p) => (p === len ? t('effect.heldEnd') : t('effect.held', { where: t('bench.slip', { n: p + 1 }) }))),
-    ];
-    if (!effects.length) effects.push(t('effect.clean'));
+    const effects = plugins[s.family].effects({ case: s.case, build: s.build }, r.consequence, r.left);
     const more = s.caseIdx + 1 < s.nCases;
-    const lineLabel = (l) => (l.from === l.to ? t('ruling.lineOne', { from: l.from }) : t('ruling.lines', { from: l.from, to: l.to }));
+    const lineLabel = ([from, to]) => (from === to ? t('ruling.lineOne', { from }) : t('ruling.lines', { from, to }));
     const items = r.ruling.items;
-    const bullets = (it) => (kp.rules[it.id]?.points ?? [{ text: it.statement }]).map((p) => h('li', null, p.text));
+    const bullets = (it) => (chapter.keyPoints.rules[it.id]?.points ?? [{ text: it.statement }]).map((p) => h('li', null, p.text));
     // the first rule shows its key points; each further rule is a collapsed row
     const fold = (it) => {
       const open = openRules.has(it.id);
@@ -135,9 +168,14 @@ export function mount(root, game, data) {
       h('article.rule', null, h('h3', null, t('ruling.rule', { id: items[0].id })), h('ul.rpoints', null, ...bullets(items[0]))),
       ...items.slice(1).map(fold));
     // the book lines, exactly as the ruling showed them before key points came first
-    const book = h('section.book', { hidden: !bookOpen }, ...items.map((it) => h('article.rule', null,
-      h('h3', null, t('ruling.rule', { id: it.id })), h('p.statement', null, it.statement),
-      ...it.lines.map((l) => h('div.bookline', null, h('small', null, lineLabel(l)), l.kind === 'code' ? h('pre', null, l.text) : html('p', null, l.html))))));
+    const book = h('section.book', { hidden: !bookOpen }, ...items.map((it) => {
+      const lines = it.ranges.map((rg) => {
+        const box = h('div.bookline', null, h('small', null, lineLabel(rg)));
+        bookBlocks(rg).then((bs) => box.append(...bs.map((b) => html('div.bk', null, b.html)))).catch(() => {});
+        return box;
+      });
+      return h('article.rule', null, h('h3', null, t('ruling.rule', { id: it.id })), h('p.statement', null, it.statement), ...lines);
+    }));
     const bookBtn = h('button.tab.back', { type: 'button', 'aria-label': t('ruling.bookAria'), 'aria-pressed': String(bookOpen), onclick: () => {
       bookOpen = !bookOpen;
       rules.hidden = bookOpen;
@@ -153,12 +191,6 @@ export function mount(root, game, data) {
         h('ul.effects', null, ...effects.map((e) => h('li', null, e))),
         rules, book),
       h('footer.controls', null, bookBtn, h('button.tab.next.wide', { type: 'button', 'data-ga-action': 'continue' }, t(!r.ok ? 'ruling.retry' : more ? 'ruling.next' : 'ruling.finish'))));
-  }
-
-  function doneSheet(s) {
-    return h('article.sheet.ruling.compact', { 'aria-label': t('done.title') },
-      h('header', null, h('span.leaf', null, t('done.title'))),
-      h('section.page', null, h('h2', null, t('done.title')), h('p.verdict', null, t('done.stars', { n: s.stars })), h('p.block', null, t('done.next')), h('p.block.note', null, t('done.skip'))));
   }
 
   const fast = new URLSearchParams(location.search).get('fast') === '1';
@@ -189,6 +221,7 @@ export function mount(root, game, data) {
     } else if (s.phase === 'read' && sheetOpen && s.view === 'full' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.live) { e.preventDefault(); game.act(e.target.dataset.gaAction); }
   });
+  // drags (messages): a ribbon onto a hook, a slip onto a gap
   const pairs = (src, dst) => {
     const [sk, sv] = src.split(':');
     const [dk, dv] = dst.split(':');

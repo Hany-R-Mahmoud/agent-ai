@@ -1,4 +1,5 @@
-// S007 messages bench: connect ribbons to hooks, pin faulty slips, drag a misplaced slip, pull the lever.
+// Messages plugin (S007): connect ribbons to hooks, pin faulty slips, drag a misplaced slip, pull the lever.
+// Its state, moves, legal actions, tags and desk view live here (interface: ui/benches/index.js).
 // Every control carries data-ga-action for the action it triggers right now (tap-pick, then tap-drop); drags are wired in app.js.
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
@@ -6,8 +7,106 @@ import { strip } from '../strip.js';
 
 const TONE = { system: 'sys', user: 'usr', assistant: 'ast', tool: 'tol' };
 const NS = 'http://www.w3.org/2000/svg';
+const KEEP_OF = { id_swap: 'K7', missing_result: 'K5', unknown_call_id: 'K5', system_not_first: 'K2', bad_arguments_not_reported: 'K6' };
 
-export function messagesDesk(game) {
+// build = {order: original slip indexes as sent, wires: {tool slip: call id}, pins: [original index, -1 = the end gap]}
+const init = (c) => ({ order: c.messages.map((_, i) => i), wires: {}, pins: [] });
+const engineBuild = ({ case: c, build }) => ({
+  order: build.order,
+  wires: build.wires,
+  pins: build.pins.map((o) => (o === -1 ? c.messages.length : build.order.indexOf(o))),
+});
+
+function legal({ case: c, build, held }) {
+  const msgs = build.order.map((i) => c.messages[i]);
+  const calls = c.messages.filter((m) => m.role === 'assistant').flatMap((m) => m.tool_calls ?? []);
+  const out = [];
+  if (!held) {
+    msgs.forEach((m, p) => {
+      if (m.role === 'tool') out.push({ id: `pick:ribbon:${build.order[p]}` });
+      out.push({ id: `pick:slip:${p}` });
+    });
+  } else if (held.kind === 'ribbon') {
+    out.push(...calls.map((call) => ({ id: `wire:${held.tool}:${call.id}` })), { id: 'cancel' });
+  } else {
+    for (let to = 0; to < msgs.length; to++) if (to !== held.pos) out.push({ id: `move:${held.pos}:${to}` });
+    out.push({ id: 'cancel' });
+  }
+  for (let p = 0; p <= msgs.length; p++) out.push({ id: `pin:${p}` });
+  return out;
+}
+
+function act(ctx, id) {
+  const [kind, a, b] = id.split(':');
+  const { build } = ctx;
+  if (kind === 'pick') ctx.held = a === 'ribbon' ? { kind: 'ribbon', tool: +b } : { kind: 'slip', pos: +b };
+  else if (kind === 'cancel') ctx.held = null;
+  else if (kind === 'wire') {
+    build.wires[+a] = b;
+    ctx.held = null;
+  } else if (kind === 'move') {
+    const [x] = build.order.splice(+a, 1);
+    build.order.splice(+b, 0, x);
+    ctx.held = null;
+  } else if (kind === 'pin') {
+    const o = +a === ctx.case.messages.length ? -1 : build.order[+a];
+    const at = build.pins.indexOf(o);
+    if (at >= 0) build.pins.splice(at, 1);
+    else build.pins.push(o);
+  } else return false;
+  return true;
+}
+
+function tags(ctx, id) {
+  const [kind, a, b] = id.split(':');
+  const { case: c, build } = ctx;
+  if (kind === 'wire') {
+    const m = c.messages[+a];
+    const call = c.messages.flatMap((x) => x.tool_calls ?? []).find((x) => x.id === b);
+    return [m.result_of === call?.name || m.result_of === 'error' ? 'K4:follow' : 'K7:violate'];
+  }
+  if (kind === 'move') return build.order[+a] !== undefined && c.messages[build.order[+a]].role === 'system' && +b === 0 ? ['K2:follow'] : [];
+  if (kind === 'pin') {
+    const d = ctx.fam.consequence(c, engineBuild(ctx)).find((x) => x.index === +a);
+    return d ? [`${KEEP_OF[d.defect]}:follow`] : [];
+  }
+  if (kind === 'send') {
+    const r = ctx.fam.check(c, engineBuild(ctx));
+    const d = r.left.find((x) => !engineBuild(ctx).pins.includes(x.index));
+    return r.ok ? [] : [`${KEEP_OF[(d ?? r.left[0])?.defect] ?? 'K5'}:violate`];
+  }
+  return [];
+}
+
+// What the world does with the capsule: one line per defect it would hit. `left` (commit only) adds the slips held but not at fault.
+export function effects({ case: c, build }, consequence, left = null) {
+  const len = c.messages.length;
+  const lines = consequence.map((d) => t(`effect.${d.defect}`, { where: d.index < len ? t('bench.slip', { n: d.index + 1 }) : t('bench.end'), call: d.call, id: d.id, shows: d.shows }));
+  if (left) {
+    const atFault = new Set(left.map((d) => d.index));
+    for (const p of build.pins.map((o) => (o === -1 ? len : build.order.indexOf(o))).filter((p) => !atFault.has(p))) lines.push(p === len ? t('effect.heldEnd') : t('effect.held', { where: t('bench.slip', { n: p + 1 }) }));
+  }
+  return lines.length ? lines : [t('effect.clean')];
+}
+
+export default {
+  init,
+  legal,
+  act,
+  tags,
+  engineBuild,
+  desk: (game) => desk(game),
+  maxProbes: 3, // build bench: three probes, each shows what the world does with the capsule as it stands
+  // the ruling names the rules behind the key's defects and behind what the player left in the capsule
+  rulingAnswer: (r) => ({ defects: [...r.left, ...r.answer.defects] }),
+  effects,
+  after: (root, game) => {
+    const desk = root.querySelector('.desk');
+    if (desk && game.state.case) drawRibbons(desk, game);
+  },
+};
+
+function desk(game) {
   const s = game.state;
   const c = s.case;
   const held = s.held;
@@ -53,10 +152,14 @@ export function messagesDesk(game) {
   const end = (cls) => h(`button.endspot${cls}`, { type: 'button', 'data-drop': `slip:${len}`, 'data-ga-action': endAct, 'aria-pressed': pinned.has(-1) }, h('span.pinicon'), t('bench.end'));
   const tail = [end('')];
 
-  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t('bench.cancel'))) : h('p.hint', null, t('bench.hint'));
+  const canProbe = game.legal().some((a) => a.id === 'probe');
+  const probeBtn = canProbe ? h('button.putdown.probe', { type: 'button', 'data-ga-action': 'probe' }, t('bench.probe')) : null;
+  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t('bench.cancel'))) : h('p.hint', null, t('bench.hint'), probeBtn);
+  const slip = s.probe?.consequence ? h('div.probeslip', { role: 'status' }, h('small', null, t('bench.probeTitle')), h('ul', null, ...effects({ case: c, build: s.build }, s.probe.consequence).map((e) => h('li', null, e)))) : null;
   return h('section.desk', { 'aria-label': t('bench.customer') },
     strip({ items, tail }),
     heldHint,
+    slip,
     end('.alt'),
     h('button.lever', { type: 'button', 'data-ga-action': 'send' },
       h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),

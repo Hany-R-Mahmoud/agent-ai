@@ -102,5 +102,11 @@
   "kp.points": "Points",
   "kp.pointsAria": "Back to the key points",
   "ruling.book": "Book",
-  "ruling.bookAria": "Book lines"
+  "ruling.bookAria": "Book lines",
+  "seq.soon": "This bench opens in a later build.",
+  "bench.probe": "Probe",
+  "bench.probeTitle": "What the Clerk does now",
+  "rail.open": "open",
+  "lab.label": "Lab {id}",
+  "lab.note": "Optional. It runs outside the game and never blocks the next step."
 }
