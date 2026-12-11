@@ -3149,6 +3149,52 @@
     }
    ]
   },
+  "K33": {
+   "points": [
+    {
+     "text": "A usable Skill answers four questions: which tasks it applies to and in what order to proceed.",
+     "lines": [
+      819,
+      819
+     ]
+    },
+    {
+     "text": "It also says which situations require confirmation, and how to tell when the work is done.",
+     "lines": [
+      819,
+      819
+     ]
+    },
+    {
+     "text": "The author turns their own experience into executable steps and pairs key judgments with examples.",
+     "lines": [
+      819,
+      819
+     ]
+    },
+    {
+     "text": "A writing Skill can be organized as role and audience, core principles, common mistakes and boundaries, and reference material.",
+     "lines": [
+      821,
+      826
+     ]
+    },
+    {
+     "text": "Rules can be written in terms of scope, action, exception, verification.",
+     "lines": [
+      828,
+      828
+     ]
+    },
+    {
+     "text": "A compression rule states which paragraphs it applies to, how to split them, and how to check afterward.",
+     "lines": [
+      828,
+      828
+     ]
+    }
+   ]
+  },
   "K26": {
    "points": [
     {
@@ -3315,6 +3361,84 @@
      "lines": [
       687,
       689
+     ]
+    }
+   ]
+  },
+  "K35": {
+   "points": [
+    {
+     "text": "Statistics used repeatedly should preferably be maintained incrementally by code.",
+     "lines": [
+      888,
+      888
+     ]
+    },
+    {
+     "text": "Having the model rescan and recount the history costs reasoning tokens and invites missed or double counts.",
+     "lines": [
+      888,
+      888
+     ]
+    },
+    {
+     "text": "After each call the runtime updates the count and returns: this is call #3 to Xfinity, limit reached.",
+     "lines": [
+      886,
+      886
+     ]
+    },
+    {
+     "text": "The execution layer checks subsequent dial-out requests against the count.",
+     "lines": [
+      886,
+      886
+     ]
+    },
+    {
+     "text": "A single incorrect \"already called three times\" can change subsequent actions.",
+     "lines": [
+      991,
+      991
+     ]
+    },
+    {
+     "text": "Leave counts, times, and state transitions to the program; for semantic work, the model extracts items and code aggregates.",
+     "lines": [
+      991,
+      991
+     ]
+    }
+   ]
+  },
+  "K37": {
+   "points": [
+    {
+     "text": "TODO list management provides two tools: rewrite_todo_list and update_todo_status.",
+     "lines": [
+      983,
+      983
+     ]
+    },
+    {
+     "text": "Each item has a unique identifier, content, a timestamp, and one of four statuses.",
+     "lines": [
+      983,
+      983
+     ]
+    },
+    {
+     "text": "The four statuses are pending, in_progress, completed, and cancelled.",
+     "lines": [
+      983,
+      983
+     ]
+    },
+    {
+     "text": "The list keeps what has been done and what remains in one place.",
+     "lines": [
+      983,
+      983
      ]
     }
    ]
