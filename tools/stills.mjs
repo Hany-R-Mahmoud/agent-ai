@@ -649,6 +649,38 @@ try {
     };
     if (process.argv.includes('--only=status')) { await statusStills(); await ctx.close(); continue; }
 
+    // S061, the status-cost bench (K38): chip in hand, a lane and dials set, the probe, a wrong commit (ruling), a review counter-case. `--only=status-cost` runs just these.
+    const statusCostStills = async () => {
+      const sact = (a) => page.locator(`[data-ga-action="${a}"]`).first().click({ timeout: 3000 });
+      const lay = (name) => page.evaluate((n) => {
+        const cap = document.querySelector('.capsule.sc');
+        const small = [...cap.querySelectorAll('*')].filter((e) => [...e.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length;
+        return `${n}: capsule ${cap.scrollHeight}/${cap.clientHeight} high, ${small} text nodes under 14px`;
+      }, name);
+      await open();
+      await jump('S061');
+      await sact('pick:chip');
+      await save('statuscost-hand');
+      note(`${w}x${h} ${await lay('statuscost hand')}`);
+      await sact('put:append');
+      for (const a of ['dial:appendCost:100', 'dial:appendCost:100', 'dial:appendCost:100', 'dial:appendCost:100', 'dial:appendCost:10', 'dial:appendCost:10', 'dial:appendCost:10', 'dial:appendCost:10', 'dial:appendCost:10', 'dial:replaceCost:1000']) await sact(a);
+      await save('statuscost-bench');
+      await sact('probe');
+      await save('statuscost-probe');
+      note(`${w}x${h} statuscost probe note: ${await page.locator('.st-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await page.locator('button.lever').click({ timeout: 3000 }); // a wrong commit (replace cost unset right): the ruling
+      await settle(page);
+      await save('statuscost-ruling');
+      note(`${w}x${h} statuscost ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      await open(); // a review draw (the first replay seed is odd: append wins)
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S061');
+      await sact('pick:chip');
+      await save('statuscost-review');
+      note(`${w}x${h} statuscost review case: ${await page.evaluate(() => JSON.stringify(window.__abg.state().case))}`);
+    };
+    if (process.argv.includes('--only=status-cost')) { await statusCostStills(); await ctx.close(); continue; }
+
     await open();
     await save('title');
 
