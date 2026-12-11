@@ -5,7 +5,8 @@ import { RAIL, LAMPS } from '../game.js';
 import { messagesDesk, drawRibbons } from './benches/messages.js';
 import { readingSheet } from './reading.js';
 
-const slot = (file, size, cls = '') => h(`div.slot${cls}`, null, h('b', null, t('slot.file', { file })), h('i', null, t('slot.size', { size })), h('i', null, t('slot.note')));
+// Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
+const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
 const phoneMq = matchMedia('(max-width: 600px)');
 // Key points built by tools/build-data.mjs: {units:{<unit id>:{lines, points}}, rules:{<K id>:{points}}}. A missing file leaves the full text.
 const kp = await fetch('data/ch2/key-points.json').then((r) => r.json()).catch(() => ({ units: {}, rules: {} }));
@@ -36,7 +37,7 @@ export function mount(root, game, data) {
 
   function titleView() {
     return h('main.screen.title', { 'data-ga-world': '', 'data-ga-art-stage': '' },
-      slot('key-art.webp', '1600 × 1200', '.key.wide'), slot('key-art-tall.webp', '1080 × 1920', '.key.tall'),
+      h('picture', null, h('source', { media: '(max-width: 600px)', srcset: 'art/key-art-tall.webp', width: 1080, height: 1920 }), art('key-art.webp', 1600, 1200, 'key')),
       h('section.plate', null,
         h('span.eyebrow', null, t('title.eyebrow')), h('h1', null, t('title.name')),
         h('div.lampline', { 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div.lamp'))),
@@ -48,7 +49,7 @@ export function mount(root, game, data) {
     const c = s.case;
     const ask = c ? c.ask.split(/(?<=[.?!]) /)[0] : '';
     const nodes = [
-      h('div.window', null, slot('cast-clerk.webp', '900 × 1200')),
+      h('div.window', null, art('cast-clerk.webp', 900, 1200, 'clerk')),
       h('div.sill', null, h('div.pile')),
     ];
     if (bench) {

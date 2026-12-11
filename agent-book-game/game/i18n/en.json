@@ -28,10 +28,6 @@
   "read.filed": "Filed",
   "save.failed": "Progress could not be saved on this device.",
 
-  "slot.file": "{file}",
-  "slot.size": "{size}",
-  "slot.note": "owner image, not yet sent",
-
   "bench.customer": "Customer slip",
   "bench.tube": "Tube lamp",
   "bench.lamps": "Lamps",
