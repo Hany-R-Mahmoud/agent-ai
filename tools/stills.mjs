@@ -652,6 +652,37 @@ try {
       await save('transfer-merged');
     };
     if (process.argv.includes('--only=transfer')) { await transferStills(); await ctx.close(); continue; }
+    // Spec 7b: the Update notice over the title, a key-points sheet and a bench (top bar and order rail), then on a phone the same bench with
+    // emulated safe areas (top 47, bottom 34, as on a notched phone). The page runs with ?hook=1, so no worker is registered; the notice is shown directly. `--only=offline` runs just these.
+    const offlineStills = async () => {
+      const notice = () => page.evaluate(async () => { (await import('/game/src/ui/update-notice.js')).showUpdate(() => {}); });
+      await open();
+      await notice();
+      await save('offline-title');
+      note(`${w}x${h} update notice box: ${await page.locator('.upd .updbtn').evaluate((b) => { const r = b.getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)} at ${Math.round(r.left)},${Math.round(r.top)}`; })}`);
+      await open();
+      await jump('S001');
+      await notice();
+      await save('offline-read');
+      await open();
+      await jump('S014');
+      await notice();
+      await save('offline-bench');
+      if (w < 600) {
+        const cdp = await ctx.newCDPSession(page);
+        const ok = await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 47, bottom: 34, left: 0, right: 0 } }).then(() => true, (e) => { note(`safe-area emulation not available: ${e.message.split('\n')[0]}`); return false; });
+        if (ok) {
+          await settle(page);
+          note(`${w}x${h} safe areas: bar ${await page.locator('.bar').evaluate((b) => Math.round(b.getBoundingClientRect().height))} px, rail ${await page.locator('.rail').evaluate((b) => Math.round(b.getBoundingClientRect().height))} px, notice top ${await page.locator('.upd').evaluate((b) => Math.round(b.getBoundingClientRect().top))} px`);
+          await save('offline-safe');
+          await open();
+          await jump('S001');
+          await notice();
+          await save('offline-safe-read');
+        }
+      }
+    };
+    if (process.argv.includes('--only=offline')) { await offlineStills(); await ctx.close(); continue; }
 
     // S034, the prompt-rules bench (sop): the stop pin in hand, pin and backup stamp placed with a copy parcel walked at 1.1 MB, a wrong ruling (stream coil too), then a review draw.
     // `--only=sop` runs just these.
