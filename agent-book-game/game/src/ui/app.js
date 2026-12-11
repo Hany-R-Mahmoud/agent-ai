@@ -17,7 +17,7 @@ import { chapterEnd } from './chapter-end.js';
 const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
 // The book's footnotes, parsed once; a missing file leaves the notes out.
 const notes = await fetch('data/ch2/book/footnotes.json').then((r) => r.json()).catch(() => ({}));
-const LETTER = { read: 'r', challenge: 'b', lab: 'l', question: 'r' };
+const LETTER = { read: 'r', challenge: 'b', lab: 'l', question: 'q' };
 const questions = await loadQuestions(); // the thought questions (Spec 6a); the machine takes their related units from it
 const labStars = await loadLabStars(); // the book's stars per lab (Spec 6b)
 
@@ -37,6 +37,23 @@ export function mount(root, game) {
   let indexUi = null;
   let openUi = null; // a room opening, when one is due
   let save = readSave(); // read once per render: best, seals, reviews, answers
+
+  // Leaflet texts load once and ahead of the player (this step and the next two), so a leaflet never opens blank and a late render never swallows a tap.
+  const loading = new Map();
+  const load = (id) => { if (!loading.has(id)) loading.set(id, chapter.unit(id).then((u) => { units.set(id, u); return u; })); return loading.get(id); };
+  const warm = () => {
+    const i = Math.max(0, steps.findIndex((x) => x.step === game.state.step));
+    for (const x of steps.slice(i, i + 3)) if (x.type === 'read') load(x.unit).catch(() => loading.delete(x.unit));
+  };
+  // The ruling card scrolls inside itself: a pill at its foot says there is more below until the end is reached.
+  function scrollCue(page) {
+    const cue = h('div.morecue', { 'aria-hidden': 'true' }, h('span', null, t('ruling.more')));
+    page.append(cue);
+    const sync = () => { cue.hidden = page.scrollHeight <= page.clientHeight + 4 || page.scrollTop + page.clientHeight >= page.scrollHeight - 4; };
+    page.addEventListener('scroll', sync, { passive: true });
+    page.closest('.sheet').addEventListener('click', () => requestAnimationFrame(sync));
+    requestAnimationFrame(sync);
+  }
 
   const showIndex = (on) => { indexOpen = on; render(); };
   let creditsOpen = false; // the Credits page, opened from the title, the index or the chapter-complete scene; Back returns there
@@ -63,20 +80,26 @@ export function mount(root, game) {
       page.focus();
       return;
     }
+    warm();
     root.replaceChildren(s.phase === 'title' ? titleView() : roomView(s));
     reader?.layout();
     if (s.family) plugins[s.family].after?.(root, game);
+    const rulingPage = root.querySelector('.sheet.ruling .page');
+    if (rulingPage) scrollCue(rulingPage);
     if (indexUi) { indexUi.reveal(); indexUi.focus(); return; }
     if (openUi) { openUi.focus(); return; }
     (root.querySelector('.sheet .pt') ?? root.querySelector('.sheet [data-focus]') ?? root.querySelector('.sheet .tab.next'))?.focus({ preventScroll: true });
-    root.querySelector('.rail .here')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    // the rail opens on the current step, fully in view (the earlier chips are a swipe back)
+    const nav = root.querySelector('.rail');
+    const here = nav?.querySelector('.here');
+    if (nav && here && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, here.offsetLeft - 12);
   }
 
   function titleView() {
     return h('main.screen.title', { 'data-ga-world': '', 'data-ga-art-stage': '' },
       h('picture', null, h('source', { media: '(max-width: 600px)', srcset: 'art/key-art-tall.webp', width: 1080, height: 1920 }), art('key-art.webp', 1600, 1200, 'key')),
       h('section.plate', null,
-        h('span.area', null, t('title.area')), h('span.eyebrow', null, t('title.eyebrow')), h('h1', null, t('title.name')),
+        h('span.area', null, t('title.area')), h('span.eyebrow', null, t('title.eyebrow')), h('h1', null, t('title.name')), h('span.src', null, t('title.source')),
         h('div.lampline', { 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div.lamp'))),
         h('p.how', null, t('title.how')),
         h('button.go', { type: 'button', 'data-primary': '', 'data-ga-action': 'start' }, t('title.go'))),
@@ -86,7 +109,9 @@ export function mount(root, game) {
   function hatch(s) {
     const bench = s.phase === 'bench' || s.phase === 'ruling';
     const c = s.case;
-    const ask = c ? c.ask.split(/(?<=[.?!]) /)[0] : '';
+    // a bench states its task as an action; a family with no line of its own keeps the first sentence of the capsule's question
+    const taskKey = `bench.task.${s.family}`;
+    const ask = c ? (t(taskKey) !== taskKey ? t(taskKey) : c.ask.split(/(?<=[.?!]) /)[0]) : '';
     const here = chapter.rooms.findIndex((r) => r.steps && steps.find((x) => x.step === s.step)?.room === r.id);
     const nodes = [
       h('div.window', null, art('cast-clerk.webp', 900, 1200, 'clerk')),
@@ -96,8 +121,8 @@ export function mount(root, game) {
       nodes.push(
         h('div.ticket', null, h('small', null, h('span.cs', null, t('bench.customer'), s.nCases > 1 ? ' · ' : ''), s.nCases > 1 ? t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases }) : ''), ask, c.synthetic || c.Note ? h('span.eg', null, t('example.data')) : null),
         progress(s) ? h('p.pnote', null, progress(s)) : null,
-        h('div.pipe'), h('div.tube', null, h(`div.lamp${s.phase === 'ruling' && s.result.ok ? '' : '.dark'}`)),
-        h('span.lampcap.l1', null, t('bench.tube')), h('span.lampcap.l2', null, t('bench.lamps')),
+        h('div.pipe'), h('div.tube', { 'aria-hidden': 'true' }, h(`div.lamp${s.phase === 'ruling' && s.result.ok ? '' : '.dark'}`)),
+        h('span.lampcap.l2', null, t('bench.lampsHelp')),
         h('div.lamps', { role: 'img', 'aria-label': `${t('bench.lamps')} ${s.lamps} / ${LAMPS}` }, ...Array.from({ length: LAMPS }, (_, i) => h(`div.lamp${i < s.lamps ? '' : '.dark'}`))),
         s.stake ? h('span.coldmark', null, t('bench.cold')) : null); // the stake this bench opened with, not the mark a wrong commit just lit
     }
@@ -134,20 +159,23 @@ export function mount(root, game) {
     const cur = steps.find((x) => x.step === s.step);
     const front = nextRequired(steps, s.done);
     const state = (id) => (s.done.includes(id) ? 'done' : id === front ? 'next' : game.isOpen(id) ? 'open' : 'later');
-    const tag = (x) => {
+    const inRoom = steps.filter((x) => x.room === cur?.room);
+    // a chip names its kind and its place in the room ("Leaflet 1", "Bench 5"); the step code and its state go in the label
+    const tag = (x, i) => {
       const st = state(x.step);
       const here = x.step === s.step;
+      const name = `${t(`rail.kind.${LETTER[x.type]}`)} ${x.step}`;
       return h(`button.tag.${st}${x.type === 'lab' ? '.lab' : ''}${here ? '.here' : ''}`, {
         type: 'button',
         disabled: st === 'later',
         'aria-current': here ? 'step' : null,
-        'aria-label': `${x.step} · ${t(`rail.kind.${LETTER[x.type]}`)} · ${t(`rail.${st}`)}`,
-        title: `${x.step} · ${t(`rail.kind.${LETTER[x.type]}`)}`,
+        'aria-label': t('rail.aria', { n: i + 1, m: inRoom.length, name, state: t(`rail.${st}`) }),
+        title: name,
         'data-ga-action': st !== 'later' && !here ? `open:${x.step}` : null,
-      }, h('b', null, t(`rail.${LETTER[x.type]}`)), x.step);
+      }, h('b', null, t(`rail.${LETTER[x.type]}`)), h('span.n', null, i + 1));
     };
     const all = h('button.tag.idx', { type: 'button', 'aria-label': t('index.title'), onclick: () => showIndex(true) }, h('b', null, '≡'), t('index.rail'));
-    return h('nav.rail', { 'aria-label': t('rail.label') }, h('span.legend', null, t('rail.legend')), ...steps.filter((x) => x.room === cur?.room).map(tag), all);
+    return h('nav.rail', { 'aria-label': t('rail.label') }, ...inRoom.map(tag), all);
   }
 
   // lab and soon steps show a card on the desk, so the rail stays usable
@@ -181,7 +209,7 @@ export function mount(root, game) {
       overlay = indexUi.el;
     } else if (s.phase === 'read' && sheetOpen) {
       const unit = units.get(st.unit);
-      if (!unit) chapter.unit(st.unit).then((u) => { units.set(st.unit, u); if (game.state.step === st.step) render(); }).catch(() => {});
+      if (!unit) load(st.unit).then(() => { if (game.state.step === st.step) render(); }).catch(() => {});
       else {
         reader = readingSheet(game, unit, { room: roomName, points: chapter.keyPoints.units[unit.id]?.points, jump: jumpLine, jumpText, notes, onClose: () => { sheetOpen = false; render(); } });
         jumpLine = jumpText = null;
@@ -222,6 +250,8 @@ export function mount(root, game) {
     const r = s.result;
     // `effects` is optional for a plugin: without it the consequence entries are shown as they come
     const effects = plugins[s.family].effects?.({ case: s.case, build: s.build }, r.consequence, r.left) ?? (r.consequence ?? []).map((d) => d?.text ?? String(d));
+    // a win opens with what the player's move did about each defect (the plugin's `won`), never with the failure lines of the defects it pinned
+    const won = r.ok ? plugins[s.family].won?.({ case: s.case, build: s.build }, r.consequence) : null;
     const more = s.caseIdx + 1 < s.nCases;
     // the button names where it leads: the next capsule, or the step that opens when this bench is filed
     const nxt = steps[steps.findIndex((x) => x.step === s.step) + 1];
@@ -267,8 +297,8 @@ export function mount(root, game) {
       h('header', null, h('span.leaf', null, t('ruling.title') + (s.nCases > 1 ? ` · ${t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases })}` : ''))),
       h('section.page', null,
         h('h2', null, t(r.ok ? 'ruling.right' : 'ruling.wrong')),
-        h('p.verdict', null, s.review ? t(r.ok ? 'review.right' : 'review.wrong') : r.ok ? `${t('ruling.stars', { n: r.stars })}${filing ? ` ${t('ruling.filed')}` : ''}` : `${t('ruling.burn')} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
-        h('ul.effects', null, ...effects.map((e) => h('li', null, e))),
+        h('p.verdict', null, s.review ? t(r.ok ? 'review.right' : 'review.wrong') : r.ok ? `${t('ruling.stars', { n: r.stars })}${filing ? ` ${t('ruling.filed')}` : ''}` : `${t('ruling.burn', { n: s.lamps, total: LAMPS })} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
+        h(`ul.effects${r.ok ? '.ok' : ''}`, null, ...(won ?? effects).map((e) => h('li', null, e))),
         rules, book),
       h('footer.controls', null, bookBtn, h('button.tab.next.wide', { type: 'button', 'data-ga-action': 'continue' }, goLabel)));
   }
@@ -285,9 +315,13 @@ export function mount(root, game) {
   // ---- input: taps and clicks on data-ga-action, keys, and mouse/touch drags
   let dragging = null;
   let swallow = 0;
+  // A press on Done whose button was replaced by a render before the release gets no click of its own: treat a release at the same spot as the tap.
+  let down = null;
+  root.addEventListener('pointerdown', (e) => { down = { el: e.target.closest('[data-ga-action]'), x: e.clientX, y: e.clientY, at: Date.now() }; }, true);
   root.addEventListener('click', (e) => {
     if (Date.now() < swallow) return;
-    const el = e.target.closest('[data-ga-action]');
+    let el = e.target.closest('[data-ga-action]');
+    if (!el && down?.el && !down.el.isConnected && down.el.dataset.gaAction === 'done' && Date.now() - down.at < 1500 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10) el = root.querySelector('[data-ga-action="done"]');
     if (!el || !el.dataset.gaAction) return;
     if (el.dataset.gaAction === 'done' && game.state.phase === 'read' && !fast) return fileIt(); // the stamp thuds first
     if (el.dataset.line) { jumpLine = Number(el.dataset.line); jumpText = el.dataset.text ?? null; }

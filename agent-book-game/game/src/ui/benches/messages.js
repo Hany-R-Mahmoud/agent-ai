@@ -16,9 +16,10 @@ const idIndex = (c, id) => { const i = allCalls(c).findIndex((x) => x.id === id)
 // the id breaks after "call_", never in the middle of the number
 const idTag = (c, id) => { const [, head = '', rest] = /^(call_)?(.*)$/.exec(id); return h(`span.idt.s${idIndex(c, id)}`, null, h('i.shp', { 'aria-hidden': 'true' }), head, head ? h('wbr') : null, rest); };
 let moved = false; // the first-capsule cue goes away for good after the player's first move
+let note = null; // the short line that says what the last move did (and how to undo it); a new capsule clears it
 
 // build = {order: original slip indexes as sent, wires: {tool slip: call id}, pins: [original index, -1 = the end gap]}
-const init = (c) => ({ order: c.messages.map((_, i) => i), wires: {}, pins: [] });
+const init = (c) => { note = null; return { order: c.messages.map((_, i) => i), wires: {}, pins: [] }; };
 const engineBuild = ({ case: c, build }) => ({
   order: build.order,
   wires: build.wires,
@@ -61,15 +62,18 @@ function act(ctx, id) {
   if (kind === 'wire') {
     build.wires[+a] = b;
     ctx.held = null;
+    note = t('move.wire', { slip: t('bench.slip', { n: build.order.indexOf(+a) + 1 }), call: allCalls(ctx.case).find((x) => x.id === b)?.name ?? b });
   } else if (kind === 'move') {
     const [x] = build.order.splice(+a, 1);
     build.order.splice(+b, 0, x);
     ctx.held = null;
+    note = t('move.slip', { n: +b + 1 });
   } else if (kind === 'pin') {
     const o = +a === ctx.case.messages.length ? -1 : build.order[+a];
     const at = build.pins.indexOf(o);
     if (at >= 0) build.pins.splice(at, 1);
     else build.pins.push(o);
+    note = t(at >= 0 ? 'move.unpin' : 'move.pin', { where: +a === ctx.case.messages.length ? t('bench.end') : t('bench.slip', { n: +a + 1 }) });
   } else return false;
   moved = true;
   return true;
@@ -123,7 +127,19 @@ export function effects(ctx, consequence, left = null) {
   return lines.length ? lines : [t('effect.clean')];
 }
 
+// Win ruling only: what the player's move did about each defect the capsule had (pinned stays in the capsule, fixed is gone), from the engine's consequence.
+function won({ case: c }, consequence) {
+  const len = c.messages.length;
+  const left = new Map(consequence.map((d) => [d.defect, d]));
+  const lines = solve(c).defects.map(({ defect }) => {
+    const d = left.get(defect);
+    return d ? t(`win.pinned.${defect}`, { where: d.index < len ? t('bench.slip', { n: d.index + 1 }) : t('bench.end'), call: d.call, id: d.id }) : t(`win.fixed.${defect}`);
+  });
+  return lines.length ? [...new Set(lines)] : [t('win.clean')];
+}
+
 export default {
+  won,
   init,
   legal,
   act,
@@ -160,7 +176,7 @@ function desk(game) {
     const drop = dropOf(pos);
     const head = [
       h('button.grab', { type: 'button', 'data-ga-action': held ? null : `pick:slip:${pos}`, 'data-drag': `slip:${pos}`, 'aria-label': `${m.role} · ${t('bench.slip', { n: pos + 1 })}` }, m.role),
-      h('button.pinbtn', { type: 'button', 'data-ga-action': `pin:${pos}`, 'aria-pressed': pinned.has(orig), 'aria-label': `${t(pinned.has(orig) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.slip', { n: pos + 1 })}` }, h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t('bench.pinLbl'))),
+      h('button.pinbtn', { type: 'button', 'data-ga-action': `pin:${pos}`, 'aria-pressed': pinned.has(orig), 'aria-label': `${t(pinned.has(orig) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.slip', { n: pos + 1 })}` }, h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t(pinned.has(orig) ? 'bench.pinned' : 'bench.pinLbl'))),
     ];
     let body;
     if (m.role === 'assistant' && m.tool_calls) {
@@ -168,7 +184,7 @@ function desk(game) {
         h('code.meta', null, t('bench.calls', { n: m.tool_calls.length })),
         h('div.calls', null, ...m.tool_calls.map((call) => h('div.call', null,
           h('code.nm', null, call.name), idTag(c, call.id),
-          h('button.hook', { type: 'button', 'data-hook': call.id, 'data-drop': `hook:${call.id}`, 'data-ga-action': held?.kind === 'ribbon' ? `wire:${held.tool}:${call.id}` : null, 'data-target': held?.kind === 'ribbon' ? '1' : null, 'aria-label': t('bench.hook', { id: call.id }) }, h('span.knob'))))),
+          h('button.hook', { type: 'button', onclick: held ? null : (e) => say(e.currentTarget, t('bench.hookFirst')), 'data-hook': call.id, 'data-drop': `hook:${call.id}`, 'data-ga-action': held?.kind === 'ribbon' ? `wire:${held.tool}:${call.id}` : null, 'data-target': held?.kind === 'ribbon' ? '1' : null, 'aria-label': t('bench.hook', { id: call.id }) }, h('span.knob'))))),
       ];
     } else if (m.role === 'tool') {
       body = [
@@ -197,12 +213,13 @@ function desk(game) {
     h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t('bench.pinLbl')),
     empty.length ? h('span.waits', null, ...empty.map((x) => idTag(c, x.id))) : null,
     h('span.elbl', null, t('bench.end')),
+    pinned.has(-1) ? h('span.landed', null, t('bench.pinned')) : null,
     cue ? h('span.cuetxt', null, t('bench.cue')) : null);
   const tail = [end];
 
   const canProbe = game.legal().some((a) => a.id === 'probe');
   const probeBtn = canProbe ? h('button.putdown.probe', { type: 'button', 'data-ga-action': 'probe' }, t('bench.probeCost')) : null;
-  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t(held.kind === 'ribbon' ? 'bench.cancelPick' : 'bench.cancel'))) : h('p.hint', null, h('span.htxt', null, t('bench.hint')), probeBtn);
+  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t(held.kind === 'ribbon' ? 'bench.cancelPick' : 'bench.cancel'))) : h('p.hint', { role: 'status' }, h('span.htxt', null, note ? `${note} ${t('bench.thenSend')}` : t('bench.hint')), probeBtn);
   const slip = s.probe?.consequence ? h('div.probeslip', { role: 'status' }, h('small', null, t('bench.probeTitle')), h('ul', null, ...effects({ case: c, build: s.build }, s.probe.consequence).map((e) => h('li', null, e)))) : null;
   return h('section.desk', { 'aria-label': t('bench.customer') },
     (() => { const cap = strip({ items, tail }); cap.classList.toggle('intro', intro); return cap; })(),
@@ -212,6 +229,9 @@ function desk(game) {
       h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
       h('span.lbl', null, t('bench.send'))));
 }
+
+// A tap on a control that has nothing to do yet answers in the hint line (never a dead control).
+const say = (el, text) => { const line = el.closest('.desk')?.querySelector('.hint .htxt'); if (line) line.textContent = text; };
 
 const path = (svg, d, cls, w) => {
   const p = document.createElementNS(NS, 'path');
