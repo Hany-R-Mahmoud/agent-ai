@@ -1,0 +1,11 @@
+/* Lab card (Spec 6b). Values from tokens.css only; the .stepcard, .cardrow and .pill rules stay in style.css.
+   The desk is about 330 px tall on a 1280x800 window: a wide card with a two-line title keeps its buttons clear of the rail. */
+.stepcard.labcard { width: min(760px, 100%); padding: 14px 24px 16px; }
+.labcard h2 { font-size: var(--fs-lg); margin: 2px 0 8px; }
+.labcard p { margin-bottom: 12px; }
+.labcard .lmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; }
+.labcard .lstars { display: inline-flex; align-items: center; gap: 10px; }
+.labcard .lrate { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-soft); }
+.labcard .lst { font-size: var(--fs-md); letter-spacing: 2px; color: var(--fg); }
+.labcard .labbadge { font-size: var(--fs-sm); font-weight: 700; line-height: 1.3; background: var(--mint); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 2px 12px; }
+.labcard .labbadge::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
