@@ -13,11 +13,14 @@
 
 ## Phase notes
 - Entries up to `604e26e` (11 more lines, after the `9ca012c` batch) moved word for word to `docs/progress-archive.md`.
+- 2026-12-11: lead 10 resumed from `9fcf97f` (clean, only `main`, load 4.7). `slice-fix-5` (n 51) ‖ `pack-fix` (n 52) launched. P4 briefs written: `domain-review` (n 53), `e2e-common` + `e2e-a` (n 54) + `e2e-b` (n 55), `verify-1` (n 56). Default: J1–J10 as `node:test` files with the `playwright` library (no `@playwright/test` installed), each starting `tools/serve-headers.mjs`; journey writers run their own files once to fix selectors, the checker runs everything on final `main`.
+- 2026-12-11: `pack-fix` merged: `vercel.json` PLAN §4 headers (CSP all `'self'`, `img-src` + `data:`), `tools/serve-headers.mjs`; Playwright at 1280 and 390 on title, S001, S017 math, S007, index, Export, Credits, SW, S074, chapter end: 0 CSP violations, 0 console errors, no relaxation. Temml MIT licence, `Temml.woff2` to `reuse`, art-check assets passes. `close` room opening (S074, seen) shows `chapter-end.webp`; the chapter-complete scene shows it too (owner may want another picture for one: GATE 4 note). sw.js 202 files; check 74 files 0 failed.
 
 ## Rounds
 Rows up to `604e26e` (10 more rows, after the `9ca012c` batch) moved word for word to `docs/progress-archive.md`.
 | Step | Worker rounds | Review rounds |
 |---|---|---|
+| pack-fix | 1 (84 tool calls) | lead: stat + `vercel.json` diff |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11 (lead 10 resumed after HANDOVER READY: phase 3 after group B, `9fcf97f`)
