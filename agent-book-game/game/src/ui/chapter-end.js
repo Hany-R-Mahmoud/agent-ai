@@ -1,0 +1,30 @@
+// The chapter-complete scene (Spec 8a): shown when all required steps are done, in place of the old "more chapters" card.
+// Owner art, the points and lab badges earned, the closing line, and the two ways on: the index and Credits.
+import { h } from './dom.js';
+import { t } from '../i18n.js';
+import { readSave } from '../save.js';
+import { badges } from '../seq/sequence.js';
+import { pointsOf, maxPoints } from './index-view.js';
+
+export function chapterEnd(game, { onIndex, onCredits }) {
+  const { steps } = game.chapter;
+  const save = readSave();
+  const got = badges(steps, save).map((id) => steps.find((x) => x.step === id));
+  const el = h('main.screen.end', { 'data-ga-world': '', 'data-ga-art-stage': '' },
+    h('article.endcard', { 'aria-labelledby': 'endtitle' },
+      h('img.endart', { src: 'art/chapter-end.webp', width: 1200, height: 900, alt: t('chapter.alt') }),
+      h('div.endtext', null,
+        h('h1#endtitle', null, t('chapter.title')),
+        h('p.endlead', null, t('chapter.lead', { n: steps.filter((x) => x.required).length })),
+        h('p.endpts', null, t('points.of', { n: pointsOf(game, save), total: maxPoints(steps) })),
+        h('div.endbadges', null,
+          h('small', null, t('chapter.badges')),
+          got.length
+            ? h('ul', null, ...got.map((x) => h('li', null, h('i.seal'), t('lab.label', { id: x.lab }))))
+            : h('p', null, t('chapter.noBadges'))),
+        h('p.endmore', null, t('chapter.more')),
+        h('div.endrow', null,
+          h('button.pill.fwd.endindex', { type: 'button', onclick: onIndex }, t('index.open')),
+          h('button.pill', { type: 'button', 'data-credits': '', onclick: onCredits }, t('credits.title'))))));
+  return { el, focus: () => el.querySelector('.endindex').focus({ preventScroll: true }) };
+}
