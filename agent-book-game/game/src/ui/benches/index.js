@@ -29,9 +29,11 @@ import delegate from './delegate.js';
 import billing from './billing.js';
 import reasoning from './reasoning.js';
 import promptRules from './prompt-rules.js';
+import skills from './skills.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
+  skills,
   'prompt-rules': promptRules,
   reasoning,
   messages,
