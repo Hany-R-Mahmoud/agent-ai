@@ -21,10 +21,8 @@ Status: part a built, play-checked, stills looked at. Not committed. Test writte
 - `after` keeps capsule scroll and focus (`data-sk`).
 - Review draws: an odd seed gives a typed command on a matching task (clip chip shown) or a task no spine fits (pile is the key); same layout. Catalog size 1 to 4 spines renders.
 
-## What S048 (skill-draft, part b) does now
-The plugin registers for family `skills`, so S048 no longer shows the `soon` card: it opens a bench whose capsule is one card "Skill draft bench: This bench is not built yet." with only the Send lever. Sending burns a lamp (empty build is wrong). Part b replaces `desk`, `init`, `legal`, `act`, `tags`, `engineBuild` and `effects` for the draft shape (dispatch on `shape(c)`; routing helpers already return `false`/`[]` for a draft case).
-- Part b needs `maxProbes` 3 for the draft but the plugin field is a plain number read by `game.js` (`plug().maxProbes > s.probes`). Exact machine change (lead, `game.js` line 234): `const max = typeof plug().maxProbes === 'function' ? plug().maxProbes(ctx()) : plug().maxProbes;` and use `max`. Part b then sets `maxProbes: ({ case: c }) => (shape(c) === 'draft' ? 3 : 1)`.
-- If S048 must stay `soon` until part b merges, merge part a only with part b (or the lead hides S048).
+## What S048 (skill-draft) does
+Part b (below) is built: S048 opens the draft bench. The placeholder card and its keys `sk.draft.title`, `sk.draft.soon` are gone.
 
 ## Checks
 - `tools/check.mjs`: 58 files, 0 failed. `ga spec-check .worktrees/bench-skills-a/agent-book-game --lint`: contract well formed. `check-engine.mjs skills`: 10/10 keys, 400/400 seeds, 0 mismatches.
@@ -45,3 +43,41 @@ The plugin registers for family `skills`, so S048 no longer shows the `soon` car
 ## Open issues
 - The typed-command clip does not name the command (a `/pptx` label would give the spine away).
 - Drag is not wired (tap-pick then tap-drop only), as the brief allows.
+
+---
+
+# Part b: S048 skill-draft (K33), worker bench-skills-b
+
+Status: built, play-checked, stills looked at. Not committed. `tests/skills-bench.test.mjs` has four new draft tests (written, `node --check` only).
+
+## Files
+- `game/src/ui/benches/skills-draft.js` (new; imported by `skills.js` as `draft`): `init`, `legal`, `act`, `tags`, `engineBuild`, `probeLines`, `rulingLines`, `desk(game, lever)`.
+- `game/src/ui/benches/skills.js`: a draft case is dispatched to `draft.*` in `init`, `legal`, `act`, `tags`, `engineBuild`, `effects` (probe and ruling lines) and `desk`; `maxProbes: ({ case: c }) => (routing(c) ? 1 : 3)`. Routing behaviour is unchanged.
+- `skills.css`: a draft block (`sk-card`, `sk-strip`, `sk-slip`, `sk-drop`; tokens only). `game/i18n/en.json`: 30 `sk.d.*` keys added, `sk.draft.title` and `sk.draft.soon` removed (no other user).
+- `content/ch2-key-points.json`: `rules` entry K33 (6 bullets, lines 819, 821 to 826, 828; checker 0 problems).
+- `tools/stills.mjs`: `skillDraftStills` (also in `--only=skills` and the full run): sk-draft-bench, -ruling, -hand, -probe, -vague-ruling, -review.
+- Play script: `BF/.logs/bench-skills-b-playcheck.mjs` (log `bench-skills-b-playcheck.log`). Stills: `BF/agent-book-game/qa/shots/bench-skills-b/`.
+
+## How the draft bench works
+- Build `{missing: null | part[]}`, starts `{missing: null}` (nothing placed, wrong). `[]` = the "As drafted" stamp (a real answer, right only for `skilldraft-complete`). Lifting the last strip sets it back to `null`. A strip placed after the stamp replaces it. Same model as the delegate brief bench.
+- Card: the parts already on it as strips (label and two bars), in key order; absent parts are not drawn (a gap would hand over the answer). Below, "To add to the card": placed strips (tap to lift) and, while a strip is in hand, a dashed "Put the strip on the card" button.
+- Drawer: all six strips (Name, Description, Applies to, Order of steps, Confirm when, Done when) plus the stamp, including parts already on the card (a strip for a part that is there is a wrong add). A placed strip leaves a dashed gap in the drawer.
+- Moves, each a `data-ga-action`, at least 44 px (checked in the browser): `pick:<part|stamp>`, `put` (drop on the card), `lift:<part|stamp>`, `cancel`. `pick` and `cancel` return `'same'` (probe slip stays); `put` and `lift` return `true`; a `put` that changes nothing returns `'same'`.
+- `maxProbes` 3. The probe is allowed on the card as written (nothing placed): it runs the three test errands on the card plus the strips placed and prints "Errand 1, pick the Skill: gets through n of 3 parts" and the same for errands 2 (of 2) and 3 (of 1). No verdict, no key.
+- `tags`: `send` gives the engine's `K33:follow` or `K33:violate`; strips carry none. No what-if, no refusal.
+- Ruling lines: one per part, "added or left alone, was missing or already there, Right or Wrong" with `(K33)`; nothing placed gives "Nothing was placed. Missing: ...".
+- Review draws: odd seed = the complete draft (counter-case, the stamp is right), even seed = a random card; both render.
+
+## Checks
+- `tools/check.mjs`: 60 files, 0 failed. `check-key-points.mjs`: 0 problems. `check-engine.mjs skills`: 10/10 keys, 400/400 seeds, 0 mismatches. `ga spec-check .worktrees/bench-skills-b/agent-book-game --lint`: well formed.
+- Play check (fresh profile, save pre-filled with every step before the bench, 1280x800, no console errors): S048 run A key builds on `skilldraft-complete` (stamp), `skilldraft-vague-description` (two probes: before the strip "1 of 3", after "3 of 3"), `skilldraft-no-done-check` (confirmWhen and doneWhen), then S049 opens as a read step, S048 in `done`, no `soon`; a review draw (`skills-s506992619-review`, the complete draft) solved with the stamp. Run B: a wrong commit on case 1 (name added although present: lamps 3 to 2, retry `skills-s547495619-retry` with a new seed), then key builds, S049 opens. All draft controls at least 44 px. S046 play check re-run (runs A and B, as part a): all three cases right, wrong commit burns a lamp and gives a new seed, S047 opens, review draw solved; same results as part a.
+- Stills opened: draft bench 390, hand 390, probe 390 and 1280, vague ruling 390, review 1280. Phone: the first screen shows the card, the drawer and the lever; the capsule scrolls.
+- `ga shots`: see the report (it hung on this machine for part a as well).
+
+## Items for other owners
+- A probe burns a lamp and never the last one (`game.js` `canProbe`), so with 3 lamps a draft case allows 2 probes, not 3. If three probes are wanted, the machine needs the lamp rule relaxed for draft cases (lead).
+- `data/ch2/key-points.json` needs `node tools/build-data.mjs` to pick up the K33 bullets.
+- The concept's "card with a vague strip" has no vagueness in the data: `skilldraft-vague-description` is `description` absent, so the card shows no Description strip (engine notes).
+
+## Strings added
+30 keys with prefix `sk.d.` (hint, held lines, card and drawer captions, strip labels, slip aria labels, three probe lines, ruling lines).

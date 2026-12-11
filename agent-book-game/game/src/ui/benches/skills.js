@@ -2,10 +2,11 @@
 // A shelf of Skill spines with use and skip glyphs. Three placements, each tap-pick then tap-drop on an object:
 //   the errand onto a spine (or the pile = no spine), the body card at the capsule tail onto the typed-command clip, the Skill-tool hand or the shelf,
 //   the thread onto a reference folder (or "no folder"). A placed item is lifted back into the hand by a tap. Nothing starts placed; `null` and 'none' are real answers.
-// Part b (S048 skill-draft) adds the draft shape here, or in skills-draft.js imported by this file; until then a draft case shows a short card.
+// Part b (S048 skill-draft, K33) lives in skills-draft.js: a draft case is dispatched to it (init, legal, act, tags, engineBuild, desk, ruling and probe lines).
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { shape, check } from '../../engine/families/skills.js';
+import * as draft from './skills-draft.js';
 
 const ITEMS = ['errand', 'body', 'thread'];
 const FIELD = { errand: 'skill', body: 'bodyArrives', thread: 'nextReference' };
@@ -15,12 +16,12 @@ const keyOf = (map, v) => Object.keys(map).find((k) => map[k] === v);
 const routing = (c) => shape(c) === 'routing';
 
 // build = {skill?, bodyArrives?, nextReference?}; a field not placed is absent (wrong), null and 'none' are real answers.
-const init = () => ({});
-const engineBuild = ({ build }) => ({ ...build });
+const init = (c) => (routing(c) ? {} : draft.init());
+const engineBuild = (ctx) => (routing(ctx.case) ? { ...ctx.build } : draft.engineBuild(ctx));
 const placed = (b, item) => b[FIELD[item]] !== undefined;
 
 function legal({ case: c, build, held }) {
-  if (!routing(c)) return [];
+  if (!routing(c)) return draft.legal({ build, held });
   const targets = { errand: [...c.catalog.map((s) => `skill:${s.name}`), 'skill:pile'], body: Object.keys(BODY).map((k) => `carry:${k}`), thread: Object.keys(REF).map((k) => `thread:${k}`) };
   const others = ITEMS.filter((i) => i !== held?.item).map((i) => `${placed(build, i) ? 'lift' : 'pick'}:${i}`);
   return [...(held ? [...targets[held.item], 'cancel'] : []), ...others].map((id) => ({ id }));
@@ -29,7 +30,7 @@ function legal({ case: c, build, held }) {
 function act(ctx, id) {
   const [kind, a] = id.split(':');
   const { build, case: c } = ctx;
-  if (!routing(c)) return false;
+  if (!routing(c)) return draft.act(ctx, id);
   if (kind === 'cancel') ctx.held = null;
   else if (kind === 'pick' && ITEMS.includes(a)) ctx.held = { item: a };
   else if (kind === 'lift' && ITEMS.includes(a)) { // the item comes back into the hand
@@ -48,7 +49,7 @@ function act(ctx, id) {
 // K31 and K32 tags of a commit, and of a placement as it would sit: the spine and the carrier give K32, the thread gives K31.
 function tags(ctx, id) {
   const kind = id.split(':')[0];
-  if (!routing(ctx.case)) return [];
+  if (!routing(ctx.case)) return draft.tags(ctx, id);
   if (kind === 'send') return ctx.fam.actionTags(ctx.case, engineBuild(ctx));
   if (!['skill', 'carry', 'thread'].includes(kind)) return [];
   const next = { case: ctx.case, build: structuredClone(ctx.build), held: ctx.held };
@@ -66,9 +67,9 @@ const probeLine = (k) => t(k.spine === null ? 'sk.probe.pile' : k.bodyLoads ? 's
 
 // Ruling (`left` is an array): each placement right or wrong against the key, with its rule. Probe slip (`left` null): the line the desk draws.
 export function effects({ case: c, build }, consequence, left = null) {
-  if (left === null) return consequence ? [probeLine(consequence)] : [];
-  if (!routing(c)) return [t('sk.draft.soon')];
-  const { fields, answer } = check(c, engineBuild({ build }));
+  if (left === null) return consequence ? (routing(c) ? [probeLine(consequence)] : draft.probeLines(consequence)) : [];
+  if (!routing(c)) return draft.rulingLines({ case: c, build });
+  const { fields, answer } = check(c, engineBuild({ case: c, build }));
   const row = (f, label, rule, show) => {
     const key = show(answer[f]);
     if (build[f] === undefined) return t('sk.r.unset', { what: t(label), rule, key });
@@ -89,7 +90,7 @@ export default {
   tags,
   engineBuild,
   desk: (game) => desk(game),
-  maxProbes: 1, // route bench: one probe (concept). Part b needs 3 for the draft shape: see the notes.
+  maxProbes: ({ case: c }) => (routing(c) ? 1 : 3), // route bench one probe, build bench (draft) three (concept)
   effects,
   after: (root, game) => after(root, game),
 };
@@ -102,10 +103,7 @@ function desk(game) {
   const lever = h('button.lever', { type: 'button', 'data-ga-action': 'send' },
     h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
     h('span.lbl', null, t('bench.send')));
-  if (!routing(c)) {
-    return h('section.desk', { 'aria-label': t('bench.customer') },
-      h('div.capsule.sk', null, h('section.sk-st', null, h('h3.sk-cap', null, t('sk.draft.title')), h('p.sk-plain', null, t('sk.draft.soon')))), lever);
-  }
+  if (!routing(c)) return draft.desk(game, lever);
   const k = s.probe?.consequence ?? null; // what the world did for the arrangement as it stood when the probe ran
   const canProbe = b.skill !== undefined && game.legal().some((a) => a.id === 'probe');
   const probeBtn = h('button.sk-go.probe', { type: 'button', 'data-sk': 'probe', 'data-ga-action': canProbe ? 'probe' : null, disabled: !canProbe, title: canProbe ? null : t('sk.probe.none') }, t('bench.probe'));

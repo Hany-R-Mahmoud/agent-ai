@@ -304,7 +304,39 @@ try {
       await save('sk-review');
       note(`${w}x${h} skills review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return JSON.stringify({ id: c.id, intent: c.taskIntent, typed: c.userTypedSlashCommand, spines: c.catalog.length }); })}`);
     };
-    if (process.argv.includes('--only=skills')) { await skillsStills(); await ctx.close(); continue; }
+    // S048, the skills bench (part b): the complete draft with the "as drafted" stamp and its ruling, then the vague-description draft with a strip in hand,
+    // its probe and ruling, then a review draw (an odd seed: the complete draft). Also run by `--only=skills`.
+    const skillDraftStills = async () => {
+      await open();
+      await jump('S048');
+      const tapK = (key) => page.locator(`[data-sk="${key}"]`).click({ timeout: 3000 });
+      const rulingNote = async (what) => note(`${w}x${h} skill-draft ${what} ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      await save('sk-draft-bench');
+      await tapK('slip-stamp');
+      await tapK('drop');
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('sk-draft-ruling');
+      await rulingNote('complete');
+      await page.locator('[data-ga-action="continue"]').click({ timeout: 3000 });
+      await settle(page);
+      await tapK('slip-description');
+      await save('sk-draft-hand');
+      await tapK('drop');
+      await tapK('probe');
+      await save('sk-draft-probe');
+      note(`${w}x${h} skill-draft probe note: ${await page.locator('.sk-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('sk-draft-vague-ruling');
+      await rulingNote('vague');
+      await open(); // a review draw (the first replay seed is odd): the complete draft
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S048');
+      await save('sk-draft-review');
+      note(`${w}x${h} skill-draft review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return JSON.stringify({ id: c.id, present: c.present }); })}`);
+    };
+    if (process.argv.includes('--only=skills')) { await skillsStills(); await skillDraftStills(); await ctx.close(); continue; }
     // S016, the reasoning bench (passback): the first-pass case, the capsule in hand, a flipped copy and its probe, a wrong commit's ruling, then three review draws
     // (the odd counter-case, a reordered GLM capsule, an unsigned Claude capsule). `--only=reasoning` runs just these.
     // Workaround: the engine's generate() throws on the machine's 'review'/'retry' tags (see docs/worker-notes/bench-reasoning.md), so the served file gets one line patched here.
@@ -820,6 +852,8 @@ try {
     await billingStills();
     await open();
     await skillsStills();
+    await open();
+    await skillDraftStills();
     await open(); // S036, the billing bench: the type case (ticket and three tills), the ticket dropped in the commission till and probed, a wrong commit, then a review draw (a threshold gauge)
     await jump('S036');
     await save('bill-bench');

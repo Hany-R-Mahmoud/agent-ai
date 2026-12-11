@@ -43,6 +43,28 @@
 .sk-glyphs .skip .sk-g::before { content: "\00d7"; display: block; font: 800 12px/10px var(--font-body); text-align: center; }
 .sk-glyphs .use .sk-g::before { content: ""; display: block; width: 4px; height: 7px; margin: 0 auto; border: solid var(--fg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 
+/* S048 skill-draft: the draft card (strips already on it, a tray for the ones added), a drawer of every strip kind */
+.sk-card { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: var(--white); border: var(--bw) solid var(--fg); border-left: 12px solid var(--violet-deep); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); }
+.sk-strips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.sk-strip { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 3px 10px; font: 700 var(--fs-sm)/1.2 var(--font-body); color: var(--fg); background: var(--violet-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); }
+.sk-strip.blank { background: var(--muted); border-style: dashed; color: var(--fg-soft); }
+.sk-bars { display: inline-flex; flex-direction: column; gap: 3px; width: 34px; }
+.sk-bars i { display: block; height: 3px; background: var(--fg); border-radius: var(--r-full); }
+.sk-bars i + i { width: 70%; }
+.sk-tcap { margin: 2px 0 0; font: 800 var(--fs-sm)/1.1 var(--font-head); color: var(--fg-soft); }
+.sk-strips.placed .sk-strip.added { min-height: var(--tap); background: var(--mint-tint); box-shadow: var(--shadow-sm); cursor: pointer; }
+.sk-strips.placed .sk-strip.added:hover { background: var(--mint); }
+.sk-strip.added:focus-visible, .sk-slip:focus-visible, .sk-drop:focus-visible { outline: 3px solid var(--violet-deep); outline-offset: 2px; }
+.sk-strip.seal, .sk-slip.seal { background: var(--amber-tint); border-radius: var(--r-md); }
+.sk-dash { align-self: center; font-size: var(--fs-sm); font-weight: 600; color: var(--fg-soft); }
+.sk-drop { min-height: var(--tap); padding: 0 14px; font: 800 var(--fs-sm)/1.1 var(--font-body); color: var(--fg); background: var(--amber-tint); border: var(--bw) dashed var(--fg); border-radius: var(--r-sm); outline: var(--bw) dashed var(--fg); outline-offset: 3px; cursor: pointer; }
+.sk-drop:hover { background: var(--amber); }
+.sk-slips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 8px; }
+.sk-slip { display: flex; align-items: center; width: 100%; min-height: var(--tap); padding: 6px 10px; text-align: left; font: 800 var(--fs-sm)/1.2 var(--font-body); color: var(--fg); background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-pop); cursor: pointer; }
+.sk-slip:hover { background: var(--amber-tint); }
+.sk-slip.hold { outline: 3px solid var(--violet-deep); outline-offset: 2px; }
+.sk-slip.out { background: var(--muted); color: var(--fg-soft); border-style: dashed; box-shadow: none; cursor: default; }
+
 /* the probe and its note */
 .sk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .sk-go { flex: none; min-height: var(--tap); min-width: 96px; padding: 0 14px; background: var(--violet-deep); color: var(--on-accent); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 700 var(--fs-sm)/1 var(--font-body); }

@@ -96,3 +96,59 @@ test('a review draw solves with the key build', () => {
   const key = fam.solve(c);
   assert.equal(fam.check(c, key).ok, true);
 });
+
+// Part b (S048 skill-draft, K33): the drawer holds every strip kind; build {missing: null|part[]}, `[]` is the "as drafted" stamp.
+// The nth first-pass case of S048 (0 complete, 1 vague description, 2 no done check): the earlier ones are played with the key build.
+const draftAt = (n) => {
+  const g = make();
+  g.reset(1, 'S048');
+  for (let i = 0; i < n; i += 1) {
+    const m = fam.solve(g.state.case).missing;
+    tap(g, ...(m.length ? m.flatMap((p) => [`pick:${p}`, 'put']) : ['pick:stamp', 'put']), 'send', 'continue');
+  }
+  return g;
+};
+
+test('draft: nothing starts placed, the drawer holds every part and the stamp, also the parts already on the card', () => {
+  const g = draftAt(1);
+  assert.deepEqual(g.state.build, { missing: null });
+  assert.deepEqual(plugin.engineBuild({ case: g.state.case, build: g.state.build }), {});
+  assert.equal(ids(g).filter((x) => x.startsWith('pick:')).length, 7);
+});
+
+test('draft: pick, put on the card, lift again; the stamp is a real answer and a strip after it replaces it', () => {
+  const g = draftAt(1);
+  tap(g, 'pick:description', 'put');
+  assert.deepEqual(g.state.build.missing, ['description']);
+  assert.equal(fam.check(g.state.case, plugin.engineBuild({ case: g.state.case, build: g.state.build })).ok, true);
+  tap(g, 'lift:description');
+  assert.equal(g.state.build.missing, null);
+  tap(g, 'pick:stamp', 'put');
+  assert.deepEqual(g.state.build.missing, []);
+  tap(g, 'pick:order', 'put');
+  assert.deepEqual(g.state.build.missing, ['order']);
+});
+
+test('draft: three probes, the probe shows how far each errand gets, never the verdict; a placed strip wipes it', () => {
+  const g = draftAt(2);
+  assert.equal(plugin.maxProbes({ case: g.state.case }), 3);
+  assert.equal(plugin.maxProbes({ case: first().state.case }), 1);
+  tap(g, 'probe');
+  const lines = effects({ case: g.state.case, build: g.state.build }, g.state.probe.consequence);
+  assert.equal(lines.length, 3);
+  assert.match(lines[0], /3 of 3/);
+  tap(g, 'pick:confirmWhen');
+  assert.ok(g.state.probe, 'a pick keeps the probe slip');
+  tap(g, 'put');
+  assert.equal(g.state.probe, null);
+});
+
+test('draft: the ruling lists each part right or wrong with K33; a strip for a part already there is a wrong add', () => {
+  const g = draftAt(1);
+  tap(g, 'pick:name', 'put', 'pick:description', 'put');
+  const lines = effects({ case: g.state.case, build: g.state.build }, null, []);
+  assert.equal(lines.length, 6);
+  assert.match(lines[0], /K33.*added.*already there.*Wrong/);
+  assert.match(lines[1], /added.*missing.*Right/);
+  assert.deepEqual(tagsOf(g, 'send'), ['K33:violate']);
+});
