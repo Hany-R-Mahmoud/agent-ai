@@ -67,7 +67,19 @@ Data comes from `data/` as is (see `data/README.md`): 42 units (`sections.json`)
 
 ## 6. Interpretations (one line each, flippable)
 - I-1: 42 units vs 41 read steps — to check (which unit has no read step, and how J3 "every unit shown" holds). Filled by the oracle/foundation worker.
-- (more added from the oracle and red-team)
+- I-2 messages: a defect's index is the offending message's index; `missing_result` sits at the message that closed the turn without the result (or `len(messages)` at the end), one entry per missing call; error results are recognised only by `result_of == "error"`.
+- I-3 attention: `firstColumnAverage` rounded to 4 places.
+- I-4 prefix-cache: `reusedTokens` rounds the first change down to a multiple of `blockSize`; when one list is a prefix of the other, the first change is the end of the shorter list.
+- I-5 cache-cost: a request exactly `ttl` minutes after the write is expired; costs are unrounded floats, so the JS port keeps the oracle's operation order.
+- I-6 cache-share: `hitPercent` left out when there are no verdicts.
+- I-7 reasoning: GLM with `clearThinking: true` is ok (rule silent); message count m1..m5 and trim block count T1..T5 read from the layout and the ask.
+- I-8 skills: `nextReference` is not in case data; the solver holds the book's PPTX pair (create_deck → `html2pptx.md`, edit_deck → `XML reference`), null otherwise; a `skip` match beats a `use` match. Generators keep the book's skill set.
+- I-9 pet-shop: the new-dimension question is parsed from its text (`cages A-B`, odd/even-numbered, optional white/black); generators keep these shapes; `summaryUpdates` = number of events.
+- I-10 prompt-rules K24: rules matched by their text keywords; generators keep the F1/F2/N1–N3 texts.
+- I-11 billing: an avoided increase counts only when pre-agreed; K27 and K25 compare strictly (above 60 %, below 30 %, over 1 MB).
+- I-12 status-bar K36: a retry counts only in "executions" mode; status lines sorted by merchant name.
+- I-13 transfer: canonical JSON keeps non-ASCII as UTF-8 (`ensure_ascii=False` / `JSON.stringify` with sorted keys); merged `done` sorted; on an answer-length tie the device's (first) text wins.
+- Details: `docs/worker-notes/oracle-a.md`, `oracle-b.md`.
 
 ## 7. Order of work
 | Step | Worker | Scope | Files owned | Check |
