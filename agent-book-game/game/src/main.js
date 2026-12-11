@@ -4,6 +4,7 @@ import { mount } from './ui/app.js';
 import { installGA } from './ga-adapter.js';
 import { loadChapter } from './seq/chapter.js';
 import { plugins } from './ui/benches/index.js';
+import { registerOffline } from './ui/update-notice.js';
 
 const [chapter, strings, labs] = await Promise.all([
   loadChapter('data/ch2/'),
@@ -16,3 +17,4 @@ const cases = Object.fromEntries(await Promise.all(Object.keys(plugins).map(asyn
 const game = createGame({ chapter, cases, labs });
 mount(document.getElementById('app'), game);
 installGA(game);
+registerOffline();
