@@ -76,15 +76,21 @@ export function mount(root, game) {
     ];
     if (bench) {
       nodes.push(
-        h('div.ticket', null, h('small', null, t('bench.customer'), s.nCases > 1 ? ` · ${t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases })}` : ''), ask, c.synthetic || c.Note ? h('span.eg', null, t('example.data')) : null),
+        h('div.ticket', null, h('small', null, h('span.cs', null, t('bench.customer'), s.nCases > 1 ? ' · ' : ''), s.nCases > 1 ? t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases }) : ''), ask, c.synthetic || c.Note ? h('span.eg', null, t('example.data')) : null),
+        progress(s) ? h('p.pnote', null, progress(s)) : null,
         h('div.pipe'), h('div.tube', null, h(`div.lamp${s.phase === 'ruling' && s.result.ok ? '' : '.dark'}`)),
         h('span.lampcap.l1', null, t('bench.tube')), h('span.lampcap.l2', null, t('bench.lamps')),
         h('div.lamps', { role: 'img', 'aria-label': `${t('bench.lamps')} ${s.lamps} / ${LAMPS}` }, ...Array.from({ length: LAMPS }, (_, i) => h(`div.lamp${i < s.lamps ? '' : '.dark'}`))),
         s.stake ? h('span.coldmark', null, t('bench.cold')) : null); // the stake this bench opened with, not the mark a wrong commit just lit
     }
     nodes.push(h('div.hallmap', { 'aria-hidden': 'true' }, h('span', null, t('bench.hall')), ...chapter.rooms.map((r, i) => h(`div.lamp${game.roomLit(r.id) ? '' : '.dark'}${i === here ? '.here' : ''}${sealsOfRoom(steps, save, r.id) ? '.sealed' : ''}`))));
-    return h(`section.hatch${bench ? '.work' : ''}`, { 'aria-label': t('title.name') }, ...nodes);
+    return h(`section.hatch${bench ? '.work' : ''}${bench && progress(s) ? '.note' : ''}`, { 'aria-label': t('title.name') }, ...nodes);
   }
+
+  // A bench of several capsules: the stars earned so far, and when the challenge point is given (all capsules checked), not per capsule.
+  const progress = (s) => (s.nCases > 1 && !s.review
+    ? `${t('bench.starsSoFar', { list: s.caseStars.length ? s.caseStars.join(', ') : t('bench.starsNone') })}. ${t('bench.pointNote', { total: s.nCases })}`
+    : null);
 
   // Top bar: title, room name, the family tag on a bench (stars from `best`, brass seal count), the review mark, points, the index.
   function bar(s, st, roomName) {
@@ -116,12 +122,13 @@ export function mount(root, game) {
         type: 'button',
         disabled: st === 'later',
         'aria-current': here ? 'step' : null,
-        'aria-label': `${x.step} ${t(`rail.${st}`)}`,
+        'aria-label': `${x.step} · ${t(`rail.kind.${LETTER[x.type]}`)} · ${t(`rail.${st}`)}`,
+        title: `${x.step} · ${t(`rail.kind.${LETTER[x.type]}`)}`,
         'data-ga-action': st !== 'later' && !here ? `open:${x.step}` : null,
       }, h('b', null, t(`rail.${LETTER[x.type]}`)), x.step);
     };
     const all = h('button.tag.idx', { type: 'button', 'aria-label': t('index.title'), onclick: () => showIndex(true) }, h('b', null, '≡'), t('index.rail'));
-    return h('nav.rail', { 'aria-label': t('rail.label') }, ...steps.filter((x) => x.room === cur?.room).map(tag), all);
+    return h('nav.rail', { 'aria-label': t('rail.label') }, h('span.legend', null, t('rail.legend')), ...steps.filter((x) => x.room === cur?.room).map(tag), all);
   }
 
   // lab and soon steps show a card on the desk, so the rail stays usable
@@ -246,6 +253,7 @@ export function mount(root, game) {
       h('section.page', null,
         h('h2', null, t(r.ok ? 'ruling.right' : 'ruling.wrong')),
         h('p.verdict', null, s.review ? t(r.ok ? 'review.right' : 'review.wrong') : r.ok ? `${t('ruling.stars', { n: r.stars })}${filing ? ` ${t('ruling.filed')}` : ''}` : `${t('ruling.burn')} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
+        progress(s) && !filing ? h('p.pnote.inpage', null, progress(s)) : null,
         h('ul.effects', null, ...effects.map((e) => h('li', null, e))),
         rules, book),
       h('footer.controls', null, bookBtn, h('button.tab.next.wide', { type: 'button', 'data-ga-action': 'continue' }, goLabel)));
