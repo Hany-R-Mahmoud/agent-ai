@@ -18,7 +18,7 @@ import cacheCost from './cache-cost.js';
 import messages from './messages.js';
 import runLoop from './run-loop.js';
 import attention from './attention.js';
-
+import petShop from './pet-shop.js';
 import cacheShare from './cache-share.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
@@ -28,4 +28,5 @@ export const plugins = {
   attention,
   'cache-cost': cacheCost,
   'cache-share': cacheShare,
+  'pet-shop': petShop,
 };

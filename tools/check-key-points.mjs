@@ -16,7 +16,7 @@ const MAX_WORDS = 20;
 // "L52, L191-195" -> [[52, 52], [191, 195]]
 const parseSection = (section) =>
   String(section)
-    .split(',')
+    .split(/[,;]/) // "L1015-1020; reference answer 6": the line ranges only
     .map((p) => p.trim().match(/^L(\d+)(?:-(\d+))?$/))
     .filter(Boolean)
     .map((m) => [Number(m[1]), Number(m[2] ?? m[1])]);
