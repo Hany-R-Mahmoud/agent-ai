@@ -16,5 +16,6 @@
 // The run-loop plugin (S009) and the 14 later families add one import and one line below.
 import messages from './messages.js';
 import runLoop from './run-loop.js';
+import attention from './attention.js';
 
-export const plugins = { messages, 'run-loop': runLoop };
+export const plugins = { messages, 'run-loop': runLoop, attention };
