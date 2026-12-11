@@ -98,6 +98,9 @@ export function consequence(c, build = {}) {
   return { lane: build.cheaper, cost: build.cheaper === 'replace' ? k.replaceCost : k.appendCost };
 }
 
+// A TODO stamp has nothing to probe (consequence is null for every build): the probe is refused, so no lamp burns.
+export const refusal = (c) => (kindOf(c) === 'todo' ? 'none' : null);
+
 // Harness tags. call-count: K36 violate = a duplicate notice counted as a new call, or a retry merged when executions count (or counted when calls count);
 // K35 violate = a docket dropped on another merchant's peg. status-cost: K38 violate = the chip left in the wrong lane (or off the pivot at break-even).
 export function actionTags(c, build = {}) {

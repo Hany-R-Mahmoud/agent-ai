@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { solve, generate, check, ruling, consequence, actionTags, buildAnswer } from '../agent-book-game/game/src/engine/families/status-bar.js';
+import { solve, generate, check, ruling, consequence, refusal, actionTags, buildAnswer } from '../agent-book-game/game/src/engine/families/status-bar.js';
 
 const bf = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cases = JSON.parse(readFileSync(join(bf, 'data/cases/status-bar.json'), 'utf8')).cases;
@@ -121,6 +121,9 @@ test('the probe shows the board for the pegs as placed, or one lane till, never 
   assert.deepEqual(consequence(dup, allCounted(dup)).counts, { Xfinity: 3 });
   assert.equal(consequence(dup, allCounted(dup)).mayCallAgain.Xfinity, false);
   assert.equal(consequence(byId('todo-valid'), { valid: true }), null);
+  assert.equal(refusal(byId('todo-valid'), { valid: true }), 'none'); // a probe on a TODO stamp is refused, no lamp burns
+  assert.equal(refusal(dup, allCounted(dup)), null);
+  assert.equal(refusal(byId('status-cost-book'), { cheaper: 'append' }), null);
   const book = byId('status-cost-book');
   assert.deepEqual(consequence(book, { cheaper: 'append' }), { lane: 'append', cost: 450 });
   assert.deepEqual(consequence(book, { cheaper: 'replace' }), { lane: 'replace', cost: 8100 });

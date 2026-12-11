@@ -118,7 +118,8 @@ export function actionTags(c, build = {}) {
 
 // `rules` maps K id -> {statement, ranges: [[from, to]...]}.
 export function ruling(c, answer, rules) {
-  const ids = c.rules?.length ? c.rules : [ruleOf(c)];
+  const lead = ruleOf(c); // the case's own rule first (S040: K28, not K12); the others follow in the case's order
+  const ids = [lead, ...(c.rules ?? []).filter((r) => r !== lead)];
   const items = ids.map((id) => ({ id, ...rules[id] }));
   return {
     rules: ids,

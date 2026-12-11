@@ -102,6 +102,7 @@ export function check(c, build = {}) {
   const answer = solve(c);
   const got = buildAnswer(c, build);
   if (!isSop(c)) {
+    if (!Array.isArray(build.applies)) return { ok: false, answer, extra: [], missing: answer.applies }; // an untouched tray (no answer given) never wins a "no rule" draw
     const extra = got.applies.filter((id) => !answer.applies.includes(id));
     const missing = answer.applies.filter((id) => !got.applies.includes(id));
     return { ok: !extra.length && !missing.length, answer, extra, missing };

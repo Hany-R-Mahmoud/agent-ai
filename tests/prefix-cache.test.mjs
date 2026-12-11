@@ -88,8 +88,10 @@ test('ruling names the case rules and their book lines', () => {
   const rules = Object.fromEntries(['K12', 'K13', 'K14', 'K15', 'K28', 'K16'].map((k, i) => [k, { statement: `rule ${k}`, ranges: [[i + 1, i + 2]] }]));
   const c = byId('cache-time-in-system');
   const r = ruling(c, solve(c), rules);
-  assert.deepEqual(r.rules, ['K12', 'K13', 'K14', 'K15', 'K28']);
+  assert.deepEqual(r.rules, ['K13', 'K12', 'K14', 'K15', 'K28']); // the case's own rule (ruleOf) leads, the rest keep the case's order
   assert.equal(r.lines.length, 5);
+  const tool = byId('cache-tool-added-to-front-set');
+  assert.equal(ruling(tool, solve(tool), rules).rules[0], 'K28'); // S040 leads with K28, not K12
   assert.equal(r.example, false);
   const g = generate(3, 'prefix');
   assert.equal(ruling(g, solve(g), rules).example, true);

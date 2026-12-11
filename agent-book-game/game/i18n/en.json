@@ -337,7 +337,7 @@
   "cost.even": "no difference.",
   "cost.unstamped": "{n} unstamped count as plain.",
   "cost.probe.none": "No lamp to spare for a probe.",
-  "cost.why.first": "Nothing is stored yet, so it pays the write (K19).",
+  "cost.why.first": "Nothing is stored yet, so it pays the write (K19). The first write carries an extra charge, and the key prices every request through the cache.",
   "cost.why.expired": "The prefix written at minute {at} expired after {ttl} min, so it pays the write again (K18).",
   "cost.why.live": "The prefix written at minute {at} is still live ({ttl} min), so it pays the read price (K19).",
   "cost.right": "Request {n}, minute {m}: {set}. Right. {why}",
