@@ -204,7 +204,7 @@ function genBinding(r, odd) {
 // Odd seed = the concept's counter-case; even seed = a plain draw. Tags: 'passback' (default) or 'prefix-binding'.
 export function generate(seed, tag) {
   const r = mulberry32(seed);
-  const family = tag ?? 'passback';
+  const family = tag === 'prefix-binding' ? tag : 'passback'; // the machine passes 'review'/'retry' as the tag: S016 draws passback (S026 needs the step tag: tag-fix)
   if (family !== 'passback' && family !== 'prefix-binding') throw new Error(`unknown reasoning tag ${family}`);
   const body = family === 'passback' ? genPassback(r, seed % 2 === 1) : genBinding(r, seed % 2 === 1);
   const { ask, ...rest } = body;

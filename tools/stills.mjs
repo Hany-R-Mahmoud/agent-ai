@@ -56,6 +56,15 @@ const drawn = (seed) => (((Math.imul(seed, 2654435761) + 40503) >>> 0) % 2147483
 let injSeed = 1;
 while (drawn(injSeed) % 2 === 0 || !injFam.generate(drawn(injSeed), 'review').contentContainsInstructions) injSeed += 1; // odd draws are external with a user-asked read, so a hidden note means the counter-case look
 
+// review seeds for the reasoning stills (drawn seed = what the machine draws): an odd counter-case, a reordered GLM capsule, an unsigned Claude capsule
+const thFam = await import(path.join(root, 'game/src/engine/families/reasoning.js'));
+const thSeeds = {};
+for (const [name, ok] of [['counter', (c, d) => d % 2 === 1], ['glm', (c, d) => d % 2 === 0 && c.protocol === 'glm-preserved-thinking' && c.reasoningPassedBack === 'full_reordered'], ['claude', (c, d) => d % 2 === 0 && c.protocol === 'claude-thinking' && c.blocksStoredWithSignature === false]]) {
+  let seed = 1;
+  while (!ok(thFam.generate(drawn(seed), 'passback'), drawn(seed))) seed += 1;
+  thSeeds[name] = seed;
+}
+
 const settle = async (page) => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(700); };
 const note = (m) => console.error(`note: ${m}`);
 const lines = [];
@@ -195,6 +204,44 @@ try {
       note(`${w}x${h} delegate review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return JSON.stringify({ id: c.id, ask: c.ask, briefHas: c.briefHas, replyHas: c.replyHas, clear: c.clearDeliverable, much: c.muchIntermediateMaterial }); })}`);
     };
     if (process.argv.includes('--only=delegate')) { await delegateStills(); await ctx.close(); continue; }
+    // S016, the reasoning bench (passback): the first-pass case, the capsule in hand, a flipped copy and its probe, a wrong commit's ruling, then three review draws
+    // (the odd counter-case, a reordered GLM capsule, an unsigned Claude capsule). `--only=reasoning` runs just these.
+    // Workaround: the engine's generate() throws on the machine's 'review'/'retry' tags (see docs/worker-notes/bench-reasoning.md), so the served file gets one line patched here.
+    const thinkStills = async () => {
+      await ctx.route('**/engine/families/reasoning.js', async (route) => {
+        const r = await route.fetch();
+        await route.fulfill({ response: r, body: (await r.text()).replace("const family = tag ?? 'passback';", "const family = tag === 'prefix-binding' ? tag : 'passback';") });
+      });
+      const ttap = (id) => page.locator(`[data-ga-action="${id}"]`).first().click({ timeout: 3000 });
+      const small = () => page.evaluate(() => { const c = document.querySelector('.capsule.th'); const n = [...c.querySelectorAll('*')].filter((e) => [...e.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length; return `capsule ${c.scrollHeight}/${c.clientHeight} high, ${n} text nodes under 14px`; });
+      await open();
+      await jump('S016');
+      await save('think-bench');
+      note(`${w}x${h} think bench: ${await small()}`);
+      await ttap('pick:capsule');
+      await save('think-held');
+      await ttap('cancel');
+      await ttap('flip:requestHasTools');
+      await ttap('probe');
+      await save('think-probe');
+      note(`${w}x${h} think probe note: ${await page.locator('.th-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await ttap('pick:capsule');
+      await ttap('door:error_400');
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('think-ruling');
+      note(`${w}x${h} think ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      for (const [name, seed] of [['counter', thSeeds.counter], ['glm', thSeeds.glm], ['claude', thSeeds.claude]]) {
+        await open();
+        await page.evaluate((sd) => { window.__GA__.reset(sd); window.__abg.finishAll(); window.__abg.jump('S016'); }, seed);
+        await settle(page);
+        await ttap(name === 'claude' ? 'flip:blocksStoredWithSignature' : name === 'glm' ? 'flip:clearThinking' : 'flip:requestHasTools');
+        await ttap('probe');
+        await save(`think-${name}`);
+        note(`${w}x${h} think ${name}: ${await small()}; ${await page.evaluate(() => window.__abg.state().case.id)}; probe note: ${await page.locator('.th-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      }
+    };
+    if (process.argv.includes('--only=reasoning')) { await thinkStills(); await ctx.close(); continue; }
 
     await open();
     await save('title');
@@ -416,6 +463,7 @@ try {
 
     await shareStills();
     await prefixStills();
+    await thinkStills();
     await open(); // S065, the pet-shop bench: cage 37 first-pass case, the shelf magnifier on a phone, the runner sent to the wall and probed, a wrong commit, then a review draw
     await jump('S065');
     await save('pet-bench');

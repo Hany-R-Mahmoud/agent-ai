@@ -25,9 +25,11 @@ import injection from './injection.js';
 import prefixCache from './prefix-cache.js';
 import delegate from './delegate.js';
 import billing from './billing.js';
+import reasoning from './reasoning.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
+  reasoning,
   messages,
   'run-loop': runLoop,
   attention,
