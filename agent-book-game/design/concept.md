@@ -1,0 +1,462 @@
+# Agent Book game, Chapter 2 area: concepts (stage 4)
+
+Three concepts for the Chapter 2 area. They differ in loop, pace and look, not only in theme. All three keep D1 to D14 and the owner exceptions. Round 1 (2026-12-11): Concepts 1 and 3 are revised in place; Concept 2 is not taken forward. `# Author's scores` and `## Reviewer scores` at the end are round-0 history and are unchanged; `## Round 1 author's notes` lists each fix.
+
+Sources read: `main-prompt.md` lines 1-115, `data/owner-words.md`, `coverage-map.json`, the headings of `sections.json`, `knowledge-rules.json` (goal and K1-K47), the `replay` and `ask` lines of every case family plus one case of most, `visual-assets-prompt.md`, `ga-game-design/SKILL.md` and `references/mda.md`, and the genre-template manifests. Note: the genre-template folders hold no `RUN.md`; I used each template's `template.json`, `README.md` and `env-card.md` instead. Round 1 added: `docs/red-team.md` findings 14, 22-27, 35-39 and 41, the teardown folder `ga-game-design/teardowns/`, and the `replay` field of every family.
+
+## Shared by Concepts 1 and 3 (stated once; Concept 2 does not use it)
+
+- **The honest limit of a template.** A template gives the shell (a place with stations or tracks, a cast, a shift loop, a score ceremony). The 16 families need 16 bench scenes authored on top of it. Each concept builds one shared "strip" component (the ordered stack of context items, with a seam that shows what is reused) and reuses it in about ten benches. Owner of the strip: Spec 0 (red team 41).
+- **Lamps and stars.** A bench opens with three lamps (Concept 3 calls them swings). Stars are the lamps left when the player makes the right commit: 0 to 3, and `best` is that integer. There is no bonus star.
+- **Probe (an earned hint).** A probe costs one lamp and shows the world's response to the arrangement as it stands: a price (tokens re-read, coins, trips) or what the Clerk or Reader does with it. It never shows a tick, a cross, a "best" marker, a list of faults or a comparison with another arrangement; the slip is wiped when the arrangement changes. Probe limits by bench type, so a probe cannot sweep the answers:
+  - **Prediction benches** (the answer is a number or a flag the player foresees: run-loop, attention, passback, kv-work, prefix, cache-share, prefix-binding, rule-scope, sop): no probe, because the world's response would be the answer. Rereading the leaflet is free and stays open beside the bench.
+  - **Route benches** (the answer is one of two or three targets: tool-loading, billing, injection, skill-routing, status-cost, pet-shop, compress-trigger, delegate): one probe at most, always below the number of targets.
+  - **Build benches** (a long arrangement: messages, cache-cost, layout, skill-draft, call-count, compress-keep): three probes, and the response is a magnitude or a motion to read, not a yes or no per piece.
+- **Carried stake: cold marks.** Each room has a pile on the desk (Concept 3: a berth with its cradle). A wrong commit costs one lamp and adds one cold mark to the room, at most two. Every later bench in the same room opens with that many lamps already burnt (never fewer than one lamp left) and shows the marks as cold slips on its capsule. Marks clear at the next room's door. Review mode does not use marks. So a careless early commit changes the later requests in the room, and the oracle reproduces it because a mark is just a wrong commit.
+- **Right, partial and wrong builds (one rule for all families).** Every outcome is the oracle's K-rule function applied to what the player actually built, not a stored answer. A commit equal to the oracle's answer wins; any other build is played as its own outcome and the ruling names the K rule that made the difference. The case then returns with a new seed, one lamp lighter. Where the K rules give a number for the player's build (prefix reuse, shelf counts, till totals, gate stops, defects left), the ruling shows that number. Where they only give right or wrong per field (run-loop, attention, cache-share, rule-scope), the ruling lists each field right or wrong with the rule and invents no consequence. Open item for the oracle owner: expose `consequence(case, build)` in `oracle/` so engine tests can compare on random builds, not only on the 150 answer keys.
+- **Input.** Phone: tap an object to pick it up, tap a slot to drop it (drag also works); each tap is a `data-ga-action` control and a swipe or drag carries `inputWitness` (red team 5). Desktop: Tab cycles objects, Enter or Space picks up and drops, arrow keys move the held object between slots, `P` probes where allowed, `Esc` closes reading and keeps the page. While a reading sheet is open the world is inert, focus is trapped, and arrow keys turn pages; a focused code frame takes Left and Right for its own scroll, and a swipe that starts inside a frame does not turn the page (red team 27). Every target is at least 44 px.
+- **Example data.** Cases that are `synthetic` or carry a `Note` show a small "example data" tag on the object and in the ruling.
+- **Ruling.** After a commit the world plays the result first (seconds), then a ruling slip shows the K rule in plain words and the book lines, read from the local book copy. Fact rules K1, K2, K3, K9, K10 and K34 have no cases; they appear on rulings they explain.
+- **Replay (D14) and the twist.** Review mode reuses each bench with a new seed. The seed picks a counter-case from the family's own `replay` field only: a case where the move that won the first pass is the wrong move. Nothing else changes (no new prices, no new rules). The table below names it per family. Replay asks for a different strategy, not only a new number.
+- **Points and lamps are derived** from `done`, `answers` and `labs`, never stored (red team 31). A room lamp lights when every required step of its part is done; labs never count. The chapter achievement and end scene fire on the 73rd required step (red team 35).
+- **Reading sheet (red team 14, 22-27, 37).** Page breaks follow the prompt (never inside a sentence, code block, table, figure with caption, formula or list item); a long paragraph breaks at a sentence end, an experiment box breaks into its child blocks, and only truly tall children (the 100-line code block at lines 271-370) sit alone in a frame that scrolls inside itself. The sheet is sized from the measured container (`100dvh` minus safe areas), not from 844. It is checked at 390x844, 390x664 (a real Safari tab), 844x390 and 1280x800. Page counts per unit go into `REPORT.md` with the exact sheet size.
+- **The sequence, with the real step order.** One order from `coverage-map.json`, 83 steps, 73 required. Proposed override (needs the owner's yes): S007 sits before S006, and S006 follows straight after as its ruling, as the prompt allows. It is a one-pair override list in code; `finishAll()` and J3 follow it. If the owner says no, the bench waits in its slot after S006 and nothing else changes. Rails by room, `R` read, `B` bench (a challenge), `L` lab (optional, dimmed, never glows, never blocks, sits in its own slot after the section that describes it); benches in a row are shown as they are:
+  - **Entry** (no part): S001 R, S002 R.
+  - **API:** S003 R, S004 R, S005 R, S007 B, S006 R (the ruling), S008 R, S009 B, S010 R, S011 L.
+  - **Cache:** S012 R, S013 L, S014 B, S015 R, S016 B, S017 R, S018 L, **S019 B, S020 B, S021 B** (three benches, no reading between), S022 R, S023 B, S024 R, **S025 B, S026 B** (two in a row), S027 R, S028 R.
+  - **Prompts:** S029 R, S030 R, S031 R, S032 B, S033 R, S034 B, S035 R, S036 B, S037 R, S038 R, S039 L, S040 B, S041 R, S042 L, S043 B.
+  - **Skills:** S044 R, S045 R, S046 B, S047 R, S048 B, S049 R, S050 R, S051 L, S052 L (two labs in a row).
+  - **Status bar:** S053 R, S054 R, S055 L, S056 B, S057 R, S058 R, S059 R, S060 L, S061 B.
+  - **Compression and sub-agents:** S062 R, S063 R, S064 R, S065 B, S066 R, S067 L, S068 B, S069 R, S070 B, S071 R, S072 R, S073 B.
+  - **Close** (no part): S074 R, then S075 to S083, nine thought questions in a row.
+  - Reading before the first bench: S001 (lines 1-5), S002 (7-39), S003 (41-43), S004 (45-58), S005 (60-97) = 5+33+3+14+38 = 93 book lines. In book order the first bench would follow 253 lines (S002 to S006 are lines 7-263, 257 with the four blank lines between units; the round-0 text said "about 400", which was wrong).
+- **First pass is linear.** One next tag glows at a time; finished steps stay open. In a run of benches the pile and marks carry straight through.
+
+### Families: probes, partial builds and the replay twist
+
+| Family (steps) | Probe (lamps) | Wrong or partial build: the ruling (oracle function, K rule) | Replay twist (`replay` field only) |
+|---|---|---|---|
+| messages (S007) | 3: the Clerk reads the capsule as it stands; his balloon and tray show, no fault list | The K4-K7 defect check run on the player's list; each defect left is played (crossed ids put 13.2 degrees under the clock, K7; a missing result leaves the tray empty; a stray id drops out) | Planted defect from the list including none: a clean capsule is right to send untouched; a bad-arguments case that already reports its error is also ready |
+| run-loop (S009) | none | Each counter and the finished flag right or wrong against the replayed roll (K8) | 0 rounds (done at once) or 12 rounds (the cap trips on the eighth call) |
+| attention (S014) | none | Each shutter, the gap weight and the first-token average right or wrong; the rod shows the visible weights' sum against 1 | Query at the first position (everything after is masked) or 8 tokens with the query last |
+| passback (S016) | none | The protocol's K21 and K22 outcome for the clouds the player passed (a missing needed cloud gives 400; with no tools the clouds are ignored) | A protocol or request with no tools, where leaving every cloud out is right |
+| kv-work, prefix (S019, S020) | none | Tokens reused and recomputed from the player's seam against the true seam (K12-K15) | Change at the front (nothing reused) or none (all reused); edit, reorder, drop or append |
+| cache-share (S021) | none | Each needle right or wrong with the formula named (K17) | Hit at 100% with Cache% near 10%; unknown requests present |
+| cache-cost (S023) | 3: coin count for the stamp mix as it stands, against the no-cache line | Net coins for the player's stamps (K19); a stamp on a one-use prefix is a net loss | A prefix used once or a time-to-live shorter than the gap, where plain is right |
+| layout (S025) | 3: shelf count and shared tokens for the order as it stands | Shared prefix tokens and shelves (K20, 2 x 2 x 2 = 8) for the player's order | Fields with large option counts before the shared block, or none variable |
+| prefix-binding (S026) | none | Clouds kept or dropped by the player's edit or cut (K23) | Edit at the end (nothing lost) or a cut from the start (all lost) |
+| rule-scope (S032) | none | Rules the player put in the tray, extra or missing, each named (K24) | No rule applies, or all do |
+| sop (S034) | none | Where the parcel actually stops for the player's attached extras (K25) | File of exactly 1 MB or a missing file |
+| billing (S036) | 1: what the chosen till would print for this ticket, nothing about the others | The chosen till's print; rounding before or after the adder gives its own sum; 30% and 60% flash undefined (K26, K27) | The exact boundaries 0.30 and 0.60 |
+| tool-loading (S040) | 1: tokens re-read for the card where it sits | Reuse for the player's insert position (K28) | Block sizes where an early insert costs little, or an insert at the end of a long history |
+| injection (S043) | 1: what the gate does with the call as wrapped and routed | The gate's action for the player's wrap and route (K29, K30) | Content with no instructions, or a call the user asked for, where letting it through is right |
+| skill-routing (S046) | 1: whether the opened spine loads its body | The spine that opens for the player's route and where the body lands (K31, K32) | A typed command (the body loads directly) or a task no spine matches |
+| skill-draft (S048) | 3: one test errand runs on the card as it stands and shows where it moves or stalls | The three test errands run against the clauses the player placed (K33) | A draft that needs no extra clause |
+| call-count (S056) | 3: the board's gate state for the dockets as placed | The tally and the gate for the player's pegs (K35, K36) | Duplicate notices with one call id, or a retry with a new execution tag |
+| status-cost (S061) | 1: the till for the lane as dragged | Both lanes replayed with the case's numbers (K38) | S, N, alpha and R where append wins |
+| pet-shop (S065) | 1: the runner's clock for the route as sent | The runner's cost for the player's route against the cheapest (K39, K40) | Shuffled white-cat cages, and add, remove and change events that move the fastest source |
+| compress-trigger (S068) | 1: the next request's price for pull or hold | What the press does at the player's timing; tagged results bounce (K41, K42) | A window just under 80% (hold is right) or results already tagged |
+| compress-keep (S070) | 3: tokens kept and what the kept fragment now says | The player's sorting; each lost fact named (K44-K46) | Items of other kinds and fact fields |
+| delegate (S073) | 1: the apprentice's reply to the brief as written | The apprentice's result for the fields the player placed (K47) | A task so small that keeping it is right, or a brief with one field missing |
+
+---
+
+# Concept 1: The Clerk's Hatch
+
+## 1. Title, pitch, template, style
+- **Title:** The Clerk's Hatch.
+- **Pitch:** Pack each night request so the Clerk behind the hatch has what he needs and the least to re-read.
+- **Template:** `room-management` (default "Corner Bakery": run the workstations in ticket order as customers wait). It fits because the repeated decision is a packing job at a station with errands waiting and a cost clock, which is the template's loop. The template supplies the hall, stations, customers, shift and result ceremony; the capsule bench is the new scene.
+- **Style pack:** `ink-and-paper` (slips, stamps, ribbons and wax read well at phone size and keep the art flat 2D).
+- **Genre teardown reference.** Genre: management simulation. Teardown: `node_modules/game-anything/harness/skills/ga-game-design/teardowns/management-sim.md`. Reference: Two Point Hospital's service queues visible through character behaviour (section "Watch a chain of service become faster"). Mechanism: a request is arranged at a station and the line behind it visibly speeds up or stalls. Comparison segment, from "Our rules": rule 1 (open with a job: move one capsule within 30 seconds), rule 3 (give the same workers two uses: a lamp buys a probe or is kept for the commit) and rule 5 (act out handoffs: the capsule drops, the Clerk answers). Playable source and version stay in private working notes.
+
+## 2. Setting and role
+Under a town lies the **Night Exchange**: brass pneumatic tubes and a long lamplit hall. The player is the new **Dispatcher** (the Harness). Behind the **Hatch** sits the **Clerk** (the model): very capable, never sees the player, reads only what falls into the **capsule**, and forgets it afterwards (K3). The Clerk keeps a **warm pile** on his desk: slips he has already read lie amber. Change a slip and every slip after it goes cold and he re-reads them one by one under a lamp, which costs time and ink. That one picture carries the whole chapter.
+
+- **One world (D1):** the Night Exchange. Each chapter adds a hall. Chapter 2 is **the Sorting Hall**. At its far end a shut door carries one plain line: "More chapters come later."
+- **Rooms along the hall.** The Entry door (S001, S002: the book's opening and its context), then six parts: Tube Room (API), Warm Shelf (cache), Rule Desk (prompts, tool definitions, injection), Pattern Library (skills), Lamp Board (status bar), Press and Annex (compression, sub-agents); last the Letter Rack (S074, the chapter summary, and the nine thought questions). Each room has its lamp in the hall map; it lights when every required step of that room is done (labs never count). Eight lamps, and the chapter ends on the 73rd required step.
+- **Experience targets.** Primary, Discovery: "I moved the clock slip to the bottom of the capsule and the whole pile stayed amber; the Clerk answered before the kettle boiled." Secondary, Fantasy: "I'm the night dispatcher and the Clerk trusts my capsules."
+- **Dynamics chain (what a recording shows).** The player slides a slip up or down the strip; the seam moves; the lamp sweep re-reads the slips below it one at a time while the amber slips stay still; the readout ticks up; lamps burn on a wrong send and cold slips appear on the next capsule in the room. Trade-off with no free option (re-reading cost against completeness); planning ahead (a wrong early send taxes every later bench in the room); information bought with probes, except on the prediction benches where only the leaflet helps.
+
+## 3. Reading and the one sequence
+- **The Dispatcher's Handbook.** Each of the 42 units is a **leaflet** pinned in its room. Tapping it slides a cream card sheet over the desk. The room stays visible and alive behind a dim layer (tube thud, the Clerk's lamp), so it is a sheet in the world, not a full-screen textbook page.
+- **Paging.** Next and Back are thumb tabs at the sheet corners; the page count is stitched fold ticks beside `3 / 12`; swipe on the phone, arrow keys on the desktop. On the last page Next becomes Done: a filing stamp thuds on the sheet (D4). Block handling follows the shared reading-sheet rule. Figures sit in photo corners as `<img>` and open full size on tap; experiment blockquotes look like bench notes.
+- **Points and achievements.** Done gives **stamps**, derived from `done`. A room's last required step lights its lamp. Rereading adds a read count, no new stamps.
+- **One sequence (D3 to D5).** Each room has an **Order Rail**: hanging tags in the book order of the shared rails (reading `R`, bench `B`, lab `L`). Only the next required tag glows. The bench for S007 opens before its leaflet S006 only if the owner agrees; then S006 is the ruling: the ruling slip's book lines are S006's own lines, and S006 glows straight after the win. Runs of benches (S019, S020, S021; S025, S026) are three and two bench tags side by side on the rail with the same Clerk and pile behind them; the cold marks pass straight through. A lab is a **work-order card** hung on the rail in its own slot after the section it belongs to (S011, S013, S018, S039, S042, S051, S052, S055, S060 and S067, each at its place in the shared rails). It shows the title, the book's stars and the link (Lab 2-7 states there is no code). It is dimmed, never glows, never blocks; "I ran it" is a brass pin on the card. There is no shared lab board.
+
+## 4. The 16 families
+
+Probes, partial builds, rulings and replay twists are in the shared table. This table gives the thing and the move, the ask, and the phone layout for the larger boards.
+
+| Family (steps) | Thing on screen and the move | The ask, and layout where the board is big |
+|---|---|---|
+| messages (S007) | A capsule of slips on the counter. Tool slips hang loose ribbons; call tags carry hooks. **Connect** each ribbon to its hook, **place** red pins on faulty slips, **drag** a misplaced system slip to the front, then pull the send lever. | The open capsule and the dark tube lamp: ready or not. The red pins are placed on the slips; no worded list of faults. |
+| run-loop (S009) | A roll of scripted Clerk replies, each with 0 to 4 call tags. **Place** three brass dials (model calls, tool messages, total messages) and a finished or stopped flag, then pull the lever. | The roll's length. |
+| attention (S014) | A row of word blocks on a rail; a beam shines back from the query block. **Place** shutters over blocks it cannot read; **slide** a brass bead into the hidden gap; **set** a mark on a gauge for the first-token average. | The lit rail with one dark bead. Example data tag. |
+| passback (S016) | The Clerk's past replies carry cloud slips (reasoning). A brass plate shows the protocol's emblem. **Drag** cloud slips into the next capsule or leave them out. | The plate plus the pile of clouds. |
+| kv-work, prefix (S019, S020) | Last capsule's strip above, the new strip below, block width = tokens (log scale, 44 px floor; exact count on tap). **Cut**: drag the seam scissors to where reuse ends. kv-work: **place** a dial for the lamps lit. | The two strips side by side. |
+| cache-share (S021) | A stack of receipts stamped hit, miss or blank, and two gauges. **Place** the Cache% needle and the Hit% needle. | The stack and the two gauges. |
+| cache-cost (S023) | Requests on a time rail with a sliding time-to-live brace. **Drag** one of three wax stamps (write, read, plain) onto each request, a different mix per request. | The rail and a till. Phone: the rail wraps in rows of four. |
+| layout (S025) | Seven slips with scope edge colours; three waiting customers' capsules in a ghost queue. **Order** the slips; for variants **place** field slips before or after the shared block. | The ghost queue. Phone: the strip is seven 44 px rows. |
+| prefix-binding (S026) | Cloud slips are waxed to the slips before them. **Edit** a slip, or **cut** a run with scissors from the start, the end or all. | The waxed pile. |
+| rule-scope (S032) | A rule board; cards sit in tag-shaped brass frames; an action token arrives. **Drag** the rules that apply into its tray. | The action token. |
+| sop (S034) | A file parcel on a five-gate rail. **Place** the parcel at the gate where it stops and **attach** extra-action tokens (backup stamp, stream coil), then release. | The parcel's tag (exists, type, size). |
+| billing (S036) | A task ticket, three tills drawn as symbols and a dial. **Route** the ticket into a till; for sums **place** the rounding wheel before or after the adder; for boundaries **place** a marker on the dial. | The ticket and the dial. |
+| tool-loading (S040) | A tools block and a new tool card. **Place** the card at the start of the block or at the end of the history. | The block and the card. |
+| injection (S043) | A web page slip with a hidden glowing stowaway note, and a proposed call tag. **Wrap** the page in a sealed source-tagged envelope (or leave it open); **route** the call to the gate, the confirm desk or the shredder. A thread runs from the call back to the user or the page. | The thread's origin and the permission card. |
+| skill-routing (S046) | A shelf of Skill spines with use and skip glyphs; an errand parcel, sometimes with a typed-command clip. **Drag** the errand to a spine, **place** the body card at the capsule's tail, **thread** to a reference folder. | The errand. |
+| skill-draft (S048) | A draft Skill card and a drawer of clause strips. **Place** strips (scope, order, confirm, done) onto the card; three test errands run. | A card with a vague strip. |
+| call-count (S056) | A spike of dockets and a tally board with a peg per merchant. **Place** dockets on pegs; a duplicate (same call id) merges by dropping on its peg; a retry gets its own execution tag. | The board's limit gate. |
+| status-cost (S061) | Two lanes: replace the status in place, or append it at the end. **Drag** the new status chip into the old spot or the tail, with the case's numbers set on dials. | The dials. |
+| pet-shop (S065) | A wall of 100 cages, a totals ledger, an index card box. **Route** the runner token to the fastest source; after add, remove and change events, **place** tally beads. **Phone:** the wall is 10 shelves of 10; each shelf is one 44 px strip and the cages on it are small scenery, not targets. Tapping a shelf opens a magnifier of its 10 cages in two rows of 5 at 56 px. The Clerk strip shrinks to 20% on this bench; the targets are the runner token, the three sources and the tally beads. Desktop: the wall is 10 by 10 at 40 px. | The question card. |
+| compress-trigger (S068) | A window gauge with a painted 80% line (102,400 of 128,000). **Time**: pull the press handle or hold. **Drag** untagged jars into the press. | The gauge. |
+| compress-keep (S070) | Items come to the bench on a stepped belt: decisions, constraints, ads, duplicates, big outputs. **Sort** each to the keep shelf, archive cabinet with a return tag, bin, or outside store with a preview; **join** fragment tiles into one fact. **Phone:** one item at the centre, four bins in a 2 by 2 grid of 88 px, a joining tray below. Desktop: the belt runs left to right. No real-time belt in this concept. | The belt. |
+| delegate (S073) | Main desk, annex door, a parcel with weight. **Route** the parcel to the annex or keep it. **Place** brief slips (goal, scope, constraints, format, ambiguity) and reply slips from a drawer. | The parcel's size. |
+
+## 5. Thought questions and labs
+- **Night Letters.** Nine letters wait in the tube rack of the Letter Rack room, each with its book stars as small lamps. The player writes on a blank reply slip (the tube lights at 20 characters), sends it up the tube, and the book's answer falls back and lies beside the player's slip. The player can edit and compare again. A string pins to each related leaflet. Stamps for a saved answer; no grade.
+- **Work orders.** Ten cards, one per lab, each hung on its room's rail in the slot named in section 3. No shared board.
+
+## 6. The first two minutes
+The real path, with the real line counts (D5; owner question open on S007).
+- 0:00 Title: the lit hatch at night, one button.
+- 0:08 Entry: one glowing leaflet, S001 (lines 1-5, 5 lines, Figure 2-1). Swipe, Done at about 0:35: the stamp thuds, the first stamps drop, the door lamp flickers.
+- 0:40 S002 (lines 7-39, 33 lines, with inline math at 29 and 37 and a display formula at 31-33). Done at about 1:40: the hatch shutter creaks open and the door lamp lights.
+- 1:45 S003 (lines 41-43, 3 lines). Done at about 1:55: an empty capsule drops from the tube onto the counter and waits there unlit, and the S004 tag glows.
+- 2:00 End of two minutes. S004 (lines 45-58, 14 lines) and S005 (lines 60-97, 38 lines, Figure 2-2) remain before the first bench. With S007 before S006 the first bench opens after 93 book lines, at about 4 minutes; in strict book order it opens after 253 lines, at about 9.
+- **Greybox gate path** (the test hook the spec allows jumps to S007 so the owner sees the real first bench): 0:00 a capsule with five slips, loose ribbons, one customer waiting. The first move is at the object: pull a ribbon to a hook; the controls are connect and send. 0:25 a natural first try crosses two ribbons. 0:50 send: the Clerk's balloon shows 13.2 degrees under a clock face (K7). 1:05 the ruling slip with the K rule and the book lines; one lamp burns and one cold mark lands. 1:15 the capsule returns with ribbons loose and other tool names (new seed). 1:45 a clean send: two stars, and S006 glows as the full account (165 lines, lines 99-263).
+
+## 7. Phone and desktop
+- **Phone 390 x 844:** the Clerk and hatch fill the top 40%; the capsule strip runs top to bottom in the lower 60%, in the thumb zone. The leaflet rises as a sheet to about 80% of the measured height, leaving a live 20% strip with the Clerk's lamp and the tube. Inner page area is the sheet less its 56 px control row; the exact size per check size goes in `REPORT.md`. Under 700 px height or in landscape the sheet goes full screen and the strip is dropped. No vertical page scroll; a long code block scrolls inside its frame.
+- **Desktop 1280 x 800:** the room is one wide desk; the strip runs left to right; the leaflet is a centred sheet about 620 px wide with the room visible on both sides. Arrow keys page while the sheet is open; Tab and Enter play.
+- Big boards: the 100-cage wall (10 shelves of 10) and the compress-keep belt (stepped, four bins) are laid out in the table in section 4.
+
+## 8. Image slots
+Uses every slot; adds one; drops none. Cast and scene art is owner images only: nothing is drawn or generated in the build, and grey shapes stand in until they arrive. Each part image has a different subject, setting, action and camera. No text in any image.
+- `icon-*`: a brass tube mouth with a capsule peeking out, centred, inside the central 80%.
+- `key-art` / `key-art-tall`: the hatch window seen from the Dispatcher's desk at night, the Clerk's outline behind it, a capsule in mid-air; the lower third kept dark for the title; recomposed vertically with the tube coiling down.
+- `area-ch2`: top-down plan of the hall with six doors in different lamp colours and a shut seventh door.
+- `part-api`: close-up of a capsule opened with slips fanning out.
+- `part-cache`: wide low-angle view of shelves with amber lamp-lit piles.
+- `part-prompts`: overhead view of a desk with brass-framed boards and a sealed envelope.
+- `part-skills`: side view of tall shelves with a ladder and a hand sliding out one spine.
+- `part-status`: head-on view of a wall of small lamps and sliders.
+- `part-compression`: three-quarter view of a book press with a second small desk through an annex door.
+- `chapter-end`: the hall at dawn, all lamps lit, the hatch quiet.
+- `social.png`: crop of the hatch window.
+- **Added:** `cast-clerk.webp` (900 x 1200, transparent): the Clerk behind the hatch, used in every bench. Its reactions (a nod after a right send, a tilt after a wrong one, the shutter and lamp) are motion on this one image, so no second cast slot is needed. The Dispatcher is never shown.
+
+## 9. Risks and what to cut first
+- 16 bench scenes is a lot. The shared strip, seam and lamp-sweep are one component; build it first (Spec 0).
+- The prediction benches (run-loop, attention, passback, kv-work, prefix, cache-share, prefix-binding, rule-scope, sop) have no probe; they are carried by the animation, the carried marks and the replay twist. Review them first after the slice.
+- The 100-cage wall and the compress-keep belt are the heaviest scenes.
+- **Cut first:** (1) walking the hall (use the hall map with eight lamps); (2) the Clerk's idle animation; (3) the ghost queue in layout; (4) wax-crack animation in prefix-binding (use a flash); (5) the magnifier on the cage wall (use a zoom of the tapped shelf).
+
+---
+
+# Concept 2: The Fault Desk (not taken forward)
+
+## 1. Title, pitch, template, style
+- **Title:** The Fault Desk.
+- **Pitch:** A harbour's dispatch agent keeps failing; find the faulty thing on the run tape, repair the setup and re-run it until it passes.
+- **Template:** `investigation` (default "Last Bell at Alder": reconcile the clocks, thread the evidence, file a cause). It fits because every family is naturally "why did this run go wrong": its scarce actions and costly wrong accusations are a ready cost-bearing choice, and thread, pin and scrub are its verbs. A repair-and-re-run phase is added after the accusation.
+- **Style pack:** `textured-wash` (calm washes, readable on a phone, no hard noise).
+
+## 2. Setting and role
+The **Harbour Fault Desk** is a quay office. The player is a **Fault Examiner**. Each failed run is a **tape** of frames in a cabinet; the **Foreman** (the agent) in the tape scenes does what the context told him and no more. The examiner has six **inspection lamps** per file: opening an exhibit, scrubbing the tape or overlaying two tapes costs one; a wrong cause filed costs two.
+- **One world:** the Fault Desk; each chapter adds a wing of the archive. Chapter 2 is **the Tape Hall**; the shut end door carries "More chapters come later."
+- **Six parts = six cabinets:** Receiving (API), Overlay table (cache), Rule wall (prompts), Index drawers (skills), Tally board (status bar), Press room (compression, sub-agents).
+- **Experience targets.** Primary, Discovery: "I laid last night's tape over today's and one frame lit red; that was the only reason the cache went cold." Secondary, Narrative: "The file I closed on Monday explained the one on Thursday."
+- **Dynamics.** Hidden information that is bought; triage across six lamps; a fix that must pass a re-run.
+
+## 3. Reading and the one sequence
+- **The Examiner's Field Manual** lives as case dossiers: each of the 42 units is a dossier in the cabinet drawer, with the manual's pages clipped inside and a coffee ring on the cover. It slides across the viewing table with the tape still visible at the top edge.
+- **Paging:** same controls (Next, Back, `3 / 12`, swipe, arrows); Done presses a **seal** into the dossier (D4). Points are **seals**; each cabinet's last seal opens a drawer of its cabinet badge; six badges, then the end scene.
+- **Sequence:** a cabinet's drawer holds the next dossier on top and the next fault file under it, in book order; only the top item is pulled out.
+
+## 4. The 16 families
+
+| Family (steps) | Thing on screen and the move | Ask posed / ruling shows |
+|---|---|---|
+| messages (S007) | A tape of frames. **Thread** each result to its call tag, **snip** an unmatched thread, **drag** the system frame to the front; re-run. | The tape stops at the fault; the Foreman reads the wrong result (13.2 degrees on the clock). |
+| run-loop (S009) | A reel of replies. **Scrub** the playhead and **place** a cut mark where the loop ends; set tally lamps. | Re-run plays the loop; the cap shutter drops at the eighth call. |
+| attention (S014) | A light table with beads on a rod. **Draw** sight threads (forward threads snap); **slide** a counterweight until the balance levels. | The rod lights what each bead can see; the first bead glows. Example data tag. |
+| reasoning: passback (S016) | A failed tape ends in a red 400 lamp. **Drag** missing reasoning notes back from the archive; re-run. | The tape passes or fails again; protocol plate decides what is needed. |
+| prefix-cache (S019, S020) | Lay the old tape over the new on the light table. **Drag** the seam to the first frame that differs. kv-work: count lamps on a scrub. | The matching frames stay amber, the rest red; readout of tokens reused. |
+| cache-share (S021) | A receipt stack and two meters. **Slide** needles; **pin** red thread between the two readings. | The meters disagree; the thread shows why. |
+| cache-cost (S023) | A receipt strip and two scale pans. **Drag** seals (write, read, plain) onto receipts. | Cached pan against no-cache pan; one-use prefix tips the wrong way. |
+| layout (S025) | Frames from several tapes on the table. **Order** frames; for variants **pin** field frames before or after the shared one. | Overlaid tapes show the shared run; strands multiply to count versions. |
+| reasoning: prefix-binding (S026) | Notes sealed with wax. **Edit** a frame or **cut** a run with scissors. | Hairline cracks run from the edit to the end of the tape. |
+| prompt-rules: rule-scope (S032) | A rule wall with tag-shaped frames. **Drag** the rules that apply into the file's tray. | Frames light around the rules that apply. |
+| prompt-rules: sop (S034) | A marble run of five gates. **Place** pins at gates and attach extra tokens, then release the marble. | It stops at a gate with a log slip. |
+| billing (S036) | A ledger and three drawers. **Route** the ticket to a drawer; **place** the rounding wheel; **place** a dial marker. | The ledger prints; boundary values flash as undefined. |
+| prefix-cache: tool-loading (S040) | A tape with a tools block. **Insert** a new tool frame at the start or **append** it. | Overlay shows what turned red. |
+| injection (S043) | A page with a hidden note. **Bag** it in a source-tagged evidence bag; **trace** the call thread to its origin; **cut** or pass it at the guard desk. | The guard acts per permission and risk; the thread's origin shows. |
+| skills (S046, S048) | An index drawer of cards (use, skip). **Drag** the errand to a card; **place** clauses onto a draft card; three test errands run. | The body loads or the draft stalls. |
+| status-bar (S056, S061) | A tally board with pegs; two tape editions (replace or append). **Place** dockets; **drag** the status chip. | The board gate drops at the limit; both editions replay beside each other with costs. |
+| pet-shop (S065) | A wall of cages, a ledger, an index box. **Route** the runner to the fastest source; **place** tally beads. | The runner's clock shows the cost. |
+| compression: compress-trigger, compress-keep (S068, S070) | A gauge with an 80% line; a press; items on a table. **Time** the press; **sort** items into keep, archive (with tag), bin, outside store; **join** fact tiles. | The press runs; kept fragments show what they lost. |
+| delegate (S073) | Main table, annex door. **Route** the parcel; **place** brief and reply slips from a drawer. | The annex worker acts on the brief; a missing slip gives a useless pile. |
+
+## 5. Thought questions and labs
+- **Open questions** are nine blank forms on the archive wall. The player writes in the form's field (20 characters opens the stamp), files it, and the book's answer is stamped on a carbon copy beside it. Editable; related dossiers pinned by thread.
+- **Field exercises** are ten tags on the corkboard with title, stars and link; "I ran it" is a tick stamp.
+
+## 6. The first two minutes
+Title (the harbour at dusk, one button) → the Receiving cabinet; S001 dossier, two pages, Done seals it → [test hook] the first fault file: a tape stopping at a frame; six lamps. The player opens one exhibit (one lamp), threads a result to the wrong tag, files the cause, sees the Foreman read 13.2 degrees as the time; ruling slip; re-run with a new seed.
+
+## 7. Phone and desktop
+- **Phone:** the tape runs across the top third; the work surface below; lamps shown as six dots; the dossier rises as a sheet.
+- **Desktop:** tape across the top, light table below, a side rail of exhibits; keyboard: Tab through exhibits, Enter to open, arrows to scrub.
+
+## 8. Image slots
+Uses all; adds none; drops none. No text in images.
+- `icon-*`: a thread pulled taut through a tape frame.
+- `key-art` / `key-art-tall`: the quay office window at dusk, tapes hung like laundry; vertical version looks down the cabinet aisle.
+- `area-ch2`: plan of the Tape Hall with six cabinets.
+- `part-api`: close shot of tape feeding into a reader; `part-cache`: overhead of two tapes overlaid under glass; `part-prompts`: wall of framed rule cards at an angle; `part-skills`: low shot of a long index drawer pulled out; `part-status`: front view of a tally board with pegs; `part-compression`: side view of a press with a small annex window.
+- `chapter-end`: cabinets closed, the office lamp off, morning on the quay; `social.png`: crop of the window.
+Grey shapes stand in until the owner's images arrive.
+
+## 9. Risks and what to cut first
+- **Ablation risk is highest here:** a player could solve many files by matching the odd frame out without the rule. The repair-and-re-run step is what makes the rule matter.
+- Reading logs could dominate; keep tapes as objects, not text lists.
+- **Cut first:** re-run animation for families 12 and 17; overlay table in tool-loading (use a flash); dossier coffee-ring art.
+
+---
+
+# Concept 3: Stack Wharf
+
+## 1. Title, pitch, template, style
+- **Title:** Stack Wharf.
+- **Pitch:** Load each barge in the right order; change a low crate and everything above must be lifted off again.
+- **Template:** `conveyor-action` (default "Orchard Apple Sort": set the gate by apple diameter before the stripe). Gate-and-threshold routing fits billing routes, injection screening and the keep and bin sorting; the crane and cradle scenes are new, built on the same belt shell. **The belt is stepped by default** (one crate per tap or Enter); a real-time belt ("Fast tide") is an opt-in and is built last. The decision is what to route, the law of the bench; timing is only tempo: a crate that misses its gate rides round the loop and comes back, with no wrong route and no lamp lost.
+- **Style pack:** `bold-comic` (loud colour coding for scope and role, readable at phone size).
+- **Genre teardown reference.** No teardown file in `ga-game-design/teardowns/` covers conveyor sorting or stacking, and the template folders name none, so I took the closest: production chain. Teardown: `node_modules/game-anything/harness/skills/ga-game-design/teardowns/production-chain.md`. Reference: shapez 2's low-cost layout rework and visible flow (section "Rearranging a line is a useful outcome"). Mechanism: a rearranged line has a visible price and a visible result. Comparison segment, from "Our rules": rule 6 (compare two diagnoses on the same input: fix the low crate or leave it) and rule 9 (leave room to rebuild: show the time spent reversing, here the crates lifted back off). The lead confirms the pick at GATE 1.
+
+## 2. Setting and role
+A canal port at the turn of the tide. The player is a **crane hand** (the Harness). Each **barge** is one request: crates stacked from the bottom up in loading order. The **Reader** (the model) at the bow can use only what is aboard (K3). A **cradle** shores up the lower tiers of the last barge; change a low crate and the tiers above it must be lifted off and restacked. The hull's **painted waterline** is the window budget; an 80% mark shows where to press.
+- **One world:** the wharf; each chapter adds a dock. Chapter 2 is **the Long Quay**; the last berth is empty with "More chapters come later."
+- **Berths.** The Gate House (S001, S002), then six parts: Gangway (API), Cradle (cache), Customs shed (prompts, injection), Shelf barge (skills), Signal mast (status bar), Press dock and Side channel (compression, sub-agents); last the Harbour Office (S074 and the nine thought questions). A flag rises on each berth when every required step there is done (labs never count); eight flags, and the chapter ends on the 73rd required step.
+- **Cast.** The crane hand is seen on launch and on the chapter-end scene; the Reader at the bow reacts to every launch (the cap tips on a right one, he turns the barge's papers over on a wrong one). Both are owner image slots (section 8).
+- **Swings and lifts.** The three lamps of a bench are **swings**. On the stack benches (messages, layout, tool-loading, prefix-binding, status-cost) the barge also has a **lift allowance** of half its tiers, rounded up. Moving a crate costs the crates above it that must come off, the same prefix law as K12 drawn in crates; the cradle readout shows it before the move is dropped. Spend past the allowance and the tide turns: the barge launches as it stands.
+- **Experience targets.** Primary, Challenge: "The tide gave me four lifts and the clock crate sat six tiers down. I fixed the cheap rope, left the clock crate, and let the barge go: the Reader read 13.2 degrees as the time, and I knew which rule I had broken." Secondary, Sensation: "The crane drops the last crate, the cradle clunks, the barge slides out."
+- **Dynamics chain (what a recording shows).** Each move shows its price first: crates above the one being moved lift off one by one and pile on the quay while the lift counter ticks down. The player triages (the cheap fix now, the deep one only if the allowance holds); the barge launches. A right launch plays the sensation chain: the last crate lands, the cradle clamps with a clunk and dust, the hull dips to the waterline, the barge slides out, the Reader tips his cap, a flag steadies. A partial launch plays the same chain with the unfixed defect acting on the Reader (K rule named on the ruling), and a silt mark settles on the berth. Planning ahead: silt marks cost swings on every later barge in the berth.
+
+## 3. Reading and the one sequence
+- **The Berth Book** is the port's logbook: each of the 42 units is a **page bundle** hung on the berth's notice board. Tapping it unrolls a canvas sheet over the quay, sized to about 90% of the measured phone height. A live strip of 84 px at the top keeps the barge's waterline and the berth flag moving (rocking, tide); the barge itself is hidden while a page is open, so the sheet is never a puzzle board. On a short screen (under 700 px high) or in landscape the sheet goes full screen, with a corner tab back to the quay.
+- **Paging:** Next, Back, `3 / 12`, swipe, arrows; Done stamps a **harbour mark**, derived from `done`. Block handling follows the shared reading-sheet rule.
+- **Sequence:** the **tide chart** along the quay lists the next jobs in the book order of the shared rails (read, barge, lab); only the next required one is lit. Runs of barges are shown as they are: S019, S020, S021 as three barge tags in a row; S025, S026 as two. The silt marks pass straight through a run. S007 sits before S006 only if the owner agrees; then S006 is the ruling, glowing straight after the win. A lab is a **side-job tag** hung on the tide chart in its own slot after the section it belongs to (shared rails); it is dimmed, never glows, never blocks; "I ran it" is a flag. There is no shared lab board.
+
+## 4. The 16 families
+
+Probes, partial builds, rulings and replay twists are in the shared table. This table gives the thing and the move, and the layout for the larger boards. Swings means lamps; the stack benches also carry the lift allowance from section 2.
+
+| Family (steps) | Thing on screen and the move | The ask, and layout where the board is big |
+|---|---|---|
+| messages (S007) | A barge of crates. Tool crates have coloured ropes; call crates have hooks. **Tie** ropes, **cut** strays, **lift** the system crate to the bottom (the lift price shows first), then launch. | The loaded barge and a launch bell. |
+| run-loop (S009) | A lock with an eight-notch counter and a roll of replies. **Place** three tally boards (calls, tool crates, total), then open the sluice. | The roll's length. |
+| attention (S014) | A crane cab at each crate; fog covers crates above. **Drag** tarps over unseen crates; **hang** a counterweight on the hidden gap; **set** a mark for the first-token average. | The fogged stack. Example data tag. |
+| passback (S016) | Log crates from earlier trips; a harbour barrier at the dock with a protocol flag. **Lift** log crates aboard or leave them. | The flag and the pile of logs. |
+| kv-work, prefix (S019, S020) | The cradle holds the old stack; the new stack beside it. **Drag** the cut bar to the lowest unchanged tier. kv-work: **place** a dial for the crates re-lifted. | The two stacks side by side; width is log scaled with a 44 px floor. |
+| cache-share (S021) | Receipt flags on a mast and two waterline gauges. **Place** two needles. | The flags and the gauges. |
+| cache-cost (S023) | Toll gates on a canal with a tide clock as the time-to-live. **Drag** toll tokens (write, read, plain) onto each barge, a different mix per barge. | The canal and the toll box. Phone: the canal wraps in rows of four. |
+| layout (S025) | Crates with scope colours; a queue of barges alongside. **Order** the crates by hull depth; for variants **place** variable crates under or over the shared block. | The queue. Phone: seven 44 px tiers. |
+| prefix-binding (S026) | Log crates lashed to crates beneath. **Edit** a crate or **cut** lashings from one end. | The lashed stack. |
+| rule-scope (S032) | A gantry with zone lights. **Place** rule flags in the job's bay. | The job crate. |
+| sop (S034) | A track with five switches. **Set** switches and attach extras to the file crate, then release it. | The crate's tag (exists, type, size). |
+| billing (S036) | Ticket crates on a stepped belt, three tills. **Set** the gate to route each ticket (gate before the stripe); **place** the rounding press before or after the adder; for boundaries **place** a marker on the dial. | The ticket and the dial. |
+| tool-loading (S040) | A tools tier. **Place** a new crate at the start or at the top of the history. | The cradle shows the lift price. |
+| injection (S043) | A stepped belt of incoming crates; an **arch** at the hold; a customs gate at the executor dock. **Seal** external crates in a source-tagged container (or leave them open); **route** the proposed call to the gate, the confirm desk or the shredder. | The thread to the origin and the permission card. |
+| skill-routing (S046) | A shelf barge with spines. **Route** the errand barge to a spine; **place** the body crate at the tail; **thread** to a reference folder. | The errand barge. |
+| skill-draft (S048) | A draft crate and a drawer of fittings. **Place** fittings (scope, order, confirm, done) onto the crate; three test runs follow. | The draft with a vague fitting. |
+| call-count (S056) | A signal mast with a peg per merchant. **Place** dockets on pegs; a duplicate merges by dropping on its peg; a retry gets its own execution tag. | The mast's limit gate. |
+| status-cost (S061) | A signal mast with two methods. **Drag** the flag to the base or the top, with the case's numbers set on dials. | The dials. |
+| pet-shop (S065) | A wall of 100 cages, a ledger, an index. **Route** the runner; **place** beads. **Phone:** the wall is 10 shelves of 10; each shelf is one 44 px strip and the cages are small scenery; tapping a shelf opens a magnifier of its 10 cages in two rows of 5 at 56 px. The targets are the runner, the three sources and the beads. Desktop: 10 by 10 at 40 px. | The question card. |
+| compress-trigger (S068) | The hull sinks as it loads; an 80% waterline. **Time**: swing the press crane or hold. **Drag** untagged crates into the press. | The waterline. |
+| compress-keep (S070) | A stepped belt brings items one at a time. **Sort** each into four bays: keep, archive with a return tag, bin, outside store with a preview; **join** fact tiles. **Phone:** one item at the centre, four bays in a 2 by 2 grid of 88 px. Desktop: the belt runs left to right. | The belt. |
+| delegate (S073) | The side channel with a second barge and cradle. **Route** the parcel to the side channel or keep it; **place** brief and reply crates. | The parcel's size. |
+
+## 5. Thought questions and labs
+- **Manifests to answer:** nine blank manifests on the Harbour Office wall; the player writes, signs, and the book's answer is stamped on a duplicate beside it (20 characters opens the stamp). Related page bundles pinned by rope. Ungraded.
+- **Side jobs:** ten tags, one per lab, each on the tide chart in its own slot (section 3); title, stars and link; "I ran it" is a flag. Lab 2-7 states there is no code.
+
+## 6. The first two minutes
+The real path, with the real line counts (D5; owner question open on S007).
+- 0:00 Title: the quay at turn of tide, one button.
+- 0:08 Gate House: one lit bundle, S001 (lines 1-5, 5 lines, Figure 2-1). Done at about 0:35: the first marks land and the berth flag twitches.
+- 0:40 S002 (lines 7-39, 33 lines, with math at 29, 31-33 and 37). Done at about 1:40: the Gate House flag rises.
+- 1:45 S003 (lines 41-43, 3 lines). Done at about 1:55: an empty barge drifts into the Gangway berth and waits, unloaded.
+- 2:00 End of two minutes. S004 (14 lines) and S005 (38 lines, Figure 2-2) remain before the first barge; with S007 before S006 the first barge comes after 93 book lines (about 4 minutes), in strict order after 253 lines (about 9).
+- **Greybox gate path** (test hook to S007): 0:00 a barge with five crates and a rope tangle. 0:25 the first move is to tie a rope; a natural try crosses two. 0:50 launch: the Reader opens the wrong crate and reads 13.2 degrees as the time (K7). 1:05 the ruling slip with the K rule and book lines; one swing is lost and a silt mark settles. 1:15 the barge returns with new tool names (new seed). 1:45 a clean launch: the cradle clunks, the barge slides out, two stars, and S006 glows as the full account.
+
+## 7. Phone and desktop
+- **Phone 390 x 844:** the barge is a tall stack in the upper two thirds; crane controls at the bottom; tap-pick, tap-drop. The page bundle opens as a sheet of about 90% of the measured height over the whole quay, with an 84 px live waterline strip on top; the barge is not needed while reading. Under 700 px high or in landscape the sheet is full screen. Inner page area is the sheet less its control row; exact sizes at 390x844, 390x664, 844x390 and 1280x800 go in `REPORT.md`. No vertical page scroll; the 100-line code block scrolls inside its frame.
+- **Desktop 1280 x 800:** wide quay, barge centre, side belt for gate benches. The bundle is a centred sheet about 620 px wide. Keyboard: Tab crates, Enter to lift, arrows to swing while no sheet is open, Space to launch; with a sheet open, arrows turn pages.
+- Big boards: the cage wall and the stepped belt are laid out in section 4.
+
+## 8. Image slots
+Uses every slot; adds two; drops none. Cast and scene art is owner images only: nothing is drawn or generated in the build, and grey shapes stand in until they arrive. No text in images.
+- `icon-*`: a crane hook holding a single crate.
+- `key-art` / `key-art-tall`: canal at tide turn with a half-loaded barge under a crane; vertical version looks down the canal.
+- `area-ch2`: plan of six berths along a quay.
+- `part-api`: gangway close-up; `part-cache`: cradle under a barge from below; `part-prompts`: customs shed interior at an angle; `part-skills`: side view of a shelf barge; `part-status`: signal mast against sky; `part-compression`: press dock from above with a side channel.
+- `chapter-end`: empty quay at dawn with all flags; `social.png`: crane silhouette crop.
+- **Added:** `cast-reader.webp` (900 x 1200, transparent): the Reader at the bow, shown on every barge; `cast-hand.webp` (900 x 1200, transparent): the crane hand, shown on launches and in the chapter-end scene. Reactions are motion on these two images (cap tip, turning the papers, a stagger), so no pose slots.
+
+## 9. Risks and what to cut first
+- Time pressure may feel like a punishment for a learner who already stops easily (U2). The stepped belt is the default and removes it; the lift price shows before a move is dropped.
+- Four heavy scenes: the lock, the waterline press, the belt sorts, the cage wall.
+- **Cut first, in this order:** (1) the real-time "Fast tide" belt (not built unless time is left); (2) the lock animation; (3) the crane swing animation (use cuts); (4) the dust and hull-dip flourish on launch (keep the clunk).
+- The prediction benches have no probe, as in Concept 1; the replay twist and the silt marks carry them.
+
+---
+
+# Author's scores
+
+Calibration. The obvious design: a map of 23 quiz nodes; each shows the case and two or three worded buttons; a reading screen sits before each; a points counter. Scores 1, 0, 0, 0, 1, 0, 0, 0 (total 2). It fails with dimension 3 at 0, so the scorer is not too generous.
+
+Rubric (0, 1 or 2; pass is 13 of 16 with no zero and dimension 3 at 2):
+
+| # | Dimension | 1 Hatch | 2 Fault Desk | 3 Stack Wharf |
+|---|---|---|---|---|
+| 1 | Experience target | 2 | 2 | 2 |
+| 2 | Dynamics chain | 2 | 2 | 2 |
+| 3 | Real decisions | 2 | 2 | 2 |
+| 4 | Knowledge in the rules | 2 | 2 | 1 |
+| 5 | Feedback and first minute | 2 | 1 | 2 |
+| 6 | Place, cast, screenshot | 2 | 2 | 2 |
+| 7 | Fun to watch | 2 | 1 | 2 |
+| 8 | Replay | 1 | 1 | 1 |
+| | **Total** | **15** | **13** | **14** |
+
+Weakest dimension per concept, with the evidence behind it:
+- **Concept 1:** dimension 8. Evidence: "Replay: Review mode reuses each bench with a new seed... best stars per family." That varies content and star count, not strategy. Dimension 3 is a 2 only because of the probe price and the status-cost and cache-cost benches where the best-looking move flips with the numbers; run-loop, attention and cache-share are prediction benches and would score 1 alone.
+- **Concept 2:** dimension 5. Evidence: "The tape stops at the fault; the Foreman reads the wrong result." The first cue is a frame on a tape, which is closer to reading than to a staged event; dimension 7 is a 1 for the same reason. Dimension 4 is a 2 only because the re-run makes the fix depend on the rule.
+- **Concept 3:** dimension 4. Evidence: the billing, skills and pet-shop rows rest on crane flavour, so removing the domain law would not change those benches. Dimension 8 is a 1: same variety as the others.
+
+**Best: Concept 1, The Clerk's Hatch.** Reasons: the warm pile gives one picture (amber stays, cold re-reads) that carries the cache, layout, reasoning, tool-loading, status-cost and compression benches; it is calm and short-session friendly for a learner who stopped before (U2, U18); the leaflets sit in the same rooms as the benches, which keeps reading and play in one place (D3 to D5); and it has the fewest real-time parts to build. Borrow from Concept 3 the painted waterline for compress-trigger.
+
+Open items for the lead: no `RUN.md` exists in any genre-template folder; the teardown reference for the chosen genre (required by the skill for the published concept) is not recorded here; the late loop and a separate reviewer's scores have not run; S007 versus S006 order is an owner question (see Shared section).
+
+---
+
+## Reviewer scores
+
+Independent pass, 2026-12-11. I read only this file, the rubric (`ga-game-design/SKILL.md` stage 4 and `references/mda.md`), `main-prompt.md` lines 26-85, and checked a few facts in `data/`. Scores are the lowest I can defend, with the line that supports each score below 2. Calibration: the author's obvious design (quiz nodes, 2 or 3 worded buttons) scores 0 on dimension 3 for me too, so I treat that gate the same way.
+
+### Rubric (0, 1 or 2; pass is 13 of 16, no zero, dimension 3 at 2)
+
+| # | Dimension | 1 Hatch | 2 Fault Desk | 3 Stack Wharf |
+|---|---|---|---|---|
+| 1 | Experience target | 2 | 2 | 2 |
+| 2 | Dynamics chain | 2 | 1 | 1 |
+| 3 | Real decisions | 1 | 1 | 1 |
+| 4 | Knowledge in the rules | 2 | 1 | 1 |
+| 5 | Feedback and first minute | 2 | 1 | 2 |
+| 6 | Place, cast, screenshot | 2 | 1 | 1 |
+| 7 | Fun to watch | 2 | 1 | 2 |
+| 8 | Replay | 1 | 1 | 1 |
+| | **Total (author's total)** | **14 (15)** | **9 (13)** | **11 (14)** |
+| | **Pass line** | **Fail: dimension 3 is 1** | **Fail: 9, dimension 3 is 1** | **Fail: 11, dimension 3 is 1** |
+
+Evidence for every score below 2:
+- **Hatch, dim 3:** the author says "run-loop, attention and cache-share are prediction benches"; messages, passback, rule-scope, sop, billing, skill-routing and pet-shop also have one rule-given answer. The probe is "the world's response to the player's current arrangement, never the answer", but on benches with 2 or 3 targets (billing tills, injection gate, cache-cost stamps, delegate, skill spines) three lamps buy a full elimination search. "An early change taxes every later request" has no mechanic across benches; it only exists inside layout.
+- **Hatch, dim 8:** "Review mode reuses each bench with a new seed" changes content and star count, not strategy; the only strategy change is probes off for a bonus star.
+- **Fault Desk, dim 2:** "Hidden information that is bought; triage across six lamps; a fix that must pass a re-run." No behaviour a recording would show, and the Narrative target has no dynamic.
+- **Fault Desk, dim 3 and 4:** "The tape stops at the fault" puts the fault on screen, so there is nothing to weigh. The author's own risk: "a player could solve many files by matching the odd frame out without the rule." Only messages, run-loop and passback show a re-run in the table, so the pitch (repair and re-run) is not the loop of the other 13 of 16 families.
+- **Fault Desk, dim 5, 6, 7:** the first cue is a frame, and "files the cause" has no move. "Uses all; adds none" leaves the Foreman with no cast art and no reaction beyond reading a wrong result. "Reading logs could dominate."
+- **Stack Wharf, dim 2:** "Triage against a swing budget; planning ahead...; a visible risk in the waterline." No filmable behaviour; Sensation ("the cradle clunks") is a staging, not a dynamic.
+- **Stack Wharf, dim 3:** the headline moment ("I left the clock crate on top and let the barge go") needs a ruling for a deliberately wrong barge, but the oracle holds one expected answer per case. Most rows (rule-scope, sop, billing) are single-answer.
+- **Stack Wharf, dim 4:** "only the gate scenes (injection, billing, compress-keep) run on a short real-time belt". Swap the rules for arbitrary ones and a sorting belt plays the same.
+- **Stack Wharf, dim 6:** "Uses all; adds none": the Reader at the bow and the crane hand have no art slot and no reaction.
+- **All three, dim 8:** same variety only. Stack Wharf could reach 2 if seeded swing budgets sit below the cost of fixing everything.
+- Where I differ from the author: Stack Wharf dim 4 was marked down for crane flavour on billing, skills and pet-shop, but Concept 1 has the same moves in the same rows; I marked it down for the belt instead, and Concept 1 stays at 2. Dim 3 is 1 for all three; the author gave 2 on the strength of the probe price alone.
+
+### Hard constraints (PASS or FAIL as written)
+
+| Constraint | 1 Hatch | 2 Fault Desk | 3 Stack Wharf |
+|---|---|---|---|
+| Reading inside the world, paged, fits 390x844 and 1280x800 with no page scroll (D3, D4) | PASS (sheet about 90% on phone, 620 px on desktop) | PASS (phone sheet height not stated) | FAIL (phone: "The sheet rises over the lower half" cannot hold 17 px text, fig 2-7 or the 100-line block) |
+| Book order, one sequence with play (D5) | PASS | PASS | PASS |
+| 16 families played by moves on things, no 2 or 3 worded buttons (rule 5) | PASS (3-target routes in billing, injection, cache-cost, delegate are borderline) | FAIL ("files the cause" and "wrong cause filed costs two" are a pick from listed causes; no move is given) | PASS (same borderline routes) |
+| Thought questions written, then book answer, ungraded | PASS | PASS | PASS |
+| Labs optional (and placed after their section, spec 7) | PASS (cards pinned outside rooms, not in sequence) | PASS (corkboard, same gap) | PASS (quay tags, same gap) |
+| One world, grows by chapter (D1) | PASS | PASS | PASS |
+| Phone 390x844 and desktop 1280x800 layouts given | PASS | PASS | PASS |
+| Grey shapes until owner images | PASS (adds `cast-clerk.webp`) | PASS | PASS |
+| Original names, characters, look | PASS | PASS | PASS |
+| Static browser feasibility (no server, network, generated art, 3D) | PASS, medium load (16 scenes, 100-cage wall, belt) | PASS, medium load (tape overlay and scrub) | PASS, high load (3 real-time belts, lock, crane, press) |
+
+Shared checks: all three keep S007 after S006 in the real order, so the real first play comes after reading. The author's "about 400 lines" before S007 is 257 lines (S002 to S006, lines 7-263), still five reading steps. S019, S020 and S021 are three benches in a row (S018 is a lab), and S025 and S026 are two; the rail wording "leaflet, bench, leaflet, bench" does not fit those runs.
+
+### Fixes before the owner sees them (at most 6 each)
+
+**1 The Clerk's Hatch**
+1. Dim 3: make a probe show cost or consequence only, never the verdict, or cap lamps below the target count, so benches with 2 or 3 targets cannot be solved by elimination.
+2. Dim 3: give each room one carried stake (the room's pile stays on the desk between benches and a careless early arrangement costs lamps in the next), or drop the "early change taxes every later request" claim.
+3. Dim 8: add a seeded twist per replay (a different lamp price or a rule-breaking customer) so replay asks for a different strategy, not only a no-probe bonus star.
+4. First minute: put the S007 bench before S006 (spec allows it when the reading follows as the ruling), write that as the real first two minutes, and correct "about 400 lines" to 257.
+5. Labs: move the ten work-order cards onto the Order Rail after their sections (never glowing) as spec 7 says; keep the "I ran it" pin.
+6. Phone: 100 cages at 44 px cannot fit the lower 60%; draw 10 shelves of 10 with the runner and tally as the targets, and do the same for the compress-keep belt.
+
+**2 The Fault Desk**
+1. Rule 5: replace "file a cause" with a move on the tape (set a cause marker on the frame or thread it), and drop the worded filing.
+2. Dim 4: write the repair move and re-run for every family, or change the pitch; today matching the odd frame out solves most rows without the rule.
+3. Dim 3 and 7: hide the fault until a lamp buys it; the table shows "the tape stops at the fault", so nothing is weighed.
+4. Dim 2: name a filmable behaviour per target and a mechanic for the Narrative target ("Monday explains Thursday").
+5. Dim 6: add a cast slot for the Foreman with a reaction, and describe the first screenshot and the payoff shot.
+6. Reading: state the dossier sheet height on phone (at least 90%) and move labs onto the drawer sequence.
+
+**3 Stack Wharf**
+1. Reading: raise the phone sheet to about 90% height (the barge is hidden while reading); the lower half cannot hold a page.
+2. Dim 4: make the belt gate decision the law (what to route) with timing as tempo only; ship the stepped belt as default and real-time as an option.
+3. Dim 3: define a ruling for a partial barge (consequence by K rule) that the oracle can reproduce, or drop the "let the barge go" moment.
+4. Dim 2: name a filmable behaviour per target and a dynamic for Sensation; seed swing budgets below the full fix cost for replay.
+5. Dim 6: add Reader and crane-hand art slots with a reaction when the barge launches.
+6. Build load: cut the lock animation, crane swing animation and real-time belt first, not last; the lock and the belt sorts are two of the four heavy scenes.
+
+### Ranking
+
+1. **The Clerk's Hatch** (14, one dimension short: dim 3). Fix 1 and 2 give 15 and a pass; no hard-constraint failure.
+2. **Stack Wharf** (11). One hard-constraint failure (phone reading), dims 2, 3, 4, 6 and 8 at 1, highest build load.
+3. **The Fault Desk** (9). One hard-constraint failure (rule 5) and the weakest dynamics; drop unless the owner wants an investigation tone.
+
+Show the owner Concept 1 after fixes 1 to 4; Concept 3 only as a second option for a faster loop, and borrow its painted waterline for compress-trigger either way.
+
+---
+
+## Round 1 author's notes
+
+Round 1, 2026-12-11. Concepts 1 and 3 revised in place; Concept 2 marked "not taken forward" and otherwise untouched. No self-scores. Fixes are listed against the round-0 reviewer fixes (R) and the red-team findings (RT) that touch each concept.
+
+### Shared (both concepts)
+- R Hatch 1, R Wharf 3, brief 1: probe now shows a price or the world's response only, never a verdict, tick or fault list; none on prediction benches, one lamp on route benches (below the target count), three on build benches (shared section).
+- R Hatch 2: carried stake is the room's cold marks: a wrong commit adds a mark, every later bench in the room opens with that many lamps burnt, marks clear at the next room's door.
+- R Hatch 3, R Wharf 4, brief 1: seeded replay twist per family is a counter-case drawn only from that family's `replay` field (22 rows in the shared table); the bonus star is dropped.
+- R Wharf 3, brief 3: right, partial and wrong builds all use one rule: the oracle's K-rule function on the player's build, with the rule named; families with only right or wrong per field list each field and invent no consequence.
+- R Hatch 4, brief 2, RT 36: S007 before S006 is written as a proposed override with S006 as its ruling; the real step rails by room (S019-S021 and S025-S026 as consecutive benches, labs in their own slots); "about 400 lines" corrected to 253 (257 with blank lines).
+- RT 35: room lamps light on required steps of the part; Entry and Letter Rack/Harbour Office rooms added for S001-S002 and S074-S083; chapter ends on the 73rd required step.
+- RT 31, 38: points derived from `done`; stars are lamps left, 0 to 3, no bonus star, `best` is that integer.
+- RT 14, 22-27, 37: reading sheet rule (sentence-end splits, boxes split into child blocks, measured container height, four check sizes, arrow keys page only while a sheet is open, code frames own their arrows).
+- RT 5: tap-pick and tap-drop are `data-ga-action` controls; drags carry `inputWitness`.
+- RT 41: strip component owner named (Spec 0).
+
+### Concept 1: The Clerk's Hatch
+- R1 probes capped as above; R2 cold marks; R3 replay twist; R4 first two minutes rewritten with real line counts (S001 5, S002 33, S003 3, then S004 14 and S005 38 before the first bench) and a separate greybox gate path.
+- R5 labs: ten work-order cards each hung on the Order Rail in their own slot, dimmed, never glowing; no shared board.
+- R6 phone boards: pet-shop wall as 10 shelves of 10 with the runner, sources and beads as targets; compress-keep as a stepped belt with four 88 px bins.
+- Sheet is about 80% of the measured phone height with a live 20% strip (RT 37); 620 px sheet on desktop.
+- Teardown named: `management-sim.md`, Two Point Hospital, comparison rules 1, 3, 5.
+- Image slots: adds `cast-clerk.webp`, drops none; reactions are motion on it; scene art is owner images with grey shapes standing in.
+- Cut-first list no longer cuts probes (none exist on the prediction benches); real-time not used.
+
+### Concept 3: Stack Wharf
+- R1 phone sheet raised to about 90% of the measured height with an 84 px live waterline strip, full screen under 700 px high or in landscape.
+- R2 belt is stepped by default; the decision is what to route, timing is tempo only (a missed gate loops, no lamp lost); real-time "Fast tide" is opt-in and built last.
+- R3 partial barge: a launch with a defect left is played by the K-rule function; the Primary target now describes triage under the lift allowance and a partial launch whose ruling the oracle reproduces.
+- R4 filmable behaviour per target (lifts ticking, crates piling on the quay, the clunk-and-slide chain, silt mark) and a named dynamic for Sensation; lift allowance (half the tiers, stack benches only) with price shown before a move; replay twist stays inside `replay` fields.
+- R5 cast slots: adds `cast-reader.webp` and `cast-hand.webp`, drops none; reactions are motion.
+- R6 cut order: real-time belt, lock animation, crane swing animation, launch flourish.
+- Labs on the tide chart in their own slots, consecutive barge runs shown as they are; teardown named: `production-chain.md`, shapez 2, rules 6 and 9 (closest match, lead to confirm).
+- Cage wall and belt phone layouts match Concept 1.

@@ -1,0 +1,13 @@
+# Worker notes: concept revision round 1
+
+Done (about 33 tool calls). `agent-book-game/design/concept.md` now holds a rewritten shared section (with a 22-row family table and the step rails), Concept 1 and Concept 3 revised in place, Concept 2 marked "(not taken forward)" and untouched, `# Author's scores` and `## Reviewer scores` unchanged, and `## Round 1 author's notes` at the end. No self-scores.
+
+## Open items for the lead (not fixable inside the concept file)
+1. **Oracle function.** "Partial outcome is the oracle's K-rule function on the player's build" needs a `consequence(case, build)` entry in the Python oracle and the JS engine, tested on random builds, not only the 150 keys. Today the oracle only reproduces answer keys.
+2. **Replay twist generators.** Each family's counter-case (shared table, last column) needs the seeded generator to select it from the `replay` field's range; red-team 21 asks the same test (seeds 1 and 2 differ only in `replay` fields).
+3. **Owner question still open:** S007 before S006 (one-pair override list, J3 follows it). Both first-two-minutes paths are written, with real line counts: 93 lines before the first bench with the swap, 253 without. The first bench is at about 4 minutes (9 without the swap) at reading pace; the "greybox gate path" uses the test hook for the owner's view. Times are my estimates, not measured; page counts come from `tools/check-pages.mjs` (red-team 28).
+4. **Reading sheet height.** Brief says Stack Wharf about 90%; red-team 37 asks for a live world strip of at least 20%. I gave Hatch 80% (live 20%) and Wharf 90% with an 84 px live strip, full screen under 700 px high. Lead to pick one number for both if wanted.
+5. **Cold marks and Save.** Marks live in room state in the first pass; the transfer code carries only `done`, `best`, `answers`. A reload mid-room either loses them or they are recomputed from wrong-commit history; the Spec 3 brief must say which (suggest: not saved, cleared on reload, since a mark is only a lamp tax).
+6. **Teardown for Wharf.** No teardown file covers conveyor sorting; I named `production-chain.md` (shapez 2, rules 6 and 9) as closest. Hatch uses `management-sim.md` (Two Point Hospital, rules 1, 3, 5). Confirm at GATE 1; red-team 39.
+7. **Weak spot kept honest:** nine benches (run-loop, attention, passback, kv-work, prefix, cache-share, prefix-binding, rule-scope, sop) have no probe, so their decision weight is the carried marks and the replay twist. A reviewer may still hold dimension 3 on these.
+8. **Fix not applied:** red-team 7 (`concept.md` should move to `docs/`) was not done; the brief names this path as the owned file.
