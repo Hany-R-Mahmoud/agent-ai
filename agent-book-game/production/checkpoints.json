@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "decisions": [
+    {
+      "stage": "target",
+      "source": "production/evidence/target-set.json",
+      "revision": "3c09259bb0041379a729b68367c11cbc56618b5e83ca8617700a47315029d075",
+      "verdict": "approve",
+      "note": "Approve style",
+      "at": "2026-12-11T05:03:43.020Z",
+      "views": [
+        {
+          "locale": "en",
+          "width": 1280,
+          "height": 800,
+          "path": "production/evidence/style-bench-1280x800-en.png",
+          "name": "target-1280x800-en.png",
+          "sha256": "79474c97a7dffa3f0dbf4e135939cdb0520af91abf078d334409cd8a71403915"
+        },
+        {
+          "locale": "en",
+          "width": 390,
+          "height": 844,
+          "path": "production/evidence/style-bench-390x844-en.png",
+          "name": "target-390x844-en.png",
+          "sha256": "9327d04335a5a79d341c7b39b7a6f857106193bc22686d1aaed69b9502604244"
+        }
+      ]
+    }
+  ]
+}
