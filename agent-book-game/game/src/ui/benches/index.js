@@ -26,9 +26,11 @@ import prefixCache from './prefix-cache.js';
 import delegate from './delegate.js';
 import billing from './billing.js';
 import reasoning from './reasoning.js';
+import promptRules from './prompt-rules.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
+  'prompt-rules': promptRules,
   reasoning,
   messages,
   'run-loop': runLoop,
