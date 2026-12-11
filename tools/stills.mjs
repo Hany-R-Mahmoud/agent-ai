@@ -4,6 +4,7 @@
 // S007 bench, S007 ruling, S011 lab card. Stops its server, prints one line per file.
 // It also writes style-reading-s002-full, style-reading-s008-full (the pager's full text, S008's long code frame) and the S009 run-loop
 // bench: style-loop-bench, style-loop-probe, style-loop-ruling (placed dials, a stamped test lane and its probe, a wrong commit).
+// It also writes style-slice-<title|s003|bench|picked|probe|ruling|s008|lab> (the first-play slice; `--only=slice` runs just these).
 // Layout checks go to stderr as "note:" lines. With --extra it also writes style-reading-full, style-probe, style-ruling-row,
 // style-ruling-book, style-loop-ruling-book and style-soon (the pager, a probe slip, an opened further rule, the book lines, a question step's card); the evidence folder never gets those.
 import http from 'node:http';
@@ -313,6 +314,42 @@ try {
       note(`${w}x${h} prules review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return `${c.id} ${JSON.stringify(c.action)}`; })}`);
     };
     if (process.argv.includes('--only=prompt')) { await promptStills(); await ctx.close(); continue; }
+    // slice-fix: the first-play slice. Title, S003 leaflet, S007 bench, a picked ribbon, the probe slip, the ruling of a wrong commit, S008, S011 lab card.
+    // `--only=slice` runs just these; the full run does them after the ruling still.
+    const sliceStills = async () => {
+      const geo = () => page.evaluate(() => {
+        const r = (q) => { const e = document.querySelector(q); if (!e) return 'none'; const b = e.getBoundingClientRect(); return `${Math.round(b.left)},${Math.round(b.top)}-${Math.round(b.right)},${Math.round(b.bottom)}`; };
+        const cap = document.querySelector('.capsule');
+        return `capsule ${cap?.scrollHeight}/${cap?.clientHeight} ${r('.capsule')}, lever ${r('button.lever')}, rail ${r('.rail')}, hint ${r('.hint')}, hallmap ${r('.hallmap')}, probeslip ${r('.probeslip')}`;
+      });
+      await open();
+      await save('slice-title');
+      await jump('S003');
+      await save('slice-s003');
+      await jump('S007');
+      await save('slice-bench');
+      note(`${w}x${h} slice bench: ${await geo()}`);
+      await page.locator('button.ribbon').first().click({ timeout: 3000 });
+      await save('slice-picked');
+      note(`${w}x${h} slice picked: ${await geo()}; targets ${await page.locator('button.hook[data-target]').count()}`);
+      await page.locator('.hint.held .putdown').click({ timeout: 3000 }); // cancel
+      await page.locator('button.probe').click({ timeout: 3000 });
+      await save('slice-probe');
+      note(`${w}x${h} slice probe: ${await geo()}`);
+      await jump('S007');
+      await page.locator('button.ribbon').first().click({ timeout: 3000 });
+      await page.locator('button.hook[data-ga-action]').last().click({ timeout: 3000 });
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('slice-ruling');
+      await jump('S008');
+      await save('slice-s008');
+      await jump('S009'); // the second bench shares the compact phone board
+      await save('slice-s009');
+      await jump('S011');
+      await save('slice-lab');
+    };
+    if (process.argv.includes('--only=slice')) { await sliceStills(); await ctx.close(); continue; }
 
     await open();
     await save('title');
@@ -400,6 +437,7 @@ try {
       await settle(page);
       await save('ruling-book');
     }
+    await sliceStills();
     await open(); // S009, the run-loop bench: placed dials, a test lane stamped long, the probe, then a wrong commit
     await jump('S009');
     const tap = async (key, n = 1) => { for (let i = 0; i < n; i += 1) await page.locator(`[data-rl="${key}"]`).click({ timeout: 3000 }); };

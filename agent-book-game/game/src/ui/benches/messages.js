@@ -29,6 +29,8 @@ function legal({ case: c, build, held }) {
     });
   } else if (held.kind === 'ribbon') {
     out.push(...calls.map((call) => ({ id: `wire:${held.tool}:${call.id}` })), { id: 'cancel' });
+    // tapping another ribbon swaps the pick, so no ribbon is a dead control while one is held
+    msgs.forEach((m, p) => { if (m.role === 'tool' && build.order[p] !== held.tool) out.push({ id: `pick:ribbon:${build.order[p]}` }); });
   } else {
     for (let to = 0; to < msgs.length; to++) if (to !== held.pos) out.push({ id: `move:${held.pos}:${to}` });
     out.push({ id: 'cancel' });
@@ -157,13 +159,14 @@ function desk(game) {
         h('code.meta', null, t('bench.calls', { n: m.tool_calls.length })),
         h('div.calls', null, ...m.tool_calls.map((call) => h('div.call', null,
           h('code.nm', null, call.name), h('code.id', null, call.id),
-          h('button.hook', { type: 'button', 'data-hook': call.id, 'data-drop': `hook:${call.id}`, 'data-ga-action': held?.kind === 'ribbon' ? `wire:${held.tool}:${call.id}` : null, 'aria-label': t('bench.hook', { id: call.id }) }, h('span.knob'))))),
+          h('button.hook', { type: 'button', 'data-hook': call.id, 'data-drop': `hook:${call.id}`, 'data-ga-action': held?.kind === 'ribbon' ? `wire:${held.tool}:${call.id}` : null, 'data-target': held?.kind === 'ribbon' ? '1' : null, 'aria-label': t('bench.hook', { id: call.id }) }, h('span.knob'))))),
       ];
     } else if (m.role === 'tool') {
       body = [
         h('code.txt', null, m.content),
         h('code.rid', null, t('bench.rid', { id: wire })),
-        h('button.ribbon', { type: 'button', 'data-tool': orig, 'data-drag': `ribbon:${orig}`, 'data-ga-action': held ? null : `pick:ribbon:${orig}`, 'data-held': held?.kind === 'ribbon' && held.tool === orig ? '1' : null, 'aria-label': t('bench.ribbon', { role: t('bench.slip', { n: pos + 1 }) }) }, h('span.knob')),
+        // picked ribbon: tap it again to put it down; another ribbon while one is picked swaps the pick
+        h('button.ribbon', { type: 'button', 'data-tool': orig, 'data-drag': `ribbon:${orig}`, 'data-ga-action': held?.kind === 'slip' ? null : held ? (held.tool === orig ? 'cancel' : `pick:ribbon:${orig}`) : `pick:ribbon:${orig}`, 'aria-pressed': held?.kind === 'ribbon' && held.tool === orig, 'data-held': held?.kind === 'ribbon' && held.tool === orig ? '1' : null, 'aria-label': t('bench.ribbon', { role: t('bench.slip', { n: pos + 1 }) }) }, h('span.knob')),
       ];
     } else body = [h('span.txt', null, m.content ?? '')];
     return {
@@ -177,8 +180,8 @@ function desk(game) {
   const tail = [end('')];
 
   const canProbe = game.legal().some((a) => a.id === 'probe');
-  const probeBtn = canProbe ? h('button.putdown.probe', { type: 'button', 'data-ga-action': 'probe' }, t('bench.probe')) : null;
-  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t('bench.cancel'))) : h('p.hint', null, t('bench.hint'), probeBtn);
+  const probeBtn = canProbe ? h('button.putdown.probe', { type: 'button', 'data-ga-action': 'probe' }, t('bench.probeCost')) : null;
+  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t(held.kind === 'ribbon' ? 'bench.cancelPick' : 'bench.cancel'))) : h('p.hint', null, t('bench.hint'), probeBtn);
   const slip = s.probe?.consequence ? h('div.probeslip', { role: 'status' }, h('small', null, t('bench.probeTitle')), h('ul', null, ...effects({ case: c, build: s.build }, s.probe.consequence).map((e) => h('li', null, e)))) : null;
   return h('section.desk', { 'aria-label': t('bench.customer') },
     strip({ items, tail }),
