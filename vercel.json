@@ -1,0 +1,10 @@
+{
+  "framework": null,
+  "outputDirectory": "agent-book-game/game",
+  "git": {
+    "deploymentEnabled": {
+      "*": false,
+      "main": true
+    }
+  }
+}

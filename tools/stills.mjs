@@ -658,6 +658,32 @@ try {
       await save('transfer-merged');
     };
     if (process.argv.includes('--only=transfer')) { await transferStills(); await ctx.close(); continue; }
+    // Spec 8a: the title with its Credits button, Credits from the title (top, then the licence panel scrolled), Credits from the index of a room,
+    // the chapter-complete scene after `finishAll`, and the index opened from it. `--only=end` runs just these.
+    const endStills = async () => {
+      const T = { timeout: 3000 };
+      await open();
+      await save('end-title');
+      await page.locator('.credbtn').click(T);
+      await save('end-credits');
+      await page.locator('.crlic').evaluate((el) => { el.scrollTop = el.scrollHeight; });
+      await page.locator('.crlic').scrollIntoViewIfNeeded();
+      await save('end-credits-licence');
+      await page.getByRole('button', { name: 'Back' }).click(T);
+      await open();
+      await jump('S003');
+      await page.locator('.idxbtn').click(T);
+      await page.locator('.pacts [data-credits]').click(T);
+      await save('end-credits-menu');
+      await page.getByRole('button', { name: 'Back' }).click(T);
+      await open();
+      await page.evaluate(() => window.__abg.finishAll());
+      await settle(page);
+      await save('end-complete');
+      await page.getByRole('button', { name: 'Index' }).click(T);
+      await save('end-index');
+    };
+    if (process.argv.includes('--only=end')) { await endStills(); await ctx.close(); continue; }
     // Spec 7b: the Update notice over the title, a key-points sheet and a bench (top bar and order rail), then on a phone the same bench with
     // emulated safe areas (top 47, bottom 34, as on a notched phone). The page runs with ?hook=1, so no worker is registered; the notice is shown directly. `--only=offline` runs just these.
     const offlineStills = async () => {

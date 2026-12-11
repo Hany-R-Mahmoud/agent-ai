@@ -9,6 +9,8 @@ import { readSave } from '../save.js';
 import { indexView, starRun, familyName, pointsOf, maxPoints, sealsOfRoom } from './index-view.js';
 import { openingFor, roomOpening } from './room-open.js';
 import { questionSheet, loadQuestions } from './question.js';
+import { creditsView } from './credits.js';
+import { chapterEnd } from './chapter-end.js';
 
 // Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
 const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
@@ -35,6 +37,8 @@ export function mount(root, game) {
   let save = readSave(); // read once per render: best, seals, reviews, answers
 
   const showIndex = (on) => { indexOpen = on; render(); };
+  let creditsOpen = false; // the Credits page, opened from the title, the index or the chapter-complete scene; Back returns there
+  const showCredits = (on) => { creditsOpen = on; render(); if (!on) root.querySelector('[data-credits]')?.focus({ preventScroll: true }); };
 
   function render() {
     const s = game.state;
@@ -50,6 +54,13 @@ export function mount(root, game) {
     indexUi = null;
     openUi = null;
     save = readSave();
+    // Credits and the chapter-complete scene (all required steps done; the index opens over the room) are whole pages
+    if (creditsOpen || (s.phase === 'soon' && chapterComplete(steps, s.done) && !indexOpen)) {
+      const page = creditsOpen ? creditsView({ onClose: () => showCredits(false) }) : chapterEnd(game, { onIndex: () => showIndex(true), onCredits: () => showCredits(true) });
+      root.replaceChildren(page.el);
+      page.focus();
+      return;
+    }
     root.replaceChildren(s.phase === 'title' ? titleView() : roomView(s));
     reader?.layout();
     if (s.family) plugins[s.family].after?.(root, game);
@@ -66,7 +77,8 @@ export function mount(root, game) {
         h('span.area', null, t('title.area')), h('span.eyebrow', null, t('title.eyebrow')), h('h1', null, t('title.name')),
         h('div.lampline', { 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div.lamp'))),
         h('p.how', null, t('title.how')),
-        h('button.go', { type: 'button', 'data-primary': '', 'data-ga-action': 'start' }, t('title.go'))));
+        h('button.go', { type: 'button', 'data-primary': '', 'data-ga-action': 'start' }, t('title.go'))),
+      h('button.pill.credbtn', { type: 'button', 'data-credits': '', onclick: () => showCredits(true) }, t('credits.title')));
   }
 
   function hatch(s) {
@@ -152,7 +164,7 @@ export function mount(root, game) {
           h('button.pill', { type: 'button', 'data-ga-action': 'mark', 'aria-pressed': String(marked) }, t('lab.mark')),
           h('button.pill.fwd', { type: 'button', 'data-ga-action': 'continue' }, t('lab.continue'))));
     }
-    return h('div.stepcard', null, h('small', null, st.step), h('h2', null, st.heading), h('p', null, nextRequired(steps, s.done) ? t('seq.soon') : t('chapter.more')));
+    return h('div.stepcard', null, h('small', null, st.step), h('h2', null, st.heading), h('p', null, t('seq.soon'))); // a finished chapter shows the chapter-complete scene instead (chapter-end.js)
   }
 
   function roomView(s) {
@@ -175,6 +187,7 @@ export function mount(root, game) {
       overlay = openUi.el;
     } else if (indexOpen) {
       indexUi = indexView(game, { onClose: () => showIndex(false), onPick: (id) => { indexOpen = false; game.openStep(id); render(); } });
+      indexUi.el.querySelector('.pacts')?.append(h('button.pill.pbtn', { type: 'button', 'data-credits': '', onclick: () => showCredits(true) }, t('credits.title')));
       overlay = indexUi.el;
     } else if (s.phase === 'read' && sheetOpen) {
       const unit = units.get(st.unit);

@@ -1,0 +1,46 @@
+// Credits (Spec 8a): the statement of changes word for word, the shipped licence equals the book's, the pinned commit, vercel.json.
+// Written, not run before P4 (PLAN R43).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const game = path.join(root, 'agent-book-game/game');
+const en = JSON.parse(fs.readFileSync(path.join(game, 'i18n/en.json'), 'utf8'));
+
+test('the statement of changes is the locked sentence', () => {
+  assert.equal(en['credits.changes'], 'Chapter 2 text, figures and reference answers are shown unchanged, split into pages. Challenges, cases and rulings are new material based on the chapter.');
+  assert.equal(en['credits.title'], 'Credits');
+  assert.equal(en['chapter.more'], 'More chapters come later.');
+  assert.equal(en['credits.licensed'], 'Licensed under the Apache License 2.0');
+});
+
+test('game/LICENSE-book.txt is an exact copy of the book licence', () => {
+  assert.ok(fs.readFileSync(path.join(root, 'data/book/LICENSE-book.txt')).equals(fs.readFileSync(path.join(game, 'LICENSE-book.txt'))));
+});
+
+test('the repository link carries the commit the lab data pins', async () => {
+  const { COMMIT, REPO } = await import(path.join(game, 'src/ui/credits.js'));
+  const labs = JSON.parse(fs.readFileSync(path.join(root, 'data/labs.json'), 'utf8'));
+  assert.ok(labs.source.endsWith(`@ ${COMMIT}`));
+  assert.equal(COMMIT, '2531d2b58129fb6d625ddcb6f924e068b8fcd076');
+  assert.ok(REPO.startsWith('https://github.com/bojieli/ai-agent-book/') && REPO.endsWith(COMMIT));
+  assert.ok(fs.existsSync(path.join(game, 'fonts/OFL-Outfit.txt')) && fs.existsSync(path.join(game, 'fonts/OFL-PlusJakartaSans.txt')));
+});
+
+test('vercel.json: static output, no build, Git deploys only from main', () => {
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')), {
+    framework: null,
+    outputDirectory: 'agent-book-game/game',
+    git: { deploymentEnabled: { '*': false, main: true } },
+  });
+});
+
+test('every credits.* and chapter.* key the new screens use is defined', () => {
+  for (const f of ['credits.js', 'chapter-end.js']) {
+    const src = fs.readFileSync(path.join(game, 'src/ui', f), 'utf8');
+    for (const [, k] of src.matchAll(/t\('((?:credits|chapter)\.[\w.]+)'/g)) assert.ok(k in en, `${f}: ${k}`);
+  }
+});
