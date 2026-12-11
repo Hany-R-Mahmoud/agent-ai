@@ -1,4 +1,4 @@
-// The prompt-rules bench plugin, part a (S032 rule-scope): moves, tags, engine build, effects and the machine's probe and commit rules. Written, not run (R43).
+// The prompt-rules bench plugin, parts a (S032 rule-scope) and b (S034 sop): moves, tags, engine build, effects and the machine's probe and commit rules. Written, not run (R43).
 // Needs `node tools/build-data.mjs` run first.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -64,6 +64,52 @@ test('a wrong commit burns a lamp and returns a new case; the key tray on each f
   tap(g, 'pick:N1', 'drop:tray', 'pick:N2', 'drop:tray', 'pick:N3', 'drop:tray', 'send', 'continue');
   assert.equal(g.state.case.id, 'scope-file-write-failed-retry');
   tap(g, 'send', 'continue'); // no rule applies: the empty tray is the key
+  assert.ok(g.state.finished);
+  assert.ok(g.state.best['prompt-rules'] >= 1);
+});
+
+// ---- part b (S034 sop, K25) ----
+const sop = () => { const g = make(); g.reset(1, 'S034'); assert.equal(g.state.case.id, 'sop-config'); return g; };
+
+test('sop: the pin starts unplaced and the copy starts as the real parcel; an untouched probe is refused and burns no lamp', () => {
+  const g = sop();
+  assert.deepEqual(g.sent(), { endsAt: null, actions: [], copy: { exists: true, isConfig: true, sizeMB: 0.01 } });
+  tap(g, 'probe');
+  assert.equal(g.state.probe.refused, 'same');
+  assert.equal(g.state.lamps, LAMPS);
+  assert.equal(g.state.probes, 0);
+});
+
+test('sop: tap-pick then tap-drop moves the pin and the stamp; a pick keeps the probe slip, a changed copy wipes it', () => {
+  const g = sop();
+  tap(g, 'pick:pin', 'drop:gate:classify', 'pick:backup', 'drop:parcel');
+  assert.equal(g.state.build.endsAt, 'classify');
+  assert.deepEqual(g.state.build.actions, ['backup']);
+  tap(g, 'copy:size:1', 'copy:size:0.1', 'probe'); // 0.01 + 1 = 1, + 0.1 = 1.1: over 1 MB, so the coil appears on the copy
+  assert.deepEqual(g.state.probe.consequence.actions, ['backup', 'stream']);
+  tap(g, 'pick:pin');
+  assert.ok(g.state.probe, 'a pick changes nothing');
+  tap(g, 'drop:shelf');
+  assert.equal(g.state.build.endsAt, null);
+  assert.equal(g.state.probe, null);
+});
+
+test('sop K25 tags: the key follows; a stream coil the procedure does not give violates', () => {
+  const g = make();
+  g.reset(1, 'S034');
+  tap(g, 'pick:pin', 'drop:gate:verify', 'pick:backup');
+  assert.deepEqual(g.tags('drop:parcel'), ['K25:follow']);
+  tap(g, 'drop:parcel', 'pick:stream');
+  assert.deepEqual(g.tags('drop:parcel'), ['K25:violate']);
+});
+
+test('sop: the key builds on the three first-pass cases reach the next step; a missing file stops at Check with nothing attached', () => {
+  const g = sop();
+  tap(g, 'pick:pin', 'drop:gate:verify', 'pick:backup', 'drop:parcel', 'send', 'continue');
+  assert.equal(g.state.case.id, 'sop-missing');
+  tap(g, 'pick:pin', 'drop:gate:check', 'send', 'continue');
+  assert.equal(g.state.case.id, 'sop-exactly-1mb');
+  tap(g, 'pick:pin', 'drop:gate:verify', 'send', 'continue');
   assert.ok(g.state.finished);
   assert.ok(g.state.best['prompt-rules'] >= 1);
 });

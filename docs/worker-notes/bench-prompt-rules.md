@@ -16,6 +16,8 @@ Status: bench built and play-checked. Not committed. Tests written, not run: `te
 - Review draws: the counter-case uses the same case shape (file retry, or network retry with side effects), so the same desk draws it; checked in `style-prules-review-*`.
 
 ## What S034 does now (part b)
+Superseded: part b is built in `prompt-rules-sop.js`, see `bench-prompt-rules-b.md`. What follows is the state after part a.
+
 `isSop(c)` (`'file' in c`) dispatches. For a sop case `init` gives `{endsAt: null, actions: []}`, `legal` is empty and the desk shows one card "This bench opens in a later build." with no lever. The machine opens S034 as a `bench` phase (not `soon`) because the plugin exists, and it cannot be finished; the player can leave through the rail. Part b adds its desk, moves, `legal`, `act`, `tags` and `effects` in the same file or in `prompt-rules-sop.js` imported by it, and replaces the `isSop` branches; the `engineBuild` sop branch already matches the engine (`{endsAt, actions}`).
 
 ## Checks (log in `BF/.logs/bench-prompt-a-*.log`)

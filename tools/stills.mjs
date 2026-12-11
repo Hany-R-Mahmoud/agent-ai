@@ -351,6 +351,44 @@ try {
     };
     if (process.argv.includes('--only=slice')) { await sliceStills(); await ctx.close(); continue; }
 
+    // S034, the prompt-rules bench (sop): the stop pin in hand, pin and backup stamp placed with a copy parcel walked at 1.1 MB, a wrong ruling (stream coil too), then a review draw.
+    // `--only=sop` runs just these.
+    const sopStills = async () => {
+      const ptap = (key) => page.locator(`[data-pr="${key}"]`).first().click({ timeout: 3000 });
+      await open();
+      await jump('S034');
+      await ptap('tool-pin');
+      await save('sop-hand');
+      await ptap('gate-verify');
+      await ptap('tool-backup');
+      await ptap('attach');
+      await save('sop-bench');
+      note(`${w}x${h} sop bench: ${await page.evaluate(() => {
+        const cap = document.querySelector('.capsule.pr');
+        const hint = document.querySelector('.hint').getBoundingClientRect();
+        const hall = document.querySelector('.hallmap')?.getBoundingClientRect();
+        const small = [...cap.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length;
+        return `capsule ${cap.scrollHeight}/${cap.clientHeight} high, hint bottom ${Math.round(hint.bottom)} vs hallmap top ${hall ? Math.round(hall.top) : 'n/a'}, ${small} text nodes under 14px`;
+      })}`);
+      await ptap('size1');
+      await ptap('size0.1');
+      await ptap('probe');
+      await save('sop-probe');
+      note(`${w}x${h} sop probe note: ${await page.locator('.pr-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await ptap('tool-stream');
+      await ptap('attach');
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('sop-ruling');
+      note(`${w}x${h} sop ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      await open(); // a review draw (the first replay seed is odd): the counter-case, a missing file or a file of exactly 1 MB
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S034');
+      await save('sop-review');
+      note(`${w}x${h} sop review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return `${c.id} ${JSON.stringify(c.file)}`; })}`);
+    };
+    if (process.argv.includes('--only=sop')) { await sopStills(); await ctx.close(); continue; }
+
     await open();
     await save('title');
 

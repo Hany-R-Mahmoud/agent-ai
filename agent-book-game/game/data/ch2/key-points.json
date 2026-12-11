@@ -3095,6 +3095,52 @@
      ]
     }
    ]
+  },
+  "K25": {
+   "points": [
+    {
+     "text": "When a task has clear stages, organize the prompt as a workflow.",
+     "lines": [
+      673,
+      673
+     ]
+    },
+    {
+     "text": "Refunds: find the order first; if it cannot be found, ask the user for the order number.",
+     "lines": [
+      673,
+      673
+     ]
+    },
+    {
+     "text": "Input conditions, processing order and exit rules sit at the stage where they apply, not scattered in a long list.",
+     "lines": [
+      673,
+      673
+     ]
+    },
+    {
+     "text": "The file procedure has five steps: check, classify, preprocess, execute, verify.",
+     "lines": [
+      675,
+      675
+     ]
+    },
+    {
+     "text": "A missing file exits at the check step: log the error and stop.",
+     "lines": [
+      682,
+      682
+     ]
+    },
+    {
+     "text": "At preprocessing, a configuration file is backed up first and a large file (>1 MB) is processed as a stream.",
+     "lines": [
+      687,
+      689
+     ]
+    }
+   ]
   }
  }
 }
