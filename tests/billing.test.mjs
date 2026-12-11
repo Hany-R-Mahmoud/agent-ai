@@ -59,13 +59,25 @@ test('generate is deterministic, solvable and named by seed and tag', () => {
   }
 });
 
-test('odd seeds are counter-cases: the likelihood is exactly 0.30 or 0.60', () => {
-  for (let seed = 1; seed <= 59; seed += 2) {
+test('odd seeds are counter-cases of four kinds: a 0.30 or 0.60 boundary, a likelihood between the lines, an avoided increase, a phone sum the orders split', () => {
+  const kinds = new Set();
+  for (let seed = 1; seed <= 199; seed += 2) {
     const c = generate(seed);
-    assert.ok([0.3, 0.6].includes(c.successLikelihood), `seed ${seed}`);
-    assert.equal(solve(c).mode, 'undefined_needs_rule');
-    assert.deepEqual(c.rules, ['K27']);
+    const p = c.successLikelihood;
+    if ('minutes' in c) {
+      kinds.add('phone');
+      assert.notEqual(solve(c).chargedUSD, solve(c).wrongPerCallRoundingUSD, `seed ${seed}`);
+    } else if ('currentUSD' in c) {
+      kinds.add('avoided');
+      assert.deepEqual([c.preAgreedDefinition, solve(c).countedSavingsUSD, c.possibleFutureUSD > c.currentUSD], [false, 0, true]);
+    } else {
+      kinds.add([0.3, 0.6].includes(p) ? 'boundary' : 'between');
+      assert.ok(p >= 0.3 && p <= 0.6, `seed ${seed}`);
+      assert.equal(solve(c).mode, 'undefined_needs_rule');
+      assert.deepEqual(c.rules, ['K27']);
+    }
   }
+  assert.deepEqual([...kinds].sort(), ['avoided', 'boundary', 'between', 'phone']);
 });
 
 test('even seeds draw every kind and the phone minutes stay in 1 to 180', () => {
@@ -93,7 +105,9 @@ test('check is true for the key build of every case and false for a trap build',
   assert.deepEqual(bad.fields, { mode: false });
   assert.equal(check(byId('bill-avoided-increase'), { countedSavingsUSD: 30 }).ok, false);
   assert.equal(check(byId('bill-phone-three-calls'), { rounding: 'before' }).ok, false); // per-call rounding gives 5
-  assert.equal(check(byId('bill-phone-two-calls'), { rounding: 'before' }).ok, true); // both orders print 4: the same answer
+  const two = check(byId('bill-phone-two-calls'), { rounding: 'before' }); // both orders print 4, but K26 names the order
+  assert.equal(two.ok, false);
+  assert.deepEqual([two.fields, two.answer.rounding], [{ chargedUSD: true, rounding: false }, 'after']);
   assert.equal(check(byId('bill-commission'), { savingsUSD: 20 }).ok, false); // commission left unset
   assert.equal(check(byId('bill-type-return-clothes'), {}).ok, false);
   assert.equal(buildAnswer(byId('bill-phone-three-calls'), { rounding: 'before' }).chargedUSD, 5);
@@ -114,13 +128,18 @@ test('ruling names the case rules and their book lines', () => {
 test('the probe prints only the chosen till or dial, never the key', () => {
   const nego = byId('bill-type-negotiate-80-to-60');
   assert.equal(consequence(nego, {}), null);
-  assert.deepEqual(consequence(nego, { billingType: 'fixed_fee' }), { till: 'fixed_fee', print: 'flat_fee' });
-  assert.deepEqual(consequence(nego, { billingType: 'percentage_based_one_time' }), { till: 'percentage_based_one_time', print: 'commission_on_savings' });
-  assert.equal(consequence(byId('bill-type-return-clothes'), { billingType: 'percentage_based_one_time' }).print, 'no_savings_base');
+  assert.deepEqual(consequence(nego, { billingType: 'fixed_fee' }), { till: 'fixed_fee', print: 'flat_fee', chargeUSD: 25 });
+  assert.deepEqual(consequence(nego, { billingType: 'percentage_based_one_time' }), { till: 'percentage_based_one_time', print: 'commission_on_savings', chargeUSD: 20 });
+  const refund = byId('bill-type-return-clothes'); // the print is the till's own, the same on every ticket; only the amount follows the ticket
+  assert.deepEqual(consequence(refund, { billingType: 'percentage_based_one_time' }), { till: 'percentage_based_one_time', print: 'commission_on_savings', chargeUSD: 0 });
+  assert.equal(consequence(refund, { billingType: 'prepayment' }).chargeUSD, 0);
   assert.deepEqual(consequence(byId('bill-commission'), { savingsUSD: 25 }), { savingsUSD: 25, commissionUSD: 5 });
   assert.deepEqual(consequence(byId('bill-phone-three-calls'), { rounding: 'before' }), { rounding: 'before', exactUSD: 4.35, printedUSD: 5 });
-  assert.deepEqual(consequence(byId('bill-threshold-60'), { mode: 'refundable' }), { mode: 'refundable', lit: false });
-  assert.deepEqual(consequence(byId('bill-threshold-60'), { mode: 'undefined_needs_rule' }), { mode: 'undefined_needs_rule', lit: true });
+  // threshold: the needle in percent and its signed gap (points) to both lines, no verdict; only the echoed mode follows the placed zone
+  const gaps = { likelihoodPercent: 60, gapToRefundableLine: 0, gapToDeclineLine: 30 };
+  assert.deepEqual(consequence(byId('bill-threshold-60'), { mode: 'refundable' }), { mode: 'refundable', ...gaps });
+  assert.deepEqual(consequence(byId('bill-threshold-60'), { mode: 'undefined_needs_rule' }), { mode: 'undefined_needs_rule', ...gaps });
+  assert.deepEqual(consequence(byId('bill-threshold-20'), { mode: 'decline' }), { mode: 'decline', likelihoodPercent: 20, gapToRefundableLine: -40, gapToDeclineLine: -10 });
 });
 
 test('action tags: follow on the right build, violate on the K26 and K27 traps', () => {

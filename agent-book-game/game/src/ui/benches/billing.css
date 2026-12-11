@@ -50,8 +50,9 @@
 .bl-zone.undefined_needs_rule { background: var(--violet-tint); }
 .bl-zone.refundable { background: var(--mint-tint); }
 .bl-zone:disabled.decline, .bl-zone:disabled.undefined_needs_rule, .bl-zone:disabled.refundable { border-style: solid; }
-.bl-needle { position: absolute; top: -10px; bottom: -6px; width: 0; border-left: 4px solid var(--fg); pointer-events: none; z-index: 2; }
-.bl-needle b { position: absolute; top: -22px; left: 0; transform: translateX(-50%); background: var(--fg); color: var(--on-accent); border-radius: var(--r-sm); padding: 0 6px; font: 800 var(--fs-sm)/1.5 var(--font-mono); }
+/* the needle is a pin above the zones, ending on their top edge: a full-height line cut through the zone icon, label and "Here" tag */
+.bl-needle { position: absolute; top: -8px; height: 8px; width: 0; border-left: 4px solid var(--fg); pointer-events: none; z-index: 2; }
+.bl-needle b { position: absolute; top: -21px; left: 0; transform: translateX(-50%); background: var(--fg); color: var(--on-accent); border-radius: var(--r-sm); padding: 0 6px; font: 800 var(--fs-sm)/1.5 var(--font-mono); }
 .bl-ticks { display: grid; grid-template-columns: 30fr 30fr 40fr; gap: 2px; margin-top: 4px; font: 700 var(--fs-xs)/1.2 var(--font-mono); color: var(--fg-soft); }
 .bl-ticks span:last-child { display: flex; justify-content: space-between; }
 .bl-ticks i { font-style: normal; }
