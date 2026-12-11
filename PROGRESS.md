@@ -13,11 +13,13 @@
 
 ## Phase notes
 - Entries up to `9ca012c` (85 lines) moved word for word to `docs/progress-archive.md`.
+- 2026-12-11: lead 8. Blind #3 (O-6 round 1 check; 41 tool calls) imported (`2fdce68`): FAIL, P1 ×2 at S007 capsules 1–2; brief `slice-fix-4` written. bench-status-b merged (`f89b79e`; 71 tool calls): S061 status-cost bench (`status-bar-cost.js`, tap-pick chip onto old spot / tail / pivot, two cost dials unset, 1 probe), K38 6 bullets; play check 3/3 first-pass, review counter-case, S056 re-check ok; check 63 files 0 failed; check-engine status-bar 0 mismatches. Not done: `ga shots`, ruling and review stills not opened (P4 art-review). K38 `verification` in `design/knowledge.json` wrong (append is the trap on long-status): P4 domain reviewer.
 
 ## Rounds
 Rows up to `9ca012c` (30 rows) moved word for word to `docs/progress-archive.md`.
 | Step | Worker rounds | Review rounds |
 |---|---|---|
+| P3 blind #3 + bench-status-b | status-b 1 (71) | blind #3 FAIL (P1 ×2 S007); status-b play check 3/3, S056 ok |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11 (lead 8 resumed after HANDOVER READY: phase 3 after W8/W9, `9ca012c`)
