@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "[clarify reply]\nU1: تتعلّم إزاي تبقى AI engineer عن طريق الAI agent book… عن طريق اللعب\nU2: الطرق التقليدية كانت دايمًا بتخلّيني بابقى مشغول عنها، ما باتابعش، باقف، ما باكمّلش\nU3: هتبقى إنجليزي بس في الأول، هتتلعب على الموبايل أو الكمبيوتر\nU4: أنا حابب إن إحنا نستخدم game anything\nU5: أنا عايز أغطي محتويات الكتاب كُلّه\nU6: الdemo دوّة يخلّيني أبقى غطيت كل محتويات الفصل مش أجزاء معيّنة منّه\nU7: هنبدأ بالفصل التاني بس\nU8: نعملها جزء جوّه اللعبة والtask تبقى هي القراية… achievement هو القراية، وإن القراية دي تتفتح جوّه اللعبة\nU9: trick or told كان القراية في مكان واللعبة في مكان… أنا مش حابب أعمل كده، أنا عايز كُلّه يبقى ماشي في تسلسل واحد\nU10: أ. القراية جوه العالم\nU11: أعتقد إن أنت توصل لآخر الصفحة وتدوس خلصت\nU12: أنا ما بحبش ال too much scrolling وخاصة في الموبايل، فخلينا يبقى بنظام الستيبر أو نظام البيجز، بتقلب صفحة لصفحة… بنكست وباك\nU13: أسئلة التفكير 9 تكتب إجابتك وبعد كده تشوف إجابة الكتاب\nU14: تجارب الكتاب الحقيقية… اختيارية برا اللعبة\nU15: خلي الإجابة بتاعته لغاية ما نعمل الديمو بتاعنا ونقف على الأرض ونبدأ نعمل أول مجموعة فصول جوه اللعبة\nU16: أشكال رمادية بسيطة… كبليس هولدرز، وبعد كده أول ما الصور توصل تقدر إن هي تحطها وتستخدمها مباشرة\nU17: لو احتجنا صور أنا ممكن أعمل لها generate عن طريق إن أنت تدّيني visual assets prompt\nU18: لو موجودة على الديسكتوب وموجودة على الموبايل ومعايا في معظم الوقت هيبقى استخدامي ليها بشكل كبير… أراجع عليها مرة واثنين وثلاثة لغاية ما أفهمها\nU19: Per device + transfer code\nU20: بنعمل صفحات ثابتة عشان نقلل استهلاك الكمبيوت تايم\nU21: ممكن ننشرها بعد كده\nU22: الأوركستريتور بتاعنا يبقى Opus 5.5، والإكسكيوتر… Sonnet 5.5\nU23: مكان المشروع… الانبابلشد\n",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "D1: One game world for the whole book; each chapter becomes a new area. This run builds the Chapter 2 area only, complete: 42 reading units, 23 challenge steps, 9 thought questions and 10 optional lab cards, in book order. Owner words: U5 \"أنا عايز أغطي محتويات الكتاب كُلّه\"; U6 \"الdemo دوّة يخلّيني أبقى غطيت كل محتويات الفصل مش أجزاء معيّنة منّه\"; U7 \"هنبدأ بالفصل التاني بس\".",
+      "source": "user",
+      "quote": "أنا عايز أغطي محتويات الكتاب كُلّه",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R2",
+      "text": "D2: The game is built with Game-Anything. Owner words: U4 \"أنا حابب إن إحنا نستخدم game anything\".",
+      "source": "user",
+      "quote": "أنا حابب إن إحنا نستخدم game anything",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R3",
+      "text": "D3: Reading happens inside the world and is itself a task that earns points and achievements, in one continuous sequence with the play. Reading and play are never split into separate places. Owner words: U8 \"نعملها جزء جوّه اللعبة والtask تبقى هي القراية… achievement هو القراية، وإن القراية دي تتفتح جوّه اللعبة\"; U9 \"trick or told كان القراية في مكان واللعبة في مكان… أنا مش حابب أعمل كده، أنا عايز كُلّه يبقى ماشي في تسلسل واحد\"; U10 \"أ. القراية جوه العالم\".",
+      "source": "user",
+      "quote": "نعملها جزء جوّه اللعبة والtask تبقى هي القراية… achievement هو القراية، وإن القراية دي تتفتح جوّه اللعبة",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "D4: Reading is paged: Next and Back, no long scrolling, especially on the phone. A section counts as read when the player reaches its last page and presses Done. Owner words: U11 \"أعتقد إن أنت توصل لآخر الصفحة وتدوس خلصت\"; U12 \"أنا ما بحبش ال too much scrolling وخاصة في الموبايل، فخلينا يبقى بنظام الستيبر أو نظام البيجز، بتقلب صفحة لصفحة… بنكست وباك\".",
+      "source": "user",
+      "quote": "أعتقد إن أنت توصل لآخر الصفحة وتدوس خلصت",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R5",
+      "text": "D5: Book order is the order of play (data/coverage-map.json). Owner words: U9 \"trick or told كان القراية في مكان واللعبة في مكان… أنا مش حابب أعمل كده، أنا عايز كُلّه يبقى ماشي في تسلسل واحد\".",
+      "source": "user",
+      "quote": "trick or told كان القراية في مكان واللعبة في مكان… أنا مش حابب أعمل كده، أنا عايز كُلّه يبقى ماشي في تسلسل واحد",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R6",
+      "text": "D6: Thought questions: the player writes an answer, then sees the book's answer. Owner words: U13 \"أسئلة التفكير 9 تكتب إجابتك وبعد كده تشوف إجابة الكتاب\".",
+      "source": "user",
+      "quote": "أسئلة التفكير 9 تكتب إجابتك وبعد كده تشوف إجابة الكتاب",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R7",
+      "text": "D7: The book's experiments are optional and run outside the game; the game shows a card and a link. Owner words: U14 \"تجارب الكتاب الحقيقية… اختيارية برا اللعبة\".",
+      "source": "user",
+      "quote": "تجارب الكتاب الحقيقية… اختيارية برا اللعبة",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R8",
+      "text": "D8: Agent training is off for this run (claims.agents is false); it waits until the demo is done and the first group of chapters starts. Owner words: U15 \"خلي الإجابة بتاعته لغاية ما نعمل الديمو بتاعنا ونقف على الأرض ونبدأ نعمل أول مجموعة فصول جوه اللعبة\".",
+      "source": "user",
+      "quote": "خلي الإجابة بتاعته لغاية ما نعمل الديمو بتاعنا ونقف على الأرض ونبدأ نعمل أول مجموعة فصول جوه اللعبة",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R9",
+      "text": "D9: Grey placeholder shapes stand in for pictures until owner images arrive; owner images replace them as soon as they arrive. Owner words: U16 \"أشكال رمادية بسيطة… كبليس هولدرز، وبعد كده أول ما الصور توصل تقدر إن هي تحطها وتستخدمها مباشرة\"; U17 \"لو احتجنا صور أنا ممكن أعمل لها generate عن طريق إن أنت تدّيني visual assets prompt\".",
+      "source": "user",
+      "quote": "أشكال رمادية بسيطة… كبليس هولدرز، وبعد كده أول ما الصور توصل تقدر إن هي تحطها وتستخدمها مباشرة",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R10",
+      "text": "D10: English only. Playable on phone and desktop. Owner words: U3 \"هتبقى إنجليزي بس في الأول، هتتلعب على الموبايل أو الكمبيوتر\".",
+      "source": "user",
+      "quote": "هتبقى إنجليزي بس في الأول، هتتلعب على الموبايل أو الكمبيوتر",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R11",
+      "text": "D11: Progress stays on each device; a transfer code moves it to another device. Owner words: U19 \"Per device + transfer code\".",
+      "source": "user",
+      "quote": "Per device + transfer code",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R12",
+      "text": "D12: No database, no sign-in, static output. Owner words: U20 \"بنعمل صفحات ثابتة عشان نقلل استهلاك الكمبيوت تايم\".",
+      "source": "user",
+      "quote": "بنعمل صفحات ثابتة عشان نقلل استهلاك الكمبيوت تايم",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R13",
+      "text": "D13 / A1 (assumed, follows from U18): installable on the phone and playable offline after the first load. The owner has not answered this in words.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R14",
+      "text": "D14 / A2 (assumed, follows from U18): review mode replays any finished challenge with a new seed and reopens any finished reading. The owner has not answered this in words.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R15",
+      "text": "A3 (assumed): a thought-question answer needs at least 20 characters before the book's answer opens. The owner has not answered this in words.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R16",
+      "text": "Owner exception to product rule 1: no lesson screens. The full Chapter 2 text is read inside the world as paged reading (D3, D4). It must still look and feel like part of the world, never a separate textbook screen. Owner words: U8 \"نعملها جزء جوّه اللعبة والtask تبقى هي القراية… achievement هو القراية، وإن القراية دي تتفتح جوّه اللعبة\"; U10 \"أ. القراية جوه العالم\"; U11 \"أعتقد إن أنت توصل لآخر الصفحة وتدوس خلصت\"; U12 \"أنا ما بحبش ال too much scrolling وخاصة في الموبايل، فخلينا يبقى بنظام الستيبر أو نظام البيجز، بتقلب صفحة لصفحة… بنكست وباك\".",
+      "source": "user",
+      "quote": "نعملها جزء جوّه اللعبة والtask تبقى هي القراية… achievement هو القراية، وإن القراية دي تتفتح جوّه اللعبة",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R17",
+      "text": "Owner exception to product rule 1: no quizzes. The 9 thought questions at the end of the chapter ask for a written answer and then show the book's reference answer (D6). They are not graded. Owner words: U13 \"أسئلة التفكير 9 تكتب إجابتك وبعد كده تشوف إجابة الكتاب\".",
+      "source": "user",
+      "quote": "أسئلة التفكير 9 تكتب إجابتك وبعد كده تشوف إجابة الكتاب",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R18",
+      "text": "Product rule 5 still holds for challenges: every challenge is played by moves on things in the space (place, drag, route, order, time, connect, cut), never by picking from two or three worded buttons. Reading controls (Next, Back, Done) stay under eight letters. Owner words: U1 \"تتعلّم إزاي تبقى AI engineer عن طريق الAI agent book… عن طريق اللعب\"; U11 \"أعتقد إن أنت توصل لآخر الصفحة وتدوس خلصت\"; U12 \"أنا ما بحبش ال too much scrolling وخاصة في الموبايل، فخلينا يبقى بنظام الستيبر أو نظام البيجز، بتقلب صفحة لصفحة… بنكست وباك\".",
+      "source": "user",
+      "quote": "تتعلّم إزاي تبقى AI engineer عن طريق الAI agent book… عن طريق اللعب",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R19",
+      "text": "Owner exception to product rule 5: the workflow's game mode replaces generated and code-drawn key art with owner images and grey shapes (D9). The book's 17 figures are licensed content (Apache-2.0) shown inside reading pages; they are not game art and not stand-in images. Owner words: U16 \"أشكال رمادية بسيطة… كبليس هولدرز، وبعد كده أول ما الصور توصل تقدر إن هي تحطها وتستخدمها مباشرة\"; U17 \"لو احتجنا صور أنا ممكن أعمل لها generate عن طريق إن أنت تدّيني visual assets prompt\".",
+      "source": "user",
+      "quote": "أشكال رمادية بسيطة… كبليس هولدرز، وبعد كده أول ما الصور توصل تقدر إن هي تحطها وتستخدمها مباشرة",
+      "check": {
+        "kind": "visual"
+      }
+    }
+  ],
+  "ruleSources": [
+    {
+      "id": "ai-agent-book-ch2",
+      "publisher": "Bojie Li, AI Agent book (github.com/bojieli/ai-agent-book), Apache-2.0",
+      "url": "https://github.com/bojieli/ai-agent-book/blob/2531d2b58129fb6d625ddcb6f924e068b8fcd076/book-en/chapter2.md",
+      "version": "2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+      "summary": "Chapter 2, Context Engineering: message structure, the run loop, KV and prompt caching, prompt engineering, prompt injection, Skills, the status bar, compression and sub-agent isolation. Used for: Every deciding rule of the Chapter 2 area. Local copy: data/book/chapter2.md.",
+      "scope": "public"
+    },
+    {
+      "id": "ai-agent-book-answers",
+      "publisher": "Bojie Li, AI Agent book reference answers, Apache-2.0",
+      "url": "https://github.com/bojieli/ai-agent-book/blob/2531d2b58129fb6d625ddcb6f924e068b8fcd076/book-en/reference-answers.md",
+      "version": "2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+      "summary": "Reference answers to the chapter's thought questions. Used for: Rules K36 and K39, and the thought-question reveal. Local copy: data/book/reference-answers-ch2.md.",
+      "scope": "public"
+    }
+  ]
+}

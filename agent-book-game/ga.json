@@ -1,0 +1,11 @@
+{
+  "id": "agent-book-game",
+  "title": "Agent Book",
+  "version": "0.1.0",
+  "entry": "game/index.html",
+  "claims": { "knowledge": true, "agents": false },
+  "knowledgeGoal": "Build an agent's context the way Chapter 2 teaches: decide what goes into each model request, where it sits, and what to keep, compress, archive or hand to a sub-agent, so the model has what the next decision needs at the lowest recomputation cost and without letting outside content take control.",
+  "platforms": ["desktop", "phone"],
+  "orientation": "any",
+  "i18n": { "locales": ["en"], "default": "en" }
+}

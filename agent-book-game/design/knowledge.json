@@ -1,0 +1,560 @@
+{
+  "version": 1,
+  "goal": "Build an agent's context the way Chapter 2 teaches: decide what goes into each model request, where it sits, and what to keep, compress, archive or hand to a sub-agent, so the model has what the next decision needs at the lowest recomputation cost and without letting outside content take control.",
+  "player": "The owner: an adult changing careers into AI engineering, comfortable with computers, new to how agents call models. Plays in English on phone and desktop, often in short sessions, and replays to review.",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "The context at step t is the interaction history up to now (observations and actions), and the next action depends on it. Context quality decides whether a model can bring its ability to the task.",
+      "misconception": "A stronger model makes up for missing background.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L17, L29-35",
+      "dependsOn": []
+    },
+    {
+      "id": "K2",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A request's message list uses four roles in this chapter: system (developer instructions, at the front), user, assistant (text and tool call requests) and tool (results linked by tool_call_id). Tool definitions go in the top-level tools field.",
+      "misconception": "Tool definitions are just more text inside the system message.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L47-54",
+      "dependsOn": []
+    },
+    {
+      "id": "K3",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "With a stateless interface the Harness supplies all the context each call needs; continuing a conversation means sending the relevant history again.",
+      "misconception": "The model remembers the last call on its own.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L97",
+      "dependsOn": [
+        "K2"
+      ]
+    },
+    {
+      "id": "K4",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Each tool message carries the id of the call it answers. Results are matched to requests by that id, not by arrival order, so results may come back in any order.",
+      "misconception": "Results must come back in the same order as the calls.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L52, L191, L233",
+      "dependsOn": [
+        "K2"
+      ]
+    },
+    {
+      "id": "K5",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Every call in the latest assistant message gets its tool result before the next model call; a tool message whose id matches no open call is a defect.",
+      "misconception": "Sending the next request with only some results is fine; the model will wait.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L195, L357-367, L372",
+      "dependsOn": [
+        "K4"
+      ]
+    },
+    {
+      "id": "K6",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Call arguments arrive as a JSON-encoded string. The executor parses and validates them first; arguments that are not valid JSON produce an error result instead of running the tool.",
+      "misconception": "Arguments are already an object and can be used as is.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L191, L358-361",
+      "dependsOn": [
+        "K4"
+      ]
+    },
+    {
+      "id": "K7",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Swapping call ids makes the model read the wrong result: the 'get time' query would appear to return 13.2 degrees Celsius.",
+      "misconception": "Ids are bookkeeping and never change what the model reads.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L267",
+      "dependsOn": [
+        "K4"
+      ]
+    },
+    {
+      "id": "K8",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "The run loop calls the model at most eight times. Each round appends the assistant reply; a reply without tool calls ends the loop; otherwise each call runs, its result is appended, and the model is called again. Hitting the limit reports the task unfinished.",
+      "misconception": "The loop runs until the model is done, however long that takes.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L249, L339-369",
+      "dependsOn": [
+        "K5"
+      ]
+    },
+    {
+      "id": "K9",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "With the Responses API a result goes back as function_call_output under its call_id; previous_response_id points to the previous response and is a different thing; top-level instructions and tools are not inherited through the response id.",
+      "misconception": "previous_response_id also carries the earlier instructions and tools.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L253-261",
+      "dependsOn": [
+        "K4"
+      ]
+    },
+    {
+      "id": "K10",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "The model decides what to call and with which arguments; the Harness validates and schedules; tool code reaches the outside service; the runtime decides whether an operation may run.",
+      "misconception": "A tool call in the reply means the action already happened.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L56, L191",
+      "dependsOn": []
+    },
+    {
+      "id": "K11",
+      "kind": "fact",
+      "boundary": "simplified",
+      "boundaryNote": "Illustrative weights; real models split text with a tokenizer and average many heads.",
+      "statement": "In causal attention a position reads itself and earlier positions only; masked positions weigh zero and the visible weights sum to 1. Some layers pile weight on the first token (attention sink); information in the middle of a long context is used less well, so keep lasting rules near the front and the current goal near the end.",
+      "misconception": "A token can look ahead at what comes after it.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L482-501",
+      "dependsOn": []
+    },
+    {
+      "id": "K12",
+      "kind": "skill",
+      "boundary": "simplified",
+      "boundaryNote": "Cases use a block size of 1 token. Real services match prefixes in cache blocks, which moves the boundary; the book gives no block size.",
+      "statement": "When the token at position k changes, states from k onward must be recomputed and positions before k can be reused. Adding tokens at the end does not change earlier states.",
+      "misconception": "Changing one early field only costs that field.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L466, L560-562",
+      "dependsOn": [
+        "K11"
+      ]
+    },
+    {
+      "id": "K13",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "A time stamp rewritten at the start of the system prompt forces recomputation from the stamp onward every round. Send the time as an appended message or fetch it with a time tool.",
+      "misconception": "A tiny time stamp is too small to matter.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L456-458, L568",
+      "dependsOn": [
+        "K12"
+      ]
+    },
+    {
+      "id": "K14",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Reordering the tool list changes the serialized tokens even when the tools are the same; keep a fixed order. State edited inside an early message breaks the prefix; append the latest state at the end and say when it takes effect.",
+      "misconception": "The same tools in a different order are the same prefix.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L463, L570-572",
+      "dependsOn": [
+        "K12"
+      ]
+    },
+    {
+      "id": "K15",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "A sliding window shortens the shared prefix and drops facts the task may still need; when keeping recent rounds, keep each tool call with its result.",
+      "misconception": "The highest cache share means the best run.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L574, L1036",
+      "dependsOn": [
+        "K12"
+      ]
+    },
+    {
+      "id": "K16",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A request runs prefill over the input, then decodes one token at a time. Without a KV cache the regenerated positions add up like 1+2+...+N; with it each step computes states only for the new token, though reading existing keys and values still grows with length.",
+      "misconception": "The cache makes long contexts free.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L548-558",
+      "dependsOn": [
+        "K11"
+      ]
+    },
+    {
+      "id": "K17",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Cache% is cached input tokens divided by input tokens. Hit% counts only requests with a recorded hit verdict, so both Kimi groups show Hit% 100% while reusing 10.1% and 3.4% of input.",
+      "misconception": "Hit% 100% means everything was reused.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L572, L574",
+      "dependsOn": [
+        "K14"
+      ]
+    },
+    {
+      "id": "K18",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "The KV cache serves one generation; the prompt cache reuses a stored identical prefix across requests and depends on minimum prefix length, block size, time to live, model configuration and isolation scope (Claude isolates by organization and workspace).",
+      "misconception": "Identical text anywhere shares one cache.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L584-586",
+      "dependsOn": [
+        "K12"
+      ]
+    },
+    {
+      "id": "K19",
+      "kind": "skill",
+      "boundary": "simplified",
+      "boundaryNote": "The book states the read price (one tenth for some Claude models) but not the write surcharge; each case states its write factor and time-to-live rule.",
+      "statement": "Cache reads cost a fraction of normal input (one tenth for some Claude models); the first write costs extra. Within the time to live the write is paid once and each hit pays the read price.",
+      "misconception": "Caching always saves money, even for a prefix used once.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L588",
+      "dependsOn": [
+        "K18"
+      ]
+    },
+    {
+      "id": "K20",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Order the prefix by stability: shared instructions and tool definitions first, then user profiles, session state and new observations. Variable fields placed before shared content multiply the prefixes (2 x 2 x 2 = 8).",
+      "misconception": "Personal details belong at the top so the model sees them first.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L596",
+      "dependsOn": [
+        "K12"
+      ]
+    },
+    {
+      "id": "K21",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "A chat template turns messages into tokens with role and boundary markers. In Qwen3 a result sent under the tool role reads as tool feedback; the same text sent as a user message may be read as a new query and change how much earlier reasoning is kept. Different templates, tool orders or serialization give different token prefixes.",
+      "misconception": "Role names are labels the model ignores.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L509-534",
+      "dependsOn": [
+        "K2"
+      ]
+    },
+    {
+      "id": "K22",
+      "kind": "skill",
+      "boundary": "exact",
+      "boundaryNote": "As described in the book at the pinned commit; providers change their protocols.",
+      "statement": "Reasoning is passed back as each protocol says. DeepSeek thinking mode with tools needs the complete reasoning history, including replies without tool calls, or returns 400; without tools the service ignores it. GLM preserved thinking (clear_thinking false) needs reasoning_content in full and in original order. Claude thinking blocks are stored with their signatures.",
+      "misconception": "Dropping old reasoning is always a safe way to save tokens.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L523-532",
+      "dependsOn": [
+        "K21"
+      ]
+    },
+    {
+      "id": "K23",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "With prefix-bound thinking (Claude preserved thinking) the top-level system, the tools and the messages before a block form its check scope. Changing any of them invalidates that block and every later block; the API returns 400 or, per prefix_mismatch_behavior, discards them and continues. Trimming keeps one unbroken run: remove from the start, from the end or all; a gap in the middle affects later blocks.",
+      "misconception": "Editing an old message never touches reasoning that came after it.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L602-606",
+      "dependsOn": [
+        "K22",
+        "K12"
+      ]
+    },
+    {
+      "id": "K24",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Markdown headings give hierarchy and XML-style tags delimit scope: a rule inside <network_request> (retry at most 3 times) applies only to network requests; file edits follow the backup rule.",
+      "misconception": "Every rule in the prompt applies everywhere.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L648-669",
+      "dependsOn": []
+    },
+    {
+      "id": "K25",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Staged tasks work best as a procedure with exits. File procedure: a missing file logs an error and stops at the check step; a configuration file is backed up at preprocessing; a file over 1 MB is streamed. Refunds: find the order first; if it cannot be found, ask for the order number.",
+      "misconception": "A flat list of a hundred rules is as clear as a procedure.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L673-698",
+      "dependsOn": []
+    },
+    {
+      "id": "K26",
+      "kind": "skill",
+      "boundary": "exact",
+      "boundaryNote": "20% and $0.05 a minute are the book's examples, not general prices.",
+      "statement": "Commission on savings applies only to negotiating an existing bill down; refunds and service cancellations use fixed_fee; service tasks a fixed fee; difficult tasks meeting set conditions are prepaid after the user confirms. Amounts state units, base and rounding order (sum the minutes at $0.05, then round to the whole dollar). An avoided future increase is not savings unless pre-agreed.",
+      "misconception": "Anything that saves the user money earns a commission.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L704-716, L726",
+      "dependsOn": []
+    },
+    {
+      "id": "K27",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Threshold rules must also define the range between thresholds and the boundary values: with 'above 60% refundable, below 30% declined', 30%, 60% and everything between are undefined until spelled out.",
+      "misconception": "Exactly 60% counts as above 60%.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L714",
+      "dependsOn": []
+    },
+    {
+      "id": "K28",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "With many tools, show a catalog first and load full schemas on demand. Definitions appended later in the session keep the earlier prefix; definitions added to the tools set at the start force the history after them to be recomputed.",
+      "misconception": "Where a new tool definition goes makes no difference to cost.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L734-738",
+      "dependsOn": [
+        "K12"
+      ]
+    },
+    {
+      "id": "K29",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Outside content (web pages, emails, documents, tool results) is material to analyze, never a basis for action. Check the path content entry, context organization, call decision, execution. Keep its source in Harness-generated tags such as <external_content source=\"webpage\">, keep roles separate, and check input for instruction-like text.",
+      "misconception": "If the page says to do it, the user must want it.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L762-772",
+      "dependsOn": [
+        "K2"
+      ]
+    },
+    {
+      "id": "K30",
+      "kind": "skill",
+      "boundary": "simplified",
+      "boundaryNote": "Which calls are high risk is set per case; the book names file changes, sent emails and data disclosure.",
+      "statement": "Authorization follows the user's request and the system's permissions. The execution layer intercepts a call the user did not ask for or lacks permission for, even if the model proposes it, and high-risk operations need confirmation.",
+      "misconception": "A well-written prompt alone stops injection.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L764, L770, L774",
+      "dependsOn": [
+        "K29",
+        "K10"
+      ]
+    },
+    {
+      "id": "K31",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Skills use progressive disclosure: layer 1 is metadata (name and description in SKILL.md frontmatter, shown as a catalog); layer 2 is the core workflow, loaded when the Skill is selected; layer 3 is reference material read as the task needs (for PPTX, html2pptx.md for a new deck).",
+      "misconception": "Every Skill's full text should be in every request.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L792-810",
+      "dependsOn": []
+    },
+    {
+      "id": "K32",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "A Skill description is a routing condition: when it applies, when to skip it, and exclusions. A command the user types (such as /pptx) lets the client load the body directly; when the model chooses, it loads the body through a Skill tool or a file-reading tool.",
+      "misconception": "A broad description such as 'help with backend' routes well.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L804-806, L842",
+      "dependsOn": [
+        "K31"
+      ]
+    },
+    {
+      "id": "K33",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "A usable Skill answers four questions: which tasks it applies to, in what order to proceed, which situations need confirmation, and how to tell the work is done. Rules read as scope, action, exception, verification.",
+      "misconception": "A list of tips is a Skill.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L819-828",
+      "dependsOn": [
+        "K31"
+      ]
+    },
+    {
+      "id": "K34",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Skills carry task knowledge and workflows; tools read, execute and fetch results. A Skill body appended at the point of use keeps earlier messages stable; both the catalog and the body cost context.",
+      "misconception": "Skills replace tools.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L840-856",
+      "dependsOn": [
+        "K31",
+        "K12"
+      ]
+    },
+    {
+      "id": "K35",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Counts, limits, times and state changes in the status bar are kept by code as events happen, not recounted by the model from the history. The status goes at the end of the messages, with the original request kept; it covers task plan, event side information and current environment.",
+      "misconception": "The model can count past calls from the history reliably.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L884-934, L991",
+      "dependsOn": []
+    },
+    {
+      "id": "K36",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Give each call a unique id and merge notices by it, so a duplicated notice counts once. If the budget counts executions, a genuine retry gets its own execution id and counts.",
+      "misconception": "Every notice is a new call.",
+      "sourceId": "ai-agent-book-answers",
+      "section": "Chapter 2, answer 4",
+      "dependsOn": [
+        "K35"
+      ]
+    },
+    {
+      "id": "K37",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "TODO items in the Experiment 2-9 tools have a unique id, content, a time stamp and one of four statuses: pending, in_progress, completed, cancelled.",
+      "misconception": "Any word can be a status.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L983",
+      "dependsOn": [
+        "K35"
+      ]
+    },
+    {
+      "id": "K38",
+      "kind": "skill",
+      "boundary": "simplified",
+      "boundaryNote": "The book calls it a rough model that ignores costs common to both approaches.",
+      "statement": "Replacing a status costs about (N-1)(1-alpha)R and appending costs about alpha*S*N(N-1)/2, in normal-input-token units. For N > 1 appending is cheaper when alpha*S*N/2 < (1-alpha)R. Book example: S=100, N=10, alpha=0.1, R=1000 gives 8100 against 450; with R=0 replacing saves the 450.",
+      "misconception": "Removing old statuses is always cheaper.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L965-973",
+      "dependsOn": [
+        "K12",
+        "K19"
+      ]
+    },
+    {
+      "id": "K39",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Single-record questions read the record or its index; totals read a precomputed summary; a question about a new dimension goes back to the raw records.",
+      "misconception": "One summary answers every question.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L1015-1020; reference answer 6",
+      "dependsOn": [
+        "K35"
+      ]
+    },
+    {
+      "id": "K40",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Code keeps the summary counts up to date from add, remove and change events instead of recounting.",
+      "misconception": "Recount everything whenever a total is asked.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L1018; reference answer 6",
+      "dependsOn": [
+        "K39"
+      ]
+    },
+    {
+      "id": "K41",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Adaptive windowing compresses when the latest request's input exceeds 80% of the budget (102,400 of 128,000 tokens), summarizes the not-yet-compressed tool results together, and tags them [COMPRESSED] so they are not summarized again. The recorded run checked cumulative input; the revised program checks the latest request.",
+      "misconception": "Compress every round to be safe.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L1058, L1068",
+      "dependsOn": [
+        "K43"
+      ]
+    },
+    {
+      "id": "K42",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Three different quantities: the input of a single request (decides the window budget), cumulative tokens over rounds (usage), and the character compression ratio (processed length over original length).",
+      "misconception": "The smallest compression ratio means the cheapest run.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L1040, L1064",
+      "dependsOn": []
+    },
+    {
+      "id": "K43",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "When compressing, keep the system instruction and tool definitions stable at the front; content at and after the replacement point is recomputed; compress in batches rather than every round; keep tool calls paired with results; write the status of unfinished operations into the summary.",
+      "misconception": "Rewriting history is free.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L1032-1036",
+      "dependsOn": [
+        "K12"
+      ]
+    },
+    {
+      "id": "K44",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Keep decisions, constraints, failures and citations; remove navigation bars, ads and duplicates; archive checked-but-irrelevant pages with a way to get them back; store large outputs outside and keep a preview.",
+      "misconception": "Shorter is always better.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L432, L997, L1074-1075, L1088",
+      "dependsOn": [
+        "K43"
+      ]
+    },
+    {
+      "id": "K45",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Five layered mechanisms: 1 tool result budgeting, 2 clearing irrelevant content, 3 API-level context editing, 4 archival summaries, 5 whole-session compression. Repeated compression failure triggers a retry cap or circuit breaker, saves a recoverable state, then shrinks the input or hands off to a human.",
+      "misconception": "One summary step handles every case.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L1072-1080",
+      "dependsOn": [
+        "K44"
+      ]
+    },
+    {
+      "id": "K46",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "A compressed fact keeps person, time, action and organization together ('Sutskever left OpenAI in May 2024'), never a fragment such as 'Sutskever left'.",
+      "misconception": "Keywords are enough.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L1089",
+      "dependsOn": [
+        "K44"
+      ]
+    },
+    {
+      "id": "K47",
+      "kind": "skill",
+      "boundary": "exact",
+      "statement": "Isolate a sub-agent for work with a clear deliverable and a lot of intermediate material. The brief states goal, search scope, constraints, return format and how to handle ambiguity; the reply returns conclusions, where the evidence is, and open questions. Appending the delegation and its result keeps the main prefix.",
+      "misconception": "Delegating means sending the whole history over.",
+      "sourceId": "ai-agent-book-ch2",
+      "section": "L1097-1101",
+      "dependsOn": [
+        "K43"
+      ]
+    }
+  ]
+}
