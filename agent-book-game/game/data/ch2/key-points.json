@@ -3443,6 +3443,52 @@
     }
    ]
   },
+  "K38": {
+   "points": [
+    {
+     "text": "Replace each round: remove the previous status and add the latest at the end, so the model sees one copy.",
+     "lines": [
+      965,
+      965
+     ]
+    },
+    {
+     "text": "Removing an old status makes any messages after it lose their original prefix match.",
+     "lines": [
+      965,
+      965
+     ]
+    },
+    {
+     "text": "Append persistently: keep the old statuses and add each new one at the end, so the history prefix stays stable.",
+     "lines": [
+      967,
+      967
+     ]
+    },
+    {
+     "text": "Replacing costs about (N-1)(1-α)R; appending costs about αSN(N-1)/2, in normal-input-token units.",
+     "lines": [
+      971,
+      971
+     ]
+    },
+    {
+     "text": "Example: S=100, N=10, α=0.1, R=1000 gives 8100 for replacing against 450 for appending.",
+     "lines": [
+      973,
+      973
+     ]
+    },
+    {
+     "text": "With R=0 nothing cached follows the old status, so replacing saves the 450.",
+     "lines": [
+      973,
+      973
+     ]
+    }
+   ]
+  },
   "K41": {
    "points": [
     {
