@@ -1,0 +1,139 @@
+/* The Clerk's Hatch: style mock-up. Base = ink-and-paper pack tokens; additions: brass, amber, cold, lamplight. */
+:root {
+  /* pack tokens */
+  --sky: #e3d0a6; --surface: #f5e6c5; --ink: #2e3532; --accent: #9e3b2b; --on-accent: #ffffff;
+  --success: #50654c; --mid: #798d7a; --night: #353d35; --ground: #d9c296;
+  --shadow: 3px 3px 0 #89674466;
+  --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* additions for this world */
+  --deep: #1d231f;        /* the hall at night, darker than pack night */
+  --brass: #b8862b; --brass-dark: #6f4d12; --brass-light: #e8c273;
+  --amber: #f0c46a; --amber-pale: #f6dc9c;   /* warm slips: already read */
+  --cold: #aebcc4; --cold-dark: #5d7079;      /* cold slips: marks, waiting tags */
+  --lamp: #ffd27a;        /* lamplight */
+  --muted: #5a4f38;       /* label ink on cream, 6.4:1 */
+  --desk: #cdb487;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--deep); color: var(--ink); font-family: var(--serif); font-weight: 600; }
+.screen { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--desk); }
+.abs { position: absolute; }
+b, strong { font-weight: 700; }
+
+/* ---- grey image slots: plain rectangles, file name only ---- */
+.slot { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: #a8a8a8; color: #1c1c1c; font: 600 14px/1.25 var(--mono); text-align: center; padding: 6px; }
+.slot i { font-style: normal; font-weight: 400; }
+
+/* ---- top bar ---- */
+.bar { position: absolute; left: 0; top: 0; right: 0; height: 44px; background: var(--deep); border-bottom: 2px solid var(--brass);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 18px; }
+.bar h1 { font-size: 18px; font-style: italic; letter-spacing: -.01em; color: var(--brass-light); font-weight: 600; }
+.bar h1::first-letter { color: var(--lamp); }
+.bar .where { font-size: 14px; color: var(--surface); }
+
+/* ---- hatch (top 40% on phone) ---- */
+.hatch { position: absolute; left: 0; right: 0; top: 44px; background: var(--night);
+  background-image: radial-gradient(circle at 22% 55%, #7a5e24 0, #4b4a2c 26%, transparent 62%); border-bottom: 3px double var(--ink); }
+.window { position: absolute; background: var(--amber); border: 7px solid var(--brass); outline: 2px solid var(--ink); overflow: hidden; }
+.window .slot { left: 50%; bottom: 0; transform: translateX(-50%); }
+.sill { position: absolute; height: 16px; background: var(--brass); border: 2px solid var(--ink); box-shadow: var(--shadow); }
+.pile { position: absolute; width: 70px; height: 14px; background: var(--amber); border: 1px solid var(--ink); box-shadow: 0 -5px 0 -1px var(--amber-pale), 0 -5px 0 0 var(--ink), 0 -10px 0 -1px var(--amber), 0 -10px 0 0 var(--ink); }
+.ticket { position: absolute; background: var(--surface); border: 1px solid var(--ink); border-left: 6px double var(--brass); box-shadow: var(--shadow); padding: 8px 10px; font-size: 16px; line-height: 1.25;
+  background-image: repeating-linear-gradient(2deg, transparent 0 5px, #795a300a 6px 7px); }
+.ticket small { display: block; font-size: 14px; color: var(--muted); font-style: italic; margin-bottom: 2px; }
+.tube { position: absolute; height: 34px; background: var(--brass); border: 2px solid var(--ink); border-radius: 17px 2px 2px 17px; display: flex; align-items: center; padding-left: 7px; box-shadow: var(--shadow); }
+.lampcap { position: absolute; color: var(--surface); font-size: 14px; line-height: 1; }
+.lamp { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--brass-dark); background: var(--lamp); box-shadow: 0 0 0 2px var(--ink), 0 0 14px 4px #ffc85aaa; flex: none; }
+.lamp.dark { background: #3b4640; box-shadow: 0 0 0 2px var(--ink); }
+.lamps { position: absolute; display: flex; gap: 12px; }
+
+/* ---- the capsule and its slips ---- */
+.capsule { position: absolute; background: #e7d6ae; border: 3px solid var(--brass-dark); outline: 2px solid var(--ink); border-radius: 14px; box-shadow: var(--shadow);
+  background-image: repeating-linear-gradient(2deg, transparent 0 5px, #795a300f 6px 7px); }
+.cap { position: absolute; background: var(--brass); border: 2px solid var(--ink); border-radius: 12px; }
+.slip { position: absolute; background: var(--surface); border: 1px solid var(--ink); border-left: 6px double var(--c); box-shadow: var(--shadow);
+  background-image: repeating-linear-gradient(2deg, transparent 0 5px, #795a300a 6px 7px); }
+.slip .role { font-size: 14px; font-style: italic; color: var(--muted); line-height: 1; }
+.slip .txt { font-size: 16px; line-height: 1.25; }
+.slip code, .call code { font-family: var(--mono); font-weight: 600; }
+.sys { --c: var(--mid); } .usr { --c: var(--brass); } .ast { --c: var(--accent); } .tol { --c: var(--ink); }
+.call { position: absolute; background: #ecd9ae; border: 1px dashed var(--ink); display: flex; flex-direction: column; justify-content: center; padding: 0 8px; line-height: 1.15; }
+.call .nm { font-size: 16px; } .call .id { font-size: 14px; color: var(--muted); font-weight: 400; }
+svg.over { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+
+/* ---- lever ---- */
+.lever { position: absolute; }
+.lever .lbl { position: absolute; left: 0; right: 0; text-align: center; font-size: 14px; color: var(--ink); }
+
+/* ---- order rail ---- */
+.rail { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 8px; background: var(--ground);
+  border-top: 2px solid var(--ink); background-image: repeating-linear-gradient(2deg, transparent 0 5px, #795a300f 6px 7px); }
+.tag { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; height: 44px;
+  border: 1px solid var(--ink); border-radius: 2px 5px 1px 3px; box-shadow: var(--shadow); font-size: 14px; color: var(--ink); }
+.tag b { font-size: 18px; } .tag::before { content: ""; position: absolute; top: 4px; left: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); opacity: .55; }
+.tag.done { background: var(--amber); }
+.tag.next { background: var(--surface); border: 2px solid var(--brass-dark); outline: 1px solid var(--ink); outline-offset: 1px; box-shadow: 0 0 0 3px #ffd27acc, 0 0 16px 6px #ffc85a99; }
+.tag.next b { color: var(--accent); }
+.tag.cold { background: var(--cold); }
+.tag.lab { background: #dccfae; border: 1px dashed var(--ink); box-shadow: none; }
+.tag.grp { display: none; }
+
+/* ================= desktop 1280 x 800 (default) ================= */
+.screen.bench .hatch { height: 340px; }
+.screen.bench .window { left: 72px; top: 16px; width: 296px; height: 312px; }
+.screen.bench .window .slot { width: 202px; height: 270px; }
+.screen.bench .sill { left: 56px; top: 322px; width: 328px; }
+.screen.bench .pile { left: 252px; top: -16px; }
+.screen.bench .ticket { left: 420px; top: 22px; width: 360px; font-size: 20px; }
+.screen.bench .tube { left: 840px; top: 30px; width: 294px; }
+.screen.bench .tube + .lampcap { left: 884px; top: 70px; }
+.screen.bench .lamps { left: 840px; top: 136px; }
+.screen.bench .lampcap.l2 { left: 840px; top: 112px; }
+.screen.bench .capsule { left: 36px; top: 396px; width: 1124px; height: 336px; }
+.screen.bench .slip { height: 214px; top: 416px; padding: 12px 12px 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+.screen.bench .s1 { left: 56px; width: 130px; } .screen.bench .s2 { left: 202px; width: 180px; }
+.screen.bench .s3 { left: 398px; width: 320px; } .screen.bench .s4 { left: 734px; width: 220px; } .screen.bench .s5 { left: 970px; width: 170px; }
+.screen.bench .slip .txt { font-size: 18px; }
+.screen.bench .slip code { font-size: 14px; }
+.screen.bench .call { top: 134px; width: 150px; height: 64px; }
+.screen.bench .c1 { left: 8px; } .screen.bench .c2 { left: 160px; }
+.screen.bench .rail { top: 738px; height: 62px; }
+.screen.bench .tag { width: 70px; }
+.screen.bench .lever { left: 1176px; top: 460px; width: 88px; height: 200px; }
+.screen.bench .lever .lbl { top: 178px; }
+.screen.bench .phone-only, .screen.bench svg.o-phone { display: none; }
+.pipe { position: absolute; background: var(--brass); border: 2px solid var(--ink); box-shadow: var(--shadow); background-image: repeating-linear-gradient(0deg, transparent 0 34px, #6f4d12 34px 38px); }
+.screen.bench .pipe { left: 1090px; top: 30px; width: 44px; height: 322px; }
+.screen.bench .flare { left: 1080px; top: 336px; width: 64px; height: 16px; background: var(--brass-dark); border-radius: 3px; }
+
+/* ================= phone 390 x 844 ================= */
+@media (max-width: 600px) {
+  .screen.bench .desk-only, .screen.bench svg.o-desk, .screen.bench .pipe, .screen.bench .flare { display: none; }
+  .screen.bench .phone-only { display: block; } .screen.bench svg.o-phone { display: block; }
+  .screen.bench .hatch { height: 294px; }              /* 44 + 294 = 338 = 40% */
+  .screen.bench .window { left: 16px; top: 12px; width: 170px; height: 258px; }
+  .screen.bench .window .slot { width: 150px; height: 200px; }
+  .screen.bench .sill { left: 8px; top: 268px; width: 186px; height: 14px; }
+  .screen.bench .pile { left: 126px; top: -13px; width: 44px; }
+  .screen.bench .ticket { left: 204px; top: 12px; width: 172px; height: 108px; font-size: 16px; padding: 6px 8px; }
+  .screen.bench .tube { left: 204px; top: 130px; width: 172px; }
+  .screen.bench .tube + .lampcap { left: 252px; top: 142px; }
+  .screen.bench .lampcap.l2 { left: 204px; top: 176px; }
+  .screen.bench .lamps { left: 204px; top: 200px; gap: 10px; }
+  .screen.bench .capsule { left: 8px; top: 344px; width: 374px; height: 358px; border-radius: 12px; }
+  .screen.bench .slip { left: 20px; width: 298px; padding: 0 8px 0 6px; display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 4px; height: auto; top: auto; }
+  .screen.bench .slip .txt { font-size: 16px; }
+  .screen.bench .slip code { font-size: 16px; letter-spacing: -.03em; }
+  .screen.bench .s1 { top: 360px; height: 44px; } .screen.bench .s2 { top: 410px; height: 54px; }
+  .screen.bench .s3 { top: 470px; height: 104px; } .screen.bench .s4 { top: 580px; height: 54px; } .screen.bench .s5 { top: 640px; height: 44px; }
+  .screen.bench .call { top: auto; left: auto; width: 214px; height: 44px; position: absolute; right: 6px; }
+  .screen.bench .s3 .c1 { top: 4px; } .screen.bench .s3 .c2 { top: 52px; }
+  .screen.bench .s3 .role { align-self: start; margin-top: 10px; }
+  .screen.bench .lever { left: 300px; top: 706px; width: 76px; height: 64px; }
+  .screen.bench .lever .lbl { top: auto; bottom: -1px; display: none; }
+  .screen.bench .hint { position: absolute; left: 20px; top: 714px; width: 250px; font-size: 16px; line-height: 1.2; color: var(--ink); }
+  .screen.bench .rail { top: 780px; height: 64px; gap: 6px; }
+  .screen.bench .tag { width: 48px; } .screen.bench .tag.d { display: none; } .screen.bench .tag.grp { display: flex; background: var(--amber); }
+}

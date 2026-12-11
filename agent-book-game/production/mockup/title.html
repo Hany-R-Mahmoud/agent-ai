@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clerk's Hatch: style mock-up, title screen</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .screen.title { background: var(--deep); }
+  /* key art slot: plain grey rectangle in the slot's shape (4:3 desktop, 9:16 phone) */
+  .key { left: 107px; top: 0; width: 1066px; height: 800px; }
+  .key.tall { display: none; }
+  .plate { position: absolute; left: 107px; width: 1066px; top: 533px; bottom: 0; background: var(--deep); border-top: 4px double var(--brass);
+    background-image: radial-gradient(ellipse at 50% 0, #7a5e24 0, #3a3a24 38%, transparent 70%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .eyebrow { font-size: 16px; font-style: italic; color: var(--surface); letter-spacing: .02em; }
+  .plate h1 { font-size: 64px; line-height: 1; font-style: italic; font-weight: 600; letter-spacing: -.03em; color: var(--brass-light); }
+  .plate h1::first-letter { color: var(--lamp); }
+  .go { margin-top: 8px; width: 300px; height: 56px; border: 2px solid var(--ink); border-radius: 2px 5px 1px 3px; background: var(--accent); color: var(--on-accent);
+    font: 700 24px/1 var(--serif); outline: 1px solid var(--surface); outline-offset: -5px; box-shadow: 0 0 0 3px var(--lamp), 0 0 26px 8px #ffc85a88; }
+  .lampline { display: flex; gap: 14px; margin-top: 2px; }
+  .lampline .lamp { width: 18px; height: 18px; border-width: 2px; box-shadow: 0 0 0 1.5px var(--ink), 0 0 10px 3px #ffc85aaa; }
+  @media (max-width: 600px) {
+    .key.wide { display: none; } .key.tall { display: flex; left: 0; top: 0; width: 390px; height: 693px; }
+    .plate { left: 0; width: 390px; top: 520px; gap: 12px; }
+    .plate h1 { font-size: 44px; }
+    .go { width: 280px; height: 56px; font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<main class="screen title">
+  <div class="slot key wide"><b>key-art.webp</b><i>1600 × 1200</i><i>owner image, not yet sent</i></div>
+  <div class="slot key tall"><b>key-art-tall.webp</b><i>1080 × 1920</i><i>owner image, not yet sent</i></div>
+  <section class="plate">
+    <span class="eyebrow">Chapter 2 · The Sorting Hall</span>
+    <h1>The Clerk's Hatch</h1>
+    <div class="lampline"><div class="lamp"></div><div class="lamp"></div><div class="lamp"></div></div>
+    <button class="go" data-primary>Open the hatch</button>
+  </section>
+</main>
+</body>
+</html>
