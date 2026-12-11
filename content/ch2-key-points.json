@@ -670,6 +670,17 @@
         { "text": "The model can then answer business questions based on the statistics.", "lines": [1018, 1018] },
         { "text": "Totals come from aggregating all the records, so saving them pays off when they are used repeatedly.", "lines": [1018, 1018] }
       ]
+    },
+    {
+      "id": "K20",
+      "section": "L596",
+      "points": [
+        { "text": "Order the prefix by stability: shared instructions and tool definitions first, then user profiles, session state, and new observations.", "lines": [596, 596] },
+        { "text": "Group the items by the scope to which they apply.", "lines": [596, 596] },
+        { "text": "Two operating systems, two run modes, and two languages give up to 2×2×2=8 prefix combinations.", "lines": [596, 596] },
+        { "text": "Moving the more variable fields after the shared portion increases the chances that the common prefix is reused.", "lines": [596, 596] },
+        { "text": "How widely the common portion is shared must respect the service's organization, workspace, and privacy boundaries.", "lines": [596, 596] }
+      ]
     }
   ]
 }

@@ -39,6 +39,18 @@ for (const [name, ok] of [['mask', (c) => c.query === 0 && c.tokens.length >= 6]
   attSeeds[name] = seed;
 }
 
+// review seeds for the layout stills: a plain even variants draw and an odd counter-case (large option counts before the shared block)
+const layFam = await import(path.join(root, 'game/src/engine/families/layout.js'));
+const laySeeds = {};
+for (const [name, ok] of [['variants', (c, sd) => sd % 2 === 0 && !c.items && c.fieldsBeforeSharedContent.length >= 2], ['counter', (c, sd) => sd % 2 === 1 && c.fieldsBeforeSharedContent?.length >= 3 && Object.values(c.optionsPerField).some((n) => n >= 9)]]) {
+  let seed = 1;
+  for (;; seed += 1) {
+    const cs = (((Math.imul(seed, 2654435761) + 40503) >>> 0) % 2147483646) + 1;
+    if (ok(layFam.generate(cs, 'review'), cs)) break;
+  }
+  laySeeds[name] = seed;
+}
+
 const settle = async (page) => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(700); };
 const note = (m) => console.error(`note: ${m}`);
 const lines = [];
@@ -313,6 +325,34 @@ try {
       await settle(page);
       note(`${w}x${h} pet review case: ${await page.evaluate(() => { const s = window.__abg.state(); return `${s.case.id} counter=${s.counter} ${s.case.query?.type ?? 'events'}`; })}`);
       await save('pet-review');
+    }
+
+    // S025, the layout bench: the order strip after a move, its probe and a wrong commit's ruling, then two review draws (a plain variants case, a counter-case with large option counts)
+    await open();
+    await jump('S025');
+    const ltap = async (id, n = 1) => { for (let i = 0; i < n; i += 1) await page.locator(`[data-ga-action="${id}"]`).first().click({ timeout: 3000 }); };
+    await ltap('pick:slip:3');
+    await ltap('move:3:0');
+    await save('layout-bench');
+    note(`${w}x${h} layout bench: ${await page.evaluate(() => { const c = document.querySelector('.capsule.ly'); const small = [...c.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length; return `capsule ${c.scrollHeight}/${c.clientHeight} high, ${small} text nodes under 14px`; })}`);
+    await ltap('probe');
+    await save('layout-probe');
+    note(`${w}x${h} layout probe note: ${await page.locator('.ly-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+    await page.locator('button.lever').click({ timeout: 3000 });
+    await settle(page);
+    await save('layout-ruling');
+    note(`${w}x${h} layout ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+    for (const [name, seed] of [['variants', laySeeds.variants], ['counter', laySeeds.counter]]) {
+      await open();
+      await page.evaluate((sd) => { window.__GA__.reset(sd); window.__abg.finishAll(); window.__abg.jump('S025'); }, seed);
+      await settle(page);
+      await page.locator('.ly-lane.copy .ly-field').first().click({ timeout: 3000 });
+      await page.locator('button.ly-slot').click({ timeout: 3000 });
+      await ltap('probe');
+      await ltap('wheel:1:1', 2);
+      await ltap('wheel:0:1', 3);
+      await save(`layout-${name}`);
+      note(`${w}x${h} layout ${name}: ${await page.evaluate(() => { const c = document.querySelector('.capsule.ly'); return `capsule ${c.scrollHeight}/${c.clientHeight} high`; })}; probe note: ${await page.locator('.ly-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
     }
 
     await jump('S011'); // the lab card stub
