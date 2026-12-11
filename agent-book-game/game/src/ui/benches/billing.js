@@ -61,22 +61,26 @@ function tags(ctx, id) {
 }
 
 const money = (v) => (v == null ? t('bill.unset') : `$${Number.isInteger(v) ? v : v.toFixed(2)}`);
+const gap = (v) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0'); // signed points to a line
+// The gauge names the outer zones by mode and the middle one by its range: the book's word for the mode (Undefined) is only the ruling's.
+const band = (v) => t(v === 'undefined_needs_rule' ? 'bill.band.between' : `bill.zone.${v}`);
 const SHOW = {
   billingType: (v) => (v ? t(`bill.till.${v}`) : t('bill.unset')),
   savingsUSD: money,
   commissionUSD: money,
   countedSavingsUSD: money,
   chargedUSD: money,
+  rounding: (v) => (v ? t(`bill.slot.${v}`) : t('bill.unset')),
   mode: (v) => (v ? t(`bill.zone.${v}`) : t('bill.unset')),
 };
 
 function probeLines(c, k) {
   const kind = kindOf(c);
-  if (kind === 'type') return [t(`bill.probe.print.${k.print}`)];
+  if (kind === 'type') return [t(`bill.probe.print.${k.print}`), t('bill.probe.charge', { charge: money(k.chargeUSD) })];
   if (kind === 'commission') return [t('bill.probe.commission', { savings: money(k.savingsUSD), commission: money(k.commissionUSD) })];
   if (kind === 'avoided') return [t(`bill.probe.clause.${k.preAgreedDefinition}`)];
   if (kind === 'phone') return [t('bill.probe.phone', { where: t(`bill.slot.${k.rounding}`).toLowerCase(), exact: money(k.exactUSD), printed: money(k.printedUSD) })];
-  return [t(k.lit ? 'bill.probe.lit' : 'bill.probe.dark', { zone: t(`bill.zone.${k.mode}`).toLowerCase() })];
+  return [t('bill.probe.threshold', { pct: k.likelihoodPercent, gap60: gap(k.gapToRefundableLine), gap30: gap(k.gapToDeclineLine) })];
 }
 
 // Probe slip (`left` null): only what the chosen till, dial or zone prints. Ruling (`left` an array): each asked field right or wrong with its K rule.
@@ -147,7 +151,7 @@ function desk(game) {
 
   // the piece in hand: the ticket, the rounding wheel or the marker
   const mine = held?.tool === PIECE[k];
-  const where = k === 'type' ? b.billingType && t(`bill.till.${b.billingType}`) : k === 'phone' ? b.rounding && t(`bill.slot.${b.rounding}`) : b.mode && t(`bill.zone.${b.mode}`);
+  const where = k === 'type' ? b.billingType && t(`bill.till.${b.billingType}`) : k === 'phone' ? b.rounding && t(`bill.slot.${b.rounding}`) : b.mode && band(b.mode);
   const piece = () => h('button.bl-piece', { type: 'button', 'data-bl': 'piece', 'data-ga-action': mine ? 'cancel' : 'pick:piece', 'aria-pressed': String(mine), 'aria-label': `${t(`bill.piece.${PIECE[k]}`)}. ${where ? t('bill.at', { where }) : t('bill.free')}` },
     h('span.bl-token', { 'aria-hidden': 'true' }), t(`bill.piece.${PIECE[k]}`),
     h('small', null, where ? t('bill.at', { where }) : t('bill.free')));
@@ -171,7 +175,7 @@ function desk(game) {
       slot('before'), h('div.bl-adder', null, t('bill.adder')), slot('after')));
   } else {
     work = h('div.bl-work', null, piece(), h('div.bl-gauge', { role: 'group', 'aria-label': t('bill.gauge', { n: pct(c.successLikelihood) }) },
-      h('div.bl-zones', null, ...ZONES.map((v) => drop(v, `bl-zone.${v}`, `${t(`bill.zone.${v}`)}${b.mode === v ? `. ${t('bill.here')}` : ''}`, icon(ICONS[v]), h('b', null, t(`bill.zone.${v}`)), here(v))),
+      h('div.bl-zones', null, ...ZONES.map((v) => drop(v, `bl-zone.${v}`, `${band(v)}${b.mode === v ? `. ${t('bill.here')}` : ''}`, icon(ICONS[v]), h('b', null, band(v)), here(v))),
         h('span.bl-needle', { 'data-p': String(pct(c.successLikelihood)), 'aria-hidden': 'true' }, h('b', null, `${pct(c.successLikelihood)}%`))),
       h('div.bl-ticks', { 'aria-hidden': 'true' }, h('span', null, '0%'), h('span', null, '30%'), h('span', null, h('i', null, '60%'), h('i', null, '100%')))));
   }

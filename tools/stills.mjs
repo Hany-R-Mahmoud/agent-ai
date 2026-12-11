@@ -73,6 +73,14 @@ for (const [name, ok] of [['edit', (c) => c.change === 'append'], ['trim', (c) =
   bindSeeds[name] = seed;
 }
 
+// review seeds for the billing stills (drawn seed = what the machine draws): one odd counter-case of each of the four kinds
+const billFam = await import(path.join(root, 'game/src/engine/families/billing.js'));
+const billKind = (c) => ('minutes' in c ? 'phone' : 'currentUSD' in c ? 'avoided' : [0.3, 0.6].includes(c.successLikelihood) ? 'boundary' : 'between');
+const billSeeds = {};
+for (let seed = 1; Object.keys(billSeeds).length < 4; seed += 1) {
+  if (drawn(seed) % 2 === 1) billSeeds[billKind(billFam.generate(drawn(seed), 'billing', 'review'))] ??= seed;
+}
+
 const settle = async (page) => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(700); };
 const note = (m) => console.error(`note: ${m}`);
 const lines = [];
@@ -99,6 +107,34 @@ try {
       const go = page.locator('.sheet.opening button.openleaf'); // a room's first visit opens on its art card: continue past it
       if (await go.count()) { await go.click(); await settle(page); }
     };
+
+    // S036, the billing bench: the type case (ticket and three tills), the ticket dropped in the commission till and probed (the till's print and
+    // charge), a wrong commit, then one review draw of each odd-seed counter-case kind with its piece placed and probed. `--only=billing` runs just these.
+    const billingStills = async () => {
+      const tap = (key) => page.locator(`[data-bl="${key}"]`).click({ timeout: 3000 });
+      await open();
+      await jump('S036');
+      await save('bill-bench');
+      await tap('piece');
+      await tap('drop-percentage_based_one_time');
+      await tap('probe');
+      await save('bill-probe');
+      note(`${w}x${h} bill probe: ${await page.locator('.bl-probe').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('bill-ruling');
+      note(`${w}x${h} bill ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      const place = { between: ['piece', 'drop-undefined_needs_rule'], boundary: ['piece', 'drop-undefined_needs_rule'], avoided: ['dial-countedSavingsUSD-10'], phone: ['piece', 'drop-before'] };
+      for (const [name, seed] of Object.entries(billSeeds)) {
+        await open();
+        await page.evaluate((sd) => { window.__GA__.reset(sd); window.__abg.finishAll(); window.__abg.jump('S036'); }, seed);
+        await settle(page);
+        for (const key of [...place[name], 'probe']) await tap(key);
+        await save(`bill-review-${name}`);
+        note(`${w}x${h} bill review ${name}: ${await page.evaluate(() => window.__abg.state().case.id)}; probe: ${await page.locator('.bl-probe').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      }
+    };
+    if (process.argv.includes('--only=billing')) { await billingStills(); await ctx.close(); continue; }
 
     // S021, the cache-share bench: Cache% placed, Hit% half placed, a test stack changed and probed, then a wrong commit and a review draw.
     // `--only=share` runs just these (the other stills need their own screens).
@@ -660,25 +696,8 @@ try {
     }
 
     await delegateStills();
-    await open(); // S036, the billing bench: the type case (ticket and three tills), the ticket dropped in the commission till and probed, a wrong commit, then a review draw (a threshold gauge)
-    await jump('S036');
-    await save('bill-bench');
-    await page.locator('[data-bl="piece"]').click({ timeout: 3000 });
-    await page.locator('[data-bl="drop-percentage_based_one_time"]').click({ timeout: 3000 });
-    await page.locator('[data-bl="probe"]').click({ timeout: 3000 });
-    await save('bill-probe');
-    note(`${w}x${h} bill probe: ${await page.locator('.bl-probe').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
-    await page.locator('button.lever').click({ timeout: 3000 });
-    await settle(page);
-    await save('bill-ruling');
-    note(`${w}x${h} bill ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
-    if (extra) {
-      await page.evaluate(() => { window.__abg.finishAll(); window.__abg.jump('S036'); }); // finished step reopened: a review draw
-      await settle(page);
-      note(`${w}x${h} bill review case: ${await page.evaluate(() => { const s = window.__abg.state(); return `${s.case.id} counter=${s.counter} ${Object.keys(s.case).join(',')}`; })}`);
-      await save('bill-review');
-    }
-
+    await billingStills();
+    await open();
     await jump('S011'); // the lab card stub
     await save('lab');
     note(`${w}x${h} lab card: ${await page.locator('.stepcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
