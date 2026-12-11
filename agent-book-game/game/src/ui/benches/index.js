@@ -18,5 +18,6 @@ import cacheCost from './cache-cost.js';
 import messages from './messages.js';
 import runLoop from './run-loop.js';
 import attention from './attention.js';
+import petShop from './pet-shop.js';
 
-export const plugins = { messages, 'run-loop': runLoop, attention, 'cache-cost': cacheCost };
+export const plugins = { messages, 'run-loop': runLoop, attention, 'cache-cost': cacheCost, 'pet-shop': petShop };

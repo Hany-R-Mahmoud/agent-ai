@@ -637,6 +637,27 @@
         { "text": "If the same prefix is used repeatedly within its time to live, the write fee is paid only once.", "lines": [588, 588] },
         { "text": "Every later request that hits the cache is billed at the read price.", "lines": [588, 588] }
       ]
+    },
+    {
+      "id": "K39",
+      "section": "L1015-1020; reference answer 6",
+      "points": [
+        { "text": "Answering \"What cat is in cage 37?\" requires locating the corresponding record.", "lines": [1018, 1018] },
+        { "text": "Answering \"How many black cats and white cats are there?\" requires aggregating all the records.", "lines": [1018, 1018] },
+        { "text": "If the totals will be used repeatedly later, compute and save them up front instead of counting from scratch.", "lines": [1018, 1018] },
+        { "text": "What goes into a summary should depend on the task.", "lines": [1020, 1020] },
+        { "text": "Only the two totals answer the quantity question; the cage 37 question also needs per-cage records or an index.", "lines": [1020, 1020] }
+      ]
+    },
+    {
+      "id": "K40",
+      "section": "L1018; reference answer 6",
+      "points": [
+        { "text": "Computing and saving the totals up front beats counting from scratch each time they are needed.", "lines": [1018, 1018] },
+        { "text": "A program is well suited to this kind of deterministic aggregation.", "lines": [1018, 1018] },
+        { "text": "The model can then answer business questions based on the statistics.", "lines": [1018, 1018] },
+        { "text": "Totals come from aggregating all the records, so saving them pays off when they are used repeatedly.", "lines": [1018, 1018] }
+      ]
     }
   ]
 }

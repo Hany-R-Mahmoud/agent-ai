@@ -256,6 +256,26 @@ try {
       await save('cost-review');
     }
 
+    await open(); // S065, the pet-shop bench: cage 37 first-pass case, the shelf magnifier on a phone, the runner sent to the wall and probed, a wrong commit, then a review draw
+    await jump('S065');
+    await save('pet-bench');
+    if (await page.locator('[data-ps="shelf-3"]').isVisible()) { await page.locator('[data-ps="shelf-3"]').click({ timeout: 3000 }); await save('pet-shelf'); }
+    await page.locator('[data-ps="runner"]').click({ timeout: 3000 });
+    await page.locator('[data-ps="src-raw_records"]').click({ timeout: 3000 });
+    await page.locator('[data-ps="probe"]').click({ timeout: 3000 });
+    await save('pet-probe');
+    note(`${w}x${h} pet probe: ${await page.locator('.ps-probe').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+    await page.locator('button.lever').click({ timeout: 3000 });
+    await settle(page);
+    await save('pet-ruling');
+    note(`${w}x${h} pet ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+    if (extra) {
+      await page.evaluate(() => { window.__abg.finishAll(); window.__abg.jump('S065'); }); // finished step reopened: a review draw
+      await settle(page);
+      note(`${w}x${h} pet review case: ${await page.evaluate(() => { const s = window.__abg.state(); return `${s.case.id} counter=${s.counter} ${s.case.query?.type ?? 'events'}`; })}`);
+      await save('pet-review');
+    }
+
     await jump('S011'); // the lab card stub
     await save('lab');
     note(`${w}x${h} lab card: ${await page.locator('.stepcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
