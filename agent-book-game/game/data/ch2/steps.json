@@ -81,9 +81,9 @@
   "heading": "Multi-Turn Interaction with Tool Calls: The Core Loop of an Agent",
   "room": "api",
   "firstPass": [
-   "msg-ok-before-second-call",
+   "msg-missing-result",
    "msg-swapped-ids",
-   "msg-missing-result"
+   "msg-ok-before-second-call"
   ]
  },
  {

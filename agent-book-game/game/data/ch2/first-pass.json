@@ -1,8 +1,8 @@
 {
  "S007": [
-  "msg-ok-before-second-call",
+  "msg-missing-result",
   "msg-swapped-ids",
-  "msg-missing-result"
+  "msg-ok-before-second-call"
  ],
  "S009": [
   "loop-vancouver",

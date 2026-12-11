@@ -11,7 +11,7 @@ const seen = new WeakMap(); // game -> { id, block, key }
 const FRAME = { code: 'read.code', table: 'read.table', math: 'read.formula' }; // kinds that scroll sideways inside their own block
 const ZOOM = 'img[role="button"]';
 
-export function readingSheet(game, unit, { room, points, jump = null, notes = {}, onClose }) {
+export function readingSheet(game, unit, { room, points, jump = null, jumpText = null, notes = {}, onClose }) {
   const isFull = game.state.view === 'full' || !points?.length;
   const sheet = h(`article.sheet${isFull ? '.book' : '.kp'}`, { 'aria-label': t('read.leaflet', { step: game.state.step, room }) });
   const head = h('header', null,
@@ -94,6 +94,39 @@ export function readingSheet(game, unit, { room, points, jump = null, notes = {}
     }
     return out;
   };
+  const plain = (markup) => { const d = h('div'); d.innerHTML = markup ?? ''; return d.textContent; };
+  // a key point paraphrases the book, so the sentence it stands for is the one that shares most of its words
+  const stems = (x) => new Set((x.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []).map((w) => w.slice(0, 5)));
+  const MATCH = 0.34;
+  function bestSentence(text, point) {
+    const want = stems(point);
+    let best = [0, 0, 0];
+    for (const m of text.matchAll(/[^.!?]*[.!?]+["'\u201D\u2019)]*\s*|[^.!?]+$/g)) {
+      const have = stems(m[0]);
+      const score = [...want].filter((w) => have.has(w)).length / (want.size || 1);
+      if (score > best[2]) best = [m.index, m.index + m[0].trimEnd().length, score];
+    }
+    return best;
+  }
+  // mark the sentence the tapped key point stands for, on the page that shows it
+  function markSentence() {
+    if (!jumpText) return;
+    let top = null;
+    for (const blk of body.querySelectorAll('.blk')) {
+      const runs = textNodes(blk);
+      const [from, to, score] = bestSentence(runs.map((x) => x.n.data).join(''), jumpText);
+      if (score >= MATCH && (!top || score > top.score)) top = { runs, from, to, score };
+    }
+    if (!top) return;
+    const a = top.runs.find((x) => top.from < x.from + x.n.data.length);
+    const b = top.runs.find((x) => top.to <= x.from + x.n.data.length);
+    if (!a || !b) return;
+    const range = document.createRange();
+    range.setStart(a.n, top.from - a.from);
+    range.setEnd(b.n, top.to - b.from);
+    const mark = h('mark.kpmark');
+    try { range.surroundContents(mark); } catch { mark.replaceChildren(range.extractContents()); range.insertNode(mark); }
+  }
   function split(p, fits) {
     const wrap = h('div');
     wrap.innerHTML = p.html;
@@ -149,9 +182,16 @@ export function readingSheet(game, unit, { room, points, jump = null, notes = {}
       return i >= 0 ? i : pages.findIndex((p) => p.parts.some((x) => x.block === b));
     };
     const jumpBlock = jump == null || jumped ? -1 : unit.blocks.findIndex((b) => b.lines && jump <= b.lines[1]);
+    // a leaflet's key points can all cite one book line, so the sentence the point stands for says which page: the page with the closest sentence
+    let sentencePage = -1;
+    if (jump != null && !jumped && jumpText) {
+      let top = MATCH;
+      pages.forEach((p, i) => { const score = Math.max(0, ...p.parts.filter((x) => x.block >= 0).map((x) => bestSentence(plain(x.html), jumpText)[2])); if (score >= top) { top = score + 1e-9; sentencePage = i; } });
+    }
     jumped = true;
     let at = -1;
-    if (jumpBlock >= 0) at = pageOf(jumpBlock);
+    if (sentencePage >= 0) at = sentencePage;
+    else if (jumpBlock >= 0) at = pageOf(jumpBlock);
     else if (cur >= 0) at = pageOf(cur);
     else if (prev?.key === lastKey) at = s.page;
     else if (prev) at = pageOf(prev.block);
@@ -169,7 +209,7 @@ export function readingSheet(game, unit, { room, points, jump = null, notes = {}
       title(),
       h('span.kplabel', null, t('kp.label')),
       h('p.kphint', null, t('kp.hint')),
-      h('ol.points', null, ...points.map((p) => h('li', null, h('button.pt', { type: 'button', 'data-ga-action': 'full', 'data-line': p.lines[0] }, p.text)))));
+      h('ol.points', null, ...points.map((p) => h('li', null, h('button.pt', { type: 'button', 'data-ga-action': 'full', 'data-line': p.lines[0], 'data-text': p.text }, p.text)))));
     controls.replaceChildren(
       h('button.tab.back', { type: 'button', 'data-ga-action': 'full', 'aria-label': t('kp.full') }, t('kp.book')),
       h('button.tab.next', { type: 'button', 'data-ga-action': 'done' }, t('read.done')));
@@ -183,6 +223,7 @@ export function readingSheet(game, unit, { room, points, jump = null, notes = {}
     const pg = pages[idx];
     body.replaceChildren(...pg.parts.map(nodeOf));
     const nums = numberRefs(body);
+    markSentence();
     notesEl.replaceChildren(...[...nums].map(([id, n]) => noteNode(n, id)));
     notesEl.hidden = !nums.size;
     const last = idx >= pages.length - 1;

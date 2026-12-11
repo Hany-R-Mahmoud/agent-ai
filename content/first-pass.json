@@ -1,5 +1,5 @@
 {
- "S007": ["msg-ok-before-second-call", "msg-swapped-ids", "msg-missing-result"],
+ "S007": ["msg-missing-result", "msg-swapped-ids", "msg-ok-before-second-call"],
  "S009": ["loop-vancouver", "loop-never-final", "loop-final-on-call-nine"],
  "S014": ["att-missing-today", "att-mask-1", "att-sink"],
  "S016": ["think-deepseek-tools-full", "think-deepseek-tools-missing", "think-qwen-tool-as-user"],
