@@ -3442,6 +3442,98 @@
      ]
     }
    ]
+  },
+  "K41": {
+   "points": [
+    {
+     "text": "Adaptive windowing keeps raw material early on, then consolidates it in one batch once the input reaches a threshold.",
+     "lines": [
+      1058,
+      1058
+     ]
+    },
+    {
+     "text": "Compression triggers when the input exceeds 80% of the budget; with 128,000 tokens, the threshold is 102,400.",
+     "lines": [
+      1058,
+      1058
+     ]
+    },
+    {
+     "text": "Tool results not yet compressed are summarized together.",
+     "lines": [
+      1058,
+      1058
+     ]
+    },
+    {
+     "text": "Processed results are tagged [COMPRESSED] so they are not summarized again.",
+     "lines": [
+      1058,
+      1058
+     ]
+    },
+    {
+     "text": "The recorded run triggered on cumulative input; the program was later changed to check the latest request's input size.",
+     "lines": [
+      1058,
+      1058
+     ]
+    },
+    {
+     "text": "A July 22 code revision changed cumulative input to the input of the most recent request.",
+     "lines": [
+      1068,
+      1068
+     ]
+    }
+   ]
+  },
+  "K42": {
+   "points": [
+    {
+     "text": "Three quantities differ: one request's input, cumulative tokens across rounds, and the character compression ratio.",
+     "lines": [
+      1064,
+      1064
+     ]
+    },
+    {
+     "text": "The input of a single request determines whether the window budget is reached.",
+     "lines": [
+      1064,
+      1064
+     ]
+    },
+    {
+     "text": "Cumulative tokens reflect usage across multiple rounds of calls.",
+     "lines": [
+      1064,
+      1064
+     ]
+    },
+    {
+     "text": "The character ratio is the processed length over the original length of the material counted.",
+     "lines": [
+      1064,
+      1064
+     ]
+    },
+    {
+     "text": "Cumulative usage counts the main Agent's request input and output each round, not the separate summary requests.",
+     "lines": [
+      1064,
+      1064
+     ]
+    },
+    {
+     "text": "Individual summarization's processed character count is only 10.9% of the original, yet its cumulative token usage is highest of six.",
+     "lines": [
+      1040,
+      1040
+     ]
+    }
+   ]
   }
  }
 }

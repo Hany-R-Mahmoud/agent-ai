@@ -1,0 +1,80 @@
+/* Compression bench, part a (S068): the window gauge, the press handle, request tiles, jars, the ratio dial. Tokens only; classes start with cp-. Loaded after book.css. */
+.capsule.cp { display: flex; flex-direction: column; gap: 12px; padding: 12px 14px; overflow: auto; overscroll-behavior: contain; }
+.cp-row { display: flex; align-items: stretch; gap: 14px; min-width: 0; }
+.cp-row > .cp-gauge, .cp-row > .cp-dial, .cp-row > .cp-last { flex: 1; min-width: 0; }
+.cp-usage, .cp-jars, .cp-ratio { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cp-cap { font: 800 var(--fs-base)/1.1 var(--font-head); color: var(--fg); margin: 0 0 4px; }
+.cp-dlabel { display: block; font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
+
+/* the gauge: a track, the fill = the request's input, the painted line = the threshold */
+.cp-gauge { display: flex; flex-direction: column; gap: 4px; padding-top: 24px; }
+.cp-track { position: relative; height: 36px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); }
+.cp-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--violet-tint); border-right: var(--bw) solid var(--violet-deep); border-radius: 6px 0 0 6px; max-width: 100%; }
+.cp-line { position: absolute; top: -8px; bottom: -8px; width: 0; border-left: 4px dashed var(--pink); transform: translateX(-2px); }
+.cp-linelabel { position: absolute; top: -26px; padding-right: 6px; white-space: nowrap; font-size: var(--fs-xs); font-weight: 800; color: var(--fg); }
+.cp-scale { display: flex; justify-content: space-between; font-size: var(--fs-xs); font-weight: 700; color: var(--fg-soft); }
+.cp-read { font: 800 var(--fs-base)/1.2 var(--font-mono); color: var(--fg); }
+
+/* the press handle: two stops, the knob sits on the placed one */
+.cp-handle { flex: none; display: flex; flex-direction: column; gap: 4px; align-items: center; background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 10px 6px; }
+.cp-stops { display: flex; gap: 6px; }
+.cp-stop { width: var(--tap); height: var(--tap); display: grid; place-items: center; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-full); box-shadow: var(--shadow-sm); }
+.cp-stop svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cp-stop[aria-pressed="true"] { background: var(--violet-deep); color: var(--on-accent); }
+.cp-stop:hover { background: var(--amber-tint); }
+.cp-stop[aria-pressed="true"]:hover { background: var(--violet-deep); }
+.cp-state { min-width: 64px; text-align: center; font: 800 var(--fs-sm)/1.2 var(--font-head); color: var(--fg); }
+
+/* dials: a brass readout; the ratio dial adds its steps */
+.cp-dial { display: flex; flex-direction: column; gap: 4px; background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 10px 8px; }
+.cp-big { display: grid; place-items: center; min-height: var(--tap); background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 800 var(--fs-lg)/1 var(--font-mono); color: var(--fg); }
+.cp-sub { font-size: var(--fs-xs); font-weight: 700; color: var(--fg); }
+.cp-steps { display: flex; flex-wrap: wrap; gap: 4px; }
+.cp-step { width: var(--tap); height: var(--tap); flex: none; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-sm)/1 var(--font-head); }
+.cp-step:hover { background: var(--amber-tint); }
+.cp-fact { margin: 0; font: 700 var(--fs-base)/1.3 var(--font-body); color: var(--fg); }
+.cp-last { display: flex; flex-direction: column; gap: 2px; }
+.cp-last .cp-gauge { padding-top: 22px; }
+
+/* request tiles and jars: tap to put in, tap again to take out */
+.cp-block { min-width: 0; }
+.cp-tiles, .cp-shelf { list-style: none; margin: 0; padding: 6px 8px 8px; display: flex; flex-wrap: wrap; gap: 8px; border: var(--bw) solid var(--fg); border-radius: var(--r-md); background: var(--violet-tint); }
+.cp-pressbox .cp-shelf, .cp-pressbox .cp-empty { background: var(--pink-tint); border-style: dashed; }
+.cp-empty { margin: 0; padding: 14px 12px; min-height: 64px; border: var(--bw) dashed var(--fg); border-radius: var(--r-md); font-size: var(--fs-sm); font-weight: 700; color: var(--fg); }
+.cp-tile, .cp-jar { min-width: 88px; min-height: var(--tap); display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 4px 10px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: inherit; text-align: left; }
+.cp-tile[aria-pressed="true"] { background: var(--amber); }
+.cp-tile:hover, .cp-jar:hover { background: var(--amber-tint); }
+.cp-tn, .cp-jid { font: 800 var(--fs-sm)/1.2 var(--font-head); }
+.cp-tv { font: 700 var(--fs-sm)/1.2 var(--font-mono); }
+.cp-jtag { font-size: var(--fs-xs); font-weight: 700; line-height: 1.2; color: var(--fg); }
+
+.cp-hint { margin: 0; font: 600 var(--fs-sm)/1.3 var(--font-body); color: var(--fg); }
+.cp-usage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 14px; }
+.cp-usage > .cp-block { grid-column: 1 / -1; }
+.cp-foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+.cp-foot .cp-note { flex: 1 1 240px; }
+.cp-go { min-height: var(--tap); min-width: 88px; padding: 0 14px; background: var(--violet-deep); color: var(--on-accent); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 700 var(--fs-sm)/1 var(--font-body); }
+.cp-go:disabled { background: var(--muted); color: var(--fg-soft); border-style: dashed; box-shadow: none; cursor: default; }
+.cp-note { background: var(--white); border: var(--bw) solid var(--fg); border-left: 8px solid var(--amber); border-radius: var(--r-sm); padding: 4px 10px; font-size: var(--fs-sm); line-height: 1.3; }
+.cp-note p { margin: 2px 0; }
+.cp-notehead { display: block; font-size: var(--fs-xs); letter-spacing: .04em; text-transform: uppercase; }
+.cp-later { margin: 0; font: 700 var(--fs-base)/1.3 var(--font-body); }
+.cp-stop:focus-visible, .cp-step:focus-visible, .cp-tile:focus-visible, .cp-jar:focus-visible, .cp-go:focus-visible { outline: 3px solid var(--violet-deep); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cp-stop, .cp-step, .cp-tile, .cp-jar, .cp-go { transition: transform var(--dur) var(--ease-bounce), box-shadow var(--dur) var(--ease-bounce), background-color var(--dur) ease; }
+  .cp-stop:hover, .cp-step:hover, .cp-tile:hover, .cp-jar:hover, .cp-go:enabled:hover { transform: translate(-1px, -1px); }
+  .cp-stop:active, .cp-step:active, .cp-tile:active, .cp-jar:active, .cp-go:active { transform: translate(2px, 2px); box-shadow: none; }
+}
+
+/* phone 390 x 844: one column, the capsule scrolls; the first screen shows the gauge (or tiles) and the handle */
+@media (max-width: 600px) {
+  .capsule.cp { gap: 8px; padding: 8px; }
+  .cp-hint { font-size: var(--fs-xs); }
+  .cp-usage { grid-template-columns: minmax(0, 1fr); }
+  .cp-row { gap: 8px; }
+  .cp-handle { padding: 3px 6px 4px; }
+  .cp-state { min-width: 56px; }
+  .cp-tile, .cp-jar { min-width: 76px; }
+  .cp-big { font-size: var(--fs-md); }
+}

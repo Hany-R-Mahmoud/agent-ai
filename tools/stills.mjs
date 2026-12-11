@@ -337,6 +337,55 @@ try {
       note(`${w}x${h} skill-draft review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return JSON.stringify({ id: c.id, present: c.present }); })}`);
     };
     if (process.argv.includes('--only=skills')) { await skillsStills(); await skillDraftStills(); await ctx.close(); continue; }
+    if (process.argv.includes('--only=skills')) { await skillsStills(); await ctx.close(); continue; }
+
+    // S068, the compression press bench (part a): the gauge case with a probe, a wrong commit, the tagged jars and their probe, one review counter-case,
+    // then review draws by state seed until a usage and a ratio case have each been drawn. `--only=compress` runs just these.
+    const compressStills = async () => {
+      const tap = (key) => page.locator(`[data-cp="${key}"]`).first().click({ timeout: 3000 });
+      const kindNow = () => page.evaluate(async () => { const m = await import('/game/src/engine/families/compression.js'); return m.kind(window.__abg.state().case); });
+      const review = async (seed) => {
+        await open();
+        await page.evaluate((sd) => window.__GA__.reset(sd), seed); // the state seed picks the review draws
+        await page.evaluate(() => window.__abg.finishAll());
+        await jump('S068');
+      };
+      await open();
+      await jump('S068');
+      await save('cp-bench');
+      await tap('press-hold');
+      await tap('probe');
+      await save('cp-probe');
+      await tap('press-pull');
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('cp-ruling');
+      note(`${w}x${h} compression ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      await open();
+      await jump('S068');
+      for (let i = 0; i < 2; i++) { await tap('press-hold'); await page.locator('button.lever').click({ timeout: 3000 }); await settle(page); await page.locator('[data-ga-action="continue"]').click({ timeout: 3000 }); await settle(page); }
+      await tap('jar-r1');
+      await tap('jar-r2');
+      await save('cp-tagged');
+      await tap('probe');
+      await save('cp-tagged-probe');
+      note(`${w}x${h} compression tagged probe note: ${await page.locator('.cp-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await review(1);
+      await save('cp-review');
+      note(`${w}x${h} compression review seed 1: ${await kindNow()} ${await page.evaluate(() => window.__abg.state().case.id)}`);
+      const seen = new Set();
+      for (let seed = 2; seed < 30 && seen.size < 2; seed++) {
+        await review(seed);
+        const k = await kindNow();
+        if (!['usage', 'ratio'].includes(k) || seen.has(k)) continue;
+        seen.add(k);
+        if (k === 'usage') { await tap('tile-0'); await tap('total-hold'); await tap('latest-pull'); } else { await tap('dial-1'); await tap('dial-1'); await tap('dial-0.1'); }
+        await tap('probe');
+        await save(`cp-${k}`);
+        note(`${w}x${h} compression ${k} review draw: seed ${seed}, ${await page.evaluate(() => window.__abg.state().case.id)}`);
+      }
+    };
+    if (process.argv.includes('--only=compress')) { await compressStills(); await ctx.close(); continue; }
     // S016, the reasoning bench (passback): the first-pass case, the capsule in hand, a flipped copy and its probe, a wrong commit's ruling, then three review draws
     // (the odd counter-case, a reordered GLM capsule, an unsigned Claude capsule). `--only=reasoning` runs just these.
     // Workaround: the engine's generate() throws on the machine's 'review'/'retry' tags (see docs/worker-notes/bench-reasoning.md), so the served file gets one line patched here.
