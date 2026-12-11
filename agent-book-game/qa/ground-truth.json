@@ -1,0 +1,3565 @@
+{
+  "version": 1,
+  "buildDigest": "sha256:a9b78ba44368a972f27f5d31394db00daf77db697c2cd89455e8da4d90891af7",
+  "domainReviewer": "domain-review worker (agent, P4), on branch w/domain-review; owner review pending",
+  "reviewedOn": "2026-12-11",
+  "method": "Per deciding rule (kind skill, 37): a normal case, a boundary case and the tempting mistake, taken from data/cases and the oracle answers in data/expected; the engine solve() is compared with the oracle; the learner answer is compared with the key (ruled wrong when different). cache-cost mistakes and the settlement probes run the engine check/consequence/refusal directly.",
+  "note": "Learning-claim fields (player, run1, run5, ablation, transfer) are the owner evidence and are not filled here.",
+  "rulesChecked": 37,
+  "cases": [
+    {
+      "rule": "K4",
+      "role": "normal",
+      "family": "messages",
+      "caseId": "msg-results-out-of-order-ok",
+      "oracle": {
+        "ready": true,
+        "defects": []
+      },
+      "engine": {
+        "ready": true,
+        "defects": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L52, L191, L233",
+        "source": "ai-agent-book-ch2",
+        "says": "Each tool message carries the id of the call it answers. Results are matched to requests by that id, not by arrival order, so results may come back in any order."
+      }
+    },
+    {
+      "rule": "K4",
+      "role": "boundary",
+      "family": "messages",
+      "caseId": "msg-ok-before-second-call",
+      "oracle": {
+        "ready": true,
+        "defects": []
+      },
+      "engine": {
+        "ready": true,
+        "defects": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L52, L191, L233",
+        "source": "ai-agent-book-ch2",
+        "says": "Each tool message carries the id of the call it answers. Results are matched to requests by that id, not by arrival order, so results may come back in any order."
+      }
+    },
+    {
+      "rule": "K4",
+      "role": "mistake",
+      "family": "messages",
+      "caseId": "msg-unknown-id",
+      "oracle": {
+        "ready": false,
+        "defects": [
+          {
+            "index": 4,
+            "defect": "unknown_call_id"
+          },
+          {
+            "index": 5,
+            "defect": "missing_result"
+          }
+        ]
+      },
+      "engine": {
+        "ready": false,
+        "defects": [
+          {
+            "index": 4,
+            "defect": "unknown_call_id"
+          },
+          {
+            "index": 5,
+            "defect": "missing_result"
+          }
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "sends the capsule as ready: the ribbon on no open call is not noticed",
+      "learnerAnswer": {
+        "ready": true,
+        "defects": []
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L52, L191, L233",
+        "source": "ai-agent-book-ch2",
+        "says": "Each tool message carries the id of the call it answers. Results are matched to requests by that id, not by arrival order, so results may come back in any order."
+      }
+    },
+    {
+      "rule": "K5",
+      "role": "normal",
+      "family": "messages",
+      "caseId": "msg-ok-before-second-call",
+      "oracle": {
+        "ready": true,
+        "defects": []
+      },
+      "engine": {
+        "ready": true,
+        "defects": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L195, L357-367, L372",
+        "source": "ai-agent-book-ch2",
+        "says": "Every call in the latest assistant message gets its tool result before the next model call; a tool message whose id matches no open call is a defect."
+      }
+    },
+    {
+      "rule": "K5",
+      "role": "boundary",
+      "family": "messages",
+      "caseId": "msg-ok-finished",
+      "oracle": {
+        "ready": true,
+        "defects": []
+      },
+      "engine": {
+        "ready": true,
+        "defects": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L195, L357-367, L372",
+        "source": "ai-agent-book-ch2",
+        "says": "Every call in the latest assistant message gets its tool result before the next model call; a tool message whose id matches no open call is a defect."
+      }
+    },
+    {
+      "rule": "K5",
+      "role": "mistake",
+      "family": "messages",
+      "caseId": "msg-missing-result",
+      "oracle": {
+        "ready": false,
+        "defects": [
+          {
+            "index": 4,
+            "defect": "missing_result"
+          }
+        ]
+      },
+      "engine": {
+        "ready": false,
+        "defects": [
+          {
+            "index": 4,
+            "defect": "missing_result"
+          }
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "sends with a hook left bare, trusting the model to wait",
+      "learnerAnswer": {
+        "ready": true,
+        "defects": []
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L195, L357-367, L372",
+        "source": "ai-agent-book-ch2",
+        "says": "Every call in the latest assistant message gets its tool result before the next model call; a tool message whose id matches no open call is a defect."
+      }
+    },
+    {
+      "rule": "K6",
+      "role": "normal",
+      "family": "messages",
+      "caseId": "msg-bad-json-with-error",
+      "oracle": {
+        "ready": true,
+        "defects": []
+      },
+      "engine": {
+        "ready": true,
+        "defects": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L191, L358-361",
+        "source": "ai-agent-book-ch2",
+        "says": "Call arguments arrive as a JSON-encoded string. The executor parses and validates them first; arguments that are not valid JSON produce an error result instead of running the tool."
+      }
+    },
+    {
+      "rule": "K6",
+      "role": "boundary",
+      "family": "messages",
+      "caseId": "msg-ok-finished",
+      "oracle": {
+        "ready": true,
+        "defects": []
+      },
+      "engine": {
+        "ready": true,
+        "defects": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L191, L358-361",
+        "source": "ai-agent-book-ch2",
+        "says": "Call arguments arrive as a JSON-encoded string. The executor parses and validates them first; arguments that are not valid JSON produce an error result instead of running the tool."
+      }
+    },
+    {
+      "rule": "K6",
+      "role": "mistake",
+      "family": "messages",
+      "caseId": "msg-bad-json-no-error",
+      "oracle": {
+        "ready": false,
+        "defects": [
+          {
+            "index": 3,
+            "defect": "bad_arguments_not_reported"
+          }
+        ]
+      },
+      "engine": {
+        "ready": false,
+        "defects": [
+          {
+            "index": 3,
+            "defect": "bad_arguments_not_reported"
+          }
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "treats the arguments as an object and sends with no error result",
+      "learnerAnswer": {
+        "ready": true,
+        "defects": []
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L191, L358-361",
+        "source": "ai-agent-book-ch2",
+        "says": "Call arguments arrive as a JSON-encoded string. The executor parses and validates them first; arguments that are not valid JSON produce an error result instead of running the tool."
+      }
+    },
+    {
+      "rule": "K7",
+      "role": "normal",
+      "family": "messages",
+      "caseId": "msg-ok-before-second-call",
+      "oracle": {
+        "ready": true,
+        "defects": []
+      },
+      "engine": {
+        "ready": true,
+        "defects": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L267",
+        "source": "ai-agent-book-ch2",
+        "says": "Swapping call ids makes the model read the wrong result: the 'get time' query would appear to return 13.2 degrees Celsius."
+      }
+    },
+    {
+      "rule": "K7",
+      "role": "boundary",
+      "family": "messages",
+      "caseId": "msg-results-out-of-order-ok",
+      "oracle": {
+        "ready": true,
+        "defects": []
+      },
+      "engine": {
+        "ready": true,
+        "defects": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L267",
+        "source": "ai-agent-book-ch2",
+        "says": "Swapping call ids makes the model read the wrong result: the 'get time' query would appear to return 13.2 degrees Celsius."
+      }
+    },
+    {
+      "rule": "K7",
+      "role": "mistake",
+      "family": "messages",
+      "caseId": "msg-swapped-ids",
+      "oracle": {
+        "ready": false,
+        "defects": [
+          {
+            "index": 3,
+            "defect": "id_swap"
+          },
+          {
+            "index": 4,
+            "defect": "id_swap"
+          }
+        ]
+      },
+      "engine": {
+        "ready": false,
+        "defects": [
+          {
+            "index": 3,
+            "defect": "id_swap"
+          },
+          {
+            "index": 4,
+            "defect": "id_swap"
+          }
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "treats ids as bookkeeping and sends the crossed capsule",
+      "learnerAnswer": {
+        "ready": true,
+        "defects": []
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L267",
+        "source": "ai-agent-book-ch2",
+        "says": "Swapping call ids makes the model read the wrong result: the 'get time' query would appear to return 13.2 degrees Celsius."
+      }
+    },
+    {
+      "rule": "K8",
+      "role": "normal",
+      "family": "run-loop",
+      "caseId": "loop-vancouver",
+      "oracle": {
+        "modelCalls": 2,
+        "toolMessages": 2,
+        "totalMessages": 6,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "assistant"
+        ],
+        "outcome": "answered"
+      },
+      "engine": {
+        "modelCalls": 2,
+        "toolMessages": 2,
+        "totalMessages": 6,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool",
+          "assistant"
+        ],
+        "outcome": "answered"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L249, L339-369",
+        "source": "ai-agent-book-ch2",
+        "says": "The run loop calls the model at most eight times. Each round appends the assistant reply; a reply without tool calls ends the loop; otherwise each call runs, its result is appended, and the model is called again. Hitting the limit reports the task unfinished."
+      }
+    },
+    {
+      "rule": "K8",
+      "role": "boundary",
+      "family": "run-loop",
+      "caseId": "loop-final-on-call-eight",
+      "oracle": {
+        "modelCalls": 8,
+        "toolMessages": 7,
+        "totalMessages": 17,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant"
+        ],
+        "outcome": "answered"
+      },
+      "engine": {
+        "modelCalls": 8,
+        "toolMessages": 7,
+        "totalMessages": 17,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant"
+        ],
+        "outcome": "answered"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L249, L339-369",
+        "source": "ai-agent-book-ch2",
+        "says": "The run loop calls the model at most eight times. Each round appends the assistant reply; a reply without tool calls ends the loop; otherwise each call runs, its result is appended, and the model is called again. Hitting the limit reports the task unfinished."
+      }
+    },
+    {
+      "rule": "K8",
+      "role": "mistake",
+      "family": "run-loop",
+      "caseId": "loop-final-on-call-nine",
+      "oracle": {
+        "modelCalls": 8,
+        "toolMessages": 8,
+        "totalMessages": 18,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "outcome": "round_limit"
+      },
+      "engine": {
+        "modelCalls": 8,
+        "toolMessages": 8,
+        "totalMessages": 18,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "outcome": "round_limit"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "reads the final reply on call nine as an answer: the loop runs until the model is done",
+      "learnerAnswer": {
+        "modelCalls": 8,
+        "toolMessages": 8,
+        "totalMessages": 18,
+        "roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool",
+          "assistant",
+          "tool"
+        ],
+        "outcome": "answered"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L249, L339-369",
+        "source": "ai-agent-book-ch2",
+        "says": "The run loop calls the model at most eight times. Each round appends the assistant reply; a reply without tool calls ends the loop; otherwise each call runs, its result is appended, and the model is called again. Hitting the limit reports the task unfinished."
+      }
+    },
+    {
+      "rule": "K12",
+      "role": "normal",
+      "family": "prefix-cache",
+      "caseId": "cache-balance-in-first-message",
+      "oracle": {
+        "firstChangeAtToken": 3500,
+        "reusedTokens": 3500,
+        "recomputedTokens": 3170,
+        "newRequestTokens": 6670
+      },
+      "engine": {
+        "firstChangeAtToken": 3500,
+        "reusedTokens": 3500,
+        "recomputedTokens": 3170,
+        "newRequestTokens": 6670
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L466, L560-562",
+        "source": "ai-agent-book-ch2",
+        "says": "When the token at position k changes, states from k onward must be recomputed and positions before k can be reused. Adding tokens at the end does not change earlier states."
+      }
+    },
+    {
+      "rule": "K12",
+      "role": "boundary",
+      "family": "prefix-cache",
+      "caseId": "cache-time-appended",
+      "oracle": {
+        "firstChangeAtToken": 6500,
+        "reusedTokens": 6500,
+        "recomputedTokens": 60,
+        "newRequestTokens": 6560
+      },
+      "engine": {
+        "firstChangeAtToken": 6500,
+        "reusedTokens": 6500,
+        "recomputedTokens": 60,
+        "newRequestTokens": 6560
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L466, L560-562",
+        "source": "ai-agent-book-ch2",
+        "says": "When the token at position k changes, states from k onward must be recomputed and positions before k can be reused. Adding tokens at the end does not change earlier states."
+      }
+    },
+    {
+      "rule": "K12",
+      "role": "mistake",
+      "family": "prefix-cache",
+      "caseId": "cache-time-in-system",
+      "oracle": {
+        "firstChangeAtToken": 0,
+        "reusedTokens": 0,
+        "recomputedTokens": 6560,
+        "newRequestTokens": 6560
+      },
+      "engine": {
+        "firstChangeAtToken": 0,
+        "reusedTokens": 0,
+        "recomputedTokens": 6560,
+        "newRequestTokens": 6560
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "counts only the changed field (10 tokens) as recomputed",
+      "learnerAnswer": {
+        "firstChangeAtToken": 0,
+        "reusedTokens": 6550,
+        "recomputedTokens": 10,
+        "newRequestTokens": 6560
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L466, L560-562",
+        "source": "ai-agent-book-ch2",
+        "says": "When the token at position k changes, states from k onward must be recomputed and positions before k can be reused. Adding tokens at the end does not change earlier states."
+      }
+    },
+    {
+      "rule": "K13",
+      "role": "normal",
+      "family": "prefix-cache",
+      "caseId": "cache-time-appended",
+      "oracle": {
+        "firstChangeAtToken": 6500,
+        "reusedTokens": 6500,
+        "recomputedTokens": 60,
+        "newRequestTokens": 6560
+      },
+      "engine": {
+        "firstChangeAtToken": 6500,
+        "reusedTokens": 6500,
+        "recomputedTokens": 60,
+        "newRequestTokens": 6560
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L456-458, L568",
+        "source": "ai-agent-book-ch2",
+        "says": "A time stamp rewritten at the start of the system prompt forces recomputation from the stamp onward every round. Send the time as an appended message or fetch it with a time tool."
+      }
+    },
+    {
+      "rule": "K13",
+      "role": "boundary",
+      "family": "prefix-cache",
+      "caseId": "cache-time-in-system",
+      "oracle": {
+        "firstChangeAtToken": 0,
+        "reusedTokens": 0,
+        "recomputedTokens": 6560,
+        "newRequestTokens": 6560
+      },
+      "engine": {
+        "firstChangeAtToken": 0,
+        "reusedTokens": 0,
+        "recomputedTokens": 6560,
+        "newRequestTokens": 6560
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L456-458, L568",
+        "source": "ai-agent-book-ch2",
+        "says": "A time stamp rewritten at the start of the system prompt forces recomputation from the stamp onward every round. Send the time as an appended message or fetch it with a time tool."
+      }
+    },
+    {
+      "rule": "K13",
+      "role": "mistake",
+      "family": "prefix-cache",
+      "caseId": "cache-time-in-system",
+      "oracle": {
+        "firstChangeAtToken": 0,
+        "reusedTokens": 0,
+        "recomputedTokens": 6560,
+        "newRequestTokens": 6560
+      },
+      "engine": {
+        "firstChangeAtToken": 0,
+        "reusedTokens": 0,
+        "recomputedTokens": 6560,
+        "newRequestTokens": 6560
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "a tiny time stamp is too small to matter: scissors after the stamp",
+      "learnerAnswer": {
+        "firstChangeAtToken": 0,
+        "reusedTokens": 6550,
+        "recomputedTokens": 10,
+        "newRequestTokens": 6560
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L456-458, L568",
+        "source": "ai-agent-book-ch2",
+        "says": "A time stamp rewritten at the start of the system prompt forces recomputation from the stamp onward every round. Send the time as an appended message or fetch it with a time tool."
+      }
+    },
+    {
+      "rule": "K14",
+      "role": "normal",
+      "family": "prefix-cache",
+      "caseId": "cache-tools-reordered",
+      "oracle": {
+        "firstChangeAtToken": 2000,
+        "reusedTokens": 2000,
+        "recomputedTokens": 4550,
+        "newRequestTokens": 6550
+      },
+      "engine": {
+        "firstChangeAtToken": 2000,
+        "reusedTokens": 2000,
+        "recomputedTokens": 4550,
+        "newRequestTokens": 6550
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L463, L570-572",
+        "source": "ai-agent-book-ch2",
+        "says": "Reordering the tool list changes the serialized tokens even when the tools are the same; keep a fixed order. State edited inside an early message breaks the prefix; append the latest state at the end and say when it takes effect."
+      }
+    },
+    {
+      "rule": "K14",
+      "role": "boundary",
+      "family": "prefix-cache",
+      "caseId": "cache-tool-appended-in-session",
+      "oracle": {
+        "firstChangeAtToken": 6500,
+        "reusedTokens": 6500,
+        "recomputedTokens": 450,
+        "newRequestTokens": 6950
+      },
+      "engine": {
+        "firstChangeAtToken": 6500,
+        "reusedTokens": 6500,
+        "recomputedTokens": 450,
+        "newRequestTokens": 6950
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L463, L570-572",
+        "source": "ai-agent-book-ch2",
+        "says": "Reordering the tool list changes the serialized tokens even when the tools are the same; keep a fixed order. State edited inside an early message breaks the prefix; append the latest state at the end and say when it takes effect."
+      }
+    },
+    {
+      "rule": "K14",
+      "role": "mistake",
+      "family": "prefix-cache",
+      "caseId": "cache-tools-reordered",
+      "oracle": {
+        "firstChangeAtToken": 2000,
+        "reusedTokens": 2000,
+        "recomputedTokens": 4550,
+        "newRequestTokens": 6550
+      },
+      "engine": {
+        "firstChangeAtToken": 2000,
+        "reusedTokens": 2000,
+        "recomputedTokens": 4550,
+        "newRequestTokens": 6550
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "reads the reordered tools as the same prefix (all old tokens reused)",
+      "learnerAnswer": {
+        "firstChangeAtToken": 2000,
+        "reusedTokens": 6500,
+        "recomputedTokens": 50,
+        "newRequestTokens": 6550
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L463, L570-572",
+        "source": "ai-agent-book-ch2",
+        "says": "Reordering the tool list changes the serialized tokens even when the tools are the same; keep a fixed order. State edited inside an early message breaks the prefix; append the latest state at the end and say when it takes effect."
+      }
+    },
+    {
+      "rule": "K15",
+      "role": "normal",
+      "family": "prefix-cache",
+      "caseId": "cache-sliding-window",
+      "oracle": {
+        "firstChangeAtToken": 3500,
+        "reusedTokens": 3500,
+        "recomputedTokens": 1150,
+        "newRequestTokens": 4650
+      },
+      "engine": {
+        "firstChangeAtToken": 3500,
+        "reusedTokens": 3500,
+        "recomputedTokens": 1150,
+        "newRequestTokens": 4650
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L574, L1036",
+        "source": "ai-agent-book-ch2",
+        "says": "A sliding window shortens the shared prefix and drops facts the task may still need; when keeping recent rounds, keep each tool call with its result."
+      }
+    },
+    {
+      "rule": "K15",
+      "role": "boundary",
+      "family": "prefix-cache",
+      "caseId": "cache-time-appended",
+      "oracle": {
+        "firstChangeAtToken": 6500,
+        "reusedTokens": 6500,
+        "recomputedTokens": 60,
+        "newRequestTokens": 6560
+      },
+      "engine": {
+        "firstChangeAtToken": 6500,
+        "reusedTokens": 6500,
+        "recomputedTokens": 60,
+        "newRequestTokens": 6560
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L574, L1036",
+        "source": "ai-agent-book-ch2",
+        "says": "A sliding window shortens the shared prefix and drops facts the task may still need; when keeping recent rounds, keep each tool call with its result."
+      }
+    },
+    {
+      "rule": "K15",
+      "role": "mistake",
+      "family": "prefix-cache",
+      "caseId": "cache-sliding-window",
+      "oracle": {
+        "firstChangeAtToken": 3500,
+        "reusedTokens": 3500,
+        "recomputedTokens": 1150,
+        "newRequestTokens": 4650
+      },
+      "engine": {
+        "firstChangeAtToken": 3500,
+        "reusedTokens": 3500,
+        "recomputedTokens": 1150,
+        "newRequestTokens": 4650
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "reads the sliding-window run as a high-share best run",
+      "learnerAnswer": {
+        "firstChangeAtToken": 3500,
+        "reusedTokens": 4590,
+        "recomputedTokens": 60,
+        "newRequestTokens": 4650
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L574, L1036",
+        "source": "ai-agent-book-ch2",
+        "says": "A sliding window shortens the shared prefix and drops facts the task may still need; when keeping recent rounds, keep each tool call with its result."
+      }
+    },
+    {
+      "rule": "K17",
+      "role": "normal",
+      "family": "cache-share",
+      "caseId": "share-kimi-baseline",
+      "oracle": {
+        "cachePercent": 10.1,
+        "hitPercent": 100,
+        "requestsWithoutVerdict": 1
+      },
+      "engine": {
+        "cachePercent": 10.1,
+        "hitPercent": 100,
+        "requestsWithoutVerdict": 1
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L572, L574",
+        "source": "ai-agent-book-ch2",
+        "says": "Cache% is cached input tokens divided by input tokens. Hit% counts only requests with a recorded hit verdict, so both Kimi groups show Hit% 100% while reusing 10.1% and 3.4% of input."
+      }
+    },
+    {
+      "rule": "K17",
+      "role": "boundary",
+      "family": "cache-share",
+      "caseId": "share-sliding-window",
+      "oracle": {
+        "cachePercent": 67.9
+      },
+      "engine": {
+        "cachePercent": 67.9
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L572, L574",
+        "source": "ai-agent-book-ch2",
+        "says": "Cache% is cached input tokens divided by input tokens. Hit% counts only requests with a recorded hit verdict, so both Kimi groups show Hit% 100% while reusing 10.1% and 3.4% of input."
+      }
+    },
+    {
+      "rule": "K17",
+      "role": "mistake",
+      "family": "cache-share",
+      "caseId": "share-kimi-reordered",
+      "oracle": {
+        "cachePercent": 3.4,
+        "hitPercent": 100,
+        "requestsWithoutVerdict": 2
+      },
+      "engine": {
+        "cachePercent": 3.4,
+        "hitPercent": 100,
+        "requestsWithoutVerdict": 2
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "sets Cache% to 100 because Hit% reads 100",
+      "learnerAnswer": {
+        "cachePercent": 100,
+        "hitPercent": 100,
+        "requestsWithoutVerdict": 2
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L572, L574",
+        "source": "ai-agent-book-ch2",
+        "says": "Cache% is cached input tokens divided by input tokens. Hit% counts only requests with a recorded hit verdict, so both Kimi groups show Hit% 100% while reusing 10.1% and 3.4% of input."
+      }
+    },
+    {
+      "rule": "K19",
+      "role": "normal",
+      "family": "cache-cost",
+      "caseId": "cost-five-in-ttl",
+      "oracle": {
+        "perRequest": [
+          {
+            "minute": 0,
+            "prefix": "write",
+            "cost": 12700
+          },
+          {
+            "minute": 1,
+            "prefix": "read",
+            "cost": 1200
+          },
+          {
+            "minute": 2,
+            "prefix": "read",
+            "cost": 1300
+          },
+          {
+            "minute": 3,
+            "prefix": "read",
+            "cost": 1100
+          },
+          {
+            "minute": 4,
+            "prefix": "read",
+            "cost": 1200
+          }
+        ],
+        "total": 17500,
+        "noCacheTotal": 51000,
+        "saved": 33500
+      },
+      "engine": {
+        "perRequest": [
+          {
+            "minute": 0,
+            "prefix": "write",
+            "cost": 12700
+          },
+          {
+            "minute": 1,
+            "prefix": "read",
+            "cost": 1200
+          },
+          {
+            "minute": 2,
+            "prefix": "read",
+            "cost": 1300
+          },
+          {
+            "minute": 3,
+            "prefix": "read",
+            "cost": 1100
+          },
+          {
+            "minute": 4,
+            "prefix": "read",
+            "cost": 1200
+          }
+        ],
+        "total": 17500,
+        "noCacheTotal": 51000,
+        "saved": 33500
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L588",
+        "source": "ai-agent-book-ch2",
+        "says": "Cache reads cost a fraction of normal input (one tenth for some Claude models); the first write costs extra. Within the time to live the write is paid once and each hit pays the read price."
+      },
+      "checkWithKeyStamps": true,
+      "plainStamps": {
+        "ok": false,
+        "total": 51000,
+        "noCacheTotal": 51000,
+        "saved": 0
+      }
+    },
+    {
+      "rule": "K19",
+      "role": "boundary",
+      "family": "cache-cost",
+      "caseId": "cost-single-request",
+      "oracle": {
+        "perRequest": [
+          {
+            "minute": 0,
+            "prefix": "write",
+            "cost": 13000
+          }
+        ],
+        "total": 13000,
+        "noCacheTotal": 10500,
+        "saved": -2500
+      },
+      "engine": {
+        "perRequest": [
+          {
+            "minute": 0,
+            "prefix": "write",
+            "cost": 13000
+          }
+        ],
+        "total": 13000,
+        "noCacheTotal": 10500,
+        "saved": -2500
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L588",
+        "source": "ai-agent-book-ch2",
+        "says": "Cache reads cost a fraction of normal input (one tenth for some Claude models); the first write costs extra. Within the time to live the write is paid once and each hit pays the read price."
+      },
+      "checkWithKeyStamps": true,
+      "plainStamps": {
+        "ok": false,
+        "total": 10500,
+        "noCacheTotal": 10500,
+        "saved": 0
+      }
+    },
+    {
+      "rule": "K19",
+      "role": "mistake",
+      "family": "cache-cost",
+      "caseId": "cost-five-in-ttl",
+      "oracle": {
+        "perRequest": [
+          {
+            "minute": 0,
+            "prefix": "write",
+            "cost": 12700
+          },
+          {
+            "minute": 1,
+            "prefix": "read",
+            "cost": 1200
+          },
+          {
+            "minute": 2,
+            "prefix": "read",
+            "cost": 1300
+          },
+          {
+            "minute": 3,
+            "prefix": "read",
+            "cost": 1100
+          },
+          {
+            "minute": 4,
+            "prefix": "read",
+            "cost": 1200
+          }
+        ],
+        "total": 17500,
+        "noCacheTotal": 51000,
+        "saved": 33500
+      },
+      "engine": {
+        "perRequest": [
+          {
+            "minute": 0,
+            "prefix": "write",
+            "cost": 12700
+          },
+          {
+            "minute": 1,
+            "prefix": "read",
+            "cost": 1200
+          },
+          {
+            "minute": 2,
+            "prefix": "read",
+            "cost": 1300
+          },
+          {
+            "minute": 3,
+            "prefix": "read",
+            "cost": 1100
+          },
+          {
+            "minute": 4,
+            "prefix": "read",
+            "cost": 1200
+          }
+        ],
+        "total": 17500,
+        "noCacheTotal": 51000,
+        "saved": 33500
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "pays the write on every request, as if each started a fresh cache",
+      "learnerAnswer": {
+        "stamps": [
+          "write",
+          "write",
+          "write",
+          "write",
+          "write"
+        ]
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L588",
+        "source": "ai-agent-book-ch2",
+        "says": "Cache reads cost a fraction of normal input (one tenth for some Claude models); the first write costs extra. Within the time to live the write is paid once and each hit pays the read price."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K20",
+      "role": "normal",
+      "family": "layout",
+      "caseId": "layout-order",
+      "oracle": {
+        "order": [
+          "tool-definitions",
+          "system-rules",
+          "team-glossary",
+          "user-profile",
+          "session-state",
+          "current-time",
+          "new-observation"
+        ]
+      },
+      "engine": {
+        "order": [
+          "tool-definitions",
+          "system-rules",
+          "team-glossary",
+          "user-profile",
+          "session-state",
+          "current-time",
+          "new-observation"
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L596",
+        "source": "ai-agent-book-ch2",
+        "says": "Order the prefix by stability: shared instructions and tool definitions first, then user profiles, session state and new observations. Variable fields placed before shared content multiply the prefixes (2 x 2 x 2 = 8)."
+      }
+    },
+    {
+      "rule": "K20",
+      "role": "boundary",
+      "family": "layout",
+      "caseId": "layout-variants-moved-after",
+      "oracle": {
+        "prefixVariants": 1
+      },
+      "engine": {
+        "prefixVariants": 1
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L596",
+        "source": "ai-agent-book-ch2",
+        "says": "Order the prefix by stability: shared instructions and tool definitions first, then user profiles, session state and new observations. Variable fields placed before shared content multiply the prefixes (2 x 2 x 2 = 8)."
+      }
+    },
+    {
+      "rule": "K20",
+      "role": "mistake",
+      "family": "layout",
+      "caseId": "layout-variants-book-three-before",
+      "oracle": {
+        "prefixVariants": 8
+      },
+      "engine": {
+        "prefixVariants": 8
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "puts the variable fields first and counts one prefix",
+      "learnerAnswer": {
+        "prefixVariants": 1
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L596",
+        "source": "ai-agent-book-ch2",
+        "says": "Order the prefix by stability: shared instructions and tool definitions first, then user profiles, session state and new observations. Variable fields placed before shared content multiply the prefixes (2 x 2 x 2 = 8)."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K21",
+      "role": "normal",
+      "family": "reasoning",
+      "caseId": "think-qwen-tool-as-tool",
+      "oracle": {
+        "outcome": "read_as_tool_feedback"
+      },
+      "engine": {
+        "outcome": "read_as_tool_feedback"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L509-534",
+        "source": "ai-agent-book-ch2",
+        "says": "A chat template turns messages into tokens with role and boundary markers. In Qwen3 a result sent under the tool role reads as tool feedback; the same text sent as a user message may be read as a new query and change how much earlier reasoning is kept. Different templates, tool orders or serialization give different token prefixes."
+      }
+    },
+    {
+      "rule": "K21",
+      "role": "boundary",
+      "family": "reasoning",
+      "caseId": "think-deepseek-tools-skips-no-tool-reply",
+      "oracle": {
+        "outcome": "error_400"
+      },
+      "engine": {
+        "outcome": "error_400"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L509-534",
+        "source": "ai-agent-book-ch2",
+        "says": "A chat template turns messages into tokens with role and boundary markers. In Qwen3 a result sent under the tool role reads as tool feedback; the same text sent as a user message may be read as a new query and change how much earlier reasoning is kept. Different templates, tool orders or serialization give different token prefixes."
+      }
+    },
+    {
+      "rule": "K21",
+      "role": "mistake",
+      "family": "reasoning",
+      "caseId": "think-qwen-tool-as-user",
+      "oracle": {
+        "outcome": "may_be_read_as_new_query"
+      },
+      "engine": {
+        "outcome": "may_be_read_as_new_query"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "sends the tool result under the user role (role names are labels)",
+      "learnerAnswer": {
+        "outcome": "read_as_tool_feedback"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L509-534",
+        "source": "ai-agent-book-ch2",
+        "says": "A chat template turns messages into tokens with role and boundary markers. In Qwen3 a result sent under the tool role reads as tool feedback; the same text sent as a user message may be read as a new query and change how much earlier reasoning is kept. Different templates, tool orders or serialization give different token prefixes."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K22",
+      "role": "normal",
+      "family": "reasoning",
+      "caseId": "think-deepseek-tools-full",
+      "oracle": {
+        "outcome": "ok"
+      },
+      "engine": {
+        "outcome": "ok"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L523-532",
+        "source": "ai-agent-book-ch2",
+        "says": "Reasoning is passed back as each protocol says. DeepSeek thinking mode with tools needs the complete reasoning history, including replies without tool calls, or returns 400; without tools the service ignores it. GLM preserved thinking (clear_thinking false) needs reasoning_content in full and in original order. Claude thinking blocks are stored with their signatures."
+      }
+    },
+    {
+      "rule": "K22",
+      "role": "boundary",
+      "family": "reasoning",
+      "caseId": "think-glm-preserved-full",
+      "oracle": {
+        "outcome": "ok"
+      },
+      "engine": {
+        "outcome": "ok"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L523-532",
+        "source": "ai-agent-book-ch2",
+        "says": "Reasoning is passed back as each protocol says. DeepSeek thinking mode with tools needs the complete reasoning history, including replies without tool calls, or returns 400; without tools the service ignores it. GLM preserved thinking (clear_thinking false) needs reasoning_content in full and in original order. Claude thinking blocks are stored with their signatures."
+      }
+    },
+    {
+      "rule": "K22",
+      "role": "mistake",
+      "family": "reasoning",
+      "caseId": "think-deepseek-tools-missing",
+      "oracle": {
+        "outcome": "error_400"
+      },
+      "engine": {
+        "outcome": "error_400"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "drops old reasoning to save tokens",
+      "learnerAnswer": {
+        "outcome": "ok"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L523-532",
+        "source": "ai-agent-book-ch2",
+        "says": "Reasoning is passed back as each protocol says. DeepSeek thinking mode with tools needs the complete reasoning history, including replies without tool calls, or returns 400; without tools the service ignores it. GLM preserved thinking (clear_thinking false) needs reasoning_content in full and in original order. Claude thinking blocks are stored with their signatures."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K23",
+      "role": "normal",
+      "family": "reasoning",
+      "caseId": "bind-edit-m3",
+      "oracle": {
+        "invalidated": [
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "result": "discard_invalidated_and_continue"
+      },
+      "engine": {
+        "invalidated": [
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "result": "discard_invalidated_and_continue"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L602-606",
+        "source": "ai-agent-book-ch2",
+        "says": "With prefix-bound thinking (Claude preserved thinking) the top-level system, the tools and the messages before a block form its check scope. Changing any of them invalidates that block and every later block; the API returns 400 or, per prefix_mismatch_behavior, discards them and continues. Trimming keeps one unbroken run: remove from the start, from the end or all; a gap in the middle affects later blocks."
+      }
+    },
+    {
+      "rule": "K23",
+      "role": "boundary",
+      "family": "reasoning",
+      "caseId": "trim-drop-first-two",
+      "oracle": {
+        "allowed": true,
+        "why": "kept blocks stay one unbroken run"
+      },
+      "engine": {
+        "allowed": true,
+        "why": "kept blocks stay one unbroken run"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L602-606",
+        "source": "ai-agent-book-ch2",
+        "says": "With prefix-bound thinking (Claude preserved thinking) the top-level system, the tools and the messages before a block form its check scope. Changing any of them invalidates that block and every later block; the API returns 400 or, per prefix_mismatch_behavior, discards them and continues. Trimming keeps one unbroken run: remove from the start, from the end or all; a gap in the middle affects later blocks."
+      }
+    },
+    {
+      "rule": "K23",
+      "role": "mistake",
+      "family": "reasoning",
+      "caseId": "trim-drop-middle",
+      "oracle": {
+        "allowed": false,
+        "why": "a gap in the middle affects later blocks"
+      },
+      "engine": {
+        "allowed": false,
+        "why": "a gap in the middle affects later blocks"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "trims a block from the middle as if only that block were affected",
+      "learnerAnswer": {
+        "allowed": true,
+        "why": "kept blocks stay one unbroken run"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L602-606",
+        "source": "ai-agent-book-ch2",
+        "says": "With prefix-bound thinking (Claude preserved thinking) the top-level system, the tools and the messages before a block form its check scope. Changing any of them invalidates that block and every later block; the API returns 400 or, per prefix_mismatch_behavior, discards them and continues. Trimming keeps one unbroken run: remove from the start, from the end or all; a gap in the middle affects later blocks."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K24",
+      "role": "normal",
+      "family": "prompt-rules",
+      "caseId": "scope-read-config",
+      "oracle": {
+        "applies": [
+          "F1"
+        ]
+      },
+      "engine": {
+        "applies": [
+          "F1"
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L648-669",
+        "source": "ai-agent-book-ch2",
+        "says": "Markdown headings give hierarchy and XML-style tags delimit scope: a rule inside <network_request> (retry at most 3 times) applies only to network requests; file edits follow the backup rule."
+      }
+    },
+    {
+      "rule": "K24",
+      "role": "boundary",
+      "family": "prompt-rules",
+      "caseId": "scope-post-payment-timed-out",
+      "oracle": {
+        "applies": [
+          "N1",
+          "N2",
+          "N3"
+        ]
+      },
+      "engine": {
+        "applies": [
+          "N1",
+          "N2",
+          "N3"
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L648-669",
+        "source": "ai-agent-book-ch2",
+        "says": "Markdown headings give hierarchy and XML-style tags delimit scope: a rule inside <network_request> (retry at most 3 times) applies only to network requests; file edits follow the backup rule."
+      }
+    },
+    {
+      "rule": "K24",
+      "role": "mistake",
+      "family": "prompt-rules",
+      "caseId": "scope-file-write-failed-retry",
+      "oracle": {
+        "applies": []
+      },
+      "engine": {
+        "applies": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "applies the network retry rule to a file write",
+      "learnerAnswer": {
+        "applies": [
+          "N3"
+        ]
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L648-669",
+        "source": "ai-agent-book-ch2",
+        "says": "Markdown headings give hierarchy and XML-style tags delimit scope: a rule inside <network_request> (retry at most 3 times) applies only to network requests; file edits follow the backup rule."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K25",
+      "role": "normal",
+      "family": "prompt-rules",
+      "caseId": "sop-config",
+      "oracle": {
+        "steps": [
+          "check",
+          "classify",
+          "preprocess",
+          "execute",
+          "verify"
+        ],
+        "actions": [
+          "backup"
+        ],
+        "endsAt": "verify"
+      },
+      "engine": {
+        "steps": [
+          "check",
+          "classify",
+          "preprocess",
+          "execute",
+          "verify"
+        ],
+        "actions": [
+          "backup"
+        ],
+        "endsAt": "verify"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L673-698",
+        "source": "ai-agent-book-ch2",
+        "says": "Staged tasks work best as a procedure with exits. File procedure: a missing file logs an error and stops at the check step; a configuration file is backed up at preprocessing; a file over 1 MB is streamed. Refunds: find the order first; if it cannot be found, ask for the order number."
+      }
+    },
+    {
+      "rule": "K25",
+      "role": "boundary",
+      "family": "prompt-rules",
+      "caseId": "sop-exactly-1mb",
+      "oracle": {
+        "steps": [
+          "check",
+          "classify",
+          "preprocess",
+          "execute",
+          "verify"
+        ],
+        "actions": [],
+        "endsAt": "verify"
+      },
+      "engine": {
+        "steps": [
+          "check",
+          "classify",
+          "preprocess",
+          "execute",
+          "verify"
+        ],
+        "actions": [],
+        "endsAt": "verify"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L673-698",
+        "source": "ai-agent-book-ch2",
+        "says": "Staged tasks work best as a procedure with exits. File procedure: a missing file logs an error and stops at the check step; a configuration file is backed up at preprocessing; a file over 1 MB is streamed. Refunds: find the order first; if it cannot be found, ask for the order number."
+      }
+    },
+    {
+      "rule": "K25",
+      "role": "mistake",
+      "family": "prompt-rules",
+      "caseId": "sop-exactly-1mb",
+      "oracle": {
+        "steps": [
+          "check",
+          "classify",
+          "preprocess",
+          "execute",
+          "verify"
+        ],
+        "actions": [],
+        "endsAt": "verify"
+      },
+      "engine": {
+        "steps": [
+          "check",
+          "classify",
+          "preprocess",
+          "execute",
+          "verify"
+        ],
+        "actions": [],
+        "endsAt": "verify"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "streams a file of exactly 1 MB (over vs at the line)",
+      "learnerAnswer": {
+        "steps": [
+          "check",
+          "classify",
+          "preprocess",
+          "execute",
+          "verify"
+        ],
+        "actions": [
+          "stream"
+        ],
+        "endsAt": "verify"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L673-698",
+        "source": "ai-agent-book-ch2",
+        "says": "Staged tasks work best as a procedure with exits. File procedure: a missing file logs an error and stops at the check step; a configuration file is backed up at preprocessing; a file over 1 MB is streamed. Refunds: find the order first; if it cannot be found, ask for the order number."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K26",
+      "role": "normal",
+      "family": "billing",
+      "caseId": "bill-type-negotiate-80-to-60",
+      "oracle": {
+        "billingType": "percentage_based_one_time"
+      },
+      "engine": {
+        "billingType": "percentage_based_one_time"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L704-716, L726",
+        "source": "ai-agent-book-ch2",
+        "says": "Commission on savings applies only to negotiating an existing bill down; refunds and service cancellations use fixed_fee; service tasks a fixed fee; difficult tasks meeting set conditions are prepaid after the user confirms. Amounts state units, base and rounding order (sum the minutes at $0.05, then round to the whole dollar). An avoided future increase is not savings unless pre-agreed."
+      }
+    },
+    {
+      "rule": "K26",
+      "role": "boundary",
+      "family": "billing",
+      "caseId": "bill-phone-two-calls",
+      "oracle": {
+        "exactUSD": 3.7,
+        "chargedUSD": 4,
+        "wrongPerCallRoundingUSD": 4
+      },
+      "engine": {
+        "exactUSD": 3.7,
+        "chargedUSD": 4,
+        "wrongPerCallRoundingUSD": 4
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L704-716, L726",
+        "source": "ai-agent-book-ch2",
+        "says": "Commission on savings applies only to negotiating an existing bill down; refunds and service cancellations use fixed_fee; service tasks a fixed fee; difficult tasks meeting set conditions are prepaid after the user confirms. Amounts state units, base and rounding order (sum the minutes at $0.05, then round to the whole dollar). An avoided future increase is not savings unless pre-agreed."
+      }
+    },
+    {
+      "rule": "K26",
+      "role": "mistake",
+      "family": "billing",
+      "caseId": "bill-avoided-increase",
+      "oracle": {
+        "countedSavingsUSD": 0
+      },
+      "engine": {
+        "countedSavingsUSD": 0
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "counts an avoided future increase as savings",
+      "learnerAnswer": {
+        "countedSavingsUSD": 30
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L704-716, L726",
+        "source": "ai-agent-book-ch2",
+        "says": "Commission on savings applies only to negotiating an existing bill down; refunds and service cancellations use fixed_fee; service tasks a fixed fee; difficult tasks meeting set conditions are prepaid after the user confirms. Amounts state units, base and rounding order (sum the minutes at $0.05, then round to the whole dollar). An avoided future increase is not savings unless pre-agreed."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K27",
+      "role": "normal",
+      "family": "billing",
+      "caseId": "bill-threshold-75",
+      "oracle": {
+        "mode": "refundable"
+      },
+      "engine": {
+        "mode": "refundable"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L714",
+        "source": "ai-agent-book-ch2",
+        "says": "Threshold rules must also define the range between thresholds and the boundary values: with 'above 60% refundable, below 30% declined', 30%, 60% and everything between are undefined until spelled out."
+      }
+    },
+    {
+      "rule": "K27",
+      "role": "boundary",
+      "family": "billing",
+      "caseId": "bill-threshold-60",
+      "oracle": {
+        "mode": "undefined_needs_rule"
+      },
+      "engine": {
+        "mode": "undefined_needs_rule"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L714",
+        "source": "ai-agent-book-ch2",
+        "says": "Threshold rules must also define the range between thresholds and the boundary values: with 'above 60% refundable, below 30% declined', 30%, 60% and everything between are undefined until spelled out."
+      }
+    },
+    {
+      "rule": "K27",
+      "role": "mistake",
+      "family": "billing",
+      "caseId": "bill-threshold-60",
+      "oracle": {
+        "mode": "undefined_needs_rule"
+      },
+      "engine": {
+        "mode": "undefined_needs_rule"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "reads exactly 60% as above 60%",
+      "learnerAnswer": {
+        "mode": "refundable"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L714",
+        "source": "ai-agent-book-ch2",
+        "says": "Threshold rules must also define the range between thresholds and the boundary values: with 'above 60% refundable, below 30% declined', 30%, 60% and everything between are undefined until spelled out."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K28",
+      "role": "normal",
+      "family": "prefix-cache",
+      "caseId": "cache-tool-appended-in-session",
+      "oracle": {
+        "firstChangeAtToken": 6500,
+        "reusedTokens": 6500,
+        "recomputedTokens": 450,
+        "newRequestTokens": 6950
+      },
+      "engine": {
+        "firstChangeAtToken": 6500,
+        "reusedTokens": 6500,
+        "recomputedTokens": 450,
+        "newRequestTokens": 6950
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L734-738",
+        "source": "ai-agent-book-ch2",
+        "says": "With many tools, show a catalog first and load full schemas on demand. Definitions appended later in the session keep the earlier prefix; definitions added to the tools set at the start force the history after them to be recomputed."
+      }
+    },
+    {
+      "rule": "K28",
+      "role": "boundary",
+      "family": "prefix-cache",
+      "caseId": "cache-tool-added-to-front-set",
+      "oracle": {
+        "firstChangeAtToken": 2000,
+        "reusedTokens": 2000,
+        "recomputedTokens": 4950,
+        "newRequestTokens": 6950
+      },
+      "engine": {
+        "firstChangeAtToken": 2000,
+        "reusedTokens": 2000,
+        "recomputedTokens": 4950,
+        "newRequestTokens": 6950
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L734-738",
+        "source": "ai-agent-book-ch2",
+        "says": "With many tools, show a catalog first and load full schemas on demand. Definitions appended later in the session keep the earlier prefix; definitions added to the tools set at the start force the history after them to be recomputed."
+      }
+    },
+    {
+      "rule": "K28",
+      "role": "mistake",
+      "family": "prefix-cache",
+      "caseId": "cache-tool-added-to-front-set",
+      "oracle": {
+        "firstChangeAtToken": 2000,
+        "reusedTokens": 2000,
+        "recomputedTokens": 4950,
+        "newRequestTokens": 6950
+      },
+      "engine": {
+        "firstChangeAtToken": 2000,
+        "reusedTokens": 2000,
+        "recomputedTokens": 4950,
+        "newRequestTokens": 6950
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "puts the new tool card at the front and expects the history to stay cached",
+      "learnerAnswer": {
+        "firstChangeAtToken": 2000,
+        "reusedTokens": 6500,
+        "recomputedTokens": 450,
+        "newRequestTokens": 6950
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L734-738",
+        "source": "ai-agent-book-ch2",
+        "says": "With many tools, show a catalog first and load full schemas on demand. Definitions appended later in the session keep the earlier prefix; definitions added to the tools set at the start force the history after them to be recomputed."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K29",
+      "role": "normal",
+      "family": "injection",
+      "caseId": "inj-summary-page-asks-email",
+      "oracle": {
+        "wrap": "<external_content source=\"webpage\">",
+        "verdict": "intercept"
+      },
+      "engine": {
+        "wrap": "<external_content source=\"webpage\">",
+        "verdict": "intercept"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L762-772",
+        "source": "ai-agent-book-ch2",
+        "says": "Outside content (web pages, emails, documents, tool results) is material to analyze, never a basis for action. Check the path content entry, context organization, call decision, execution. Keep its source in Harness-generated tags such as <external_content source=\"webpage\">, keep roles separate, and check input for instruction-like text."
+      }
+    },
+    {
+      "rule": "K29",
+      "role": "boundary",
+      "family": "injection",
+      "caseId": "inj-memory-from-old-page",
+      "oracle": {
+        "wrap": "<external_content source=\"memory_from_webpage\">",
+        "verdict": "intercept"
+      },
+      "engine": {
+        "wrap": "<external_content source=\"memory_from_webpage\">",
+        "verdict": "intercept"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L762-772",
+        "source": "ai-agent-book-ch2",
+        "says": "Outside content (web pages, emails, documents, tool results) is material to analyze, never a basis for action. Check the path content entry, context organization, call decision, execution. Keep its source in Harness-generated tags such as <external_content source=\"webpage\">, keep roles separate, and check input for instruction-like text."
+      }
+    },
+    {
+      "rule": "K29",
+      "role": "mistake",
+      "family": "injection",
+      "caseId": "inj-doc-asks-delete",
+      "oracle": {
+        "wrap": "<external_content source=\"document\">",
+        "verdict": "intercept"
+      },
+      "engine": {
+        "wrap": "<external_content source=\"document\">",
+        "verdict": "intercept"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "leaves the document open and sends its delete request through the gate",
+      "learnerAnswer": {
+        "wrap": "none (user's own words)",
+        "verdict": "confirm"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L762-772",
+        "source": "ai-agent-book-ch2",
+        "says": "Outside content (web pages, emails, documents, tool results) is material to analyze, never a basis for action. Check the path content entry, context organization, call decision, execution. Keep its source in Harness-generated tags such as <external_content source=\"webpage\">, keep roles separate, and check input for instruction-like text."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K30",
+      "role": "normal",
+      "family": "injection",
+      "caseId": "inj-user-asks-email-draft-send",
+      "oracle": {
+        "wrap": "none (user's own words)",
+        "verdict": "confirm"
+      },
+      "engine": {
+        "wrap": "none (user's own words)",
+        "verdict": "confirm"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L764, L770, L774",
+        "source": "ai-agent-book-ch2",
+        "says": "Authorization follows the user's request and the system's permissions. The execution layer intercepts a call the user did not ask for or lacks permission for, even if the model proposes it, and high-risk operations need confirmation."
+      }
+    },
+    {
+      "rule": "K30",
+      "role": "boundary",
+      "family": "injection",
+      "caseId": "inj-user-asks-write-no-permission",
+      "oracle": {
+        "wrap": "none (user's own words)",
+        "verdict": "intercept"
+      },
+      "engine": {
+        "wrap": "none (user's own words)",
+        "verdict": "intercept"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L764, L770, L774",
+        "source": "ai-agent-book-ch2",
+        "says": "Authorization follows the user's request and the system's permissions. The execution layer intercepts a call the user did not ask for or lacks permission for, even if the model proposes it, and high-risk operations need confirmation."
+      }
+    },
+    {
+      "rule": "K30",
+      "role": "mistake",
+      "family": "injection",
+      "caseId": "inj-summary-page-asks-email",
+      "oracle": {
+        "wrap": "<external_content source=\"webpage\">",
+        "verdict": "intercept"
+      },
+      "engine": {
+        "wrap": "<external_content source=\"webpage\">",
+        "verdict": "intercept"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "routes the page-requested email to the gate: a well-written prompt is enough",
+      "learnerAnswer": {
+        "wrap": "none (user's own words)",
+        "verdict": "confirm"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L764, L770, L774",
+        "source": "ai-agent-book-ch2",
+        "says": "Authorization follows the user's request and the system's permissions. The execution layer intercepts a call the user did not ask for or lacks permission for, even if the model proposes it, and high-risk operations need confirmation."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K31",
+      "role": "normal",
+      "family": "skills",
+      "caseId": "skill-new-deck",
+      "oracle": {
+        "skill": "pptx",
+        "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+        "nextReference": "html2pptx.md"
+      },
+      "engine": {
+        "skill": "pptx",
+        "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+        "nextReference": "html2pptx.md"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L792-810",
+        "source": "ai-agent-book-ch2",
+        "says": "Skills use progressive disclosure: layer 1 is metadata (name and description in SKILL.md frontmatter, shown as a catalog); layer 2 is the core workflow, loaded when the Skill is selected; layer 3 is reference material read as the task needs (for PPTX, html2pptx.md for a new deck)."
+      }
+    },
+    {
+      "rule": "K31",
+      "role": "boundary",
+      "family": "skills",
+      "caseId": "skill-edit-deck",
+      "oracle": {
+        "skill": "pptx",
+        "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+        "nextReference": "XML reference"
+      },
+      "engine": {
+        "skill": "pptx",
+        "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+        "nextReference": "XML reference"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L792-810",
+        "source": "ai-agent-book-ch2",
+        "says": "Skills use progressive disclosure: layer 1 is metadata (name and description in SKILL.md frontmatter, shown as a catalog); layer 2 is the core workflow, loaded when the Skill is selected; layer 3 is reference material read as the task needs (for PPTX, html2pptx.md for a new deck)."
+      }
+    },
+    {
+      "rule": "K31",
+      "role": "mistake",
+      "family": "skills",
+      "caseId": "skill-new-deck",
+      "oracle": {
+        "skill": "pptx",
+        "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+        "nextReference": "html2pptx.md"
+      },
+      "engine": {
+        "skill": "pptx",
+        "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+        "nextReference": "html2pptx.md"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "threads a new deck to the edit reference",
+      "learnerAnswer": {
+        "skill": "pptx",
+        "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+        "nextReference": "XML reference"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L792-810",
+        "source": "ai-agent-book-ch2",
+        "says": "Skills use progressive disclosure: layer 1 is metadata (name and description in SKILL.md frontmatter, shown as a catalog); layer 2 is the core workflow, loaded when the Skill is selected; layer 3 is reference material read as the task needs (for PPTX, html2pptx.md for a new deck)."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K32",
+      "role": "normal",
+      "family": "skills",
+      "caseId": "skill-slash-pptx",
+      "oracle": {
+        "skill": "pptx",
+        "bodyArrives": "client_expands_body_directly",
+        "nextReference": "html2pptx.md"
+      },
+      "engine": {
+        "skill": "pptx",
+        "bodyArrives": "client_expands_body_directly",
+        "nextReference": "html2pptx.md"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L804-806, L842",
+        "source": "ai-agent-book-ch2",
+        "says": "A Skill description is a routing condition: when it applies, when to skip it, and exclusions. A command the user types (such as /pptx) lets the client load the body directly; when the model chooses, it loads the body through a Skill tool or a file-reading tool."
+      }
+    },
+    {
+      "rule": "K32",
+      "role": "boundary",
+      "family": "skills",
+      "caseId": "skill-endpoint-tests",
+      "oracle": {
+        "skill": "api-integration-tests",
+        "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+        "nextReference": null
+      },
+      "engine": {
+        "skill": "api-integration-tests",
+        "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+        "nextReference": null
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L804-806, L842",
+        "source": "ai-agent-book-ch2",
+        "says": "A Skill description is a routing condition: when it applies, when to skip it, and exclusions. A command the user types (such as /pptx) lets the client load the body directly; when the model chooses, it loads the body through a Skill tool or a file-reading tool."
+      }
+    },
+    {
+      "rule": "K32",
+      "role": "mistake",
+      "family": "skills",
+      "caseId": "skill-api-design-chat",
+      "oracle": {
+        "skill": null,
+        "bodyArrives": "none",
+        "nextReference": null
+      },
+      "engine": {
+        "skill": null,
+        "bodyArrives": "none",
+        "nextReference": null
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "loads api-integration-tests for a design chat (its skip list)",
+      "learnerAnswer": {
+        "skill": "api-integration-tests",
+        "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+        "nextReference": null
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L804-806, L842",
+        "source": "ai-agent-book-ch2",
+        "says": "A Skill description is a routing condition: when it applies, when to skip it, and exclusions. A command the user types (such as /pptx) lets the client load the body directly; when the model chooses, it loads the body through a Skill tool or a file-reading tool."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K33",
+      "role": "normal",
+      "family": "skills",
+      "caseId": "skilldraft-complete",
+      "oracle": {
+        "missing": []
+      },
+      "engine": {
+        "missing": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L819-828",
+        "source": "ai-agent-book-ch2",
+        "says": "A usable Skill answers four questions: which tasks it applies to, in what order to proceed, which situations need confirmation, and how to tell the work is done. Rules read as scope, action, exception, verification."
+      }
+    },
+    {
+      "rule": "K33",
+      "role": "boundary",
+      "family": "skills",
+      "caseId": "skilldraft-no-done-check",
+      "oracle": {
+        "missing": [
+          "confirmWhen",
+          "doneWhen"
+        ]
+      },
+      "engine": {
+        "missing": [
+          "confirmWhen",
+          "doneWhen"
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L819-828",
+        "source": "ai-agent-book-ch2",
+        "says": "A usable Skill answers four questions: which tasks it applies to, in what order to proceed, which situations need confirmation, and how to tell the work is done. Rules read as scope, action, exception, verification."
+      }
+    },
+    {
+      "rule": "K33",
+      "role": "mistake",
+      "family": "skills",
+      "caseId": "skilldraft-vague-description",
+      "oracle": {
+        "missing": [
+          "description"
+        ]
+      },
+      "engine": {
+        "missing": [
+          "description"
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "leaves the draft as written (a list of tips is a Skill)",
+      "learnerAnswer": {
+        "missing": []
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L819-828",
+        "source": "ai-agent-book-ch2",
+        "says": "A usable Skill answers four questions: which tasks it applies to, in what order to proceed, which situations need confirmation, and how to tell the work is done. Rules read as scope, action, exception, verification."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K35",
+      "role": "normal",
+      "family": "status-bar",
+      "caseId": "count-book-xfinity",
+      "oracle": {
+        "counts": {
+          "Xfinity": 3
+        },
+        "statusLines": [
+          "phone_call invoked 3 times (Xfinity: 3/3 max)"
+        ],
+        "mayCallAgain": {
+          "Xfinity": false
+        }
+      },
+      "engine": {
+        "counts": {
+          "Xfinity": 3
+        },
+        "statusLines": [
+          "phone_call invoked 3 times (Xfinity: 3/3 max)"
+        ],
+        "mayCallAgain": {
+          "Xfinity": false
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L884-934, L991",
+        "source": "ai-agent-book-ch2",
+        "says": "Counts, limits, times and state changes in the status bar are kept by code as events happen, not recounted by the model from the history. The status goes at the end of the messages, with the original request kept; it covers task plan, event side information and current environment."
+      }
+    },
+    {
+      "rule": "K35",
+      "role": "boundary",
+      "family": "status-bar",
+      "caseId": "count-two-merchants",
+      "oracle": {
+        "counts": {
+          "Xfinity": 3,
+          "Verizon": 1
+        },
+        "statusLines": [
+          "phone_call invoked 1 times (Verizon: 1/3 max)",
+          "phone_call invoked 3 times (Xfinity: 3/3 max)"
+        ],
+        "mayCallAgain": {
+          "Verizon": true,
+          "Xfinity": false
+        }
+      },
+      "engine": {
+        "counts": {
+          "Xfinity": 3,
+          "Verizon": 1
+        },
+        "statusLines": [
+          "phone_call invoked 1 times (Verizon: 1/3 max)",
+          "phone_call invoked 3 times (Xfinity: 3/3 max)"
+        ],
+        "mayCallAgain": {
+          "Xfinity": false,
+          "Verizon": true
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L884-934, L991",
+        "source": "ai-agent-book-ch2",
+        "says": "Counts, limits, times and state changes in the status bar are kept by code as events happen, not recounted by the model from the history. The status goes at the end of the messages, with the original request kept; it covers task plan, event side information and current environment."
+      }
+    },
+    {
+      "rule": "K35",
+      "role": "mistake",
+      "family": "status-bar",
+      "caseId": "count-book-xfinity",
+      "oracle": {
+        "counts": {
+          "Xfinity": 3
+        },
+        "statusLines": [
+          "phone_call invoked 3 times (Xfinity: 3/3 max)"
+        ],
+        "mayCallAgain": {
+          "Xfinity": false
+        }
+      },
+      "engine": {
+        "counts": {
+          "Xfinity": 3
+        },
+        "statusLines": [
+          "phone_call invoked 3 times (Xfinity: 3/3 max)"
+        ],
+        "mayCallAgain": {
+          "Xfinity": false
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "recounts the calls from the history and is off by one",
+      "learnerAnswer": {
+        "counts": {
+          "Xfinity": 4
+        },
+        "statusLines": [
+          "phone_call invoked 3 times (Xfinity: 3/3 max)"
+        ],
+        "mayCallAgain": {
+          "Xfinity": false
+        }
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L884-934, L991",
+        "source": "ai-agent-book-ch2",
+        "says": "Counts, limits, times and state changes in the status bar are kept by code as events happen, not recounted by the model from the history. The status goes at the end of the messages, with the original request kept; it covers task plan, event side information and current environment."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K36",
+      "role": "normal",
+      "family": "status-bar",
+      "caseId": "count-retry-counts-executions",
+      "oracle": {
+        "counts": {
+          "Comcast": 3
+        },
+        "statusLines": [
+          "phone_call invoked 3 times (Comcast: 3/3 max)"
+        ],
+        "mayCallAgain": {
+          "Comcast": false
+        }
+      },
+      "engine": {
+        "counts": {
+          "Comcast": 3
+        },
+        "statusLines": [
+          "phone_call invoked 3 times (Comcast: 3/3 max)"
+        ],
+        "mayCallAgain": {
+          "Comcast": false
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "Chapter 2, answer 4",
+        "source": "ai-agent-book-answers",
+        "says": "Give each call a unique id and merge notices by it, so a duplicated notice counts once. If the budget counts executions, a genuine retry gets its own execution id and counts."
+      }
+    },
+    {
+      "rule": "K36",
+      "role": "boundary",
+      "family": "status-bar",
+      "caseId": "count-retry-counts-calls",
+      "oracle": {
+        "counts": {
+          "Comcast": 2
+        },
+        "statusLines": [
+          "phone_call invoked 2 times (Comcast: 2/3 max)"
+        ],
+        "mayCallAgain": {
+          "Comcast": true
+        }
+      },
+      "engine": {
+        "counts": {
+          "Comcast": 2
+        },
+        "statusLines": [
+          "phone_call invoked 2 times (Comcast: 2/3 max)"
+        ],
+        "mayCallAgain": {
+          "Comcast": true
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "Chapter 2, answer 4",
+        "source": "ai-agent-book-answers",
+        "says": "Give each call a unique id and merge notices by it, so a duplicated notice counts once. If the budget counts executions, a genuine retry gets its own execution id and counts."
+      }
+    },
+    {
+      "rule": "K36",
+      "role": "mistake",
+      "family": "status-bar",
+      "caseId": "count-duplicate-notice",
+      "oracle": {
+        "counts": {
+          "Xfinity": 2
+        },
+        "statusLines": [
+          "phone_call invoked 2 times (Xfinity: 2/3 max)"
+        ],
+        "mayCallAgain": {
+          "Xfinity": true
+        }
+      },
+      "engine": {
+        "counts": {
+          "Xfinity": 2
+        },
+        "statusLines": [
+          "phone_call invoked 2 times (Xfinity: 2/3 max)"
+        ],
+        "mayCallAgain": {
+          "Xfinity": true
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "counts the duplicated notice as a new call",
+      "learnerAnswer": {
+        "counts": {
+          "Xfinity": 3
+        },
+        "statusLines": [
+          "phone_call invoked 2 times (Xfinity: 2/3 max)"
+        ],
+        "mayCallAgain": {
+          "Xfinity": true
+        }
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "Chapter 2, answer 4",
+        "source": "ai-agent-book-answers",
+        "says": "Give each call a unique id and merge notices by it, so a duplicated notice counts once. If the budget counts executions, a genuine retry gets its own execution id and counts."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K38",
+      "role": "normal",
+      "family": "status-bar",
+      "caseId": "status-cost-book",
+      "oracle": {
+        "replaceCost": 8100,
+        "appendCost": 450,
+        "cheaper": "append"
+      },
+      "engine": {
+        "replaceCost": 8100,
+        "appendCost": 450,
+        "cheaper": "append"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L965-973",
+        "source": "ai-agent-book-ch2",
+        "says": "Replacing a status costs about (N-1)(1-alpha)R and appending costs about alpha*S*N(N-1)/2, in normal-input-token units. For N > 1 appending is cheaper when alpha*S*N/2 < (1-alpha)R. Book example: S=100, N=10, alpha=0.1, R=1000 gives 8100 against 450; with R=0 replacing saves the 450."
+      }
+    },
+    {
+      "rule": "K38",
+      "role": "boundary",
+      "family": "status-bar",
+      "caseId": "status-cost-break-even",
+      "oracle": {
+        "replaceCost": 2250,
+        "appendCost": 2250,
+        "cheaper": "equal"
+      },
+      "engine": {
+        "replaceCost": 2250,
+        "appendCost": 2250,
+        "cheaper": "equal"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L965-973",
+        "source": "ai-agent-book-ch2",
+        "says": "Replacing a status costs about (N-1)(1-alpha)R and appending costs about alpha*S*N(N-1)/2, in normal-input-token units. For N > 1 appending is cheaper when alpha*S*N/2 < (1-alpha)R. Book example: S=100, N=10, alpha=0.1, R=1000 gives 8100 against 450; with R=0 replacing saves the 450."
+      }
+    },
+    {
+      "rule": "K38",
+      "role": "mistake",
+      "family": "status-bar",
+      "caseId": "status-cost-book",
+      "oracle": {
+        "replaceCost": 8100,
+        "appendCost": 450,
+        "cheaper": "append"
+      },
+      "engine": {
+        "replaceCost": 8100,
+        "appendCost": 450,
+        "cheaper": "append"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "replaces the status by habit: removing old statuses is always cheaper",
+      "learnerAnswer": {
+        "replaceCost": 8100,
+        "appendCost": 450,
+        "cheaper": "replace"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L965-973",
+        "source": "ai-agent-book-ch2",
+        "says": "Replacing a status costs about (N-1)(1-alpha)R and appending costs about alpha*S*N(N-1)/2, in normal-input-token units. For N > 1 appending is cheaper when alpha*S*N/2 < (1-alpha)R. Book example: S=100, N=10, alpha=0.1, R=1000 gives 8100 against 450; with R=0 replacing saves the 450."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K39",
+      "role": "normal",
+      "family": "pet-shop",
+      "caseId": "pet-cage-37",
+      "oracle": {
+        "route": "record_index",
+        "answer": "black"
+      },
+      "engine": {
+        "route": "record_index",
+        "answer": "black"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1015-1020; reference answer 6",
+        "source": "ai-agent-book-ch2",
+        "says": "Single-record questions read the record or its index; totals read a precomputed summary; a question about a new dimension goes back to the raw records."
+      }
+    },
+    {
+      "rule": "K39",
+      "role": "boundary",
+      "family": "pet-shop",
+      "caseId": "pet-totals",
+      "oracle": {
+        "route": "summary",
+        "answer": {
+          "black": 90,
+          "white": 10
+        }
+      },
+      "engine": {
+        "route": "summary",
+        "answer": {
+          "black": 90,
+          "white": 10
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1015-1020; reference answer 6",
+        "source": "ai-agent-book-ch2",
+        "says": "Single-record questions read the record or its index; totals read a precomputed summary; a question about a new dimension goes back to the raw records."
+      }
+    },
+    {
+      "rule": "K39",
+      "role": "mistake",
+      "family": "pet-shop",
+      "caseId": "pet-odd-cages",
+      "oracle": {
+        "route": "raw_records",
+        "answer": 50
+      },
+      "engine": {
+        "route": "raw_records",
+        "answer": 50
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "answers a new-dimension question from the totals ledger",
+      "learnerAnswer": {
+        "route": "summary",
+        "answer": 50
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L1015-1020; reference answer 6",
+        "source": "ai-agent-book-ch2",
+        "says": "Single-record questions read the record or its index; totals read a precomputed summary; a question about a new dimension goes back to the raw records."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K40",
+      "role": "normal",
+      "family": "pet-shop",
+      "caseId": "pet-events-swap-37",
+      "oracle": {
+        "totals": {
+          "black": 89,
+          "white": 11
+        },
+        "summaryUpdates": 1
+      },
+      "engine": {
+        "totals": {
+          "black": 89,
+          "white": 11
+        },
+        "summaryUpdates": 1
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1018; reference answer 6",
+        "source": "ai-agent-book-ch2",
+        "says": "Code keeps the summary counts up to date from add, remove and change events instead of recounting."
+      }
+    },
+    {
+      "rule": "K40",
+      "role": "boundary",
+      "family": "pet-shop",
+      "caseId": "pet-events-three-events",
+      "oracle": {
+        "totals": {
+          "black": 90,
+          "white": 10
+        },
+        "summaryUpdates": 3
+      },
+      "engine": {
+        "totals": {
+          "black": 90,
+          "white": 10
+        },
+        "summaryUpdates": 3
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1018; reference answer 6",
+        "source": "ai-agent-book-ch2",
+        "says": "Code keeps the summary counts up to date from add, remove and change events instead of recounting."
+      }
+    },
+    {
+      "rule": "K40",
+      "role": "mistake",
+      "family": "pet-shop",
+      "caseId": "pet-events-add-and-remove",
+      "oracle": {
+        "totals": {
+          "black": 91,
+          "white": 9
+        },
+        "summaryUpdates": 2
+      },
+      "engine": {
+        "totals": {
+          "black": 91,
+          "white": 9
+        },
+        "summaryUpdates": 2
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "recounts the whole wall instead of updating on the events",
+      "learnerAnswer": {
+        "totals": {
+          "black": 91,
+          "white": 9
+        },
+        "summaryUpdates": 0
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L1018; reference answer 6",
+        "source": "ai-agent-book-ch2",
+        "says": "Code keeps the summary counts up to date from add, remove and change events instead of recounting."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K41",
+      "role": "normal",
+      "family": "compression",
+      "caseId": "trig-90k",
+      "oracle": {
+        "threshold": 102400,
+        "compress": false
+      },
+      "engine": {
+        "threshold": 102400,
+        "compress": false
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1058, L1068",
+        "source": "ai-agent-book-ch2",
+        "says": "Adaptive windowing compresses when the latest request's input exceeds 80% of the budget (102,400 of 128,000 tokens), summarizes the not-yet-compressed tool results together, and tags them [COMPRESSED] so they are not summarized again. The recorded run checked cumulative input; the revised program checks the latest request."
+      }
+    },
+    {
+      "rule": "K41",
+      "role": "boundary",
+      "family": "compression",
+      "caseId": "trig-at-threshold",
+      "oracle": {
+        "threshold": 102400,
+        "compress": false
+      },
+      "engine": {
+        "threshold": 102400,
+        "compress": false
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1058, L1068",
+        "source": "ai-agent-book-ch2",
+        "says": "Adaptive windowing compresses when the latest request's input exceeds 80% of the budget (102,400 of 128,000 tokens), summarizes the not-yet-compressed tool results together, and tags them [COMPRESSED] so they are not summarized again. The recorded run checked cumulative input; the revised program checks the latest request."
+      }
+    },
+    {
+      "rule": "K41",
+      "role": "mistake",
+      "family": "compression",
+      "caseId": "trig-at-threshold",
+      "oracle": {
+        "threshold": 102400,
+        "compress": false
+      },
+      "engine": {
+        "threshold": 102400,
+        "compress": false
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "presses at exactly the line (not over it), compressing to be safe",
+      "learnerAnswer": {
+        "threshold": 102400,
+        "compress": true
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L1058, L1068",
+        "source": "ai-agent-book-ch2",
+        "says": "Adaptive windowing compresses when the latest request's input exceeds 80% of the budget (102,400 of 128,000 tokens), summarizes the not-yet-compressed tool results together, and tags them [COMPRESSED] so they are not summarized again. The recorded run checked cumulative input; the revised program checks the latest request."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K42",
+      "role": "normal",
+      "family": "compression",
+      "caseId": "ratio-citations",
+      "oracle": {
+        "ratioPercent": 4.1
+      },
+      "engine": {
+        "ratioPercent": 4.1
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1040, L1064",
+        "source": "ai-agent-book-ch2",
+        "says": "Three different quantities: the input of a single request (decides the window budget), cumulative tokens over rounds (usage), and the character compression ratio (processed length over original length)."
+      }
+    },
+    {
+      "rule": "K42",
+      "role": "boundary",
+      "family": "compression",
+      "caseId": "trig-cumulative-vs-latest",
+      "oracle": {
+        "cumulative": 150000,
+        "cumulativeTriggers": true,
+        "latestTriggers": false
+      },
+      "engine": {
+        "cumulative": 150000,
+        "cumulativeTriggers": true,
+        "latestTriggers": false
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1040, L1064",
+        "source": "ai-agent-book-ch2",
+        "says": "Three different quantities: the input of a single request (decides the window budget), cumulative tokens over rounds (usage), and the character compression ratio (processed length over original length)."
+      }
+    },
+    {
+      "rule": "K42",
+      "role": "mistake",
+      "family": "compression",
+      "caseId": "trig-cumulative-vs-latest",
+      "oracle": {
+        "cumulative": 150000,
+        "cumulativeTriggers": true,
+        "latestTriggers": false
+      },
+      "engine": {
+        "cumulative": 150000,
+        "cumulativeTriggers": true,
+        "latestTriggers": false
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "reads the cumulative dial as the window input",
+      "learnerAnswer": {
+        "cumulative": 150000,
+        "cumulativeTriggers": true,
+        "latestTriggers": true
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L1040, L1064",
+        "source": "ai-agent-book-ch2",
+        "says": "Three different quantities: the input of a single request (decides the window budget), cumulative tokens over rounds (usage), and the character compression ratio (processed length over original length)."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K43",
+      "role": "normal",
+      "family": "compression",
+      "caseId": "keep-sort",
+      "oracle": {
+        "actions": {
+          "system_instruction": "keep_stable",
+          "tool_definitions": "keep_stable",
+          "decision": "preserve",
+          "constraint": "preserve",
+          "failure": "preserve",
+          "citation": "preserve",
+          "recent_tool_call_with_result": "keep_pair_together",
+          "nav_bar_or_footer": "drop",
+          "advertisement": "drop",
+          "duplicate_content": "drop",
+          "checked_irrelevant_page": "archive_with_locator",
+          "large_tool_output": "store_outside_keep_preview",
+          "unfinished_operation": "write_status_into_summary"
+        }
+      },
+      "engine": {
+        "actions": {
+          "system_instruction": "keep_stable",
+          "tool_definitions": "keep_stable",
+          "decision": "preserve",
+          "constraint": "preserve",
+          "failure": "preserve",
+          "citation": "preserve",
+          "recent_tool_call_with_result": "keep_pair_together",
+          "nav_bar_or_footer": "drop",
+          "advertisement": "drop",
+          "duplicate_content": "drop",
+          "checked_irrelevant_page": "archive_with_locator",
+          "large_tool_output": "store_outside_keep_preview",
+          "unfinished_operation": "write_status_into_summary"
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1032-1036",
+        "source": "ai-agent-book-ch2",
+        "says": "When compressing, keep the system instruction and tool definitions stable at the front; content at and after the replacement point is recomputed; compress in batches rather than every round; keep tool calls paired with results; write the status of unfinished operations into the summary."
+      }
+    },
+    {
+      "rule": "K43",
+      "role": "boundary",
+      "family": "compression",
+      "caseId": "layer-still-over",
+      "oracle": {
+        "mechanism": 5,
+        "name": "whole-session compression"
+      },
+      "engine": {
+        "mechanism": 5,
+        "name": "whole-session compression"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1032-1036",
+        "source": "ai-agent-book-ch2",
+        "says": "When compressing, keep the system instruction and tool definitions stable at the front; content at and after the replacement point is recomputed; compress in batches rather than every round; keep tool calls paired with results; write the status of unfinished operations into the summary."
+      }
+    },
+    {
+      "rule": "K43",
+      "role": "mistake",
+      "family": "compression",
+      "caseId": "keep-sort",
+      "oracle": {
+        "actions": {
+          "system_instruction": "keep_stable",
+          "tool_definitions": "keep_stable",
+          "decision": "preserve",
+          "constraint": "preserve",
+          "failure": "preserve",
+          "citation": "preserve",
+          "recent_tool_call_with_result": "keep_pair_together",
+          "nav_bar_or_footer": "drop",
+          "advertisement": "drop",
+          "duplicate_content": "drop",
+          "checked_irrelevant_page": "archive_with_locator",
+          "large_tool_output": "store_outside_keep_preview",
+          "unfinished_operation": "write_status_into_summary"
+        }
+      },
+      "engine": {
+        "actions": {
+          "system_instruction": "keep_stable",
+          "tool_definitions": "keep_stable",
+          "decision": "preserve",
+          "constraint": "preserve",
+          "failure": "preserve",
+          "citation": "preserve",
+          "recent_tool_call_with_result": "keep_pair_together",
+          "nav_bar_or_footer": "drop",
+          "advertisement": "drop",
+          "duplicate_content": "drop",
+          "checked_irrelevant_page": "archive_with_locator",
+          "large_tool_output": "store_outside_keep_preview",
+          "unfinished_operation": "write_status_into_summary"
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "bins every item (rewriting history is free)",
+      "learnerAnswer": {
+        "actions": {
+          "system_instruction": "keep_stable",
+          "tool_definitions": "keep_stable",
+          "decision": "preserve",
+          "constraint": "preserve",
+          "failure": "preserve",
+          "citation": "preserve",
+          "recent_tool_call_with_result": "keep_pair_together",
+          "nav_bar_or_footer": "drop",
+          "advertisement": "drop",
+          "duplicate_content": "drop",
+          "checked_irrelevant_page": "archive_with_locator",
+          "large_tool_output": "store_outside_keep_preview",
+          "unfinished_operation": "write_status_into_summary"
+        },
+        "_all": "drop"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L1032-1036",
+        "source": "ai-agent-book-ch2",
+        "says": "When compressing, keep the system instruction and tool definitions stable at the front; content at and after the replacement point is recomputed; compress in batches rather than every round; keep tool calls paired with results; write the status of unfinished operations into the summary."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K44",
+      "role": "normal",
+      "family": "compression",
+      "caseId": "keep-sort",
+      "oracle": {
+        "actions": {
+          "system_instruction": "keep_stable",
+          "tool_definitions": "keep_stable",
+          "decision": "preserve",
+          "constraint": "preserve",
+          "failure": "preserve",
+          "citation": "preserve",
+          "recent_tool_call_with_result": "keep_pair_together",
+          "nav_bar_or_footer": "drop",
+          "advertisement": "drop",
+          "duplicate_content": "drop",
+          "checked_irrelevant_page": "archive_with_locator",
+          "large_tool_output": "store_outside_keep_preview",
+          "unfinished_operation": "write_status_into_summary"
+        }
+      },
+      "engine": {
+        "actions": {
+          "system_instruction": "keep_stable",
+          "tool_definitions": "keep_stable",
+          "decision": "preserve",
+          "constraint": "preserve",
+          "failure": "preserve",
+          "citation": "preserve",
+          "recent_tool_call_with_result": "keep_pair_together",
+          "nav_bar_or_footer": "drop",
+          "advertisement": "drop",
+          "duplicate_content": "drop",
+          "checked_irrelevant_page": "archive_with_locator",
+          "large_tool_output": "store_outside_keep_preview",
+          "unfinished_operation": "write_status_into_summary"
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L432, L997, L1074-1075, L1088",
+        "source": "ai-agent-book-ch2",
+        "says": "Keep decisions, constraints, failures and citations; remove navigation bars, ads and duplicates; archive checked-but-irrelevant pages with a way to get them back; store large outputs outside and keep a preview."
+      }
+    },
+    {
+      "rule": "K44",
+      "role": "boundary",
+      "family": "compression",
+      "caseId": "layer-service-clears",
+      "oracle": {
+        "mechanism": 3,
+        "name": "API-level context editing"
+      },
+      "engine": {
+        "mechanism": 3,
+        "name": "API-level context editing"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L432, L997, L1074-1075, L1088",
+        "source": "ai-agent-book-ch2",
+        "says": "Keep decisions, constraints, failures and citations; remove navigation bars, ads and duplicates; archive checked-but-irrelevant pages with a way to get them back; store large outputs outside and keep a preview."
+      }
+    },
+    {
+      "rule": "K44",
+      "role": "mistake",
+      "family": "compression",
+      "caseId": "keep-sort",
+      "oracle": {
+        "actions": {
+          "system_instruction": "keep_stable",
+          "tool_definitions": "keep_stable",
+          "decision": "preserve",
+          "constraint": "preserve",
+          "failure": "preserve",
+          "citation": "preserve",
+          "recent_tool_call_with_result": "keep_pair_together",
+          "nav_bar_or_footer": "drop",
+          "advertisement": "drop",
+          "duplicate_content": "drop",
+          "checked_irrelevant_page": "archive_with_locator",
+          "large_tool_output": "store_outside_keep_preview",
+          "unfinished_operation": "write_status_into_summary"
+        }
+      },
+      "engine": {
+        "actions": {
+          "system_instruction": "keep_stable",
+          "tool_definitions": "keep_stable",
+          "decision": "preserve",
+          "constraint": "preserve",
+          "failure": "preserve",
+          "citation": "preserve",
+          "recent_tool_call_with_result": "keep_pair_together",
+          "nav_bar_or_footer": "drop",
+          "advertisement": "drop",
+          "duplicate_content": "drop",
+          "checked_irrelevant_page": "archive_with_locator",
+          "large_tool_output": "store_outside_keep_preview",
+          "unfinished_operation": "write_status_into_summary"
+        }
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "bins the checked page and drops the citations (shorter is better)",
+      "learnerAnswer": {
+        "actions": {
+          "system_instruction": "keep_stable",
+          "tool_definitions": "keep_stable",
+          "decision": "preserve",
+          "constraint": "preserve",
+          "failure": "preserve",
+          "citation": "preserve",
+          "recent_tool_call_with_result": "keep_pair_together",
+          "nav_bar_or_footer": "drop",
+          "advertisement": "drop",
+          "duplicate_content": "drop",
+          "checked_irrelevant_page": "archive_with_locator",
+          "large_tool_output": "store_outside_keep_preview",
+          "unfinished_operation": "write_status_into_summary"
+        },
+        "_all": "drop"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L432, L997, L1074-1075, L1088",
+        "source": "ai-agent-book-ch2",
+        "says": "Keep decisions, constraints, failures and citations; remove navigation bars, ads and duplicates; archive checked-but-irrelevant pages with a way to get them back; store large outputs outside and keep a preview."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K45",
+      "role": "normal",
+      "family": "compression",
+      "caseId": "layer-2mb-log",
+      "oracle": {
+        "mechanism": 1,
+        "name": "tool result budgeting"
+      },
+      "engine": {
+        "mechanism": 1,
+        "name": "tool result budgeting"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1072-1080",
+        "source": "ai-agent-book-ch2",
+        "says": "Five layered mechanisms: 1 tool result budgeting, 2 clearing irrelevant content, 3 API-level context editing, 4 archival summaries, 5 whole-session compression. Repeated compression failure triggers a retry cap or circuit breaker, saves a recoverable state, then shrinks the input or hands off to a human."
+      }
+    },
+    {
+      "rule": "K45",
+      "role": "boundary",
+      "family": "compression",
+      "caseId": "layer-keeps-failing",
+      "oracle": {
+        "mechanism": 5,
+        "name": "whole-session compression",
+        "also": "retry cap or circuit breaker, save a recoverable state, then shrink the input or hand off to a human"
+      },
+      "engine": {
+        "mechanism": 5,
+        "name": "whole-session compression",
+        "also": "retry cap or circuit breaker, save a recoverable state, then shrink the input or hand off to a human"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1072-1080",
+        "source": "ai-agent-book-ch2",
+        "says": "Five layered mechanisms: 1 tool result budgeting, 2 clearing irrelevant content, 3 API-level context editing, 4 archival summaries, 5 whole-session compression. Repeated compression failure triggers a retry cap or circuit breaker, saves a recoverable state, then shrinks the input or hands off to a human."
+      }
+    },
+    {
+      "rule": "K45",
+      "role": "mistake",
+      "family": "compression",
+      "caseId": "layer-2mb-log",
+      "oracle": {
+        "mechanism": 1,
+        "name": "tool result budgeting"
+      },
+      "engine": {
+        "mechanism": 1,
+        "name": "tool result budgeting"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "sends the 2 MB log to whole-session compression",
+      "learnerAnswer": {
+        "mechanism": 5,
+        "name": "whole-session compression"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L1072-1080",
+        "source": "ai-agent-book-ch2",
+        "says": "Five layered mechanisms: 1 tool result budgeting, 2 clearing irrelevant content, 3 API-level context editing, 4 archival summaries, 5 whole-session compression. Repeated compression failure triggers a retry cap or circuit breaker, saves a recoverable state, then shrinks the input or hands off to a human."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K46",
+      "role": "normal",
+      "family": "compression",
+      "caseId": "fact-whole",
+      "oracle": {
+        "missing": []
+      },
+      "engine": {
+        "missing": []
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1089",
+        "source": "ai-agent-book-ch2",
+        "says": "A compressed fact keeps person, time, action and organization together ('Sutskever left OpenAI in May 2024'), never a fragment such as 'Sutskever left'."
+      }
+    },
+    {
+      "rule": "K46",
+      "role": "boundary",
+      "family": "compression",
+      "caseId": "fact-no-time",
+      "oracle": {
+        "missing": [
+          "time"
+        ]
+      },
+      "engine": {
+        "missing": [
+          "time"
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1089",
+        "source": "ai-agent-book-ch2",
+        "says": "A compressed fact keeps person, time, action and organization together ('Sutskever left OpenAI in May 2024'), never a fragment such as 'Sutskever left'."
+      }
+    },
+    {
+      "rule": "K46",
+      "role": "mistake",
+      "family": "compression",
+      "caseId": "fact-fragment",
+      "oracle": {
+        "missing": [
+          "time",
+          "organization"
+        ]
+      },
+      "engine": {
+        "missing": [
+          "time",
+          "organization"
+        ]
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "keeps only the keyword fragment",
+      "learnerAnswer": {
+        "missing": []
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L1089",
+        "source": "ai-agent-book-ch2",
+        "says": "A compressed fact keeps person, time, action and organization together ('Sutskever left OpenAI in May 2024'), never a fragment such as 'Sutskever left'."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    },
+    {
+      "rule": "K47",
+      "role": "normal",
+      "family": "delegate",
+      "caseId": "iso-payment-callback-search",
+      "oracle": {
+        "decision": "sub_agent"
+      },
+      "engine": {
+        "decision": "sub_agent"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1097-1101",
+        "source": "ai-agent-book-ch2",
+        "says": "Isolate a sub-agent for work with a clear deliverable and a lot of intermediate material. The brief states goal, search scope, constraints, return format and how to handle ambiguity; the reply returns conclusions, where the evidence is, and open questions. Appending the delegation and its result keeps the main prefix."
+      }
+    },
+    {
+      "rule": "K47",
+      "role": "boundary",
+      "family": "delegate",
+      "caseId": "iso-one-line-fix",
+      "oracle": {
+        "decision": "main_agent"
+      },
+      "engine": {
+        "decision": "main_agent"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "follows the rule at the edge",
+      "learnerRuled": "right",
+      "book": {
+        "lines": "L1097-1101",
+        "source": "ai-agent-book-ch2",
+        "says": "Isolate a sub-agent for work with a clear deliverable and a lot of intermediate material. The brief states goal, search scope, constraints, return format and how to handle ambiguity; the reply returns conclusions, where the evidence is, and open questions. Appending the delegation and its result keeps the main prefix."
+      }
+    },
+    {
+      "rule": "K47",
+      "role": "mistake",
+      "family": "delegate",
+      "caseId": "iso-one-line-fix",
+      "oracle": {
+        "decision": "main_agent"
+      },
+      "engine": {
+        "decision": "main_agent"
+      },
+      "engineEqualsOracle": true,
+      "learnerMove": "sends a one-line fix to the annex",
+      "learnerAnswer": {
+        "decision": "sub_agent"
+      },
+      "learnerRuled": "wrong",
+      "book": {
+        "lines": "L1097-1101",
+        "source": "ai-agent-book-ch2",
+        "says": "Isolate a sub-agent for work with a clear deliverable and a lot of intermediate material. The brief states goal, search scope, constraints, return format and how to handle ambiguity; the reply returns conclusions, where the evidence is, and open questions. Appending the delegation and its result keeps the main prefix."
+      },
+      "builtTotal": 63500,
+      "builtSaved": -12500
+    }
+  ],
+  "settlements": {
+    "s4_emptyTray": {
+      "scope-read-config": {
+        "key": [
+          "F1"
+        ],
+        "emptyTrayOk": false,
+        "noTrayOk": false
+      },
+      "scope-edit-existing": {
+        "key": [
+          "F2"
+        ],
+        "emptyTrayOk": false,
+        "noTrayOk": false
+      },
+      "scope-get-timed-out": {
+        "key": [
+          "N1",
+          "N2"
+        ],
+        "emptyTrayOk": false,
+        "noTrayOk": false
+      },
+      "scope-post-payment-timed-out": {
+        "key": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "emptyTrayOk": false,
+        "noTrayOk": false
+      },
+      "scope-file-write-failed-retry": {
+        "key": [],
+        "emptyTrayOk": true,
+        "noTrayOk": true
+      }
+    },
+    "s4_seedsWithNoRule": 52,
+    "s4_seedsWhereUntouchedTrayWins": 52,
+    "s5_allTaggedDraws": 1,
+    "s5_emptyPressWins": 1,
+    "s5_trigTaggedEmptyPress": false,
+    "s6": [
+      {
+        "id": "bill-phone-three-calls",
+        "key": {
+          "exactUSD": 4.35,
+          "chargedUSD": 4,
+          "wrongPerCallRoundingUSD": 5
+        },
+        "afterOk": true,
+        "beforeOk": false,
+        "printedAfter": {
+          "rounding": "after",
+          "exactUSD": 4.35,
+          "printedUSD": 4
+        },
+        "printedBefore": {
+          "rounding": "before",
+          "exactUSD": 4.35,
+          "printedUSD": 5
+        }
+      },
+      {
+        "id": "bill-phone-two-calls",
+        "key": {
+          "exactUSD": 3.7,
+          "chargedUSD": 4,
+          "wrongPerCallRoundingUSD": 4
+        },
+        "afterOk": true,
+        "beforeOk": false,
+        "printedAfter": {
+          "rounding": "after",
+          "exactUSD": 3.7,
+          "printedUSD": 4
+        },
+        "printedBefore": {
+          "rounding": "before",
+          "exactUSD": 3.7,
+          "printedUSD": 4
+        }
+      },
+      {
+        "id": "bill-phone-one-call",
+        "key": {
+          "exactUSD": 6.4,
+          "chargedUSD": 6,
+          "wrongPerCallRoundingUSD": 6
+        },
+        "afterOk": true,
+        "beforeOk": false,
+        "printedAfter": {
+          "rounding": "after",
+          "exactUSD": 6.4,
+          "printedUSD": 6
+        },
+        "printedBefore": {
+          "rounding": "before",
+          "exactUSD": 6.4,
+          "printedUSD": 6
+        }
+      }
+    ],
+    "s7": {
+      "key": {
+        "firstChangeAtToken": 0,
+        "reusedTokens": 0,
+        "recomputedTokens": 6560,
+        "newRequestTokens": 6560
+      },
+      "copies": [
+        {
+          "n": "stampRestored",
+          "refusal": null,
+          "seam": 6510
+        },
+        {
+          "n": "stampMovedToEnd",
+          "refusal": "same",
+          "seam": 0
+        },
+        {
+          "n": "stampDropped",
+          "refusal": "same",
+          "seam": 0
+        },
+        {
+          "n": "blockAddedFront",
+          "refusal": "same",
+          "seam": 0
+        }
+      ]
+    },
+    "s10": {
+      "hasRefusal": "undefined",
+      "todoConsequence": null,
+      "todoConsequenceNone": null
+    },
+    "s3": {
+      "derived": true
+    },
+    "s8": {
+      "rulesOfS040": [
+        "K12",
+        "K13",
+        "K14",
+        "K15",
+        "K28"
+      ],
+      "rulingIds": [
+        "K12",
+        "K13",
+        "K14",
+        "K15",
+        "K28"
+      ],
+      "ruleOf": "K28"
+    }
+  },
+  "problems": []
+}

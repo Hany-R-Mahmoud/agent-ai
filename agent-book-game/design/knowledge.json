@@ -137,7 +137,7 @@
         "K5"
       ],
       "mechanic": "S009 run-loop bench: read the roll of scripted Clerk replies, set the three brass dials (model calls, tool messages, total messages) and the finished or stopped flag, and know the loop stops at the eighth call.",
-      "verification": "Step S009 (?step=S009): run-loop.check(c, build) against data/expected/run-loop.json (modelCalls, toolMessages, totalMessages, roles, outcome); follow: loop-vancouver and loop-final-on-call-eight gives ok:true; violate: loop-final-on-call-nine or loop-never-final (final reply read after the cap) gives ok:false and the ruling names the rule.",
+      "verification": "Step S009 (?step=S009): run-loop.check(c, build) against data/expected/run-loop.json (modelCalls, toolMessages, totalMessages, outcome; roles is in the key and the engine answer but check does not compare it: the build has no roles dial and totalMessages is always 2 + modelCalls + toolMessages); follow: loop-vancouver and loop-final-on-call-eight gives ok:true; violate: loop-final-on-call-nine or loop-never-final (final reply read after the cap) gives ok:false and the ruling names the rule.",
       "actionTags": [
         "K8:follow",
         "K8:violate"
@@ -334,7 +334,7 @@
         "K18"
       ],
       "mechanic": "S023 cache-cost bench: drag a write, read or plain wax stamp onto each request on the rail, so the write is paid once and each later hit pays the read price.",
-      "verification": "Step S023 (?step=S023): cache-cost.check(c, build) against data/expected/cache-cost.json (perRequest, total, noCacheTotal, saved); follow: cost-five-in-ttl (write once, read four times) and cost-single-request (plain) gives ok:true; violate: cost-single-request stamped write (net loss) gives ok:false and the ruling names the rule.",
+      "verification": "Step S023 (?step=S023): cache-cost.check(c, build) against data/expected/cache-cost.json (perRequest, total, noCacheTotal, saved); the build is one stamp per request (write, read or plain) and every request goes through the cache, so the key never holds plain (finding F-5); follow: cost-five-in-ttl (write once, read four times) and cost-single-request (write: 13,000 against 10,500 with no cache, a net loss of 2,500 that the ruling's till shows) gives ok:true; violate: cost-five-in-ttl with a write stamp on every request (63,500 against 17,500) gives ok:false and the ruling names the rule; a plain stamp gives ok:false too, even on cost-single-request where plain is the cheaper build (10,500 against 13,000).",
       "actionTags": [
         "K19:follow",
         "K19:violate"
@@ -352,7 +352,7 @@
         "K12"
       ],
       "mechanic": "S025 layout bench: order the seven slips by stability (shared first, then profiles, state, observations) and place field slips after the shared block so the ghost queue shares one prefix.",
-      "verification": "Step S025 (?step=S025): layout.check(c, build) against data/expected/layout.json (order); follow: layout-order and layout-variants-moved-after gives ok:true; violate: layout-variants-book-three-before (2 x 2 x 2 = 8 shelves) gives ok:false and the ruling names the rule.",
+      "verification": "Step S025 (?step=S025): layout.check(c, build) against data/expected/layout.json (order for layout-order; prefixVariants for the layout-variants cases); follow: layout-order and layout-variants-moved-after (1 prefix) gives ok:true; violate: layout-variants-book-three-before with the count left at 1 (key 8: 2 x 2 x 2 shelves) gives ok:false and the ruling names the rule.",
       "actionTags": [
         "K20:follow",
         "K20:violate"
@@ -408,7 +408,7 @@
         "K12"
       ],
       "mechanic": "S026 prefix-binding bench: tap the waxed cloud blocks that the edit pin cracks (the pinned message and every block after it), drag the capsule to the service door, or drag a trimmed rack to the accepted or refused tray.",
-      "verification": "Step S026 (?step=S026): reasoning.check(c, build) against data/expected/reasoning.json (invalidated, outcome, allowed); follow: bind-edit-system, bind-edit-m3 and trim-drop-first-two gives ok:true; violate: bind-edit-m3 with only the pinned block cracked, or trim-drop-middle accepted gives ok:false and the ruling names the rule.",
+      "verification": "Step S026 (?step=S026): reasoning.check(c, build) against data/expected/reasoning.json (invalidated and result for the bind cases, allowed for the trim cases); follow: bind-edit-system (error_400), bind-edit-m3 (T3 to T5 invalidated, discard and continue) and trim-drop-first-two gives ok:true; violate: bind-edit-m3 with only T3 cracked, or trim-drop-middle accepted, gives ok:false and the ruling names the rule.",
       "actionTags": [
         "K23:follow",
         "K23:violate"
@@ -457,7 +457,7 @@
       "section": "L704-716, L726",
       "dependsOn": [],
       "mechanic": "S036 billing bench: route the task ticket into the till its type uses (commission only for negotiating a bill down, otherwise fixed fee or prepaid) and set the rounding wheel after the adder for sums.",
-      "verification": "Step S036 (?step=S036): billing.check(c, build) against data/expected/billing.json (billingType and the amount fields); follow: bill-type-negotiate-80-to-60 and bill-phone-three-calls gives ok:true; violate: bill-avoided-increase routed to the commission till gives ok:false and the ruling names the rule.",
+      "verification": "Step S036 (?step=S036): billing.check(c, build) against data/expected/billing.json (billingType for the type cases; savingsUSD and commissionUSD; countedSavingsUSD; chargedUSD with the rounding order, which must be after the sum even where both orders print the same dollars; mode for the thresholds); follow: bill-type-negotiate-80-to-60 (commission till) and bill-phone-three-calls (charged 4, not 5) gives ok:true; violate: bill-avoided-increase with the avoided increase counted as savings (counted above 0, key 0), or bill-type-cancel-80-service routed to the commission till (key fixed_fee), gives ok:false and the ruling names the rule.",
       "actionTags": [
         "K26:follow",
         "K26:violate"
@@ -563,7 +563,7 @@
         "K31"
       ],
       "mechanic": "S046 skill-routing bench: read each spine's use and skip glyphs when routing an errand, and note that a typed command clip loads the body directly.",
-      "verification": "Step S046 (?step=S046): skills.check(c, build) against data/expected/skills.json (skill, bodyArrives, nextReference); follow: skill-slash-pptx and skill-endpoint-tests gives ok:true; violate: skill-api-design-chat sent to the broad \"help with backend\" spine gives ok:false and the ruling names the rule.",
+      "verification": "Step S046 (?step=S046): skills.check(c, build) against data/expected/skills.json (skill, bodyArrives, nextReference); follow: skill-slash-pptx (the client expands the body directly) and skill-endpoint-tests (the model loads the body) gives ok:true; violate: skill-api-design-chat with api-integration-tests loaded (the task is in its skip list; the key is no skill) gives ok:false and the ruling names the rule.",
       "actionTags": [
         "K32:follow",
         "K32:violate"
@@ -672,7 +672,7 @@
         "K19"
       ],
       "mechanic": "S061 status-cost bench: drag the new status chip into the old spot or onto the tail with the case numbers set on the dials, and read both lanes' tills.",
-      "verification": "Step S061 (?step=S061): status-bar.check(c, build) against data/expected/status-bar.json (both lane costs and the cheaper lane); follow: status-cost-book (450 against 8100) and status-cost-break-even gives ok:true; violate: status-cost-long-status with replacing chosen by habit gives ok:false and the ruling names the rule.",
+      "verification": "Step S061 (?step=S061): status-bar.check(c, build) against data/expected/status-bar.json (replaceCost, appendCost, cheaper); follow: status-cost-book (replace 8,100 against append 450, append cheaper) and status-cost-break-even (2,250 each, equal) gives ok:true; violate: status-cost-book with replace chosen by habit (removing old statuses is always cheaper) gives ok:false and the ruling names the rule; status-cost-long-status (replace 3,420 against append 9,500) is the counter-case where replace is the key.",
       "actionTags": [
         "K38:follow",
         "K38:violate"
@@ -708,7 +708,7 @@
         "K39"
       ],
       "mechanic": "S065 pet-shop bench: after add, remove and change events place the tally beads so the ledger counts are updated from the events and not recounted.",
-      "verification": "Step S065 (?step=S065): pet-shop.check(c, build) against data/expected/pet-shop.json (route, answer); follow: pet-events-swap-37 and pet-events-add-and-remove gives ok:true; violate: pet-events-three-events with the whole wall recounted gives ok:false and the ruling names the rule.",
+      "verification": "Step S065 (?step=S065): pet-shop.check(c, build) against data/expected/pet-shop.json (totals and summaryUpdates for the event cases); follow: pet-events-swap-37 (89 black, 11 white, 1 update) and pet-events-add-and-remove (91, 9, 2 updates) gives ok:true; violate: pet-events-three-events with the whole wall recounted (summaryUpdates 0, key 3; totals stay 90 and 10) gives ok:false and the ruling names the rule.",
       "actionTags": [
         "K40:follow",
         "K40:violate"
@@ -742,7 +742,7 @@
       "section": "L1040, L1064",
       "dependsOn": [],
       "mechanic": "S068 compress-trigger bench: the window gauge reads the latest request's input, while the usage counter (cumulative tokens) and the character ratio are separate dials that do not move the press.",
-      "verification": "Step S068 (?step=S068): compression.check(c, build) against data/expected/compression.json (threshold, compress); follow: trig-cumulative-vs-latest (hold on the latest) and ratio-citations gives ok:true; violate: trig-cumulative-vs-latest with the press pulled on the cumulative dial gives ok:false and the ruling names the rule.",
+      "verification": "Step S068 (?step=S068): compression.check(c, build) against data/expected/compression.json (cumulative, cumulativeTriggers and latestTriggers for trig-cumulative-vs-latest; ratioPercent for ratio-citations); follow: trig-cumulative-vs-latest (cumulative 150,000 triggers, the latest request does not: hold) and ratio-citations (4.1%) gives ok:true; violate: trig-cumulative-vs-latest with the press pulled on the cumulative dial (latestTriggers read as true) gives ok:false and the ruling names the rule.",
       "actionTags": [
         "K42:follow",
         "K42:violate"
