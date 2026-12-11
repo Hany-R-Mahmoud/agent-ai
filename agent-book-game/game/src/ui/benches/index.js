@@ -29,6 +29,7 @@ import delegate from './delegate.js';
 import billing from './billing.js';
 import reasoning from './reasoning.js';
 import promptRules from './prompt-rules.js';
+import statusBar from './status-bar.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
@@ -45,4 +46,5 @@ export const plugins = {
   'prefix-cache': prefixCache,
   delegate,
   billing,
+  'status-bar': statusBar,
 };

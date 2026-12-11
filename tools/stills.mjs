@@ -389,6 +389,69 @@ try {
     };
     if (process.argv.includes('--only=sop')) { await sopStills(); await ctx.close(); continue; }
 
+    // S056, the status-bar bench (call-count): a docket in hand, the first case placed and probed, a wrong commit, a TODO stamp (a retry draw), a review counter-case.
+    // `--only=status` runs just these.
+    const statusStills = async () => {
+      const sact = (a) => page.locator(`[data-ga-action="${a}"]`).first().click({ timeout: 3000 });
+      const lay = (name) => page.evaluate((n) => {
+        const cap = document.querySelector('.capsule.st');
+        const hint = document.querySelector('.hint')?.getBoundingClientRect();
+        const hall = document.querySelector('.hallmap')?.getBoundingClientRect();
+        const small = [...cap.querySelectorAll('*')].filter((e) => [...e.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length;
+        return `${n}: capsule ${cap.scrollHeight}/${cap.clientHeight} high, hint bottom ${hint ? Math.round(hint.bottom) : 'n/a'} vs hallmap top ${hall ? Math.round(hall.top) : 'n/a'}, ${small} text nodes under 14px`;
+      }, name);
+      await open();
+      await jump('S056');
+      await sact('pick:0');
+      await save('status-hand');
+      note(`${w}x${h} ${await lay('status hand')}`);
+      await sact('put:Xfinity');
+      await sact('pick:1');
+      await sact('put:Xfinity');
+      await sact('pick:2');
+      await sact('put:Xfinity');
+      await save('status-bench');
+      await sact('probe');
+      await save('status-probe');
+      note(`${w}x${h} status probe note: ${await page.locator('.st-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await open(); // a wrong commit: one docket placed, two left in the spike
+      await jump('S056');
+      await sact('pick:0');
+      await sact('put:Xfinity');
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('status-ruling');
+      note(`${w}x${h} status ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      for (let n = 0; n < 40; n += 1) { // from the ruling to the retry draw; empty commits until a retry draw is a TODO stamp
+        await sact('continue');
+        await settle(page);
+        if (await page.evaluate(() => 'status' in window.__abg.state().case)) break;
+        await page.locator('button.lever').click({ timeout: 3000 });
+        await settle(page);
+      }
+      if (await page.evaluate(() => 'status' in window.__abg.state().case)) {
+        await sact('pick:0');
+        await save('status-todo');
+        note(`${w}x${h} status todo: ${await page.evaluate(() => window.__abg.state().case.status)}`);
+      }
+      await open(); // a review draw (the first replay seed is odd): a duplicate on c1 and a retry on c2, placed with merges
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S056');
+      const c = await page.evaluate(() => window.__abg.state().case);
+      if (c.events) {
+        const seen = new Map();
+        for (const [i, e] of c.events.entries()) {
+          const root = seen.get(`${e.merchant}/${e.callId}`) ?? null;
+          if (root === null) seen.set(`${e.merchant}/${e.callId}`, i);
+          await sact(`pick:${i}`);
+          await sact((e.event === 'retry' ? c.budgetCounts === 'calls' : root !== null) && root !== null ? `merge:${root}` : `put:${e.merchant}`);
+        }
+        await save('status-review');
+        note(`${w}x${h} status review case: ${c.id} ${c.events.length} dockets, basis ${c.budgetCounts}`);
+      }
+    };
+    if (process.argv.includes('--only=status')) { await statusStills(); await ctx.close(); continue; }
+
     await open();
     await save('title');
 

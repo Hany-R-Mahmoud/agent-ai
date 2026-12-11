@@ -1,0 +1,88 @@
+/* Status-bar bench (S056): the limit ticket, a spike of dockets, a peg per merchant on the tally board, the TODO stamp sockets. Tokens only; classes start with st-. Loaded after book.css. */
+.capsule.st { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.6fr); gap: 16px; padding: 10px 12px; overflow: auto; overscroll-behavior: contain; align-items: start; }
+.st-main, .st-work { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.st-cap { font: 800 var(--fs-base)/1.1 var(--font-head); color: var(--fg); margin: 0 0 4px; }
+.st-ticket { background: var(--white); border: var(--bw) solid var(--fg); border-left: 8px solid var(--violet-deep); border-radius: var(--r-md); padding: 8px 12px; box-shadow: var(--shadow-sm); }
+.st-ticket p { margin: 0 0 4px; font-size: var(--fs-sm); line-height: 1.35; }
+.st-facts b { font-family: var(--font-head); font-size: var(--fs-base); }
+.st-legend { color: var(--fg-soft); }
+.st-legend b { color: var(--fg); }
+.st-later { margin: 0; padding: 10px 12px; background: var(--muted); border: var(--bw) dashed var(--fg); border-radius: var(--r-md); font-size: var(--fs-sm); }
+
+/* the spike: one slip per notice, picked up with a tap */
+.st-work:not(.todo) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; align-items: start; }
+.st-dockets, .st-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.st-docket { width: 100%; min-height: var(--tap); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 8px; text-align: left; padding: 4px 10px 4px 8px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-left: 8px solid var(--violet-deep); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: inherit; }
+.st-docket.retry { border-left-color: var(--pink); }
+.st-docket.placed { background: var(--muted); border-style: dashed; border-left-style: solid; box-shadow: none; }
+.st-docket[aria-pressed="true"] { background: var(--amber); border-style: solid; box-shadow: var(--shadow-sm); }
+.st-docket:hover { background: var(--amber-tint); }
+.st-docket[aria-pressed="true"]:hover { background: var(--amber); }
+.st-id { font: 800 var(--fs-base)/1 var(--font-mono); }
+.st-who { font: 700 var(--fs-sm)/1.2 var(--font-body); overflow-wrap: anywhere; }
+.st-ev { font: 700 var(--fs-xs)/1.3 var(--font-body); padding: 0 8px; background: var(--amber-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-full); }
+.retry .st-ev { background: var(--pink-tint); }
+.st-where { grid-column: 1 / -1; font: 600 var(--fs-xs)/1.2 var(--font-body); color: var(--fg-soft); }
+.st-docket[aria-pressed="true"] .st-where { color: var(--fg); }
+
+/* the board: a peg per merchant holding the dockets that stand on it, and a slot to drop a docket */
+.st-pegs { display: flex; flex-direction: column; gap: 8px; }
+.st-peg { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: var(--violet-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-md); }
+.st-pegtop { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.st-pname { font: 800 var(--fs-base)/1.1 var(--font-head); }
+.st-pegtop small { font: 700 var(--fs-xs)/1.2 var(--font-body); color: var(--fg-soft); }
+.st-stub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; width: 100%; min-height: var(--tap); padding: 4px 10px; text-align: left; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: inherit; }
+.st-stub.live { cursor: pointer; outline: var(--bw) dashed var(--fg); outline-offset: 2px; }
+.st-stub.live:hover { background: var(--amber-tint); }
+.st-own, .st-merged { font: 700 var(--fs-xs)/1.3 var(--font-body); padding: 0 8px; border: var(--bw) solid var(--fg); border-radius: var(--r-full); }
+.st-own { background: var(--pink-tint); }
+.st-merged { background: var(--mint-tint); }
+.st-slot, .st-sock { min-height: var(--tap); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 10px; text-align: center; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 700 var(--fs-sm)/1.2 var(--font-body); }
+.st-slot:disabled, .st-sock:disabled { background: var(--muted); border-style: dashed; cursor: default; color: var(--fg); }
+.st-slot:enabled, .st-sock:enabled { cursor: pointer; outline: var(--bw) dashed var(--fg); outline-offset: 2px; box-shadow: var(--shadow-sm); }
+.st-slot:enabled:hover, .st-sock:enabled:hover { background: var(--amber-tint); }
+
+/* TODO stamp: the status docket and two sockets */
+.st-work.todo { gap: 10px; }
+.st-piece { align-self: flex-start; min-height: var(--tap); display: inline-flex; align-items: center; gap: 8px; padding: 0 14px 0 8px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-full); box-shadow: var(--shadow-sm); font: 800 var(--fs-sm)/1 var(--font-head); color: var(--fg); }
+.st-piece[aria-pressed="true"] { background: var(--amber); }
+.st-token { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--pink); border: var(--bw) solid var(--fg); }
+.st-socks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.st-sock { min-height: 84px; flex-direction: column; font-size: var(--fs-base); }
+.st-sock.accept { background: var(--mint-tint); }
+.st-sock.refuse { background: var(--pink-tint); }
+.st-sock:disabled.accept, .st-sock:disabled.refuse { border-style: solid; }
+.st-sock[aria-pressed="true"] { box-shadow: var(--shadow-sm); }
+.st-ico { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.st-here { font-size: var(--fs-xs); font-weight: 800; background: var(--pink); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 0 8px; line-height: 1.3; }
+
+/* probe */
+.st-probebar { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.st-go { min-height: var(--tap); padding: 0 16px; background: var(--violet-deep); color: var(--on-accent); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 700 var(--fs-sm)/1 var(--font-body); }
+.st-go:disabled { background: var(--muted); color: var(--fg-soft); border-style: dashed; box-shadow: none; cursor: default; }
+.st-note { flex: 1 1 220px; background: var(--white); border: var(--bw) solid var(--fg); border-left: 8px solid var(--amber); border-radius: var(--r-sm); padding: 3px 10px; font-size: var(--fs-sm); line-height: 1.3; }
+.st-note p { margin: 2px 0; }
+.st-docket:focus-visible, .st-stub.live:focus-visible, .st-slot:focus-visible, .st-sock:focus-visible, .st-piece:focus-visible, .st-go:focus-visible { outline: 3px solid var(--violet-deep); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .st-docket, .st-stub, .st-slot, .st-sock, .st-piece, .st-go { transition: transform var(--dur) var(--ease-bounce), box-shadow var(--dur) var(--ease-bounce), background-color var(--dur) ease; }
+  .st-docket:hover, .st-piece:hover, .st-slot:enabled:hover, .st-sock:enabled:hover, .st-go:enabled:hover { transform: translate(-1px, -1px); }
+  .st-docket:active, .st-piece:active, .st-slot:enabled:active, .st-sock:enabled:active, .st-go:active { transform: translate(2px, 2px); box-shadow: none; }
+}
+
+/* phone 390 x 844: one column; the ticket, the dockets, the pegs, then the probe */
+@media (max-width: 600px) {
+  .capsule.st { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+  .st-ticket { padding: 4px 10px; }
+  .st-ticket .st-cap { display: none; }
+  .st-ticket p { margin: 0 0 2px; line-height: 1.25; }
+  .st-work:not(.todo) { display: flex; flex-direction: column; gap: 8px; }
+  .st-dockets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .st-docket { grid-template-columns: auto minmax(0, 1fr); padding: 2px 8px 2px 6px; }
+  .st-docket .st-ev { grid-column: 1 / -1; justify-self: start; }
+  .st-docket .st-who { font-size: var(--fs-xs); }
+  .st-socks { gap: 6px; }
+  .st-sock { min-height: var(--tap); flex-direction: row; }
+  .st-hint { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+  .st-hint .putdown { margin: 0; }
+}

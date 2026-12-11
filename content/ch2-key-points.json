@@ -844,6 +844,28 @@
         { "text": "A missing file exits at the check step: log the error and stop.", "lines": [682, 682] },
         { "text": "At preprocessing, a configuration file is backed up first and a large file (>1 MB) is processed as a stream.", "lines": [687, 689] }
       ]
+    },
+    {
+      "id": "K35",
+      "section": "L884-934, L991",
+      "points": [
+        { "text": "Statistics used repeatedly should preferably be maintained incrementally by code.", "lines": [888, 888] },
+        { "text": "Having the model rescan and recount the history costs reasoning tokens and invites missed or double counts.", "lines": [888, 888] },
+        { "text": "After each call the runtime updates the count and returns: this is call #3 to Xfinity, limit reached.", "lines": [886, 886] },
+        { "text": "The execution layer checks subsequent dial-out requests against the count.", "lines": [886, 886] },
+        { "text": "A single incorrect \"already called three times\" can change subsequent actions.", "lines": [991, 991] },
+        { "text": "Leave counts, times, and state transitions to the program; for semantic work, the model extracts items and code aggregates.", "lines": [991, 991] }
+      ]
+    },
+    {
+      "id": "K37",
+      "section": "L983",
+      "points": [
+        { "text": "TODO list management provides two tools: rewrite_todo_list and update_todo_status.", "lines": [983, 983] },
+        { "text": "Each item has a unique identifier, content, a timestamp, and one of four statuses.", "lines": [983, 983] },
+        { "text": "The four statuses are pending, in_progress, completed, and cancelled.", "lines": [983, 983] },
+        { "text": "The list keeps what has been done and what remains in one place.", "lines": [983, 983] }
+      ]
     }
   ]
 }
