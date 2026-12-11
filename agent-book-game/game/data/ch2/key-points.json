@@ -3003,6 +3003,52 @@
      ]
     }
    ]
+  },
+  "K24": {
+   "points": [
+    {
+     "text": "Markdown headings suit sections and steps; XML-style tags suit separating blocks with different purposes.",
+     "lines": [
+      648,
+      648
+     ]
+    },
+    {
+     "text": "Tag names should state the purpose of their content so the model sees how the blocks relate.",
+     "lines": [
+      648,
+      648
+     ]
+    },
+    {
+     "text": "The file group holds the path check before reading and the backup before modifying a file.",
+     "lines": [
+      657,
+      658
+     ]
+    },
+    {
+     "text": "The network group: 30-second timeout, at most 3 retries, and confirming execution status before retrying side-effect requests.",
+     "lines": [
+      663,
+      665
+     ]
+    },
+    {
+     "text": "Markdown gives a readable hierarchy; <file_operation> and <network_request> delimit the scope of each set of rules.",
+     "lines": [
+      669,
+      669
+     ]
+    },
+    {
+     "text": "\"Retry at most 3 times\" applies only to network requests; editing a file follows the backup rule.",
+     "lines": [
+      669,
+      669
+     ]
+    }
+   ]
   }
  }
 }
