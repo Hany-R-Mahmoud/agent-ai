@@ -137,10 +137,11 @@ const tok = (r) => 10 + pickInt(r, 4991); // 10 to 5,000
 // drop or append. Odd seed = counter-case: the change is at the front (nothing reused) or there is none (all reused); tool-loading: an early
 // insert that costs little, or an append after a long history. Even seed = a plain draw. kv-work (not named by `replay`): only N varies, odd
 // seeds draw a large N where N squared tempts.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const r = mulberry32(seed);
-  const id = `prefix-cache-s${seed}${tag ? `-${tag}` : ''}`;
-  const odd = seed % 2 === 1;
+  const id = `prefix-cache-s${seed}${sfx ? `-${sfx}` : ''}`;
+  const odd = seed % 2 === 1 && variant !== 'retry';
   if (tag === 'kv-work') {
     const n = odd ? 50 + pickInt(r, 101) : 2 + pickInt(r, 149);
     return { id, tag, rules: ['K16'], ask: `Generating token by token up to position ${n}: how many position computations happen without any KV cache, and with it?`, synthetic: true, positions: n };

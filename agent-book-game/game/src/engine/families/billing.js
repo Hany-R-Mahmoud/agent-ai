@@ -140,12 +140,14 @@ const ASK_THRESHOLD = 'Rules: above 60% goes into the refundable mode; below 30%
 
 // Same seed, same case. Varies what the family's `replay` names: task kinds, bills, minutes per call (1 to 180), success likelihood.
 // Odd seed = counter-case: the likelihood is exactly 0.30 or 0.60 (undefined, not "above 60%"). Even seed = a plain draw of one of the five kinds.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
+  const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
-  const id = `billing-s${seed}${tag ? `-${tag}` : ''}`;
+  const id = `billing-s${seed}${sfx ? `-${sfx}` : ''}`;
   const head = { id, tag: tag ?? 'billing', synthetic: true };
   const threshold = (pct) => ({ ...head, rules: ['K27'], ask: ASK_THRESHOLD, successLikelihood: pct / 100 });
-  if (seed % 2) return threshold(pickInt(r, 2) ? 60 : 30);
+  if (odd) return threshold(pickInt(r, 2) ? 60 : 30);
   const kind = pickInt(r, 5);
   if (kind === 0) return { ...head, rules: ['K26'], ask: ASK_TYPE, taskKind: KINDS[pickInt(r, KINDS.length)] };
   if (kind === 1) {

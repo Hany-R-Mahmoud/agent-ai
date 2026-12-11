@@ -201,15 +201,16 @@ function genBinding(r, odd) {
 }
 
 // Same seed, same case. Varies what the family's `replay` names: protocol, tools present, what is passed back, the edited position, the trimmed blocks.
-// Odd seed = the concept's counter-case; even seed = a plain draw. Tags: 'passback' (default) or 'prefix-binding'.
-export function generate(seed, tag) {
+// Odd seed = the concept's counter-case (never on a 'retry' draw); even seed = a plain draw. Tags: 'passback' (default) or 'prefix-binding'.
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
+  const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
-  const family = tag === 'prefix-binding' ? tag : 'passback'; // the machine passes 'review'/'retry' as the tag: S016 draws passback (S026 needs the step tag: tag-fix)
-  if (family !== 'passback' && family !== 'prefix-binding') throw new Error(`unknown reasoning tag ${family}`);
-  const body = family === 'passback' ? genPassback(r, seed % 2 === 1) : genBinding(r, seed % 2 === 1);
+  const family = ['passback', 'prefix-binding'].includes(tag) ? tag : 'passback'; // an unknown or missing kind draws the default
+  const body = family === 'passback' ? genPassback(r, odd) : genBinding(r, odd);
   const { ask, ...rest } = body;
   return {
-    id: `reasoning-s${seed}${tag ? `-${tag}` : ''}`,
+    id: `reasoning-s${seed}${sfx ? `-${sfx}` : ''}`,
     tag: family,
     rules: family === 'passback' ? ['K21', 'K22'] : ['K23'],
     ask: ask ?? PASSBACK_ASK,

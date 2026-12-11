@@ -81,16 +81,18 @@ const ASK = {
 // Same seed, same case. Varies the task shape and which brief and reply fields are present (the family's `replay`).
 // Odd seed = counter-case: a task so small that keeping it is right, or a brief with exactly one field missing.
 // Even seed = a plain draw of any shape.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
+  const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
-  const kind = seed % 2 ? ['route', 'brief'][pickInt(r, 2)] : ['route', 'brief', 'reply'][pickInt(r, 3)];
-  const c = { id: `delegate-s${seed}${tag ? `-${tag}` : ''}`, tag: tag ?? 'delegate', rules: ['K47'], ask: ASK[kind], synthetic: true };
+  const kind = odd ? ['route', 'brief'][pickInt(r, 2)] : ['route', 'brief', 'reply'][pickInt(r, 3)];
+  const c = { id: `delegate-s${seed}${sfx ? `-${sfx}` : ''}`, tag: tag ?? 'delegate', rules: ['K47'], ask: ASK[kind], synthetic: true };
   if (kind === 'route') {
-    if (seed % 2) return { ...c, clearDeliverable: true, muchIntermediateMaterial: false };
+    if (odd) return { ...c, clearDeliverable: true, muchIntermediateMaterial: false };
     return { ...c, clearDeliverable: r() < 0.5, muchIntermediateMaterial: r() < 0.5 };
   }
   const list = kind === 'brief' ? BRIEF : REPLY;
-  const drop = seed % 2 ? pickInt(r, list.length) : -1; // counter-case: one field left out
-  const has = seed % 2 ? list.filter((_, i) => i !== drop) : list.filter(() => r() < 0.5);
+  const drop = odd ? pickInt(r, list.length) : -1; // counter-case: one field left out
+  const has = odd ? list.filter((_, i) => i !== drop) : list.filter(() => r() < 0.5);
   return { ...c, [kind === 'brief' ? 'briefHas' : 'replyHas']: has };
 }

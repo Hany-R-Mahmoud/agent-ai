@@ -115,9 +115,10 @@ const ASK = 'Is this message list ready to send for the next model call? Name ea
 // Same seed, same case. Varies what the family's `replay` names: the planted defect (or none), tool names, call ids, result order.
 // Odd seeds are the concept's counter-case (the fix that won the first pass is the wrong move): a capsule that looks faulty and is ready
 // (results out of order, arguments not valid JSON but the error already reported). Even seeds are a plain draw.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const r = mulberry32(seed);
-  const counter = seed % 2 === 1;
+  const counter = seed % 2 === 1 && variant !== 'retry';
   const pool = [...TOOLS];
   const [a] = pool.splice(pickInt(r, pool.length), 1);
   const [b] = pool.splice(pickInt(r, pool.length), 1);
@@ -151,7 +152,7 @@ export function generate(seed, tag) {
     }
   }
   return {
-    id: `messages-s${seed}${tag ? `-${tag}` : ''}`,
+    id: `messages-s${seed}${sfx ? `-${sfx}` : ''}`,
     tag: tag ?? 'messages',
     rules: ['K4', 'K5', 'K6', 'K7'],
     ask: ASK,

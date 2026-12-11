@@ -173,7 +173,7 @@ const PLAIN_EXT = ['log', 'csv', 'txt'];
 
 // Odd seed = the K24 trap: file_operation + retry (no rule applies) or a network retry with side effects (N3 joins N1 and N2).
 // Even seed = a plain draw: read, modify, or a network retry without side effects.
-function genScope(r, seed) {
+function genScope(r, odd) {
   const plain = [
     { scope: 'file_operation', kind: 'read', externalSideEffects: false },
     { scope: 'file_operation', kind: 'modify', externalSideEffects: false },
@@ -183,18 +183,18 @@ function genScope(r, seed) {
     { scope: 'file_operation', kind: 'retry', externalSideEffects: false },
     { scope: 'network_request', kind: 'retry', externalSideEffects: true },
   ];
-  const pool = seed % 2 ? trap : plain;
+  const pool = odd ? trap : plain;
   return { rules: ['K24'], ask: SCOPE_ASK, prompt: structuredClone(PROMPT), action: pool[pickInt(r, pool.length)] };
 }
 
 // Odd seed = the K25 trap: a missing file, or a file of exactly 1 MB. Even seed = an existing file, 0.1 to 5 MB, never exactly 1.
-function genSop(r, seed) {
+function genSop(r, odd) {
   const isConfig = r() < 0.5;
   const ext = isConfig ? CONFIG_EXT : PLAIN_EXT;
   const extension = ext[pickInt(r, ext.length)];
   let tenths = 1 + pickInt(r, 50);
   let exists = true;
-  if (seed % 2) {
+  if (odd) {
     if (r() < 0.5) exists = false;
     else tenths = 10;
   } else if (tenths === 10) tenths = 11;
@@ -203,13 +203,15 @@ function genSop(r, seed) {
 
 // Same seed, same case. Varies what the family's `replay` names: the action scope, kind and side effects (tag `rule-scope`), or the file's
 // existence, type and size (tag `sop`). Odd seed = counter-case, even seed = plain draw (see above). Default tag `rule-scope`.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
+  const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
   const t = tag === 'sop' ? 'sop' : 'rule-scope';
   return {
-    id: `prompt-rules-s${seed}${tag ? `-${tag}` : ''}`,
+    id: `prompt-rules-s${seed}${sfx ? `-${sfx}` : ''}`,
     tag: tag ?? t,
     synthetic: true,
-    ...(t === 'sop' ? genSop(r, seed) : genScope(r, seed)),
+    ...(t === 'sop' ? genSop(r, odd) : genScope(r, odd)),
   };
 }

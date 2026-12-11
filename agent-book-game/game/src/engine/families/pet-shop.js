@@ -183,13 +183,15 @@ function cancelling(r, cages) {
 // Same seed, same case. Varies what the family's `replay` names: which cages hold the ten white cats (100 cages kept), the query and the events.
 // Odd seed = counter-case: a totals question (the summary answers it, the wall is the tempting source) or events that cancel out
 // (the totals do not move but every event is still one update). Even seed = a plain draw of any shape.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
+  const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
   const white = new Set(shuffled(r, WALL).slice(0, WHITE));
   const rows = Array.from({ length: WALL }, (_, i) => ({ cage: i + 1, cat: white.has(i + 1) ? 'white' : 'black' }));
   const cages = new Map(rows.map((x) => [x.cage, x.cat]));
-  const k = seed % 2 ? ['count', 'cancel'][pickInt(r, 2)] : ['single', 'count', 'new_dimension', 'events'][pickInt(r, 4)];
-  const base = { id: `pet-shop-s${seed}${tag ? `-${tag}` : ''}`, tag: tag ?? 'pet-shop', synthetic: true, cages: rows };
+  const k = odd ? ['count', 'cancel'][pickInt(r, 2)] : ['single', 'count', 'new_dimension', 'events'][pickInt(r, 4)];
+  const base = { id: `pet-shop-s${seed}${sfx ? `-${sfx}` : ''}`, tag: tag ?? 'pet-shop', synthetic: true, cages: rows };
   if (k === 'single') return { ...base, rules: ['K39'], ask: ASK_QUERY, query: { type: 'single', cage: 1 + pickInt(r, WALL) } };
   if (k === 'count') return { ...base, rules: ['K39'], ask: ASK_QUERY, query: { type: 'count' } };
   if (k === 'new_dimension') return { ...base, rules: ['K39'], ask: ASK_QUERY, query: { type: 'new_dimension', question: newDimension(r) } };

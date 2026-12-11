@@ -110,12 +110,13 @@ const ASK = 'Price these requests in normal-input-token units. Which pay the cac
 // Same seed, same case. Varies what the family's `replay` names: prefix size (1,000 to 50,000), request times, new tokens per request, time to
 // live (5 or 60 minutes) and the write factor. Odd seed = counter-case: one request, or a gap longer than the time to live before every request
 // (so every request pays the write). Even seed = a plain draw. Gaps never land exactly `ttl` after the write.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const r = mulberry32(seed);
   const ttl = pickInt(r, 2) ? 60 : 5;
   const writePriceFactor = [1.25, 1.5, 2.0][pickInt(r, 3)];
   const prefixTokens = 1000 + 100 * pickInt(r, 491);
-  const odd = seed % 2 === 1;
+  const odd = seed % 2 === 1 && variant !== 'retry';
   const n = odd && pickInt(r, 2) === 0 ? 1 : 2 + pickInt(r, 5);
   let minute = 0;
   let writtenAt = 0;
@@ -127,7 +128,7 @@ export function generate(seed, tag) {
     requests.push({ minute, newTokens: 100 + 10 * pickInt(r, 41) });
   }
   return {
-    id: `cache-cost-s${seed}${tag ? `-${tag}` : ''}`,
+    id: `cache-cost-s${seed}${sfx ? `-${sfx}` : ''}`,
     tag: tag ?? 'cache-cost',
     rules: ['K18', 'K19'],
     ask: ASK,

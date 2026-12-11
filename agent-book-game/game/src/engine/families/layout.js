@@ -110,17 +110,19 @@ const draw = (r, pool, n) => Array.from({ length: n }, () => pool.splice(pickInt
 // Same seed, same case. Varies what the family's `replay` names: the items and their scopes, the fields before the shared block and their option counts.
 // Odd seed = counter-case (the concept's twist): variants where the fields have large option counts (6 to 12) or none is placed before the shared block.
 // Even seed = a plain draw: an order case (5 to 8 slips) or variants with 2 to 4 options per field.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
+  const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
-  const base = { id: `layout-s${seed}${tag ? `-${tag}` : ''}`, tag: tag ?? 'layout', rules: ['K20'], synthetic: true };
+  const base = { id: `layout-s${seed}${sfx ? `-${sfx}` : ''}`, tag: tag ?? 'layout', rules: ['K20'], synthetic: true };
   const orderCase = r() < 0.5;
-  if (seed % 2 === 0 && orderCase) {
+  if (!odd && orderCase) {
     const items = draw(r, [...SLIPS], 5 + pickInt(r, 4)).map(([name, scope]) => ({ name, scope }));
     return { ...base, ask: ASK_ORDER, items, scopeOrder: [...SCOPES] };
   }
   const fields = draw(r, [...FIELDS], 3 + pickInt(r, 2));
-  const large = seed % 2 === 1 && r() < 0.5;
-  const none = seed % 2 === 1 && !large;
+  const large = odd && r() < 0.5;
+  const none = odd && !large;
   const optionsPerField = Object.fromEntries(fields.map((f) => [f, large ? 6 + pickInt(r, 7) : 2 + pickInt(r, 3)]));
   const before = none ? 0 : large ? 2 + pickInt(r, fields.length - 1) : pickInt(r, fields.length + 1);
   return { ...base, ask: ASK_VARIANTS, fieldsBeforeSharedContent: fields.slice(0, before), optionsPerField };

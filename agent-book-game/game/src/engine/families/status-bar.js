@@ -169,10 +169,11 @@ function generateCost(r, head, odd) {
 // Same seed, same case. Tag `status-cost` gives K38 cases, anything else call-count (and, on even seeds, an occasional K37 TODO stamp).
 // Varies what `replay` names: merchants, duplicate notices, retries, the counting basis, S (20 to 1,000), N (2 to 30), alpha (0.05 to 0.5), R (0 to 5,000).
 // Odd seed = counter-case: call-count always has a duplicate notice and a retry; status-cost has append winning. Even seed = a plain draw.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const r = mulberry32(seed);
-  const odd = seed % 2 === 1;
-  const head = { id: `status-bar-s${seed}${tag ? `-${tag}` : ''}`, tag: tag ?? 'call-count', synthetic: true };
+  const odd = seed % 2 === 1 && variant !== 'retry';
+  const head = { id: `status-bar-s${seed}${sfx ? `-${sfx}` : ''}`, tag: tag ?? 'call-count', synthetic: true };
   if (tag === 'status-cost') return generateCost(r, head, odd);
   if (!odd && pickInt(r, 5) === 0) {
     const pool = pickInt(r, 2) ? [...TODO_STATUSES] : BAD_STATUSES;

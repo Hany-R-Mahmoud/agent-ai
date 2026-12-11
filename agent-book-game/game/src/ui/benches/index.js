@@ -13,6 +13,8 @@
 //   effects(ctx, consequence, left)?  plain lines for the ruling and the probe slip
 //   after(root, game)?                runs after each render (messages draws its ribbons)
 // Engine side (engine/families/<f>.js): check, consequence, ruling, generate, and `refusal(c, build)` when a probe can be refused (no lamp burnt).
+// `generate(seed, kind, variant)`: `kind` is the step's `tag` in steps.json (unknown or missing = the family's default kind); `variant` is 'review',
+// 'retry' or undefined. An odd seed is a counter-case unless variant is 'retry'. The machine passes both at every draw (game.js).
 // The run-loop plugin (S009) and the 14 later families add one import and one line below.
 import cacheCost from './cache-cost.js';
 import messages from './messages.js';

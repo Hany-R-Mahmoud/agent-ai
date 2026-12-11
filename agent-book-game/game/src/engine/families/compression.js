@@ -290,9 +290,10 @@ function generateKeep(r, counter) {
 // Same seed, same case. Varies what the family's `replay` names: budgets (32,000 to 1,000,000), request inputs, tagged results, item kinds, situations, fact fields.
 // Odd seed = counter-case: a window just under the 80% line or results already tagged (compress-trigger); keep items whose tempting move is the bin,
 // a situation whose answer is not whole-session compression, a fact that is only a fragment (compress-keep). Even seed = a plain draw.
-export function generate(seed, tag) {
+export function generate(seed, tag, variant) {
+  const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const r = mulberry32(seed);
-  const counter = seed % 2 === 1;
+  const counter = seed % 2 === 1 && variant !== 'retry';
   const body = tag === 'compress-keep' ? generateKeep(r, counter) : generateTrigger(r, counter);
-  return { id: `compression-s${seed}${tag ? `-${tag}` : ''}`, tag: tag ?? 'compress-trigger', synthetic: true, ...body };
+  return { id: `compression-s${seed}${sfx ? `-${sfx}` : ''}`, tag: tag ?? 'compress-trigger', synthetic: true, ...body };
 }
