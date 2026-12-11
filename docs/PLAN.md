@@ -95,6 +95,8 @@ Data comes from `data/` as is (see `data/README.md`): 42 units, 83 steps (41 rea
 - I-12 status-bar K36: a retry counts only in "executions" mode; status lines sorted by merchant name.
 - I-13 transfer: canonical JSON keeps non-ASCII as UTF-8; merged `done` sorted; answer-length tie keeps the first (this device's) text.
 - I-14 S007 before S006 (prompt §3 allows it if S006 follows straight after as the ruling): only if the owner picks it at GATE 1; then a small order-override list in the sequence data, followed by `finishAll()` and J3 (R36). Otherwise book order, and the greybox reaches S007 through the test hook.
+- I-15 challenge step done: the right build committed on a fixed first-pass list of up to 3 answer-keyed cases of the step's family and tag, chosen to include the book's example and at least one trap case (a case that tests the K rule's tempting mistake) where the tag has one; the list lives in `docs/concept.md` and later in `game/data/ch2/first-pass.json` (written by `tools/build-data.mjs`, never in `data/`). Lamps and stars count per case; the step's stars = the lowest of its cases. Review mode plays seeded cases (half are counter-cases by seed parity); `reviews[stepId]` counts replays; seals for beaten counter-cases are kept in Save `seals:{family:n}` (local only, not in the transfer code).
+- I-16 consecutive benches (S019–S021, S025–S026) keep book order, fixed (D5).
 - Details: `docs/worker-notes/oracle-a.md`, `oracle-b.md`.
 
 ## 7. Order of work
