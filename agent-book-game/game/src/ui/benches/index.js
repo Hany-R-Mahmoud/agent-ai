@@ -30,9 +30,11 @@ import billing from './billing.js';
 import reasoning from './reasoning.js';
 import promptRules from './prompt-rules.js';
 import skills from './skills.js';
+import compression from './compression.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
+  compression,
   skills,
   'prompt-rules': promptRules,
   reasoning,
