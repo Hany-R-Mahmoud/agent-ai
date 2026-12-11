@@ -1,0 +1,153 @@
+{
+ "id": "principles-and-constraints-of-kv-cache",
+ "heading": "Principles and Constraints of KV Cache",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When a model processes a request, it first runs <strong>prefill</strong> over the input, computing representations for the existing tokens, and then enters <strong>decode</strong>, generating subsequent tokens one at a time. During decoding, the KV Cache stores the K and V of existing positions; cross-request prefix caching goes further and reuses an identical prefix left behind by a previous request.</p>",
+   "lines": [
+    548,
+    548
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose that by its sixth round an Agent has accumulated 2,000 input tokens. If the service uses only the KV Cache within the current request, it must first process those 2,000 tokens and only then continue generating with the cache. If a cross-request cache already holds an identical prefix covering part of them, prefill can resume from the first uncached position. Figure 2-10 shows this kind of cross-request reuse.</p>",
+   "lines": [
+    550,
+    550
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-10.svg\" width=\"900\" height=\"600\" alt=\"Figure 2-10: Prompt Cache: Reusing the KV Cache of a Prefix Across Requests\" loading=\"lazy\"><figcaption>Figure 2-10: Prompt Cache: Reusing the KV Cache of a Prefix Across Requests</figcaption></figure>",
+   "lines": [
+    552,
+    552
+   ],
+   "w": 900,
+   "h": 600
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tracking cache growth with four tokens.</strong> Suppose the input is <code>[A, B, C, D]</code>. When the model processes position D, it matches D's Query against the Keys of A, B, C, and D, and then aggregates their Values by weight. After passing through every layer, the final representation at position D is used to predict the next token, E. At this point, the K and V of A through D in every layer have been stored.</p>",
+   "lines": [
+    554,
+    554
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After E is sampled, the next step feeds E into the model and computes its Query, Key, and Value in each layer. E's Query reads the earlier cache together with the K and V of the current position, and the model predicts the sixth token; E's K and V are appended to the cache at the same time. In this way, every generation step can build on the earlier state and compute states only for the newly input token.</p>",
+   "lines": [
+    556,
+    556
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Without any KV Cache, predicting E would require reprocessing A through D, and predicting the sixth token would require processing A through E. Counting only the positions whose K and V are regenerated, the cumulative work grows like <math><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mi>⋯</mi><mo>+</mo><mi>N</mi></mrow></math>. With the cache, the per-layer computation for historical positions is reused; a new position must still read all visible K and V. In standard full-attention decoding, this reading and matching grows linearly with context length, so long contexts still consume more GPU memory and memory bandwidth.</p>",
+   "lines": [
+    558,
+    558
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Why does modifying the input affect the cache that follows?</strong> The layers of a Transformer process hidden representations in sequence, and each layer has its own K and V. After attention at a given position, its representation already incorporates information from earlier positions before being passed to the next layer. So when the <math><mi>k</mi></math>-th token changes, the effect propagates from that position onward and upward to higher layers.</p>",
+   "lines": [
+    560,
+    560
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For the same model and computation configuration, positions before <math><mi>k</mi></math> depend only on earlier input and can still be reused; from <math><mi>k</mi></math> onward, the affected states must be rebuilt. Real services usually match prefixes in cache blocks, so the recomputation boundary also depends on block size. The earlier the update, the more input usually has to be recomputed. Putting stable instructions at the front and appending new state at the back exploits exactly this dependency.</p>",
+   "lines": [
+    562,
+    562
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 2-3 ★★: Comparing Context Management Approaches</strong></p>",
+   "lines": [
+    564,
+    564
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this experiment, an Agent completes the same task using file discovery, file reading, and search tools, comparing a stable append-only baseline against five context modifications. The baseline keeps the instructions and tool order stable and appends model messages and tool results round by round. Each of the other groups changes the instructions, the state, the tool ordering, or the representation of the history, and the experiment observes how the cache statistics and the task process change.</p>",
+   "lines": [
+    566,
+    566
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Dynamic system prompt</strong> updates the current time in the system instruction each round. There can still be a shared prefix before the change, but the input from the time information onward has to be rematched or recomputed. The time can instead be appended as a new message or fetched on demand through a time tool, so that the persistent business rules continue to be reused.</p>",
+   "lines": [
+    568,
+    568
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Dynamic user configuration</strong> updates the remaining call count or account balance in an early message. The state itself is information the task needs; the design question is where to update it. Appending the latest state at the end and marking when it takes effect preserves both the progress and the prefix. The Agent status bar later in this chapter uses this organization.</p>",
+   "lines": [
+    570,
+    570
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tool definition reordering</strong> changes the order of the tool list every round. Even though the names and parameters are the same, the token order after serialization has changed. Open the run report for Kimi K2.6, and both the baseline and the reordering group show a <code>Hit%</code> of 100%. Did the two groups really reuse the same amount of input? The baseline took 7,567 input tokens over three rounds, of which 768 hit the cache; the reordering group also ran three rounds, and of its 7,568 input tokens only 256 hit. Dividing cached tokens by input tokens gives the 10.1% and 3.4% in the <code>Cache%</code> column. The other column, <code>Hit%</code>, counts requests for which a hit determination was recorded: the baseline recorded two hits and the reordering group only one, and both groups recorded zero misses. For the remaining requests, this record alone cannot tell whether they hit. Fixing the tool order prevents the prefix from changing for no reason.</p>",
+   "lines": [
+    572,
+    572
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Sliding window</strong> keeps only the most recent stretch of history. If ten rounds of interaction are kept, round fifteen may no longer be able to read the key file contents obtained in round two. Besides shortening the shared prefix, truncation also changes which facts and task progress the model can access. The accompanying implementation starts from the most recent six history messages and extends backward to include the call requests that its tool results correspond to. The sliding-window group reused 1,510 of 2,224 input tokens, the highest cache share of the six groups at 67.9%. Now look at the tool log of the sliding-window group in Experiment 2-3: the model searched for files three times and then read two files, but never delivered the three-sentence summary the user asked for.</p>",
+   "lines": [
+    574,
+    574
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Text formatting</strong> rewrites the role-tagged history as text such as <code>USER: ...</code> and <code>ASSISTANT: ...</code>. This changes the message boundaries and tool structure in the template, and the model has to recover the original relationships from the body text. In this run, the text group still produced a final reply and also got cache hits. The message roles, call IDs, and tool result fields provided by the interface help convey these relationships reliably.</p>",
+   "lines": [
+    576,
+    576
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Even if the program rebuilds the message list, as long as the prefix it sends and the cache configuration are the same, that prefix still has a chance of being reused.</p>",
+   "lines": [
+    578,
+    578
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>If you also want to know how much less time the user waited, first check where the timer stops. The <code>ttft</code> of the sliding-window group's first round is about 2.23 seconds. Although the program calls this field TTFT (time to first token), it stops the clock only when a non-streaming request returns the entire reply.</p>",
+   "lines": [
+    580,
+    580
+   ],
+   "quote": true
+  }
+ ]
+}

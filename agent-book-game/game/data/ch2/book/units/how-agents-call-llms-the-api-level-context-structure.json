@@ -1,0 +1,17 @@
+{
+ "id": "how-agents-call-llms-the-api-level-context-structure",
+ "heading": "How Agents Call LLMs: The API-Level Context Structure",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>We begin with a simple greeting to look at the message format, and then see how &quot;What time is it in Vancouver, and what's the weather like?&quot; leads to two tool calls. This section uses a Chat Completions–compatible interface with Qwen3-0.6B running locally, and finishes by chaining the rounds of requests together in Python<sup class=\"fn\" data-fn=\"ch2-chat-api\"></sup>.</p>",
+   "lines": [
+    43,
+    43
+   ],
+   "notes": [
+    "ch2-chat-api"
+   ]
+  }
+ ]
+}

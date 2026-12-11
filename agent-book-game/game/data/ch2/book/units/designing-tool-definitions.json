@@ -1,0 +1,117 @@
+{
+ "id": "designing-tool-definitions",
+ "heading": "Designing Tool Definitions",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Tool definitions are the Agent's operating manual. The model has to judge from the name and description when to call a tool, and then fill in the request according to the parameter schema. A clear definition tells the model what the tool can accomplish, what inputs it needs, what it returns, and what conditions must hold before it is called.</p>",
+   "lines": [
+    730,
+    730
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This information can be quite specific. A search tool can require &quot;use the dedicated search tool to find file contents&quot;; a time tool can give <code>timezone: &quot;America/New_York&quot;</code> to show how the argument is actually written; a read tool can note that &quot;independent reads can be batched&quot;; and an edit tool should say &quot;read the target file first, then edit based on its current contents.&quot; These four kinds of guidance cover, respectively, usage boundaries, argument format, execution efficiency, and prerequisites. Chapter 4 discusses tool interface design with more examples.</p>",
+   "lines": [
+    732,
+    732
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>With only a few tools, the complete <code>tools</code> definitions can be sent with each request, keeping their names, content, and order stable in later rounds. As the number of tools grows, the full definitions take up a great deal of context and also make it harder for the model to tell similar tools apart. At that point, use <strong>on-demand loading</strong>: first let the model know which capabilities exist, then retrieve and load the complete schema of the relevant tools when needed. The Skills discussed below use the same organization: provide a catalog first, then load the details.</p>",
+   "lines": [
+    734,
+    734
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The OpenAI Responses API marks deferred tools with <code>defer_loading: true</code>. In a client-managed tool search flow, the model emits a <code>tool_search_call</code>, and the client returns the selected tool definitions through <code>tool_search_output</code>; frequently used tools can also be supplied directly and used alongside the deferred ones<sup class=\"fn\" data-fn=\"ch2-toolsearch-oai\"></sup>. Claude Code, on models and service configurations that support tool search, loads MCP tools on demand by default: at the start of a session it provides tool names and server descriptions, and it loads the complete definitions after a search. It also offers a threshold mode that enables deferred loading once tool definitions reach a specified share of the context<sup class=\"fn\" data-fn=\"ch2-toolsearch-cc\"></sup>. Codex's tool discovery template for Apps/Connectors uses BM25 to search tool metadata and provides the matching tools to the next model call<sup class=\"fn\" data-fn=\"ch2-toolsearch-codex\"></sup>.</p>",
+   "lines": [
+    736,
+    736
+   ],
+   "notes": [
+    "ch2-toolsearch-oai",
+    "ch2-toolsearch-cc",
+    "ch2-toolsearch-codex"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>On-demand loading also has to work with prefix caching. For interfaces that support appending tool definitions within a session, existing content stays in place and new definitions are added to the later context as they are discovered. Under causal attention, each token's K and V depend only on that token and the content before it, so content added at the end preserves the conditions for reusing the earlier prefix. Later rounds keep appending messages after this history, and definitions that have already been loaded stay where they were. Some interfaces instead add new tools to the <code>tools</code> set at the start of the request. In that case, the history messages that come after the new definitions, though untouched, must still be recomputed.</p>",
+   "lines": [
+    738,
+    738
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 2-4 ★★: Ablation Study in Prompt Engineering</strong></p>",
+   "lines": [
+    744,
+    744
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>What roles do tone, information organization, and tool descriptions each play in a prompt? This experiment runs a controlled comparison on the airline customer-service tasks in τ-bench. τ-bench builds interactive scenarios from user simulation, business tools, and rules, and checks the goal state once a task ends; airline and retail are two of its task domains<sup class=\"fn\" data-fn=\"ch2-tau-bench\"></sup>.</p>",
+   "lines": [
+    746,
+    746
+   ],
+   "quote": true,
+   "notes": [
+    "ch2-tau-bench"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This run uses Kimi K3 as both the executing model and the user-simulation model and runs six configurations on the same set of ten airline customer-service tasks. The baseline keeps structured rules, complete tool descriptions, and a professional, neutral tone; the other configurations adjust the tone, scramble the organization of the rules, remove the tool descriptions, and add one group that stacks several changes.</p>",
+   "lines": [
+    748,
+    748
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tone comparison</strong> keeps the task rules and changes the manner of expression. The Trump style uses exaggerated, confident rhetoric, such as &quot;I'll get you the greatest flight in history&quot;; the Casual style uses a relaxed voice and emoji.</p>",
+   "lines": [
+    750,
+    750
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Information organization comparison</strong> keeps the content of the rules but scrambles the headings and their order.</p>",
+   "lines": [
+    752,
+    752
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tool description comparison</strong> keeps the names, function signatures, and parameter schemas but removes the description text. Tool names and schemas carry information themselves, so performance without descriptions depends on whether the remaining information is enough for the task at hand.</p>",
+   "lines": [
+    754,
+    754
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Of the ten tasks in this run, the baseline passed seven; the Trump and Casual tones passed six and nine, respectively; the scrambled organization passed eight; removing descriptions passed nine; and the stacked changes passed eight.</p>",
+   "lines": [
+    756,
+    756
+   ],
+   "quote": true
+  }
+ ]
+}

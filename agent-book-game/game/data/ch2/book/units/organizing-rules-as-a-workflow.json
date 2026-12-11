@@ -1,0 +1,38 @@
+{
+ "id": "organizing-rules-as-a-workflow",
+ "heading": "Organizing Rules as a Workflow",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>When a task has clear stages, prefer organizing the prompt as a workflow.</strong> Take refunds: the order has to be found first before the refund policy can determine whether the money can be returned. If the order cannot be found, ask the user for more information such as the order number; if the order qualifies, initiate the refund. If the same rules are scattered across a list of a hundred or more items, every step requires digging out the applicable entries again. When the input conditions, processing order, and exception exits are written at the stage where they apply, the model has a basis for judging where it is and what it should do next.</p>",
+   "lines": [
+    673,
+    673
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The following file-processing example chains checking, classification, preprocessing, execution, and verification into a standard operating procedure (SOP):</p>",
+   "lines": [
+    675,
+    675
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">File Processing Procedure\n\nStep 1: Check\n  Confirm the file exists and is accessible\n  File missing → log the error and stop\n  ↓\nStep 2: Classify\n  Determine the type from the extension and the file contents\n  ↓\nStep 3: Preprocess\n  Configuration file → back it up first\n  Large file (&gt;1 MB) → process as a stream\n  ↓\nStep 4: Execute\n  Apply the processing for this file type\n  ↓\nStep 5: Verify\n  Check the integrity of the processed file</code></pre>",
+   "lines": [
+    677,
+    696
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Each step gives a local goal, and the relevant rules sit under that step. If the file does not exist, the process exits at the checking stage; if a configuration file needs to be modified, a backup is saved at the preprocessing stage. Execution progress is supplied to the model through the message history or state records.</p>",
+   "lines": [
+    698,
+    698
+   ]
+  }
+ ]
+}

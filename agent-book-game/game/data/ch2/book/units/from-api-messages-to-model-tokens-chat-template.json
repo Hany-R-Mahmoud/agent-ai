@@ -1,0 +1,145 @@
+{
+ "id": "from-api-messages-to-model-tokens-chat-template",
+ "heading": "From API Messages to Model Tokens: Chat Template",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The API examples above are lists of messages with roles, whereas the input in the attention figures is a sequence of tokens. The <strong>Chat Template</strong> performs this conversion: it adds role and boundary markers to the messages, arranges tool descriptions and return values according to convention, and then hands the result to the tokenizer for encoding. Compare the two columns in Figure 2-8: the left side submits only a system instruction and a user question, so why does an extra <code>assistant</code> appear on the right? That is the start marker the template adds for the next reply. These markers come up again later when we discuss tool calls, the retention of reasoning, and cache hits.</p>",
+   "lines": [
+    509,
+    509
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-8.svg\" width=\"900\" height=\"542\" alt=\"Figure 2-8: Token Structure of a Chat Template\" loading=\"lazy\"><figcaption>Figure 2-8: Token Structure of a Chat Template</figcaption></figure>",
+   "lines": [
+    511,
+    511
+   ],
+   "w": 900,
+   "h": 542
+  },
+  {
+   "kind": "p",
+   "html": "<p>Model families such as Qwen, Llama, and Gemma each have their own chat templates. The same set of API messages given to different models may be converted into different role and boundary markers. Hosted APIs usually perform the conversion on the server side; for self-hosted deployments, the inference server must be configured with a template that matches the model.</p>",
+   "lines": [
+    513,
+    513
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose a user sends the message &quot;Vancouver 17.9 °C,&quot; and the weather tool happens to return exactly the same text. Running these two messages through the Qwen3-0.6B template produces the two inputs in Figure 2-9. Both start with <code>&lt;|im_start|&gt;user</code>; which marker indicates that the text came from a tool?</p>",
+   "lines": [
+    515,
+    515
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-9.svg\" width=\"900\" height=\"462\" alt=\"Figure 2-9: A User Message and a Tool Result in the Qwen3 Template\" loading=\"lazy\"><figcaption>Figure 2-9: A User Message and a Tool Result in the Qwen3 Template</figcaption></figure>",
+   "lines": [
+    517,
+    517
+   ],
+   "w": 900,
+   "h": 462
+  },
+  {
+   "kind": "p",
+   "html": "<p>The right column has an extra pair of <code>&lt;tool_response&gt;</code> tags. The template also uses message roles to locate the user's most recent question: in turns before that question, only the answer content is kept; after it, tool interactions can also carry the model's reasoning<sup class=\"fn\" data-fn=\"ch2-qwen-template\"></sup>.</p>",
+   "lines": [
+    519,
+    519
+   ],
+   "notes": [
+    "ch2-qwen-template"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose, for example, that the model still needs to continue its analysis after inspecting a file. If the tool result is returned under the <code>tool</code> role, the template can recognize it as tool feedback within the current task; if the same result is written as an ordinary <code>user</code> message, the template may treat it as a new query and change how much of the earlier reasoning is retained. It is like keeping your scratch work while you continue solving a problem: the Harness should store the reasoning fields the service requires and continue calling with the correct message structure.</p>",
+   "lines": [
+    521,
+    521
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>As systems move from single-turn reasoning to long-horizon Agents, past thinking increasingly becomes task state that has to be maintained.</strong> The chat template of the early DeepSeek-R1 stripped the thinking portion from past answers and kept only the final answer<sup class=\"fn\" data-fn=\"ch2-r1-template\"></sup>; DeepSeek's later tool-calling protocol, by contrast, requires reasoning to be passed back. When a Q&amp;A exchange ends, the final answer may already contain what the next turn needs; halfway through a tool task, however, &quot;why I'm checking this file&quot; and &quot;which hypotheses have been ruled out&quot; may exist only in the intermediate reasoning. Keeping this information helps the next turn pick up the existing line of thought.</p>",
+   "lines": [
+    523,
+    523
+   ],
+   "notes": [
+    "ch2-r1-template"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>How reasoning is passed back is determined by the model's protocol.</strong> An integration must handle <code>content</code>, <code>tool_calls</code>, and whatever reasoning field the service provides. The following approaches illustrate different continuation rules:</p>",
+   "lines": [
+    525,
+    525
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>DeepSeek thinking mode</strong> returns reasoning through <code>reasoning_content</code>. Under its tool-calling protocol, when a request includes <code>tools</code>, subsequent requests must pass back the complete reasoning history, including model replies that did not call any tool; a missing field triggers a 400 error. For plain chat requests without <code>tools</code>, the service ignores any reasoning history that is passed back<sup class=\"fn\" data-fn=\"ch2-deepseek-thinking\"></sup>.</li></ul>",
+   "lines": [
+    527,
+    527
+   ],
+   "notes": [
+    "ch2-deepseek-thinking"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Kimi's thinking and tool interaction</strong> likewise requires the run loop to manage reasoning, tool requests, and results. In the interleaved-thinking example for Kimi K2.5, the model can keep reasoning between multiple tool calls, and the client stores and passes back model messages according to its protocol<sup class=\"fn\" data-fn=\"ch2-kimi-thinking\"></sup>.</li></ul>",
+   "lines": [
+    528,
+    528
+   ],
+   "notes": [
+    "ch2-kimi-thinking"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>GLM's preserved thinking</strong> can be enabled with <code>thinking.clear_thinking: false</code>, after which <code>reasoning_content</code> must be passed back in full and in its original order. The Coding Plan and the standard API have different defaults, so the client should choose the mode it needs explicitly<sup class=\"fn\" data-fn=\"ch2-glm-thinking\"></sup>.</li></ul>",
+   "lines": [
+    529,
+    529
+   ],
+   "notes": [
+    "ch2-glm-thinking"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Claude's thinking blocks</strong> must be stored together with their signatures. Models that support preserved thinking also check each block's origin and prefix; the specific rules are covered in &quot;Caching as an Architectural Constraint&quot; below.</li></ul>",
+   "lines": [
+    530,
+    530
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These rules affect consecutive tool calls as well as switching models midway. When switching, the adapter layer must convert tool requests, results, and task state into a form the target interface accepts, and then handle reasoning according to the target model's rules. Experiment 5-1 in Chapter 5 develops this kind of trajectory continuation.</p>",
+   "lines": [
+    532,
+    532
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The template also determines the input that the cache matches.</strong> The same message content, processed with different templates, tool orders, or serialization methods, can produce different token prefixes. Reusing existing KV requires keeping the relevant model configuration and the prefix consistent.</p>",
+   "lines": [
+    534,
+    534
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "thought-questions",
+ "heading": "Thought Questions",
+ "blocks": [
+  {
+   "kind": "li",
+   "html": "<ol><li>★★★ Read the sliding-window run log from Experiment 2-3: what did each of the five tool calls do? To determine whether the repeated calls were caused by history truncation, what else would need to be recorded, and what controlled comparison would need to be run? Design a truncation scheme that preserves key state, and explain its effect on prefix caching. The log is at <code>chapter2/kv-cache/result_sliding_window_20260718_kimi_k2_6.json</code>.</li></ol>",
+   "lines": [
+    1115,
+    1115
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>★★ Qwen3's Chat Template handles past thinking based on the position of the last real user query. If a ReAct loop runs for hundreds of rounds, how would you manage the steadily growing reasoning content? Compare trimming past thinking, passing it back, and prefix-binding protocols, and explain how the Harness should adapt.</li></ol>",
+   "lines": [
+    1116,
+    1116
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>★★ Suppose you need to compress about 150,000 characters of search material into 2,000 characters. Which facts, relationships, and sources would you keep? How would you check whether the summary is sufficient to support later questions, and how would you recover omitted details?</li></ol>",
+   "lines": [
+    1117,
+    1117
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>★★ The tool counter misses one call, so the status bar reports the wrong number of remaining calls. Design event logging, aggregate verification, and execution-layer checks, and explain how to detect and repair this kind of inconsistency.</li></ol>",
+   "lines": [
+    1118,
+    1118
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>★★ Experiment 2-4 compared tone, information organization, and tool descriptions. If a system prompt is maintained by many people over a long period, how would you manage versions, check for conflicting rules, and use regression tasks to evaluate each change?</li></ol>",
+   "lines": [
+    1119,
+    1119
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li>★★★ The pet shop example involves both single-record lookups and overall statistics. Design the raw records, the statistical summary, and the query routing so that the system can answer both kinds of questions efficiently, and explain when the summary needs to be updated.</li></ol>",
+   "lines": [
+    1120,
+    1120
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"7\"><li>★★★ A Skill is in the catalog, but the model does not recognize that it applies to the current task. How would you investigate the problem from four angles: the description, the catalog organization, explicit triggering, and evaluation samples?</li></ol>",
+   "lines": [
+    1121,
+    1121
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"8\"><li>★★ A Skill loads successfully, but the model skips its verification step. Design a controlled experiment that separates problems in triggering, comprehension, tool use, and completion judgment, and compare how different models perform.</li></ol>",
+   "lines": [
+    1122,
+    1122
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"9\"><li>★★★ A system has a large number of tools, and the tool set changes frequently. How would you arrange the positions of fixed definitions, the tool catalog, on-demand loading results, and runtime state? Consider discovery accuracy, the context budget, and cache hit rates together.</li></ol>",
+   "lines": [
+    1123,
+    1123
+   ]
+  }
+ ]
+}

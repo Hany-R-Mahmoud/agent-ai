@@ -1,0 +1,68 @@
+{
+ "id": "skills-composable-units-of-domain-capability",
+ "heading": "Skills: Composable Units of Domain Capability",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Agent Skills</strong> package the methods, reference material, scripts, and templates for a class of tasks into reusable bundles. Just as a new employee does not have to memorize the entire company's operations manual on day one, a model can wait until it is doing the work to read the relevant chapter closely. This way of loading is called <strong>Progressive Disclosure</strong><sup class=\"fn\" data-fn=\"ch2-3\"></sup>.</p>",
+   "lines": [
+    798,
+    798
+   ],
+   "notes": [
+    "ch2-3"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Return to the ten products from Chapter 1 to decide which information is worth writing up as a Skill. Suppose the user wants to compare delivered prices including shipping; putting the item details and this order's delivery address into the current context is enough. If the team repeatedly compares prices across merchants, then how to align specifications, how to distinguish unit prices from bundle prices, and how to flag unknown shipping costs can be written up as a price-comparison Skill. The next time someone just wants to browse the available styles, the catalog is still visible, and the whole pricing workflow can wait to be loaded until the user needs to compare prices.</p>",
+   "lines": [
+    800,
+    800
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The first layer is metadata.</strong> Each Skill describes itself in <code>SKILL.md</code>, whose YAML frontmatter at the top of the file is delimited by <code>---</code> and contains <code>name</code> and <code>description</code>. The runtime first organizes the names and descriptions into a catalog so the model can judge which Skills the current task needs. The ordering and presentation of the catalog are managed by the Harness, and the complete workflow is loaded once a Skill is selected.</p>",
+   "lines": [
+    802,
+    802
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>A Skill's description should first be written as a routing condition.</strong> The model has to decide whether to use it before loading its body, so the <code>description</code> should first state when it applies and when it should be skipped, and only then summarize what it can do. For example, &quot;help with backend&quot; is too broad, since almost any backend task could match; &quot;write integration tests for existing HTTP endpoints, covering authentication, parameter validation, and error responses&quot; gives a clear scope. For tasks that are easily confused, exclusion conditions can be added, such as &quot;not needed when only discussing API design.&quot;</p>",
+   "lines": [
+    804,
+    804
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The second layer is the core workflow.</strong> Once a Skill is selected, the runtime sends its complete instructions into the context. When the user explicitly types a command such as <code>/pptx</code>, the client can look it up and load it directly; when the model chooses on its own, it obtains the content through a Skill tool or a file-reading tool. The former saves the model the step of issuing an activation call, while the latter keeps both the selection and the loading in the run trajectory.</p>",
+   "lines": [
+    806,
+    806
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take the PPTX Skill used in this book's experiments. Its core instructions describe several common paths: extracting a presentation's text with Microsoft's markitdown, unzipping a PPTX to inspect the underlying XML, and choosing the workflow for creating or editing a presentation. After reading this layer, the model can decide, based on the current task, which document to read next and which kind of script to call<sup class=\"fn\" data-fn=\"ch2-4\"></sup>.</p>",
+   "lines": [
+    808,
+    808
+   ],
+   "notes": [
+    "ch2-4"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The third layer is detailed reference material.</strong> Complex operations are spread across dedicated documents, with the main file providing the entry point. In the version used in this book, <code>html2pptx.md</code> explains how to generate a presentation from HTML, and other reference documents add formatting and editing details. The Agent continues reading these as the task requires and uses the bundled scripts, assets, and templates to complete the work.</p>",
+   "lines": [
+    810,
+    810
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "relationship-between-skills-and-tools",
+ "heading": "Relationship Between Skills and Tools",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A Skill provides task knowledge and operating workflows, while tools handle reading, execution, and retrieving results. The seven core tools introduced in Chapter 5 can be combined with different Skills: the same file-reading tool can read a presentation guide or a set of coding standards, and a general-purpose executor can run the corresponding scripts. In this way, specialized capabilities can be extended through workflows and resources while the base tool set stays relatively stable.</p>",
+   "lines": [
+    854,
+    854
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Specialized tools can also be used together with Skills. The tool search described earlier supplies tool definitions on demand, while a Skill explains when to call them, how to combine them, and how to check the results. Both need to limit the amount of always-present information and find a suitable position for newly loaded content. Chapter 4 discusses the trade-off between general-purpose executors and specialized tools, and Chapter 9 goes further into whether experience is best stored as knowledge, instructions, programs, or model parameters.</p>",
+   "lines": [
+    856,
+    856
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 2-6 ★★: Generate a Presentation from a Paper Using Agent Skills</strong></p>",
+   "lines": [
+    858,
+    858
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses <em>Attention Is All You Need</em> as source material to show how an Agent loads a professional presentation-building workflow on demand. The task is to generate a ten- to fifteen-slide presentation from the paper's PDF, covering the problem background, the method, the key results, and the conclusions, and using figures and tables from the paper to aid the explanation.</p>",
+   "lines": [
+    860,
+    860
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This run uses Kimi Code with Anthropic's official PPTX Skill. The Agent first finds the PPTX Skill in the catalog, reads its operating instructions, goes on to read the HTML conversion guide, calls the accompanying generation tools, and finally checks the layout through thumbnails and slide-by-slide rendering. Every document read serves the operation that follows, and the complete production workflow unfolds step by step with the task.</p>",
+   "lines": [
+    862,
+    862
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The finished deck has thirteen slides and uses the paper's architecture diagram, attention mechanism diagrams, results tables, and attention visualizations.</p>",
+   "lines": [
+    864,
+    864
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Checking after generation is also part of the Skill workflow. This run produced missing subscripts, malformed bullet points, incorrect figure reference paths, and imprecise numeric labels, and the Agent fixed them one by one based on the rendered output and structural checks. The final file passed the structural checks and was reopened and rendered with LibreOffice.</p>",
+   "lines": [
+    866,
+    866
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 2-7 ★★: Creating a Writing Skill That Avoids Generic AI Phrasing, from Your Own Writing</strong></p>",
+   "lines": [
+    868,
+    868
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This exercise turns personal writing experience into reusable instructions. Prepare three to five original articles, have the Agent summarize your habits of expression, and generate a first-version Skill containing trigger conditions, three to five principles, and corresponding examples.</p>",
+   "lines": [
+    870,
+    870
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Pick a new topic for a trial piece, and have the author revise it sentence by sentence. Compare the two versions to find recurring problems, such as vague wording, overly long sentences, omitted causal links, or the removal of concrete examples that support understanding. Revisions that recur can be written into the Skill.</p>",
+   "lines": [
+    872,
+    872
+   ],
+   "quote": true
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "kv-cache-and-prompt-cache-two-levels-of-caching",
+ "heading": "KV Cache and Prompt Cache: Two Levels of Caching",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Two moments distinguish these two levels of caching. When the model generates the second token of a reply, it can read the key-value states of existing positions in that request; this uses the <strong>KV Cache</strong>. Later, when the user asks a follow-up and the Harness sends a new request, the service must first find a previously stored identical prefix before it can skip computing that part of the input; this is the <strong>Prompt Cache</strong>. The former explains how a single generation continues; the latter additionally requires a mechanism for storing and matching across requests.</p>",
+   "lines": [
+    584,
+    584
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In API services, caching is also subject to a minimum prefix length, block size, time to live, model configuration, and the scope of tenant isolation. A reusable prefix must be looked up within the same cache scope. The Claude API, for example, isolates caches by organization and workspace; identical text appearing in different isolation domains builds separate caches<sup class=\"fn\" data-fn=\"ch2-prompt-cache\"></sup>.</p>",
+   "lines": [
+    586,
+    586
+   ],
+   "notes": [
+    "ch2-prompt-cache"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Billing has to account for writes and reads separately. For some Claude models, the cache read price is one tenth of the normal input price, while the first write carries an extra charge. If the same prefix is used repeatedly within its time to live, the write fee is paid only once, and every subsequent request that hits the cache is billed at the read price.</p>",
+   "lines": [
+    588,
+    588
+   ]
+  }
+ ]
+}

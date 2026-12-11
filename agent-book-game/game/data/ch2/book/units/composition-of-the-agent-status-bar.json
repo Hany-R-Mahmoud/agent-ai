@@ -1,0 +1,46 @@
+{
+ "id": "composition-of-the-agent-status-bar",
+ "heading": "Composition of the Agent Status Bar",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A status bar usually contains three kinds of information, answering &quot;what needs to be done,&quot; &quot;what just happened,&quot; and &quot;what the current state is.&quot;</p>",
+   "lines": [
+    918,
+    918
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Task planning</strong> records the goal, the steps, and their completion. A complex task can be broken into a TODO list, with each item keeping its status and any necessary dependencies. While working on the current step, the model can still see the original request, the core constraints, and the remaining work; after finishing a step, it updates the list.</p>",
+   "lines": [
+    920,
+    920
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Side-channel information for events</strong> supplies the context in which an event occurred, such as the time, the geographic location, and the interval since the last reply. This metadata is saved along with the event and helps the model understand sequence and circumstances. The same sentence, &quot;I still haven't heard back,&quot; may call for different handling depending on whether it comes two minutes or two days after a request was submitted.</p>",
+   "lines": [
+    922,
+    922
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>A summary of observations of the current environment state</strong> provides the current time, the working directory, tool call counts, and anomaly alerts. It serves much the same purpose as a CLI or GUI showing the current directory or run status: it gives the next operation a clear basis. For example, an alert about repeated calls can prompt the model to examine why something failed, and the remaining budget helps it decide whether to keep searching.</p>",
+   "lines": [
+    924,
+    924
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Event metadata usually stays stable once appended with its event, whereas task progress and environment state keep changing. The two kinds of information should be written into the history according to their own update patterns, as the message structure below illustrates.</p>",
+   "lines": [
+    926,
+    926
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "agent-status-bar-using-meta-information-to-manage-the-agent",
+ "heading": "Agent Status Bar: Using Meta-Information to Manage the Agent Trajectory",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The user presses: &quot;Can you call them one more time?&quot; The left side of Figure 2-14 records three calls. On the first, the Agent waited 45 minutes without getting through; only on the third did it negotiate a price of $59 per month. Under this example's rules, every dial-out uses up one unit of quota; even though only two calls connected, all three units are already used. The Harness can assemble counts like these, along with progress and items awaiting confirmation, into a summary that is updated along with the messages. This is called the <strong>Agent Status Bar</strong>.</p>",
+   "lines": [
+    876,
+    876
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-14.svg\" width=\"900\" height=\"790\" alt=\"Figure 2-14: Agent Status Bar Architecture\" loading=\"lazy\"><figcaption>Figure 2-14: Agent Status Bar Architecture</figcaption></figure>",
+   "lines": [
+    878,
+    878
+   ],
+   "w": 900,
+   "h": 790
+  },
+  {
+   "kind": "p",
+   "html": "<p>A phone puts the time, battery level, and signal strength at the top of the screen, so a person can grasp the current state at a glance. The summary on the right side of the figure plays a similar role: when the assistant reads &quot;limit reached&quot; and &quot;awaiting user confirmation,&quot; it can relay the negotiated price to the user and ask whether to accept it. The Harness can attach the summary when returning a tool result, or append a separate status message.</p>",
+   "lines": [
+    880,
+    880
+   ]
+  }
+ ]
+}

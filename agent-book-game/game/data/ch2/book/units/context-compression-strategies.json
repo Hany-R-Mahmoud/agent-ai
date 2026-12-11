@@ -1,0 +1,14 @@
+{
+ "id": "context-compression-strategies",
+ "heading": "Context Compression Strategies",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose a research task has read ten long web pages, and the window has room for only two more documents. Start by asking what the model still needs to do in the next round: if it must compare two quotes, keep the quotes, their validity conditions, and their sources; if it must re-verify citations, keep the locations from which the original text can be retrieved. The bodies of pages that have been checked but turned out to be irrelevant can be archived, freeing space for new input and output. There are two calculations here: how much space is freed, and, if discarded material turns out to be needed later, how much it will cost to get it back.</p>",
+   "lines": [
+    997,
+    997
+   ]
+  }
+ ]
+}

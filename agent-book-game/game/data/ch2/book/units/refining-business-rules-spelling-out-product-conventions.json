@@ -1,0 +1,86 @@
+{
+ "id": "refining-business-rules-spelling-out-product-conventions",
+ "heading": "Refining Business Rules: Spelling Out Product Conventions",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Given the same order information, which category the request falls into, which service applies, and how much to charge are first of all business conventions that product and operations need to define. Engineering then divides the work: the prompt tells the model which fields to obtain and which service to query, while tools and business systems carry out the deterministic billing and constraints.</p>",
+   "lines": [
+    702,
+    702
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Consider an Agent that phones companies on the user's behalf to lower subscription costs or request refunds. The team wants to lower the barrier to trying it with a &quot;refund if we can't get it done&quot; promise, while setting a clear way to charge for special tasks. Three billing types can be designed:</p>",
+   "lines": [
+    704,
+    704
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Commission on savings</strong>: Negotiate down an existing bill and charge a percentage of the actual savings, for example 20%.</li></ul>",
+   "lines": [
+    706,
+    706
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Fixed fee per service</strong>: For service-type tasks such as restaurant reservations, charge by task type or complexity.</li></ul>",
+   "lines": [
+    707,
+    707
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Prepayment for difficult tasks</strong>: For difficult tasks that meet specific conditions, state the prepaid fee and the no-refund terms in advance, and accept the task once the user confirms.</li></ul>",
+   "lines": [
+    708,
+    708
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Writing &quot;choose an appropriate billing type based on the task&quot; still leaves classification ambiguous. &quot;Help me return the clothes I bought last month&quot; involves getting back money already paid, while &quot;help me cancel my Netflix subscription&quot; involves stopping future payments. Both outcomes could loosely be understood as saving money, but the team can restrict the commission to negotiating down an existing bill and charge a fixed fee for both refunds and service cancellations.</p>",
+   "lines": [
+    710,
+    710
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The corresponding prompt can spell out the category boundary directly: &quot;NEVER use percentage_based_one_time for refunds and service cancellations. Use fixed_fee instead.&quot; In other words, refunds and service cancellations use <code>fixed_fee</code>, and only negotiating down an existing bill qualifies for the commission model.</p>",
+   "lines": [
+    712,
+    712
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The team also has to estimate how likely the task is to succeed. Which requests the merchant accepts, whether this user is eligible, what charges appear on the bill, and how similar requests have fared in the past all affect how the task is accepted. If the rules use thresholds such as &quot;above 60% goes into the refundable mode; below 30% is declined,&quot; they must also spell out how to handle the range in between and the boundary values.</p>",
+   "lines": [
+    714,
+    714
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Amount calculations must specify units, bases, and the order of rounding. For example, phone charges accumulate at $0.05 per minute and are rounded to the nearest whole dollar after summing; savings are measured against the existing bill. If the current bill is $150 and the merchant might raise it to $180 next year, the potential increase avoided by keeping the current price should be handled according to a pre-agreed definition and cannot automatically be counted as savings from lowering the existing bill.</p>",
+   "lines": [
+    716,
+    716
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>My recommendation is that <strong>the product owner should lead the design of business rules</strong>, maintaining these definitions based on production data, user feedback, and operational experience; engineers then implement them in prompts, tool parameters, billing logic, and validation rules.</p>",
+   "lines": [
+    718,
+    718
+   ]
+  }
+ ]
+}

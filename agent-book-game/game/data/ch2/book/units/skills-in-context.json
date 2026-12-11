@@ -1,0 +1,64 @@
+{
+ "id": "skills-in-context",
+ "heading": "Skills in Context",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The context cost of Skills has two parts: the catalog and the body. The catalog lets the model discover available capabilities, and the body provides the operating workflow once a Skill is selected. The specification requires on-demand loading, while the specific message roles, wrapping, and update methods are implemented by the Harness.</p>",
+   "lines": [
+    840,
+    840
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Claude Code adds a Skill's instructions to the session as a <code>user</code> message at the point of invocation<sup class=\"fn\" data-fn=\"ch2-cc-skill-inject\"></sup>. Figure 2-12 shows one message arrangement when the model triggers a Skill on its own: it first issues a <code>Skill(skill: &quot;pptx&quot;)</code> call, receives the tool response, and then reads the appended Skill body. With a dedicated activation tool, the tool response can serve as confirmation of the call while the Harness injects the body separately; with an ordinary file-reading tool, the body can also be included directly in the tool result. When the user explicitly types <code>/pptx</code>, the client can expand the instructions directly, saving the model the step of issuing an activation call.</p>",
+   "lines": [
+    842,
+    842
+   ],
+   "notes": [
+    "ch2-cc-skill-inject"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-12.svg\" width=\"900\" height=\"932\" alt=\"Figure 2-12: Complete Structure of an Agent Trajectory with Skills Enabled\" loading=\"lazy\"><figcaption>Figure 2-12: Complete Structure of an Agent Trajectory with Skills Enabled</figcaption></figure>",
+   "lines": [
+    844,
+    844
+   ],
+   "w": 900,
+   "h": 932
+  },
+  {
+   "kind": "p",
+   "html": "<p>Codex's Skills implementation likewise organizes the capability catalog and the selected instructions separately. In the public source code, part of the catalog goes into the <code>developer</code> context while other parts are provided with the current turn and the execution environment; explicitly selected Skills are added through user context fragments. The source of the catalog and the available execution environment affect the specific arrangement<sup class=\"fn\" data-fn=\"ch2-codex-skills\"></sup>.</p>",
+   "lines": [
+    846,
+    846
+   ],
+   "notes": [
+    "ch2-codex-skills"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 2-13 shows how the cache grows with on-demand loading, starting from a request for which no reusable cache has yet been built. The catalog must be processed the first time it enters a request, and loading a body for the first time also adds computation; when later requests keep the same prefix, this content has a chance to be read from the cache. Appending new content at the point of invocation keeps earlier messages stable. Instructions that have already been loaded remain in the history and, when they need updating, are handled according to the runtime's context strategy.</p>",
+   "lines": [
+    848,
+    848
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-13.svg\" width=\"900\" height=\"790\" alt=\"Figure 2-13: Evolution of the KV Cache as the Agent Trajectory Grows\" loading=\"lazy\"><figcaption>Figure 2-13: Evolution of the KV Cache as the Agent Trajectory Grows</figcaption></figure>",
+   "lines": [
+    850,
+    850
+   ],
+   "w": 900,
+   "h": 790
+  }
+ ]
+}

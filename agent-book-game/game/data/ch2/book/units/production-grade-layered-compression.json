@@ -1,0 +1,70 @@
+{
+ "id": "production-grade-layered-compression",
+ "heading": "Production-Grade Layered Compression",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Tool output may need to have its full text stored temporarily, completed steps can be archived, and current constraints should remain visible; the following five kinds of mechanisms suit different frequencies of use and retention periods.</p>",
+   "lines": [
+    1072,
+    1072
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Tool result budgeting</strong>. Large outputs are saved to external storage, and the context keeps a summary preview and a way to read the rest. Once a preview enters the history, its content stays stable; when more detail is needed, the relevant fragment is read and the result appended.</li></ol>",
+   "lines": [
+    1074,
+    1074
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Clearing irrelevant content</strong>. Web navigation bars, repeated footers, and the like can be filtered out before the result enters the context. When content that has already entered the history needs to be deleted, first confirm whether later tasks and citations still depend on it, and then calculate the cache cost of modifying the history.</li></ol>",
+   "lines": [
+    1075,
+    1075
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>API-level context editing</strong>. Services that support this capability can clear old tool results according to rules. The client must configure the trigger conditions and handle the editing information returned by the service. The scope of clearing and the cache behavior are determined by the interface contract, and this is best integrated together with input budget monitoring.</li></ol>",
+   "lines": [
+    1076,
+    1076
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Archival summaries</strong>. Record the goal, actions, results, and unfinished items by round or task stage, preserving the order of execution. Think of it as the task's change log: later, one can find at which step a decision was made and on what basis.</li></ol>",
+   "lines": [
+    1077,
+    1077
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li><strong>Whole-session compression</strong>. When local cleanup still cannot meet the budget, organize the current goal, constraints, confirmed facts, key decisions, and next steps into a handoff summary. Existing session notes can be consolidated first, and then the entire history summarized. If compression fails repeatedly, a retry cap or circuit breaker stops the repeated calls, saves a recoverable state, and then either shrinks the input or hands off to a human.</li></ol>",
+   "lines": [
+    1078,
+    1078
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These mechanisms can work together in layers: entry control reduces one-off large outputs, local cleanup controls day-to-day growth, and stage summaries and whole-session compression preserve handoff information for long tasks.</p>",
+   "lines": [
+    1080,
+    1080
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Reading dsh-superagent, I noticed one detail: events and tool results can first arrive as a summary plus an object ID, with details read later via the ID when needed. Suppose a background job finishes running a set of tests and tells the foreground only that &quot;two tests failed.&quot; The foreground can report progress but cannot answer the user's follow-up question, &quot;Are they the same two as yesterday?&quot; If the summary includes an identifier for this test run's records, the foreground can retrieve the names of the failing test cases and compare them with yesterday's records.</p>",
+   "lines": [
+    1082,
+    1082
+   ]
+  }
+ ]
+}

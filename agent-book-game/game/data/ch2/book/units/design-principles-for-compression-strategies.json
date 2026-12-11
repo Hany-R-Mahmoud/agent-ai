@@ -1,0 +1,54 @@
+{
+ "id": "design-principles-for-compression-strategies",
+ "heading": "Design Principles for Compression Strategies",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When deciding what to keep after compression, check the following four aspects. How experience is accumulated across tasks is developed in Chapter 9.</p>",
+   "lines": [
+    1086,
+    1086
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Allocate space by task value</strong>. The list of people, identity relationships, and the questions currently under investigation should usually be kept verbatim; key evidence supporting conclusions keeps its source and necessary details; navigation bars, ads, and duplicate content can be removed. When facts are disputed, the differences among the pieces of evidence are also important information.</li></ul>",
+   "lines": [
+    1088,
+    1088
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Preserve semantic integrity</strong>. In &quot;Sutskever left OpenAI in May 2024,&quot; for example, the person, the time, the action, and the organization together make up a single fact. Compression should keep all of these elements, rather than leaving a fragment such as &quot;Sutskever left&quot; that is hard to interpret.</li></ul>",
+   "lines": [
+    1089,
+    1089
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Organize content around later questions</strong>. &quot;Find the list of founders&quot; requires complete coverage of the people, while &quot;understand each person's background&quot; requires histories, timelines, and sources. The same material can yield different summaries for different tasks: retrieval emphasizes coverage, analysis emphasizes relationships and evidence, and creative work also needs useful details and examples.</li></ul>",
+   "lines": [
+    1090,
+    1090
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Verify that the summary can support execution</strong>. Semantic summarization requires understanding the task, eliminating duplication, and preserving conditions and exceptions. <strong>For semantic compression of complex material, prefer a model whose comprehension is close to that of the main model.</strong> The compressor has to judge which conditions, exceptions, and pieces of evidence will affect later work; if these are dropped, even the strongest main model will have a hard time recovering them.</li></ul>",
+   "lines": [
+    1091,
+    1091
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Early architectural decisions, the reasons behind constraints, and failed paths are easily lost in a long history. <strong>Long tasks should update a progress document periodically</strong>, recording &quot;what was decided, why it was decided that way, what was verified, and what comes next.&quot; A prompt or Skill can specify when to update it, and the Harness loads the corresponding records when the task is handed off. Such a document also helps executors, reviewers, and later Agents understand the work already done.</p>",
+   "lines": [
+    1093,
+    1093
+   ]
+  }
+ ]
+}

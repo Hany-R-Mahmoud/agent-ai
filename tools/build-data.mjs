@@ -1,15 +1,18 @@
 // Builds the game's chapter data. Only this script writes agent-book-game/game/data/ch2/ (PLAN R40).
-// Part 1 (this file today): key points. Spec 1 adds the book part (units, footnotes, figures).
-// Usage: node tools/build-data.mjs   (exit 1 and no output files if the key-points check finds a problem)
+// Part 1: key points. Part 2 (Spec 1): the book (units, footnotes, index) from tools/build-book.mjs.
+// Usage: node tools/build-data.mjs   (exit 1 and no output files if the key-points check or the book build finds a problem)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { checkKeyPoints } from './check-key-points.mjs';
+import { buildBook } from './build-book.mjs';
 
 const bf = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(bf, 'agent-book-game', 'game', 'data', 'ch2');
 
 const { kp, problems } = checkKeyPoints();
+const book = buildBook();
+problems.push(...book.problems);
 for (const p of problems) console.log(p);
 console.log(`${problems.length} problems`);
 if (problems.length) process.exit(1);
@@ -25,3 +28,11 @@ mkdirSync(outDir, { recursive: true });
 const file = join(outDir, 'key-points.json');
 writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`);
 console.log(`wrote ${file.replace(`${bf}/`, '')}: ${kp.units.length} units, ${kp.rules.length} rules`);
+
+const bookDir = join(outDir, 'book');
+mkdirSync(join(bookDir, 'units'), { recursive: true });
+const put = (path, data) => writeFileSync(path, `${JSON.stringify(data, null, 1)}\n`);
+for (const u of book.units) put(join(bookDir, 'units', `${u.id}.json`), u);
+put(join(bookDir, 'footnotes.json'), book.footnotes);
+put(join(bookDir, 'index.json'), book.index);
+console.log(`wrote ${bookDir.replace(`${bf}/`, '')}: ${book.units.length} units, ${Object.keys(book.footnotes).length} notes`);

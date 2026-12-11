@@ -1,0 +1,30 @@
+{
+ "id": "chapter-summary",
+ "heading": "Chapter Summary",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>After the customer-service assistant finishes its third call, how does it carry on? The next request includes the tool receipt for this call, matched to the dial-out operation through its call ID. The status bar updates the count of calls used to three and lists the terms not yet settled. The system rules and tool definitions stay in a stable prefix, and the relevant Skill is loaded only when a particular piece of business needs to be handled. This way every field has a known origin, and it is clear which content will change with the next call.</p>",
+   "lines": [
+    1107,
+    1107
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>As the calls drag on and tool returns pile up, the results can be capped in length, the finished parts condensed into summaries with sources, or independent work handed off to a sub-agent so that only the conclusions and supporting evidence come back.</p>",
+   "lines": [
+    1109,
+    1109
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once this task ends, the count of three calls can be archived with it. But if the user specifically said, &quot;From now on, contact me on weekday afternoons,&quot; and that sentence is left only in the call summary, the assistant taking the next request may never see it. How should information of lasting use be saved, and how can it be found again in the right task? Chapter 3 discusses cross-task user memory and shared knowledge bases.</p>",
+   "lines": [
+    1111,
+    1111
+   ]
+  }
+ ]
+}

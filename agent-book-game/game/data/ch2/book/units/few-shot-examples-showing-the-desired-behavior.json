@@ -1,0 +1,30 @@
+{
+ "id": "few-shot-examples-showing-the-desired-behavior",
+ "heading": "Few-Shot Examples: Showing the Desired Behavior",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When output requirements are hard to express in a few rules, <strong>two or three high-quality examples are more direct than piling on more abstract instructions.</strong> This practice is called <strong>few-shot examples</strong>. A particular copywriting style, structured reports, and a customer-service tone are all well suited to being shown as pairs of inputs and desired outputs. The model uses these examples within the current context to recognize the pattern and then applies it to new requests.</p>",
+   "lines": [
+    722,
+    722
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Examples can go in the system prompt as content shared across many requests, or they can be organized as demonstration <code>user</code>/<code>assistant</code> messages loaded at the start of a session. <strong>For repeated tasks of the same kind, I prefer a curated, fixed set of examples.</strong> Fixed examples also keep the prefix stable. Consider retrieving examples per task only when tasks vary widely and a fixed set cannot cover them. With dynamic selection, keep the common instructions first and add the selected examples toward the end.</p>",
+   "lines": [
+    724,
+    724
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Continuing with the billing rules above, two examples are enough to clarify an easily confused boundary. If a user asks the assistant to negotiate a monthly fee down from $80 to $60, a commission on the savings applies; if a user asks the assistant to cancel an $80-per-month service, the fixed fee for service cancellation applies.</p>",
+   "lines": [
+    726,
+    726
+   ]
+  }
+ ]
+}

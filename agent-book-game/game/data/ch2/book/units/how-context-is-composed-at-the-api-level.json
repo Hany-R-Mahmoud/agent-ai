@@ -1,0 +1,139 @@
+{
+ "id": "how-context-is-composed-at-the-api-level",
+ "heading": "How Context Is Composed at the API Level",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Figure 2-4 splits a request into two parts: a prefix and the message history. When the Vancouver query above is first sent, the history contains only the user's question and any earlier conversation. Once the two queries complete, the history also contains the tool calls the model proposed and the two tool results.</p>",
+   "lines": [
+    407,
+    407
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-4.svg\" width=\"900\" height=\"340\" alt=\"Figure 2-4: Context Composition Each Time the Agent Calls the Model\" loading=\"lazy\"><figcaption>Figure 2-4: Context Composition Each Time the Agent Calls the Model</figcaption></figure>",
+   "lines": [
+    409,
+    409
+   ],
+   "w": 900,
+   "h": 340
+  },
+  {
+   "kind": "p",
+   "html": "<p>The identical opening portion of two consecutive requests can therefore extend into the message history. How much earlier computation the next call can reuse depends on how long that shared prefix is.</p>",
+   "lines": [
+    411,
+    411
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Harness below places the rarely changing system instruction and tool definitions at the front and, in each round, appends only the current state after the message history. When the history grows too long, it compresses older messages first and then assembles the request.</p>",
+   "lines": [
+    413,
+    413
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">stable_prefix = system_message\nstable_tools = core_tool_schemas\nhistory = load_message_history(session)\nstatus_message = make_status_message(derive_current_state(history))\n\nif estimated_tokens(stable_prefix, stable_tools, history, status_message) &gt; budget:\n    history = compress_old_evidence(\n        history,\n        preserve = [decisions, constraints, failures, citations]\n    )\n\nrequest.messages = [stable_prefix] + history + [status_message]\nrequest.tools = stable_tools\nresponse = call_model(request)</code></pre>",
+   "lines": [
+    415,
+    430
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Compression keeps the information later work needs, such as decisions, constraints, failures, and citations, and preserves the links between call requests and tool results. Besides the length budget, duplicated or outdated information can also trigger compression; the specific strategies are covered in the second half of this chapter.</p>",
+   "lines": [
+    432,
+    432
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 2-1 ★: Local LLM Service Deployment and Tool Calling</strong></p>",
+   "lines": [
+    434,
+    434
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment runs Qwen3-0.6B locally and follows the task &quot;look up the time and weather in Vancouver&quot; to observe how messages pass through the model, the parser, and the tool executor. Figure 2-5 shows the division of labor between the local server and the client: the server loads the model, processes input, and generates replies, while the client maintains the message history, dispatches tools, and returns their results.</p>",
+   "lines": [
+    436,
+    436
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/fig2-5.svg\" width=\"900\" height=\"640\" alt=\"Figure 2-5: Local LLM Tool Calling Architecture\" loading=\"lazy\"><figcaption>Figure 2-5: Local LLM Tool Calling Architecture</figcaption></figure>",
+   "lines": [
+    438,
+    438
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 640
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>First, trace one complete task.</strong> In a single round of output, the model requests both the time and the temperature, filling in arguments such as <code>America/Vancouver</code>, <code>Vancouver</code>, and <code>celsius</code>. The client executes the two tools in parallel. The first receipt gives a local time of 11:11:28, and the second gives a temperature of 17.9 °C. Once both results are sent back, the model reports the time to the minute, answers that the temperature is 17.9 °C, and ends the loop. This run shows that a model with 600 million parameters can already pick the right two tools for this task, fill in their arguments, and answer the user with the returned values.</p>",
+   "lines": [
+    440,
+    440
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Next, map the raw output onto the API fields.</strong> Qwen3's thinking mode can produce reasoning content wrapped in <code>&lt;think&gt;</code> tags, while tool requests use their own call tags. After the server parses the output, the client may receive separate <code>thinking</code> or tool call fields. How the parts of the output are arranged and retained is determined jointly by the model's template and the serving protocol.</p>",
+   "lines": [
+    442,
+    442
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Then observe streaming.</strong> The interface can update states such as &quot;Thinking,&quot; &quot;Calling tool,&quot; and &quot;Generating answer&quot; as events arrive. Tool arguments usually arrive in several chunks and must be accumulated into a complete request; once the protocol confirms that the call has ended and the argument, permission, and dependency checks pass, the runtime can begin dispatching it. Independent tools can run in parallel and can also be pipelined with the processing of later output.</p>",
+   "lines": [
+    444,
+    444
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Finally, compare speed and caching.</strong> In the recorded run on an Apple-silicon Mac, the average decoding speed on the tool task was about 107 tokens per second. A token is the basic unit in which a model processes text; how text is split is determined by the tokenizer, and a single word or Chinese character may correspond to one or more tokens. Decoding speed reflects the output rate once generation has started; how long the user waits also depends on the time to first token, the length of the reasoning, and the time the tools take.</p>",
+   "lines": [
+    446,
+    446
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The cache comparison uses the same long prefix and tests requests that keep the prefix against requests that modify its beginning. Of the five pairs in this run, the prefix-preserving request was faster in four; the average time to first token for the two groups was about 1.30 seconds and 1.51 seconds, respectively. The next section explains how these requests differ computationally.</p>",
+   "lines": [
+    448,
+    448
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment also made me more optimistic about on-device Agents: small models can already complete tool calling tasks like this one on the user's own device. <strong>The era of on-device Agents is closer than many people expect.</strong></p>",
+   "lines": [
+    450,
+    450
+   ],
+   "quote": true
+  }
+ ]
+}

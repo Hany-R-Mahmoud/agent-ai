@@ -1,0 +1,142 @@
+{
+ "id": "two-implementations-of-status-updates-and-their-cache-costs",
+ "heading": "Two Implementations of Status Updates and Their Cache Costs",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In the next round, a TODO item may be completed or another tool call may be added. The Harness needs to update the status, and there are two common ways to do it.</p>",
+   "lines": [
+    963,
+    963
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Replace each round</strong>: When constructing a new request, remove the previous status and add the latest status at the end. The context keeps only one copy of the current status, which is convenient for the model. For example, the previous request was &quot;task description, status A,&quot; and this one is &quot;task description, tool result, status B.&quot; The task description can still hit the cache; the tool result is being submitted for the first time and would have to be computed anyway. Only if the previous request had other messages after status A does removing A cause those messages to lose their original prefix match. In this request, the model can see only B. If A needs to be revisited, the snapshot from that time can be retrieved from the run log.</p>",
+   "lines": [
+    965,
+    965
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Append persistently</strong>: Keep the existing status records and append a new status at the end each time. The history prefix stays stable, and changes in status are easy to trace. Old statuses gradually take up context, so each one needs a clear time or version, letting the model judge the current situation from the latest record. The way Claude Code appends file-change reminders to the session reflects this design approach.</p>",
+   "lines": [
+    967,
+    967
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When the status is short and a large amount of tool output is already cached after it, keeping the old status may be cheaper than recomputing a long suffix; when the status is long and updated frequently, replacing it keeps historical statuses from piling up.</p>",
+   "lines": [
+    969,
+    969
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A rough model can estimate the break-even point. Let each status be <math><mi>S</mi></math> tokens; let <math><mi>R</mi></math> tokens be the average cached suffix after the old status that must be recomputed on each replacement (content submitted for the first time in the current round does not count); let the status be injected <math><mi>N</mi></math> times; and let the cached input price be <math><mi>α</mi></math> times the normal input price. Ignoring costs common to both approaches, <math><mrow><msub><mi>C</mi><mtext>replace</mtext></msub><mo>≈</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mi>R</mi></mrow></math> and <math><mrow><msub><mi>C</mi><mtext>append</mtext></msub><mo>≈</mo><mi>α</mi><mi>S</mi><mi>N</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></math>. For <math><mrow><mi>N</mi><mo>&gt;</mo><mn>1</mn></mrow></math>, persistent appending has the lower estimated cost when <math><mrow><mi>α</mi><mi>S</mi><mi>N</mi><mi>/</mi><mn>2</mn><mo>&lt;</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mi>R</mi></mrow></math>; otherwise, replacing each round is cheaper. The normal input price serves as the unit of cost here: the extra cost of replacement is the price difference between reading the suffix from cache and reprocessing it, while the extra cost of appending is the fee for repeatedly reading historical statuses.</p>",
+   "lines": [
+    971,
+    971
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>As an example, inject a 100-token status 10 times in total, with cache reads priced at one tenth of the normal input price. Under the append approach, subsequent requests read 1, 2, …, 9 extra old statuses, for an additional cost equivalent to 450 normal input tokens. If replacing the status forces an average of 1000 cached tokens after it to be reprocessed, the nine replacements cost an extra amount equivalent to 8100 normal input tokens, so appending is cheaper. If the old status was already at the end of the cache with no cached content after it, then <math><mrow><mi>R</mi><mo>=</mo><mn>0</mn></mrow></math> in the formula, and replacing it directly saves the equivalent of those 450 tokens instead.</p>",
+   "lines": [
+    973,
+    973
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 2-9 ★★: Several Useful Agent Status Bar Techniques</strong></p>",
+   "lines": [
+    975,
+    975
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment implements five status bar techniques, which can be enabled individually or used in combination. Each technique provides a specific kind of information that helps the model decide its next action.</p>",
+   "lines": [
+    977,
+    977
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Timestamp tracking</strong> records the time of each event in user messages and tool responses, for example <code>[2025-09-14 10:30:45]</code>. The time is written into the history with the event and keeps its original value in later rounds; the current time is updated with each new status message. The experiment also provides time simulation to check whether the model can distinguish &quot;yesterday's file&quot; from &quot;today's change&quot; and whether it correctly understands how long it has been waiting.</p>",
+   "lines": [
+    979,
+    979
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tool call counter</strong> maintains each tool's cumulative call count in a dictionary and annotates the response with <code>Tool call #3 for 'read_file'</code>. Combined with the error content, this lets the model judge whether to keep trying. For example, after a first failed read, it checks the path and then lists the directory; after several failures, it looks for an alternative file or tells the user what is missing. When retries need to be limited, the runtime should also enforce the cap based on the count.</p>",
+   "lines": [
+    981,
+    981
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>TODO list management</strong> provides two tools, <code>rewrite_todo_list</code> and <code>update_todo_status</code>. Each item contains a unique identifier, content, a timestamp, and one of four statuses: <code>pending</code>, <code>in_progress</code>, <code>completed</code>, or <code>cancelled</code>. The list keeps &quot;what has been done and what remains&quot; in one place, similar to Manus's approach of keeping goals visible by repeatedly presenting the task plan.</p>",
+   "lines": [
+    983,
+    983
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Detailed error information</strong> provides the error type and description, the JSON of the call arguments, the call stack, and suggested fixes. For example, on a <code>FileNotFoundError</code>, it can prompt the model to check the file name, the current directory, and the absolute path. The arguments help pinpoint bad input, the call stack helps find where the failure occurred, and the suggested fix points to what to check next. Before returning this content to the model, sensitive fields such as credentials should be scrubbed and lengthy stack traces trimmed.</p>",
+   "lines": [
+    985,
+    985
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>System state awareness</strong> provides the current time, working directory, operating system, shell, and Python version. The command tool in the experiment recognizes standalone directory-change operations, updates the working directory maintained by the runtime, and uses it for subsequent calls; directory changes made by subprocesses within compound commands follow the execution scope of the corresponding process. Environment fields also help the model choose available tools, for example choosing <code>apt</code> or <code>brew</code> according to the actual system and installed software.</p>",
+   "lines": [
+    987,
+    987
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this Kimi K3 comparison, each kind of task had five cases. The timestamp and combined configurations each passed all five, while their control groups each passed three; for the tool call counter and system state, both the enabled and disabled groups passed all five. The TODO configuration passed none, while its control group passed one; the detailed-error configuration passed four, while its control group passed five.</p>",
+   "lines": [
+    989,
+    989
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The status bar should be maintained by code as much as possible.</strong> The model uses the statistics and limits in it directly, and a single incorrect &quot;already called three times&quot; can change subsequent actions. Leave counts, times, and state transitions to the program; when semantic understanding is required, have the model extract items one by one and then let code aggregate and verify them, rather than asking the model to tally an entire long history in one pass. Keeping the correspondence among raw events, extraction results, and the final state makes it easier to spot double counting, omissions, and confused sources.</p>",
+   "lines": [
+    991,
+    991
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Which information the status bar summarizes must be chosen in advance. For example, &quot;already called three times&quot; is enough to decide whether another call is allowed, but it cannot answer &quot;what did the representative promise on the second call?&quot; For later tasks that need only aggregate values, the status summary can replace the history while the raw records are archived; when the conversation content needs to be checked, the original text can be read through an index. The design of the summary's fields determines which questions can be answered directly and when the Agent has to go back to the records.</p>",
+   "lines": [
+    993,
+    993
+   ]
+  }
+ ]
+}
