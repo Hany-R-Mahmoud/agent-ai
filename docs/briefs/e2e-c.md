@@ -1,0 +1,7 @@
+Read `docs/briefs/e2e-common.md` in the build folder first. This brief fills it in. You finish what `e2e-b` left: its plan is in `docs/worker-notes/e2e-b.md` (read it first; don't redo J4, J5, J7, J10).
+
+- id `e2e-c`; WT = `BF/.worktrees/e2e-c` (branch `w/e2e-c`); n = 60, port 5470 only.
+- J8 offline (both sizes): load once, wait until the service worker controls the page, `context.setOffline(true)`, reload: the game opens, a reading step and a challenge play. File `tests/e2e/j8-offline.test.mjs`.
+- Known unit-test fixes (edit the tests only, never game code; don't run the unit suite): `tests/seq-play.test.mjs` lines 83 and 85 read `readSave().labs`; `tests/reasoning.test.mjs:44` rule order per the protocol, and `:52` no throw on an unknown kind; `tests/seq-ui-fix.test.mjs:46-50` and `tests/attention-bench.test.mjs:51` call `generate(seed, kind, 'review')`. Read each spot and the code it calls first; if a note is wrong, leave the test and say so. Then run only those four files once (`node --test <file>`, log to `BF/.logs/e2e-c-<file>.log`) to confirm the edited asserts; record other failures without fixing them.
+- Write `tests/prefix-cache-kv-bench.test.mjs` in the form of `tests/prefix-cache-bench.test.mjs` for `agent-book-game/game/src/ui/benches/prefix-cache-kv.js`; run it once.
+- Files owned: `tests/e2e/j8-offline.test.mjs`, the four unit-test files named above (those lines only), `tests/prefix-cache-kv-bench.test.mjs`, `docs/worker-notes/e2e-c.md`.
