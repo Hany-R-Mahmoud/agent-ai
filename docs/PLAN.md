@@ -4,104 +4,120 @@ The contract every worker follows. Spec: `main-prompt.md` at
 `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/prompts/library/collections/ai-agent-book-games/01-agent-book-game/main-prompt.md`
 (read only the range your brief names). Build folder (BF) = `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/unpublished/agent-book-game`.
 Game package slug and folder: `agent-book-game` → `BF/agent-book-game/`. Run every `ga` command from BF: `npx ga <cmd> agent-book-game`.
+Revised after the red-team (`docs/red-team.md`, findings R1–R43 below).
 
 ## 1. Stack and pins
-- Game-Anything 0.1.1, commit `7c16186727f937c0a5867d16f800a1b27e39d1a5`, installed in BF (`node_modules/game-anything`). Browser engine template (plain HTML, CSS and ES modules; no bundler, no framework at run time). Genre template and style pack are chosen at OWNER GATE 1 and 2 (filled in section 7 after the gates).
-- Node ≥ 20.10 (machine: check `node --version`). Tests use Node's built-in `node:test` (no test library).
-- Build-time only (devDependencies in BF `package.json`, exact versions from `npm view <pkg> version`, recorded here by the Spec 1 worker): `markdown-it` (Markdown → HTML), `temml` or `katex` with MathML output (math pre-rendered to MathML at build time). Nothing from a CDN; nothing loaded from the network at run time.
-- Image conversion: `cwebp` (fig2-7.png → WebP ≤ 1600 px wide). Never generate, draw, crop or download pictures.
+- Game-Anything 0.1.1, commit `7c16186727f937c0a5867d16f800a1b27e39d1a5`, installed in BF (`node_modules/game-anything`). Genre template and style pack are chosen at OWNER GATE 1 and 2 (section 7).
+- UI is DOM-first (reading needs DOM: MathML, selectable text, focus, measuring). Canvas only for a world scene if the template needs it (R3). The P2 brief maps this onto the template's `game/` files.
+- Node 24.13 on this machine (plan floor: Node ≥ 22.7). `game/package.json` `{"type":"module"}` if the template lacks one (R9). Tests: Node's built-in `node:test`; browser journeys: Playwright from `BF/node_modules` (no download).
+- Build-time only (BF `package.json` devDependencies, exact versions from `npm view <pkg> version`, recorded here by the Spec 1 worker): `markdown-it` with `html: false` and no footnote plugin; `temml` (MathML) with its `Temml.woff2` and CSS shipped under `game/fonts/` (R15, R16). Body and mono fonts: the style pack's fonts if it ships them, else system stacks; wait for `document.fonts.ready` before paging.
+- Image conversion: `cwebp` (`/opt/homebrew/bin/cwebp`) for fig2-7.png → WebP ≤ 1600 px wide. Never generate, draw, crop or download pictures.
 - Python 3 for the oracle (standard library only).
 
 ## 2. Local setup
 - Database: none. Sign-in: none. No Docker, no container, no `DATABASE_URL`.
-- Review server: `npx ga serve agent-book-game` (the lead starts it only at gates). Workers that need their own static server use port `5410 + n` (n = worker number in its brief), only that port, stopped by PID. Ports 5678 and 54449 belong to other services: never touch them.
-- Parallel workers in P3 get a git worktree at `BF/.worktrees/<id>` on branch `w/<id>`; run `ga` from BF with the worktree's package path, e.g. `npx ga shots .worktrees/<id>/agent-book-game`.
+- Review server: `npx ga serve agent-book-game` / `ga checkpoint` (loopback port 22000–31999), started only by the lead at gates and stopped by PID. Workers that need their own static server use port `5410 + n` (n = worker number in its brief), only that port, stopped by PID. Ports 5678 and 54449 belong to other services.
+- Parallel workers in P3 get a git worktree at `BF/.worktrees/<id>` on branch `w/<id>`; worktrees inside BF resolve `BF/node_modules`, no install needed. Run `ga` from BF with the worktree path: `npx ga shots .worktrees/<id>/agent-book-game`. At teardown, clear that worktree's sticky preview port (R8).
 - Logs go to `BF/.logs/<worker>-<step>.log`; print `tail -n 20` only.
+- Under `ga serve` the game is at `/game/index.html`; on Vercel at `/`. Every URL in the game is relative (R33).
 
 ## 3. Folder map and owners
 | Path | What | Owner |
 |---|---|---|
 | `data/` | package copy: book, cases, answer keys | never edited |
 | `assets/` | owner images (empty, D-1) | dispatcher only |
-| `oracle/run.py` | oracle runner | lead |
-| `oracle/families/*.py`, `oracle/transfer.py` | oracle solvers | oracle-a, oracle-b |
-| `agent-book-game/ga.json`, `requirements.json`, `design/knowledge.json` | clarify files | clarify |
-| `agent-book-game/design/concept.md` | concepts and scores | concept, concept-review |
-| `agent-book-game/game/` | the static game (entry `index.html`) | specs, per brief |
-| `agent-book-game/game/data/ch2/` | chapter data built from `data/` (generated) | Spec 1 (book), Spec 3 (cases) |
-| `agent-book-game/game/src/engine/` | pure challenge engine, ported from the oracle | Specs 3 to 5 |
-| `agent-book-game/game/src/book/` | reading pipeline at run time, pager | Spec 1 |
-| `agent-book-game/game/src/seq/` | sequence, save, index, review, transfer | Spec 2, Spec 7 |
-| `agent-book-game/game/src/ui/` | screens and world | Spec 0 greybox, then per spec |
-| `tools/` | build scripts (`build-book.mjs`, `build-data.mjs`, `check.mjs`) | Spec 1 / foundation |
-| `tests/` | `node:test` files (answer keys, replay vs oracle, transfer, pager) | per spec; written, not run before P4 |
-| `docs/` | plan, briefs, worker notes, red-team, verify | lead (notes: each worker its own file) |
-| `vercel.json` | static output | Spec 8 |
+| `oracle/` | oracle runner (lead) and solvers | lead, oracle workers |
+| `agent-book-game/ga.json`, `requirements.json` | contract; frozen | lead edits title, `entry` and gate fields only; re-lint after each change (R1, R10) |
+| `agent-book-game/design/knowledge.json` | K1–K47 with `mechanic` and `verification` | clarify, then P2 knowledge worker adds `mechanic`/`verification` (R6) |
+| `docs/concept.md` | concepts and scores (moved out of the package after GATE 1, R7) | concept workers |
+| `agent-book-game/game/` | the static game; **nothing written here before `ga init --adopt`** (R3) | per brief |
+| `agent-book-game/game/i18n/en.json` | all UI copy, locked strings under Appendix B keys exactly (R4) | P2, then lead merges additions |
+| `agent-book-game/game/data/ch2/` | chapter data, **only** written by `tools/build-data.mjs` (R40) | Spec 1 (book part) then Spec 3 (cases part) of the same script, sequential |
+| `agent-book-game/game/src/engine/families/<f>.js`, `game/src/ui/benches/<f>.js`, `tests/<f>.test.mjs` | one family | its family worker |
+| `game/src/engine/index.js`, the step router, the precache list | shared registries | lead at merge (one or two lines per family) (R40) |
+| `game/src/ga-adapter.js` (`window.__GA__`) | Game-Anything adapter | P2 foundation; family actions added by family workers in their bench file (R5) |
+| shared bench strip component | used by every family | P2 foundation (R41) |
+| `game/src/book/` | renderer, pager | Spec 1 |
+| `game/src/seq/` | sequence, save, index, review | Spec 2; transfer by Spec 7 |
+| `game/fonts/` | Temml font and CSS, style fonts | Spec 1 |
+| `game/sw.js`, `game/manifest.webmanifest`, grey icons | offline and install | Spec 7 |
+| `game/art/` | grey slot shapes now; owner images later | P2 (shapes), images message |
+| `game/LICENSE-book.txt`, Credits, chapter end | attribution | Spec 8 |
+| `tools/` | `build-book.mjs`, `build-data.mjs`, `check.mjs` (syntax), `check-pages.mjs` (Playwright pager asserts + page table), `page-report.mjs` | Spec 1 (book, pages), P2 (check) |
+| `tests/` | `node:test` unit files; `tests/e2e/` Playwright, one file per journey J1–J10 | per spec; written, not run before P4 (R43) |
+| `vercel.json` (BF root) | static output | Spec 8 (R33) |
+| `REPORT.md`, `AGENTS.md` `## This build` | finish | lead + Spec 8 inputs |
 
 ## 4. Conventions
-- **Chapters as data.** Engine code never names Chapter 2. It loads `game/data/<chapter>/` (sections, coverage map, cases, expected, thought questions, labs, knowledge rules, rendered book units, figures, footnotes). Chapter 3 later = new data folder + area entry.
-- **Book text unchanged.** Slice `data/book/chapter2.md` by `sections.json` line ranges. Pre-render each unit at build time to HTML with MathML (`tools/build-book.mjs` → `game/data/ch2/book/units/<unit-id>.json` as `{id, heading, blocks:[{kind, html}]}`; blocks are unsplittable: paragraph, list item, code, table, blockquote, figure+caption, display math, heading). The generated files are committed (Vercel has no build command). Strip Pandoc attributes like `{height=55%}`. Links open in a new tab with `rel="noopener noreferrer"`. Footnotes use the global map in `footnotes.json`; each page shows the notes referenced on it.
-- **Figures** `<img>` only (never inline SVG markup), with the book caption; tap/click opens full size. `fig2-7.png` → `fig2-7.webp`, ≤ 1600 px wide.
-- **Pager** fits each page in the viewport at 390×844 and 1280×800 with no vertical page scroll; packs whole blocks; a block taller than a page sits alone and scrolls inside its frame. Body ≥ 17 px on phone; 60–75 characters per line on desktop; code monospace, scrolls sideways in its block.
-- **Locked strings** (Appendix B of the prompt) live in `game/src/ui/strings.js` exactly as written; UI uses keys, never retyped text. English only.
-- **Challenges** are played by moves on things in the space (place, drag, route, order, time, connect, cut), never by picking from two or three worded buttons (product rule 5). Reading controls Next, Back, Done stay under eight letters. Every move works by touch, mouse and keyboard.
+- **Chapters as data.** Engine code never names Chapter 2. It loads `game/data/<chapter>/`. Chapter 3 later = new data folder + area entry.
+- **Book text unchanged.** Slice `data/book/chapter2.md` by `sections.json` line ranges. Strip footnote definition lines (`[^id]: …`) before building blocks (R12); strip Pandoc attributes like `{height=55%}`. Build footnote refs from the text, not from `sections.json` (R13); every ref resolves in `footnotes.json`; note text rendered with the inline renderer. Math: Pandoc-style `$` rule (opening `$` not before a space, closing `$` not after a space and not before a digit); lines 716, 726, 876, 912 give no `<math>` (R15). Pre-render each unit at build time to `game/data/ch2/book/units/<unit-id>.json` = `{id, heading, blocks:[{kind, html, lines:[from,to], quote?:true, w?, h?}]}` (R19). Blocks: paragraph, list item, code, table, figure (+caption), display math, heading. A blockquote is split into its child blocks, each marked `quote:true` and drawn in the quote style (R14). No `style=` attributes in unit HTML (build test); styles via CSS classes or CSSOM (R17). Generated files are committed (Vercel has no build command). Links open in a new tab with `rel="noopener noreferrer"`.
+- **Figures** `<img>` only, never inline SVG markup, with the book caption and stored `width`/`height` (SVG viewBox or WebP size); height capped to the page minus caption; tap/click opens full size. `fig2-7.png` → `fig2-7.webp` ≤ 1600 px wide. Figures listed in `game/assets/manifest.json` if the harness asks, as "book content, Apache-2.0, not art" (R18).
+- **Pager** (R22–R27): input = blocks + the footnotes each block adds; packs whole blocks into the measured page box (container size from `100dvh` and safe areas, not constants), counting each page's footnote area; paragraphs and list items that don't fit may split only at sentence ends; code, tables, figures and formulas never split: one taller than a page sits alone and scrolls inside its own frame (`overscroll-behavior: contain`). Re-pages on resize/rotate and keeps the page holding the saved block. Arrow keys page only while the reading sheet is open (world `inert`, Esc closes); a focused frame takes Left/Right for its own scroll; a swipe that starts inside a frame doesn't turn the page. Body ≥ 17 px on phone; 60–75 characters per line on desktop. Checked sizes: 390×844, 1280×800, plus 390×664, 844×390, 360×640.
+- **Thought-questions unit** (`thought-questions`, lines 1113–1123) has no read step (42 units, 41 read steps): it is shown as the opening pages of S075, so J3 "every unit shown" holds (R11).
+- **Locked strings** (Appendix B) in `game/i18n/en.json` under their keys, exactly; UI reads keys, never retyped text. English only.
+- **Challenges** are played by moves on things in the space (place, drag, route, order, time, connect, cut), never by picking from two or three worded buttons (product rule 5). Each move is a tap-pick then tap-drop on `data-ga-action` controls (also drag with mouse/touch and keyboard), so `__GA__` and the input checks see it; any swipe-only gesture records `inputWitness` (R5). Reading controls Next, Back, Done stay under eight letters.
+- **`window.__GA__`** (R5): runs the current step (one read step or one challenge): `reset(seed)` (accepts `?step=` in the URL), `state`, `status()` (`won` when the step is done; no loss state, `ga.json` `ux.loss: "none"`), `legalActions` with exactly one `idle` action, `step`, `snapshot`/`restore`, `actionTags` (K:follow / K:violate per K rule), `phase`. `ga.json` also gets `notext.textDriven` and `world.layout` as the schema asks.
 - **Engine module contract** (`game/src/engine/families/<family>.js`, pure, no DOM):
-  - `export function solve(c, ctx)` → the answer object, same keys and values as `data/expected/<family>.json` minus `id`. Ported line by line from `oracle/families/<family>.py`.
-  - `export function generate(seed, tag)` → a new case with the same shape as `data/cases/<family>.json` cases, varying only what that file's `replay` field names; `id` = `<family>-s<seed>` (+ `-<tag>` when tagged). Same seed → same case.
-  - `export function ruling(c, answer, rules)` → `{rules: [Kn...], text, lines: [[from,to]...], example: bool}`; `text` from the K rule's plain statement, `lines` from the K rule's `section`/line range; `example` true when the case is `synthetic` or has a `Note` field (shown as `Example data`).
-  - `game/src/engine/rng.js`: `mulberry32(seed)`; seeds are integers 1 … 2^31−1. No `Math.random` in the engine.
-  - `game/src/engine/index.js` maps family name → module.
-- **Oracle module contract** (`oracle/families/<family with _>.py`): `solve(case, ctx) -> dict`, standard library only, a literal reading of the K rules in `data/knowledge-rules.json`. `oracle/transfer.py`: `check(expected) -> list[str]` that encodes/decodes the samples, applies the merge rule, and confirms the three rejects fail. `python3 oracle/run.py` prints `TOTAL mismatches: 0`. `python3 oracle/run.py --solve <family> <cases.json>` solves generated cases (J5).
-- **Save** `localStorage["agent-book-game:v1"]` = `{v:1, done:[stepIds], best:{family:score}, answers:{questionId:text}, at:{step, page}, reads:{unitId:n}, reviews:{stepId:n}, labs:[stepIds], points:n, badges:[ids]}`. Saved after every finished step and every page turn; reload returns to the same page. The transfer code carries exactly the fields of `data/expected/transfer-code.json` `canonicalJson`/samples; extra local fields are kept on import.
-- **Transfer code** `AB1-<base64url(canonical JSON, no padding)>-<crc32 hex8>`; canonical JSON = sorted keys, no spaces, UTF-8. Merge = union of done; max best per family; longer answer per question. Bad code → `progress.bad`, nothing changes; good code → summary, `progress.confirm`, merge only on yes.
-- **Points and achievements**: reading Done gives points once (rereads count in `reads`, no points); a challenge gives points on first success and updates `best`; a saved thought answer (≥ 20 characters, A3) gives points once; a lab mark gives a badge only. Chapter complete when all 73 required steps are done.
+  - `solve(c, ctx)` → the answer object, same keys and values as `data/expected/<family>.json` minus `id`. Ported line by line from `oracle/families/<family>.py`.
+  - `generate(seed, tag)` → a new case, same shape as `data/cases/<family>.json` cases, varying only what that file's `replay` names; `id` = `<family>-s<seed>` (+ `-<tag>`). Same seed → same case. Every generated text matches the solver's parser patterns (I-9, I-10, R21).
+  - `ruling(c, answer, rules)` → `{rules:[Kn…], text, lines:[[from,to]…], example:bool}`; text from the K rule's statement; lines from its section; the ruling view renders those lines from the unit blocks (math and footnotes intact); `example` true when the case is `synthetic` or has a `Note` field (shown as `Example data`).
+  - `rng.js`: `mulberry32(seed)`; seeds integers 1 … 2^31−1. No `Math.random` in the engine.
+  - **Rounding** (R20): every rounded value uses round-half-up on the exact decimal, in the oracle (`decimal.Decimal` with `ROUND_HALF_UP` on the decimal string of the value) and the engine (integer scaling on the same decimal string); tests include tie values; numbers compared numerically (`1.0` == `1`).
+  - Stars per challenge: integer 0–3 (3 = solved with no probe used, 2 = one probe, 1 = more); `best[family]` = highest stars (R38). Transfer samples carry other integers: import keeps them as given.
+- **Oracle module contract**: `oracle/families/<f>.py` `solve(case, ctx) -> dict`; `oracle/transfer.py` `check(expected) -> list[str]`; `python3 oracle/run.py` → `TOTAL mismatches: 0`; `python3 oracle/run.py --solve <family> <cases.json>` for J5.
+- **Save** `localStorage["agent-book-game:v1"]` = `{v:1, done:[stepIds], best:{family:int}, answers:{questionId:text}, at:{step, block}, reads:{unitId:n}, reviews:{stepId:n}, labs:[stepIds]}`. Points and badges are derived from `done`, `answers`, `labs`, never stored (R31). Saved after every finished step and page turn (`at.block` = first block on the page, R22). Storage wrapped in try/catch with a visible "not saved" note; re-read before write and listen to `storage` events.
+- **Transfer code** `AB1-<base64url(canonical JSON, no padding)>-<crc32 hex8>`; canonical JSON = sorted keys at every level, no spaces, UTF-8 via `TextEncoder` (never plain `btoa` on text); CRC unsigned, 8 lowercase hex, zero-padded; split the checksum on the last `-`; trim spaces and line breaks; parse into `Object.create(null)`. Import validates only prefix, base64url, checksum and shape (`v` 1, `done` strings, `best` integers, `answers` strings) — never A3 or step consistency (R29, R30). Merge = union of done (sorted); max best per family; longer answer per question by code points, tie keeps this device's. Bad code → `progress.bad`, nothing changes; good code → summary, `progress.confirm`, merge only on yes.
+- **Points and achievements**: reading Done counts once (rereads count in `reads`); a challenge counts on first success and updates `best`; a saved thought answer (≥ 20 characters, A3) counts once; a lab mark gives a badge only. A part's lamp lights when every required step of that part is done; the chapter-complete achievement fires when all 73 required steps are done (R35).
 - **No network at run time** except lab links the player opens. No analytics, no accounts.
-- **Offline**: service worker caches the game, all chapter data, units and figures on first load; a new version shows `update.ready` and reloads only on tap; saved progress never touched.
-- **Accessibility**: touch targets ≥ 44 px; safe areas; `prefers-reduced-motion` honoured; visible focus; keyboard: arrows page, Enter/Space act.
-- **Images**: owner images only, from `assets/` vendored to `game/art/`. Until then a plain grey shape (a CSS box with the slot name for builders, no picture). Never draw, generate, crop or download pictures. Book figures are content, not art.
-- **Security headers** (static): `vercel.json` headers with a CSP allowing only self (`img-src 'self' data:`; no remote scripts), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`.
+- **Offline** (R32): `game/sw.js`, registered only when the host is not localhost/127.0.0.1 or the URL has `?sw=1` (so gates and workers never get stale builds). Precache list generated at build from the real file list, with a content hash in the cache name (`abg-<hash>`); every unit, figure and data URL is in it; precache starts after load; no `skipWaiting` in install; a waiting worker shows `update.ready`, activates on tap via `postMessage`, page reloads on `controllerchange`; no notice on first install; old-cache cleanup deletes only its own `abg-*` caches; never touches `localStorage`. Manifest `start_url` `./`, relative icons. `sw.js` served `Cache-Control: no-cache`.
+- **Accessibility**: touch targets ≥ 44 px; safe areas; `prefers-reduced-motion` honoured; visible focus; keyboard complete (J9).
+- **Images**: owner images only, from `assets/` vendored to `game/art/`. Until then a plain grey CSS shape. Never draw, generate, crop or download pictures. Book figures are content, not art.
+- **Security headers** (static, `vercel.json`): CSP `default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self'` (relax `style-src` only if Temml output proves it needs it, recorded), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`; content types for `.json` and `.webmanifest`.
 - **Shell rule for workers**: Read/Grep/`rg` for files; one simple command at a time with absolute paths; no `cd … &&`, loops, `$(…)`; no `pkill`/`killall`/kill by name.
 
 ## 5. Data model
-Data comes from `data/` as is (see `data/README.md`): 42 units (`sections.json`), 83 steps (`coverage-map.json`: 41 read, 23 challenge, 9 question, 10 lab; 73 required), 47 rules (`knowledge-rules.json`), 16 families / 150 cases (`cases/`, `expected/`), 9 questions, 10 labs, 30 footnotes. Runtime state: section 4 Save.
+Data comes from `data/` as is (see `data/README.md`): 42 units, 83 steps (41 read, 23 challenge, 9 question, 10 lab; 73 required), 47 rules, 16 families / 150 cases, 9 questions, 10 labs, 30 footnotes. Runtime state: section 4 Save.
 
 ## 6. Interpretations (one line each, flippable)
-- I-1: 42 units vs 41 read steps — to check (which unit has no read step, and how J3 "every unit shown" holds). Filled by the oracle/foundation worker.
-- I-2 messages: a defect's index is the offending message's index; `missing_result` sits at the message that closed the turn without the result (or `len(messages)` at the end), one entry per missing call; error results are recognised only by `result_of == "error"`.
-- I-3 attention: `firstColumnAverage` rounded to 4 places.
+- I-1: unit `thought-questions` has no read step; shown as the opening pages of S075 (R11). Recorded as a prompt finding.
+- I-2 messages: a defect's index is the offending message's index; `missing_result` sits at the message that closed the turn without the result (or `len(messages)` at the end), one entry per missing call; error results recognised only by `result_of == "error"`.
+- I-3 attention: `firstColumnAverage` rounded to 4 places (half-up, R20).
 - I-4 prefix-cache: `reusedTokens` rounds the first change down to a multiple of `blockSize`; when one list is a prefix of the other, the first change is the end of the shorter list.
-- I-5 cache-cost: a request exactly `ttl` minutes after the write is expired; costs are unrounded floats, so the JS port keeps the oracle's operation order.
+- I-5 cache-cost: a request exactly `ttl` minutes after the write is expired; costs unrounded floats in the oracle's operation order.
 - I-6 cache-share: `hitPercent` left out when there are no verdicts.
 - I-7 reasoning: GLM with `clearThinking: true` is ok (rule silent); message count m1..m5 and trim block count T1..T5 read from the layout and the ask.
-- I-8 skills: `nextReference` is not in case data; the solver holds the book's PPTX pair (create_deck → `html2pptx.md`, edit_deck → `XML reference`), null otherwise; a `skip` match beats a `use` match. Generators keep the book's skill set.
-- I-9 pet-shop: the new-dimension question is parsed from its text (`cages A-B`, odd/even-numbered, optional white/black); generators keep these shapes; `summaryUpdates` = number of events.
+- I-8 skills: `nextReference` not in case data; the solver holds the book's PPTX pair (create_deck → `html2pptx.md`, edit_deck → `XML reference`), null otherwise; a `skip` match beats a `use` match. Generators keep the book's skill set.
+- I-9 pet-shop: the new-dimension question parsed from its text (`cages A-B`, odd/even-numbered, optional white/black); generators keep these shapes; `summaryUpdates` = number of events.
 - I-10 prompt-rules K24: rules matched by their text keywords; generators keep the F1/F2/N1–N3 texts.
 - I-11 billing: an avoided increase counts only when pre-agreed; K27 and K25 compare strictly (above 60 %, below 30 %, over 1 MB).
 - I-12 status-bar K36: a retry counts only in "executions" mode; status lines sorted by merchant name.
-- I-13 transfer: canonical JSON keeps non-ASCII as UTF-8 (`ensure_ascii=False` / `JSON.stringify` with sorted keys); merged `done` sorted; on an answer-length tie the device's (first) text wins.
+- I-13 transfer: canonical JSON keeps non-ASCII as UTF-8; merged `done` sorted; answer-length tie keeps the first (this device's) text.
+- I-14 S007 before S006 (prompt §3 allows it if S006 follows straight after as the ruling): only if the owner picks it at GATE 1; then a small order-override list in the sequence data, followed by `finishAll()` and J3 (R36). Otherwise book order, and the greybox reaches S007 through the test hook.
 - Details: `docs/worker-notes/oracle-a.md`, `oracle-b.md`.
 
 ## 7. Order of work
-| Step | Worker | Scope | Files owned | Check |
-|---|---|---|---|---|
-| P1-a | clarify | ga.json, requirements.json, design/knowledge.json | section 3 rows | `npx ga spec-check agent-book-game --lint` |
-| P1-b | oracle-a | families messages, run-loop, attention, prefix-cache, cache-share, cache-cost, layout, reasoning | `oracle/families/` those 8 | `python3 oracle/run.py <those>` 0 mismatches |
-| P1-c | oracle-b | prompt-rules, billing, injection, skills, status-bar, pet-shop, compression, delegate, transfer-code | `oracle/families/` those 8, `oracle/transfer.py` | same |
-| P1-d | concept | 2–3 concepts (ga-game-design stage 4) | `design/concept.md` | written |
-| P1-e | concept-review | score on the experience-first rubric, ≤ 3 revision rounds | `design/concept.md` scores section | scored |
-| P1-f | red-team | read-only | `docs/red-team.md` | written |
-| GATE 1 | lead | concept | — | owner |
-| P1-g | style | mock-up stills 1280×800 and 390×844 | `production/evidence/target-set.json`, mock-up files | stills looked at |
-| GATE 2 | lead | style | — | owner |
-| P2 | foundation | `ga init --adopt`, scaffold, data build, greybox S001 → S007 with ruling and retry | per brief | typecheck, shots |
-| GATE 3 | lead | first two minutes | — | owner |
-| P3 | Specs 1–8 in waves (prompt order), slice S001–S011 first for GATE 4 | per brief | typecheck, shots |
-| GATE 4 | lead | feedback rounds | — | owner |
-| P4 | domain reviewer, review/art-review/blind, checker (`ga verify`, J1–J11) | — | reports |
-| P5 | finish | — | REPORT.md |
+| Step | Worker | Scope | Check |
+|---|---|---|---|
+| P1 | clarify, oracle-a/b, concept, concept-review, red-team | done or running | lint, oracle 0 mismatches |
+| P1 | oracle-round | switch oracle rounding to half-up (R20); still 0 mismatches | `python3 oracle/run.py` |
+| P1 | concept rev1 → re-score (≤ 3 rounds) | `docs/concept.md` | reviewer pass line |
+| GATE 1 | lead | concept; then set final `title` in `ga.json`, re-lint; image prompts follow (visual-assets stage 2) | owner |
+| P1 | style | mock-up stills 1280×800 and 390×844 (en) listed in `production/evidence/target-set.json`, grey shapes for key art | stills looked at |
+| GATE 2 | lead | `npx ga checkpoint agent-book-game style` (background, `.logs/gate-style.log`); on verdict `--revision <rev> --verdict approve|revise --note "<owner's exact words>"`; stop server by PID | owner |
+| P2 | foundation | remove `entry` from `ga.json`; `npx ga init agent-book-game --adopt --id agent-book-game --title "<final title>" --template <t> --style <s>`; re-lint; map folder map onto template; `en.json` with locked strings; `__GA__` adapter; bench strip; grey art shapes; `tools/check.mjs`; greybox title → S001 (real paged reading, simple) → S007 messages bench → ruling → retry, test hook `?hook=1` | typecheck, shots |
+| P2 | knowledge | `mechanic`, `verification`, `actionTags` for K1–K47 in `design/knowledge.json` | lint |
+| GATE 3 | lead | `npx ga checkpoint agent-book-game greybox`, same verdict call | owner |
+| P3 W1 | Spec 1 reading engine; Spec 2 sequence/save/index/review (slice-limited to S001–S011 first); Spec 3a shared engine + messages + run-loop | worktrees, no overlap | typecheck, shots |
+| P3 slice | S001–S011 fully playable: reading S001–S010 units, messages (S007), run-loop (S009), lab card stub (S011), index limited to S001–S011 (R42); `blind` review worker plays it | | |
+| GATE 4 | lead | `npx ga serve agent-book-game`; 2–3 feedback rounds recorded | owner |
+| P3 W2+ | Spec 3b (attention, prefix-cache, cache-share, cache-cost, layout, reasoning), Spec 4 (prompt-rules, billing, injection, skills), Spec 5 (status-bar, pet-shop, compression, delegate), Spec 6 (questions, labs), Spec 7 (transfer, manifest, SW, update), Spec 8 (Credits, chapter end, `vercel.json`, sweep) | family workers own only their files | typecheck, shots |
+| P4 | `spec-check` full; domain reviewer → `qa/ground-truth.json`; `review`, `art-review`, `blind` (manual host); checker: unit tests, J1–J10 Playwright, `npx ga verify agent-book-game`, console errors; ≤ 3 fix rounds | | reports |
+| P5 | finish | REPORT.md with page table (both sizes), tall blocks, exceptions table (1–4) tied to `ga verify --details`, K changes by the domain reviewer | |
 
 ## 8. Contracts between steps
-- Section 4 engine and oracle contracts; Save shape; transfer code.
+- Section 4 engine, oracle, Save, transfer and `__GA__` contracts.
 - Steps: `coverage-map.json` `steps[]` `{step, type: read|challenge|question|lab, unit, lines?, family?, tag?, required}`.
-- Rendered unit: `{id, heading, blocks:[{kind, html}]}`; pager input = blocks, output = pages of block indexes.
-- Test hooks (builder only, off unless `?hook=1`): `window.__abg = {jump(step), finishAll(), state()}` for J1 greybox jump to S007 and J3.
+- Rendered unit: section 4; pager input = blocks (+ footnotes), output = pages of block indexes (with sentence-split pieces).
+- Test hooks (builder only, `?hook=1`): `window.__abg = {jump(step), finishAll(), state()}` for J1 greybox jump to S007 and J3.
+- Tests: `tests/<area>.test.mjs` (node:test), `tests/e2e/j<n>-<name>.spec.mjs` (Playwright), `tools/check-pages.mjs` and `tools/page-report.mjs` write `docs/verify/pages.md`.
+- Install and offline are verified on localhost Chromium only (build-only run, R34).
