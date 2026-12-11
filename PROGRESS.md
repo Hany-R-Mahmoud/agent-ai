@@ -2,7 +2,7 @@
 
 ## Tasks
 - [x] Clarify files, oracle equal to every answer key, red-team.
-- [ ] Concept gate, style gate, `ga init --adopt`, greybox gate.
+- [x] Concept gate, style gate, `ga init --adopt`, greybox gate.
 - [ ] Reading engine and the in-world book (Spec 1).
 - [ ] Sequence, save, index and review (Spec 2).
 - [ ] All 16 challenge families with rulings and replay seeds (Specs 3 to 5).
@@ -28,6 +28,7 @@
 - 2026-12-11: kp-review: 69 bullets (46 unit, 23 rule) checked against their lines: OK 66, LINES 1, UNCLEAR 2, WRONG 0; all 3 fixed, checker 0 problems; `docs/kp-review.md` (`9d39ed3`). S010 has no Experiment 2-1 bullet on purpose (those lines are lab step S011). Restyle: Playful Geometric on cream, tokens only in `game/tokens.css`, text contrast ≥ 5.52:1 (white on `#8B5CF6` 4.23 not used for text; `#7C3AED` 5.70), message roles mint/amber/violet/pink each with its word, desktop reading sheet 720 px (68 characters per line), phone body 17 px; ruling retry moved to a footer under the scrolling lines (phone ruling overlap fixed); ink-and-paper pack copy and its assets removed; `ga.json` `look.style` `paper-cut`, `style` field removed; `ga shots` exit 0 on the real package; lint clean (`e0a9ddc`). kp-wire: `tools/build-data.mjs` → `game/data/ch2/key-points.json`; S001 opens on key points (Book → pager, bullet tap → its page, Points/Back return, Done from either); ruling shows `rules[0]` bullets, further rules collapsed, book lines behind Book; `__GA__` read actions `full`/`points`; eight stills from the real game in `production/evidence/`, target set = the two bench stills; old mock-up removed; lead fixed `kp.full` aria-label to "Book: full text" (WCAG 2.5.3) (`70814b4`).
 - 2026-12-11: OWNER GATE 2 (style) re-opened as revision 2 of the owner's GATE 3 feedback: `npx ga checkpoint agent-book-game style` in the background, log `.logs/gate-style-r2.log`, server PID 41746. Lead context 212k at the gate (over 200k): handover check below.
 - 2026-12-11: GATE 2 (style, revision 2) verdict, owner's words: "Approve style". Recorded with `ga checkpoint … style --revision e4352bc6… --verdict approve`; server 41746 stopped. OWNER GATE 3 (greybox) re-opened as revision 2: `npx ga checkpoint agent-book-game greybox` in the background, log `.logs/gate-greybox-r2.log`, server PID 43304. No new worker needed.
+- 2026-12-11: GATE 3 (greybox, revision 2) verdict, owner's words: "Approve greybox". Recorded with `ga checkpoint … greybox --revision 4d5df586… --verdict approve`; server 43304 stopped. Gates 1–3 passed; P2 done. Lead 2 context over 200k: handover before P3.
 
 ## Rounds
 | Step | Worker rounds | Review rounds |
@@ -49,7 +50,6 @@
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11 (lead 2 resumed after HANDOVER READY: phase 2, `a31c082`)
 Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
-Waiting on owner: greybox (GATE 3 revision 2), http://127.0.0.1:50021/, revision 4d5df586fa0c87d8739e633920b4c066a65f25d3d16274e77988349d43380a02, still /Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/unpublished/agent-book-game/agent-book-game/production/evidence/style-reading-390x844-en.png
 - Sign-in: none — no guest entry, banner, role switcher, `GUEST_MODE`, demo pack or `demo:reset` (owner decision; skipped brief items needing a database or sign-in).
 - Executor is Claude Code (prompt does not name Codex). `/impeccable` = installed `agent-impeccable` skill.
 - Build-only: no GitHub repo, push, Vercel deploy or publish. Local commits in this folder only (own repo, `git init -b main`).
@@ -75,9 +75,7 @@ Waiting on owner: greybox (GATE 3 revision 2), http://127.0.0.1:50021/, revision
 
 
 ## Next
-- HANDOVER READY: phase 2 (lead 2 context over 200k; no workers running; everything committed). Whoever takes the owner's verdict (this lead if it needs no new worker, else a fresh lead):
-- GATE 3 greybox, revision 2: on the owner's verdict, `npx ga checkpoint agent-book-game greybox --revision 4d5df586fa0c87d8739e633920b4c066a65f25d3d16274e77988349d43380a02 --verdict approve|revise --note "<owner's exact words>"`, remove the `Waiting on owner:` line, stop the review server by PID (43304; if the session restarted, `lsof -nP -iTCP:<port> -sTCP:LISTEN -t`).
-  - approve → tick the gate task; P3 starts (a fresh lead: budget rule 8).
-  - revise → fresh worker briefs for the owner's words, new stills (`node tools/stills.mjs agent-book-game/production/evidence`), then greybox revision 3.
+- HANDOVER READY: phase 2 (all three gates passed; no workers running; no review server running; everything committed). A fresh lead starts P3 here.
+- P3 W1 per `docs/PLAN.md` section 7: Spec 1 reading engine (book units built by `tools/build-data.mjs`, pager; key points stay first per O-1, with the other 33 units' key points written then checked by a fresh kp-review worker), Spec 2 sequence/save/index/review (slice S001–S011 first; replaces the greybox jump S001 → S007 with the real rail, book order I-14), Spec 3a shared engine + messages + run-loop. Parallel workers only on disjoint files, each in `.worktrees/<id>` (PLAN §2). Every brief: tokens from `game/tokens.css` only, fonts from `game/fonts/fonts.css`, `node tools/stills.mjs <out>` and `npx ga shots agent-book-game` after visible changes.
+- Then the slice S001–S011 fully playable, a `blind` review worker, and OWNER GATE 4 (feedback, `npx ga serve agent-book-game`).
 - Open items (not blocking the gates; fold into Spec 1/Spec 7 briefs or P4): `ga.json` `templateStyle.pack` still `ink-and-paper` (adoption record; check in P4 whether `ga verify`/`art-check` reads it); shipped fonts not in `game/assets/manifest.json`; `sw.js` (Spec 7) must precache `data/ch2/key-points.json` and `game/fonts/*`; `docs/concept.md` §7 says reading sheet 620 px, built 720 px; extra sizes 390×664, 844×390, 360×640, focus rings and reduced-motion not yet looked at (stills blur focus); `ga verify` U28/U7 unmeasured; key points for the other 33 units (Spec 1) and other K rules (Specs 3–6) still to write, each followed by a kp-review; bullet tap to a later page untested (S001 bullets all sit on line 3).
-- Then P3: Specs 1–8 in PLAN order (section 7); the greybox jump S001 → S007 is replaced by the real rail in Spec 2 (book order, I-14).

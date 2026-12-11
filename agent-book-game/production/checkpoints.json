@@ -62,6 +62,15 @@
           "sha256": "da21d30aa8cebc65582a503eacd63b8e333ae6bdea27e169c8a7bad87e28e45d"
         }
       ]
+    },
+    {
+      "stage": "greybox",
+      "source": "game/index.html",
+      "revision": "4d5df586fa0c87d8739e633920b4c066a65f25d3d16274e77988349d43380a02",
+      "verdict": "approve",
+      "note": "Approve greybox",
+      "at": "2026-12-11T07:11:18.575Z",
+      "buildDigest": "sha256:16f0553b2720e9d76b8c61ce6e81bfc654bedf91696b3d3368c97369eba2d687"
     }
   ]
 }
