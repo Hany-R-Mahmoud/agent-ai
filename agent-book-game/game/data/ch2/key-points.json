@@ -2624,6 +2624,169 @@
      ]
     }
    ]
+  },
+  "K12": {
+   "points": [
+    {
+     "text": "Adding later tokens does not change the states already computed for earlier positions.",
+     "lines": [
+      466,
+      466
+     ]
+    },
+    {
+     "text": "When existing input is modified, the first changed position and everything after it must be recomputed.",
+     "lines": [
+      466,
+      466
+     ]
+    },
+    {
+     "text": "The prefix before the change can still be reused.",
+     "lines": [
+      466,
+      466
+     ]
+    },
+    {
+     "text": "A change at position k spreads from that position onward and upward to higher layers.",
+     "lines": [
+      560,
+      560
+     ]
+    },
+    {
+     "text": "Real services match prefixes in cache blocks, so block size also sets the recomputation boundary.",
+     "lines": [
+      562,
+      562
+     ]
+    },
+    {
+     "text": "The earlier the update, the more input usually has to be recomputed.",
+     "lines": [
+      562,
+      562
+     ]
+    }
+   ]
+  },
+  "K13": {
+   "points": [
+    {
+     "text": "A timestamp at the start of the system prompt changes the input from that point on.",
+     "lines": [
+      456,
+      456
+     ]
+    },
+    {
+     "text": "The timestamp and everything after it must be recomputed, even though the rules and tools stay unchanged.",
+     "lines": [
+      456,
+      456
+     ]
+    },
+    {
+     "text": "Recomputation increases input processing time and cost.",
+     "lines": [
+      456,
+      456
+     ]
+    },
+    {
+     "text": "Writing the time as an appended message preserves the existing prefix.",
+     "lines": [
+      458,
+      458
+     ]
+    },
+    {
+     "text": "Append the time as a message or fetch it with a time tool; persistent rules keep being reused.",
+     "lines": [
+      568,
+      568
+     ]
+    }
+   ]
+  },
+  "K14": {
+   "points": [
+    {
+     "text": "Reordering the tool list changes the token order after serialization, though names and parameters stay the same.",
+     "lines": [
+      572,
+      572
+     ]
+    },
+    {
+     "text": "Fixing the tool order prevents the prefix from changing for no reason.",
+     "lines": [
+      572,
+      572
+     ]
+    },
+    {
+     "text": "The account balance and call counts can be supplied through new messages or tool results.",
+     "lines": [
+      463,
+      463
+     ]
+    },
+    {
+     "text": "The latest state should note when it takes effect, so the model can tell which record applies.",
+     "lines": [
+      463,
+      463
+     ]
+    },
+    {
+     "text": "Appending the latest state at the end and marking when it takes effect preserves both the progress and the prefix.",
+     "lines": [
+      570,
+      570
+     ]
+    }
+   ]
+  },
+  "K15": {
+   "points": [
+    {
+     "text": "A sliding window keeps only the most recent stretch of history.",
+     "lines": [
+      574,
+      574
+     ]
+    },
+    {
+     "text": "Besides shortening the shared prefix, truncation changes which facts and task progress the model can access.",
+     "lines": [
+      574,
+      574
+     ]
+    },
+    {
+     "text": "The window starts from the most recent six history messages and extends back to include matching call requests.",
+     "lines": [
+      574,
+      574
+     ]
+    },
+    {
+     "text": "When keeping the most recent rounds, check that tool calls and their return values remain paired.",
+     "lines": [
+      1036,
+      1036
+     ]
+    },
+    {
+     "text": "Compress history in batches, rather than rewriting the same stretch of prefix every round.",
+     "lines": [
+      1036,
+      1036
+     ]
+    }
+   ]
   }
  }
 }
