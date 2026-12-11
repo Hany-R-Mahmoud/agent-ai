@@ -22,6 +22,8 @@ Lead 10 rows (7) moved word for word to `docs/progress-archive.md` under "Lead 1
 | Step | Worker rounds | Review rounds |
 |---|---|---|
 | e2e-c (`6cfdaa8`) | 1 (J8 offline PASS 390/1280; 4 unit-test fixes; KV bench test 9/9) | diff stat (tests only), check 75/0 |
+| bench-fix (`9eab774`, sw `02aae52`) | 1 (items 1–4, 6 done; J3 4/4 0 console errors; item 5 over cap) | diff read (prompt-rules `touched`/`none:apply`, compression CSSOM), check 75/0, sw 204 |
+| s007-endrow (n 61) | running: bench-fix item 5 + S065 320 px right-edge clip | — |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 11 resumed after HANDOVER READY: phase 4, `112c7b3`)

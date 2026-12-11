@@ -1,0 +1,8 @@
+Read `docs/briefs/spec-common.md` in the build folder first. This brief fills it in.
+
+- id: `s007-endrow` (WT `BF/.worktrees/s007-endrow`, branch `w/s007-endrow`); n = 61, port 5471 only. Sized for about 30 tool calls.
+- Goal: two phone layout leftovers, CSS first, no game rules changed.
+  1. Phone S007 capsule 2 (pin End, Send, Continue = `msg-swapped-ids`) at 390×844: the sticky End row (`style.css` ~line 571, `.slips .endspot { position: sticky; bottom: 0 }`) covers 35 px of the last slip at rest. The measurements are in `docs/worker-notes/bench-fix.md` "Item 5 not done" (Grep `-n` there, read only that section). The last slip must be fully readable at rest, with End still reachable and its 44 px target kept. Prefer the smallest fix: for example, reserve the End row's height under the slips (`scroll-padding-bottom` / bottom padding on the capsule equal to the End row) or narrow the slip's ribbon room on phones so the text column widens. Keep 1280×800 unchanged.
+  2. S065 at 320×640: the right edge of the desk looks clipped (ticket text and hint), found by `bench-fix`. Measure it; if the cause is one or two CSS rules in the S065 bench or `offline.css`, fix it; otherwise write the cause and the proposed fix in your notes.
+- Files owned: the S007 capsule / End-row rules in `agent-book-game/game/style.css` or `messages.css`, the S065 desk rules in its bench CSS or `offline.css`, `docs/worker-notes/s007-endrow.md`.
+- Play check: S007 capsule 2 at 390×844 (last slip's bottom edge above End's top, End tappable), S007 at 1280×800 unchanged, S065 at 320×640 and 390×844 (nothing clipped). No console errors. Run `npx ga shots agent-book-game` only if it finishes; it hangs on most runs: after ~4 minutes with an empty log, stop it by PID.
