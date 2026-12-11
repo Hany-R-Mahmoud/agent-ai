@@ -1,5 +1,6 @@
 // Checks content/ch2-key-points.json against data/sections.json, data/coverage-map.json and data/knowledge-rules.json.
-// One line per problem, then a total. Exit code 1 on any problem. Checks only the ids present, so it also works with all 41 units.
+// One line per problem, then a total. Exit code 1 on any problem. Checks only the unit and rule ids present, so it also works with all 41 units.
+// `answers` (Q1-Q9, lines in data/book/reference-answers-ch2.md): all nine must be present.
 // Command line: node tools/check-key-points.mjs. tools/build-data.mjs imports checkKeyPoints() instead.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -90,6 +91,32 @@ export function checkKeyPoints() {
     }
     if (r.section !== rule.section) report(where, `section "${r.section}" differs from knowledge-rules "${rule.section}"`);
     checkPoints(where, r.points, parseSection(rule.section));
+  }
+
+  // O-1 for the book's answers: every question in data/thought-questions.json needs an entry. An answer's range is derived from
+  // data/book/reference-answers-ch2.md: its "> " lines under the "**n. (" heading.
+  const answerText = readFileSync(join(bf, 'data/book/reference-answers-ch2.md'), 'utf8').replace(/\n$/, '');
+  const fileLines = answerText.split('\n');
+  const answerRange = new Map(); // "Q1" -> [first, last]
+  let current = null;
+  fileLines.forEach((line, i) => {
+    const head = line.match(/^\*\*(\d+)\. /);
+    if (head) current = `Q${head[1]}`;
+    else if (current && line.startsWith('>')) answerRange.set(current, [answerRange.get(current)?.[0] ?? i + 1, i + 1]);
+  });
+  const answers = kp.answers ?? {};
+  const questionIds = load('data/thought-questions.json').questions.map((q) => q.id);
+  for (const id of questionIds) if (!answers[id]) report(`answer ${id}`, 'missing from answers');
+  for (const [id, a] of Object.entries(answers)) {
+    const where = `answer ${id}`;
+    const range = answerRange.get(id);
+    if (!questionIds.includes(id) || !range) {
+      report(where, 'unknown question id (not in data/thought-questions.json or data/book/reference-answers-ch2.md)');
+      continue;
+    }
+    if (!sameLines(a.lines, range)) report(where, `lines ${JSON.stringify(a.lines)} differ from the answer's lines ${JSON.stringify(range)} in reference-answers-ch2.md`);
+    if (!Array.isArray(a.lines) || !a.lines.every((n) => Number.isInteger(n) && n >= 1 && n <= fileLines.length)) report(where, `lines outside the ${fileLines.length}-line file`);
+    checkPoints(where, a.points, [range]);
   }
 
   return { kp, problems };

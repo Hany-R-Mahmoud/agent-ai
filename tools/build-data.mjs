@@ -27,12 +27,13 @@ const out = {
   v: 1,
   units: Object.fromEntries(kp.units.map((u) => [u.id, { lines: u.lines, points: points(u.points) }])),
   rules: Object.fromEntries(kp.rules.map((r) => [r.id, { points: points(r.points) }])),
+  answers: Object.fromEntries(Object.entries(kp.answers).map(([id, a]) => [id, { lines: a.lines, points: points(a.points) }])), // read as keyPoints.answers?.[questionId]?.points (src/ui/question.js)
 };
 
 mkdirSync(outDir, { recursive: true });
 const file = join(outDir, 'key-points.json');
 writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`);
-console.log(`wrote ${file.replace(`${bf}/`, '')}: ${kp.units.length} units, ${kp.rules.length} rules`);
+console.log(`wrote ${file.replace(`${bf}/`, '')}: ${kp.units.length} units, ${kp.rules.length} rules, ${Object.keys(kp.answers).length} answers`);
 
 const bookDir = join(outDir, 'book');
 mkdirSync(join(bookDir, 'units'), { recursive: true });

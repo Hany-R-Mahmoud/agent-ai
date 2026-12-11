@@ -1007,5 +1007,105 @@
         { "text": "A fragment such as \"Sutskever left\" is hard to interpret.", "lines": [1089, 1089] }
       ]
     }
-  ]
+  ],
+  "answers": {
+    "Q1": {
+      "lines": [5, 7],
+      "points": [
+        { "text": "Five calls: the first three are find(\"*.py\"), each finding 13 files; the last two each read a specified file.", "lines": [5, 5] },
+        { "text": "The record lacks each round's complete messages; to test trimming, record the IDs of messages kept and removed.", "lines": [5, 5] },
+        { "text": "Fix the model, task, and round limit, then compare repeats and completion rate under full history and the sliding window.", "lines": [5, 5] },
+        { "text": "Scheme: stage summary (files read, key results, to-do items), archived large outputs with index, recent tool requests and results paired.", "lines": [7, 7] },
+        { "text": "Replacing history affects the prefix cache from the modification onward; earlier system instructions and tool definitions can be reused.", "lines": [7, 7] },
+        { "text": "Another approach: a sub-agent explores files and returns only its conclusions and file locations to the main conversation.", "lines": [7, 7] }
+      ]
+    },
+    "Q2": {
+      "lines": [11, 11],
+      "points": [
+        { "text": "Decide by model and interface protocol which reasoning content must be passed back, then set a history budget.", "lines": [11, 11] },
+        { "text": "Historical reasoning may carry plans not yet executed and paths already ruled out; long-horizon tasks depend on it even more.", "lines": [11, 11] },
+        { "text": "Deleting historical reasoning outright leaves later decisions without a basis; passing all of it back inflates the input.", "lines": [11, 11] },
+        { "text": "Under protocols that allow trimming, keep recent reasoning and consolidate the long-term plan into a state summary.", "lines": [11, 11] },
+        { "text": "For interfaces that require pass-back, store the original response fields.", "lines": [11, 11] },
+        { "text": "With prefix-bound thinking, handle affected reasoning blocks per the protocol after a prefix rewrite, or use server-side compression.", "lines": [11, 11] }
+      ]
+    },
+    "Q3": {
+      "lines": [15, 15],
+      "points": [
+        { "text": "Keep people, dates, organizations, relationships, key evidence, and open questions.", "lines": [15, 15] },
+        { "text": "Preserve verbatim the identifiers needed for locating things.", "lines": [15, 15] },
+        { "text": "Design follow-up queries for the summary to check for omissions and ambiguity.", "lines": [15, 15] },
+        { "text": "Archive the original material, recording its source, retrieval time, and how to access it.", "lines": [15, 15] },
+        { "text": "Links help locate material; snapshots of the original text support long-term verification.", "lines": [15, 15] }
+      ]
+    },
+    "Q4": {
+      "lines": [19, 21],
+      "points": [
+        { "text": "Prefer code for call counts; if the model must extract events, it does so one at a time; code aggregates.", "lines": [19, 19] },
+        { "text": "Assign each call a unique event ID and record its request, execution, and return status.", "lines": [19, 19] },
+        { "text": "State clearly whether the limit applies to call attempts or successful calls.", "lines": [19, 19] },
+        { "text": "Idempotent updates prevent double counting; event replay and periodic reconciliation catch missed counts.", "lines": [19, 19] },
+        { "text": "The execution layer checks the trusted count for remaining quota; the model reads the state for planning.", "lines": [19, 19] },
+        { "text": "When an inconsistency occurs, keep the event log, rebuild the summary, and then continue.", "lines": [19, 19] }
+      ]
+    },
+    "Q5": {
+      "lines": [25, 25],
+      "points": [
+        { "text": "Put the prompt under version control and review.", "lines": [25, 25] },
+        { "text": "Business, operations, and engineering staff jointly check the prompt's processes and boundaries.", "lines": [25, 25] },
+        { "text": "Maintain a regression set of typical tasks, edge cases, and known failures; record each change's goal and outcome.", "lines": [25, 25] },
+        { "text": "Organize rules with Markdown/XML and check for duplicates and conflicts.", "lines": [25, 25] },
+        { "text": "Stable rules go in the reusable front portion of the context; dynamic state is appended as messages.", "lines": [25, 25] },
+        { "text": "Split specialized procedures out into Skills.", "lines": [25, 25] }
+      ]
+    },
+    "Q6": {
+      "lines": [29, 29],
+      "points": [
+        { "text": "Index the per-cage records by cage number.", "lines": [29, 29] },
+        { "text": "Code maintains the count for each color incrementally from add, remove, and change events.", "lines": [29, 29] },
+        { "text": "Single-cage queries read the corresponding record; count queries read the statistical summary.", "lines": [29, 29] },
+        { "text": "Questions about a new dimension go back to the raw data.", "lines": [29, 29] },
+        { "text": "Periodically recompute the totals and reconcile them against the incremental state.", "lines": [29, 29] },
+        { "text": "When state must persist across sessions, store records and indexes durably and load them on demand in new tasks.", "lines": [29, 29] }
+      ]
+    },
+    "Q7": {
+      "lines": [33, 33],
+      "points": [
+        { "text": "Check whether the Skill's name and description cover how real tasks are phrased.", "lines": [33, 33] },
+        { "text": "Add concrete trigger conditions and the boundaries with easily confused cases.", "lines": [33, 33] },
+        { "text": "When the catalog is large, retrieve candidates per task.", "lines": [33, 33] },
+        { "text": "Explicit triggering provides a direct loading path.", "lines": [33, 33] },
+        { "text": "The evaluation set should include cases that should trigger, cases that should not, and cases with similar descriptions.", "lines": [33, 33] },
+        { "text": "Count missed selections and wrong selections separately.", "lines": [33, 33] }
+      ]
+    },
+    "Q8": {
+      "lines": [37, 37],
+      "points": [
+        { "text": "Fix the task, tools, and Skill version; test autonomous triggering and explicit loading separately.", "lines": [37, 37] },
+        { "text": "First check whether the Skill body appears in the messages sent to the model.", "lines": [37, 37] },
+        { "text": "Compare \"verify the deliverable\" with an instruction naming what to check, the command, and what counts as passing.", "lines": [37, 37] },
+        { "text": "For calls it initiates, return pre-prepared success and failure results; check whether it declares completion after a failure.", "lines": [37, 37] },
+        { "text": "Count failures to load, failures to call, and wrong wrap-ups separately, comparing each model against the same deliverable standard.", "lines": [37, 37] },
+        { "text": "Appending the body can leave the original prefix reusable; moving it to the latest round usually breaks the later cache.", "lines": [37, 37] }
+      ]
+    },
+    "Q9": {
+      "lines": [41, 41],
+      "points": [
+        { "text": "Put frequently used, stable tools at the front in a fixed order.", "lines": [41, 41] },
+        { "text": "Supply the remaining definitions on demand through the catalog and tool search.", "lines": [41, 41] },
+        { "text": "Load new content in whatever way the interface supports, so unrelated changes do not ripple into the existing prefix.", "lines": [41, 41] },
+        { "text": "Put dynamic state at the back and choose between replacement and appending.", "lines": [41, 41] },
+        { "text": "Parent and child Agents can reuse shared stable instructions.", "lines": [41, 41] },
+        { "text": "Differences in permissions and tasks between parent and child Agents should be stated explicitly.", "lines": [41, 41] }
+      ]
+    }
+  }
 }
