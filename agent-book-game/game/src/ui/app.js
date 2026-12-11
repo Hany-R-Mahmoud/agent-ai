@@ -9,6 +9,7 @@ import { readSave } from '../save.js';
 import { indexView, starRun, familyName, pointsOf, maxPoints, sealsOfRoom } from './index-view.js';
 import { openingFor, roomOpening } from './room-open.js';
 import { questionSheet, loadQuestions } from './question.js';
+import { labCard, loadLabStars } from './lab-card.js';
 
 // Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
 const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
@@ -16,6 +17,7 @@ const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, 
 const notes = await fetch('data/ch2/book/footnotes.json').then((r) => r.json()).catch(() => ({}));
 const LETTER = { read: 'r', challenge: 'b', lab: 'l', question: 'r' };
 const questions = await loadQuestions(); // the thought questions (Spec 6a); the machine takes their related units from it
+const labStars = await loadLabStars(); // the book's stars per lab (Spec 6b)
 
 export function mount(root, game) {
   const { chapter } = game;
@@ -139,19 +141,7 @@ export function mount(root, game) {
   // lab and soon steps show a card on the desk, so the rail stays usable
   function card(s) {
     const st = steps.find((x) => x.step === s.step);
-    if (s.phase === 'lab') {
-      const lab = game.labs.find((l) => l.id === st.lab);
-      const marked = s.labs.includes(st.step);
-      return h('div.stepcard', null,
-        h('small', null, t('lab.label', { id: st.lab })),
-        h('h2', null, lab?.title ?? st.heading),
-        lab?.stars ? h('p.stars', null, lab.stars) : null,
-        h('p', null, t('lab.note')),
-        h('div.cardrow', null,
-          lab ? h('a.pill', { href: lab.url, target: '_blank', rel: 'noopener noreferrer' }, t('lab.link')) : null,
-          h('button.pill', { type: 'button', 'data-ga-action': 'mark', 'aria-pressed': String(marked) }, t('lab.mark')),
-          h('button.pill.fwd', { type: 'button', 'data-ga-action': 'continue' }, t('lab.continue'))));
-    }
+    if (s.phase === 'lab') return labCard(game, st, labStars);
     return h('div.stepcard', null, h('small', null, st.step), h('h2', null, st.heading), h('p', null, nextRequired(steps, s.done) ? t('seq.soon') : t('chapter.more')));
   }
 

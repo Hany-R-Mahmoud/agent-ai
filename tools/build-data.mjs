@@ -1,7 +1,7 @@
 // Builds the game's chapter data. Only this script writes agent-book-game/game/data/ch2/ (PLAN R40).
 // Part 1: key points. Part 2 (Spec 1): the book (units, footnotes, index) from tools/build-book.mjs.
 // Usage: node tools/build-data.mjs   (exit 1 and no output files if the key-points check or the book build finds a problem)
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { checkKeyPoints } from './check-key-points.mjs';
@@ -16,6 +16,15 @@ const book = buildBook();
 problems.push(...book.problems);
 const qs = buildQuestions();
 problems.push(...qs.problems);
+// Lab part (Spec 6b): content/lab-stars.json {"2-1": {stars, line}} must match the book's "Experiment 2-1 ★" line for every lab in data/labs.json.
+const labStars = JSON.parse(readFileSync(join(bf, 'content/lab-stars.json'), 'utf8'));
+const bookText = readFileSync(join(bf, 'data/book/chapter2.md'), 'utf8').split('\n');
+for (const { id } of JSON.parse(readFileSync(join(bf, 'data/labs.json'), 'utf8')).labs) {
+  const e = labStars[id];
+  const m = e && new RegExp(`^> \\*\\*Experiment ${id} (★+):`).exec(bookText[e.line - 1] ?? '');
+  if (!m) problems.push(`lab-stars: ${id} has no entry or line ${e?.line} is not its "Experiment ${id}" line`);
+  else if (m[1].length !== e.stars) problems.push(`lab-stars: ${id} says ${e.stars} stars, the book line ${e.line} has ${m[1].length}`);
+}
 for (const p of problems) console.log(p);
 console.log(`${problems.length} problems`);
 if (problems.length) process.exit(1);
@@ -31,7 +40,8 @@ const out = {
 };
 
 mkdirSync(outDir, { recursive: true });
-const file = join(outDir, 'key-points.json');
+writeFileSync(join(outDir, 'lab-stars.json'), `${JSON.stringify(labStars, null, 1)}\n`); // read by src/ui/lab-card.js (loadLabStars)
+const file =join(outDir, 'key-points.json');
 writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`);
 console.log(`wrote ${file.replace(`${bf}/`, '')}: ${kp.units.length} units, ${kp.rules.length} rules, ${Object.keys(kp.answers).length} answers`);
 

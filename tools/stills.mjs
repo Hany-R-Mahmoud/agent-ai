@@ -624,6 +624,30 @@ try {
     };
     if (process.argv.includes('--only=questions')) { await questionStills(); await ctx.close(); continue; }
 
+    // Spec 6b: the lab card of S011 (title, stars, link), after "I ran it" (badge), Lab 2-7 on S052 (no code, a note) and the longest title marked, the three-star lab S067. `--only=labs` runs just these.
+    const labStills = async () => {
+      const T = { timeout: 3000 };
+      const pts = () => page.locator('.bar .pts b').innerText();
+      await open();
+      await jump('S011');
+      await save('lab-s011');
+      note(`${w}x${h} S011 card: ${await page.locator('.labcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      note(`${w}x${h} S011 link: ${await page.locator('.labcard a.pill').evaluate((a) => `${a.href} target=${a.target} rel=${a.rel}`)}`);
+      const before = await pts();
+      await page.locator('.labcard [data-ga-action="mark"]').click(T);
+      await settle(page);
+      note(`${w}x${h} S011 marked: labs=${JSON.stringify(await page.evaluate(() => window.__abg.state().labs))} points ${before} -> ${await pts()} focus on mark=${await page.evaluate(() => document.activeElement?.dataset.gaAction === 'mark')}`);
+      await save('lab-s011-marked');
+      await jump('S052');
+      await save('lab-s052');
+      note(`${w}x${h} S052 card: ${await page.locator('.labcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}; links ${await page.locator('.labcard a').count()}`);
+      await page.locator('.labcard [data-ga-action="mark"]').click(T); // the longest title with the badge on: the buttons must stay clear of the rail
+      await save('lab-s052-marked');
+      await jump('S067');
+      await save('lab-s067');
+    };
+    if (process.argv.includes('--only=labs')) { await labStills(); await ctx.close(); continue; }
+
     // Spec 7a: the index with Export and Import, an Export page (a short code, then the long code of a finished chapter), the Import page empty,
     // a bad code, a good code (summary and the question), and the index after Yes. `--only=transfer` runs just these.
     const transferStills = async () => {
