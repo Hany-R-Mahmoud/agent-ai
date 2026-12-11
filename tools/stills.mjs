@@ -280,6 +280,31 @@ try {
       note(`${w}x${h} delegate review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return JSON.stringify({ id: c.id, ask: c.ask, briefHas: c.briefHas, replyHas: c.replyHas, clear: c.clearDeliverable, much: c.muchIntermediateMaterial }); })}`);
     };
     if (process.argv.includes('--only=delegate')) { await delegateStills(); await ctx.close(); continue; }
+    // S046, the skills bench (part a): the errand in hand, on the pptx spine with its probe, the full key build and its ruling, then a review draw (an odd seed: no spine fits).
+    // `--only=skills` runs just these.
+    const skillsStills = async () => {
+      await open();
+      await jump('S046');
+      const tapK = (key) => page.locator(`[data-sk="${key}"]`).click({ timeout: 3000 });
+      await tapK('item-errand');
+      await save('sk-hand');
+      await tapK('t-spine-pptx');
+      await tapK('probe');
+      await save('sk-probe');
+      note(`${w}x${h} skills probe note: ${await page.locator('.sk-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      for (const [item, to] of [['body', 't-carry-hand'], ['thread', 't-thread-html2pptx']]) { await tapK(`item-${item}`); await tapK(to); }
+      await save('sk-bench');
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('sk-ruling');
+      note(`${w}x${h} skills ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      await open(); // a review draw (the first replay seed is odd): a counter-case
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S046');
+      await save('sk-review');
+      note(`${w}x${h} skills review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return JSON.stringify({ id: c.id, intent: c.taskIntent, typed: c.userTypedSlashCommand, spines: c.catalog.length }); })}`);
+    };
+    if (process.argv.includes('--only=skills')) { await skillsStills(); await ctx.close(); continue; }
     // S016, the reasoning bench (passback): the first-pass case, the capsule in hand, a flipped copy and its probe, a wrong commit's ruling, then three review draws
     // (the odd counter-case, a reordered GLM capsule, an unsigned Claude capsule). `--only=reasoning` runs just these.
     // Workaround: the engine's generate() throws on the machine's 'review'/'retry' tags (see docs/worker-notes/bench-reasoning.md), so the served file gets one line patched here.
@@ -731,6 +756,26 @@ try {
     await delegateStills();
     await billingStills();
     await open();
+    await skillsStills();
+    await open(); // S036, the billing bench: the type case (ticket and three tills), the ticket dropped in the commission till and probed, a wrong commit, then a review draw (a threshold gauge)
+    await jump('S036');
+    await save('bill-bench');
+    await page.locator('[data-bl="piece"]').click({ timeout: 3000 });
+    await page.locator('[data-bl="drop-percentage_based_one_time"]').click({ timeout: 3000 });
+    await page.locator('[data-bl="probe"]').click({ timeout: 3000 });
+    await save('bill-probe');
+    note(`${w}x${h} bill probe: ${await page.locator('.bl-probe').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+    await page.locator('button.lever').click({ timeout: 3000 });
+    await settle(page);
+    await save('bill-ruling');
+    note(`${w}x${h} bill ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+    if (extra) {
+      await page.evaluate(() => { window.__abg.finishAll(); window.__abg.jump('S036'); }); // finished step reopened: a review draw
+      await settle(page);
+      note(`${w}x${h} bill review case: ${await page.evaluate(() => { const s = window.__abg.state(); return `${s.case.id} counter=${s.counter} ${Object.keys(s.case).join(',')}`; })}`);
+      await save('bill-review');
+    }
+
     await jump('S011'); // the lab card stub
     await save('lab');
     note(`${w}x${h} lab card: ${await page.locator('.stepcard').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);

@@ -3057,6 +3057,98 @@
     }
    ]
   },
+  "K32": {
+   "points": [
+    {
+     "text": "A description is first a routing condition: the model decides whether to use a Skill before loading its body.",
+     "lines": [
+      804,
+      804
+     ]
+    },
+    {
+     "text": "It states when the Skill applies and when to skip it, then summarizes what it can do.",
+     "lines": [
+      804,
+      804
+     ]
+    },
+    {
+     "text": "\"Help with backend\" is too broad: almost any backend task could match. Integration tests for HTTP endpoints is clear.",
+     "lines": [
+      804,
+      804
+     ]
+    },
+    {
+     "text": "Exclusion conditions help with easily confused tasks, such as \"not needed when only discussing API design\".",
+     "lines": [
+      804,
+      804
+     ]
+    },
+    {
+     "text": "When the user types a command such as /pptx, the client can load the body directly.",
+     "lines": [
+      806,
+      806
+     ]
+    },
+    {
+     "text": "When the model chooses on its own, it obtains the body through a Skill tool or a file-reading tool.",
+     "lines": [
+      842,
+      842
+     ]
+    }
+   ]
+  },
+  "K31": {
+   "points": [
+    {
+     "text": "The model picks PPTX from the catalog, reads the new-deck workflow, and only then consults the HTML conversion guide.",
+     "lines": [
+      792,
+      792
+     ]
+    },
+    {
+     "text": "To edit an existing deck, it can follow a different path to the XML reference.",
+     "lines": [
+      792,
+      792
+     ]
+    },
+    {
+     "text": "The first layer is metadata: a name and description in SKILL.md frontmatter, organized into a catalog.",
+     "lines": [
+      802,
+      802
+     ]
+    },
+    {
+     "text": "The second layer is the core workflow: once a Skill is selected, its complete instructions are sent into the context.",
+     "lines": [
+      806,
+      806
+     ]
+    },
+    {
+     "text": "The third layer is reference material: html2pptx.md explains how to generate a presentation from HTML.",
+     "lines": [
+      810,
+      810
+     ]
+    },
+    {
+     "text": "The Agent keeps reading reference documents as the task requires.",
+     "lines": [
+      810,
+      810
+     ]
+    }
+   ]
+  },
   "K26": {
    "points": [
     {

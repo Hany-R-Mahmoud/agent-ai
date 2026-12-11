@@ -231,7 +231,8 @@ export function createGame({ chapter, cases, labs = [] }) {
     }
     if (s.phase === 'ruling') return [{ id: 'continue' }, idle];
     if (s.phase !== 'bench') return [...(s.phase === 'lab' ? [{ id: 'continue' }, { id: 'mark' }] : []), ...opens, idle];
-    const canProbe = plug().maxProbes > s.probes && s.lamps > 1; // a probe never burns the last lamp
+    const maxP = typeof plug().maxProbes === 'function' ? plug().maxProbes(ctx()) : plug().maxProbes; // a number, or per case (skills draft: 3)
+    const canProbe = maxP > s.probes && s.lamps > 1; // a probe never burns the last lamp
     return [...plug().legal(ctx()), ...(canProbe ? [{ id: 'probe' }] : []), { id: 'send' }, ...opens, idle];
   }
 
