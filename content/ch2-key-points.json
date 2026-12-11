@@ -761,6 +761,28 @@
         { "text": "For finding the payment-callback function, the reply gives the function name, module, call sites, and the basis for the conclusion.", "lines": [1099, 1099] },
         { "text": "The task description states the goal, search scope, constraints, return format, and how to handle ambiguities.", "lines": [1101, 1101] },
         { "text": "Appending the delegation request and its result to the history leaves the main Agent's existing prefix reusable.", "lines": [1101, 1101] }
+        ]
+      },
+      {
+      "id": "K26",
+      "section": "L704-716, L726",
+      "points": [
+        { "text": "Three billing types: commission on savings, a fixed fee per service, and prepayment for difficult tasks.", "lines": [706, 708] },
+        { "text": "Only negotiating down an existing bill qualifies for the commission; refunds and service cancellations use fixed_fee.", "lines": [710, 712] },
+        { "text": "The commission is a percentage of the actual savings, for example 20%.", "lines": [706, 706] },
+        { "text": "Amounts must state units, base and rounding order: phone charges at $0.05 a minute are rounded after summing.", "lines": [716, 716] },
+        { "text": "A potential increase avoided by keeping the price is handled by a pre-agreed definition, not counted as savings automatically.", "lines": [716, 716] },
+        { "text": "Example: lowering $80 a month to $60 earns the commission; cancelling an $80-a-month service earns the fixed fee.", "lines": [726, 726] }
+      ]
+    },
+    {
+      "id": "K27",
+      "section": "L714",
+      "points": [
+        { "text": "The team also has to estimate how likely the task is to succeed.", "lines": [714, 714] },
+        { "text": "Thresholds such as above 60% refundable, below 30% declined must also spell out the range in between.", "lines": [714, 714] },
+        { "text": "The boundary values, 30% and 60% themselves, need an explicit rule too.", "lines": [714, 714] },
+        { "text": "Success depends on what the merchant accepts, the user's eligibility, the bill's charges and past similar requests.", "lines": [714, 714] }
       ]
     }
   ]

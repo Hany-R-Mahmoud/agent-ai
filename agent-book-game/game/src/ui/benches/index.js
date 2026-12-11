@@ -24,6 +24,7 @@ import layout from './layout.js';
 import injection from './injection.js';
 import prefixCache from './prefix-cache.js';
 import delegate from './delegate.js';
+import billing from './billing.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
@@ -37,4 +38,5 @@ export const plugins = {
   injection,
   'prefix-cache': prefixCache,
   delegate,
+  billing,
 };
