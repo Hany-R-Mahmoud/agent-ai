@@ -37,7 +37,7 @@
 | P2 greybox | 1 | lead looked at 2 shots; check.mjs 18 files 0 failed; lint clean; messages solve 0 of 10 mismatches |
 
 ## Executor notes
-Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11
+Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11 (lead 2 resumed after HANDOVER READY: phase 2, `a31c082`)
 Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Sign-in: none — no guest entry, banner, role switcher, `GUEST_MODE`, demo pack or `demo:reset` (owner decision; skipped brief items needing a database or sign-in).
