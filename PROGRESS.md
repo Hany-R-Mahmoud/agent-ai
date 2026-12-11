@@ -1,7 +1,7 @@
 # PROGRESS — Agent Book game, area 1: Chapter 2, Context Engineering
 
 ## Tasks
-- [ ] Clarify files, oracle equal to every answer key, red-team.
+- [x] Clarify files, oracle equal to every answer key, red-team.
 - [ ] Concept gate, style gate, `ga init --adopt`, greybox gate.
 - [ ] Reading engine and the in-world book (Spec 1).
 - [ ] Sequence, save, index and review (Spec 2).
@@ -16,13 +16,17 @@
 - 2026-12-11: oracle equals every answer key: `python3 oracle/run.py` → `TOTAL mismatches: 0 of 151` (150 cases + transfer code). Commit `711dff0`. Interpretations I-2 to I-13 in `docs/PLAN.md` §6.
 - 2026-12-11: clarify files written; `npx ga spec-check agent-book-game --lint` → "contract is well formed". 19 requirements, `frozen: true`. Commit `5566c5d`. Title "Agent Book" is a working title until GATE 1.
 - 2026-12-11: concepts round 0: three concepts; independent reviewer: Clerk's Hatch 14/16, Stack Wharf 11, Fault Desk 9 — all below the pass line on "real decisions". Revision round 1 running on Hatch and Wharf.
-- 2026-12-11: red-team `docs/red-team.md`, 43 findings, all accepted into `docs/PLAN.md` (commit `606df20`). Adjusted: R7 — `concept.md` moves to `docs/` after GATE 1 (not mid-review); R32 — service worker registers only off localhost or with `?sw=1`. Oracle rounding switched to half-up (R20) by worker oracle-round.
+- 2026-12-11: red-team `docs/red-team.md`, 43 findings, all accepted into `docs/PLAN.md` (commit `606df20`). Adjusted: R7 — `concept.md` moves to `docs/` after GATE 1 (not mid-review); R32 — service worker registers only off localhost or with `?sw=1`. Oracle rounding switched to half-up (R20) by worker oracle-round; still 0 of 151 (`548dea6`).
+- 2026-12-11: concepts round 1: Hatch 14, Wharf 13 (both 1 on real decisions). Round 2 (Hatch only): 16/16, pass line 13, no hard-constraint failure (`c2e0291`). Lead rejected the author's "player picks order inside a bench run" (D5); fixed book order (I-16). First-pass case list and star model in PLAN I-15. Gate pack `docs/gate-1-concept.md`.
+- 2026-12-11: OWNER GATE 1 (concept) opened.
 
 ## Rounds
 | Step | Worker rounds | Review rounds |
 |---|---|---|
 | P1 clarify | 1 | lead lint |
-| P1 oracle A/B | 1 + 1 | lead re-run |
+| P1 oracle A/B | 1 + 1 (+1 rounding) | lead re-run |
+| P1 concept | 1 author + 2 revisions + gate-pack fixes | 3 independent reviews (r0, r1, r2) |
+| P1 red-team | 1 | 43 findings applied |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11
@@ -41,5 +45,9 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Prompt findings
 
+Waiting on owner: concept, docs/gate-1-concept.md (no review server for this gate), revision c2e0291+, still /Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/unpublished/agent-book-game/docs/gate-1-concept.md
+
 ## Next
-- P1: write clarify files, `docs/PLAN.md`, launch oracle worker, then concept workers.
+- On the owner's concept verdict: record it in `agent-book-game/design/concept.md` (`## Owner verdict, GATE 1`, exact words); remove the `Waiting on owner:` line; apply decision 2 (I-14) and decision 4 (image slots: update D-1 list); set the final `title` in `ga.json`, re-run `npx ga spec-check agent-book-game --lint`; move `concept.md` to `docs/concept.md` (R7) and fix references.
+- Then: tell the dispatcher the world is chosen (visual-assets stage 2: art direction + `key-art.webp` prompt is the writer's job, not the build's).
+- Then P1 style mock-up worker (stills 1280×800 and 390×844 en, grey shapes for key art, `production/evidence/target-set.json`), then OWNER GATE 2 via `npx ga checkpoint agent-book-game style` in the background.
