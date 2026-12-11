@@ -60,7 +60,7 @@ function act(ctx, id) {
   else if (kind === 'cancel') ctx.held = null;
   else if (TOOLS.includes(kind)) edit(build.copy, kind, Number(a));
   else return false;
-  return true;
+  return kind === 'pick' || kind === 'cancel' ? 'same' : true; // 'same': legal, the arrangement is unchanged (the probe slip stays)
 }
 
 // K8 tags of a commit, and of a dial or flag as it would sit once placed. Lane edits carry none (the what-if gives no tag).
