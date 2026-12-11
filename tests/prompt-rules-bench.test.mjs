@@ -1,0 +1,69 @@
+// The prompt-rules bench plugin, part a (S032 rule-scope): moves, tags, engine build, effects and the machine's probe and commit rules. Written, not run (R43).
+// Needs `node tools/build-data.mjs` run first.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const D = new URL('../agent-book-game/game/', import.meta.url);
+const json = (f) => JSON.parse(readFileSync(new URL(f, D), 'utf8'));
+const store = new Map();
+globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+const { createGame, LAMPS } = await import('../agent-book-game/game/src/game.js');
+const { setStrings } = await import('../agent-book-game/game/src/i18n.js');
+setStrings(json('i18n/en.json'));
+
+const chapter = () => { const c = (f) => json(`data/ch2/${f}`); return { steps: c('steps.json'), rules: c('rules.json'), rooms: c('rooms.json'), firstPass: c('first-pass.json'), keyPoints: c('key-points.json'), unit: async () => ({ blocks: [] }) }; };
+const make = () => { store.clear(); return createGame({ chapter: chapter(), cases: { 'prompt-rules': json('data/ch2/cases/prompt-rules.json') }, labs: json('data/ch2/labs.json').labs }); };
+const tap = (g, ...ids) => ids.forEach((id) => assert.ok(g.act(id), id));
+const bench = () => { const g = make(); g.reset(1, 'S032'); assert.equal(g.state.case.id, 'scope-read-config'); return g; };
+
+test('the tray starts empty and the copy starts as the real token; an untouched probe is refused and burns no lamp', () => {
+  const g = bench();
+  assert.deepEqual(g.sent(), { applies: [], copy: { scope: 'file_operation', kind: 'read', externalSideEffects: false } });
+  tap(g, 'probe');
+  assert.equal(g.state.probe.refused, 'same');
+  assert.equal(g.state.lamps, LAMPS);
+  assert.equal(g.state.probes, 0);
+});
+
+test('tap-pick then tap-drop: a card goes into the tray and back to the wall; picking and dropping where it sits keep the probe slip', () => {
+  const g = bench();
+  tap(g, 'pick:F1');
+  assert.deepEqual(g.state.held, { card: 'F1' });
+  tap(g, 'drop:tray');
+  assert.deepEqual(g.state.build.applies, ['F1']);
+  tap(g, 'copy:kind:modify', 'probe');
+  assert.deepEqual(g.state.probe.consequence, { count: 1 }); // F2 applies to the modify copy; never which
+  tap(g, 'pick:F1');
+  assert.ok(g.state.probe, 'a pick changes nothing');
+  tap(g, 'drop:tray');
+  assert.ok(g.state.probe, 'dropping where it sits changes nothing');
+  tap(g, 'pick:F1', 'drop:wall');
+  assert.deepEqual(g.state.build.applies, []);
+  assert.equal(g.state.probe, null, 'a changed tray wipes the slip');
+});
+
+test('K24 tags: the key tray follows; a card from the other frame in the tray violates (as dropped and as sent)', () => {
+  const g = bench();
+  tap(g, 'pick:F1');
+  assert.deepEqual(g.tags('drop:tray'), ['K24:follow']);
+  tap(g, 'drop:tray', 'pick:N1');
+  assert.deepEqual(g.tags('drop:tray'), ['K24:violate']);
+  tap(g, 'drop:tray');
+  assert.deepEqual(g.tags('send'), ['K24:violate']);
+});
+
+test('a wrong commit burns a lamp and returns a new case; the key tray on each first-pass case reaches the next step', () => {
+  const g = bench();
+  tap(g, 'send', 'continue'); // an empty tray is wrong for a file read
+  assert.equal(g.state.lamps, LAMPS - 1);
+  assert.notEqual(g.state.case.id, 'scope-read-config');
+  g.reset(1, 'S032');
+  tap(g, 'pick:F1', 'drop:tray', 'send', 'continue');
+  assert.equal(g.state.case.id, 'scope-post-payment-timed-out');
+  tap(g, 'pick:N1', 'drop:tray', 'pick:N2', 'drop:tray', 'pick:N3', 'drop:tray', 'send', 'continue');
+  assert.equal(g.state.case.id, 'scope-file-write-failed-retry');
+  tap(g, 'send', 'continue'); // no rule applies: the empty tray is the key
+  assert.ok(g.state.finished);
+  assert.ok(g.state.best['prompt-rules'] >= 1);
+});

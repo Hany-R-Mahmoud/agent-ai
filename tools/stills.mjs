@@ -243,6 +243,41 @@ try {
     };
     if (process.argv.includes('--only=reasoning')) { await thinkStills(); await ctx.close(); continue; }
 
+    // S032, the prompt-rules bench (rule-scope): a card in hand, F1 in the tray, a changed copy and its probe, a wrong tray's ruling, then a review draw.
+    // `--only=prompt` runs just these.
+    const promptStills = async () => {
+      const ptap = (key) => page.locator(`[data-pr="${key}"]`).first().click({ timeout: 3000 });
+      await open();
+      await jump('S032');
+      await ptap('card-F1');
+      await save('prules-hand');
+      await ptap('drop');
+      await save('prules-bench');
+      note(`${w}x${h} prules bench: ${await page.evaluate(() => {
+        const cap = document.querySelector('.capsule.pr');
+        const hint = document.querySelector('.hint').getBoundingClientRect();
+        const hall = document.querySelector('.hallmap')?.getBoundingClientRect();
+        const small = [...cap.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).length;
+        return `capsule ${cap.scrollHeight}/${cap.clientHeight} high, hint bottom ${Math.round(hint.bottom)} vs hallmap top ${hall ? Math.round(hall.top) : 'n/a'}, ${small} text nodes under 14px`;
+      })}`);
+      await ptap('kind-modify');
+      await ptap('probe');
+      await save('prules-probe');
+      note(`${w}x${h} prules probe note: ${await page.locator('.pr-note').innerText().then((x) => x.replace(/\n+/g, ' | '))}`);
+      await ptap('card-N3');
+      await ptap('drop');
+      await page.locator('button.lever').click({ timeout: 3000 });
+      await settle(page);
+      await save('prules-ruling');
+      note(`${w}x${h} prules ruling lines: ${await page.locator('.sheet.ruling .effects li').allInnerTexts().then((x) => x.join(' | '))}`);
+      await open(); // a review draw (the first replay seed is odd): the counter-case, a file retry or a network retry with side effects
+      await page.evaluate(() => window.__abg.finishAll());
+      await jump('S032');
+      await save('prules-review');
+      note(`${w}x${h} prules review case: ${await page.evaluate(() => { const c = window.__abg.state().case; return `${c.id} ${JSON.stringify(c.action)}`; })}`);
+    };
+    if (process.argv.includes('--only=prompt')) { await promptStills(); await ctx.close(); continue; }
+
     await open();
     await save('title');
 
