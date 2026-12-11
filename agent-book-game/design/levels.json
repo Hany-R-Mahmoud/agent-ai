@@ -6,32 +6,48 @@
       "kind": "teach",
       "intendedDifficulty": 1,
       "newConcepts": [
-        "Complete the steps of an order in sequence before the deadline."
+        "A request is a list of messages with four roles; the system slip comes first and the Clerk forgets everything between calls."
       ],
       "rules": [
-        "K1"
+        "K2"
       ],
-      "goal": "Sequence service operations while work consumes the shift budget."
+      "goal": "Read the first leaflet and open the hatch."
     },
     {
-      "id": "rush",
+      "id": "bench",
+      "kind": "practise",
+      "intendedDifficulty": 1,
+      "newConcepts": [
+        "Results find their call by id, every call needs its result, bad arguments get an error result."
+      ],
+      "rules": [
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "goal": "Connect each ribbon to its hook, pin what is faulty and send a capsule the Clerk can read."
+    },
+    {
+      "id": "ruling",
       "kind": "practise",
       "intendedDifficulty": 1,
       "newConcepts": [],
       "rules": [
-        "K1"
+        "K4",
+        "K7"
       ],
-      "goal": "Sequence service operations while work consumes the shift budget."
+      "goal": "Read which rule decided the send and the book lines behind it."
     },
     {
       "id": "closing",
       "kind": "climax",
-      "intendedDifficulty": 3,
+      "intendedDifficulty": 2,
       "newConcepts": [],
       "rules": [
-        "K1"
+        "K5"
       ],
-      "goal": "Sequence service operations while work consumes the shift budget."
+      "goal": "Send all three capsules right and light the next step."
     }
   ],
   "sessionMinutes": 10

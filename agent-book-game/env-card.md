@@ -1,5 +1,5 @@
 # The Clerk's Hatch
 
-Sequence service operations while work consumes the shift budget.
+Night Exchange, Sorting Hall: pack a capsule of message slips so the Clerk behind the hatch can read it (Chapter 2, messages bench).
 
-Use `ga env` or `ga arena`. Three tiers change the board or the margin for error. The observation includes the current round and excludes future rounds and RNG. The rules-based verifier compares successful rounds with the displayed goal after the full run.
+No agent environment is declared (`claims.agents` is false). The play surface is the DOM; `window.__GA__` runs one step at a time (one read step or one challenge) with `idle`, `pick`, `wire`, `move`, `pin`, `send` and `continue` actions. There is no loss state: a wrong send burns a lamp and lights the room's cold mark, and the capsule returns with a new seed.
