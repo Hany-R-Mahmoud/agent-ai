@@ -12,6 +12,7 @@ import * as skills from './families/skills.js';
 import * as billing from './families/billing.js';
 import * as statusBar from './families/status-bar.js';
 import * as petShop from './families/pet-shop.js';
+import * as reasoning from './families/reasoning.js';
 
 export const families = {
   messages,
@@ -27,5 +28,6 @@ export const families = {
   billing,
   'status-bar': statusBar,
   'pet-shop': petShop,
+  reasoning,
 };
 export const family = (name) => families[name];
