@@ -233,8 +233,8 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
   .tab { bottom: 12px; } .tab.back { left: 14px; } .tab.next { right: 14px; }
   .effects li { font-size: var(--fs-base); }
   .rule .statement { font-size: var(--fs-base); }
-  .plate { left: 0; translate: none; width: 100%; top: 61.6%; gap: 12px; }
-  .plate h1 { font-size: var(--fs-3xl); }
+  .plate { left: 0; translate: none; width: 100%; top: max(44%, calc(85vw + 10px)); gap: 16px; } /* starts right under the hatch art (it fills about 85% of the width in height), so no cream band shows */
+  .plate h1 { font-size: var(--fs-4xl); max-width: 340px; }
   .go { width: 280px; }
 }
 /* the ruling sheet keeps its button in the flow, so the book lines scroll fully above it */
@@ -385,4 +385,22 @@ button.irow:hover { background: var(--violet-tint); }
   .hallmap .here { box-shadow: 0 0 0 2px var(--violet-tint), 0 0 0 4px var(--fg); }
   .hallmap .lamp.sealed::before { width: 8px; height: 8px; border-width: 2px; right: -5px; top: -5px; }
   .coldmark { left: 286px; top: 186px; padding: 2px 10px; }
+}
+
+/* slice-look: owner art placement (moved here from art/slots.css), the probe slip beside the Clerk, the forward pill, focus on outlined controls, reduced motion */
+.window .clerk { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: 202px; height: 270px; object-fit: contain; object-position: 50% 100%; }
+.title .key { position: absolute; z-index: 1; left: 50%; translate: -50% 0; top: 0; width: min(1066px, 100%); height: 100%; object-fit: cover; object-position: 50% 0; }
+@media (max-width: 600px) {
+  .window .clerk { width: 150px; height: 200px; }
+  .title .key { left: 0; translate: none; width: 100%; height: 82%; }
+}
+@media (min-width: 1200px) {
+  .probeslip { left: 396px; right: auto; width: min(690px, calc(100% - 590px)); bottom: calc(100% + 2px); max-height: 250px; overflow-y: auto; } /* the hatch's empty lower strip next to the Clerk: the capsule and its ribbons stay clear */
+}
+@media (max-width: 600px) and (max-height: 700px) { .plate { gap: 10px; } .plate h1 { font-size: var(--fs-3xl); } }
+.pill.fwd { background: var(--violet-deep); color: var(--on-accent); }
+.pill.fwd:hover { background: var(--violet-deep); }
+.slip[data-live]:focus-visible, .slip[data-held]:focus-visible, .tag.here:focus-visible, .irow.here:focus-visible { outline: 3px solid var(--violet-deep); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

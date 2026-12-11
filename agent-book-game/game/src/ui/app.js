@@ -134,7 +134,7 @@ export function mount(root, game) {
         h('div.cardrow', null,
           lab ? h('a.pill', { href: lab.url, target: '_blank', rel: 'noopener noreferrer' }, t('lab.link')) : null,
           h('button.pill', { type: 'button', 'data-ga-action': 'mark', 'aria-pressed': String(marked) }, t('lab.mark')),
-          h('button.pill', { type: 'button', 'data-ga-action': 'continue' }, t('lab.continue'))));
+          h('button.pill.fwd', { type: 'button', 'data-ga-action': 'continue' }, t('lab.continue'))));
     }
     return h('div.stepcard', null, h('small', null, st.step), h('h2', null, st.heading), h('p', null, nextRequired(steps, s.done) ? t('seq.soon') : t('chapter.more')));
   }

@@ -1,4 +1,4 @@
-/* The Clerk's Hatch: design tokens (Playful Geometric on cream). Every colour, type size, border, radius, shadow and motion value lives here; style.css and art/slots.css only use var(--...). */
+/* The Clerk's Hatch: design tokens (Playful Geometric on cream). Every colour, type size, border, radius, shadow and motion value lives here; style.css and the bench stylesheets only use var(--...). */
 :root {
   /* colour: base */
   --bg: #FFFDF5;
@@ -8,7 +8,6 @@
   --muted: #F1F5F9;
   --line-soft: #E2E8F0;
   --dim: #1E293B99;
-  --slot: #A8A8A8;
 
   /* colour: the four confetti hues, plus a darker violet for text-bearing fills (white on it is 5.7:1; white on --violet is 4.2:1) */
   --violet: #8B5CF6;
