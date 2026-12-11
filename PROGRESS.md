@@ -22,7 +22,7 @@ Lead 10 rows (7) moved word for word to `docs/progress-archive.md` under "Lead 1
 |---|---|---|
 
 ## Executor notes
-Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-11 (lead 10 resumed after HANDOVER READY: phase 3 after group B, `9fcf97f`)
+Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 11 resumed after HANDOVER READY: phase 4, `112c7b3`)
 Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Sign-in: none — no guest entry, banner, role switcher, `GUEST_MODE`, demo pack or `demo:reset` (owner decision; skipped brief items needing a database or sign-in).
