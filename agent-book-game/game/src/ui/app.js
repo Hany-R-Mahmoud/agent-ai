@@ -39,6 +39,23 @@ export function mount(root, game) {
   let openUi = null; // a room opening, when one is due
   let save = readSave(); // read once per render: best, seals, reviews, answers
 
+  // The Clerk's life runs from script, not CSS, so it also plays under a paused test clock: a slow breath at the hatch and a short hop and wobble when a bench action lands.
+  // Reduced motion: the loop only clears its styles; the changed bench and the held poses in art.css say what happened.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let landed = -1e6; // performance.now() of the last bench action
+  let clerk = null;
+  game.onAct((_, was) => { if (was === 'bench') landed = performance.now(); });
+  (function life() {
+    requestAnimationFrame(life);
+    if (!clerk?.isConnected) clerk = root.querySelector('.window .clerk');
+    if (!clerk) return;
+    if (still.matches) { clerk.style.scale = clerk.style.rotate = clerk.style.translate = ''; return; }
+    const now = performance.now(), p = Math.min(1, (now - landed) / 560), hop = Math.sin(Math.PI * p);
+    clerk.style.scale = String(1 + .02 * Math.sin(now / 160) + .06 * hop);
+    clerk.style.rotate = `${.8 * Math.sin(now / 160 + 1) + 6 * Math.sin(3 * Math.PI * p) * (1 - p)}deg`;
+    clerk.style.translate = `0 ${-12 * hop}px`;
+  })();
+
   // Leaflet texts load once and ahead of the player (this step and the next two), so a leaflet never opens blank and a late render never swallows a tap.
   const loading = new Map();
   const load = (id) => { if (!loading.has(id)) loading.set(id, chapter.unit(id).then((u) => { units.set(id, u); return u; })); return loading.get(id); };
@@ -208,7 +225,7 @@ export function mount(root, game) {
     const room = h('div.room', null,
       bar(s, st, roomName),
       hatch(s), desk, rail(s));
-    const main = h('main.screen.bench', { 'data-ga-world': '', 'data-ga-art-stage': '' }, room);
+    const main = h('main.screen.bench', { 'data-ga-world': '', 'data-ga-world-surface': '', 'data-ga-art-stage': '' }, room); // the room's painted page counts as the world where no card covers it (art.mjs worldShare)
     let overlay = null;
     const due = openingFor(chapter, s);
     if (due) {

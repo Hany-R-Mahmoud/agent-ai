@@ -80,29 +80,39 @@
   },
   "anim": {
     "cases": [
-      { "id": "pick-piece", "seed": 1001, "prefix": [], "action": "pick:piece" }
+      { "id": "pick-piece", "seed": 1001, "prefix": [], "action": "pick:piece" },
+      { "id": "probe", "seed": 1001, "prefix": ["pick:piece", "put:fixed_fee"], "action": "probe" },
+      { "id": "send", "seed": 1001, "prefix": [], "action": "send" },
+      { "id": "put-percentage", "seed": 1001, "prefix": ["pick:piece"], "action": "put:percentage_based_one_time" },
+      { "id": "put-fixed-fee", "seed": 1001, "prefix": ["pick:piece"], "action": "put:fixed_fee" },
+      { "id": "put-prepayment", "seed": 1001, "prefix": ["pick:piece"], "action": "put:prepayment" },
+      { "id": "cancel", "seed": 1001, "prefix": ["pick:piece"], "action": "cancel" },
+      { "id": "ruling-continue", "seed": 1001, "prefix": ["send"], "action": "continue" },
+      { "id": "dial-10", "seed": 1001, "prefix": ["send", "continue"], "action": "dial:countedSavingsUSD:-10" },
+      { "id": "dial-1", "seed": 1001, "prefix": ["send", "continue"], "action": "dial:countedSavingsUSD:-1" },
+      { "id": "dial1", "seed": 1001, "prefix": ["send", "continue"], "action": "dial:countedSavingsUSD:1" },
+      { "id": "dial10", "seed": 1001, "prefix": ["send", "continue"], "action": "dial:countedSavingsUSD:10" }
     ]
   },
   "firstlook": {
     "en": {
       "about": [
         "The Clerk's Hatch",
-        "Night Exchange",
-        "Pack each night request"
+        "The Sorting Hall",
+        "Night Exchange"
       ],
       "goal": [
-        "Send a capsule the Clerk can read."
+        "Read the leaflets at the hatch",
+        "Check the capsules that come down the tube"
       ],
       "firstAction": [
-        "Open the hatch",
-        "Done"
+        "Open the hatch"
       ],
       "confirmed": [
-        "Ruling"
+        "The hatch is open"
       ],
       "nextAction": [
-        "Next capsule",
-        "New capsule"
+        "Continue"
       ]
     }
   }

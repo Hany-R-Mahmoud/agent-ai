@@ -21,6 +21,7 @@ export function createGame({ chapter, cases, labs = [] }) {
   // engine rulings read {statement, ranges}; rules.json keeps the ranges as `lines` (none for K36)
   const rules = Object.fromEntries(Object.entries(chapter.rules).map(([k, r]) => [k, { ...r, ranges: r.lines ?? [] }]));
   const listeners = new Set();
+  const actors = new Set(); // told of each action that moved the game (id, phase it was taken in) before the UI redraws
   let quiet = false;
   let s;
   let opening = { due: () => false, done: () => {} };
@@ -257,6 +258,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     if (!legal().some((x) => x.id === key)) return false;
     const [kind, a] = key.split(':');
     const st = stepOf(s.step);
+    const was = s.phase;
     if (kind === 'idle') return true;
     if (kind === 'start') open(nextRequired(steps, s.done) ?? steps[0].step);
     else if (kind === 'open') { if (stepOf(a)) open(a); else openUnit(a); }
@@ -276,6 +278,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     else if (kind === 'send') send();
     else if (kind === 'continue') { if (opening.due(s)) opening.done(); else if (s.phase === 'lab') leaveLab(); else if (s.phase === 'question') afterQuestion(st); else next(); }
     else { const moved = plug().act(ctx(), key); if (moved && moved !== 'same') s.probe = null; } // only a changed arrangement wipes the probe slip
+    actors.forEach((f) => f(key, was));
     emit();
     return true;
   }
@@ -320,7 +323,7 @@ export function createGame({ chapter, cases, labs = [] }) {
   return {
     get state() { return s; },
     chapter, labs, rules,
-    reset, act, legal, tags, subscribe: (f) => (listeners.add(f), () => listeners.delete(f)),
+    reset, act, legal, tags, subscribe: (f) => (listeners.add(f), () => listeners.delete(f)), onAct: (f) => (actors.add(f), () => actors.delete(f)),
     isOpen: openable,
     setOpening: (o) => { opening = o; }, // the UI says when a room opening is up (ui/room-open.js) and how to dismiss it
     // a harness episode (window.__GA__.reset without ?step=) is one playable bench picked by seed: it ends 'won', on a blank in-memory save

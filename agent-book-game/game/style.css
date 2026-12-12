@@ -159,6 +159,7 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
 
 /* motion: bouncy, only when the player has not asked for less */
 @keyframes pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes plate-pop { from { transform: scale(.4) rotate(-12deg); } to { transform: scale(1) rotate(0); } }
 @keyframes thud { from { transform: scale(1.8); opacity: 0; } to { transform: scale(1); opacity: .95; } }
 @keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: 3deg; } 75% { rotate: -3deg; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -171,7 +172,7 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
   .lever:hover .ball { transform: translateY(8px); }
   .lever:active .ball { transform: translateY(80px); }
   .stamp { animation: thud .3s var(--ease-bounce); }
-  .plate { animation: pop var(--dur-slow) var(--ease-bounce) both; }
+  .plate h1 { animation: plate-pop var(--dur-slow) var(--ease-bounce) both; } /* only the title moves: the button stays put, so a click on it right after the first read still lands */
   .tag.next, .slip[data-held] { animation: wiggle 1.8s ease-in-out infinite; }
 }
 /* no bounce, no wiggle: colour changes only */
