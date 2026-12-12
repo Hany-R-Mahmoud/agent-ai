@@ -68,7 +68,9 @@ test('check is false for a read stamp after the cache expired (K18) and for a se
   assert.equal(r.ok, false);
   assert.deepEqual(r.fields.stamps, [true, true, false, true]);
   assert.deepEqual(actionTags(gap, late), ['K18:violate']);
-  assert.deepEqual(consequence(gap, late).misses, [2]); // a miss pays the write price again
+  // 79402bd (E-12): the probe no longer lists the faulty stamps; the check (the ruling) keeps them.
+  assert.ok(!('misses' in consequence(gap, late)));
+  assert.deepEqual(r.built.misses, [2]); // a miss pays the write price again
   assert.equal(consequence(gap, late).perRequest[2].cost, 12700);
   const five = byId('cost-five-in-ttl');
   assert.deepEqual(actionTags(five, { stamps: ['write', 'write', 'read', 'read', 'read'] }), ['K19:violate']);

@@ -168,6 +168,9 @@ test('prefix-binding what-if: move the edit pin or cut one more block', () => {
   assert.equal(refusal(middle, { copy: { removed: ['T9'] } }), 'invalid');
   assert.equal(refusal(middle, { copy: { removed: 'T3' } }), 'invalid');
   assert.equal(refusal(middle, { copy: { change: 'm3' } }), 'invalid');
-  assert.deepEqual(consequence(middle, { copy: { removed: ['T3', 'T4'] } }), { removed: T(3, 4), kept: T(1, 2, 5), allowed: false });
+  // d90f27a (E-04): a copy that solves to the real answer is refused, so another gap (T3,T4 also allowed:false) would show the key.
+  assert.equal(refusal(middle, { copy: { removed: ['T3', 'T4'] } }), 'same');
+  assert.deepEqual(consequence(middle, { copy: { removed: ['T3', 'T4'] } }), { refused: 'same' });
   assert.deepEqual(consequence(middle, { copy: { removed: ['T3', 'T1', 'T2'] } }), { removed: T(1, 2, 3), kept: T(4, 5), allowed: true });
+  assert.deepEqual(consequence(middle, { copy: { removed: ['T1'] } }), { removed: T(1), kept: T(2, 3, 4, 5), allowed: true });
 });

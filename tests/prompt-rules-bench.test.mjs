@@ -32,8 +32,12 @@ test('tap-pick then tap-drop: a card goes into the tray and back to the wall; pi
   assert.deepEqual(g.state.held, { card: 'F1' });
   tap(g, 'drop:tray');
   assert.deepEqual(g.state.build.applies, ['F1']);
+  // d90f27a (E-05): a copy with the real count is refused (a file modify counts one card, like the real read); a file retry counts none.
   tap(g, 'copy:kind:modify', 'probe');
-  assert.deepEqual(g.state.probe.consequence, { count: 1 }); // F2 applies to the modify copy; never which
+  assert.equal(g.state.probe.refused, 'same');
+  assert.equal(g.state.lamps, LAMPS);
+  tap(g, 'copy:kind:retry', 'probe');
+  assert.deepEqual(g.state.probe.consequence, { count: 0 }); // never which card
   tap(g, 'pick:F1');
   assert.ok(g.state.probe, 'a pick changes nothing');
   tap(g, 'drop:tray');
