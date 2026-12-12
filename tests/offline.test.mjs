@@ -51,13 +51,20 @@ test('the manifest names the game, is standalone, relative, and its icons exist'
   for (const i of m.icons) assert.ok(fs.existsSync(path.join(game, i.src)));
 });
 
-test('index.html links the manifest, theme colour, touch icon and offline.css after the last stylesheet', () => {
+// Stale-test update: drag-kit (b5ce914) made drag.css the last link; offline.css stays after the shared and bench sheets.
+test('index.html links the manifest, theme colour, touch icon, offline.css after the shared and bench sheets, drag.css last', () => {
   const page = read('index.html');
   assert.match(page, /<link rel="manifest" href="manifest\.webmanifest">/);
   assert.match(page, /<meta name="theme-color" content="#1E293B">/);
   assert.match(page, /<link rel="apple-touch-icon" href="art\/icon-192\.png">/);
   const links = [...page.matchAll(/<link [^>]*>/g)].map((m) => m[0]);
-  assert.match(links.at(-1), /href="offline\.css"/);
+  const hrefs = links.map((l) => /href="([^"]+)"/.exec(l)[1]);
+  assert.equal(hrefs.at(-1), 'drag.css');
+  const off = hrefs.indexOf('offline.css');
+  assert.ok(off > 0);
+  for (const h of hrefs.filter((x) => x.endsWith('.css') && /^(style|tokens|book|question|transfer)\.css$|benches\//.test(x))) {
+    assert.ok(hrefs.indexOf(h) < off, `${h} comes before offline.css`);
+  }
 });
 
 test('the update string is the locked "Update"', () => {
