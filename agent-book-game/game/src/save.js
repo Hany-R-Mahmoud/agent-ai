@@ -18,7 +18,8 @@ function normalize(j) {
     done: union(strings(j.done), []),
     best: ints(j.best),
     answers: text(j.answers),
-    at: { step: typeof at.step === 'string' ? at.step : null, block: Number.isInteger(at.block) && at.block >= 0 ? at.block : 0 },
+    // `at.stars` (only while a bench is part won): the stars of the capsules already won, so a reload resumes at capsule stars.length + 1
+    at: { step: typeof at.step === 'string' ? at.step : null, block: Number.isInteger(at.block) && at.block >= 0 ? at.block : 0, ...(Array.isArray(at.stars) && at.stars.length && at.stars.every((n) => Number.isInteger(n) && n >= 1 && n <= 3) ? { stars: at.stars } : {}) },
     reads: ints(j.reads),
     reviews: ints(j.reviews),
     labs: union(strings(j.labs), []),
