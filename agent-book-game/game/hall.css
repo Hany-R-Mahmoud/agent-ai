@@ -1,0 +1,115 @@
+.book-hall {
+  height: 100dvh;
+  overflow-y: auto;
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: var(--fg);
+}
+
+.book-hall > * {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.book-hall h1 {
+  width: fit-content;
+  margin: 0 auto 20px;
+  padding: 4px 22px;
+  border-radius: var(--r-full);
+  background: var(--bg);
+  font-size: var(--fs-2xl);
+}
+
+.book-hall-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+  list-style: none;
+  border-radius: var(--r-lg);
+  background: var(--dot-slate) url("art/world-map.webp") center / cover no-repeat;
+}
+
+.book-hall-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: var(--tap);
+  padding: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border: var(--bw) solid var(--fg);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+}
+
+button.book-hall-tile {
+  background: var(--violet-deep);
+  color: var(--on-accent);
+}
+
+button.book-hall-tile:hover {
+  background: var(--violet-tint);
+  color: var(--fg);
+}
+
+.book-hall-name { font: 800 var(--fs-md)/1.15 var(--font-head); }
+.book-hall-number, .book-hall-label { font-size: var(--fs-xs); }
+.book-hall-label { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+
+.book-hall-lock {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 10px;
+  margin-top: 5px;
+  border: var(--bw) solid currentColor;
+  border-radius: 2px;
+}
+
+.book-hall-lock::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 6px;
+  border: var(--bw) solid currentColor;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.book-hall-check {
+  width: 8px;
+  height: 14px;
+  border: solid currentColor;
+  border-width: 0 var(--bw) var(--bw) 0;
+  transform: rotate(45deg);
+}
+
+.book-hall-banner, .book-hall-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.book-hall-banner {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: var(--bw) solid var(--fg);
+  border-radius: var(--r-md);
+  background: var(--amber-tint);
+}
+
+.book-hall-banner[hidden] { display: none; }
+.book-hall-footer { justify-content: center; margin-top: 20px; }
+
+@media (min-width: 1050px) {
+  .book-hall-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .book-hall-list { grid-template-columns: minmax(0, 1fr); }
+}
