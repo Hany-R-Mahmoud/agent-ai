@@ -34,3 +34,31 @@ Reusable for later chapters:
 - Style: `game/tokens.css`, `game/style.css`, `DESIGN.md`.
 - Harness adapter: `game/src/ga-adapter.js`, `agent-book-game/ga.json`.
 - Bench plugins: `game/src/ui/benches/` (one `.js` and `.css` per challenge family, registered in `index.js`), engines in `game/src/engine/families/`.
+
+## Rules for later chapters
+
+Owner decision, 2026-12-12, after the Chapter 2 demo took about 35 hours, 14 of them in verify and review loops before the owner played it. These rules apply to every chapter after Chapter 2. The orchestrator-workflow skill carries the same test budget for all builds.
+
+Chapter pipeline:
+1. A chapter is content on the existing game: reading units, key points, rulings, thought questions, cases and room art. Don't change the step machine, reading, save, transfer, style or harness adapter unless the chapter cannot be built without it; record the reason in `docs/PLAN.md`.
+2. Challenges reuse the existing bench families first. Before planning a chapter, list which existing family fits each challenge. A new family needs a written reason and counts against the chapter's time budget. The first task before Chapter 3 is an inventory of the 16 families, marking which work as general templates.
+3. Each chapter has a time budget in hours, written in `docs/PLAN.md` before work starts. When it runs out, stop, tell the owner what is left and wait.
+4. The owner plays the first finished room of the chapter before the rest is built. Their words decide what changes.
+
+Test budget:
+1. While building: only the tests for the changed files.
+2. At each merge: `node tools/check.mjs` and the unit tests, once.
+3. At the end of the chapter, once: the journeys, `npx ga spec-check agent-book-game --lint` and `npx ga verify agent-book-game`.
+4. Never run a suite again unless its inputs changed. Reuse the last log.
+5. `review`, `art-review` and `blind`: once per chapter, after the owner has played it. Findings go to the owner as a list; the owner picks what to fix.
+6. One fix round per failure group. What still fails goes into `REPORT.md` and `PROGRESS.md` Appendix D.
+7. A suite that hangs or doesn't run is a Game-Anything problem. Record it once with its log; don't change game code to satisfy it.
+8. Publish-only checks (security headers, page sweeps at six sizes) run only when the owner says publish.
+
+Known test-tool behaviour from the Chapter 2 close:
+- The `ux` suite ran for 23 minutes without output. Stopping it closed the shared browser, and `anim`, `art`, `world`, `life`, `difficulty`, `dominance` and `groundTruth` then failed or didn't run for that reason alone. Run those suites in a separate `ga verify --only` call from `ux`, with its own time limit.
+- `outcome` reports that no agent ever loses. Whether the game should have a loss state is the owner's decision, not a fix.
+
+Sessions:
+- No context limit. Stay in one session; it auto-compacts. Keep `## Next` in `PROGRESS.md` current at each phase boundary.
+- One provider per run. Don't switch providers mid-run.
