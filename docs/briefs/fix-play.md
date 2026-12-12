@@ -1,0 +1,13 @@
+Read `docs/briefs/spec-common.md` in the build folder first. This brief fills it in.
+
+- id: `fix-play` (WT `BF/.worktrees/fix-play`, branch `w/fix-play`); n = 66, port 5476 only. Fix round 1 for the final review and blind findings. Sized for about 45 tool calls.
+- Evidence: blind report `BF/agent-book-game/qa/blind/play-VH1jmO/playtest.json` (Grep `-n` for S007, S009, reload, pin); review `BF/agent-book-game/qa/review.json` (R1, R6, R15, R17).
+- Goals, in this order:
+  1. Index: `game/src/ui/index-view.js:11` `built()` has no `x.type === 'question'`, so the index shows S075–S083 as "Not built yet" though they play in the sequence. Fix it; the index must list them as playable and open them.
+  2. S009 (run-loop bench), "Total messages" dial: it has no baseline, and a wrong Send shows every correct value. Give the dial a visible start mark, and on a wrong Send show what is wrong (the value that is off and which way), not the whole answer.
+  3. S007 capsule 2 (messages bench): pinning End on one ribbon silently moves the other ribbon to End, and the coach text then points at the wrong ribbon. Make the move visible (the moved ribbon says so briefly, reduced motion honoured) and make the coach text name the right ribbon.
+  4. S007 capsule 1: the hint gives the answer, and "pin" is never explained. The hint teaches the rule without the answer; explain pin once, the first time it is needed, in one short line.
+  5. Reload in the middle of a bench restarts at capsule 1 and key points drop from 7 to 6. Points must never drop on reload; resume at the capsule if the save can say where, otherwise keep the points and restart the bench.
+- Keep Appendix B locked strings unchanged. New strings go in every locale file under `game/i18n/` (check how earlier strings were added to non-English files and copy that).
+- Files owned: `game/src/ui/index-view.js`, `game/src/ui/benches/messages.js`, `run-loop.js`, `run-loop.css`, `game/src/save.js`, `game/src/seq/**`, `game/i18n/*.json`, new test file `tests/fix-play.test.mjs` (write it, do not run it). The S007 bench's own CSS file if it has one; if its rules live in `game/style.css`, add yours as one block at the end of `style.css` headed `/* fix-play */` (no other `style.css` edits: `fix-look` owns it). Not owned: `game.js`, `main.js`, `ga-adapter.js` (`fix-ga`), `app.js` (`fix-look`), other test files (`fix-units`): write needed changes there under "For <owner>" in your notes.
+- Play check (Playwright, fresh profile): index at 1280×800 lists S075–S083 as playable and opens S075; S009 wrong Send then right Send at 1280×800 and 390×844; S007 capsules 1 and 2 at 390×844 (bump visible, coach text right); reload mid-S007 keeps the points. No console errors.
