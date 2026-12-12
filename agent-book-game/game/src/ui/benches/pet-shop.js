@@ -8,16 +8,9 @@ import { check, consequence, kind, questionText, ROUTES } from '../../engine/fam
 const STEPS = [-5, -1, 1, 5];
 const MAX_DIAL = 120; // 100 cages and up to three added ones
 const cat = (v) => t(`pet.cat.${v}`);
-// The real cases point at the wall with `cagesFile`, and the machine calls the engine without a loader: fetch it once and inline it in init.
-// shortcut: a failed fetch leaves the wall empty (the Node tests pass cases with `cages`), upgrade when the machine resolves `cagesFile` itself.
-const WALL = await fetch('data/ch2/cases/petshop-cages.json').then((r) => r.json()).catch(() => null);
-
 // build = {route, colour, dials: {black, white, count}, applied: [bool per event], recount}; null = nothing placed yet (0 is a real answer).
 // `held` = {tool: 'runner'} or {tool: 'cat', color} while a piece is in hand.
-const init = (c) => {
-  if (!('cages' in c) && WALL) c.cages = WALL.cages;
-  return { route: null, colour: null, dials: { black: null, white: null, count: null }, applied: (c.events ?? []).map(() => false), recount: false };
-};
+const init = (c) => ({ route: null, colour: null, dials: { black: null, white: null, count: null }, applied: (c.events ?? []).map(() => false), recount: false });
 
 function engineBuild({ case: c, build: b }) {
   const k = kind(c);

@@ -26,6 +26,16 @@ export async function loadChapter(base = 'data/ch2/') {
     firstPass, // {stepId: [caseId, ...]}
     keyPoints, // {v, units: {unitId: {lines, points}}, rules: {Kn: {points}}, answers: {questionId: {points}}}
     unit: (id) => get(`book/units/${id}.json`), // rendered unit: {id, heading, blocks}
-    cases: (family) => get(`cases/${family}.json`), // {family, replay, cases}
+    // The chapter owns case data, including shared data needed before a bench can be played.
+    cases: async (family) => {
+      const file = await get(`cases/${family}.json`);
+      if (family !== 'pet-shop') return file;
+      const cases = await Promise.all(file.cases.map(async (item) => {
+        if (!item.cagesFile || item.cages) return item;
+        const { cages } = await get(item.cagesFile);
+        return { ...item, cages };
+      }));
+      return { ...file, cases };
+    },
   };
 }

@@ -82,9 +82,15 @@ test('seeds 1 and 2 give different cases for both tags', () => {
 });
 
 test('odd seeds are counter-cases', () => {
+  let usageCases = 0;
   for (let seed = 1; seed <= 99; seed += 2) {
-    const t = generate(seed, 'compress-trigger'); // just under the 80% line (hold is right), or results already tagged
+    const t = generate(seed, 'compress-trigger'); // threshold, tagged results, or a cumulative/latest disagreement
     if (kind(t) === 'threshold') assert.equal(solve(t).compress, false, `seed ${seed}`);
+    else if (kind(t) === 'usage') {
+      usageCases += 1;
+      assert.equal(solve(t).cumulativeTriggers, true, `seed ${seed}`);
+      assert.equal(solve(t).latestTriggers, false, `seed ${seed}`);
+    }
     else {
       assert.equal(kind(t), 'tagged');
       assert.ok(t.toolResults.some((r) => r.tagged) && t.toolResults.some((r) => !r.tagged), `seed ${seed}`);
@@ -94,6 +100,7 @@ test('odd seeds are counter-cases', () => {
     else if (kind(k) === 'layer') assert.notEqual(k.situation, 'stage_finished_record_needed');
     else assert.ok(Object.keys(k.fact).length <= 2 && solve(k).missing.length >= 2, `seed ${seed}`); // a fragment, not a fact
   }
+  assert.ok(usageCases > 0);
 });
 
 test('check is true for the key build of every case and false for the unset build', () => {

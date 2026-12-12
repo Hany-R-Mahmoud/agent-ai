@@ -36,22 +36,8 @@ export const FAILURE_PATH = 'retry cap or circuit breaker, save a recoverable st
 export const FACT_PARTS = ['person', 'time', 'action', 'organization']; // K46 order
 export const ACTION_LIST = [...new Set(Object.values(ACTIONS))]; // the seven places an item can be sorted to
 
-// Round half up on the shortest decimal string (R20), like oracle/num.py: integer scaling, no float arithmetic on the digits.
-export function roundHalfUp(x, places) {
-  const m = /^(-?)(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/.exec(String(x));
-  if (!m) throw new Error(`cannot round ${x}`);
-  const [, sign, int, frac = '', exp = '0'] = m;
-  const digits = BigInt(int + frac);
-  const shift = Number(exp) - frac.length + places; // x * 10^places = digits * 10^shift
-  let q;
-  if (shift >= 0) q = digits * 10n ** BigInt(shift);
-  else {
-    const d = 10n ** BigInt(-shift);
-    q = digits / d;
-    if (2n * (digits % d) >= d) q += 1n; // a tie goes away from zero
-  }
-  return q === 0n ? 0 : Number(`${sign}${q}e-${places}`);
-}
+import { roundHalfUp } from '../num.js';
+export { roundHalfUp };
 
 // thresholdShare * budget as an exact fraction {num, den} (python: Fraction(str(share)) * budget), so "exceeds" is exact.
 function threshold(c) {
@@ -242,7 +228,7 @@ function generateTrigger(r, counter) {
   const thr = (budget / 10) * 8;
   const share = { budget, thresholdShare: 0.8 };
   const askThr = `Budget ${fmt(budget)} tokens, ${SHARE_TEXT}. Compress now?`;
-  const shapes = counter ? ['under', 'tagged'] : ['threshold', 'usage', 'tagged', 'ratio'];
+  const shapes = counter ? ['under', 'tagged', 'usage'] : ['threshold', 'usage', 'tagged', 'ratio'];
   const shape = shapes[pickInt(r, shapes.length)];
   if (shape === 'under') { // counter-case: just under the line (or exactly on it), so holding is right
     const off = pickInt(r, 3) ? pickInt(r, budget / 20) : 0;
@@ -254,7 +240,10 @@ function generateTrigger(r, counter) {
   }
   if (shape === 'usage') {
     const inputs = Array.from({ length: 2 + pickInt(r, 5) }, () => Math.floor(budget * (0.05 + 0.35 * r())));
-    if (r() < 0.4) inputs[inputs.length - 1] = Math.floor(budget * (0.75 + 0.25 * r())); // E-14: in 2 of 5 draws the latest request reaches the line (or just under it), so latestTriggers varies
+    if (counter) {
+      inputs[inputs.length - 1] = thr - 1;
+      inputs[0] = Math.max(2, inputs[0]);
+    } else if (r() < 0.4) inputs[inputs.length - 1] = Math.floor(budget * (0.75 + 0.25 * r())); // E-14: in 2 of 5 draws the latest request reaches the line (or just under it), so latestTriggers varies
     return { rules: ['K41', 'K42'], ask: `Budget ${fmt(budget)} tokens, ${SHARE_TEXT}. The recorded run checked cumulative input; the revised program checks the latest request. Which one triggers here?`, ...share, requestInputs: inputs };
   }
   if (shape === 'tagged') {

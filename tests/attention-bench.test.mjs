@@ -89,3 +89,14 @@ test('the gauge reads four places and the ruling lists the field right or wrong 
   assert.match(lines[0], /0\.7001/);
   assert.match(lines[0], /K11/);
 });
+
+test('one extra row changes the probe copy only', () => {
+  const g = onCase(at(), 'att-sink');
+  const real = structuredClone(g.state.case.matrix);
+  tap(g, 'row-add');
+  assert.equal(g.act('row-add'), false);
+  tap(g, 'probe');
+  assert.deepEqual(g.state.case.matrix, real);
+  assert.equal(sent(g).copy.matrix.length, real.length + 1);
+  assert.equal(g.state.probe.consequence.firstColumnAverage, att.solve({ matrix: sent(g).copy.matrix }).firstColumnAverage);
+});

@@ -50,7 +50,7 @@ export function createStage(still) {
     const rect = canvas.getBoundingClientRect();
     const cssW = Math.max(1, rect.width || canvas.parentElement?.clientWidth || innerWidth);
     const cssH = Math.max(1, rect.height || canvas.parentElement?.clientHeight || innerHeight);
-    const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
     const targetW = Math.max(1, Math.round(cssW * dpr));
     const targetH = Math.max(1, Math.round(cssH * dpr));
     if (canvas.width !== targetW || canvas.height !== targetH) {

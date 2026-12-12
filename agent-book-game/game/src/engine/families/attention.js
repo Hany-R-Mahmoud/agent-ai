@@ -9,22 +9,8 @@
 const NEAR = 1; // concept: the hidden-weight and matrix copies are stock rows, never one step from the real numbers
 import { mulberry32, pickInt } from '../rng.js';
 
-// Round half up on the shortest decimal string (R20), like oracle/num.py: integer scaling, no float arithmetic on the digits.
-export function roundHalfUp(x, places) {
-  const m = /^(-?)(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/.exec(String(x));
-  if (!m) throw new Error(`cannot round ${x}`);
-  const [, sign, int, frac = '', exp = '0'] = m;
-  const digits = BigInt(int + frac);
-  const shift = Number(exp) - frac.length + places; // x * 10^places = digits * 10^shift
-  let q;
-  if (shift >= 0) q = digits * 10n ** BigInt(shift);
-  else {
-    const d = 10n ** BigInt(-shift);
-    q = digits / d;
-    if (2n * (digits % d) >= d) q += 1n; // a tie goes away from zero
-  }
-  return q === 0n ? 0 : Number(`${sign}${q}e-${places}`);
-}
+import { roundHalfUp } from '../num.js';
+export { roundHalfUp };
 
 // Python's sum() of floats (3.12+) is compensated (Neumaier); a plain loop can differ in the last bit, which a rounding tie would show.
 function pySum(xs) {
@@ -106,7 +92,8 @@ export function refusal(c, build = {}) {
   }
   const n = c.matrix.length;
   const m = k.matrix;
-  if (!Array.isArray(m) || m.length !== n || !m.every((r) => Array.isArray(r) && r.length === n && r.every(isNum))) return 'invalid';
+  if (!Array.isArray(m) || (m.length !== n && m.length !== n + 1) || !m.every((r) => Array.isArray(r) && r.length === m.length && r.every(isNum))) return 'invalid';
+  if (m.length === n + 1) return null;
   return nearOrSame(differing(m.map((r) => r[0]), c.matrix.map((r) => r[0])), solve({ ...c, matrix: m }).firstColumnAverage === solve(c).firstColumnAverage);
 }
 

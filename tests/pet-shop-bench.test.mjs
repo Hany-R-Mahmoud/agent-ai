@@ -1,11 +1,11 @@
-// Pet-shop bench plugin (written, not run): the key build placed through the plugin's own moves checks ok on every case, nothing is set at the start,
-// the route drop and the tally beads give the K39 and K40 tags, and a recount reads as a K40 violation. Needs a DOM-free import: the plugin file uses
-// `h` only inside desk(), and its top-level fetch of the wall fails quietly outside a browser, so cases are given with `cages` inline.
+// Pet-shop bench plugin: key moves check against K39 and K40 for every case.
+// The chapter loader resolves the shared wall before the bench receives its case.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import plugin from '../agent-book-game/game/src/ui/benches/pet-shop.js';
 import * as fam from '../agent-book-game/game/src/engine/families/pet-shop.js';
+import { loadChapter } from '../agent-book-game/game/src/seq/chapter.js';
 
 const data = (f) => JSON.parse(fs.readFileSync(new URL(`../agent-book-game/game/data/ch2/${f}`, import.meta.url), 'utf8'));
 const wall = data('cases/petshop-cages.json').cages;
@@ -33,6 +33,18 @@ function playKey(c) {
 
 test('the key build placed by moves checks ok on all eight cases', () => {
   for (const c of cases) assert.equal(fam.check(c, plugin.engineBuild(playKey(c))).ok, true, c.id);
+});
+
+test('the chapter loader fetches the shared wall once and gives each pet-shop case its cages', async (t) => {
+  const base = 'test/chapter/';
+  const fetch = t.mock.method(globalThis, 'fetch', async (url) => ({
+    ok: true,
+    json: async () => data(url.slice(base.length)),
+  }));
+  const chapter = await loadChapter(base);
+  const loaded = await chapter.cases('pet-shop');
+  assert.deepEqual(loaded.cases, cases);
+  assert.equal(fetch.mock.calls.filter(({ arguments: [url] }) => url === base + 'cases/petshop-cages.json').length, 1);
 });
 
 test('nothing is placed at the start: every field is unset, so the case is wrong', () => {

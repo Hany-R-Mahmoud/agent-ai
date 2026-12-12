@@ -1,7 +1,7 @@
 // Offline cache. The VERSION and FILES between the markers are written by tools/build-sw.mjs: re-run it after any change to a listed file.
 // Cache-first for listed files of this origin only; lab links, other origins and unlisted URLs go to the network untouched. Never reads localStorage.
 /* build-sw:start */
-const VERSION = 'c7f0560f3801';
+const VERSION = '3be9295eca09';
 const FILES = [
   'LICENSE-book.txt',
   'art.css',
@@ -144,6 +144,7 @@ const FILES = [
   'src/engine/families/skills.js',
   'src/engine/families/status-bar.js',
   'src/engine/index.js',
+  'src/engine/num.js',
   'src/engine/rng.js',
   'src/ga-adapter.js',
   'src/game.js',

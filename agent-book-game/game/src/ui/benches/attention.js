@@ -72,6 +72,7 @@ function legal({ case: c, build: b, held }) {
     for (const f of ['bead', 'cbead']) out.push(...BEAD_STEPS.map((n) => ({ id: `${f}:${n}` })));
   } else {
     out.push(...MARK_UNITS.flatMap((u) => [-u, u]).map((n) => ({ id: `gauge:${n}` })));
+    if (b.copy.firsts.length === c.matrix.length) out.push({ id: 'row-add' });
     for (let i = 1; i < b.copy.firsts.length; i += 1) out.push({ id: `row:${i}:-1` }, { id: `row:${i}:1` });
   }
   return out;
@@ -101,6 +102,10 @@ function act(ctx, id) {
     const before = b.mark;
     b.mark = clamp((before ?? 0) + Number(a), 10000);
     return moved(before, b.mark);
+  } else if (kind === 'row-add') {
+    b.copy.firsts.push(1);
+    b.copy.touched = true;
+    return true;
   } else if (kind === 'row') {
     const i = Number(a);
     const before = b.copy.firsts[i];
@@ -266,13 +271,16 @@ function desk(game) {
     const mark = (v) => frac(h('div.at-track', { role: 'img', 'aria-label': v === null ? t('att.unset') : t('att.gauge', { v: String(v) }) }, h('span.at-needle')), v === null ? 0 : v);
     const copyV = k && 'firstColumnAverage' in k ? k.firstColumnAverage : null;
     const wheel = (u) => stepBtn(`gauge:${u}`, `gauge-${u}`, `${u < 0 ? '−' : '+'}${(Math.abs(u) / 10000).toString()}`, t('att.f.mark'), u);
+    const add = b.copy.firsts.length === c.matrix.length
+      ? h('button.at-go', { type: 'button', 'data-at': 'add-row', 'data-ga-action': 'row-add' }, t('att.rowAdd'))
+      : null;
     lanes = [
       lane('real', t('att.cap.matrix'), [], strip(t('att.cap.matrix'), grid(c.matrix, false)),
         h('div.at-dial.gauge', { role: 'group', 'aria-label': t('att.f.mark') }, h('span.at-dlabel', null, t('att.f.mark')),
           h('div.at-wheels', null, ...MARK_UNITS.map((u) => wheel(u)),
             h('output.at-read', { 'aria-label': b.mark === null ? t('att.unset') : null }, b.mark === null ? '–' : fmt(b.mark, 4)),
             ...MARK_UNITS.map((u) => wheel(-u))), mark(b.mark === null ? null : b.mark / 10000))),
-      lane('copy', t('att.cap.lane'), [h('div.at-tools', null, probeBtn)], strip(t('att.cap.lane'), grid(stockMatrix(b.copy.firsts), true)),
+      lane('copy', t('att.cap.lane'), [h('div.at-tools', null, add, probeBtn)], strip(t('att.cap.lane'), grid(stockMatrix(b.copy.firsts), true)),
         h('div.at-dial.gauge', { role: 'group', 'aria-label': t('att.f.gauge') }, h('span.at-dlabel', null, t('att.f.gauge')), mark(copyV)), noteEl),
     ];
   }
@@ -306,7 +314,11 @@ function after(root, game) {
     el.scrollLeft = keep[lane];
     el.addEventListener('scroll', () => { keep[lane] = el.scrollLeft; });
   }
-  if (document.activeElement === document.body && keep.focus) cap.querySelector(`[data-at="${keep.focus}"]`)?.focus({ preventScroll: true });
+  if (document.activeElement === document.body && keep.focus) {
+    const prior = cap.querySelector(`[data-at="${keep.focus}"]`);
+    const next = keep.focus === 'add-row' ? cap.querySelector('.at-mrow:last-child [data-at]') : null;
+    (prior ?? next)?.focus({ preventScroll: true });
+  }
   if (s.probe && s.probe !== keep.probe) cap.querySelector('.at-note')?.scrollIntoView({ block: 'nearest' }); // show the beam or the note after a probe
   keep.probe = s.probe;
 }
