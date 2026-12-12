@@ -30,7 +30,7 @@ Lead 13 rows (3, fix-look-b to fix-onboard) moved word for word to `docs/progres
 | blind-3 (imported, `qa/playtest-v2.json`) | 1 (blind-driven play round 3 of 3, review only) | FAIL: no ending (1280: Entry, Tube Room, Warm Shelf step 5 of 17; 390: title, room card, leaflet, Reasoning capsule 2); all sends 3 stars, no console errors. P2: Attention capsule 2 block numbering off by one; Run Loop dials read as a form, capsule 3 cap trap; Reasoning doors read as a menu; phone Reasoning doors below the fold. P3: "On to leaflet S008" internal id, ruling stars text with no separator, key-point lists cut with no hint, stray "1" under the Attention test lane, unexplained "BOOK RATING" |
 
 ## Executor notes
-Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 14 resumed after HANDOVER READY: phase 4, `2c677fe`)
+Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 15 resumed after HANDOVER READY: phase 4, `c211cdc`)
 Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Sign-in: none — no guest entry, banner, role switcher, `GUEST_MODE`, demo pack or `demo:reset` (owner decision; skipped brief items needing a database or sign-in).

@@ -1,0 +1,3006 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T09:36:16.329Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "spec": {
+      "status": "FAIL",
+      "summary": "0 built, 0 missing, 0 broken, 19 not assessed of 19; R1 not assessed (review belongs to an older playable build)",
+      "details": {
+        "rows": [
+          {
+            "id": "R1",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R2",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R3",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R4",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R5",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R6",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R7",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R8",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R9",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R10",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R11",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R12",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R13",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R14",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R15",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R16",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R17",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R18",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R19",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          }
+        ],
+        "reviewer": "claude-sonnet-5-5 review-2 worker (fresh session, did not build)"
+      }
+    },
+    "blind": {
+      "status": "FAIL",
+      "summary": "blind play: the blind player never reached an ending",
+      "details": {
+        "issues": [
+          {
+            "severity": "P2",
+            "repro": "Attention bench, capsule 2 (1280x800): the question asks what the query at 'position 1 ('s)' can read, but the blocks are numbered 1 to 4 and 's is block 2; the ruling then says 'Block 2, 's'.",
+            "consequence": "Position numbering is off by one between the question and the labels, so a new player can shutter the wrong blocks.",
+            "evidence": "qa/blind/play-Y7x1s4/3.png"
+          },
+          {
+            "severity": "P2",
+            "repro": "Run Loop bench, capsules 1 to 3: 'Set the three dials and the flag from the roll'. Dials start blank; Total messages needs 2 start slips plus replies plus tool messages, only explained by a small caption under the dial. 18 needs about 6 taps; capsule 3 (9 replies, 8 searches then a final) has a trap that is only explained by the leaflet cap rule.",
+            "consequence": "Feels like filling in a quiz form rather than a move; a new player has to infer the arithmetic and the cap. Solved by trial.",
+            "evidence": "qa/blind/play-Y7x1s4/4.png"
+          },
+          {
+            "severity": "P2",
+            "repro": "Reasoning bench capsule 1 (1280x800): all six doors on the Service wall (Gate, 400 stamp, Bin, Broken seal, Question slip, Tool bell) are disabled until the capsule is picked up; then the player taps one. The door names are jargon (Broken seal, Tool bell) with a one-line hint each.",
+            "consequence": "Reads as a menu of six answers rather than a move; the right door is only guessable from the leaflet. Still recoverable.",
+            "evidence": "qa/blind/play-Y7x1s4/5.png"
+          },
+          {
+            "severity": "P2",
+            "repro": "Reasoning bench at 390x844: the Service wall (doors) and the Probe button sit below the fold of the scrolling play pane; the on-screen text says 'tap the door where it ends' but only the capsule and the test lane are visible first.",
+            "consequence": "A phone player has to know to scroll the play area to find the doors; nothing points at it. After pick-up the doors scroll into view in my run, so it is recoverable.",
+            "evidence": "qa/blind/play-Y7x1s4/6.png"
+          },
+          {
+            "severity": "P3",
+            "repro": "Messages bench, capsule 1: instruction says 'A pin marks a fault you cannot fix', and the first move is to pin the dashed End slot. 'Pin' is an unusual verb for 'flag as faulty'.",
+            "consequence": "Short hesitation, solved by the text next to the slot. Not blocking.",
+            "evidence": "qa/blind/play-Y7x1s4/7.png"
+          },
+          {
+            "severity": "P3",
+            "repro": "Ruling card after the last capsule of a bench reads 'Stars for this capsule: 3 This bench is filed: +1 point.' with no separator between the two sentences.",
+            "consequence": "Looks like a missing full stop or line break.",
+            "evidence": "qa/blind/play-Y7x1s4/8.png"
+          },
+          {
+            "severity": "P3",
+            "repro": "Ruling card primary button reads 'On to leaflet S008' (and 'S010'), an internal slip id, while the leaflet itself is titled with its topic.",
+            "consequence": "Code-like label where a topic name would read better.",
+            "evidence": "qa/blind/play-Y7x1s4/9.png"
+          },
+          {
+            "severity": "P3",
+            "repro": "Leaflet key-point lists are taller than the card; the last point is cut off at the bottom with a fade and no 'more below' hint (rulings do have one). At 390x844 point 5 is already cut off.",
+            "consequence": "A player may not know a sixth point exists or that the list scrolls.",
+            "evidence": "qa/blind/play-Y7x1s4/10.png"
+          },
+          {
+            "severity": "P3",
+            "repro": "Attention bench capsule 1 at 1280x800: a stray small '1' glyph shows under the test-lane frame at the bottom edge (about x=813, y=712).",
+            "consequence": "Looks like a leftover label; cosmetic only.",
+            "evidence": "qa/blind/play-Y7x1s4/11.png"
+          },
+          {
+            "severity": "P3",
+            "repro": "Lab card (Tube Room, step 9): large empty space around a small card with 'Open lab', 'I ran it', 'Next'; 'BOOK RATING ★☆☆' has no explanation, and the speech bubble says it gives no points although the header reads 10 points.",
+            "consequence": "Minor: unclear what the star rating means; the lab is optional and skipping it with Next is easy.",
+            "evidence": "qa/blind/play-Y7x1s4/12.png"
+          }
+        ],
+        "player": "blind-agent-round-3",
+        "firstPlay": {
+          "goal": "At the title I understood I was about to work a clerk's hatch: read leaflets, then check capsules that come down a tube. I was unsure what 'check' would mean. I tried the big purple 'Open the hatch' button first.",
+          "firstAction": "Tapped 'Open the hatch'; a room card (Entry, 2 steps) appeared, then Continue opened a leaflet with tappable key points.",
+          "result": "Did not reach the chapter end (step cap). At 1280x800 I played the Entry and Tube Room rooms in full (Messages bench and Run Loop bench, 3 capsules each, 3 stars each, one Lab card skipped) and, in the Warm Shelf room, the Attention bench (3 stars each) and capsule 1 of the Reasoning bench (step 5 of 17 in that room). Warm Shelf is the 3rd of 8 rooms on the hall map, so roughly a third of the chapter was played. The loop of read a leaflet, fix or read a slip, pull Send, read a short ruling felt clear and kept a steady pace.",
+          "startShot": "qa/blind/play-Y7x1s4/1.png",
+          "resultShot": "qa/blind/play-Y7x1s4/2.png"
+        }
+      }
+    },
+    "art": {
+      "status": "FAIL",
+      "summary": "live: Live art checks failed: A2, A9; staging evidence missing: A15, A16, A17; declare art.staging.cases with painted contacts and roots from __GA_ART_STAGE__, or declare art.staging.grounding \"not-applicable\" with a reason; A15 · informed-1 · desktop · missing or invalid painted subject geometry | warning: Portfolio art record is optional for this run (reference board, polish rounds and independent review)",
+      "details": {
+        "record": {
+          "status": "PASS",
+          "summary": "Declared look checked; warning: Portfolio art record is optional for this run (reference board, polish rounds and independent review)",
+          "details": {
+            "problems": [],
+            "warnings": [
+              "Portfolio art record is optional for this run (reference board, polish rounds and independent review)"
+            ]
+          }
+        },
+        "live": {
+          "status": "FAIL",
+          "summary": "Live art checks failed: A2, A9; staging evidence missing: A15, A16, A17; declare art.staging.cases with painted contacts and roots from __GA_ART_STAGE__, or declare art.staging.grounding \"not-applicable\" with a reason; A15 · informed-1 · desktop · missing or invalid painted subject geometry",
+          "details": {
+            "checks": {
+              "A1": {
+                "status": "NOT_RUN",
+                "problems": [],
+                "unavailable": [
+                  "s1001-t000-desktop",
+                  "s1001-t010-desktop",
+                  "s1001-t030-desktop",
+                  "s1001-t040-desktop",
+                  "s1002-t000-desktop",
+                  "s1002-t010-desktop",
+                  "s1002-t024-desktop",
+                  "s1001-t000-phone",
+                  "s1001-t010-phone",
+                  "s1001-t030-phone",
+                  "s1001-t040-phone",
+                  "s1002-t000-phone",
+                  "s1002-t010-phone",
+                  "s1002-t024-phone"
+                ]
+              },
+              "A2": {
+                "status": "FAIL",
+                "problems": [
+                  {
+                    "id": "s1001-t000-desktop",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1001-t010-desktop",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1001-t030-desktop",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1001-t040-desktop",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1002-t000-desktop",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1002-t010-desktop",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1001-t000-phone",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1001-t010-phone",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1001-t030-phone",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1001-t040-phone",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1002-t000-phone",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1002-t010-phone",
+                    "outsideShare": 1
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "outsideShare": 1
+                  }
+                ],
+                "unavailable": []
+              },
+              "A8": {
+                "status": "NOT_RUN",
+                "problems": [],
+                "unavailable": [
+                  {
+                    "id": "s1001-t000-desktop",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1001-t010-desktop",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1001-t030-desktop",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1001-t040-desktop",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1002-t000-desktop",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1002-t010-desktop",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1001-t000-phone",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1001-t010-phone",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1001-t030-phone",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1001-t040-phone",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1002-t000-phone",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1002-t010-phone",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "reason": "stage could not be captured",
+                    "attempts": [
+                      {
+                        "intervalMs": null,
+                        "reason": "stage could not be captured"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "A9": {
+                "status": "FAIL",
+                "problems": [
+                  {
+                    "id": "s1001-t000-desktop",
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.23091324515964673
+                  },
+                  {
+                    "id": "s1001-t000-desktop",
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.2101979190864227
+                  },
+                  {
+                    "id": "s1001-t000-desktop",
+                    "name": "div.capsule.bl",
+                    "area": 241120,
+                    "contentShare": 0.325348698262276
+                  },
+                  {
+                    "id": "s1001-t010-desktop",
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.23091324515964673
+                  },
+                  {
+                    "id": "s1001-t010-desktop",
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.23789771919916242
+                  },
+                  {
+                    "id": "s1001-t010-desktop",
+                    "name": "div.capsule.bl",
+                    "area": 241120,
+                    "contentShare": 0.16043813764930326
+                  },
+                  {
+                    "id": "s1001-t010-desktop",
+                    "name": "section.bl-ticket",
+                    "area": 27401.791015625,
+                    "contentShare": 0.39662211290505717
+                  },
+                  {
+                    "id": "s1001-t010-desktop",
+                    "name": "div.bl-dial",
+                    "area": 44877.177734375,
+                    "contentShare": 0.220221207057544
+                  },
+                  {
+                    "id": "s1001-t010-desktop",
+                    "name": "div.bl-dial.wide",
+                    "area": 44879.0869140625,
+                    "contentShare": 0.3208015634892235
+                  },
+                  {
+                    "id": "s1001-t030-desktop",
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.23091324515964673
+                  },
+                  {
+                    "id": "s1001-t030-desktop",
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.2390615436744787
+                  },
+                  {
+                    "id": "s1001-t030-desktop",
+                    "name": "div.capsule.bl",
+                    "area": 263091.375,
+                    "contentShare": 0.2540146015096466
+                  },
+                  {
+                    "id": "s1001-t040-desktop",
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.22532852836277173
+                  },
+                  {
+                    "id": "s1001-t040-desktop",
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.21953052220376454
+                  },
+                  {
+                    "id": "s1001-t040-desktop",
+                    "name": "div.ticket",
+                    "area": 36450,
+                    "contentShare": 0.46651663237311386
+                  },
+                  {
+                    "id": "s1001-t040-desktop",
+                    "name": "div.capsule.bl",
+                    "area": 241120,
+                    "contentShare": 0.35111697171014433
+                  },
+                  {
+                    "id": "s1001-t040-desktop",
+                    "name": "article.sheet.ruling",
+                    "area": 528480,
+                    "contentShare": 0.3481438466140511
+                  },
+                  {
+                    "id": "s1001-t040-desktop",
+                    "name": "li",
+                    "area": 29131.25,
+                    "contentShare": 0.17190785239219053
+                  },
+                  {
+                    "id": "s1001-t040-desktop",
+                    "name": "article.rule",
+                    "area": 220400.125,
+                    "contentShare": 0.4939173638420974
+                  },
+                  {
+                    "id": "s1002-t000-desktop",
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.25345963187839676
+                  },
+                  {
+                    "id": "s1002-t000-desktop",
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.2052972254594897
+                  },
+                  {
+                    "id": "s1002-t000-desktop",
+                    "name": "div.capsule.pc",
+                    "area": 346986.75,
+                    "contentShare": 0.2301099980368937
+                  },
+                  {
+                    "id": "s1002-t000-desktop",
+                    "name": "section.pc-lane.old",
+                    "area": 57444.75,
+                    "contentShare": 0.16094471141292285
+                  },
+                  {
+                    "id": "s1002-t000-desktop",
+                    "name": "section.pc-lane.copy",
+                    "area": 84900.75,
+                    "contentShare": 0.2957284751422985
+                  },
+                  {
+                    "id": "s1002-t010-desktop",
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.25345963187839676
+                  },
+                  {
+                    "id": "s1002-t010-desktop",
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.20775068051547135
+                  },
+                  {
+                    "id": "s1002-t010-desktop",
+                    "name": "div.capsule.pc",
+                    "area": 346986.75,
+                    "contentShare": 0.22293628365762524
+                  },
+                  {
+                    "id": "s1002-t010-desktop",
+                    "name": "section.pc-lane.old",
+                    "area": 57444.75,
+                    "contentShare": 0.16094471141292285
+                  },
+                  {
+                    "id": "s1002-t010-desktop",
+                    "name": "section.pc-lane.new",
+                    "area": 57444.75,
+                    "contentShare": 0.4675200647959561
+                  },
+                  {
+                    "id": "s1002-t010-desktop",
+                    "name": "section.pc-lane.copy",
+                    "area": 84900.75,
+                    "contentShare": 0.2828142000549171
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.24787491508152174
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.22775326488277856
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "div.capsule.pc",
+                    "area": 346986.75,
+                    "contentShare": 0.22090188557272
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "section.pc-lane.old",
+                    "area": 57444.75,
+                    "contentShare": 0.16094471141292285
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "section.pc-lane.new",
+                    "area": 57444.75,
+                    "contentShare": 0.47111269823395524
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "section.pc-lane.copy",
+                    "area": 84900.75,
+                    "contentShare": 0.2647152405713436
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "article.sheet.ruling",
+                    "area": 528480,
+                    "contentShare": 0.3127966562900134
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "li",
+                    "area": 29131.25,
+                    "contentShare": 0.273128084102124
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "li",
+                    "area": 29131.25,
+                    "contentShare": 0.22942018880068654
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "li",
+                    "area": 29131.25,
+                    "contentShare": 0.2692051062003862
+                  },
+                  {
+                    "id": "s1002-t024-desktop",
+                    "name": "article.rule",
+                    "area": 152025.625,
+                    "contentShare": 0.47267603008693027
+                  },
+                  {
+                    "id": "s1001-t000-phone",
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.49460266861761426
+                  },
+                  {
+                    "id": "s1001-t000-phone",
+                    "name": "section.hatch.work.note",
+                    "area": 75422.34375,
+                    "contentShare": 0.44448990090041157
+                  },
+                  {
+                    "id": "s1001-t000-phone",
+                    "name": "div.ticket",
+                    "area": 11558.321533203125,
+                    "contentShare": 0.4826741547330713
+                  },
+                  {
+                    "id": "s1001-t000-phone",
+                    "name": "div.capsule.bl",
+                    "area": 129263.75,
+                    "contentShare": 0.3587254982545377
+                  },
+                  {
+                    "id": "s1001-t000-phone",
+                    "name": "section.bl-ticket",
+                    "area": 17914.599609375,
+                    "contentShare": 0.3384259630244405
+                  },
+                  {
+                    "id": "s1001-t010-phone",
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.49460266861761426
+                  },
+                  {
+                    "id": "s1001-t010-phone",
+                    "name": "section.hatch.work.note",
+                    "area": 83837.8125,
+                    "contentShare": 0.47064525060150425
+                  },
+                  {
+                    "id": "s1001-t010-phone",
+                    "name": "div.capsule.bl",
+                    "area": 139478.625,
+                    "contentShare": 0.27735555806490064
+                  },
+                  {
+                    "id": "s1001-t010-phone",
+                    "name": "section.bl-ticket",
+                    "area": 31351.125,
+                    "contentShare": 0.3466696769254692
+                  },
+                  {
+                    "id": "s1001-t010-phone",
+                    "name": "div.bl-dial",
+                    "area": 26262.375,
+                    "contentShare": 0.37631426137201984
+                  },
+                  {
+                    "id": "s1001-t010-phone",
+                    "name": "div.bl-dial.wide",
+                    "area": 43254.375,
+                    "contentShare": 0.33285144566301095
+                  },
+                  {
+                    "id": "s1001-t010-phone",
+                    "name": "output.bl-read",
+                    "area": 14696,
+                    "contentShare": 0.06392045454545454
+                  },
+                  {
+                    "id": "s1001-t030-phone",
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.49460266861761426
+                  },
+                  {
+                    "id": "s1001-t030-phone",
+                    "name": "section.hatch.work.note",
+                    "area": 83837.8125,
+                    "contentShare": 0.4788817646233382
+                  },
+                  {
+                    "id": "s1001-t030-phone",
+                    "name": "div.capsule.bl",
+                    "area": 115817.28125,
+                    "contentShare": 0.33107638837360465
+                  },
+                  {
+                    "id": "s1001-t030-phone",
+                    "name": "section.bl-ticket",
+                    "area": 14050.927734375,
+                    "contentShare": 0.34349266583959714
+                  },
+                  {
+                    "id": "s1001-t040-phone",
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.493803128483835
+                  },
+                  {
+                    "id": "s1001-t040-phone",
+                    "name": "section.hatch.work.note",
+                    "area": 78688.59375,
+                    "contentShare": 0.47494916966049944
+                  },
+                  {
+                    "id": "s1001-t040-phone",
+                    "name": "div.ticket",
+                    "area": 16849.68994140625,
+                    "contentShare": 0.4327991505778415
+                  },
+                  {
+                    "id": "s1001-t040-phone",
+                    "name": "div.capsule.bl",
+                    "area": 129263.75,
+                    "contentShare": 0.36498740462813434
+                  },
+                  {
+                    "id": "s1001-t040-phone",
+                    "name": "section.bl-ticket",
+                    "area": 18123.779296875,
+                    "contentShare": 0.3382132956152758
+                  },
+                  {
+                    "id": "s1001-t040-phone",
+                    "name": "article.sheet.ruling",
+                    "area": 263323.125,
+                    "contentShare": 0.39229269191161287
+                  },
+                  {
+                    "id": "s1001-t040-phone",
+                    "name": "li",
+                    "area": 15177.8125,
+                    "contentShare": 0.29807284481871155
+                  },
+                  {
+                    "id": "s1002-t000-phone",
+                    "name": "section.hatch.work.note",
+                    "area": 76817.8125,
+                    "contentShare": 0.4432865561573126
+                  },
+                  {
+                    "id": "s1002-t000-phone",
+                    "name": "div.ticket",
+                    "area": 15736.290283203125,
+                    "contentShare": 0.3897662966019606
+                  },
+                  {
+                    "id": "s1002-t000-phone",
+                    "name": "div.capsule.pc",
+                    "area": 170929.6875,
+                    "contentShare": 0.3877233762062689
+                  },
+                  {
+                    "id": "s1002-t000-phone",
+                    "name": "section.pc-lane.old",
+                    "area": 38514.09375,
+                    "contentShare": 0.2375634507984496
+                  },
+                  {
+                    "id": "s1002-t000-phone",
+                    "name": "p.pc-read",
+                    "area": 17346,
+                    "contentShare": 0.45809732791421653
+                  },
+                  {
+                    "id": "s1002-t000-phone",
+                    "name": "section.pc-lane.copy",
+                    "area": 44935.82658643326,
+                    "contentShare": 0.48908763957598345
+                  },
+                  {
+                    "id": "s1002-t000-phone",
+                    "name": "nav.rail",
+                    "area": 24180,
+                    "contentShare": 0.4476426799007444
+                  },
+                  {
+                    "id": "s1002-t010-phone",
+                    "name": "section.hatch.work.note",
+                    "area": 76817.8125,
+                    "contentShare": 0.44078284367245835
+                  },
+                  {
+                    "id": "s1002-t010-phone",
+                    "name": "div.ticket",
+                    "area": 15736.290283203125,
+                    "contentShare": 0.3928410526617097
+                  },
+                  {
+                    "id": "s1002-t010-phone",
+                    "name": "div.capsule.pc",
+                    "area": 170929.6875,
+                    "contentShare": 0.39140602223920956
+                  },
+                  {
+                    "id": "s1002-t010-phone",
+                    "name": "section.pc-lane.old",
+                    "area": 38514.09375,
+                    "contentShare": 0.2375634507984496
+                  },
+                  {
+                    "id": "s1002-t010-phone",
+                    "name": "p.pc-read",
+                    "area": 17346,
+                    "contentShare": 0.45809732791421653
+                  },
+                  {
+                    "id": "s1002-t010-phone",
+                    "name": "nav.rail",
+                    "area": 24180,
+                    "contentShare": 0.4476426799007444
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "section.hatch.work.note",
+                    "area": 78688.59375,
+                    "contentShare": 0.47560040052491426
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "div.ticket",
+                    "area": 16849.68994140625,
+                    "contentShare": 0.4690341256917022
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "div.capsule.pc",
+                    "area": 169135.65625,
+                    "contentShare": 0.3906329947268757
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "section.pc-lane.old",
+                    "area": 38514.09375,
+                    "contentShare": 0.2375634507984496
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "p.pc-read",
+                    "area": 17346,
+                    "contentShare": 0.4940728410008071
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "section.pc-lane.copy",
+                    "area": 36334.41413163717,
+                    "contentShare": 0.4834998420108891
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "nav.rail",
+                    "area": 24180,
+                    "contentShare": 0.4476426799007444
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "article.sheet.ruling",
+                    "area": 263323.125,
+                    "contentShare": 0.34759638841567037
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "li",
+                    "area": 23555.625,
+                    "contentShare": 0.3023985778343814
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "li",
+                    "area": 15177.8125,
+                    "contentShare": 0.3977928308180115
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "li",
+                    "area": 23555.625,
+                    "contentShare": 0.29802064262782246
+                  },
+                  {
+                    "id": "s1002-t024-phone",
+                    "name": "article.rule",
+                    "area": 49762.1875,
+                    "contentShare": 0.493619339483418
+                  }
+                ],
+                "unavailable": []
+              },
+              "A18": {
+                "status": "PASS",
+                "problems": [],
+                "unavailable": []
+              }
+            },
+            "A7": {
+              "phasePairs": [
+                [
+                  "day",
+                  "night"
+                ],
+                [
+                  "calm",
+                  "event"
+                ]
+              ],
+              "pairs": [],
+              "unpaired": []
+            },
+            "frames": [
+              {
+                "id": "s1001-t000-desktop",
+                "seed": 1001,
+                "step": 0,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "main.screen.bench",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.23091324515964673
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.2101979190864227
+                  },
+                  {
+                    "name": "div.window",
+                    "area": 92352,
+                    "contentShare": 0.6098421813127888
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 26190,
+                    "contentShare": 0.5417513841160748
+                  },
+                  {
+                    "name": "div.capsule.bl",
+                    "area": 241120,
+                    "contentShare": 0.325348698262276
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 79360,
+                    "contentShare": 0.7600806451612904
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "bench",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t010-desktop",
+                "seed": 1001,
+                "step": 10,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "main.screen.bench",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.23091324515964673
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.23789771919916242
+                  },
+                  {
+                    "name": "div.window",
+                    "area": 92352,
+                    "contentShare": 0.6198852337406118
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 45090,
+                    "contentShare": 0.5944337886726547
+                  },
+                  {
+                    "name": "div.capsule.bl",
+                    "area": 241120,
+                    "contentShare": 0.16043813764930326
+                  },
+                  {
+                    "name": "section.bl-ticket",
+                    "area": 27401.791015625,
+                    "contentShare": 0.39662211290505717
+                  },
+                  {
+                    "name": "div.bl-dial",
+                    "area": 44877.177734375,
+                    "contentShare": 0.220221207057544
+                  },
+                  {
+                    "name": "div.bl-dial.wide",
+                    "area": 44879.0869140625,
+                    "contentShare": 0.3208015634892235
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 79360,
+                    "contentShare": 0.7600806451612904
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "bench",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t030-desktop",
+                "seed": 1001,
+                "step": 30,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "main.screen.bench",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.23091324515964673
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.2390615436744787
+                  },
+                  {
+                    "name": "div.window",
+                    "area": 92352,
+                    "contentShare": 0.6244777202910672
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 45090,
+                    "contentShare": 0.5880433577289865
+                  },
+                  {
+                    "name": "div.capsule.bl",
+                    "area": 263091.375,
+                    "contentShare": 0.2540146015096466
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 79360,
+                    "contentShare": 0.7600806451612904
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "bench",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t040-desktop",
+                "seed": 1001,
+                "step": 40,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "main.screen.bench.livebar",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.22532852836277173
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.21953052220376454
+                  },
+                  {
+                    "name": "div.window.mood-win",
+                    "area": 92352,
+                    "contentShare": 0.6304846904264751
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 36450,
+                    "contentShare": 0.46651663237311386
+                  },
+                  {
+                    "name": "div.capsule.bl",
+                    "area": 241120,
+                    "contentShare": 0.35111697171014433
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 79360,
+                    "contentShare": 0.7600806451612904
+                  },
+                  {
+                    "name": "article.sheet.ruling",
+                    "area": 528480,
+                    "contentShare": 0.3481438466140511
+                  },
+                  {
+                    "name": "li",
+                    "area": 29131.25,
+                    "contentShare": 0.17190785239219053
+                  },
+                  {
+                    "name": "article.rule",
+                    "area": 220400.125,
+                    "contentShare": 0.4939173638420974
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "ruling",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t000-desktop",
+                "seed": 1002,
+                "step": 0,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "main.screen.bench",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.25345963187839676
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.2052972254594897
+                  },
+                  {
+                    "name": "div.window",
+                    "area": 92352,
+                    "contentShare": 0.572502024993042
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 26190,
+                    "contentShare": 0.5921922728140512
+                  },
+                  {
+                    "name": "div.capsule.pc",
+                    "area": 346986.75,
+                    "contentShare": 0.2301099980368937
+                  },
+                  {
+                    "name": "section.pc-lane.old",
+                    "area": 57444.75,
+                    "contentShare": 0.16094471141292285
+                  },
+                  {
+                    "name": "section.pc-lane.new",
+                    "area": 57444.75,
+                    "contentShare": 0.5415330676772573
+                  },
+                  {
+                    "name": "section.pc-lane.copy",
+                    "area": 84900.75,
+                    "contentShare": 0.2957284751422985
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 79360,
+                    "contentShare": 0.7600806451612904
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "bench",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t010-desktop",
+                "seed": 1002,
+                "step": 10,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "main.screen.bench",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.25345963187839676
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.20775068051547135
+                  },
+                  {
+                    "name": "div.window",
+                    "area": 92352,
+                    "contentShare": 0.5992400072821448
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 26190,
+                    "contentShare": 0.5952522432226041
+                  },
+                  {
+                    "name": "div.capsule.pc",
+                    "area": 346986.75,
+                    "contentShare": 0.22293628365762524
+                  },
+                  {
+                    "name": "section.pc-lane.old",
+                    "area": 57444.75,
+                    "contentShare": 0.16094471141292285
+                  },
+                  {
+                    "name": "section.pc-lane.new",
+                    "area": 57444.75,
+                    "contentShare": 0.4675200647959561
+                  },
+                  {
+                    "name": "section.pc-lane.copy",
+                    "area": 84900.75,
+                    "contentShare": 0.2828142000549171
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 79360,
+                    "contentShare": 0.7600806451612904
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "bench",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t024-desktop",
+                "seed": 1002,
+                "step": 24,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "main.screen.bench.livebar",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 58880,
+                    "contentShare": 0.24787491508152174
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 435200,
+                    "contentShare": 0.22775326488277856
+                  },
+                  {
+                    "name": "div.window.mood-win",
+                    "area": 92352,
+                    "contentShare": 0.6590033620730762
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 36450,
+                    "contentShare": 0.5026015946502057
+                  },
+                  {
+                    "name": "div.capsule.pc",
+                    "area": 346986.75,
+                    "contentShare": 0.22090188557272
+                  },
+                  {
+                    "name": "section.pc-lane.old",
+                    "area": 57444.75,
+                    "contentShare": 0.16094471141292285
+                  },
+                  {
+                    "name": "section.pc-lane.new",
+                    "area": 57444.75,
+                    "contentShare": 0.47111269823395524
+                  },
+                  {
+                    "name": "section.pc-lane.copy",
+                    "area": 84900.75,
+                    "contentShare": 0.2647152405713436
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 79360,
+                    "contentShare": 0.7600806451612904
+                  },
+                  {
+                    "name": "article.sheet.ruling",
+                    "area": 528480,
+                    "contentShare": 0.3127966562900134
+                  },
+                  {
+                    "name": "li",
+                    "area": 29131.25,
+                    "contentShare": 0.273128084102124
+                  },
+                  {
+                    "name": "li",
+                    "area": 29131.25,
+                    "contentShare": 0.22942018880068654
+                  },
+                  {
+                    "name": "li",
+                    "area": 29131.25,
+                    "contentShare": 0.2692051062003862
+                  },
+                  {
+                    "name": "article.rule",
+                    "area": 152025.625,
+                    "contentShare": 0.47267603008693027
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "ruling",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t000-phone",
+                "seed": 1001,
+                "step": 0,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "main.screen.bench",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.49460266861761426
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 75422.34375,
+                    "contentShare": 0.44448990090041157
+                  },
+                  {
+                    "name": "div.window",
+                    "area": 22947.597900390625,
+                    "contentShare": 0.7044979541264842
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 11558.321533203125,
+                    "contentShare": 0.4826741547330713
+                  },
+                  {
+                    "name": "div.capsule.bl",
+                    "area": 129263.75,
+                    "contentShare": 0.3587254982545377
+                  },
+                  {
+                    "name": "section.bl-ticket",
+                    "area": 17914.599609375,
+                    "contentShare": 0.3384259630244405
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 24180,
+                    "contentShare": 0.6441687344913152
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "bench",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t010-phone",
+                "seed": 1001,
+                "step": 10,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "main.screen.bench",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.49460266861761426
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 83837.8125,
+                    "contentShare": 0.47064525060150425
+                  },
+                  {
+                    "name": "div.window",
+                    "area": 22947.597900390625,
+                    "contentShare": 0.7339045089586314
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 19914.259033203125,
+                    "contentShare": 0.589655579728059
+                  },
+                  {
+                    "name": "div.capsule.bl",
+                    "area": 139478.625,
+                    "contentShare": 0.27735555806490064
+                  },
+                  {
+                    "name": "section.bl-ticket",
+                    "area": 31351.125,
+                    "contentShare": 0.3466696769254692
+                  },
+                  {
+                    "name": "div.bl-dial",
+                    "area": 26262.375,
+                    "contentShare": 0.37631426137201984
+                  },
+                  {
+                    "name": "div.bl-dial.wide",
+                    "area": 43254.375,
+                    "contentShare": 0.33285144566301095
+                  },
+                  {
+                    "name": "output.bl-read",
+                    "area": 14696,
+                    "contentShare": 0.06392045454545454
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 24180,
+                    "contentShare": 0.6441687344913152
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "bench",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t030-phone",
+                "seed": 1001,
+                "step": 30,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "main.screen.bench",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.49460266861761426
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 83837.8125,
+                    "contentShare": 0.4788817646233382
+                  },
+                  {
+                    "name": "div.window",
+                    "area": 22947.597900390625,
+                    "contentShare": 0.7595072989196509
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 19914.259033203125,
+                    "contentShare": 0.5835015113927439
+                  },
+                  {
+                    "name": "div.capsule.bl",
+                    "area": 115817.28125,
+                    "contentShare": 0.33107638837360465
+                  },
+                  {
+                    "name": "section.bl-ticket",
+                    "area": 14050.927734375,
+                    "contentShare": 0.34349266583959714
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 24180,
+                    "contentShare": 0.6441687344913152
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "bench",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t040-phone",
+                "seed": 1001,
+                "step": 40,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "main.screen.bench.livebar",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.493803128483835
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 78688.59375,
+                    "contentShare": 0.47494916966049944
+                  },
+                  {
+                    "name": "div.window.mood-win",
+                    "area": 22947.597900390625,
+                    "contentShare": 0.8150616504769702
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 16849.68994140625,
+                    "contentShare": 0.4327991505778415
+                  },
+                  {
+                    "name": "div.capsule.bl",
+                    "area": 129263.75,
+                    "contentShare": 0.36498740462813434
+                  },
+                  {
+                    "name": "section.bl-ticket",
+                    "area": 18123.779296875,
+                    "contentShare": 0.3382132956152758
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 24180,
+                    "contentShare": 0.6441687344913152
+                  },
+                  {
+                    "name": "article.sheet.ruling",
+                    "area": 263323.125,
+                    "contentShare": 0.39229269191161287
+                  },
+                  {
+                    "name": "figure.clerkrule.mood-win",
+                    "area": 8736,
+                    "contentShare": 0.8422988500350561
+                  },
+                  {
+                    "name": "li",
+                    "area": 15177.8125,
+                    "contentShare": 0.29807284481871155
+                  },
+                  {
+                    "name": "article.rule",
+                    "area": 102313.4375,
+                    "contentShare": 0.5040441749159293
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "ruling",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t000-phone",
+                "seed": 1002,
+                "step": 0,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "main.screen.bench",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.5396591067447045
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 76817.8125,
+                    "contentShare": 0.4432865561573126
+                  },
+                  {
+                    "name": "div.window",
+                    "area": 22947.597900390625,
+                    "contentShare": 0.703467549797483
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 15736.290283203125,
+                    "contentShare": 0.3897662966019606
+                  },
+                  {
+                    "name": "div.capsule.pc",
+                    "area": 170929.6875,
+                    "contentShare": 0.3877233762062689
+                  },
+                  {
+                    "name": "section.pc-lane.old",
+                    "area": 38514.09375,
+                    "contentShare": 0.2375634507984496
+                  },
+                  {
+                    "name": "section.pc-lane.new",
+                    "area": 38514.09375,
+                    "contentShare": 0.5366584870818394
+                  },
+                  {
+                    "name": "p.pc-read",
+                    "area": 17346,
+                    "contentShare": 0.45809732791421653
+                  },
+                  {
+                    "name": "section.pc-lane.copy",
+                    "area": 44935.82658643326,
+                    "contentShare": 0.48908763957598345
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 24180,
+                    "contentShare": 0.4476426799007444
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "bench",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t010-phone",
+                "seed": 1002,
+                "step": 10,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "main.screen.bench",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.5396591067447045
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 76817.8125,
+                    "contentShare": 0.44078284367245835
+                  },
+                  {
+                    "name": "div.window",
+                    "area": 22947.597900390625,
+                    "contentShare": 0.7322956229034288
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 15736.290283203125,
+                    "contentShare": 0.3928410526617097
+                  },
+                  {
+                    "name": "div.capsule.pc",
+                    "area": 170929.6875,
+                    "contentShare": 0.39140602223920956
+                  },
+                  {
+                    "name": "section.pc-lane.old",
+                    "area": 38514.09375,
+                    "contentShare": 0.2375634507984496
+                  },
+                  {
+                    "name": "section.pc-lane.new",
+                    "area": 38514.09375,
+                    "contentShare": 0.5551337905624646
+                  },
+                  {
+                    "name": "p.pc-read",
+                    "area": 17346,
+                    "contentShare": 0.45809732791421653
+                  },
+                  {
+                    "name": "section.pc-lane.copy",
+                    "area": 38032.82658643326,
+                    "contentShare": 0.5049298629770432
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 24180,
+                    "contentShare": 0.4476426799007444
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "bench",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t024-phone",
+                "seed": 1002,
+                "step": 24,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "main.screen.bench.livebar",
+                "canvases": [],
+                "stageCanvases": [],
+                "outsideShare": 1,
+                "panels": [
+                  {
+                    "name": "header.bar",
+                    "area": 17940,
+                    "contentShare": 0.5388595666109253
+                  },
+                  {
+                    "name": "section.hatch.work.note",
+                    "area": 78688.59375,
+                    "contentShare": 0.47560040052491426
+                  },
+                  {
+                    "name": "div.window.mood-win",
+                    "area": 22947.597900390625,
+                    "contentShare": 0.8005180299976328
+                  },
+                  {
+                    "name": "div.ticket",
+                    "area": 16849.68994140625,
+                    "contentShare": 0.4690341256917022
+                  },
+                  {
+                    "name": "div.capsule.pc",
+                    "area": 169135.65625,
+                    "contentShare": 0.3906329947268757
+                  },
+                  {
+                    "name": "section.pc-lane.old",
+                    "area": 38514.09375,
+                    "contentShare": 0.2375634507984496
+                  },
+                  {
+                    "name": "section.pc-lane.new",
+                    "area": 38514.09375,
+                    "contentShare": 0.5604922946733785
+                  },
+                  {
+                    "name": "p.pc-read",
+                    "area": 17346,
+                    "contentShare": 0.4940728410008071
+                  },
+                  {
+                    "name": "section.pc-lane.copy",
+                    "area": 36334.41413163717,
+                    "contentShare": 0.4834998420108891
+                  },
+                  {
+                    "name": "nav.rail",
+                    "area": 24180,
+                    "contentShare": 0.4476426799007444
+                  },
+                  {
+                    "name": "article.sheet.ruling",
+                    "area": 263323.125,
+                    "contentShare": 0.34759638841567037
+                  },
+                  {
+                    "name": "figure.clerkrule.mood-win",
+                    "area": 8736,
+                    "contentShare": 0.8422988500350561
+                  },
+                  {
+                    "name": "li",
+                    "area": 23555.625,
+                    "contentShare": 0.3023985778343814
+                  },
+                  {
+                    "name": "li",
+                    "area": 15177.8125,
+                    "contentShare": 0.3977928308180115
+                  },
+                  {
+                    "name": "li",
+                    "area": 23555.625,
+                    "contentShare": 0.29802064262782246
+                  },
+                  {
+                    "name": "article.rule",
+                    "area": 49762.1875,
+                    "contentShare": 0.493619339483418
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "ruling",
+                "motion": null,
+                "motionReason": "stage could not be captured",
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": null,
+                    "reason": "stage could not be captured"
+                  }
+                ]
+              }
+            ],
+            "staging": {
+              "status": "NOT_RUN",
+              "summary": "staging evidence missing: A15, A16, A17; declare art.staging.cases with painted contacts and roots from __GA_ART_STAGE__, or declare art.staging.grounding \"not-applicable\" with a reason; A15 · informed-1 · desktop · missing or invalid painted subject geometry",
+              "details": {
+                "checks": {
+                  "A15": {
+                    "problems": [],
+                    "unavailable": [
+                      {
+                        "viewport": "desktop",
+                        "width": 1280,
+                        "height": 800,
+                        "locale": "en",
+                        "case": "informed-1",
+                        "seed": 1001,
+                        "action": "pick:piece",
+                        "prefix": [],
+                        "reason": "missing or invalid painted subject geometry"
+                      },
+                      {
+                        "viewport": "desktop",
+                        "width": 1280,
+                        "height": 800,
+                        "locale": "en",
+                        "case": "informed-21",
+                        "seed": 1001,
+                        "action": "put:after",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece"
+                        ],
+                        "reason": "missing or invalid painted subject geometry"
+                      },
+                      {
+                        "viewport": "desktop",
+                        "width": 1280,
+                        "height": 800,
+                        "locale": "en",
+                        "case": "informed-40",
+                        "seed": 1001,
+                        "action": "continue",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:after",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "pick:piece",
+                          "send",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:fixed_fee",
+                          "pick:piece",
+                          "cancel",
+                          "send",
+                          "idle"
+                        ],
+                        "reason": "missing or invalid painted subject geometry"
+                      },
+                      {
+                        "viewport": "phone",
+                        "width": 390,
+                        "height": 844,
+                        "locale": "en",
+                        "case": "informed-1",
+                        "seed": 1001,
+                        "action": "pick:piece",
+                        "prefix": [],
+                        "reason": "missing or invalid painted subject geometry"
+                      },
+                      {
+                        "viewport": "phone",
+                        "width": 390,
+                        "height": 844,
+                        "locale": "en",
+                        "case": "informed-21",
+                        "seed": 1001,
+                        "action": "put:after",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece"
+                        ],
+                        "reason": "missing or invalid painted subject geometry"
+                      },
+                      {
+                        "viewport": "phone",
+                        "width": 390,
+                        "height": 844,
+                        "locale": "en",
+                        "case": "informed-40",
+                        "seed": 1001,
+                        "action": "continue",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:after",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "pick:piece",
+                          "send",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:fixed_fee",
+                          "pick:piece",
+                          "cancel",
+                          "send",
+                          "idle"
+                        ],
+                        "reason": "missing or invalid painted subject geometry"
+                      },
+                      {
+                        "viewport": "narrow",
+                        "width": 320,
+                        "height": 568,
+                        "locale": "en",
+                        "case": "informed-1",
+                        "seed": 1001,
+                        "action": "pick:piece",
+                        "prefix": [],
+                        "reason": "missing or invalid painted subject geometry"
+                      },
+                      {
+                        "viewport": "narrow",
+                        "width": 320,
+                        "height": 568,
+                        "locale": "en",
+                        "case": "informed-21",
+                        "seed": 1001,
+                        "action": "put:after",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece"
+                        ],
+                        "reason": "missing or invalid painted subject geometry"
+                      },
+                      {
+                        "viewport": "narrow",
+                        "width": 320,
+                        "height": 568,
+                        "locale": "en",
+                        "case": "informed-40",
+                        "seed": 1001,
+                        "action": "continue",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:after",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "pick:piece",
+                          "send",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:fixed_fee",
+                          "pick:piece",
+                          "cancel",
+                          "send",
+                          "idle"
+                        ],
+                        "reason": "missing or invalid painted subject geometry"
+                      }
+                    ],
+                    "status": "NOT_RUN"
+                  },
+                  "A16": {
+                    "problems": [],
+                    "unavailable": [
+                      {
+                        "reason": "declare art.staging.cases with painted contacts and roots from __GA_ART_STAGE__, or declare art.staging.grounding \"not-applicable\" with a reason"
+                      }
+                    ],
+                    "status": "NOT_RUN"
+                  },
+                  "A17": {
+                    "problems": [],
+                    "unavailable": [
+                      {
+                        "viewport": "desktop",
+                        "width": 1280,
+                        "height": 800,
+                        "locale": "en",
+                        "case": "informed-1",
+                        "seed": 1001,
+                        "action": "pick:piece",
+                        "prefix": [],
+                        "reason": "painted actor or responsive frame sampling unavailable around deadline"
+                      },
+                      {
+                        "viewport": "desktop",
+                        "width": 1280,
+                        "height": 800,
+                        "locale": "en",
+                        "case": "informed-21",
+                        "seed": 1001,
+                        "action": "put:after",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece"
+                        ],
+                        "reason": "painted actor or responsive frame sampling unavailable around deadline"
+                      },
+                      {
+                        "viewport": "desktop",
+                        "width": 1280,
+                        "height": 800,
+                        "locale": "en",
+                        "case": "informed-40",
+                        "seed": 1001,
+                        "action": "continue",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:after",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "pick:piece",
+                          "send",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:fixed_fee",
+                          "pick:piece",
+                          "cancel",
+                          "send",
+                          "idle"
+                        ],
+                        "reason": "painted actor or responsive frame sampling unavailable around deadline"
+                      },
+                      {
+                        "viewport": "phone",
+                        "width": 390,
+                        "height": 844,
+                        "locale": "en",
+                        "case": "informed-1",
+                        "seed": 1001,
+                        "action": "pick:piece",
+                        "prefix": [],
+                        "reason": "painted actor or responsive frame sampling unavailable around deadline"
+                      },
+                      {
+                        "viewport": "phone",
+                        "width": 390,
+                        "height": 844,
+                        "locale": "en",
+                        "case": "informed-21",
+                        "seed": 1001,
+                        "action": "put:after",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece"
+                        ],
+                        "reason": "painted actor or responsive frame sampling unavailable around deadline"
+                      },
+                      {
+                        "viewport": "phone",
+                        "width": 390,
+                        "height": 844,
+                        "locale": "en",
+                        "case": "informed-40",
+                        "seed": 1001,
+                        "action": "continue",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:after",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "pick:piece",
+                          "send",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:fixed_fee",
+                          "pick:piece",
+                          "cancel",
+                          "send",
+                          "idle"
+                        ],
+                        "reason": "painted actor or responsive frame sampling unavailable around deadline"
+                      },
+                      {
+                        "viewport": "narrow",
+                        "width": 320,
+                        "height": 568,
+                        "locale": "en",
+                        "case": "informed-1",
+                        "seed": 1001,
+                        "action": "pick:piece",
+                        "prefix": [],
+                        "reason": "painted actor or responsive frame sampling unavailable around deadline"
+                      },
+                      {
+                        "viewport": "narrow",
+                        "width": 320,
+                        "height": 568,
+                        "locale": "en",
+                        "case": "informed-21",
+                        "seed": 1001,
+                        "action": "put:after",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece"
+                        ],
+                        "reason": "no clickable target for sampled action"
+                      },
+                      {
+                        "viewport": "narrow",
+                        "width": 320,
+                        "height": 568,
+                        "locale": "en",
+                        "case": "informed-40",
+                        "seed": 1001,
+                        "action": "continue",
+                        "prefix": [
+                          "pick:piece",
+                          "put:percentage_based_one_time",
+                          "probe",
+                          "pick:piece",
+                          "send",
+                          "continue",
+                          "dial:commissionUSD:-1",
+                          "dial:savingsUSD:-10",
+                          "dial:commissionUSD:-0.1",
+                          "dial:commissionUSD:-10",
+                          "dial:savingsUSD:-10",
+                          "send",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:after",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "idle",
+                          "pick:piece",
+                          "send",
+                          "idle",
+                          "idle",
+                          "continue",
+                          "send",
+                          "idle",
+                          "continue",
+                          "pick:piece",
+                          "put:fixed_fee",
+                          "pick:piece",
+                          "cancel",
+                          "send",
+                          "idle"
+                        ],
+                        "reason": "painted actor or responsive frame sampling unavailable around deadline"
+                      }
+                    ],
+                    "status": "NOT_RUN"
+                  }
+                },
+                "cases": [
+                  {
+                    "viewport": "desktop",
+                    "width": 1280,
+                    "height": 800,
+                    "locale": "en",
+                    "case": "informed-1",
+                    "seed": 1001,
+                    "action": "pick:piece",
+                    "prefix": [],
+                    "measured": 0,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": null,
+                    "maxResponseGap": 62.70000000298023,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "desktop",
+                    "width": 1280,
+                    "height": 800,
+                    "locale": "en",
+                    "case": "informed-21",
+                    "seed": 1001,
+                    "action": "put:after",
+                    "prefix": [
+                      "pick:piece",
+                      "put:percentage_based_one_time",
+                      "probe",
+                      "pick:piece",
+                      "send",
+                      "continue",
+                      "dial:commissionUSD:-1",
+                      "dial:savingsUSD:-10",
+                      "dial:commissionUSD:-0.1",
+                      "dial:commissionUSD:-10",
+                      "dial:savingsUSD:-10",
+                      "send",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "continue",
+                      "send",
+                      "idle",
+                      "continue",
+                      "pick:piece"
+                    ],
+                    "measured": 0,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": null,
+                    "maxResponseGap": 16.899999998509884,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "desktop",
+                    "width": 1280,
+                    "height": 800,
+                    "locale": "en",
+                    "case": "informed-40",
+                    "seed": 1001,
+                    "action": "continue",
+                    "prefix": [
+                      "pick:piece",
+                      "put:percentage_based_one_time",
+                      "probe",
+                      "pick:piece",
+                      "send",
+                      "continue",
+                      "dial:commissionUSD:-1",
+                      "dial:savingsUSD:-10",
+                      "dial:commissionUSD:-0.1",
+                      "dial:commissionUSD:-10",
+                      "dial:savingsUSD:-10",
+                      "send",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "continue",
+                      "send",
+                      "idle",
+                      "continue",
+                      "pick:piece",
+                      "put:after",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "pick:piece",
+                      "send",
+                      "idle",
+                      "idle",
+                      "continue",
+                      "send",
+                      "idle",
+                      "continue",
+                      "pick:piece",
+                      "put:fixed_fee",
+                      "pick:piece",
+                      "cancel",
+                      "send",
+                      "idle"
+                    ],
+                    "measured": 0,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": null,
+                    "maxResponseGap": 17,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "phone",
+                    "width": 390,
+                    "height": 844,
+                    "locale": "en",
+                    "case": "informed-1",
+                    "seed": 1001,
+                    "action": "pick:piece",
+                    "prefix": [],
+                    "measured": 0,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": null,
+                    "maxResponseGap": 31.600000001490116,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "phone",
+                    "width": 390,
+                    "height": 844,
+                    "locale": "en",
+                    "case": "informed-21",
+                    "seed": 1001,
+                    "action": "put:after",
+                    "prefix": [
+                      "pick:piece",
+                      "put:percentage_based_one_time",
+                      "probe",
+                      "pick:piece",
+                      "send",
+                      "continue",
+                      "dial:commissionUSD:-1",
+                      "dial:savingsUSD:-10",
+                      "dial:commissionUSD:-0.1",
+                      "dial:commissionUSD:-10",
+                      "dial:savingsUSD:-10",
+                      "send",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "continue",
+                      "send",
+                      "idle",
+                      "continue",
+                      "pick:piece"
+                    ],
+                    "measured": 0,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": null,
+                    "maxResponseGap": 17.299999997019768,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "phone",
+                    "width": 390,
+                    "height": 844,
+                    "locale": "en",
+                    "case": "informed-40",
+                    "seed": 1001,
+                    "action": "continue",
+                    "prefix": [
+                      "pick:piece",
+                      "put:percentage_based_one_time",
+                      "probe",
+                      "pick:piece",
+                      "send",
+                      "continue",
+                      "dial:commissionUSD:-1",
+                      "dial:savingsUSD:-10",
+                      "dial:commissionUSD:-0.1",
+                      "dial:commissionUSD:-10",
+                      "dial:savingsUSD:-10",
+                      "send",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "continue",
+                      "send",
+                      "idle",
+                      "continue",
+                      "pick:piece",
+                      "put:after",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "pick:piece",
+                      "send",
+                      "idle",
+                      "idle",
+                      "continue",
+                      "send",
+                      "idle",
+                      "continue",
+                      "pick:piece",
+                      "put:fixed_fee",
+                      "pick:piece",
+                      "cancel",
+                      "send",
+                      "idle"
+                    ],
+                    "measured": 0,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": null,
+                    "maxResponseGap": 17.600000001490116,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "narrow",
+                    "width": 320,
+                    "height": 568,
+                    "locale": "en",
+                    "case": "informed-1",
+                    "seed": 1001,
+                    "action": "pick:piece",
+                    "prefix": [],
+                    "measured": 0,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": null,
+                    "maxResponseGap": 39.099999994039536,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "narrow",
+                    "width": 320,
+                    "height": 568,
+                    "locale": "en",
+                    "case": "informed-21",
+                    "seed": 1001,
+                    "action": "put:after",
+                    "prefix": [
+                      "pick:piece",
+                      "put:percentage_based_one_time",
+                      "probe",
+                      "pick:piece",
+                      "send",
+                      "continue",
+                      "dial:commissionUSD:-1",
+                      "dial:savingsUSD:-10",
+                      "dial:commissionUSD:-0.1",
+                      "dial:commissionUSD:-10",
+                      "dial:savingsUSD:-10",
+                      "send",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "continue",
+                      "send",
+                      "idle",
+                      "continue",
+                      "pick:piece"
+                    ],
+                    "measured": 0,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": null,
+                    "maxResponseGap": 0,
+                    "inputError": "no clickable target for sampled action"
+                  },
+                  {
+                    "viewport": "narrow",
+                    "width": 320,
+                    "height": 568,
+                    "locale": "en",
+                    "case": "informed-40",
+                    "seed": 1001,
+                    "action": "continue",
+                    "prefix": [
+                      "pick:piece",
+                      "put:percentage_based_one_time",
+                      "probe",
+                      "pick:piece",
+                      "send",
+                      "continue",
+                      "dial:commissionUSD:-1",
+                      "dial:savingsUSD:-10",
+                      "dial:commissionUSD:-0.1",
+                      "dial:commissionUSD:-10",
+                      "dial:savingsUSD:-10",
+                      "send",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "continue",
+                      "send",
+                      "idle",
+                      "continue",
+                      "pick:piece",
+                      "put:after",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "idle",
+                      "pick:piece",
+                      "send",
+                      "idle",
+                      "idle",
+                      "continue",
+                      "send",
+                      "idle",
+                      "continue",
+                      "pick:piece",
+                      "put:fixed_fee",
+                      "pick:piece",
+                      "cancel",
+                      "send",
+                      "idle"
+                    ],
+                    "measured": 0,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": null,
+                    "maxResponseGap": 17.80000000447035,
+                    "changed": true
+                  }
+                ],
+                "limits": {
+                  "faceShare": 0.5,
+                  "actorShare": 0.3,
+                  "targetShare": 0.35,
+                  "contactShare": 0.05,
+                  "contactPixels": 2,
+                  "rootShare": 0.35,
+                  "rootHeightsPerSecond": 8,
+                  "responseMs": 300,
+                  "watchMs": 700,
+                  "maxFrameGapMs": 80
+                },
+                "declared": false
+              }
+            }
+          }
+        },
+        "shots": {
+          "status": "NOT_APPLICABLE",
+          "summary": "A13 is relative to a supplied image board",
+          "details": {}
+        },
+        "style": {
+          "status": "PASS",
+          "summary": "No style pack declared. STYLE003 and STYLE004 NOT_APPLICABLE",
+          "details": {
+            "checks": {
+              "STYLE003": "NOT_APPLICABLE",
+              "STYLE004": "NOT_APPLICABLE"
+            },
+            "problems": []
+          }
+        }
+      }
+    },
+    "ux": {
+      "status": "FAIL",
+      "summary": "suite crashed: page.evaluate: Target page, context or browser has been closed",
+      "details": {}
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:a43fc9a2db051572565f3277b5ca18f44c851811ae65ce9cc7b7e56d4607ec02",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:a43fc9a2db051572565f3277b5ca18f44c851811ae65ce9cc7b7e56d4607ec02"
+  },
+  "reportFile": "qa/subsets/spec-blind-art-ux/verification.json",
+  "savedFullReport": "qa/verification.json"
+}
