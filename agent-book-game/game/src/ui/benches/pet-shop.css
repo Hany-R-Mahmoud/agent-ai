@@ -1,5 +1,5 @@
 /* Pet-shop bench (S065): the wall of cages, the index box, the ledger, the runner, the answer slot and tally beads. Tokens only; classes start with ps-. Loaded after book.css. */
-.capsule.ps { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: 10px 12px; overflow: auto; overscroll-behavior: contain; align-items: start; }
+.capsule.ps { display: grid; grid-template-columns: min-content minmax(0, 1fr); gap: 16px; padding: 10px 12px; overflow: auto; overscroll-behavior: contain; align-items: start; }
 .ps-lead, .ps-work { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ps-cap { font: 800 var(--fs-base)/1.1 var(--font-head); color: var(--fg); margin: 0 0 4px; }
 .ps-question { margin: 0; padding: 6px 10px; background: var(--white); border: var(--bw) solid var(--fg); border-left: 8px solid var(--violet-deep); border-radius: var(--r-sm); font-size: var(--fs-sm); line-height: 1.35; }
@@ -40,7 +40,7 @@
 .ps-slot b { display: inline-flex; align-items: center; gap: 8px; font: 800 var(--fs-base)/1 var(--font-head); }
 .ps-slot:enabled { background: var(--amber-tint); cursor: pointer; border-style: solid; }
 .ps-dials { display: flex; flex-wrap: wrap; gap: 8px; }
-.ps-dial { flex: 1 1 220px; background: var(--amber-scrim); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 8px 5px; }
+.ps-dial { flex: 1 1 calc(4 * var(--tap) + 100px); background: var(--amber-scrim); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 8px 5px; }
 .ps-dlabel { display: inline-block; width: fit-content; padding: 0 8px; margin-bottom: 2px; background: var(--amber); border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
 .ps-dialrow { display: flex; align-items: center; gap: 8px; }
 .ps-step { width: var(--tap); height: var(--tap); flex: none; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-sm)/1 var(--font-head); color: var(--fg); }
@@ -58,6 +58,12 @@
 .ps-recount { width: 100%; background: var(--pink-tint); }
 .ps-recount[aria-pressed="true"] { background: var(--pink); }
 
+@media (min-width: 1100px) {
+  .ps-events { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; }
+  .ps-events .ps-cap { grid-column: 1 / -1; }
+  .ps-events ol { margin-bottom: 0; }
+}
+
 /* probe */
 .ps-probebar { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
 .ps-go { min-height: var(--tap); padding: 0 16px; background: var(--violet-deep); color: var(--on-accent); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 700 var(--fs-sm)/1 var(--font-body); }
@@ -74,22 +80,22 @@
 
 /* phone 390 x 844: one column, the capsule scrolls; the question, the sources and the answer first, then the wall as 10 shelves of 44 px */
 @media (max-width: 600px) {
-  .capsule.ps { display: flex; flex-direction: column; gap: 6px; padding: 6px; }
+  .capsule.ps { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 6px; }
   .ps-question { padding: 3px 6px; font-size: 11px; line-height: 1.15; }
   .ps-cap { display: none; }
   .ps-lead { display: contents; }
   .ps-question { order: 1; }
   .ps-work { order: 2; gap: 6px; }
-  .ps-wall { order: 3; max-height: 156px; overflow-y: auto; padding: 4px 6px; }
+  .ps-wall { order: 3; padding: 4px 6px; }
   .ps-grid { display: none; }
   .ps-shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .ps-shelf { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 6px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 700 11px/1 var(--font-body); }
+  .ps-shelf { min-height: var(--tap); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px 6px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 700 11px/1.15 var(--font-body); }
   .ps-shelf[aria-expanded="true"] { background: var(--amber); }
   .ps-dots { display: flex; gap: 2px; }
   .ps-dots i { width: 7px; height: 7px; border: 1px solid var(--fg); border-radius: 50%; background: var(--white); }
-  .ps-mag { display: grid; grid-template-columns: repeat(5, 56px); gap: 8px; justify-content: center; padding: 6px; background: var(--amber-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); }
+  .ps-mag { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 56px)); gap: 8px; justify-content: center; padding: 6px; background: var(--amber-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); }
   .ps-mag[hidden] { display: none; }
-  .ps-mag .ps-cage { width: 56px; height: 56px; gap: 4px; }
+  .ps-mag .ps-cage { width: 100%; height: 56px; gap: 4px; }
   .ps-mag .ps-cage i { width: 20px; height: 20px; }
   .ps-srcs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .ps-src { min-height: var(--tap); padding: 3px 5px; gap: 2px; }

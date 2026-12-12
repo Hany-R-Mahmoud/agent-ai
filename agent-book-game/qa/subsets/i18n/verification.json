@@ -2,18 +2,15 @@
   "version": 1,
   "game": "agent-book-game",
   "gameVersion": "0.1.0",
-  "at": "2026-12-12T22:12:53.547Z",
+  "at": "2026-12-12T22:24:59.629Z",
   "scope": "subset",
-  "status": "FAIL",
+  "status": "PASS",
   "suites": {
     "i18n": {
-      "status": "FAIL",
-      "summary": "1001/informed/desktop/en step 148: “White cats” clips, dial:black:-5 is obstructed, dial:black:-1 is obstructed, dial:black:1 is obstructed, dial:black:5 is obstructed; 1001/informed/phone/en step 148: “Shelf 7: cages 61 to 70” clips, “Shelf 8: cages 71 to 80” clips",
+      "status": "PASS",
+      "summary": "en replay the same runs across supported viewports",
       "details": {
-        "problems": [
-          "1001/informed/desktop/en step 148: “White cats” clips, dial:black:-5 is obstructed, dial:black:-1 is obstructed, dial:black:1 is obstructed, dial:black:5 is obstructed",
-          "1001/informed/phone/en step 148: “Shelf 7: cages 61 to 70” clips, “Shelf 8: cages 71 to 80” clips"
-        ],
+        "problems": [],
         "samples": {
           "1001/informed/desktop/en": {
             "viewport": {
@@ -77,15 +74,8 @@
                 "cjk": 0,
                 "overlaps": [],
                 "occlusions": [],
-                "clipped": [
-                  "White cats"
-                ],
-                "blocked": [
-                  "dial:black:-5",
-                  "dial:black:-1",
-                  "dial:black:1",
-                  "dial:black:5"
-                ],
+                "clipped": [],
+                "blocked": [],
                 "lang": "en",
                 "file": "qa/subsets/i18n/shots/i18n/1001-informed-desktop-en-148.jpg"
               },
@@ -167,10 +157,7 @@
                 "cjk": 0,
                 "overlaps": [],
                 "occlusions": [],
-                "clipped": [
-                  "Shelf 7: cages 61 to 70",
-                  "Shelf 8: cages 71 to 80"
-                ],
+                "clipped": [],
                 "blocked": [],
                 "lang": "en",
                 "file": "qa/subsets/i18n/shots/i18n/1001-informed-phone-en-148.jpg"
@@ -212,7 +199,7 @@
         },
         "profiles": {
           "desktop": {
-            "status": "FAIL",
+            "status": "PASS",
             "viewport": {
               "width": 1280,
               "height": 800,
@@ -220,7 +207,7 @@
             }
           },
           "phone": {
-            "status": "FAIL",
+            "status": "PASS",
             "viewport": {
               "width": 390,
               "height": 844,
@@ -232,11 +219,11 @@
     }
   },
   "profile": "default",
-  "buildDigest": "sha256:dcdba6253e2aa0312f65d9670ec41a411ff772d863cf4d7fc32b59925e9a0993",
+  "buildDigest": "sha256:f51a714dbc991c1ff12c817b19d0bb6ef2ebcd1b50a1437343bd8e58c92a98e4",
   "evidenceSet": {
     "id": "browser",
     "version": 2,
-    "buildDigest": "sha256:dcdba6253e2aa0312f65d9670ec41a411ff772d863cf4d7fc32b59925e9a0993"
+    "buildDigest": "sha256:f51a714dbc991c1ff12c817b19d0bb6ef2ebcd1b50a1437343bd8e58c92a98e4"
   },
   "reportFile": "qa/subsets/i18n/verification.json",
   "savedFullReport": "qa/verification.json"

@@ -306,7 +306,7 @@ The data build reported zero problems and the service worker precached 317 files
 ### Known problems
 
 - Chapter 3 room art still uses placeholders. At 390 pixels wide, the room-end screen is empty above the panel until the art arrives. Evidence is in the Stage D entry in `PROGRESS.md`.
-- `i18n` cleared the Chapter 2 billing flags. Step 148 still has clipped labels and obstructed black dial controls. See `agent-book-game/qa/subsets/i18n/verification.json`.
+- The Chapter 2 Pet Shop `i18n` run cleared the desktop “White cats” and phone shelf label clips. It still flagged all eight desktop dial buttons at step 148. After Recount moved beside the event list, direct browser checks reached all eight dials at 1280×800. The saved suite result predates that layout change. See [the i18n report](agent-book-game/qa/subsets/i18n/verification.json).
 - `copy` passes (2026-12-13): four Chapter 2 key points reworded in plain sentences (owner U36); book text unchanged. See `agent-book-game/qa/subsets/copy/verification.json`.
 - `spec` left all 37 requirements unassessed because the review belongs to an older playable build. A fresh ticket is ready for an independent reviewer. See `docs/worker-notes/ch3-f1-checks.md`.
 - `launch` passed with a package layout warning for evidence and other non-game files. The captured file list was truncated. Evidence is in `.logs/ch3-e1-verify.log`.
