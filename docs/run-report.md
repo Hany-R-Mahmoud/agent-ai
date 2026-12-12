@@ -18,11 +18,23 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 ## Stage B: after the owner's feedback (`docs/gate4-feedback.md`)
 | ID | Step | Status | Evidence | Acceptance |
 |---|---|---|---|---|
-| B1 | Record the owner's verdict | TODO | | owner's exact words stored; build ID recorded; nothing invented |
-| B2 | Fixes the owner asked for | TODO | | each feedback item mapped to a commit or a stated reason; check 75+/0 after merges |
+| B1 | Record the owner's verdict | DONE | `npx ga build-id agent-book-game` matched the Gate 4 digest. A text comparison confirmed the wording in `docs/gate4-feedback.md` matches `agent-book-game/requirements.json` verbatim. `npx ga spec-check agent-book-game --lint` returned “contract is well formed.” `kill -TERM 41030` stopped the review server and command session 40015 exited 143. | owner's exact words stored; build ID recorded; nothing invented |
+| B2 | Fixes the owner asked for | DOING | See the Stage B findings table below. First assignment: `docs/briefs/gate4-reading-r1.md`. | each feedback item mapped to a commit or a stated reason; check 75+/0 after merges |
 | B3 | Re-run stale reviews, then `ga verify` | TODO | | `qa/review.json`, `qa/art-review.json`, a blind result dated after the last code commit; `ga verify` log in `.logs/` |
 | B4 | P5 Finish | TODO | | sweep, speed pass, `DESIGN.md`, fresh-eyes result, `AGENTS.md` `## This build`; committed |
 | B5 | Finish check | TODO | | `owf.py status`: database none, 0 uncommitted, `Done with deferred blockers: N`; last commit `FINISHED` |
+
+## Stage B findings
+
+Use the Gate 4 report as the baseline. Record a commit and direct check for each finding before marking its group done.
+
+| Group | Findings from Gate 4 | Acceptance evidence |
+|---|---|---|
+| Reading and text | S001 wording, leaflet rail and key-point clipping, overflow cues, ruling separator, next-leaflet ID, plain index, reading sheet and book space, pagination, bullet jump, footnotes and figure lightbox. | Copy and i18n checks, reading journeys, narrow and wide screenshots. |
+| Rooms, artwork and rights | A distinct full-room backdrop in every room, Clerk and header repetition, ruling overlap and timing, late phone room badge and empty band, minor art overlaps, R19 mismatch, world and art staging. | Verify room images and credits, desktop and phone stage geometry, show motion evidence, rerun world and art checks. |
+| Blind play and phone benches | S007 pin wording, labels, rings, scroll and ribbon alignment, hall map and room badge. S009 dials, flags and scroll. S014 numbering and stray glyph. S016 jargon, selector feel and below-fold actions. S011 lab rating. Shared hint/focus, narrow overlaps and bench font sizes, S065 Clerk shrink. | Fresh run reaches the ending. Targeted checks at the affected sizes and with keyboard input. |
+| Challenge behavior and persistence | Save lamps per step, money rounding duplication, drawer variety, compression usage on odd seeds, pet-shop clock and wall data, injection refusal, attention extra row, skill folder variety. | Deterministic cases, reload and transfer checks, engine and oracle agreement. |
+| Harness and independent review | Stale spec, blind and art results, firstlook missing, controls, UX hangs, outcome and difficulty, dominance and ground truth, U7/U28, shots hangs, seed-one fast start, source confirmation for ground truth. | Focused failing groups, desktop and phone playthroughs, and fresh review imports on the final digest. Record results for non-applicable claims and request source confirmation only if required evidence cannot be established. |
 
 ## Run log
 (local time, one line per event)
@@ -36,6 +48,8 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 - 2026-12-12 12:19 EET — A3 DONE. Antigravity 3 delivered the report, and the lead started A4.
 - 2026-12-12 12:20 EET — A4 DONE at `7669ff3`. A5 started.
 - 2026-12-12 12:20 EET — A5 verified HTTP 200 and opened Gate 4. Stage A complete. The server stays running for the owner's review.
+- 2026-12-12 12:30 EET — The owner supplied Gate 4 feedback and requested fixes for every finding. B1 started.
+- 2026-12-12 12:31 EET — B1 DONE. The owner feedback is recorded and the old review server stopped. B2 starts with reading and text.
 
 ## Defaults taken without asking the owner
 (each with its reason)
@@ -46,4 +60,4 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 ## Open problems and blockers
 (what failed, where, evidence path)
 
-- Stage B requires the owner's feedback in `docs/gate4-feedback.md`.
+- Stage B starts from the verified Gate 4 baseline. Findings stay open until a check confirms the fix.
