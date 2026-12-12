@@ -64,5 +64,5 @@ Use the Gate 4 report as the baseline. Record a commit and direct check for each
 (what failed, where, evidence path)
 
 - Stage B starts from the verified Gate 4 baseline. Findings stay open until a check confirms the fix.
-- Room-round `ga verify --only assets,world,art,i18n` passed i18n after fixing K26 phone ruling and desktop billing hint clipping. World fill passed on desktop, while phone median was 44% against 50% and world actions were 20/50 against 60%. A9 had 28 failures, 25 in billing and prefix-cache panels. Bench round owns the residual layout and hit-area findings.
+- Room-round `ga verify --only assets,world,art,i18n` passed i18n after fixing K26 phone ruling and desktop billing hint clipping. World fill passed on desktop, while phone median was 44% against 50% and world actions were 20/50 against 60%. A9 had 28 failures, 25 in billing and prefix-cache panels. Bench round owns the residual layout and hit-area findings. Raw worker results are saved in `.logs/gate4-rooms-r1-art-world.json` and `.logs/gate4-rooms-r1-motion.json`.
 - Reading round could not collect harness stills. `ga.mjs shots agent-book-game` stayed at 0% CPU for 120 seconds and produced no `qa/shots`. Browser assertions independently passed the listed reading scenarios. The harness round owns the shots diagnosis.
