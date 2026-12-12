@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T01:21:52.196Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "coreLoop": {
+      "status": "PASS",
+      "summary": "58 episodes ran clean, 21 reached an ending",
+      "details": {
+        "episodes": 58,
+        "ended": 21
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062"
+  },
+  "reportFile": "qa/subsets/coreLoop/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

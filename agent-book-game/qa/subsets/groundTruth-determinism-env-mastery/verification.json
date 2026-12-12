@@ -1,0 +1,588 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T01:38:04.073Z",
+  "scope": "subset",
+  "status": "NOT_RUN",
+  "suites": {
+    "groundTruth": {
+      "status": "NOT_RUN",
+      "summary": "mis:K12: 5/12 episodes completed (seed 1005: page.evaluate: Target page, context or browser has been closed)",
+      "details": {
+        "corpus": [
+          {
+            "key": "informed",
+            "policy": "informed",
+            "requested": 12,
+            "completed": 12,
+            "seed0": 1000,
+            "errors": [],
+            "invalid": []
+          },
+          {
+            "key": "mis:K4",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 12,
+            "seed0": 1000,
+            "errors": [],
+            "invalid": []
+          },
+          {
+            "key": "mis:K5",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 12,
+            "seed0": 1000,
+            "errors": [],
+            "invalid": []
+          },
+          {
+            "key": "mis:K6",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 12,
+            "seed0": 1000,
+            "errors": [],
+            "invalid": []
+          },
+          {
+            "key": "mis:K7",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 12,
+            "seed0": 1000,
+            "errors": [],
+            "invalid": []
+          },
+          {
+            "key": "mis:K8",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 12,
+            "seed0": 1000,
+            "errors": [],
+            "invalid": []
+          },
+          {
+            "key": "mis:K12",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 5,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1005,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:61275/game/index.html?seed=1000&fast=1"
+              },
+              {
+                "seed": 1006,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:61275/game/index.html?seed=1000&fast=1"
+              },
+              {
+                "seed": 1007,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:61275/game/index.html?seed=1000&fast=1"
+              },
+              {
+                "seed": 1008,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:61275/game/index.html?seed=1000&fast=1"
+              },
+              {
+                "seed": 1009,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:61275/game/index.html?seed=1000&fast=1"
+              },
+              {
+                "seed": 1010,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:61275/game/index.html?seed=1000&fast=1"
+              },
+              {
+                "seed": 1011,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:61275/game/index.html?seed=1000&fast=1"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K13",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K14",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K15",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K17",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K19",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K20",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K21",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K22",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K23",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K24",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K25",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K26",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K27",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K28",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K29",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K30",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K31",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K32",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K33",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K35",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K36",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K38",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K39",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K40",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K41",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K42",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K43",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K44",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K45",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K46",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K47",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          }
+        ]
+      }
+    },
+    "determinism": {
+      "status": "NOT_APPLICABLE",
+      "summary": "opted out in ga.json claims",
+      "details": {
+        "claim": "agents"
+      }
+    },
+    "env": {
+      "status": "NOT_APPLICABLE",
+      "summary": "opted out in ga.json claims",
+      "details": {
+        "claim": "agents"
+      }
+    },
+    "mastery": {
+      "status": "NOT_APPLICABLE",
+      "summary": "opted out in ga.json claims",
+      "details": {
+        "claim": "agents"
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062"
+  },
+  "reportFile": "qa/subsets/groundTruth-determinism-env-mastery/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

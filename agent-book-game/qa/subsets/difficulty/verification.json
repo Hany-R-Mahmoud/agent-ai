@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T01:26:16.773Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "difficulty": {
+      "status": "FAIL",
+      "summary": "only 2 beats were reached often enough to measure (≥ 10 entries each); skill rule K8 appears in no beat; skill rule K12 appears in no beat; skill rule K13 appears in no beat",
+      "details": {
+        "rho": 0,
+        "need": 0.9,
+        "rows": [
+          {
+            "id": "opening",
+            "kind": "teach",
+            "intended": 1,
+            "entered": 0,
+            "measured": null
+          },
+          {
+            "id": "bench",
+            "kind": "practise",
+            "intended": 1,
+            "entered": 1854,
+            "measured": 0
+          },
+          {
+            "id": "ruling",
+            "kind": "practise",
+            "intended": 1,
+            "entered": 1829,
+            "measured": 0
+          },
+          {
+            "id": "closing",
+            "kind": "climax",
+            "intended": 2,
+            "entered": 0,
+            "measured": null
+          }
+        ],
+        "problems": [
+          "only 2 beats were reached often enough to measure (≥ 10 entries each)",
+          "skill rule K8 appears in no beat",
+          "skill rule K12 appears in no beat",
+          "skill rule K13 appears in no beat",
+          "skill rule K14 appears in no beat",
+          "skill rule K15 appears in no beat",
+          "skill rule K17 appears in no beat",
+          "skill rule K19 appears in no beat",
+          "skill rule K20 appears in no beat",
+          "skill rule K21 appears in no beat",
+          "skill rule K22 appears in no beat",
+          "skill rule K23 appears in no beat",
+          "skill rule K24 appears in no beat",
+          "skill rule K25 appears in no beat",
+          "skill rule K26 appears in no beat",
+          "skill rule K27 appears in no beat",
+          "skill rule K28 appears in no beat",
+          "skill rule K29 appears in no beat",
+          "skill rule K30 appears in no beat",
+          "skill rule K31 appears in no beat",
+          "skill rule K32 appears in no beat",
+          "skill rule K33 appears in no beat",
+          "skill rule K35 appears in no beat",
+          "skill rule K36 appears in no beat",
+          "skill rule K38 appears in no beat",
+          "skill rule K39 appears in no beat",
+          "skill rule K40 appears in no beat",
+          "skill rule K41 appears in no beat",
+          "skill rule K42 appears in no beat",
+          "skill rule K43 appears in no beat",
+          "skill rule K44 appears in no beat",
+          "skill rule K45 appears in no beat",
+          "skill rule K46 appears in no beat",
+          "skill rule K47 appears in no beat"
+        ]
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062"
+  },
+  "reportFile": "qa/subsets/difficulty/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

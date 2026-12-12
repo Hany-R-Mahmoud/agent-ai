@@ -1,0 +1,1830 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T01:20:49.104Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "render": {
+      "status": "PASS",
+      "summary": "drawn and alive on supported platforms",
+      "details": {
+        "platform": "desktop",
+        "width": 1280,
+        "height": 800,
+        "start": {
+          "variance": 3022.7476394330224,
+          "colors": 195,
+          "hash": "922d13ed"
+        },
+        "later": {
+          "variance": 3027.4801844725807,
+          "colors": 195,
+          "hash": "36c2e912"
+        },
+        "profiles": {
+          "desktop": {
+            "status": "PASS",
+            "summary": "drawn (195 colours) and alive",
+            "details": {
+              "platform": "desktop",
+              "width": 1280,
+              "height": 800,
+              "start": {
+                "variance": 3022.7476394330224,
+                "colors": 195,
+                "hash": "922d13ed"
+              },
+              "later": {
+                "variance": 3027.4801844725807,
+                "colors": 195,
+                "hash": "36c2e912"
+              }
+            }
+          },
+          "phone": {
+            "status": "PASS",
+            "summary": "drawn (213 colours) and alive",
+            "details": {
+              "platform": "phone",
+              "width": 390,
+              "height": 844,
+              "start": {
+                "variance": 5983.779171293529,
+                "colors": 213,
+                "hash": "7a7a4fa9"
+              },
+              "later": {
+                "variance": 6011.603307390738,
+                "colors": 211,
+                "hash": "896131b2"
+              }
+            }
+          }
+        }
+      }
+    },
+    "input": {
+      "status": "PASS",
+      "summary": "clicked \"start\", state changed; all 2 actions clickable",
+      "details": {
+        "ids": [
+          "start",
+          "idle"
+        ],
+        "missing": [],
+        "target": "start"
+      }
+    },
+    "readability": {
+      "status": "FAIL",
+      "summary": "15 texts under 18px at 1080p: Entry (14px); 0 (17px); points (14px); Index (14px)",
+      "details": {
+        "small": [
+          "Entry (14px)",
+          "0 (17px)",
+          "points (14px)",
+          "Index (14px)",
+          "Leaflet (14px)",
+          "1 (17px)",
+          "2 (17px)",
+          "≡Index (14px)",
+          "≡ (14px)",
+          "Leaflet S001 · Entry (14px)",
+          "Step 1 of 2 in this room · leaflet 1 of  (15px)",
+          "Key points (14px)",
+          "Tap a point to read it in the book. (15px)",
+          "Book (17px)",
+          "Done (17px)"
+        ],
+        "lowContrast": [],
+        "offscreen": [],
+        "skippedOverImages": 2,
+        "occlusions": {
+          "opening": [],
+          "afterActions": []
+        }
+      }
+    },
+    "copy": {
+      "status": "FAIL",
+      "summary": "en: sentence reads above the plain-language limit: \"Every judgment the model makes rests on the information it receives at that moment\"",
+      "details": {
+        "problems": [
+          "en: sentence reads above the plain-language limit: \"Every judgment the model makes rests on the information it receives at that moment\""
+        ],
+        "unavailable": [],
+        "locales": {
+          "en": {
+            "lines": 1232,
+            "sampledFrames": 128,
+            "maxSentence": 22,
+            "estimatedLongestLineSeconds": 12.666666666666666,
+            "readingMetric": "estimated Flesch–Kincaid grade",
+            "maxReadingScore": 14.7,
+            "knownTermCounts": {},
+            "jargonDensity": 0,
+            "unexplained": {}
+          }
+        }
+      }
+    },
+    "firstlook": {
+      "status": "NOT_RUN",
+      "summary": "Ask an independent newcomer to review the local screenshots and fill qa/firstlook.json",
+      "details": {
+        "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062",
+        "contractSha256": "175f7aecb51391342fe8febb84fbec050014d9e77be520a96358ccb6ca725634",
+        "source": "human",
+        "problems": [],
+        "unavailable": [
+          "Ask an independent newcomer to review the local screenshots and fill qa/firstlook.json"
+        ],
+        "rows": [
+          {
+            "lang": "en",
+            "phase": "opening",
+            "ms": 0,
+            "screenshot": "qa/shots/firstlook/capture-AncDvG/en-opening.png",
+            "sha256": "b1168b14d377feab3582f5a509bc4a2a69ca15701f300f02b77809c715961d18"
+          },
+          {
+            "lang": "en",
+            "phase": "after",
+            "ms": 100,
+            "screenshot": "qa/shots/firstlook/capture-AncDvG/en-after.png",
+            "sha256": "ea85963eb5a4698dd0c27e34beae68440d32f9a04abed7694374bdfea7991f0c"
+          }
+        ]
+      }
+    },
+    "anim": {
+      "status": "PASS",
+      "summary": "12 action cases passed motion, reduced-motion and frame-time checks",
+      "details": {
+        "evidence": [
+          {
+            "id": "pick-piece",
+            "seed": 1001,
+            "prefix": [],
+            "action": "pick:piece",
+            "actionKey": [
+              "bench",
+              "pick:piece"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.5,
+              "maxGapMs": 17.600000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.5,
+                "maxGapMs": 17.600000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 62535,
+                "motion": 62535,
+                "idleMotion": 3195
+              },
+              {
+                "ms": 64,
+                "cue": 65610,
+                "motion": 12310,
+                "idleMotion": 3120
+              },
+              {
+                "ms": 96,
+                "cue": 66765,
+                "motion": 9489,
+                "idleMotion": 2952
+              },
+              {
+                "ms": 160,
+                "cue": 66707,
+                "motion": 15837,
+                "idleMotion": 4272
+              },
+              {
+                "ms": 224,
+                "cue": 69025,
+                "motion": 16822,
+                "idleMotion": 3884
+              },
+              {
+                "ms": 304,
+                "cue": 69322,
+                "motion": 7754,
+                "idleMotion": 4225
+              },
+              {
+                "ms": 600,
+                "cue": 49604,
+                "motion": 19719,
+                "idleMotion": 9567
+              },
+              {
+                "ms": 1008,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 9006
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 49604,
+                "motion": 49604,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 0.875
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "probe",
+            "seed": 1001,
+            "prefix": [
+              "pick:piece",
+              "put:fixed_fee"
+            ],
+            "action": "probe",
+            "actionKey": [
+              "bench",
+              "probe"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.5,
+              "maxGapMs": 19.700000002980232
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.5,
+                "maxGapMs": 19.700000002980232
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 20547,
+                "motion": 20547,
+                "idleMotion": 3175
+              },
+              {
+                "ms": 64,
+                "cue": 23609,
+                "motion": 12309,
+                "idleMotion": 3090
+              },
+              {
+                "ms": 96,
+                "cue": 24761,
+                "motion": 9455,
+                "idleMotion": 2904
+              },
+              {
+                "ms": 160,
+                "cue": 24726,
+                "motion": 15774,
+                "idleMotion": 4208
+              },
+              {
+                "ms": 224,
+                "cue": 27045,
+                "motion": 16762,
+                "idleMotion": 3842
+              },
+              {
+                "ms": 304,
+                "cue": 27350,
+                "motion": 7851,
+                "idleMotion": 4242
+              },
+              {
+                "ms": 600,
+                "cue": 7616,
+                "motion": 19734,
+                "idleMotion": 9631
+              },
+              {
+                "ms": 1008,
+                "cue": 7616,
+                "motion": 0,
+                "idleMotion": 9069
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 7552,
+                "motion": 7552,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 7552,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 7552,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 7552,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 7552,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 7552,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 7552,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 7552,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 0.875
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "send",
+            "seed": 1001,
+            "prefix": [],
+            "action": "send",
+            "actionKey": [
+              "bench",
+              "send"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 20.800000000745058,
+              "maxGapMs": 23.100000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 20.800000000745058,
+                "maxGapMs": 23.100000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 686463,
+                "motion": 686463,
+                "idleMotion": 2418
+              },
+              {
+                "ms": 64,
+                "cue": 686621,
+                "motion": 5160,
+                "idleMotion": 2227
+              },
+              {
+                "ms": 96,
+                "cue": 686672,
+                "motion": 3871,
+                "idleMotion": 2126
+              },
+              {
+                "ms": 160,
+                "cue": 686700,
+                "motion": 7293,
+                "idleMotion": 3794
+              },
+              {
+                "ms": 224,
+                "cue": 686705,
+                "motion": 9244,
+                "idleMotion": 4304
+              },
+              {
+                "ms": 304,
+                "cue": 686882,
+                "motion": 7066,
+                "idleMotion": 5159
+              },
+              {
+                "ms": 600,
+                "cue": 687355,
+                "motion": 14401,
+                "idleMotion": 8970
+              },
+              {
+                "ms": 1008,
+                "cue": 686594,
+                "motion": 12676,
+                "idleMotion": 10753
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 670323,
+                "motion": 670323,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 670323,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 670323,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 670323,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 670323,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 670323,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 670323,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 670323,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "put-percentage",
+            "seed": 1001,
+            "prefix": [
+              "pick:piece"
+            ],
+            "action": "put:percentage_based_one_time",
+            "actionKey": [
+              "bench",
+              "put:percentage_based_one_time"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 20.800000000745058,
+              "maxGapMs": 23.100000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 20.800000000745058,
+                "maxGapMs": 23.100000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 89245,
+                "motion": 89245,
+                "idleMotion": 2177
+              },
+              {
+                "ms": 64,
+                "cue": 92231,
+                "motion": 11972,
+                "idleMotion": 2189
+              },
+              {
+                "ms": 96,
+                "cue": 93423,
+                "motion": 9711,
+                "idleMotion": 2332
+              },
+              {
+                "ms": 160,
+                "cue": 93538,
+                "motion": 15525,
+                "idleMotion": 4222
+              },
+              {
+                "ms": 224,
+                "cue": 96094,
+                "motion": 17199,
+                "idleMotion": 4562
+              },
+              {
+                "ms": 304,
+                "cue": 96699,
+                "motion": 11387,
+                "idleMotion": 5420
+              },
+              {
+                "ms": 600,
+                "cue": 76714,
+                "motion": 19985,
+                "idleMotion": 8497
+              },
+              {
+                "ms": 1008,
+                "cue": 76714,
+                "motion": 0,
+                "idleMotion": 10841
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 76353,
+                "motion": 76353,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 76353,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 76353,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 76353,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 76353,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 76353,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 76353,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 76353,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 0.875
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "put-fixed-fee",
+            "seed": 1001,
+            "prefix": [
+              "pick:piece"
+            ],
+            "action": "put:fixed_fee",
+            "actionKey": [
+              "bench",
+              "put:fixed_fee"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 19.5,
+              "maxGapMs": 22.800000000745058
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 19.5,
+                "maxGapMs": 22.800000000745058
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 88934,
+                "motion": 88934,
+                "idleMotion": 3055
+              },
+              {
+                "ms": 64,
+                "cue": 91978,
+                "motion": 12181,
+                "idleMotion": 2837
+              },
+              {
+                "ms": 96,
+                "cue": 93148,
+                "motion": 9310,
+                "idleMotion": 2679
+              },
+              {
+                "ms": 160,
+                "cue": 93051,
+                "motion": 15469,
+                "idleMotion": 3969
+              },
+              {
+                "ms": 224,
+                "cue": 95431,
+                "motion": 16437,
+                "idleMotion": 3579
+              },
+              {
+                "ms": 304,
+                "cue": 95809,
+                "motion": 8848,
+                "idleMotion": 4507
+              },
+              {
+                "ms": 600,
+                "cue": 76102,
+                "motion": 19707,
+                "idleMotion": 9713
+              },
+              {
+                "ms": 1008,
+                "cue": 76104,
+                "motion": 2,
+                "idleMotion": 9782
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 75757,
+                "motion": 75757,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 75757,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 75757,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 75757,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 75757,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 75757,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 75757,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 75757,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 0.875
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "put-prepayment",
+            "seed": 1001,
+            "prefix": [
+              "pick:piece"
+            ],
+            "action": "put:prepayment",
+            "actionKey": [
+              "bench",
+              "put:prepayment"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.700000002980232,
+              "maxGapMs": 19.300000000745058
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.700000002980232,
+                "maxGapMs": 19.300000000745058
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 89160,
+                "motion": 89160,
+                "idleMotion": 3183
+              },
+              {
+                "ms": 64,
+                "cue": 92242,
+                "motion": 12304,
+                "idleMotion": 3107
+              },
+              {
+                "ms": 96,
+                "cue": 93390,
+                "motion": 9477,
+                "idleMotion": 2944
+              },
+              {
+                "ms": 160,
+                "cue": 93336,
+                "motion": 15789,
+                "idleMotion": 4238
+              },
+              {
+                "ms": 224,
+                "cue": 95657,
+                "motion": 16778,
+                "idleMotion": 3849
+              },
+              {
+                "ms": 304,
+                "cue": 95972,
+                "motion": 7804,
+                "idleMotion": 4248
+              },
+              {
+                "ms": 600,
+                "cue": 76239,
+                "motion": 19733,
+                "idleMotion": 9605
+              },
+              {
+                "ms": 1008,
+                "cue": 76239,
+                "motion": 0,
+                "idleMotion": 9039
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 75906,
+                "motion": 75906,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 75906,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 75906,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 75906,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 75906,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 75906,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 75906,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 75906,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 0.875
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "cancel",
+            "seed": 1001,
+            "prefix": [
+              "pick:piece"
+            ],
+            "action": "cancel",
+            "actionKey": [
+              "bench",
+              "cancel"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.399999998509884,
+              "maxGapMs": 20.699999999254942
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.399999998509884,
+                "maxGapMs": 20.699999999254942
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 62525,
+                "motion": 62525,
+                "idleMotion": 3183
+              },
+              {
+                "ms": 64,
+                "cue": 65607,
+                "motion": 12304,
+                "idleMotion": 3107
+              },
+              {
+                "ms": 96,
+                "cue": 66755,
+                "motion": 9477,
+                "idleMotion": 2944
+              },
+              {
+                "ms": 160,
+                "cue": 66701,
+                "motion": 15789,
+                "idleMotion": 4238
+              },
+              {
+                "ms": 224,
+                "cue": 69022,
+                "motion": 16778,
+                "idleMotion": 3849
+              },
+              {
+                "ms": 304,
+                "cue": 69337,
+                "motion": 7804,
+                "idleMotion": 4248
+              },
+              {
+                "ms": 600,
+                "cue": 49604,
+                "motion": 19734,
+                "idleMotion": 9605
+              },
+              {
+                "ms": 1008,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 9039
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 49604,
+                "motion": 49604,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 49604,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 0.875
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "ruling-continue",
+            "seed": 1001,
+            "prefix": [
+              "send"
+            ],
+            "action": "continue",
+            "actionKey": [
+              "ruling",
+              "continue"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.399999998509884,
+              "maxGapMs": 19.399999998509884
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.399999998509884,
+                "maxGapMs": 19.399999998509884
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 684328,
+                "motion": 684328,
+                "idleMotion": 580
+              },
+              {
+                "ms": 64,
+                "cue": 684241,
+                "motion": 3548,
+                "idleMotion": 573
+              },
+              {
+                "ms": 96,
+                "cue": 684190,
+                "motion": 3331,
+                "idleMotion": 512
+              },
+              {
+                "ms": 160,
+                "cue": 684045,
+                "motion": 5120,
+                "idleMotion": 1109
+              },
+              {
+                "ms": 224,
+                "cue": 684037,
+                "motion": 4631,
+                "idleMotion": 948
+              },
+              {
+                "ms": 304,
+                "cue": 684067,
+                "motion": 5192,
+                "idleMotion": 1121
+              },
+              {
+                "ms": 600,
+                "cue": 684626,
+                "motion": 11320,
+                "idleMotion": 2858
+              },
+              {
+                "ms": 1008,
+                "cue": 684389,
+                "motion": 11171,
+                "idleMotion": 3055
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 668454,
+                "motion": 668454,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 668454,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 668454,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 668454,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 668454,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 668454,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 668454,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 668454,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "dial-10",
+            "seed": 1001,
+            "prefix": [
+              "send",
+              "continue"
+            ],
+            "action": "dial:countedSavingsUSD:-10",
+            "actionKey": [
+              "bench",
+              "dial:countedSavingsUSD:-10"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 19.700000002980232,
+              "maxGapMs": 25
+            },
+            "timingTrials": [
+              {
+                "frames": 43,
+                "p95Ms": 20.400000002235174,
+                "maxGapMs": 229.70000000298023
+              },
+              {
+                "frames": 55,
+                "p95Ms": 19.700000002980232,
+                "maxGapMs": 25
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 16469,
+                "motion": 16469,
+                "idleMotion": 3175
+              },
+              {
+                "ms": 64,
+                "cue": 19531,
+                "motion": 12309,
+                "idleMotion": 3090
+              },
+              {
+                "ms": 96,
+                "cue": 20683,
+                "motion": 9455,
+                "idleMotion": 2904
+              },
+              {
+                "ms": 160,
+                "cue": 20648,
+                "motion": 15774,
+                "idleMotion": 4208
+              },
+              {
+                "ms": 224,
+                "cue": 22967,
+                "motion": 16762,
+                "idleMotion": 3842
+              },
+              {
+                "ms": 304,
+                "cue": 23272,
+                "motion": 7851,
+                "idleMotion": 4242
+              },
+              {
+                "ms": 600,
+                "cue": 3538,
+                "motion": 19734,
+                "idleMotion": 9631
+              },
+              {
+                "ms": 1008,
+                "cue": 3538,
+                "motion": 0,
+                "idleMotion": 9069
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 3536,
+                "motion": 3536,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 0.875
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "dial-1",
+            "seed": 1001,
+            "prefix": [
+              "send",
+              "continue"
+            ],
+            "action": "dial:countedSavingsUSD:-1",
+            "actionKey": [
+              "bench",
+              "dial:countedSavingsUSD:-1"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.699999999254942,
+              "maxGapMs": 29.300000000745058
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.699999999254942,
+                "maxGapMs": 29.300000000745058
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 16469,
+                "motion": 16469,
+                "idleMotion": 3175
+              },
+              {
+                "ms": 64,
+                "cue": 19531,
+                "motion": 12309,
+                "idleMotion": 3090
+              },
+              {
+                "ms": 96,
+                "cue": 20683,
+                "motion": 9455,
+                "idleMotion": 2904
+              },
+              {
+                "ms": 160,
+                "cue": 20648,
+                "motion": 15774,
+                "idleMotion": 4208
+              },
+              {
+                "ms": 224,
+                "cue": 22967,
+                "motion": 16762,
+                "idleMotion": 3842
+              },
+              {
+                "ms": 304,
+                "cue": 23270,
+                "motion": 7850,
+                "idleMotion": 4242
+              },
+              {
+                "ms": 600,
+                "cue": 3539,
+                "motion": 19737,
+                "idleMotion": 9631
+              },
+              {
+                "ms": 1008,
+                "cue": 3539,
+                "motion": 0,
+                "idleMotion": 9069
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 3536,
+                "motion": 3536,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 0.875
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "dial1",
+            "seed": 1001,
+            "prefix": [
+              "send",
+              "continue"
+            ],
+            "action": "dial:countedSavingsUSD:1",
+            "actionKey": [
+              "bench",
+              "dial:countedSavingsUSD:1"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.800000000745058,
+              "maxGapMs": 19.100000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.800000000745058,
+                "maxGapMs": 19.100000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 16429,
+                "motion": 16429,
+                "idleMotion": 3121
+              },
+              {
+                "ms": 64,
+                "cue": 19479,
+                "motion": 12325,
+                "idleMotion": 3040
+              },
+              {
+                "ms": 96,
+                "cue": 20664,
+                "motion": 9387,
+                "idleMotion": 2819
+              },
+              {
+                "ms": 160,
+                "cue": 20589,
+                "motion": 15639,
+                "idleMotion": 4131
+              },
+              {
+                "ms": 224,
+                "cue": 22914,
+                "motion": 16611,
+                "idleMotion": 3672
+              },
+              {
+                "ms": 304,
+                "cue": 23274,
+                "motion": 8227,
+                "idleMotion": 4360
+              },
+              {
+                "ms": 600,
+                "cue": 3538,
+                "motion": 19736,
+                "idleMotion": 9691
+              },
+              {
+                "ms": 1008,
+                "cue": 3538,
+                "motion": 0,
+                "idleMotion": 9271
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 3536,
+                "motion": 3536,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 0.875
+            },
+            "reducedPeak": 0,
+            "problems": []
+          },
+          {
+            "id": "dial10",
+            "seed": 1001,
+            "prefix": [
+              "send",
+              "continue"
+            ],
+            "action": "dial:countedSavingsUSD:10",
+            "actionKey": [
+              "bench",
+              "dial:countedSavingsUSD:10"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.700000002980232,
+              "maxGapMs": 19.300000000745058
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.700000002980232,
+                "maxGapMs": 19.300000000745058
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 16469,
+                "motion": 16469,
+                "idleMotion": 3175
+              },
+              {
+                "ms": 64,
+                "cue": 19531,
+                "motion": 12309,
+                "idleMotion": 3090
+              },
+              {
+                "ms": 96,
+                "cue": 20683,
+                "motion": 9455,
+                "idleMotion": 2904
+              },
+              {
+                "ms": 160,
+                "cue": 20648,
+                "motion": 15774,
+                "idleMotion": 4208
+              },
+              {
+                "ms": 224,
+                "cue": 22967,
+                "motion": 16762,
+                "idleMotion": 3842
+              },
+              {
+                "ms": 304,
+                "cue": 23272,
+                "motion": 7851,
+                "idleMotion": 4242
+              },
+              {
+                "ms": 600,
+                "cue": 3538,
+                "motion": 19734,
+                "idleMotion": 9631
+              },
+              {
+                "ms": 1008,
+                "cue": 3536,
+                "motion": 2,
+                "idleMotion": 9069
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 3536,
+                "motion": 3536,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 3536,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 0.875
+            },
+            "reducedPeak": 0,
+            "problems": []
+          }
+        ],
+        "uncovered": [],
+        "budget": {
+          "p95Ms": 22,
+          "maxGapMs": 100,
+          "minFrames": 24
+        },
+        "timingMs": 900,
+        "timingWarmupGestures": 1,
+        "minimumMotionDensity": 0.5,
+        "sampleMs": [
+          32,
+          64,
+          96,
+          160,
+          224,
+          304,
+          600,
+          1008
+        ]
+      }
+    },
+    "production": {
+      "status": "NOT_APPLICABLE",
+      "summary": "Production artifact checks require --profile portfolio",
+      "details": {}
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062"
+  },
+  "reportFile": "qa/subsets/render-input-readability-copy-firstlook-anim-production/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

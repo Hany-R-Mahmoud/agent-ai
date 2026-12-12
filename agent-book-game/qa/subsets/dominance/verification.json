@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T01:35:38.783Z",
+  "scope": "subset",
+  "status": "NOT_RUN",
+  "suites": {
+    "dominance": {
+      "status": "NOT_RUN",
+      "summary": "mono:gauge: 31/40 episodes completed (seed 3031: page.evaluate: Target page, context or browser has been closed)",
+      "details": {
+        "corpus": [
+          {
+            "key": "mono:gauge",
+            "policy": "mono",
+            "requested": 40,
+            "completed": 31,
+            "seed0": 3000,
+            "errors": [
+              {
+                "seed": 3031,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:60425/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3032,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:60425/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3033,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:60425/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3034,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:60425/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3035,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:60425/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3036,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:60425/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3037,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:60425/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3038,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:60425/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3039,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:60425/game/index.html?seed=3000&fast=1"
+              }
+            ],
+            "invalid": []
+          }
+        ]
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062"
+  },
+  "reportFile": "qa/subsets/dominance/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

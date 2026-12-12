@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T01:21:56.809Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "outcome": {
+      "status": "FAIL",
+      "summary": "informed agent wins 58% (< 60%): not reliably winnable; random play wins 35% (> 5%): too easy; no agent ever lost: the game cannot be lost. Default browser episode (max 600 steps, min median win 20): idle 6/6, seeds 1000–1005, 0 won; random 40/40, seeds 1000–1039, 14 won; informed 12/12, seeds 1000–1011, 7 won.",
+      "details": {
+        "winRates": {
+          "idle": 0,
+          "random": 0.35,
+          "informed": 0.5833333333333334
+        },
+        "medianWinSteps": 123,
+        "sample": {
+          "idle": {
+            "completed": 6,
+            "requested": 6,
+            "wins": 0,
+            "seedFrom": 1000,
+            "seedTo": 1005
+          },
+          "random": {
+            "completed": 40,
+            "requested": 40,
+            "wins": 14,
+            "seedFrom": 1000,
+            "seedTo": 1039
+          },
+          "informed": {
+            "completed": 12,
+            "requested": 12,
+            "wins": 7,
+            "seedFrom": 1000,
+            "seedTo": 1011
+          }
+        },
+        "contract": {
+          "kind": "default-browser-episode",
+          "thresholds": {
+            "informedWin": 0.6,
+            "randomWin": 0.05,
+            "idleWin": 0,
+            "learningGap": 0.3,
+            "minFontPx1080": 18,
+            "minContrast": 4.5
+          },
+          "maxSteps": 600,
+          "minWinSteps": 20
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062"
+  },
+  "reportFile": "qa/subsets/outcome/verification.json",
+  "savedFullReport": "qa/verification.json"
+}
