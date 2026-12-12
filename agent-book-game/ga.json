@@ -75,6 +75,14 @@
       }
     }
   },
+  "onboarding": {
+    "firstAction": "start"
+  },
+  "anim": {
+    "cases": [
+      { "id": "pick-piece", "seed": 1001, "prefix": [], "action": "pick:piece" }
+    ]
+  },
   "firstlook": {
     "en": {
       "about": [
