@@ -76,6 +76,11 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | D-21 | **Open 2026-12-12**: E1 `feel` FAIL (product): desktop U18 click p95 198.2 ms against 100 ms. | `.logs/ch1-e1-verify.log` | Carry forward. |
 | D-22 | **Closed 2026-12-12**: the order notice shows only for a chapter never entered; J1, J9, J11 pass 9/9. | `.logs/ch1-e3-journeys.log` | Lead fix in `seq/world.js`. |
 | D-23 | **Open 2026-12-12**: E2 verify subset started before the J11 label correction (verification evidence). Three playable files changed during the run. | `.logs/ch1-e2-verify.log` | Keep as run evidence. |
+| D-24 | **Open 2026-12-12**: Chapter 3 room art uses placeholders. The 390px room-end screen is empty above the panel. | Chapter 3 Stage D below | Integrate owner room art. |
+| D-25 | **Open 2026-12-12**: Chapter 3 E1 `i18n` failed on clipped Chapter 2 billing text and label. | `.logs/ch3-e1-verify.log` | Carry forward. |
+| D-26 | **Open 2026-12-12**: Chapter 3 E1 `copy` failed on a Chapter 2 book sentence. | `.logs/ch3-e1-verify.log` | Carry forward. |
+| D-27 | **Open 2026-12-12**: Chapter 3 E1 `spec` left 37/37 requirements unassessed because review evidence belongs to an older build. | `.logs/ch3-e1-verify.log` | Current-build review evidence. |
+| D-28 | **Open 2026-12-12**: Chapter 3 E1 `launch` passed with a package layout warning for non-game files. | `.logs/ch3-e1-verify.log` | Carry forward. |
 
 ## Prompt findings
 | # | Spec section | Prompt says | Data needs | Built |
@@ -107,4 +112,5 @@ Chapter 3 run (owner: "execute", 2026-12-12; execution prompt `prompts/library/c
 - [x] Stage C done 2026-12-12 (`ch3-c1-integrate`): ch3 built in the catalog, 5 rooms (placeholders), 58 steps, 15 figures, sort-bins decisions split per chapter (`sort-bins-ch1.js`/`-ch3.js`, `sort_bins_ch1.py`/`_ch3.py`), authored pet-shop replays, U33 U34 added to requirements. build-data 0 problems (ch2 byte-identical), oracle 190/190, lint pass, check 85/0, 55 focused tests. Memory Desk played hall to room end at 390 and 1280; screenshots sent to the owner. Seen: phone room chip truncates ("M.."), Bench 9 Send below the fold at 390 (desk scrolls).
 - [ ] Stage C: catalog entry built, first room plays, screenshots to the owner, no wait.
 - [x] Stage D done 2026-12-12 (`ch3-d1-rooms`): Privacy, Retrieval, Library, Evidence played to room end at 390 and 1280; 8 benches wrong then right, 9 questions, 10 labs; chapter end and credits. Fixed: room chip shows full name (phone hides family and best-stars chips), Send beside the sort hint, empty ruling lists removed, Chapter 3 end heading. Chapter 1 and 2 bench replays fine. check 85/0, 25 focused tests. Open: room art placeholders (owner images), room-end screen at 390 is empty above the panel until the art arrives.
-- [ ] Stage E: end-of-chapter checks once (suite list in the execution prompt), `REPORT.md` "Chapter 3", Appendix D, commit `Chapter 3 closed`.
+- [x] Stage E done 2026-12-12 (`ch3-e1-verify`): build-data 0, sw 317, check 85/85, oracle 190/190, units 458/458, journeys 65/65, lint pass; `ga verify` 11 suites: 8 pass, `i18n` (Chapter 2 billing clips), `copy` (book sentence, kept), `spec` (needs `review`) fail. Build `sha256:d6876b1549e3f9edb486d44127850b95deb8d657a70a49aaa3d8c0d2d3379f6d`. Results `docs/verify/2026-12-12-ch3.md`; known problems in `REPORT.md` "Chapter 3" and Appendix D. Chapter 3 closed; open: owner room art (6 images).
+  - E1 verification and reporting complete. Results are in `docs/verify/2026-12-12-ch3.md`.

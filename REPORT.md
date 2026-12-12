@@ -292,3 +292,21 @@ The E2 subset logged two passes, two failures, one timeout, one suite interrupte
 - The harness subset reported three playable files changed during the run (verification evidence). Evidence is in `.logs/ch1-e2-verify.log`.
 - J1 and J9 (closed): the notice now shows only for a chapter the player has never entered, so a saved Chapter 2 opens directly. J1, J9 and J11 pass 9/9 (`.logs/ch1-e3-journeys.log`).
 - U32 (product, owner-deferred): the book hall feels too plain. See [round 1 feedback](docs/ch1-slice-feedback.md).
+
+## Chapter 3
+
+Chapter 3 adds five rooms, 58 steps, 10 challenges, nine thought questions, 14 labs, and 15 figures.
+
+The data build reported zero problems and the service worker precached 317 files. File checks passed 85/85, the oracle matched 190/190, unit tests passed 458/458, and browser journeys passed 65/65. Spec lint passed. The Game-Anything verification ran all 11 requested suites and finished with eight passes and three failures. Build ID is `sha256:d6876b1549e3f9edb486d44127850b95deb8d657a70a49aaa3d8c0d2d3379f6d`. See [the Chapter 3 verification record](docs/verify/2026-12-12-ch3.md).
+
+### Not run: known result
+
+`ux`, `dominance`, and `groundTruth` hang on this game. `anim`, `art`, `world`, `render`, `feel`, and `outcome` fail by design.
+
+### Known problems
+
+- Chapter 3 room art still uses placeholders. At 390 pixels wide, the room-end screen is empty above the panel until the art arrives. Evidence is in the Stage D entry in `PROGRESS.md`.
+- `i18n` (product) found clipped Chapter 2 billing text on desktop step 3 and a clipped `billing` label on phone step 2. The phone label is the family name kept for screen readers but visually hidden in the top bar (the same pattern since Chapter 2); the desktop line is the Chapter 2 billing bench hint, which Chapter 3 did not change. Left for the owner to pick. Evidence is in `.logs/ch3-e1-verify.log`.
+- `copy` (product) flagged a Chapter 2 book sentence above the plain-language limit. Book text stays verbatim (same decision as Chapter 1 close). Evidence is in `.logs/ch3-e1-verify.log`.
+- `spec` (test evidence) left all 37 requirements unassessed because the review belongs to an older playable build. `review` runs only when the owner asks (`AGENTS.md` rule 5). Evidence is in `.logs/ch3-e1-verify.log`.
+- `launch` passed with a package layout warning for evidence and other non-game files. The captured file list was truncated. Evidence is in `.logs/ch3-e1-verify.log`.
