@@ -8,7 +8,7 @@
       "C3-S015"
     ],
     "art": "ch3-memory.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C3-room-privacy",
@@ -19,7 +19,7 @@
       "C3-S018"
     ],
     "art": "ch3-privacy.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C3-room-retrieval",
@@ -30,7 +30,7 @@
       "C3-S028"
     ],
     "art": "ch3-retrieval.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C3-room-library",
@@ -41,7 +41,7 @@
       "C3-S036"
     ],
     "art": "ch3-library.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C3-room-evidence",
@@ -52,6 +52,6 @@
       "C3-S058"
     ],
     "art": "ch3-evidence.webp",
-    "placeholder": true
+    "placeholder": false
   }
 ]
