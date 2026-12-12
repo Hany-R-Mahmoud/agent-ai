@@ -31,7 +31,7 @@ Lead 11's last 3 rows (fix-ga-b, fix-phone, fix-ga-c) moved word for word to `do
 | verify-2 (`docs/verify/2026-12-12-run2.md`) | 1 run on `main` after `fix-phone-b`: every local check PASS (units 411/411, e2e 54/54, pages 252); `ga verify` FAIL onboarding (new), readability, copy, i18n, world, outcome, difficulty; HUNG dominance, groundTruth; groups R1–R8 (details under `## Next`) | worker report read, no code change |
 
 ## Executor notes
-Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 12 resumed after HANDOVER READY: phase 4, `4486df8`)
+Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 13 resumed after HANDOVER READY: phase 4, `d94c1c7`)
 Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Sign-in: none — no guest entry, banner, role switcher, `GUEST_MODE`, demo pack or `demo:reset` (owner decision; skipped brief items needing a database or sign-in).
