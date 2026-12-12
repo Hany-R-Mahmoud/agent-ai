@@ -19,3 +19,7 @@ Date: 2026-12-12. Build: `sha256:f52b70bb57eefe0101127d331b5862b76046cfeda188035
 | U30 | The question (customer slip) sits far from the cards, and from the answer cards/bins | Slip placed directly above the cards and bins it asks about, one connected block | every bench layout, checked on Chapter 2 benches too |
 | U31 | No way back: no navigation, no Back, could not return to the home (hall) | A "Book hall" button always visible in the chapter top bar; browser Back from a chapter returns to the hall; hall tile focus restored | both chapters |
 | U32 | The landing page (hall) is too plain | Deferred by the owner ("ممكن نعملها بعدين"); kept as an open item for later | — |
+
+## Round 2
+
+Build `sha256:8fddc8d4f98ce30d3a79499d3ab5424faf8c603234f4861c861789614e928359`. Verdict: approve. Owner's exact words: "approved, build the remaining 4 rooms".
