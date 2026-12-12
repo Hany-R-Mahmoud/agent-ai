@@ -117,8 +117,10 @@ export function mount(root, game) {
     const taskKey = `bench.task.${s.family}`;
     const ask = c ? (t(taskKey) !== taskKey ? t(taskKey) : c.ask.split(/(?<=[.?!]) /)[0]) : '';
     const here = chapter.rooms.findIndex((r) => r.steps && steps.find((x) => x.step === s.step)?.room === r.id);
+    // the Clerk answers a ruling: a short reaction, then a held pose (art.css)
+    const mood = s.phase === 'ruling' ? (s.result.ok ? '.mood-win' : '.mood-wrong') : '';
     const nodes = [
-      h('div.window', null, art('cast-clerk.webp', 900, 1200, 'clerk')),
+      h(`div.window${mood}`, null, art('cast-clerk.webp', 900, 1200, 'clerk')),
       h('div.sill', null, h('div.pile')),
     ];
     if (bench) {
@@ -130,8 +132,13 @@ export function mount(root, game) {
         h('div.lamps', { role: 'img', 'aria-label': `${t('bench.lamps')} ${s.lamps} / ${LAMPS}` }, ...Array.from({ length: LAMPS }, (_, i) => h(`div.lamp${i < s.lamps ? '' : '.dark'}`))),
         s.stake ? h('span.coldmark', null, t('bench.cold')) : null); // the stake this bench opened with, not the mark a wrong commit just lit
     }
+    // a lab has no capsule: the Clerk's note and the tube fill the band beside the portrait (desktop; a phone keeps the bare hatch)
+    if (s.phase === 'lab') {
+      const lab = game.labs.find((l) => l.id === steps.find((x) => x.step === s.step)?.lab);
+      nodes.push(h('div.ticket.say', null, t(lab?.url ? 'lab.note' : 'lab.nocode')), h('div.pipe'), h('div.tube', { 'aria-hidden': 'true' }, h('div.lamp')));
+    }
     nodes.push(h('div.hallmap', { 'aria-hidden': 'true' }, h('span', null, t('bench.hall')), ...chapter.rooms.map((r, i) => h(`div.lamp${game.roomLit(r.id) ? '' : '.dark'}${i === here ? '.here' : ''}${sealsOfRoom(steps, save, r.id) ? '.sealed' : ''}`))));
-    return h(`section.hatch${bench ? '.work' : ''}${bench && progress(s) ? '.note' : ''}`, { 'aria-label': t('title.name') }, ...nodes);
+    return h(`section.hatch${bench ? '.work' : ''}${bench && progress(s) ? '.note' : ''}${s.phase === 'lab' ? '.lab' : ''}`, { 'aria-label': t('title.name') }, ...nodes);
   }
 
   // A bench of several capsules: the stars earned so far, and when the challenge point is given (all capsules checked), not per capsule.
@@ -300,6 +307,7 @@ export function mount(root, game) {
     return h('article.sheet.ruling', { 'aria-label': t('ruling.title') },
       h('header', null, h('span.leaf', null, t('ruling.title') + (s.nCases > 1 ? ` · ${t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases })}` : ''))),
       h('section.page', null,
+        h(`figure.clerkrule.mood-${r.ok ? 'win' : 'wrong'}`, { 'aria-hidden': 'true' }, art('cast-clerk.webp', 900, 1200, 'clerk')),
         h('h2', null, t(r.ok ? 'ruling.right' : 'ruling.wrong')),
         h('p.verdict', null, s.review ? t(r.ok ? 'review.right' : 'review.wrong') : r.ok ? `${t('ruling.stars', { n: r.stars })}${filing ? ` ${t('ruling.filed')}` : ''}` : `${t('ruling.burn', { n: s.lamps, total: LAMPS })} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
         h(`ul.effects${r.ok ? '.ok' : ''}`, null, ...(won ?? effects).map((e) => h('li', null, e))),

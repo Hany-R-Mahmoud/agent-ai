@@ -1,5 +1,5 @@
 /* Credits and the chapter-complete scene (Spec 8a). Values from tokens.css only. */
-.credbtn { position: absolute; z-index: 3; top: max(12px, env(safe-area-inset-top)); right: 12px; }
+.credbtn { position: absolute; z-index: 3; top: max(12px, env(safe-area-inset-top)); right: 12px; font-size: var(--fs-read); }
 
 /* Credits: a sheet on its own screen */
 .sheet.credits > header { height: auto; min-height: 64px; padding: 8px 12px 8px 24px; gap: 12px; border-bottom: var(--bw) solid var(--line-soft); }
