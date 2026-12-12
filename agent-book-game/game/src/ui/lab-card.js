@@ -12,7 +12,7 @@ export const loadLabStars = (base) => fetchJson(`${base}lab-stars.json`);
 let refocus = false; // the mark redraws the whole screen: put focus back on the mark button afterwards
 
 // `st` is the lab step, `stars` the loadLabStars result.
-export function labCard(game, st, stars = {}) {
+export function labCard(game, st, stars = {}, onContinue) {
   const lab = game.labs.find((l) => l.id === st.lab);
   const marked = game.state.labs.includes(st.step);
   const n = stars[st.lab]?.stars;
@@ -29,5 +29,5 @@ export function labCard(game, st, stars = {}) {
     h('div.cardrow', null,
       code ? h('a.pill', { href: lab.url, target: '_blank', rel: 'noopener', 'aria-label': t('lab.linkAria', { id: st.lab }) }, t('lab.link')) : null,
       h('button.pill', { type: 'button', 'data-ga-action': 'mark', 'aria-pressed': String(marked), onclick: () => { refocus = true; } }, t(code ? 'lab.mark' : 'lab.markNo')),
-      h('button.pill.fwd', { type: 'button', 'data-ga-action': 'continue' }, t('lab.continue'))));
+      h('button.pill.fwd', { type: 'button', 'data-ga-action': onContinue ? null : 'continue', onclick: onContinue }, t('lab.continue'))));
 }

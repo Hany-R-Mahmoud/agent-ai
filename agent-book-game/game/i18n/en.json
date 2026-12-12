@@ -1,7 +1,9 @@
 {
   "bench.sortBins.cards": "Cards to sort",
   "bench.sortBins.hint": "Drag a card to a bin, or pick a card and then choose its bin. Sort every card before you send.",
-  "bench.sortBins.correction": "“{card}” belongs in {bin}. {statement} Common mistake: {misconception}",
+  "bench.sortBins.correction": "“{card}” belongs in {bin}. Common mistake: {misconception}",
+  "hall.inProgress": "{done}/{total} steps complete",
+  "roomEnd.complete": "{room} complete",
   "hall.title": "The Book",
   "hall.chapter": "Chapter {n}",
   "hall.done": "Done {done}/{total}",

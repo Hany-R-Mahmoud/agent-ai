@@ -32,7 +32,9 @@ test('a wrong placement explains the right bin, governing rule, and misconceptio
   const lines = bench.effects({ case: c, build }, null, result.left, feedback);
   assert.deepEqual(result.left, [id]);
   assert.equal(lines.length, 1);
-  for (const phrase of [text, 'Tools', rule.statement, rule.misconception]) assert.ok(lines[0].includes(phrase), phrase);
+  for (const phrase of [text, 'Tools', rule.misconception]) assert.ok(lines[0].includes(phrase), phrase);
+  // the statement shows once, in the RULE box of the ruling sheet, not again in the effect line
+  assert.ok(!lines[0].includes(rule.statement));
 });
 
 test('a retry draws the other authored case for the same rule', () => {

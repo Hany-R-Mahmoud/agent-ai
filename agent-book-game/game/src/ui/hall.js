@@ -29,6 +29,8 @@ export function mountHall(root, { catalog, statuses, issue, onEnter, onTransfer,
           t('hall.done', { done: status.completedSteps, total: status.requiredSteps }));
       } else if (retry) {
         label = h('span.book-hall-label', null, t('hall.retry'));
+      } else if (actionable && status.completedSteps > 0) {
+        label = h('span.book-hall-label', null, t('hall.inProgress', { done: status.completedSteps, total: status.requiredSteps }));
       } else if (!actionable) {
         label = h('span.book-hall-label', null, h('i.book-hall-lock', { 'aria-hidden': 'true' }),
           entry.built ? t('hall.prerequisite', { n: entry.number - 1 }) : t('hall.locked'));

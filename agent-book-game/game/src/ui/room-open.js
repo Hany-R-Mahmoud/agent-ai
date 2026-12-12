@@ -20,7 +20,7 @@ export function roomOpening(chapter, room, onContinue, { focusHeading = false } 
   const [width, height] = SIZE[room.art] ?? [1200, 900];
   const btn = h('button.openleaf', { type: 'button', 'data-primary': '', onclick: go }, t('roomOpen.continue'));
   const heading = h('h2', { tabindex: focusHeading ? -1 : null }, title);
-  const el = h('article.sheet.compact.opening', { 'aria-label': title },
+  const el = h(`article.sheet.compact.opening${focusHeading && room.placeholder ? '.area-placeholder' : ''}`, { 'aria-label': title },
     // The first room (the area opening) loads at once; later openings load lazily.
     room.placeholder ? h('div.openart', { 'aria-hidden': 'true' })
       : h('img.openart', { src: `art/${room.art}`, width, height, alt: title, loading: focusHeading || room === chapter.rooms[0] ? null : 'lazy' }),

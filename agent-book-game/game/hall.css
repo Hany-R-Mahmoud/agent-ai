@@ -107,6 +107,9 @@ button.book-hall-tile:hover {
 .book-hall-footer { justify-content: center; margin-top: 20px; }
 
 @media (min-width: 1050px) {
+  .book-hall { display: flex; flex-direction: column; justify-content: safe center; }
+  .book-hall > * { flex: none; }
+  .book-hall-list, .book-hall-banner, .book-hall-footer { width: 100%; }
   .book-hall-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 

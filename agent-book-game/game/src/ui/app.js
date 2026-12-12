@@ -40,6 +40,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   let indexOpen = false; // the chapter index sheet
   let indexUi = null;
   let openUi = null; // a room opening, when one is due
+  let intakeComplete = false;
   let save = readSave(); // read once per render: best, seals, reviews, answers
 
   // The Clerk's life runs from script, not CSS, so it also plays under a paused test clock: a slow breath at the hatch and a short hop and wobble when a bench action lands.
@@ -167,6 +168,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     const s = game.state;
     const key = `${s.phase}:${s.step}`;
     if (key !== lastKey) {
+      intakeComplete = false;
       sheetOpen = true;
       bookOpen = false;
       openRules = new Set();
@@ -178,6 +180,19 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     indexUi = null;
     openUi = null;
     save = readSave();
+    if (intakeComplete) {
+      const room = chapter.rooms.find((entry) => entry.id === 'C1-room-intake');
+      const title = t('roomEnd.complete', { room: room.title ?? t(room.nameKey) });
+      const heading = h('h2', { tabindex: -1 }, title);
+      root.replaceChildren(h('main.screen', null,
+        h('article.sheet.compact.opening', { 'aria-label': title },
+          h('div.opentext', null, heading,
+            h('div.cardrow', null,
+              h('button.pill', { type: 'button', onclick: () => { game.act('continue'); onHall(); } }, t('hall.title')),
+              h('button.pill.fwd', { type: 'button', onclick: () => game.act('continue') }, t('roomOpen.continue')))))));
+      heading.focus();
+      return;
+    }
     // Credits and the chapter-complete scene (all required steps done; the index opens over the room) are whole pages
     if (creditsOpen || (s.phase === 'soon' && chapterComplete(steps, s.done) && !indexOpen)) {
       const page = creditsOpen ? creditsView({ onClose: () => showCredits(false) }) : chapterEnd(game, { onIndex: () => showIndex(true), onCredits: () => showCredits(true), onHall });
@@ -302,7 +317,10 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   // lab and soon steps show a card on the desk, so the rail stays usable
   function card(s) {
     const st = steps.find((x) => x.step === s.step);
-    if (s.phase === 'lab') return labCard(game, st, labStars);
+    if (s.phase === 'lab') {
+      const endIntake = onHall && !s.solo && st.step === 'C1-S008' && game.roomLit(st.room);
+      return labCard(game, st, labStars, endIntake ? () => { intakeComplete = true; render(); } : undefined);
+    }
     return h('div.stepcard', null, h('small', null, st.step), h('h2', null, st.heading), h('p', null, t('seq.soon'))); // a finished chapter shows the chapter-complete scene instead (chapter-end.js)
   }
 
