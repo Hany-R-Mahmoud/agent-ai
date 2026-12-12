@@ -14,6 +14,7 @@ import { labCard } from './lab-card.js';
 import { creditsView } from './credits.js';
 import { chapterEnd } from './chapter-end.js';
 import { createStage } from './stage.js';
+import { authoredRules } from '../engine/authored.js';
 
 // Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
 const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
@@ -40,8 +41,10 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   let indexOpen = false; // the chapter index sheet
   let indexUi = null;
   let openUi = null; // a room opening, when one is due
-  let intakeComplete = false;
+  let prevStep = game.state.step;
+  let completedRoom = null;
   let save = readSave(); // read once per render: best, seals, reviews, answers
+  const chapterId = /^data\/([^/]+)\/?$/.exec(chapter.base)?.[1];
 
   // Report Clerk reactions to the harness. The visible portrait changes pose only on a ruling.
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,6 +63,19 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     else if (was === 'bench') actorPose = actorPose === 'work' && now < poseHoldUntil ? 'react' : 'work';
     else actorPose = actorPose === 'react' && now < poseHoldUntil ? 'work' : 'react';
     poseHoldUntil = now + 240;
+    const fromStep = prevStep;
+    const next = game.state;
+    prevStep = next.step;
+    if (id === 'continue' && onHall && !next.solo && !next.epSteps && fromStep && fromStep !== next.step) {
+      const fromRoom = chapter.rooms.find((r) => r.steps?.[1] === fromStep);
+      const toRoom = chapter.rooms.find((r) => r.steps?.[0] === next.step);
+      if (fromRoom && toRoom && fromRoom !== toRoom && fromRoom !== chapter.rooms.at(-1)
+          && Boolean(fromRoom.title) && (was === 'lab' || was === 'ruling')
+          && !next.done.includes(next.step) && !(next.seenRooms ?? []).includes(toRoom.id)
+          && game.roomLit(fromRoom.id)) {
+        completedRoom = fromRoom;
+      }
+    }
   });
   window.__GA_LIFE__ = () => {
     const world = root.querySelector('[data-ga-world]');
@@ -153,8 +169,11 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     const s = game.state;
     const key = `${s.phase}:${s.step}`;
     const benchScroll = key === lastKey ? root.querySelector('.work-desk')?.scrollTop : 0;
+    if (s.step !== prevStep) {
+      prevStep = s.step;
+      completedRoom = null;
+    }
     if (key !== lastKey) {
-      intakeComplete = false;
       sheetOpen = true;
       bookOpen = false;
       openRules = new Set();
@@ -166,22 +185,21 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     indexUi = null;
     openUi = null;
     save = readSave();
-    if (intakeComplete) {
-      const room = chapter.rooms.find((entry) => entry.id === 'C1-room-intake');
-      const title = t('roomEnd.complete', { room: room.title ?? t(room.nameKey) });
+    if (completedRoom) {
+      const title = t('roomEnd.complete', { room: completedRoom.title ?? t(completedRoom.nameKey) });
       const heading = h('h2', { tabindex: -1 }, title);
       root.replaceChildren(h('main.screen', null,
-        h('header.bar.chapter-navigation', null, hallButton(() => { game.act('continue'); onHall(); })),
+        h('header.bar.chapter-navigation', null, hallButton()),
         h('article.sheet.compact.opening', { 'aria-label': title },
           h('div.opentext', null, heading,
             h('div.cardrow', null,
-              h('button.pill.fwd', { type: 'button', onclick: () => game.act('continue') }, t('roomOpen.continue')))))));
+              h('button.pill.fwd', { type: 'button', onclick: () => { completedRoom = null; render(); } }, t('roomOpen.continue')))))));
       heading.focus();
       return;
     }
     // Credits and the chapter-complete scene (all required steps done; the index opens over the room) are whole pages
     if (creditsOpen || (s.phase === 'soon' && chapterComplete(steps, s.done) && !indexOpen)) {
-      const page = creditsOpen ? creditsView({ onClose: () => showCredits(false) }) : chapterEnd(game, { onIndex: () => showIndex(true), onCredits: () => showCredits(true), onHall });
+      const page = creditsOpen ? creditsView({ onClose: () => showCredits(false), chapterId }) : chapterEnd(game, { onIndex: () => showIndex(true), onCredits: () => showCredits(true), onHall });
       if (creditsOpen && onHall) page.el.querySelector('header')?.append(hallButton());
       root.replaceChildren(page.el);
       page.focus();
@@ -223,8 +241,9 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     const c = s.case;
     // a bench states its task as an action; a family with no line of its own keeps the first sentence of the capsule's question
     const taskKey = `bench.task.${s.family}`;
+    const hasTask = t(taskKey) !== taskKey;
     const rawAsk = c ? (plugins[s.family]?.ask?.(c) ?? c.ask) : '';
-    const ask = c ? (t(taskKey) !== taskKey ? t(taskKey) : rawAsk.split(/(?<=[.?!]) /)[0]) : '';
+    const ask = c ? (authoredRules(c) && c.ask ? rawAsk : hasTask ? t(taskKey) : rawAsk.split(/(?<=[.?!]) /)[0]) : '';
     return h('div.ticket', null,
       h('small', null, h('span.cs', null, t('bench.customer'), s.nCases > 1 ? ' · ' : ''), s.nCases > 1 ? t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases }) : ''),
       ask, c.synthetic || c.Note ? h('span.eg', null, t('example.data')) : null);
@@ -314,8 +333,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   function card(s) {
     const st = steps.find((x) => x.step === s.step);
     if (s.phase === 'lab') {
-      const endIntake = onHall && !s.solo && st.step === 'C1-S008' && game.roomLit(st.room);
-      return labCard(game, st, labStars, endIntake ? () => { intakeComplete = true; render(); } : undefined);
+      return labCard(game, st, labStars);
     }
     return h('div.stepcard', null, h('small', null, st.step), h('h2', null, st.heading), h('p', null, t('seq.soon'))); // a finished chapter shows the chapter-complete scene instead (chapter-end.js)
   }
@@ -538,6 +556,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       return;
     }
     if (e.key === 'Escape') {
+      if (completedRoom) return;
       if (indexOpen) showIndex(false);
       else if (s.held) game.act('cancel');
       else if (reader?.el?.isConnected) return;

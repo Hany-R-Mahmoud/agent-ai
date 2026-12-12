@@ -8,9 +8,9 @@
   --muted: #F1F5F9;
   --line-soft: #E2E8F0;
   --dim: #1E293BD1;
-  --tray: rgba(255, 253, 245, 0.44);
-  --white-scrim: rgba(255, 255, 255, 0.46);
-  --tag-scrim: rgba(255, 253, 245, 0.94);
+  --tray: #FFFDF5;
+  --white-scrim: #FFFFFF;
+  --tag-scrim: #FFFDF5;
 
   /* colour: the four confetti hues, plus a darker violet for text-bearing fills (white on it is 5.7:1; white on --violet is 4.2:1) */
   --violet: #8B5CF6;
@@ -25,11 +25,11 @@
   --pink-tint: #FCE7F3;
   --amber-tint: #FEF3C7;
   --mint-tint: #D1FAE5;
-  --violet-scrim: rgba(237, 233, 254, 0.46);
-  --pink-scrim: rgba(252, 231, 243, 0.46);
-  --amber-scrim: rgba(251, 191, 36, 0.44);
-  --mint-scrim: rgba(209, 250, 229, 0.46);
-  --muted-scrim: rgba(241, 245, 249, 0.46);
+  --violet-scrim: #EDE9FE;
+  --pink-scrim: #FCE7F3;
+  --amber-scrim: #FEF3C7;
+  --mint-scrim: #D1FAE5;
+  --muted-scrim: #F1F5F9;
   --dot-violet: #C4B5FD;
   --dot-slate: #CBD5E1;
 

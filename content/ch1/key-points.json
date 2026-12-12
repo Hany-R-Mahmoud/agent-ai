@@ -369,13 +369,6 @@
             198,
             206
           ]
-        },
-        {
-          "text": "A basic ReAct loop adds each action and result to history. It ends on a final answer or when the harness reaches its limit.",
-          "lines": [
-            207,
-            277
-          ]
         }
       ]
     },
@@ -440,13 +433,6 @@
           "lines": [
             461,
             474
-          ]
-        },
-        {
-          "text": "A workflow follows predefined paths. An autonomous agent chooses its next action from feedback. One system can combine both.",
-          "lines": [
-            499,
-            513
           ]
         }
       ]

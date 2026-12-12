@@ -60,5 +60,16 @@
 
 .sort-desk .lever:disabled {
   cursor: default;
-  opacity: .65;
+  background: var(--muted);
+  color: var(--fg-soft);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.sort-desk .lever:disabled .lbl {
+  color: var(--fg-soft);
+}
+
+.sort-desk .lever:disabled .slot-line {
+  background: var(--fg-soft);
 }

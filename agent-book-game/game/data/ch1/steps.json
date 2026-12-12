@@ -181,7 +181,7 @@
   ],
   "family": "messages",
   "challenge": "missing-result",
-  "tag": null,
+  "tag": "messages",
   "firstPass": [
    "C1-S011-1",
    "C1-S011-2"
@@ -218,7 +218,7 @@
   ],
   "family": "run-loop",
   "challenge": "react",
-  "tag": null,
+  "tag": "run-loop",
   "firstPass": [
    "C1-S013-1",
    "C1-S013-2"
@@ -400,7 +400,7 @@
   ],
   "family": "injection",
   "challenge": "guardrails",
-  "tag": null,
+  "tag": "injection",
   "firstPass": [
    "C1-S024-1",
    "C1-S024-2",

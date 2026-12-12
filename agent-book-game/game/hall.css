@@ -21,13 +21,29 @@
 }
 
 .book-hall-list {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   padding: 18px;
   list-style: none;
   border-radius: var(--r-lg);
-  background: var(--dot-slate) center / cover no-repeat;
+  background: var(--bg) center / cover no-repeat;
+}
+
+.book-hall-list::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 253, 245, 0.64);
+  backdrop-filter: blur(2px) saturate(0.7);
+  pointer-events: none;
+}
+
+.book-hall-list > li {
+  position: relative;
+  z-index: 1;
 }
 
 .book-hall-tile {

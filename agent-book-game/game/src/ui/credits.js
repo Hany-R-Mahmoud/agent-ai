@@ -8,7 +8,9 @@ export const REPO = `https://github.com/bojieli/ai-agent-book/tree/${COMMIT}`;
 const out = { target: '_blank', rel: 'noopener noreferrer' };
 let licenceText = null; // fetched once; the page may be drawn again (a resize) while it is open
 
-export function creditsView({ onClose }) {
+export function creditsView({ onClose, chapterId }) {
+  const changesKey = chapterId ? `credits.changes.${chapterId}` : 'credits.changes';
+  const changes = t(changesKey) !== changesKey ? t(changesKey) : t('credits.changes');
   const back = h('button.pill.crback', { type: 'button', onclick: onClose }, t('index.back'));
   const licence = h('pre.crlic', { tabindex: '0', role: 'region', 'aria-label': t('credits.licenceAria') });
   const fail = () => licence.replaceWith(h('p.crfail', { role: 'status' }, t('credits.licenceFail')));
@@ -30,7 +32,7 @@ export function creditsView({ onClose }) {
           h('a.pill', { href: REPO, ...out }, t('credits.repo')),
           h('p.crcommit', null, t('credits.commit', { id: COMMIT }))),
         h('p.crlicensed', null, t('credits.licensed')),
-        h('section', null, h('h3', null, t('credits.changesHead')), h('p.crchanges', null, t('credits.changes'))),
+        h('section', null, h('h3', null, t('credits.changesHead')), h('p.crchanges', null, changes)),
         h('section', null,
           h('h3', null, t('credits.licenceHead')), licence,
           h('a.pill', { href: 'LICENSE-book.txt', ...out }, t('credits.licenceFile'))),

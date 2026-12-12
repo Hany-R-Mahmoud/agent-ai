@@ -53,6 +53,7 @@
   "credits.licensed": "Licensed under the Apache License 2.0",
   "credits.changesHead": "Statement of changes",
   "credits.changes": "Chapter 2 text, figures and reference answers are shown unchanged, split into pages. Challenges, cases and rulings are new material based on the chapter.",
+  "credits.changes.ch1": "Chapter 1 text, figures and reference answers are shown unchanged, split into pages. Challenges, cases and rulings are new material based on the chapter.",
   "credits.licenceHead": "Licence text",
   "credits.licenceAria": "Apache License 2.0, full text",
   "credits.licenceFile": "Open the licence file",

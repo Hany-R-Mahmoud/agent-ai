@@ -37,7 +37,7 @@ div.ly-field { min-height: 40px; box-shadow: none; }
 .ly-field .ly-fn { font: 700 var(--fs-sm)/1.1 var(--font-body); }
 .ly-field .ly-fo { font-size: var(--fs-xs); line-height: 1.1; color: var(--fg-soft); }
 button.ly-field[data-held] { background: var(--amber); outline: 3px dashed var(--fg); outline-offset: 2px; }
-button.ly-field:disabled { background: var(--muted); border-style: dashed; box-shadow: none; opacity: .7; }
+button.ly-field:disabled { background: var(--muted); color: var(--fg-soft); border-style: dashed; box-shadow: none; }
 .ly-slot { min-width: 96px; min-height: var(--tap); padding: 0 12px; background: var(--white); border: var(--bw) dashed var(--fg); border-radius: var(--r-sm); font: 700 var(--fs-sm)/1 var(--font-body); color: var(--fg); }
 .ly-empty { align-self: center; font-size: var(--fs-xs); font-weight: 700; color: var(--fg-soft); padding: 0 4px; min-height: 40px; display: flex; align-items: center; }
 .ly-shared { flex: 0 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 8px; background: var(--mint-tint); border: var(--bw) solid var(--fg); border-left: 8px solid var(--mint); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); }

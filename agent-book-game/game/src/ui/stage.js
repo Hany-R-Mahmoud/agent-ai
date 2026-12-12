@@ -1,14 +1,12 @@
-// Full-room backdrop with fixed decorative dots on a responsive canvas.
-const MOTES = Array.from({ length: 20 }, (_, i) => {
-  const col = i % 5;
-  const row = Math.floor(i / 5);
-  return {
-    ax: (col + 0.5) / 5,
-    ay: (row + 0.5) / 4,
-    phase: i * 1.17,
-    color: ['rgba(124, 58, 237, 0.22)', 'rgba(244, 114, 182, 0.20)', 'rgba(251, 191, 36, 0.24)', 'rgba(52, 211, 153, 0.20)'][i % 4],
-  };
-});
+// Full-room backdrop with quiet scrim and optional still dots in wide outer margins only.
+const MARGIN_MOTES = [
+  { side: 'left', y: 0.22, color: 'rgba(124, 58, 237, 0.22)' },
+  { side: 'left', y: 0.50, color: 'rgba(244, 114, 182, 0.20)' },
+  { side: 'left', y: 0.78, color: 'rgba(52, 211, 153, 0.20)' },
+  { side: 'right', y: 0.22, color: 'rgba(251, 191, 36, 0.24)' },
+  { side: 'right', y: 0.50, color: 'rgba(124, 58, 237, 0.22)' },
+  { side: 'right', y: 0.78, color: 'rgba(244, 114, 182, 0.20)' },
+];
 
 export function createStage() {
   const canvas = document.createElement('canvas');
@@ -75,7 +73,10 @@ export function createStage() {
       const dh = img.naturalHeight * scale;
       const dx = (w - dw) * 0.5;
       const dy = (h - dh) * scene.focalTop;
+      ctx.save();
+      if (scene.roomId !== 'title') ctx.filter = 'blur(2px) saturate(0.7)';
       ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.restore();
       canvas.dataset.loaded = '1';
     } else {
       canvas.dataset.loaded = '0';
@@ -86,25 +87,23 @@ export function createStage() {
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Subtle paper veil keeps foreground cards and slate typography crisp over detailed backdrops.
-    ctx.fillStyle = 'rgba(255, 253, 245, 0.14)';
+    // Cream scrim pushes room art back so the opaque play layer stands apart cleanly.
+    ctx.fillStyle = scene.roomId === 'title' ? 'rgba(255, 253, 245, 0.24)' : 'rgba(255, 253, 245, 0.64)';
     ctx.fillRect(0, 0, w, h);
 
-    // Keep the same dot sizes, colors and starting positions at every frame.
-    const minDim = Math.min(w, h);
-    const radius = Math.max(4, minDim * 0.019);
-    const orbit = Math.max(6, minDim * 0.04);
-    for (const m of MOTES) {
-      const cx = m.ax * w + Math.cos(m.phase) * orbit;
-      const cy = m.ay * h + Math.sin(m.phase * 1.85) * orbit;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.fillStyle = m.color;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius * 0.42, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 253, 245, 0.34)';
-      ctx.fill();
+    // Keep decorative dots still and strictly in empty wide outer margins, never behind play areas.
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    if (scene.roomId !== 'title' && w / dpr >= 1200) {
+      const radius = 6 * dpr;
+      const inset = 14 * dpr;
+      for (const m of MARGIN_MOTES) {
+        const cx = m.side === 'left' ? inset : w - inset;
+        const cy = m.y * h;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = m.color;
+        ctx.fill();
+      }
     }
   }
 
