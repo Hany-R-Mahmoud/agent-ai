@@ -1,0 +1,161 @@
+{
+  "session": {
+    "id": "92ce7e64-fa5e-4055-a449-14ea7bcad56f",
+    "buildDigest": "sha256:23d87da06a5d1ab21b31117b4377f4c9e4b4b10aa708e1eff37e7156e3b6c051"
+  },
+  "reviewer": "claude-sonnet-5-5 / art-review worker (independent, fresh browser profile, port 5473)",
+  "builder": "claude-code",
+  "round": 1,
+  "verdict": "fail",
+  "visualReviewerDecided": true,
+  "visualEvidence": {
+    "openings": {
+      "en": {
+        "desktop": "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-01-title.png",
+        "phone": "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-01-title.png"
+      }
+    },
+    "midPlay": "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-07-bench-early-S007.png",
+    "result": "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-08-ruling-early-S007.png"
+  },
+  "ratings": {
+    "silhouette": 3,
+    "material": 3,
+    "lighting": 3,
+    "animation": 2,
+    "effects": 2,
+    "composition": 3,
+    "palette": 4,
+    "ui": 3,
+    "identity": 3,
+    "life": 2
+  },
+  "firstFailedCriterion": {
+    "silhouette": "4: one cast member only (the Clerk), same pose and crop on every screen; no cast to compare silhouettes (desktop-07-bench-late-S073.png)",
+    "material": "4: flat vector fills by design; no wear or material-specific highlight on large surfaces (desktop-07-bench-mid-S034.png)",
+    "lighting": "4: hard offset shadows are consistent but there is no value plan or focal contrast on the bench stage; the white stage card is the brightest mass and the Send lever, not the puzzle, draws the eye (desktop-07-bench-mid-S034.png)",
+    "animation": "3: no idle life seen on the Clerk across the title, bench, ruling and lab shots (not measured with frame sequences)",
+    "effects": "3: no anticipation-impact-dissipation seen; pulling Send gives a text modal (desktop-08-ruling-early-S007.png)",
+    "composition": "4: no single focal point per state on the late bench; two equal panels and an empty centre (desktop-07-bench-late-S073.png); on phone the top band is crammed (phone-07-bench-late-S073.png)",
+    "palette": "5: not claimed; cream, slate, violet, pink, amber and mint hold across all captures",
+    "ui": "4: the UI is the board; it is paper-card styled but not built from world materials, and there is no scene behind it on benches",
+    "identity": "4: the room art appears only on title and room-intro; bench, lab and question screens drop the world layer (desktop-09-lab-S011.png)",
+    "life": "3: one character, no second actor, no NPC exchange, no visible reaction to Send (desktop-08-ruling-early-S007.png)"
+  },
+  "defects": [
+    {
+      "severity": "flagship-candidate",
+      "dimension": "life",
+      "shot": "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-08-ruling-early-S007.png",
+      "viewport": "1280x800 and 390x844, English",
+      "what": "The Clerk portrait, yellow circle and green triangle are the same on titles, benches (S007, S034, S073), the lab (S011), the ruling and the question screen. After a wrong Send the ruling says 'The Clerk sends the capsule back.' but the portrait keeps the same smile and pose, and the ruling is a text-heavy modal. Nobody lives in the place and the stage does not react to the player. Motion was not captured, so an idle loop or reaction I could not see would downgrade this to major.",
+      "closes": "A visible Clerk state change on Send (and on a win), shown before the modal text."
+    },
+    {
+      "severity": "major",
+      "dimension": "ui",
+      "shot": "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-07-bench-late-S073.png",
+      "viewport": "1280x800",
+      "what": "Late bench (S073 Delegate): the 'Main desk' and 'Annex door' panels are each about 350x250 px with one line of text in the top fifth, and the middle drop zone is mostly empty around one small parcel. Lab S011 (desktop-09-lab-S011.png): the right 55% of the top band is empty and a small card floats in an empty stage. The A9 empty-panel check was not run; by eye several panels are more than half empty.",
+      "closes": "Fill the drop targets with art (desk, annex door) or shrink them to the content."
+    },
+    {
+      "severity": "major",
+      "dimension": "composition",
+      "shot": "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-07-bench-late-S073.png",
+      "viewport": "390x844",
+      "what": "On phone benches the top band packs portrait, slip text, hall-map note, tube and lamps into about 240 px. On S073 the slip text touches the 'Capsule stars so far' line; the 'Lamps: a wrong Send dims one' label splits over three short lines; the room pill truncates ('Press and Ann...'). On S034 (phone-07-bench-mid-S034.png) the stage card scrolls and the fifth gate ('Verify') is hidden with no scroll cue. On S007 (phone-07-bench-early-S007.png) 'hook' and 'ribbon end' labels sit on the ribbon at the card edge.",
+      "closes": "Drop the hall-map note and lamp label on phone, or move them below the stage, and give the room pill its own line."
+    },
+    {
+      "severity": "major",
+      "dimension": "ui",
+      "shot": "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-09-lab-S011.png",
+      "viewport": "1280x800 and 390x844",
+      "what": "The lab heading ('Local LLM service deployment and tool calling') has a heavy violet focus rectangle that reads as a stray box around the title in both sizes.",
+      "closes": "Use a focus style for the heading that matches the card border, or remove programmatic focus ring on the heading."
+    },
+    {
+      "severity": "major",
+      "dimension": "composition",
+      "shot": "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-01-title.png",
+      "viewport": "1280x800",
+      "what": "The title art sits in a 1066 px column with hard vertical cut edges at x=107 and x=1173 against a lighter dotted page; the pipes are chopped at the edges, a pink circle sits under the Credits button and the title card runs to the bottom edge (button about 10 px from the bottom, card corners cut). On phone (phone-01-title.png) the same screen is clean.",
+      "closes": "Let the art fill the width or fade into the page; give the card bottom padding."
+    },
+    {
+      "severity": "minor",
+      "dimension": "ui",
+      "shot": "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-10-last-step.png",
+      "viewport": "1280x800",
+      "what": "The thought-question screen (S075) is a plain form in a large white modal that is about a quarter empty at the bottom. The Index lists S075 to S083 as 'Not built yet' while S075 renders a full question: label and screen disagree."
+    }
+  ],
+  "strengths": [
+    "The owner's Playful Geometric look is applied consistently: cream and slate with violet, pink, amber and mint, 2 px dark borders and hard offset shadows on title, room intro, leaflet, book, index, bench, lab and ruling.",
+    "The title and room-intro illustrations (pipes, capsules, shelves, arched hatch) are bold and recognisable as one game; the Clerk image is used as approved.",
+    "Leaflet key points and the book view are clear, evenly spaced and legible at both sizes; numbered coloured badges, tab buttons and the step strip with ticks read well.",
+    "The early bench (S007) is the most game-like screen: tagged slip cards, ribbon, hooks and lever read as a tactile puzzle on desktop.",
+    "No page errors, failed requests or broken images in either viewport; no horizontal overflow at 390 px."
+  ],
+  "sixPoints": {
+    "aPlaceOnScreen": "partial: a Clerk's hatch panel at the top; benches have no room scene behind them",
+    "someoneLivesThere": "fail in the stills: one static Clerk, no second character",
+    "playerTouchesTheScene": "pass: ribbon, hooks, stamps, parcel and lever are touched objects",
+    "stagedBigMoments": "partial: the room-intro card is staged; rulings are text modals",
+    "uiAsArt": "pass: bold and consistent",
+    "boldIdentity": "pass on title and room intro, weaker on benches"
+  },
+  "answerToTheOwnersQuestion": "A game-flavoured interactive reader: the look is refined and clearly the owner's style on title, room intro, leaflets, book and index, but the benches, lab and question screens read as cards on a form with a static portrait above them.",
+  "answerToTheOwnersWords": "partly: yes at first glance for title, room intro and leaflet; no for the late bench, lab and phone benches, where empty panels and a crammed top band cut the polish",
+  "motionReview": {
+    "status": "not_assessed",
+    "missing": "no clips or frame sequences were captured; idle life, lever feel, lamp-dim and ruling timing are unjudged",
+    "ratings": {}
+  },
+  "notAssessed": [
+    "Chinese locale (build seen in English only; the brief asked for one locale)",
+    "Motion, idle and input feel; audio",
+    "Automated checks A1 to A17 (not run); the empty-panel and contrast calls above are by eye",
+    "Blind A/B pairs against a reference board (the brief set the owner's look as the standard)",
+    "A true chapter-end screen: jumping to S074 and clicking through ended on the first thought question (S075); no chapter-complete screen was reached",
+    "Benches were reached by editing the local save to open S007, S034 and S073 (early, middle, late); a correct-answer win ruling was not captured, only wrong-Send rulings"
+  ],
+  "summary": "Independent review of the final build at 1280x800 and 390x844 in English: the owner's Playful Geometric look is applied consistently and the title, room-intro, leaflet, book and index screens look refined, but the benches, lab and question screens read as cards over one static Clerk portrait (no second character, no visible reaction to Send), with half-empty panels on the late bench and lab and a crammed top band on phone benches. Verdict fail on current evidence: life, animation and effects rate 2 (motion not captured), the mean is 2.8, and one flagship-candidate defect (static cast ignoring the player) is open pending a motion capture.",
+  "visualEvidenceAll": {
+    "desktopEn": [
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-01-title.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-02-room-intro.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-03-leaflet-keypoints.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-04-book-open.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-05-index.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-09-lab-S011.png"
+    ],
+    "phoneEn": [
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-01-title.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-02-room-intro.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-03-leaflet-keypoints.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-04-book-open.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-05-index.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-09-lab-S011.png"
+    ],
+    "midPlay": [
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-07-bench-early-S007.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-07-bench-mid-S034.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-07-bench-late-S073.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-07-bench-early-S007.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-07-bench-mid-S034.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-07-bench-late-S073.png"
+    ],
+    "result": [
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-08-ruling-early-S007.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-08-ruling-mid-S034.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-08-ruling-late-S073.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-08-ruling-early-S007.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/desktop-10-last-step.png",
+      "qa/sessions/art-review-2026-12-11T22-28-52-366Z-qF4Mdl/shots/phone-10-last-step.png"
+    ],
+    "desktopZh": null,
+    "phoneZh": null
+  }
+}
