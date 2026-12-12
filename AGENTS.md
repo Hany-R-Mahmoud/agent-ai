@@ -43,14 +43,14 @@ Chapter pipeline:
 1. A chapter is content on the existing game: reading units, key points, rulings, thought questions, cases and room art. Don't change the step machine, reading, save, transfer, style or harness adapter unless the chapter cannot be built without it; record the reason in `docs/PLAN.md`.
 2. Challenges reuse the existing bench families first. Before planning a chapter, list which existing family fits each challenge. A new family needs a written reason in `docs/PLAN.md`. The family fit for Chapter 1 is in the Chapter 1 package's `PREP.md`.
 3. The lead decides the rooms from the chapter's challenges. For each room image, the lead writes a prompt in the chapter's `visual-assets-prompt.md`; the owner generates the images, and grey placeholder shapes stand in until they arrive.
-4. The owner plays the first finished room of the chapter before the rest is built. Their words decide what changes.
+4. Owner decision, 2026-12-12 (after Chapter 1): the owner does not play each chapter. The lead sends screenshots of the first finished room and keeps building; owner words, when they come, decide what changes. A chapter closes when its end-of-chapter checks pass and the open failures are in `REPORT.md`.
 
 Test budget:
 1. While building: only the tests for the changed files.
 2. At each merge: `node tools/check.mjs` and the unit tests, once.
 3. At the end of the chapter, once: the journeys, `npx ga spec-check agent-book-game --lint` and `npx ga verify agent-book-game`.
 4. Never run a suite again unless its inputs changed. Reuse the last log.
-5. `review`, `art-review` and `blind`: once per chapter, after the owner has played it. Findings go to the owner as a list; the owner picks what to fix.
+5. `review`, `art-review` and `blind`: only when the owner asks. Findings go to the owner as a list; the owner picks what to fix.
 6. One fix round per failure group. What still fails goes into `REPORT.md` and `PROGRESS.md` Appendix D.
 7. A suite that hangs or doesn't run is a Game-Anything problem. Record it once with its log; don't change game code to satisfy it.
 8. Publish-only checks (security headers, page sweeps at six sizes) run only when the owner says publish.
