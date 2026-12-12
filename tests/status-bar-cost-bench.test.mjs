@@ -14,10 +14,15 @@ const UNITS = [10000, 1000, 100, 10, 1];
 
 function setDial(ctx, f, v) {
   let whole = Math.floor(v + 1e-9);
-  for (const u of UNITS) for (let n = Math.floor(whole / u), i = 0; i < n; i += 1) plugin.act(ctx, `dial:${f}:${u}`);
-  whole %= 1;
+  // Test-helper fix (the old loop never took a unit off `whole`, so 8,100 stepped 8 x 1k + 81 x 100 + ...): each step size takes its share, the rest goes on.
+  for (const u of UNITS) {
+    const n = Math.floor(whole / u);
+    for (let i = 0; i < n; i += 1) plugin.act(ctx, `dial:${f}:${u}`);
+    whole -= n * u;
+  }
   const fr = Math.round((v - Math.floor(v + 1e-9)) * 100);
   for (let i = 0; i < Math.round(fr / 5); i += 1) plugin.act(ctx, `dial:${f}:0.05`);
+  if (ctx.build[f] === null) { plugin.act(ctx, `dial:${f}:1`); plugin.act(ctx, `dial:${f}:-1`); } // 0 is a real answer (R = 0 makes replacing free), but an untouched dial is unset
 }
 
 function playKey(c) {

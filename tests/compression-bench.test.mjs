@@ -38,10 +38,11 @@ test('threshold: hold on 90,000 is right and tagged follow; pull is wrong and ta
 
 test('usage: tiles add to the running total; handles judge the right quantity (K42)', () => {
   const c = byId('trig-cumulative-vs-latest');
-  const right = play(c, ['tile:0', 'tile:1', 'tile:2', 'handle:total:hold', 'handle:latest:hold']);
+  // The answer key (data/expected/compression.json): 150,000 cumulative is over the 102,400 line (pull), the latest 60,000 is not (hold).
+  const right = play(c, ['tile:0', 'tile:1', 'tile:2', 'handle:total:pull', 'handle:latest:hold']);
   assert.equal(plugin.engineBuild(right).cumulative, 150000);
   assert.equal(fam.check(c, plugin.engineBuild(right)).ok, true);
-  const wrong = play(c, ['tile:0', 'tile:1', 'tile:2', 'handle:total:pull', 'handle:latest:hold']);
+  const wrong = play(c, ['tile:0', 'tile:1', 'tile:2', 'handle:total:hold', 'handle:latest:hold']);
   assert.deepEqual(plugin.tags(wrong, 'send'), ['K42:violate']);
   plugin.act(right, 'tile:1'); // tap again takes the tile out
   assert.equal(plugin.engineBuild(right).cumulative, 100000);
@@ -76,8 +77,17 @@ test('effects: probe lines show observable numbers only; ruling lists each field
   assert.match(ruling[0], /you set pull, the key is hold \(K41\)/);
 });
 
-test('part b kinds are not played here: no moves, an empty build, no ruling lines', () => {
+// Stale-test update: compression part b (S070, f271108) made the keep kinds playable; the plugin routes them to compression-keep.js (full cover in compression-keep-bench.test.mjs).
+test('part b kinds are routed to the keep module: 7 puts and 12 picks, an unsorted build, one ruling line per item', () => {
   const c = byId('keep-sort');
-  assert.deepEqual(plugin.legal({ case: c, build: plugin.init(c) }), []);
-  assert.deepEqual(plugin.effects({ case: c, build: {} }, null, []), []);
+  const ctx = { case: c, build: plugin.init(c) };
+  const moves = plugin.legal(ctx).map((a) => a.id);
+  assert.equal(moves.filter((id) => id.startsWith('put:')).length, 7);
+  assert.equal(moves.filter((id) => id.startsWith('pick:')).length, c.items.length - 1); // the item in hand is not picked again
+  assert.equal(moves.length, 19);
+  assert.deepEqual(plugin.engineBuild(ctx), { actions: {} });
+  assert.equal(fam.check(c, plugin.engineBuild(ctx)).ok, false);
+  const ruling = plugin.effects(ctx, null, []);
+  assert.equal(ruling.length, c.items.length);
+  assert.ok(ruling.every((l) => /K4[34]/.test(l)));
 });

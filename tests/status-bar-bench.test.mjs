@@ -82,9 +82,12 @@ test('tags: a wrong peg is K35, a duplicate counted is K36, the key build follow
   const d = cases.find((x) => x.id === 'count-duplicate-notice');
   const dup = ctxOf(d);
   plugin.act(dup, 'pick:0'); plugin.act(dup, 'put:Xfinity');
+  plugin.act(dup, 'pick:2'); plugin.act(dup, 'put:Xfinity'); // c2 placed: [Xfinity, -, Xfinity]
   plugin.act(dup, 'pick:1');
+  // The check reads the board, not the pegs one by one: with c2 still on the spike the unmerged duplicate would read Xfinity 2, which is the key, so it is only
+  // wrong once c2 is placed too (Xfinity 3, key 2). The answer key (data/expected/status-bar.json) is the board, so the engine tag follows it.
   assert.deepEqual(plugin.tags(dup, 'put:Xfinity'), ['K36:violate']);
-  assert.deepEqual(plugin.tags(dup, 'merge:0'), []); // c2 is not placed yet, so the build is not complete and not wrong
+  assert.deepEqual(plugin.tags(dup, 'merge:0'), ['K35:follow', 'K36:follow']);
   assert.deepEqual(plugin.tags(playKey(d), 'send'), ['K35:follow', 'K36:follow']);
 });
 
@@ -102,7 +105,15 @@ test('a TODO stamp: pick, then accept or refuse; the ruling line names K37 when 
   assert.equal(fam.check(todo, plugin.engineBuild(ctx)).ok, true);
 });
 
-test('status-cost (part b) has no moves yet', () => {
+// Stale-test update: status-bar part b (S061, d993dde) gave the cost kind moves; the plugin hands them over to status-bar-cost.js (full cover in status-bar-cost-bench.test.mjs).
+test('status-cost (part b) has moves: pick the chip or step a dial, then three lanes and a cancel while it is held', () => {
   const cost = cases.find((x) => kindOf(x) === 'cost');
-  assert.deepEqual(plugin.legal(ctxOf(cost)), []);
+  const ids = (ctx) => plugin.legal(ctx).map((a) => a.id);
+  const idle = ids(ctxOf(cost));
+  assert.equal(idle[0], 'pick:chip');
+  assert.equal(idle.length, 1 + 2 * 6 * 2); // both dials, six steps each way
+  assert.ok(idle.includes('dial:replaceCost:-10000') && idle.includes('dial:appendCost:0.05'));
+  const held = ctxOf(cost);
+  plugin.act(held, 'pick:chip');
+  assert.deepEqual(ids(held).filter((id) => !id.startsWith('dial:')), ['put:replace', 'put:append', 'put:equal', 'cancel']);
 });

@@ -30,12 +30,23 @@ test('the repository link carries the commit the lab data pins', async () => {
   assert.ok(fs.existsSync(path.join(game, 'fonts/OFL-Outfit.txt')) && fs.existsSync(path.join(game, 'fonts/OFL-PlusJakartaSans.txt')));
 });
 
-test('vercel.json: static output, no build, Git deploys only from main', () => {
-  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')), {
+// Stale-test update: pack-fix (bd15c94) added the security and content-type headers to vercel.json.
+test('vercel.json: static output, no build, Git deploys only from main, security and type headers', () => {
+  const { headers, ...rest } = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  assert.deepEqual(rest, {
     framework: null,
     outputDirectory: 'agent-book-game/game',
     git: { deploymentEnabled: { '*': false, main: true } },
   });
+  const by = Object.fromEntries(headers.map((h) => [h.source, Object.fromEntries(h.headers.map((x) => [x.key, x.value]))]));
+  assert.deepEqual(Object.keys(by), ['/(.*)', '/(.*)\\.json', '/(.*)\\.webmanifest']);
+  const all = by['/(.*)'];
+  assert.match(all['Content-Security-Policy'], /^default-src 'self'; /);
+  assert.ok(!/unsafe-|https?:/.test(all['Content-Security-Policy']));
+  assert.equal(all['X-Content-Type-Options'], 'nosniff');
+  assert.equal(all['Referrer-Policy'], 'no-referrer');
+  assert.equal(by['/(.*)\\.json']['Content-Type'], 'application/json; charset=utf-8');
+  assert.equal(by['/(.*)\\.webmanifest']['Content-Type'], 'application/manifest+json; charset=utf-8');
 });
 
 test('every credits.* and chapter.* key the new screens use is defined', () => {
