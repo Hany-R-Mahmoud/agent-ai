@@ -1,8 +1,7 @@
 // window.__GA__ (Game API v1) for the current step: one read step or one challenge. No loss state; exactly one idle action.
 const BEAT = { title: 'opening', read: 'opening', bench: 'bench', ruling: 'ruling', lab: 'closing', soon: 'closing' };
 
-export function installGA(game) {
-  const params = new URLSearchParams(location.search);
+export function installGA(game, params = new URLSearchParams(location.search)) {
   const jsonState = () => game.snapshot();
   const idOf = (a) => (typeof a === 'string' ? a : a?.id);
   const wonNow = () => game.state.finished || (game.state.done.includes(game.state.step) && !game.state.review);
@@ -36,9 +35,9 @@ export function installGA(game) {
   window.__GA__ = api;
   game.subscribe(syncFlow);
   syncFlow();
-  // a plain load keeps the game createGame() resumed from the save. A `?fast=1` load starts where reset(seed) puts it (including seed=1) so initial load matches __GA__.reset(seed)
+  // A `?fast=1` load starts where reset(seed) puts it (including seed=1) so initial load matches __GA__.reset(seed).
   if (params.get('step') || params.get('fast') === '1') api.reset();
-  // Builder-only test hook (?hook=1): jump to any step, finish all 83 in order, read the state. Both work on an in-memory copy of the save.
+  // Builder-only test hook (?hook=1): jump to any step, finish the chapter, read the state. Moves use an in-memory save.
   if (params.get('hook') === '1') {
     window.__abg = { jump: (step) => game.jump(step), finishAll: () => game.finishAll(), state: jsonState };
   }

@@ -13,18 +13,23 @@ export function openingFor(chapter, s) {
   return room && !(s.seenRooms ?? []).includes(room.id) ? room : null;
 }
 
-export function roomOpening(chapter, room, onContinue) {
+export function roomOpening(chapter, room, onContinue, { focusHeading = false } = {}) {
   const go = (e) => { e?.stopPropagation?.(); onContinue(room.id); };
-  const n = chapter.steps.filter((x) => x.room === room.id).length;
+  const n = room.count ?? chapter.steps.filter((x) => x.room === room.id).length;
+  const title = room.title ?? t(room.nameKey);
   const [width, height] = SIZE[room.art] ?? [1200, 900];
   const btn = h('button.openleaf', { type: 'button', 'data-primary': '', onclick: go }, t('roomOpen.continue'));
-  const el = h('article.sheet.compact.opening', { 'aria-label': t(room.nameKey) },
+  const heading = h('h2', { tabindex: focusHeading ? -1 : null }, title);
+  const el = h('article.sheet.compact.opening', { 'aria-label': title },
     // The first room (the area opening) loads at once; later openings load lazily.
-    h('img.openart', { src: `art/${room.art}`, width, height, alt: t(room.nameKey), loading: room === chapter.rooms[0] ? null : 'lazy' }),
+    room.placeholder ? h('div.openart', { 'aria-hidden': 'true' })
+      : h('img.openart', { src: `art/${room.art}`, width, height, alt: title, loading: focusHeading || room === chapter.rooms[0] ? null : 'lazy' }),
     h('div.opentext', null,
+      focusHeading && room.art === 'area-ch2.webp' ? h('div.opencopy', null,
+        h('span.eyebrow', null, t('subtitle')), h('p.opencopy-t', null, t('title'))) : null,
       h('span.eyebrow', null, t('roomOpen.eyebrow')),
-      h('h2', null, t(room.nameKey)),
-      h('p', null, t('roomOpen.count', { n })),
+      heading,
+      h('p', null, room.text ?? t('roomOpen.count', { n })),
       btn));
-  return { el, focus: () => btn.focus({ preventScroll: true }), go };
+  return { el, focus: () => (focusHeading ? heading : btn).focus({ preventScroll: true }), go };
 }

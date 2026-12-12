@@ -3,7 +3,7 @@
 // The machine owns lamps, probes, commits, the ruling, retry, the first-pass list, stars, `best`, the room's cold mark and the save.
 import { families } from './engine/index.js';
 import { plugins } from './ui/benches/index.js';
-import { readSave, writeSave, union, isSaved, onSaveChange, scratch, isScratch } from './save.js';
+import * as saves from './save.js';
 import { nextRequired, isOpen, roomOf, roomLit } from './seq/sequence.js';
 
 export const LAMPS = 3;
@@ -37,8 +37,11 @@ const cloneSnap = (obj) => {
 };
 
 // chapter: loadChapter() result; cases: {family: {cases}} for every family that has a plugin; labs: data/labs.json `labs`.
-export function createGame({ chapter, cases, labs = [] }) {
+export function createGame({ chapter, cases, labs = [], store = saves, sandboxed = false }) {
+  const { readSave, writeSave, isSaved, onSaveChange, scratch, isScratch } = store;
+  const { union } = saves;
   const steps = chapter.steps;
+  const questionOpening = steps.find((step) => step.type === 'question' && step.unit === 'thought-questions');
   const stepOf = (id) => steps.find((x) => x.step === id);
   // engine rulings read {statement, ranges}; rules.json keeps the ranges as `lines` (none for K36)
   const rules = Object.fromEntries(Object.entries(chapter.rules).map(([k, r]) => [k, { ...r, ranges: r.lines ?? [] }]));
@@ -127,7 +130,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     else if (st.type === 'question') {
       // Q1's step opens on the `thought-questions` unit as paged reading (PLAN I-1); a reopened answer shows the book's answer at once
       s.revealed = enough(readSave().answers[st.question]);
-      s.intro = st.question === 'Q1' && !skipIntro;
+      s.intro = st === questionOpening && !skipIntro;
       s.phase = s.intro ? 'read' : 'question';
     }
     else if (st.type === 'challenge' && plugins[st.family] && cases[st.family]) {
@@ -202,7 +205,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     // a reload on Q1 after its opening pages were read goes straight to the question (block 0 and a read on file)
     if (save.at.step && stepOf(save.at.step)) {
       s.cold = save.at.cold ?? null;
-      open(save.at.step, { resume: save.at.block, skipIntro: save.at.block === 0 && (save.reads['thought-questions'] ?? 0) > 0, progress: save.at });
+      open(save.at.step, { resume: save.at.block, skipIntro: save.at.block === 0 && (save.reads[questionOpening?.unit] ?? 0) > 0, progress: save.at });
       // a reload on the last ruling: every capsule is won, so the bench is filed and play moves on
       if (s.family && !s.review && s.caseStars.length >= s.nCases) {
         s.best[s.family] = Math.max(s.best[s.family] ?? 0, Math.min(...s.caseStars));
@@ -252,7 +255,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     if (!ok.length) return null;
     const i0 = Math.abs(Math.trunc(n)) % ok.length;
     const picks = [ok[i0].step, ok[(i0 + 7) % ok.length].step, ok[(i0 + 14) % ok.length].step];
-    return ['S001', ...new Set(picks)];
+    return [steps[0].step, ...new Set(picks)];
   };
 
   function reset(seed = 1, step = null, { scratch: forceScratch = false, episode = false } = {}) {
@@ -260,7 +263,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     s = fresh(Number.isInteger(seed) && seed > 0 ? seed : 1);
     const solo = Boolean(step && stepOf(step));
     const plan = !solo && episode ? episodePlan(s.seed) : null;
-    scratch(solo || forceScratch || Boolean(plan)); // a `?step=` or fast harness run starts on a blank save kept in memory, never localStorage
+    scratch(sandboxed || solo || forceScratch || Boolean(plan)); // a `?step=` or fast harness run starts on a blank save kept in memory, never localStorage
     if (solo) {
       s.solo = true;
       open(step);
@@ -393,16 +396,17 @@ export function createGame({ chapter, cases, labs = [] }) {
 
   const tags = (id) => (s.phase === 'bench' ? plug().tags(ctx(), String(id?.id ?? id)) : []);
 
-  reset(1);
-  resume();
+  reset(1, null, { scratch: sandboxed });
+  if (!sandboxed) resume();
   // another tab changed the save: take its progress in (our own writes re-read first, so nothing is lost). reviews and seals are read from the save when drawn.
-  onSaveChange((save) => {
+  const absorb = (save = readSave()) => {
     if (isScratch()) return;
     s.done = union(s.done, save.done);
     for (const [k, v] of Object.entries(save.best)) s.best[k] = Math.max(s.best[k] ?? 0, v);
     s.labs = save.labs;
     emit();
-  });
+  };
+  const stopSave = onSaveChange(absorb);
   // the builder hooks work on a copy of the save in memory
   const sandbox = () => { if (!isScratch()) scratch(true, readSave()); };
   return {
@@ -410,9 +414,17 @@ export function createGame({ chapter, cases, labs = [] }) {
     get paused() { return paused; },
     setPaused: (on) => { paused = Boolean(on) && s.phase !== 'title' && !s.finished; emit(); },
     markRoomOpened: (roomId) => { if (roomId && !s.seenRooms.includes(roomId)) s.seenRooms.push(roomId); },
-    chapter, labs, rules,
+    chapter, labs, rules, readSave, isScratch, absorb,
+    destroy: () => { stopSave(); listeners.clear(); actors.clear(); },
     reset, act, legal, tags, subscribe: (f) => (listeners.add(f), () => listeners.delete(f)), onAct: (f) => (actors.add(f), () => actors.delete(f)),
     isOpen: openable,
+    startChapter: () => {
+      if (s.phase === 'title' && nextRequired(steps, s.done)) return act('start');
+      if (!nextRequired(steps, s.done) && s.phase !== 'lab') {
+        Object.assign(s, { step: s.step ?? steps.at(-1).step, phase: 'soon', finished: true });
+        emit();
+      }
+    },
     setOpening: (o) => { opening = o; }, // the UI says when a room opening is up (ui/room-open.js) and how to dismiss it
     // a harness episode (window.__GA__.reset without ?step= for seed > 1) walks S001 then three benches
     episodeStep: (seed) => episodePlan(seed)?.[1] ?? null,

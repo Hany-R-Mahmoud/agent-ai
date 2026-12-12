@@ -6,11 +6,11 @@ import { plugins, drags } from './benches/index.js';
 import { initDrag, markDrag } from './drag.js';
 import { readingSheet } from './reading.js';
 import { nextRequired, chapterComplete } from '../seq/sequence.js';
-import { readSave } from '../save.js';
+import { fetchJson } from '../seq/chapter.js';
 import { indexView, starRun, familyName, pointsOf, maxPoints, sealsOfRoom } from './index-view.js';
 import { openingFor, roomOpening } from './room-open.js';
-import { questionSheet, loadQuestions } from './question.js';
-import { labCard, loadLabStars } from './lab-card.js';
+import { questionSheet } from './question.js';
+import { labCard } from './lab-card.js';
 import { creditsView } from './credits.js';
 import { chapterEnd } from './chapter-end.js';
 import { createStage } from './stage.js';
@@ -18,14 +18,14 @@ import { createStage } from './stage.js';
 // Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
 const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
 // The book's footnotes, parsed once; a missing file leaves the notes out.
-const notes = await fetch('data/ch2/book/footnotes.json').then((r) => r.json()).catch(() => ({}));
+export const loadNotes = (base) => fetchJson(`${base}book/footnotes.json`);
 const LETTER = { read: 'r', challenge: 'b', lab: 'l', question: 'q' };
-const questions = await loadQuestions(); // the thought questions (Spec 6a); the machine takes their related units from it
-const labStars = await loadLabStars(); // the book's stars per lab (Spec 6b)
 
-export function mount(root, game) {
-  const { chapter } = game;
-  game.setQuestions(questions);
+export function mount(root, game, { notes = {}, questions = [], labStars = {}, onHall } = {}) {
+  const { chapter, readSave } = game;
+  game.setQuestions(questions); // the thought questions (Spec 6a); the machine takes their related units from it
+  const controller = new AbortController();
+  const { signal } = controller;
   const steps = chapter.steps;
   const units = new Map(); // rendered units, loaded when a leaflet opens
   let sheetOpen = true;
@@ -47,14 +47,14 @@ export function mount(root, game) {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const phoneMedia = matchMedia('(max-width: 600px)');
   const stage = createStage(still);
-  stage.warm(chapter.rooms.map((r) => `art/${r.art}`));
+  stage.warm(chapter.rooms.filter((r) => !r.placeholder).map((r) => `art/${r.art}`));
   let landed = -1e6; // performance.now() of the last bench action
   let clerk = null;
   let actorRev = 0;
   let actorAction = null;
   let actorPose = 'work';
   let poseHoldUntil = -1e6;
-  game.onAct((id, was) => {
+  const stopAct = game.onAct((id, was) => {
     const now = performance.now();
     if (was === 'bench' || was === 'ruling' || was === 'read' || was === 'question' || was === 'lab') landed = now;
     actorRev += 1;
@@ -85,8 +85,9 @@ export function mount(root, game) {
       }],
     };
   };
+  let lifeFrame;
   (function life() {
-    requestAnimationFrame(life);
+    lifeFrame = requestAnimationFrame(life);
     if (!clerk?.isConnected) clerk = root.querySelector('.window .clerk');
     if (!clerk) return;
     if (still.matches) { clerk.style.scale = clerk.style.rotate = clerk.style.translate = ''; return; }
@@ -155,13 +156,14 @@ export function mount(root, game) {
     next.onclick = () => apply(railAt.page + 1);
     apply(railAt.page);
   }
-  window.addEventListener('resize', layoutRail);
+  window.addEventListener('resize', layoutRail, { signal });
 
   const showIndex = (on) => { indexOpen = on; render(); };
   let creditsOpen = false; // the Credits page, opened from the title, the index or the chapter-complete scene; Back returns there
   const showCredits = (on) => { creditsOpen = on; render(); if (!on) root.querySelector('[data-credits]')?.focus({ preventScroll: true }); };
 
   function render() {
+    if (signal.aborted) return;
     const s = game.state;
     const key = `${s.phase}:${s.step}`;
     if (key !== lastKey) {
@@ -178,7 +180,7 @@ export function mount(root, game) {
     save = readSave();
     // Credits and the chapter-complete scene (all required steps done; the index opens over the room) are whole pages
     if (creditsOpen || (s.phase === 'soon' && chapterComplete(steps, s.done) && !indexOpen)) {
-      const page = creditsOpen ? creditsView({ onClose: () => showCredits(false) }) : chapterEnd(game, { onIndex: () => showIndex(true), onCredits: () => showCredits(true) });
+      const page = creditsOpen ? creditsView({ onClose: () => showCredits(false) }) : chapterEnd(game, { onIndex: () => showIndex(true), onCredits: () => showCredits(true), onHall });
       root.replaceChildren(page.el);
       page.focus();
       return;
@@ -307,8 +309,8 @@ export function mount(root, game) {
   function roomView(s) {
     const st = steps.find((x) => x.step === s.step);
     const roomMeta = chapter.rooms.find((r) => r.id === st.room);
-    const roomName = t(roomMeta.nameKey);
-    const roomArt = `art/${roomMeta.art}`;
+    const roomName = roomMeta.title ?? t(roomMeta.nameKey);
+    const roomArt = roomMeta.placeholder ? null : `art/${roomMeta.art}`;
     stage.setScene({ file: roomArt, roomId: roomMeta.id, focalTop: 0.38 });
     const plug = plugins[s.family];
     let desk;
@@ -485,7 +487,7 @@ export function mount(root, game) {
   let swallow = 0;
   // A press on Done whose button was replaced by a render before the release gets no click of its own: treat a release at the same spot as the tap.
   let down = null;
-  root.addEventListener('pointerdown', (e) => { down = { el: e.target.closest('[data-ga-action]'), x: e.clientX, y: e.clientY, at: Date.now() }; }, true);
+  root.addEventListener('pointerdown', (e) => { down = { el: e.target.closest('[data-ga-action]'), x: e.clientX, y: e.clientY, at: Date.now() }; }, { capture: true, signal });
   root.addEventListener('click', (e) => {
     if (Date.now() < swallow) return;
     let el = e.target.closest('[data-ga-action]');
@@ -494,7 +496,7 @@ export function mount(root, game) {
     if (el.dataset.gaAction === 'done' && game.state.phase === 'read' && !fast && !still.matches) return fileIt(el); // the stamp thuds first
     if (el.dataset.line) { jumpLine = Number(el.dataset.line); jumpTo = el.dataset.lineTo ? Number(el.dataset.lineTo) : jumpLine; jumpText = el.dataset.text ?? null; }
     if (!game.act(el.dataset.gaAction)) jumpLine = jumpTo = jumpText = null;
-  });
+  }, { signal });
   document.addEventListener('keydown', (e) => {
     const s = game.state;
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || root.querySelector('dialog[open]') || creditsOpen) return;
@@ -522,9 +524,9 @@ export function mount(root, game) {
       else if (!s.finished) { e.preventDefault(); game.setPaused(true); }
     } else if (s.phase === 'read' && !reader && sheetOpen && s.view === 'full' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.live) { e.preventDefault(); game.act(e.target.dataset.gaAction); }
-  });
+  }, { signal });
   // drags on every bench: ui/drag.js plays the same action ids as tap-pick then tap-drop (descriptors in benches/index.js)
-  initDrag({ root, game, drags, onDrag: () => { swallow = Date.now() + 60; } });
+  initDrag({ root, game, drags, signal, onDrag: () => { swallow = Date.now() + 60; } });
   addEventListener('resize', () => {
     if (game.state.phase === 'title') {
       const file = phoneMedia.matches ? 'art/key-art-tall.webp' : 'art/key-art.webp';
@@ -533,7 +535,7 @@ export function mount(root, game) {
       return;
     }
     if (document.activeElement?.tagName !== 'TEXTAREA') render();
-  }); // a phone keyboard resizes the window: keep the typing
+  }, { signal }); // a phone keyboard resizes the window: keep the typing
 
   // a room opening freezes the room under it: the game lists its Continue (and nothing else) while it is up
   game.setOpening({
@@ -543,7 +545,7 @@ export function mount(root, game) {
       if (due) game.markRoomOpened(due.id);
     },
   });
-  game.subscribe(() => {
+  const stopRender = game.subscribe(() => {
     if (game.state.phase !== 'read' || game.state.turn === 0) {
       clearTimeout(stampTimer);
       stamping = false;
@@ -551,4 +553,15 @@ export function mount(root, game) {
     render();
   });
   render();
+  return () => {
+    controller.abort();
+    stopAct();
+    stopRender();
+    clearTimeout(stampTimer);
+    cancelAnimationFrame(lifeFrame);
+    stage.destroy();
+    reader?.dispose();
+    delete window.__GA_LIFE__;
+    root.replaceChildren();
+  };
 }

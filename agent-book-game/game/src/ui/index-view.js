@@ -2,7 +2,6 @@
 import { h } from './dom.js';
 import { t } from '../i18n.js';
 import { plugins } from './benches/index.js';
-import { readSave } from '../save.js';
 import { points, chapterComplete } from '../seq/sequence.js';
 import { progressUi } from './progress-view.js';
 
@@ -31,7 +30,7 @@ let lastEl = null; // resets default room expansion when the index closes and re
 // onPick(id) opens a step; onClose() closes the index.
 export function indexView(game, { onPick, onClose }) {
   const { steps, rooms } = game.chapter;
-  const save = readSave();
+  const save = game.readSave();
   const s = game.state;
   const required = steps.filter((x) => x.required);
   const doneN = required.filter((x) => s.done.includes(x.step)).length;
@@ -90,7 +89,7 @@ export function indexView(game, { onPick, onClose }) {
       },
     },
       h(`span.lamp${lit ? '' : '.dark'}${sealed ? '.sealed' : ''}`, { role: 'img', 'aria-label': t(lit ? 'index.lampLit' : 'index.lampDark') }),
-      h('span.iroom-name', { id: `ir-${r.id}` }, t(r.nameKey)),
+      h('span.iroom-name', { id: `ir-${r.id}` }, r.title ?? t(r.nameKey)),
       h('span.iroom-meta', null,
         h(`span.rstate.${rState}`, null, t(`index.roomState.${rState}`)),
         h('span.rcount', null, t('index.roomDone', { done: doneCount, total: need.length })),

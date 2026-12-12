@@ -5,7 +5,9 @@ import { t } from '../i18n.js';
 import { enough } from '../game.js';
 
 // data/ch2/questions.json (tools/build-book.mjs buildQuestions): [{id, stars, question (inline html), answer (html), related: [{id, heading}]}]
-export const loadQuestions = (base = 'data/ch2/') => fetch(`${base}questions.json`).then((r) => r.json()).then((j) => j.questions).catch(() => []);
+import { fetchJson } from '../seq/chapter.js';
+
+export const loadQuestions = (base) => fetchJson(`${base}questions.json`).then((j) => j.questions);
 
 let lastKey = ''; // `${step}:${revealed}` of the last slip drawn: tells a save in place from a fresh open
 

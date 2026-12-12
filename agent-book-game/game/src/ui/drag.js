@@ -19,7 +19,8 @@ export function markDrag(root, desc) {
   if (desc) root.querySelectorAll(sourcesOf(desc)).forEach((el) => { if (!el.disabled) el.setAttribute('data-drag-src', ''); });
 }
 
-export function initDrag({ root, game, drags, onDrag }) {
+export function initDrag({ root, game, drags, onDrag, signal }) {
+  const options = { signal };
   let d = null; // { desc, src, x, y, id, ghost, picked }
   let hot = null;
   const lit = (el) => {
@@ -35,7 +36,7 @@ export function initDrag({ root, game, drags, onDrag }) {
     if (!desc || !e.isPrimary || e.button > 0 || game.state.phase !== 'bench') return;
     const src = e.target.closest?.(sourcesOf(desc));
     if (src && !src.disabled) d = { desc, src, x: e.clientX, y: e.clientY, id: e.pointerId, ghost: null, picked: false };
-  });
+  }, options);
   document.addEventListener('pointermove', (e) => {
     if (!d || e.pointerId !== d.id) return;
     if (!d.ghost) {
@@ -54,7 +55,7 @@ export function initDrag({ root, game, drags, onDrag }) {
     Object.assign(d.ghost.style, { left: `${e.clientX + 12}px`, top: `${e.clientY + 12}px` });
     const dst = under(e);
     lit(dst && !dst.disabled ? dst : null);
-  });
+  }, options);
   const end = (e, cancelled) => {
     const x = d;
     if (!x || e.pointerId !== x.id) return;
@@ -74,6 +75,13 @@ export function initDrag({ root, game, drags, onDrag }) {
       ids?.forEach((id) => game.act(id));
     }
   };
-  document.addEventListener('pointerup', (e) => end(e, false));
-  document.addEventListener('pointercancel', (e) => end(e, true));
+  document.addEventListener('pointerup', (e) => end(e, false), options);
+  document.addEventListener('pointercancel', (e) => end(e, true), options);
+  signal?.addEventListener('abort', () => {
+    if (d && root.hasPointerCapture?.(d.id)) root.releasePointerCapture(d.id);
+    d?.ghost?.remove();
+    d = null;
+    lit(null);
+    root.classList.remove('dragging');
+  }, { once: true });
 }

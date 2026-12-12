@@ -5,7 +5,9 @@ import { h } from './dom.js';
 import { t } from '../i18n.js';
 
 // data/ch2/lab-stars.json (tools/build-data.mjs, from content/lab-stars.json): {"2-1": {stars, line}}; a missing file leaves the stars out
-export const loadLabStars = (base = 'data/ch2/') => fetch(`${base}lab-stars.json`).then((r) => r.json()).catch(() => ({}));
+import { fetchJson } from '../seq/chapter.js';
+
+export const loadLabStars = (base) => fetchJson(`${base}lab-stars.json`);
 
 let refocus = false; // the mark redraws the whole screen: put focus back on the mark button afterwards
 

@@ -2,13 +2,12 @@
 // Owner art, the points and lab badges earned, the closing line, and the two ways on: the index and Credits.
 import { h } from './dom.js';
 import { t } from '../i18n.js';
-import { readSave } from '../save.js';
 import { badges } from '../seq/sequence.js';
 import { pointsOf, maxPoints } from './index-view.js';
 
-export function chapterEnd(game, { onIndex, onCredits }) {
+export function chapterEnd(game, { onIndex, onCredits, onHall }) {
   const { steps } = game.chapter;
-  const save = readSave();
+  const save = game.readSave();
   const got = badges(steps, save).map((id) => steps.find((x) => x.step === id));
   const el = h('main.screen.end', { 'data-ga-world': '', 'data-ga-art-stage': '' },
     h('article.endcard', { 'aria-labelledby': 'endtitle' },
@@ -24,6 +23,7 @@ export function chapterEnd(game, { onIndex, onCredits }) {
             : h('p', null, t('chapter.noBadges'))),
         h('p.endmore', null, t('chapter.more')),
         h('div.endrow', null,
+          onHall ? h('button.pill', { type: 'button', onclick: onHall }, 'Book hall') : null,
           h('button.pill.fwd.endindex', { type: 'button', onclick: onIndex }, t('index.open')),
           h('button.pill', { type: 'button', 'data-credits': '', onclick: onCredits }, t('credits.title'))))));
   return { el, focus: () => el.querySelector('.endindex').focus({ preventScroll: true }) };

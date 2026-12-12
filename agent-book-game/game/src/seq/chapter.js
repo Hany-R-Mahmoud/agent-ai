@@ -2,14 +2,17 @@
 // Every file is fetched once per chapter object; a failed fetch is not cached, so a retry can succeed.
 const TIMEOUT_MS = 15000;
 
-export async function loadChapter(base = 'data/ch2/') {
+export async function fetchJson(path) {
+  const response = await fetch(path, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+  if (!response.ok) throw new Error(`${path}: ${response.status}`);
+  return response.json();
+}
+
+export async function loadChapter(base) {
   const cache = new Map();
   const get = (path) => {
     if (!cache.has(path)) {
-      const p = fetch(base + path, { signal: AbortSignal.timeout(TIMEOUT_MS) }).then((r) => {
-        if (!r.ok) throw new Error(`${base + path}: ${r.status}`);
-        return r.json();
-      });
+      const p = fetchJson(base + path);
       p.catch(() => cache.delete(path));
       cache.set(path, p);
     }

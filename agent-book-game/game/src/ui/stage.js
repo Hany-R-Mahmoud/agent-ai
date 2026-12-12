@@ -134,12 +134,16 @@ export function createStage(still) {
   }
 
   still.addEventListener?.('change', ensureLoop);
-  if (typeof ResizeObserver === 'function') {
-    new ResizeObserver(() => drawFrame(performance.now())).observe(canvas);
-  }
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => drawFrame(performance.now())) : null;
+  observer?.observe(canvas);
 
   return {
     canvas,
+    destroy() {
+      cancelAnimationFrame(rafId);
+      still.removeEventListener?.('change', ensureLoop);
+      observer?.disconnect();
+    },
     setScene({ file, roomId, focalTop = 0.38 }) {
       scene = { file, focalTop };
       canvas.dataset.room = roomId ?? '';

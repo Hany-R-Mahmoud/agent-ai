@@ -2,8 +2,8 @@
 // The page state lives here, not in the DOM: app.js redraws when a phone keyboard resizes the window, and a pasted code must survive that.
 import { h } from './dom.js';
 import { t } from '../i18n.js';
-import { readSave, writeSave, union } from '../save.js';
-import { encode, decode, merge } from '../seq/transfer.js';
+import { readBookSave, writeBookSave } from '../save.js';
+import { encodeBook, decodeBook, mergeBook } from '../seq/transfer.js';
 
 const blank = () => ({ mode: null, text: '', found: null, bad: false });
 let st = blank();
@@ -19,7 +19,7 @@ export function progressUi(game, host) {
 
   const open = (mode) => {
     flash = null;
-    st = { ...blank(), mode, text: mode === 'export' ? encode(readSave()) : '' };
+    st = { ...blank(), mode, text: mode === 'export' ? encodeBook(readBookSave()) : '' };
     draw();
     focus();
   };
@@ -33,20 +33,16 @@ export function progressUi(game, host) {
   // Yes: merge through save.js (it re-reads the save before it writes), then give the machine the same progress another tab's save would.
   const yes = (result) => {
     const data = st.found;
-    if (!writeSave((cur) => ({ ...cur, ...merge(cur, data) }))) {
+    if (game?.isScratch() || !writeBookSave((cur) => mergeBook(cur, data), { replaceCorrupt: true })) {
       result.replaceChildren(h('p.pbad', { role: 'alert' }, t('save.failed'))); // nothing was stored, so nothing changes on screen
       return;
     }
-    const s = game.state;
-    const now = readSave();
-    s.done = union(s.done, now.done);
-    for (const [k, v] of Object.entries(now.best)) s.best[k] = Math.max(s.best[k] ?? 0, v);
     flash = t('progress.merged');
     st = blank();
     draw();
-    document.activeElement?.blur();
-    // shortcut: game.js has no public refresh, and app.js redraws on resize; a one-line `game.absorb()` would replace this (see worker notes)
-    window.dispatchEvent(new Event('resize'));
+    if (game) game.absorb();
+    else actions.append(h('b.pmerged', { role: 'status' }, flash));
+    host.querySelector('[data-p="import"]')?.focus({ preventScroll: true });
   };
 
   function draw() {
@@ -78,13 +74,20 @@ export function progressUi(game, host) {
       }
     };
     const check = () => {
-      const r = decode(field.value);
+      const r = decodeBook(field.value);
       Object.assign(st, { text: field.value, found: r.ok ? r.data : null, bad: !r.ok });
       show();
     };
     function show() {
+      const chapters = Object.entries(st.found?.chapters ?? {});
+      const steps = (chapter) => chapter.done.length;
+      const answers = (chapter) => Object.keys(chapter.answers).length;
+      const count = (key, n) => t(`progress.${key}`, { n });
       result.replaceChildren(...(st.bad ? [h('p.pbad', { role: 'alert' }, t('progress.bad'))] : st.found ? [
-        h('ul.psum', null, h('li', null, t('progress.steps', { n: st.found.done.length })), h('li', null, t('progress.answers', { n: Object.keys(st.found.answers).length }))),
+        h('ul.psum', null,
+          h('li', null, count('steps', chapters.reduce((n, [, save]) => n + steps(save), 0))),
+          h('li', null, count('answers', chapters.reduce((n, [, save]) => n + answers(save), 0))),
+          ...chapters.map(([id, save]) => h('li', null, `${t('hall.chapter', { n: id.slice(2) })} · ${count('steps', steps(save))} · ${count('answers', answers(save))}`))),
         h('p.pask', null, t('progress.confirm')),
         h('div.prow', null,
           h('button.pill.fwd.pyes', { type: 'button', onclick: () => yes(result) }, t('progress.yes')),

@@ -9,7 +9,7 @@ const store = new Map();
 globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
 const { createGame, LAMPS } = await import('../agent-book-game/game/src/game.js');
 const { plugins } = await import('../agent-book-game/game/src/ui/benches/index.js');
-const { readSave } = await import('../agent-book-game/game/src/save.js');
+const { BOOK_KEY, readSave } = await import('../agent-book-game/game/src/save.js');
 
 const chapter = { steps: json('steps.json'), rules: json('rules.json'), rooms: json('rooms.json'), firstPass: json('first-pass.json'), keyPoints: json('key-points.json'), unit: async () => ({ blocks: [] }), cases: async (f) => json(`cases/${f}.json`) };
 const make = () => { store.clear(); return createGame({ chapter, cases: { messages: json('cases/messages.json') }, labs: json('labs.json').labs }); };
@@ -30,7 +30,7 @@ test('fresh profile: title, then S001 .. S006 read in order, then the S007 bench
   }
   assert.equal(g.state.step, 'S007');
   assert.equal(g.state.phase, 'bench');
-  assert.equal(JSON.parse(store.get('agent-book-game:v1')).done.length, 6);
+  assert.equal(JSON.parse(store.get(BOOK_KEY)).chapters.ch2.done.length, 6);
 });
 
 test('a wrong commit burns a lamp, lights the room mark and returns a retry case; a right one takes stars', () => {
@@ -60,7 +60,7 @@ test('S007 key builds on all three cases finish the step, save best and walk on 
   assert.equal(g.state.step, 'S008');
   assert.ok(g.state.done.includes('S007'));
   assert.ok(g.state.best.messages >= 1);
-  assert.equal(JSON.parse(store.get('agent-book-game:v1')).at.step, 'S008');
+  assert.equal(JSON.parse(store.get(BOOK_KEY)).chapters.ch2.at.step, 'S008');
 });
 
 test('a reload mid-bench resumes at the next capsule; on the last ruling it keeps the points and moves on', () => {

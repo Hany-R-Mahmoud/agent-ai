@@ -12,11 +12,10 @@ globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v
 globalThis.window = { addEventListener: (type, f) => type === 'storage' && listeners.push(f), removeEventListener() {} };
 const { createGame, LAMPS } = await import('../agent-book-game/game/src/game.js');
 const { plugins } = await import('../agent-book-game/game/src/ui/benches/index.js');
-const { KEY } = await import('../agent-book-game/game/src/save.js');
+const { BOOK_KEY, chapterStore } = await import('../agent-book-game/game/src/save.js');
 
 const base = { steps: json('steps.json'), rules: json('rules.json'), rooms: json('rooms.json'), firstPass: json('first-pass.json'), keyPoints: json('key-points.json'), unit: async () => ({ blocks: [] }), cases: async (f) => json(`cases/${f}.json`) };
-const make = (chapter = base) => { store.clear(); listeners.length = 0; return createGame({ chapter, cases: { messages: json('cases/messages.json') }, labs: json('labs.json').labs }); };
-const saved = () => JSON.parse(store.get(KEY) ?? 'null');
+const make = (chapter = base) => { store.clear(); listeners.length = 0; return createGame({ chapter, cases: { messages: json('cases/messages.json') }, labs: json('labs.json').labs, store: chapterStore('ch2') }); };
 const idles = (g) => g.legal().filter((a) => a.idle).length;
 
 test('another tab: done is unioned, best takes the max, labs follow the save, then the game emits', () => {
@@ -24,8 +23,8 @@ test('another tab: done is unioned, best takes the max, labs follow the save, th
   g.act('start');
   let emitted = 0;
   g.subscribe(() => emitted++);
-  store.set(KEY, JSON.stringify({ v: 1, done: ['S001', 'S002'], best: { messages: 2 }, answers: {}, at: { step: null, block: 0 }, reads: {}, reviews: {}, labs: ['S011'], seals: {} }));
-  listeners.forEach((f) => f({ key: KEY }));
+  store.set(BOOK_KEY, JSON.stringify({ v: 2, chapters: { ch2: { v: 1, done: ['S001', 'S002'], best: { messages: 2 }, answers: {}, at: { step: null, block: 0 }, reads: {}, reviews: {}, labs: ['S011'], seals: {} } } }));
+  listeners.forEach((f) => f({ key: BOOK_KEY }));
   assert.deepEqual(g.state.done, ['S001', 'S002']);
   assert.equal(g.state.best.messages, 2);
   assert.deepEqual(g.state.labs, ['S011']);
@@ -47,13 +46,13 @@ test('hook helpers and ?step= runs never touch localStorage', () => {
   const g = make();
   g.act('start');
   g.act('done');
-  const before = store.get(KEY);
+  const before = store.get(BOOK_KEY);
   g.finishAll();
   g.jump('S002');
-  assert.equal(store.get(KEY), before);
+  assert.equal(store.get(BOOK_KEY), before);
   g.reset(1, 'S001');
   g.act('done');
-  assert.equal(store.get(KEY), before);
+  assert.equal(store.get(BOOK_KEY), before);
 });
 
 test('act() returning "same" keeps the probe slip; true wipes it', () => {
