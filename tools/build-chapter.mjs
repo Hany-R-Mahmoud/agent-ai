@@ -106,7 +106,10 @@ export function buildChapter({ entry, dataRoot, contentRoot, gameDir, checks } =
 
   const out = {
     'steps.json': pretty(steps.map((s) => ({ ...s, heading: heading[s.unit], room: roomOf[s.step][0], ...(s.type === 'challenge' && { firstPass: firstPass[s.step] }) }))),
-    'rules.json': pretty(Object.fromEntries(knowledge.map(({ id, statement, section }) => [id, { id, statement, section, ...(lineRanges(section).length && { lines: lineRanges(section) }) }]))),
+    'rules.json': pretty(Object.fromEntries(knowledge.map(({ id, statement, section, misconception }) => [id, {
+      id, statement, section, ...(lineRanges(section).length && { lines: lineRanges(section) }),
+      ...(entry.id !== 'ch2' && misconception && { misconception }), // Chapter 2 output stays byte-identical
+    }]))),
     'rooms.json': pretty(rooms),
     'first-pass.json': pretty(firstPass),
     // lab cards (title, link at the pinned commit); the game reads it for the lab stub

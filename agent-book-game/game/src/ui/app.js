@@ -400,7 +400,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   function rulingSheet(s) {
     const r = s.result;
     // `effects` is optional for a plugin: without it the consequence entries are shown as they come
-    const effects = plugins[s.family].effects?.({ case: s.case, build: s.build }, r.consequence, r.left) ?? (r.consequence ?? []).map((d) => d?.text ?? String(d));
+    const effects = plugins[s.family].effects?.({ case: s.case, build: s.build }, r.consequence, r.left, r.ruling) ?? (r.consequence ?? []).map((d) => d?.text ?? String(d));
     // a win opens with what the player's move did about each defect (the plugin's `won`), never with the failure lines of the defects it pinned
     const won = r.ok ? plugins[s.family].won?.({ case: s.case, build: s.build }, r.consequence) : null;
     const more = s.caseIdx + 1 < s.nCases;

@@ -33,9 +33,11 @@ import promptRules from './prompt-rules.js';
 import skills from './skills.js';
 import statusBar from './status-bar.js';
 import compression from './compression.js';
+import sortBins from './sort-bins.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
+  'sort-bins': sortBins,
   compression,
   skills,
   'prompt-rules': promptRules,
@@ -68,6 +70,7 @@ const cmpPair = (src, dst) => {
   return null;
 };
 export const drags = {
+  'sort-bins': { targets: '.sort-target' },
   compression: { sources: '.cp-stop, .cp-tile, .cp-step, .cp-jar, .ck-tile, .ck-card', targets: '.cp-stop, .cp-dial, .cp-block, .ck-frag, .ck-trayfact, .ck-slot, .ck-put', pair: cmpPair },
   skills: { targets: '.sk-tile, .sk-drop' },
   'prompt-rules': { targets: '.pr-drop, .pr-back' },

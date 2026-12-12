@@ -8,7 +8,8 @@
     3,
     5
    ]
-  ]
+  ],
+  "misconception": "The next action is fixed before the run starts."
  },
  "C1-K02": {
   "id": "C1-K02",
@@ -19,7 +20,8 @@
     9,
     27
    ]
-  ]
+  ],
+  "misconception": "The model sees the entire environment directly."
  },
  "C1-K03": {
   "id": "C1-K03",
@@ -30,7 +32,8 @@
     41,
     45
    ]
-  ]
+  ],
+  "misconception": "A tool that reads an account can also change it."
  },
  "C1-K04": {
   "id": "C1-K04",
@@ -45,7 +48,8 @@
     126,
     126
    ]
-  ]
+  ],
+  "misconception": "Every operation should go through a general executor."
  },
  "C1-K05": {
   "id": "C1-K05",
@@ -56,7 +60,8 @@
     134,
     146
    ]
-  ]
+  ],
+  "misconception": "Native tool calling gives the model execution authority."
  },
  "C1-K06": {
   "id": "C1-K06",
@@ -67,7 +72,8 @@
     176,
     190
    ]
-  ]
+  ],
+  "misconception": "Remembering that a tool was called is enough to know its result."
  },
  "C1-K07": {
   "id": "C1-K07",
@@ -82,7 +88,8 @@
     207,
     277
    ]
-  ]
+  ],
+  "misconception": "A tool call is already the final answer."
  },
  "C1-K08": {
   "id": "C1-K08",
@@ -93,7 +100,8 @@
     326,
     346
    ]
-  ]
+  ],
+  "misconception": "A model saying a refund worked proves the transaction succeeded."
  },
  "C1-K09": {
   "id": "C1-K09",
@@ -104,7 +112,8 @@
     395,
     407
    ]
-  ]
+  ],
+  "misconception": "Changing instructions alone is equivalent to redesigning the execution graph."
  },
  "C1-K10": {
   "id": "C1-K10",
@@ -115,7 +124,8 @@
     417,
     430
    ]
-  ]
+  ],
+  "misconception": "An agent needs a complex workflow from the start."
  },
  "C1-K11": {
   "id": "C1-K11",
@@ -126,7 +136,8 @@
     437,
     452
    ]
-  ]
+  ],
+  "misconception": "A general leaderboard determines the right model for every task."
  },
  "C1-K12": {
   "id": "C1-K12",
@@ -141,7 +152,8 @@
     499,
     513
    ]
-  ]
+  ],
+  "misconception": "An LLM inside a fixed workflow makes the whole path autonomous."
  },
  "C1-K13": {
   "id": "C1-K13",
@@ -152,7 +164,8 @@
     553,
     580
    ]
-  ]
+  ],
+  "misconception": "An instruction on a web page grants the agent permission to act."
  },
  "C1-K14": {
   "id": "C1-K14",
@@ -163,7 +176,8 @@
     584,
     602
    ]
-  ]
+  ],
+  "misconception": "The five responsibilities are all prompt-writing tasks."
  },
  "C1-K15": {
   "id": "C1-K15",
@@ -174,7 +188,8 @@
     606,
     616
    ]
-  ]
+  ],
+  "misconception": "Passing only the new failure cases proves a change is safe to keep."
  },
  "C1-K16": {
   "id": "C1-K16",
@@ -185,7 +200,8 @@
     620,
     630
    ]
-  ]
+  ],
+  "misconception": "The agent can report success as soon as it dispatches a call."
  },
  "C1-K17": {
   "id": "C1-K17",
@@ -204,7 +220,8 @@
     637,
     637
    ]
-  ]
+  ],
+  "misconception": "The last request's size equals the cumulative input."
  },
  "C1-K18": {
   "id": "C1-K18",
@@ -215,7 +232,8 @@
     574,
     580
    ]
-  ]
+  ],
+  "misconception": "Silence counts as permission."
  },
  "C1-K19": {
   "id": "C1-K19",
@@ -230,6 +248,7 @@
     245,
     249
    ]
-  ]
+  ],
+  "misconception": "One conversion result can stand in for every conversion."
  }
 }

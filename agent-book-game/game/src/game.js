@@ -76,6 +76,8 @@ export function createGame({ chapter, cases, labs = [], store = saves, sandboxed
 
   const fam = () => families[s.family];
   const plug = () => plugins[s.family];
+  const draw = (step, seed, variant, previous) => fam().generate(seed, step.tag, variant,
+    (cases[step.family]?.cases ?? []).filter(({ id }) => step.firstPass?.includes(id)), previous);
   // what a plugin sees: the case, the build, the held item (read and write) and the engine family
   const ctx = () => ({ case: s.case, build: s.build, get held() { return s.held; }, set held(v) { s.held = v; }, fam: fam() });
   const room = () => (s.step ? roomOf(steps, s.step) : null);
@@ -146,8 +148,8 @@ export function createGame({ chapter, cases, labs = [], store = saves, sandboxed
         Object.assign(s, { caseIdx: Math.min(won, list.length - 1), nCases: s.review ? 1 : list.length, caseStars: stars.slice(0, won), retries, stake });
         s.lamps = s.review ? LAMPS : Math.min(progress.lamps ?? LAMPS, LAMPS - stake);
         const seed = s.review ? caseSeed((readSave().reviews[id] ?? 0) + 1) : 0;
-        const capsule = s.review ? fam().generate(seed, st.tag, 'review')
-          : retries ? fam().generate(caseSeed(1000 + retries), st.tag, 'retry')
+        const capsule = s.review ? draw(st, seed, 'review')
+          : retries ? draw(st, caseSeed(1000 + retries), 'retry')
           : pool.find((c) => c.id === list[s.caseIdx]);
         startCase(capsule, seed % 2 === 1);
         if (!s.review) s.probes = progress.probes ?? 0;
@@ -304,7 +306,7 @@ export function createGame({ chapter, cases, labs = [], store = saves, sandboxed
     const st = stepOf(s.step);
     if (!s.result.ok) {
       s.retries += 1;
-      startCase(fam().generate(caseSeed(1000 + s.retries), st.tag, 'retry')); // same slot, new seed, one lamp lighter
+      startCase(draw(st, caseSeed(1000 + s.retries), 'retry', s.case)); // same slot, new seed, one lamp lighter
       if (!s.review) persist();
     } else if (s.caseIdx + 1 < s.nCases) {
       s.caseIdx += 1;
