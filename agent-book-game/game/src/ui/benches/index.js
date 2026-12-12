@@ -75,6 +75,7 @@ const cmpPair = (src, dst) => {
 };
 export const drags = {
   'sort-bins': { targets: '.sort-target' },
+  'retry-ledger': { targets: '.rt-pill' }, // tap-only family: no pick actions, so nothing is ever dragged
   'rank-list': rankDrag,
   compression: { sources: '.cp-stop, .cp-tile, .cp-step, .cp-jar, .ck-tile, .ck-card', targets: '.cp-stop, .cp-dial, .cp-block, .ck-frag, .ck-trayfact, .ck-slot, .ck-put', pair: cmpPair },
   skills: { targets: '.sk-tile, .sk-drop' },

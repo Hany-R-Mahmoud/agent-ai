@@ -310,3 +310,18 @@ The data build reported zero problems and the service worker precached 317 files
 - `copy` passes (2026-12-13): four Chapter 2 key points reworded in plain sentences (owner U36); book text unchanged. See `agent-book-game/qa/subsets/copy/verification.json`.
 - `spec` left all 37 requirements unassessed because the review belongs to an older playable build. A fresh ticket is ready for an independent reviewer. See `docs/worker-notes/ch3-f1-checks.md`.
 - `launch` passed with a package layout warning for evidence and other non-game files. The captured file list was truncated. Evidence is in `.logs/ch3-e1-verify.log`.
+
+## Chapter 4
+
+Chapter 4 (Tools) adds four rooms, 53 steps (47 required), nine challenges (sort-bins 3, prefix-cache, skills, injection, retry-ledger (new family), delegate 2), four thought questions, six labs, and four figures.
+
+The data build reported zero problems and the service worker precached 388 files. File checks passed 90/90, the oracle matched 208/208, unit tests passed 467/467 and browser journeys 65/65 after one fix round (a missing drag descriptor for `retry-ledger`; the hall test now expects Chapter 4 open). Spec lint passed. The Game-Anything run of ten suites finished with eight passes and two failures. Build ID is `sha256:e49eff81d303360d5da0f0001e9821aa56de44ba33c231c62615cc55371e5a68`. See [the Chapter 4 verification record](docs/verify/2026-12-13-ch4.md).
+
+### Not run: known result
+
+`ux`, `dominance`, and `groundTruth` hang on this game. `anim`, `art`, `world`, `render`, `feel`, and `outcome` fail by design. `spec` needs an independent full-game review.
+
+### Known problems
+
+- `onboarding` and `copy` fail with the same message: after Continue, no new labelled prompt appears beside the confirmation. Deterministic on rerun; it passed at Chapter 3 E1. No Chapter 4 change touches the opening; cause not isolated. Logs: `.logs/ch4-e1-verify.log`, `.logs/ch4-e1-verify-onb.log`.
+- Chapter 4 room art still uses placeholders for all four rooms.

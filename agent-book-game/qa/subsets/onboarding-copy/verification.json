@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T23:32:09.503Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "onboarding": {
+      "status": "FAIL",
+      "summary": "en: replace the first prompt with a prompt for the next clickable, labelled action alongside the confirmation within 60 s in this language",
+      "details": {
+        "n": 2,
+        "busy": 1,
+        "firstMinute": [
+          {
+            "lang": "en",
+            "goals": [
+              {
+                "key": "",
+                "text": "2 steps in this room"
+              }
+            ],
+            "prompts": [
+              {
+                "key": "continue",
+                "text": "Continue",
+                "nearAction": true
+              }
+            ],
+            "confirmed": {
+              "key": "continue",
+              "text": "Context Engineering",
+              "ms": 100
+            }
+          }
+        ],
+        "problems": [
+          "en: replace the first prompt with a prompt for the next clickable, labelled action alongside the confirmation within 60 s in this language"
+        ],
+        "unavailable": []
+      }
+    },
+    "copy": {
+      "status": "FAIL",
+      "summary": "en: replace the first prompt with a prompt for the next clickable, labelled action alongside the confirmation within 60 s in this language",
+      "details": {
+        "problems": [
+          "en: replace the first prompt with a prompt for the next clickable, labelled action alongside the confirmation within 60 s in this language"
+        ],
+        "unavailable": [],
+        "locales": {
+          "en": {
+            "lines": 1294,
+            "sampledFrames": 128,
+            "maxSentence": 22,
+            "estimatedLongestLineSeconds": 12.666666666666666,
+            "readingMetric": "estimated Flesch–Kincaid grade",
+            "maxReadingScore": 8.8,
+            "knownTermCounts": {},
+            "jargonDensity": 0,
+            "unexplained": {}
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:e49eff81d303360d5da0f0001e9821aa56de44ba33c231c62615cc55371e5a68",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:e49eff81d303360d5da0f0001e9821aa56de44ba33c231c62615cc55371e5a68"
+  },
+  "reportFile": "qa/subsets/onboarding-copy/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

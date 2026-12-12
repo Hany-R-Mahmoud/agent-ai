@@ -45,7 +45,8 @@ for (const [width, height] of [[390, 844], [1280, 800]]) {
     assert.equal(await page.locator(CH1).count(), 1, 'Chapter 1 is open');
     assert.equal(await page.locator(CH2).count(), 1, 'Chapter 2 is open');
     assert.equal(await page.locator('[data-hall-chapter="ch3"]').count(), 1, 'Chapter 3 is open');
-    assert.match(titles[3], /Coming later/);
+    assert.equal(await page.locator('[data-hall-chapter="ch4"]').count(), 1, 'Chapter 4 is open');
+    assert.match(titles[4], /Coming later/);
     await page.screenshot({ path: `${SHOTS}hall-${width}x${height}.png` });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page has no horizontal overflow');
     for (const tile of await tiles.all()) {

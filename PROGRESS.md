@@ -81,6 +81,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | D-26 | **Closed 2026-12-13**: `copy` passes after four Chapter 2 key points were reworded (U36). | `agent-book-game/qa/subsets/copy/verification.json` | Lead reworded the last one. |
 | D-27 | **Open 2026-12-13**: `spec` left 37/37 requirements unassessed because review evidence belongs to an older build. Fresh ticket ready. | `docs/worker-notes/ch3-f1-checks.md` | Independent review, import, and rerun. |
 | D-28 | **Open 2026-12-12**: Chapter 3 E1 `launch` passed with a package layout warning for non-game files. | `.logs/ch3-e1-verify.log` | Carry forward. |
+| D-29 | **Open 2026-12-13**: Chapter 4 E1 `onboarding` FAIL (en: no new labelled prompt beside the confirmation after Continue; `copy` repeats the same message) deterministic on rerun, passed at Chapter 3 E1 (2026-12-12). No Chapter 4 change touches the opening; cause not isolated (suspect hall or room-open changes since). | `.logs/ch4-e1-verify.log`, `.logs/ch4-e1-verify-onb.log` | Lead decides; check the opening prompts after Continue. |
+| D-30 | **Open 2026-12-13**: Chapter 4 room art still placeholders (4 rooms). | `PROGRESS.md` Chapter 4 entry | Owner generates the images. |
 
 ## Prompt findings
 | # | Spec section | Prompt says | Data needs | Built |
@@ -116,8 +118,8 @@ Chapter 3 run (owner: "execute", 2026-12-12; execution prompt `prompts/library/c
 - Chapter 3 follow-ups (owner U36, 2026-12-13): three checks fixed (`copy` and `i18n` pass; `spec` needs a full independent review: the 2026-12-13 review was blocked by the harness because it covered a partial playthrough; findings R4, R30, R34 fixed in `ch3-f2-review`). Variety: 10 challenges in 6 families (sort-bins 3, compression 2, rank-list 1 new, pet-shop 2, prompt-rules 1, run-loop 1), new benches styled.
 
 Chapters 4 to 10 queue (owner, 2026-12-13: "ابدأ تنفذ في الsections اللي بعد كده بالترتيب in queue من 4 لغاية 10"; placeholders for art; lead Opus 5.5 high; executor Sonnet 5.5 through the Agent tool from Chapter 4; Sol or Antigravity only when needed or for a second opinion). Packages `prompts/library/collections/ai-agent-book-games/0N-agent-book-chN/`. Generic briefs: `docs/briefs/book-stage-a.md`, `book-stage-cd.md`, `book-stage-e.md`. Per chapter: A (package), C+D (build and play every room), E (checks once), commit `Chapter N closed`.
-- [ ] Chapter 4: A done (4 rooms, 53 steps, 9 challenges: sort-bins 3, prefix-cache, skills, injection, retry-ledger (new), delegate 2; check 18/18). C+D done (`ch4-build`): 4 rooms played to end at 390 and 1280; new family retry-ledger; authored draws for prefix-cache, skills, delegate, injection; build-data 0, oracle 208/0, check 90/0, 107 focused tests. Open: prefix-cache capsule partly under the test lane on desktop (Chapter 2 layout). E running.
-- [ ] Chapter 5
+- [x] Chapter 4 closed 2026-12-13: A (9 challenges, 6 families, new retry-ledger), C+D (every room played at both sizes), E (check 90/90, oracle 208/208, units 466/467 then fixed, journeys 63/65 then J11 7/7 after the fix, lint pass, verify 8/10: `onboarding` and `copy` fail with 'no new labelled prompt after Continue', D-29, likely from the R4 reading change; fix next). Build sha256:e49eff81d303360d5da0f0001e9821aa56de44ba33c231c62615cc55371e5a68.
+- [ ] Chapter 5: A done (6 rooms, 85 steps, 13 challenges in 9 families, new prompt-rules mode cancel-policy; check 26/26).
 - [ ] Chapter 6
 - [ ] Chapter 7
 - [ ] Chapter 8
