@@ -103,7 +103,8 @@ Chapter 1 run (execution prompt: `prompts/library/collections/ai-agent-book-game
 
 Chapter 3 run (owner: "execute", 2026-12-12; execution prompt `prompts/library/collections/ai-agent-book-games/03-agent-book-ch3/execution-prompt.md`, PKG3 = that folder). Lead Opus 5.5 high in this session; executor `gpt-6.2-sol` low through `delegate_task`, same as Chapter 1.
 
-- [ ] Stage A: PKG3 data (worker `ch3-stage-a-writer`, brief in `docs/briefs/`).
+- [x] Stage A: PKG3 data accepted 2026-12-12 after one fix round (`ch3-stage-a-fix`: challenges 5 to 10). 25 units, 25 rules, 53 steps, 5 rooms, 10 challenges (sort-bins 8, pet-shop 1, run-loop 1), 20 cases, `check_ch03.py` 20/20 match, hashes stable. PKG3 files untracked in the portfolio repo.
+- Stage C running: worker `ch3-c1-integrate`.
 - [ ] Stage C: catalog entry built, first room plays, screenshots to the owner, no wait.
 - [ ] Stage D: rest of Chapter 3.
 - [ ] Stage E: end-of-chapter checks once (suite list in the execution prompt), `REPORT.md` "Chapter 3", Appendix D, commit `Chapter 3 closed`.
