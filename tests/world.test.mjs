@@ -11,32 +11,33 @@ const summaries = {
 };
 const status = (entry, chapters = {}, loaded = summaries) => chapterStatus(entry, catalog, loaded, { chapters });
 
-test('chapter one opens, later built chapters are locked, and an unbuilt chapter stays locked', () => {
-  assert.deepEqual(status(ch1), { open: true, done: false, completedSteps: 0, requiredSteps: 2, unavailable: false });
-  assert.equal(status(ch2).open, false);
-  assert.equal(status(ch3).open, false);
+test('built chapters open on a fresh save and unbuilt chapters stay closed', () => {
+  assert.deepEqual(status(ch1), { open: true, done: false, completedSteps: 0, requiredSteps: 2, unavailable: false, outOfOrder: false });
+  assert.equal(status(ch2).open, true);
+  assert.equal(status(ch2).outOfOrder, true);
+  assert.equal(status(ch3).earlierChapter, 1);
   assert.deepEqual(status(ch4, { ch3: { done: ['x'] }, ch4: { done: ['y'] } }),
-    { open: false, done: false, completedSteps: 0, requiredSteps: 0, unavailable: false });
+    { open: false, done: false, completedSteps: 0, requiredSteps: 0, unavailable: false, outOfOrder: false });
 });
 
-test('only required steps count and unlock the next chapter', () => {
+test('only required steps count and remove the notice for the next chapter', () => {
   const chapters = { ch1: { done: ['read', 'optional', 'read'] } };
   assert.equal(status(ch1, chapters).completedSteps, 1);
-  assert.equal(status(ch2, chapters).open, false);
+  assert.equal(status(ch2, chapters).outOfOrder, true);
   chapters.ch1.done.push('bench');
-  assert.deepEqual(status(ch1, chapters), { open: true, done: true, completedSteps: 2, requiredSteps: 2, unavailable: false });
-  assert.equal(status(ch2, chapters).open, true);
+  assert.deepEqual(status(ch1, chapters), { open: true, done: true, completedSteps: 2, requiredSteps: 2, unavailable: false, outOfOrder: false });
+  assert.equal(status(ch2, chapters).outOfOrder, false);
+  assert.equal(status(ch3, chapters).earlierChapter, 2);
 });
 
-test('a legacy chapter two entry and a previously completed chapter remain accessible', () => {
-  assert.equal(status(ch2, { ch2: { done: [] } }).open, true);
-  assert.equal(status(ch3, { ch3: { done: ['x'] } }).open, true);
-  assert.equal(status(ch3, { ch3: { done: [] } }).open, false);
+test('a started or completed chapter opens without the notice even if earlier chapters are unfinished', () => {
+  assert.equal(status(ch2, { ch2: { done: [] } }).outOfOrder, false);
+  assert.equal(status(ch3, { ch2: { done: ['a', 'b'] } }).earlierChapter, 1);
+  assert.equal(status(ch3, { ch3: { done: ['x'] } }).outOfOrder, false);
 });
 
-test('missing summaries mark uncertain or unloadable chapters unavailable', () => {
-  assert.deepEqual(status(ch1, {}, {}), { open: false, done: false, completedSteps: 0, requiredSteps: 0, unavailable: true });
-  assert.equal(status(ch2, {}, { ch2: summaries.ch2 }).unavailable, true);
-  assert.equal(status(ch2, { ch2: { done: [] } }, { ch2: summaries.ch2 }).unavailable, false);
-  assert.equal(status(ch3, { ch3: { done: ['x'] } }, { ch3: summaries.ch3 }).unavailable, false);
+test('a missing summary blocks only that chapter', () => {
+  assert.deepEqual(status(ch1, {}, {}), { open: false, done: false, completedSteps: 0, requiredSteps: 0, unavailable: true, outOfOrder: false });
+  assert.equal(status(ch2, {}, { ch2: summaries.ch2 }).open, true);
+  assert.equal(status(ch2, {}, { ch2: summaries.ch2 }).outOfOrder, true);
 });

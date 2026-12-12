@@ -25,7 +25,7 @@ async function mount(t, options = {}) {
     setStrings(strings);
     window.calls = [];
     window.hall = mountHall(document.querySelector('#app'), {
-      catalog, statuses: { ch1: { open: true } }, issue: null, ...options,
+      catalog, statuses: { ch1: { open: true }, ch2: { open: true, outOfOrder: true, earlierChapter: 1 } }, issue: null, ...options,
       onEnter: (id) => calls.push(id),
       onTransfer: () => calls.push('transfer'),
       onCredits: () => calls.push('credits'),
@@ -35,8 +35,8 @@ async function mount(t, options = {}) {
   return page;
 }
 
-test('book order, titles, open, built locked and unbuilt tiles', async (t) => {
-  const page = await mount(t, { focusChapter: 'ch2' });
+test('book order, titles, open and unbuilt tiles', async (t) => {
+  const page = await mount(t);
   const rows = page.locator('ol > li');
   assert.equal(await page.getByRole('heading', { name: 'The Book' }).count(), 1);
   assert.equal(await page.locator(':focus').textContent(), 'The Book');
@@ -45,18 +45,38 @@ test('book order, titles, open, built locked and unbuilt tiles', async (t) => {
   assert.deepEqual(await rows.locator('.book-hall-name').allTextContents(),
     catalog.chapters.map(({ title }) => title));
   assert.deepEqual(await rows.locator('.book-hall-label').allTextContents(),
-    ['Finish Chapter 1 first', ...Array(8).fill('Locked')]);
-  assert.equal(await rows.locator('button').count(), 1);
+    Array(8).fill('Coming later'));
+  assert.equal(await rows.locator('button').count(), 2);
   assert.equal(await rows.locator('[tabindex]').count(), 0);
-  assert.equal(await rows.locator('.book-hall-lock[aria-hidden="true"]').count(), 9);
+  assert.equal(await rows.locator('.book-hall-lock[aria-hidden="true"]').count(), 8);
   await page.keyboard.press('Tab');
   assert.equal(await page.locator(':focus').getAttribute('data-hall-chapter'), 'ch1');
   await page.keyboard.press('Space');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator(':focus').getAttribute('data-hall-chapter'), 'ch2');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   assert.deepEqual(await page.evaluate(() => calls), ['ch1', 'transfer', 'credits']);
+});
+
+test('out-of-order notice takes focus, closes on Back and Escape, and enters on Go anyway', async (t) => {
+  const page = await mount(t, { focusChapter: 'ch2' });
+  const tile = page.locator('[data-hall-chapter="ch2"]');
+  const notice = page.getByRole('dialog', { name: 'It is better to finish Chapter 1 first.' });
+  await page.keyboard.press('Enter');
+  assert.equal(await notice.locator(':focus').textContent(), 'Back');
+  await page.keyboard.press('Escape');
+  await notice.waitFor({ state: 'hidden' });
+  assert.equal(await tile.evaluate((el) => el === document.activeElement), true);
+  await tile.click();
+  await notice.getByRole('button', { name: 'Back' }).click();
+  assert.equal(await notice.count(), 0);
+  assert.deepEqual(await page.evaluate(() => calls), []);
+  await tile.click();
+  await notice.getByRole('button', { name: 'Go anyway' }).click();
+  assert.deepEqual(await page.evaluate(() => calls), ['ch2']);
 });
 
 test('return focus, done and retry tiles, update and destroy', async (t) => {

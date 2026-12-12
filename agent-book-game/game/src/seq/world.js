@@ -19,14 +19,17 @@ function counts(id, summaries, book) {
 
 export function chapterStatus(entry, catalog, summaries, book) {
   const empty = { done: false, completedSteps: 0, requiredSteps: 0 };
-  if (!entry.built) return { ...empty, open: false, unavailable: false };
+  if (!entry.built) return { ...empty, open: false, unavailable: false, outOfOrder: false };
   const status = counts(entry.id, summaries, book);
-  const predecessor = catalog.chapters.find((item) => item.number === entry.number - 1);
-  const prior = predecessor?.built ? counts(predecessor.id, summaries, book) : null;
-  const eligible = entry.number === 1 || status?.done || prior?.done || (entry.id === 'ch2' && Object.hasOwn(book.chapters, 'ch2'));
+  const earlier = catalog.chapters.find((item) => item.built && item.number < entry.number
+    && !counts(item.id, summaries, book)?.done);
+  // A chapter the player has already entered opens without the notice (U35).
+  const outOfOrder = Boolean(status && !status.done && earlier && !Object.hasOwn(book.chapters, entry.id));
   return {
     ...status ?? empty,
-    open: Boolean(status && eligible),
-    unavailable: !status || Boolean(!eligible && predecessor?.built && !prior),
+    open: Boolean(status),
+    unavailable: !status,
+    outOfOrder,
+    ...(outOfOrder && { earlierChapter: earlier.number }),
   };
 }

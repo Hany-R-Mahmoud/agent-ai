@@ -43,8 +43,8 @@ for (const [width, height] of [[390, 844], [1280, 800]]) {
     const titles = await tiles.allTextContents();
     for (const [i, chapter] of chapters.entries()) assert.ok(titles[i].includes(chapter.title), `tile ${i + 1}: ${chapter.title}`);
     assert.equal(await page.locator(CH1).count(), 1, 'Chapter 1 is open');
-    assert.equal(await page.locator(CH2).count(), 0, 'Chapter 2 is locked');
-    assert.match(titles[1], /Finish Chapter 1 first/);
+    assert.equal(await page.locator(CH2).count(), 1, 'Chapter 2 is open');
+    assert.match(titles[2], /Coming later/);
     await page.screenshot({ path: `${SHOTS}hall-${width}x${height}.png` });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page has no horizontal overflow');
     for (const tile of await tiles.all()) {
@@ -53,6 +53,18 @@ for (const [width, height] of [[390, 844], [1280, 800]]) {
         const { left, right, top, bottom } = el.getBoundingClientRect();
         return left >= 0 && right <= innerWidth && top >= 0 && bottom <= innerHeight;
       }), 'each tile fits inside the viewport when scrolled into view');
+    }
+    if (width === 1280) {
+      const chapterTwo = page.locator(CH2);
+      const notice = page.getByRole('dialog', { name: 'It is better to finish Chapter 1 first.' });
+      await chapterTwo.click();
+      await notice.getByRole('button', { name: 'Back' }).click();
+      assert.equal(await notice.count(), 0);
+      assert.equal(await page.locator('.opening').count(), 0);
+      assert.ok(await chapterTwo.evaluate((el) => el === document.activeElement));
+      await chapterTwo.click();
+      await notice.getByRole('button', { name: 'Go anyway' }).click();
+      assert.equal(await page.locator('.opening h2').innerText(), 'Entry');
     }
     if (width === 390) {
       await page.locator(CH1).tap();
@@ -113,7 +125,7 @@ test('J11 browser Back returns from Chapter 2 with saved progress and tile focus
   assert.equal(await page.evaluate((key) => localStorage.getItem(key), BOOK_SAVE), saved);
 });
 
-test('J11 completed Chapter 1 unlocks Chapter 2 and returns from the end to the hall', async (t) => {
+test('J11 completed Chapter 1 returns to the hall and Chapter 2 enters directly', async (t) => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   t.after(() => ctx.close());
   const page = await ctx.newPage();
@@ -131,9 +143,11 @@ test('J11 completed Chapter 1 unlocks Chapter 2 and returns from the end to the 
   assert.match(await page.locator(CH1).innerText(), /Done/);
   assert.equal(await page.locator(CH1).evaluate((el) => el === document.activeElement), true, 'focus returns to Chapter 1');
   await page.screenshot({ path: `${SHOTS}hall-after-chapter-1.png` });
+  await page.locator(CH2).click();
+  assert.equal(await page.locator('.opening h2').innerText(), 'Entry');
 });
 
-test('J11 AB1 import from a fresh hall unlocks Chapter 2 and preserves its fixture progress', async (t) => {
+test('J11 AB1 import from a fresh hall preserves Chapter 2 fixture progress', async (t) => {
   const ctx = await browser.newContext();
   t.after(() => ctx.close());
   const page = await ctx.newPage();

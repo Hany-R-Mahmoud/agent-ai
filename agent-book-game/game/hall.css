@@ -122,6 +122,23 @@ button.book-hall-tile:hover {
 .book-hall-banner[hidden] { display: none; }
 .book-hall-footer { justify-content: center; margin-top: 20px; }
 
+.book-hall-order {
+  width: min(24rem, calc(100% - 32px));
+  padding: 16px;
+  color: var(--fg);
+  background: var(--bg);
+  border: var(--bw) solid var(--fg);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-pop);
+}
+
+.book-hall-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
 @media (min-width: 1050px) {
   .book-hall { display: flex; flex-direction: column; justify-content: safe center; }
   .book-hall > * { flex: none; }

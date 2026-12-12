@@ -1,0 +1,1058 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T21:08:08.928Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "assets": {
+      "status": "PASS",
+      "summary": "24 asset files (owner-authorized 24)",
+      "details": {
+        "problems": [],
+        "notes": [
+          "24 asset files (owner-authorized 24)"
+        ],
+        "stats": {
+          "files": 24,
+          "pixelFiles": 0,
+          "bySource": {
+            "owner-authorized": 24
+          }
+        }
+      }
+    },
+    "copy": {
+      "status": "FAIL",
+      "summary": "en: sentence reads above the plain-language limit: \"The quality of the context determines whether the model can bring its existing capabilities to bear\"",
+      "details": {
+        "problems": [
+          "en: sentence reads above the plain-language limit: \"The quality of the context determines whether the model can bring its existing capabilities to bear\""
+        ],
+        "unavailable": [],
+        "locales": {
+          "en": {
+            "lines": 1278,
+            "sampledFrames": 128,
+            "maxSentence": 22,
+            "estimatedLongestLineSeconds": 12.666666666666666,
+            "readingMetric": "estimated Flesch–Kincaid grade",
+            "maxReadingScore": 17,
+            "knownTermCounts": {},
+            "jargonDensity": 0,
+            "unexplained": {}
+          }
+        }
+      }
+    },
+    "difficulty": {
+      "status": "PASS",
+      "summary": "turn pressure follows the plan (ρ = 1.00 ≥ 0.9 over 4 checkpoints and 12 matched runs)",
+      "details": {
+        "model": "turnPressure",
+        "rho": 1,
+        "need": 0.9,
+        "rows": [
+          {
+            "turn": 0,
+            "intended": 1,
+            "entered": 12,
+            "measured": 0.049999999999999996
+          },
+          {
+            "turn": 8,
+            "intended": 2,
+            "entered": 12,
+            "measured": 0.2931666666666666
+          },
+          {
+            "turn": 16,
+            "intended": 3,
+            "entered": 12,
+            "measured": 0.48891666666666667
+          },
+          {
+            "turn": 24,
+            "intended": 4,
+            "entered": 12,
+            "measured": 0.6757500000000002
+          }
+        ],
+        "problems": [],
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011
+        ],
+        "reached": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "beatMortality": [
+          {
+            "id": "opening",
+            "kind": "teach",
+            "intended": 1,
+            "entered": 52,
+            "measured": 0
+          },
+          {
+            "id": "bench",
+            "kind": "practise",
+            "intended": 2,
+            "entered": 2055,
+            "measured": 0
+          },
+          {
+            "id": "ruling",
+            "kind": "practise",
+            "intended": 3,
+            "entered": 2025,
+            "measured": 0
+          },
+          {
+            "id": "closing",
+            "kind": "climax",
+            "intended": 4,
+            "entered": 0,
+            "measured": null
+          }
+        ]
+      }
+    },
+    "dominance": {
+      "status": "NOT_RUN",
+      "summary": "mono:drop: 22/40 episodes completed (seed 3022: page.evaluate: Target page, context or browser has been closed)",
+      "details": {
+        "corpus": [
+          {
+            "key": "mono:drop",
+            "policy": "mono",
+            "requested": 40,
+            "completed": 22,
+            "seed0": 3000,
+            "errors": [
+              {
+                "seed": 3022,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3023,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3024,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3025,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3026,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3027,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3028,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3029,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3030,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3031,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3032,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3033,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3034,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3035,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3036,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3037,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3038,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3039,
+                "error": "page.evaluate: Target page, context or browser has been closed",
+                "pageErrors": [],
+                "url": "http://127.0.0.1:55167/game/index.html?seed=3000&fast=1"
+              },
+              {
+                "seed": 3000,
+                "error": "browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id 9B4F9405D364A886EC57D7AAAED960DE"
+              }
+            ],
+            "invalid": []
+          }
+        ]
+      }
+    },
+    "coverage": {
+      "status": "NOT_APPLICABLE",
+      "summary": "opted out in ga.json claims",
+      "details": {
+        "claim": "agents"
+      }
+    },
+    "groundTruth": {
+      "status": "NOT_RUN",
+      "summary": "mis:K4: 0/12 episodes completed (seed 1000: browser.newContext: Target page, context or browser has been closed)",
+      "details": {
+        "corpus": [
+          {
+            "key": "informed",
+            "policy": "informed",
+            "requested": 12,
+            "completed": 12,
+            "seed0": 1000,
+            "errors": [],
+            "invalid": []
+          },
+          {
+            "key": "mis:K4",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K5",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K6",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K7",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K8",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K12",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K13",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K14",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K15",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K17",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K19",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K20",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K21",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K22",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K23",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K24",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K25",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K26",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K27",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K28",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K29",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K30",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K31",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K32",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K33",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K35",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K36",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K38",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K39",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K40",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K41",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K42",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K43",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K44",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K45",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K46",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          },
+          {
+            "key": "mis:K47",
+            "policy": "misconception",
+            "requested": 12,
+            "completed": 0,
+            "seed0": 1000,
+            "errors": [
+              {
+                "seed": 1000,
+                "error": "browser.newContext: Target page, context or browser has been closed"
+              }
+            ],
+            "invalid": []
+          }
+        ]
+      }
+    },
+    "determinism": {
+      "status": "NOT_APPLICABLE",
+      "summary": "opted out in ga.json claims",
+      "details": {
+        "claim": "agents"
+      }
+    },
+    "env": {
+      "status": "NOT_APPLICABLE",
+      "summary": "opted out in ga.json claims",
+      "details": {
+        "claim": "agents"
+      }
+    },
+    "mastery": {
+      "status": "NOT_APPLICABLE",
+      "summary": "opted out in ga.json claims",
+      "details": {
+        "claim": "agents"
+      }
+    },
+    "spec": {
+      "status": "FAIL",
+      "summary": "0 built, 0 missing, 0 broken, 34 not assessed of 34; R1 not assessed (review belongs to an older playable build)",
+      "details": {
+        "rows": [
+          {
+            "id": "R1",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R2",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R3",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R4",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R5",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R6",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R7",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R8",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R9",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R10",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R11",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R12",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R13",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R14",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R15",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R16",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R17",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R18",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R19",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R20",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R21",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R22",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R23",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R24",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R25",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R26",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R27",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R28",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R29",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R30",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R31",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R32",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R33",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R34",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          }
+        ],
+        "reviewer": "claude-sonnet-5-5 review-2 worker (fresh session, did not build)"
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:648fe1ede33e24a95893188a9b3ac5c6f11257265320e396fe21fb967b8eb746",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:d642f3f23f4df0306a697b1b5ada136f5408c5a74f2e8faa9fc2c63120440adc"
+  },
+  "changedFiles": [
+    "game/i18n/en.json",
+    "game/src/ui/hall.js",
+    "game/sw.js"
+  ],
+  "infrastructureError": "playable build changed during verification: game/i18n/en.json, game/src/ui/hall.js, game/sw.js",
+  "initialBuildDigest": "sha256:d642f3f23f4df0306a697b1b5ada136f5408c5a74f2e8faa9fc2c63120440adc",
+  "reportFile": "qa/subsets/assets-copy-difficulty-dominance-coverage-groundTruth-determinism-env-mastery-spec/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

@@ -266,10 +266,29 @@ The book hall connects both chapters. The game saves progress across the book an
 - In round 1, U28–U31 led to still background circles, a still Clerk, questions beside their cards, and two ways back to the hall. The owner deferred the plain hall (U32).
 - In round 2, the owner approved building the other four rooms.
 - In round 3, U33–U34 led to a dimmed backdrop and solid surfaces for text and controls. See [the slice feedback](docs/ch1-slice-feedback.md).
+- In round 4, U35 opened every built chapter with loadable data. Starting an unfinished chapter out of order shows the earliest unfinished built chapter and offers Go anyway or Back. Progress stays in each browser. See [the slice feedback](docs/ch1-slice-feedback.md).
 
-Data and service worker builds passed. The source check passed 83 of 83 files. The oracle matched 170 of 170 cases, including all 19 Chapter 1 cases. See [the verification record](docs/verify/2026-12-12-ch1.md) for commands and logs.
+E1 built the data and service worker. The source check passed 83/83 files, the oracle matched 170/170 cases (19 from Chapter 1), unit tests passed 454/454, and journeys passed 65/65.
+
+E2 rebuilt both chapters with zero content problems and precached 261 files. The source check passed 83/83 files, unit tests passed 455/455, the focused Hall tests passed 4/4, and the Hall journey passed 7/7. Spec lint passed after correcting the R32 quote, and the assets suite passed with 24 manifest entries. See [the verification record](docs/verify/2026-12-12-ch1.md) for each command and suite result.
+
+The E2 subset logged two passes, two failures, one timeout, one suite interrupted by shutdown, and four inapplicable suites. It started before the J11 label fix. Game-Anything flagged the changed inputs, so the subset results are tied to that run. The separate UX run used the final build and timed out. Build ID is `sha256:648fe1ede33e24a95893188a9b3ac5c6f11257265320e396fe21fb967b8eb746`.
 
 ### Known problems
 
-- Spec lint (product requirements): `R32: user requirement must quote the request verbatim`. Its quote joins U28 and U29 without the U29 label that appears between them in the request record. Evidence: `.logs/ch1-e1-lint.log`.
+- Copy (product, kept): the flagged sentences are the book's own Chapter 2 text. E2 reworded one in `data/book/chapter2.md`; the lead reverted it, because the book text stays verbatim (same decision as the S001 key points above). The suite flags “A Coding Agent typically needs three kinds of background: ...” and “The quality of the context determines whether the model can bring its existing capabilities to bear.” Evidence: `.logs/ch1-e1-verify.log`, `.logs/ch1-e2-verify.log`.
+- Render (product): E1 detected no phone motion over 1.5 seconds. Evidence is in `.logs/ch1-e1-verify.log`.
+- Feel (product): E1 measured desktop U18 click response at 198.2 ms against the 100 ms limit. Evidence is in `.logs/ch1-e1-verify.log`.
+- i18n (product): E1 found clipped step 3 text on desktop and a clipped Rule Desk label on phone. Evidence is in `.logs/ch1-e1-verify.log`.
+- Animation (product): E1 found less idle and action-driven motion than the suite expects. U28–U29 require still background circles and a still Clerk. Evidence is in `.logs/ch1-e1-verify.log`.
+- Art (product and evidence): E1 failed A8 and A9 and lacked A17 staging evidence. Evidence is in `.logs/ch1-e1-verify.log`.
+- World (product): E1 measured 22% visible world area on desktop and 13% on phone, below the suite's 60% and 50% targets. Evidence is in `.logs/ch1-e1-verify.log`.
+- Outcome (product, owner decision): E1 found no loss state. Evidence is in `.logs/ch1-e1-verify.log`.
+- First look and blind (test evidence): E1 lacked the independent newcomer review and isolated report for this build. Evidence is in `.logs/ch1-e1-verify.log`.
+- UX hung for 25 minutes in E2 (test tool). The browser closed during shutdown. Evidence is in `.logs/ch1-e2-ux.log`.
+- Dominance ran through 22/40 episodes before the 30-minute cutoff (test tool). Evidence is in `.logs/ch1-e2-verify.log`.
+- Ground truth completed 0/12 episodes after the browser closed (test tool). Evidence is in `.logs/ch1-e2-verify.log`.
+- Spec had 34 unassessed requirements because the review belongs to an older build (test evidence). Evidence is in `.logs/ch1-e2-verify.log`.
+- The harness subset reported three playable files changed during the run (verification evidence). Evidence is in `.logs/ch1-e2-verify.log`.
+- J1 and J9 (closed): the notice now shows only for a chapter the player has never entered, so a saved Chapter 2 opens directly. J1, J9 and J11 pass 9/9 (`.logs/ch1-e3-journeys.log`).
 - U32 (product, owner-deferred): the book hall feels too plain. See [round 1 feedback](docs/ch1-slice-feedback.md).

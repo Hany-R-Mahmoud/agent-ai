@@ -10,7 +10,11 @@ export function seedLegacy(page, progress = {}) {
 
 export async function enterCh2(page, tap = (loc) => loc.click()) {
   await tap(page.locator(CH2));
-  await tap(page.locator('.opening .openleaf'));
+  const go = page.getByRole('button', { name: 'Go anyway', exact: true });
+  const opening = page.locator('.opening .openleaf');
+  await go.or(opening).waitFor();
+  if (await go.isVisible()) await tap(go);
+  await tap(opening);
 }
 
 export async function playFirstBench(page, tap) {

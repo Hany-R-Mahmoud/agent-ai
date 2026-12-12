@@ -7,13 +7,20 @@ export function mountHall(root, { catalog, statuses, issue, onEnter, onTransfer,
   // Owner art only once it is in the catalog (U26): a missing file must never be requested.
   if (catalog.hallArt) list.style.backgroundImage = `url("${catalog.hallArt}")`;
   const banner = h('div.book-hall-banner');
+  const orderMessage = h('p#book-hall-order-message');
+  const orderNotice = h('dialog.book-hall-order', { 'aria-labelledby': orderMessage.id }, orderMessage,
+    h('div.book-hall-order-actions', null,
+      h('button.pill', { type: 'button', 'data-hall-action': 'go' }, t('hall.goAnyway')),
+      h('button.pill', { type: 'button', 'data-hall-action': 'back', autofocus: true }, t('hall.orderBack'))));
   const footer = h('footer.book-hall-footer', null,
     h('button.pill', { type: 'button', 'data-hall-action': 'transfer' }, t('hall.transfer')),
     h('button.pill', { type: 'button', 'data-hall-action': 'credits' }, t('hall.credits')));
-  const hall = h('main.book-hall', { 'aria-labelledby': heading.id }, heading, banner, list, footer);
+  const hall = h('main.book-hall', { 'aria-labelledby': heading.id }, heading, banner, list, footer, orderNotice);
   const tiles = new Map();
+  let pendingChapter;
 
   function update(nextStatuses, nextIssue) {
+    statuses = nextStatuses;
     const active = hall.ownerDocument.activeElement;
     const chapter = active?.getAttribute('data-hall-chapter');
     const rows = catalog.chapters.map((entry) => {
@@ -33,7 +40,7 @@ export function mountHall(root, { catalog, statuses, issue, onEnter, onTransfer,
         label = h('span.book-hall-label', null, t('hall.inProgress', { done: status.completedSteps, total: status.requiredSteps }));
       } else if (!actionable) {
         label = h('span.book-hall-label', null, h('i.book-hall-lock', { 'aria-hidden': 'true' }),
-          entry.built ? t('hall.prerequisite', { n: entry.number - 1 }) : t('hall.locked'));
+          t('hall.comingLater'));
       }
       const tile = actionable
         ? h('button.book-hall-tile', { type: 'button', 'data-hall-chapter': entry.id }, number, title, label)
@@ -59,7 +66,21 @@ export function mountHall(root, { catalog, statuses, issue, onEnter, onTransfer,
     if (!button || !hall.contains(button)) return;
     const chapter = button.getAttribute('data-hall-chapter');
     const action = button.getAttribute('data-hall-action');
-    if (chapter) onEnter(chapter);
+    if (chapter) {
+      const status = statuses[chapter];
+      if (status?.outOfOrder) {
+        pendingChapter = chapter;
+        orderMessage.textContent = t('hall.orderNotice', { n: status.earlierChapter });
+        orderNotice.showModal();
+      } else {
+        onEnter(chapter);
+      }
+    }
+    if (action === 'back' || action === 'go') {
+      orderNotice.close();
+      (tiles.get(pendingChapter) ?? heading).focus();
+      if (action === 'go') onEnter(pendingChapter);
+    }
     if (action === 'transfer') onTransfer();
     if (action === 'credits') onCredits();
     if (action === 'recover' && window.confirm(t('save.recover.confirm'))) onRecover();

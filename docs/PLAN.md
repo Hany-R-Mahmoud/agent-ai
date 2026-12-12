@@ -133,7 +133,7 @@ Data comes from `data/` as is (see `data/README.md`): 42 units, 83 steps (41 rea
 
 ## Chapter 1 and the book world
 
-The [Chapter 1 world plan](ch1-world-plan.md) puts all ten chapters in one Book Hall. Chapter 1 opens first. Later built chapters open after the previous chapter is complete, and existing Chapter 2 saves keep their access. Enter through each chapter's area opening, then start or resume its saved step. Chapters share reading, save and transfer flows. Future chapters add catalog and chapter data. Chapter 1 has five rooms with grey art placeholders until the owner supplies the images.
+The [Chapter 1 world plan](ch1-world-plan.md) puts all ten chapters in one Book Hall. Every built chapter opens when its data loads, with an optional order notice if the selected chapter and an earlier built chapter are unfinished (R34). Enter through each chapter's area opening, then start or resume its saved step. Chapters share reading, save and transfer flows. Future chapters add catalog and chapter data. Chapter 1 has five rooms with grey art placeholders until the owner supplies the images.
 
 `sort-bins` is the only new family. The existing `skills` and `pet-shop` benches use rules for their own domains. `delegate` chooses between the main agent and a sub-agent, and `prompt-rules` checks file existence, type and size. These checks cannot classify the Chapter 1 examples across the bins each case declares. One sorting family handles all five sorting challenges. The widening scope of engineering remains a reading key point.
 

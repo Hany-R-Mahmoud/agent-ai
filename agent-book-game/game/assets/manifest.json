@@ -3,6 +3,90 @@
   "note": "assets: files under game/assets/ (the only folder checkManifest walks), paths relative to it. reuse: the Outfit, Plus Jakarta Sans and Temml fonts, paths relative to game/. outside: shipped files that live in game/art/, paths relative to game/; same entry shape as assets, kept apart so the harness check does not look for them under game/assets/. See workspace-root THIRD_PARTY_NOTICES.md and agent-book-game/game/LICENSE-book.txt for upstream Apache-2.0 source attribution.",
   "assets": [
     {
+      "path": "book/ch1/fig1-1.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch1/fig1-2.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch1/fig1-3.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch1/fig1-4.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch1/fig1-5.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch1/fig1-6.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch1/n8n-workflow-grayscale.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
       "path": "book/fig2-1.svg",
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
