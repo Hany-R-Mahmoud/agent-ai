@@ -3,13 +3,22 @@
 .sheet.book .page.probe { display: block; padding-bottom: 0; }
 .sheet.book .body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
 .sheet.book .page.probe .body { flex: none; }
-.sheet.book .controls { height: calc(80px + env(safe-area-inset-bottom)); }
-.sheet.book .tab { bottom: calc(16px + env(safe-area-inset-bottom)); }
+.sheet.book .controls { height: calc(64px + env(safe-area-inset-bottom)); }
+.sheet.book .tab { bottom: calc(8px + env(safe-area-inset-bottom)); }
 .sheet.book .count { white-space: nowrap; }
+.pbar { display: inline-flex; width: 52px; height: 10px; border: var(--bw) solid var(--fg); border-radius: var(--r-full); background: var(--white); overflow: hidden; }
+.pbar-fill { display: block; height: 100%; background: var(--violet-deep); }
+@media (min-width: 601px) {
+  .livebar .sheet.book.fit, .sheet.book.fit { top: calc(var(--bar-h) + var(--bw) + 16px + env(safe-area-inset-top)); }
+}
 @media (max-width: 600px) {
   .sheet.book { top: 9%; height: 91%; }
-  .sheet.book .controls { height: calc(72px + env(safe-area-inset-bottom)); }
-  .sheet.book .tab { bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .sheet.book .controls { height: calc(68px + env(safe-area-inset-bottom)); }
+  .sheet.book .tab { bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .sheet.book .count { flex-direction: column; gap: 3px; }
+}
+@media (max-width: 360px) {
+  .sheet.book .tab { width: 92px; }
 }
 @media (max-height: 520px) and (min-width: 601px) { /* phone held sideways */
   .sheet.book { top: 8px; height: calc(100dvh - 16px); }
@@ -47,6 +56,7 @@
 .k-figure img { display: block; max-width: 100%; background: var(--white); border: var(--bw) solid var(--line-soft); border-radius: var(--r-sm); cursor: zoom-in; }
 .k-figure figcaption { font-size: var(--fs-sm); line-height: 1.4; color: var(--fg-soft); text-align: center; }
 dialog.lightbox { position: fixed; inset: 0; margin: 0; padding: 0; width: 100dvw; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--white); overflow: auto; overscroll-behavior: contain; }
+dialog.lightbox[open] { display: grid; place-items: center; padding: 12px; }
 dialog.lightbox::backdrop { background: var(--dim); }
 dialog.lightbox img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 .lbclose { position: fixed; top: calc(8px + env(safe-area-inset-top)); right: 8px; z-index: 1; width: var(--tap); height: var(--tap); border: var(--bw) solid var(--fg); border-radius: 50%; background: var(--white); font: 800 var(--fs-lg)/1 var(--font-head); box-shadow: var(--shadow-sm); }

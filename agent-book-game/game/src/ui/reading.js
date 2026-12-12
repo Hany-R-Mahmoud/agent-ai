@@ -11,7 +11,7 @@ const seen = new WeakMap(); // game -> { id, block, key }
 const FRAME = { code: 'read.code', table: 'read.table', math: 'read.formula' }; // kinds that scroll sideways inside their own block
 const ZOOM = 'img[role="button"]';
 
-export function readingSheet(game, unit, { room, points, jump = null, jumpText = null, notes = {}, onClose }) {
+export function readingSheet(game, unit, { room, points, jump = null, jumpTo = null, jumpText = null, notes = {}, onClose }) {
   const isFull = game.state.view === 'full' || !points?.length;
   const sheet = h(`article.sheet${isFull ? '.book' : '.kp'}`, { 'aria-label': t('read.leaflet', { step: game.state.step, room }) });
   const head = h('header', null,
@@ -75,7 +75,8 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpText =
       const [iw, ih] = [+img.getAttribute('width'), +img.getAttribute('height')];
       img.style.width = img.style.height = '0px';
       const rest = node.offsetHeight;
-      const k = Math.min(1, node.querySelector('figure').clientWidth / iw, (boxH - rest - 2) / ih);
+      const capH = innerWidth > 600 && innerHeight > 520 ? Math.min(boxH - rest - 2, Math.max(360, Math.floor(boxH * 0.72))) : boxH - rest - 2;
+      const k = Math.min(1, node.querySelector('figure').clientWidth / iw, capH / ih);
       out.img = [Math.max(1, Math.floor(iw * k)), Math.max(1, Math.floor(ih * k))];
       [img.style.width, img.style.height] = out.img.map((n) => `${n}px`);
     }
@@ -111,8 +112,15 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpText =
   // mark the sentence the tapped key point stands for, on the page that shows it
   function markSentence() {
     if (!jumpText) return;
+    const inRange = (blk) => {
+      if (jump == null || !blk.dataset.lines) return true;
+      const [a, b] = blk.dataset.lines.split('-').map(Number);
+      return b >= jump && a <= (jumpTo ?? jump);
+    };
+    const allBlks = [...body.querySelectorAll('.blk')].filter((b) => !b.matches('.k-code, .k-math'));
+    const scoped = allBlks.filter(inRange);
     let top = null;
-    for (const blk of body.querySelectorAll('.blk')) {
+    for (const blk of (scoped.length ? scoped : allBlks)) {
       const runs = textNodes(blk);
       const [from, to, score] = bestSentence(runs.map((x) => x.n.data).join(''), jumpText);
       if (score >= MATCH && (!top || score > top.score)) top = { runs, from, to, score };
@@ -150,11 +158,19 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpText =
     return null;
   }
 
+  let lastOuter = '';
+  const outerKey = () => `${page.clientWidth}x${sheet.parentElement?.clientHeight ?? innerHeight}`;
+
   function layout() {
-    if (!sheet.isConnected || !isFull || page.clientHeight < 80) return;
+    if (!sheet.isConnected || !isFull) return;
+    sheet.classList.remove('fit');
+    sheet.style.height = '';
+    if (page.clientHeight < 80) return;
     const cs = getComputedStyle(page);
     boxH = page.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    lastKey = `${page.clientWidth}x${page.clientHeight}`;
+    const fullH = sheet.offsetHeight;
+    lastOuter = outerKey();
+    lastKey = `${page.clientWidth}x${fullH}`;
     const probe = h('section.page.probe', null, h('div.body'), h('aside.notes'));
     sheet.append(probe);
     probeBody = probe.firstChild;
@@ -174,6 +190,16 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpText =
     const pieces = [measure(titlePiece), ...unit.blocks.map((b, i) => measure(whole(b, i)))];
     pages = pack(pieces, { boxH: boxH - 2, gap, noteBase, noteH, split });
     probe.remove();
+    // size a short desktop book sheet to its tallest page so short units do not leave a large blank panel
+    if (innerWidth > 600 && innerHeight > 520 && !pages.some((p) => p.tall)) {
+      const usedOf = (pg) => pg.parts.reduce((a, x) => a + x.h, 0) + gap * Math.max(0, pg.parts.length - 1)
+        + (pg.notes.length ? noteBase + pg.notes.reduce((a, id) => a + (noteH[id] ?? 0), 0) : 0);
+      const maxUsed = Math.ceil(Math.max(0, ...pages.map(usedOf)));
+      if (maxUsed > 0 && maxUsed < boxH - 40) {
+        sheet.classList.add('fit');
+        sheet.style.height = `${fullH - (boxH - maxUsed) + 2}px`;
+      }
+    }
     // where to open: a bullet's line (first layout only), the page on show (re-layout), the page the game holds (rebuild), else the saved block (fresh open)
     const s = game.state;
     const prev = seen.get(game)?.id === unit.id ? seen.get(game) : null;
@@ -181,12 +207,18 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpText =
       const i = pages.findIndex((p) => p.first === b);
       return i >= 0 ? i : pages.findIndex((p) => p.parts.some((x) => x.block === b));
     };
+    const overlap = (x) => jump != null && x.lines && x.lines[1] >= jump && x.lines[0] <= (jumpTo ?? jump);
+    const hasOverlap = jump != null && unit.blocks.some(overlap);
     const jumpBlock = jump == null || jumped ? -1 : unit.blocks.findIndex((b) => b.lines && jump <= b.lines[1]);
     // a leaflet's key points can all cite one book line, so the sentence the point stands for says which page: the page with the closest sentence
     let sentencePage = -1;
     if (jump != null && !jumped && jumpText) {
       let top = MATCH;
-      pages.forEach((p, i) => { const score = Math.max(0, ...p.parts.filter((x) => x.block >= 0).map((x) => bestSentence(plain(x.html), jumpText)[2])); if (score >= top) { top = score + 1e-9; sentencePage = i; } });
+      pages.forEach((p, i) => {
+        const parts = p.parts.filter((x) => x.block >= 0 && (!hasOverlap || overlap(x)));
+        const score = Math.max(0, ...parts.map((x) => bestSentence(plain(x.html), jumpText)[2]));
+        if (score >= top) { top = score + 1e-9; sentencePage = i; }
+      });
     }
     jumped = true;
     let at = -1;
@@ -209,7 +241,7 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpText =
       title(),
       h('span.kplabel', null, t('kp.label')),
       h('p.kphint', null, t('kp.hint')),
-      h('ol.points', null, ...points.map((p) => h('li', null, h('button.pt', { type: 'button', 'data-ga-action': 'full', 'data-line': p.lines[0], 'data-text': p.text }, p.text)))));
+      h('ol.points', null, ...points.map((p) => h('li', null, h('button.pt', { type: 'button', 'data-ga-action': 'full', 'data-line': p.lines[0], 'data-line-to': p.lines[1], 'data-text': p.text }, p.text)))));
     controls.replaceChildren(
       h('button.tab.back', { type: 'button', 'data-ga-action': 'full', 'aria-label': t('kp.full') }, t('kp.book')),
       h('button.tab.next', { type: 'button', 'data-ga-action': 'done' }, t('read.done')));
@@ -227,10 +259,12 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpText =
     notesEl.replaceChildren(...[...nums].map(([id, n]) => noteNode(n, id)));
     notesEl.hidden = !nums.size;
     const last = idx >= pages.length - 1;
+    const pbar = pages.length > 5 ? h('span.pbar', { 'aria-hidden': 'true' }, h('i.pbar-fill')) : null;
+    if (pbar) pbar.firstChild.style.width = `${Math.round(((idx + 1) / pages.length) * 100)}%`;
     controls.replaceChildren(
       h('button.tab.back', { type: 'button', 'data-ga-action': idx > 0 ? 'back' : 'points' }, t('read.back')), // Back on the first page returns to the key points
       h('div.count', null,
-        pages.length <= 5 ? h('span.ticks', { 'aria-hidden': 'true' }, ...pages.map((_, i) => h(`i${i === idx ? '.on' : ''}`))) : null,
+        pages.length <= 5 ? h('span.ticks', { 'aria-hidden': 'true' }, ...pages.map((_, i) => h(`i${i === idx ? '.on' : ''}`))) : pbar,
         h('span', null, t('read.page', { n: idx + 1, total: pages.length }))),
       h('button.tab.next', { type: 'button', 'data-ga-action': last ? 'done' : 'next' }, t(last ? 'read.done' : 'read.next')));
     if (!laidOut) return; // the unmeasured first paint is not a page the reader saw
@@ -307,12 +341,18 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpText =
   };
   document.addEventListener('keydown', onKey);
   // resize, rotate, safe-area change: re-page and keep the page holding the first block on show (R22)
-  if (isFull && typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(() => { if (sheet.isConnected && `${page.clientWidth}x${page.clientHeight}` !== lastKey) layout(); }).observe(page);
-  }
+  const observer = isFull && typeof ResizeObserver !== 'undefined'
+    ? new ResizeObserver(() => { if (sheet.isConnected && outerKey() !== lastOuter) layout(); })
+    : null;
+  observer?.observe(page);
+  queueMicrotask(() => { if (sheet.parentElement) observer?.observe(sheet.parentElement); });
 
   paint();
   sheet.el = sheet; // app.js reads reader.el and reader.layout()
   sheet.layout = layout;
+  sheet.dispose = () => {
+    observer?.disconnect();
+    document.removeEventListener('keydown', onKey);
+  };
   return sheet;
 }

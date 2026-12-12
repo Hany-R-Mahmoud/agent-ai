@@ -31,7 +31,9 @@ export function mount(root, game) {
   let reader = null;
   let lastKey = null;
   let jumpLine = null; // the book line of the bullet just tapped; the pager opens on the page holding it
+  let jumpTo = null;
   let jumpText = null; // its text: the pager opens on the page that holds this sentence and marks it
+  let railAt = { room: null, step: null, page: 0 };
   let bookOpen = false; // ruling: book lines shown instead of the key points
   let openRules = new Set(); // ruling: further rules whose bullets are open
   let indexOpen = false; // the chapter index sheet
@@ -63,15 +65,59 @@ export function mount(root, game) {
     const i = Math.max(0, steps.findIndex((x) => x.step === game.state.step));
     for (const x of steps.slice(i, i + 3)) if (x.type === 'read') load(x.unit).catch(() => loading.delete(x.unit));
   };
-  // The ruling card scrolls inside itself: a pill at its foot says there is more below until the end is reached.
+  // Key-point and ruling sheets scroll inside themselves: a non-overlapping strip below the page says there is more below until the end is reached.
   function scrollCue(page) {
+    const sheet = page.closest('.sheet');
+    if (!sheet || sheet.querySelector(':scope > .morecue')) return;
     const cue = h('div.morecue', { 'aria-hidden': 'true' }, h('span', null, t('ruling.more')));
-    page.append(cue);
+    page.after(cue);
     const sync = () => { cue.hidden = page.scrollHeight <= page.clientHeight + 4 || page.scrollTop + page.clientHeight >= page.scrollHeight - 4; };
     page.addEventListener('scroll', sync, { passive: true });
-    page.closest('.sheet').addEventListener('click', () => requestAnimationFrame(sync));
+    sheet.addEventListener('click', () => requestAnimationFrame(sync));
+    document.fonts?.ready?.then(() => requestAnimationFrame(sync));
     requestAnimationFrame(sync);
   }
+
+  function layoutRail() {
+    const nav = root.querySelector('.rail');
+    const step = game.state.step;
+    const room = steps.find((x) => x.step === step)?.room;
+    if (!nav?.isConnected || !nav.clientWidth) return;
+    const prev = nav.querySelector('.rail-nav.prev');
+    const next = nav.querySelector('.rail-nav.next');
+    const idx = nav.querySelector('.tag.idx');
+    const tags = [...nav.querySelectorAll('.tag:not(.idx)')];
+    nav.classList.remove('paged');
+    for (const el of tags) el.hidden = false;
+    if (prev) prev.hidden = true;
+    if (next) next.hidden = true;
+    const cs = getComputedStyle(nav);
+    const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+    const inner = nav.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const idxW = idx && getComputedStyle(idx).display !== 'none' ? idx.offsetWidth + gap : 0;
+    const totalW = tags.reduce((a, b) => a + b.offsetWidth, 0) + gap * Math.max(0, tags.length - 1);
+    if (totalW + idxW <= inner + 1 || !prev || !next || !tags.length) return;
+    nav.classList.add('paged');
+    prev.hidden = next.hidden = false;
+    const avail = Math.max(0, inner - idxW - prev.offsetWidth - next.offsetWidth - 2 * gap);
+    const slot = (tags[0]?.offsetWidth || 64) + gap;
+    const per = Math.max(1, Math.floor((avail + gap) / slot));
+    const total = Math.ceil(tags.length / per);
+    const hereIdx = Math.max(0, tags.findIndex((el) => el.classList.contains('here')));
+    if (railAt.room !== room || railAt.step !== step || railAt.per !== per) railAt = { room, step, per, page: Math.floor(hereIdx / per) };
+    const apply = (p) => {
+      railAt.page = Math.min(Math.max(0, p), total - 1);
+      const from = railAt.page * per;
+      const to = from + per;
+      tags.forEach((el, i) => { el.hidden = i < from || i >= to; });
+      prev.disabled = railAt.page <= 0;
+      next.disabled = railAt.page >= total - 1;
+    };
+    prev.onclick = () => apply(railAt.page - 1);
+    next.onclick = () => apply(railAt.page + 1);
+    apply(railAt.page);
+  }
+  window.addEventListener('resize', layoutRail);
 
   const showIndex = (on) => { indexOpen = on; render(); };
   let creditsOpen = false; // the Credits page, opened from the title, the index or the chapter-complete scene; Back returns there
@@ -87,6 +133,7 @@ export function mount(root, game) {
       indexOpen = false;
     }
     lastKey = key;
+    reader?.dispose();
     reader = null;
     indexUi = null;
     openUi = null;
@@ -103,17 +150,15 @@ export function mount(root, game) {
     reader?.layout();
     if (s.family) plugins[s.family].after?.(root, game);
     if (s.family && s.phase === 'bench') markDrag(root, drags[s.family]);
-    const rulingPage = root.querySelector('.sheet.ruling .page');
-    if (rulingPage) scrollCue(rulingPage);
+    const cuePage = root.querySelector('.sheet.ruling .page, .sheet.kp .page');
+    if (cuePage) scrollCue(cuePage);
+    // the rail opens on the page holding the current step, with whole chips only
+    layoutRail();
     if (indexUi) { indexUi.reveal(); indexUi.focus(); return; }
     if (openUi) { openUi.focus(); return; }
     const stepHead = root.querySelector('.stepcard h2'); // lab and soon cards have no sheet: focus lands on their heading, not the page body
     if (stepHead) stepHead.tabIndex = -1;
     (root.querySelector('.sheet .pt') ?? root.querySelector('.sheet [data-focus]') ?? root.querySelector('.sheet .tab.next') ?? stepHead)?.focus({ preventScroll: true });
-    // the rail opens on the current step, fully in view (the earlier chips are a swipe back)
-    const nav = root.querySelector('.rail');
-    const here = nav?.querySelector('.here');
-    if (nav && here && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, here.offsetLeft - 12);
   }
 
   function titleView() {
@@ -202,8 +247,10 @@ export function mount(root, game) {
         'data-ga-action': st !== 'later' && !here ? `open:${x.step}` : null,
       }, h('b', null, t(`rail.${LETTER[x.type]}`)), h('span.n', null, i + 1));
     };
+    const prev = h('button.rail-nav.prev', { type: 'button', 'aria-label': t('rail.prev'), hidden: true }, '‹');
+    const next = h('button.rail-nav.next', { type: 'button', 'aria-label': t('rail.nextSteps'), hidden: true }, '›');
     const all = h('button.tag.idx', { type: 'button', 'aria-label': t('index.title'), onclick: () => showIndex(true) }, h('b', null, '≡'), t('index.rail'));
-    return h('nav.rail', { 'aria-label': t('rail.label') }, ...inRoom.map(tag), all);
+    return h('nav.rail', { 'aria-label': t('rail.label') }, prev, ...inRoom.map(tag), next, all);
   }
 
   // lab and soon steps show a card on the desk, so the rail stays usable
@@ -221,7 +268,7 @@ export function mount(root, game) {
     let desk;
     if (s.phase === 'bench' || s.phase === 'ruling') desk = plug.desk(game);
     else if (s.phase === 'lab' || s.phase === 'soon') desk = h('section.desk', null, card(s));
-    else desk = h('section.desk', null, h('div.capsule.empty'), !sheetOpen ? h('button.openleaf', { type: 'button', onclick: () => { sheetOpen = true; render(); } }, t(s.phase === 'question' ? 'question.open' : 'read.open', { step: st.step })) : null);
+    else desk = h('section.desk', null, h('div.capsule.empty'), !sheetOpen ? h('button.openleaf', { type: 'button', onclick: () => { sheetOpen = true; render(); } }, t(s.phase === 'question' ? 'question.open' : 'read.open', { step: st.step, title: st.heading })) : null);
     const room = h('div.room', null,
       bar(s, st, roomName),
       hatch(s), desk, rail(s));
@@ -243,8 +290,8 @@ export function mount(root, game) {
       const unit = units.get(st.unit);
       if (!unit) load(st.unit).then(() => { if (game.state.step === st.step) render(); }).catch(() => {});
       else {
-        reader = readingSheet(game, unit, { room: roomName, points: chapter.keyPoints.units[unit.id]?.points, jump: jumpLine, jumpText, notes, onClose: () => { sheetOpen = false; render(); } });
-        jumpLine = jumpText = null;
+        reader = readingSheet(game, unit, { room: roomName, points: chapter.keyPoints.units[unit.id]?.points, jump: jumpLine, jumpTo, jumpText, notes, onClose: () => { sheetOpen = false; render(); } });
+        jumpLine = jumpTo = jumpText = null;
         // the leaflets before the first bench: say how many are left before the player's first move
         const lead = steps.findIndex((x) => x.type === 'challenge');
         const first = steps.slice(0, lead < 0 ? 0 : lead).filter((x) => x.type === 'read');
@@ -289,7 +336,8 @@ export function mount(root, game) {
     const nxt = steps[steps.findIndex((x) => x.step === s.step) + 1];
     const afterId = s.review ? nextRequired(steps, s.done) : nxt?.type === 'lab' ? nxt.step : nextRequired(steps, [...s.done, s.step]);
     const after = steps.find((x) => x.step === afterId);
-    const goLabel = !r.ok ? t('ruling.retry') : more ? t('ruling.next', { n: s.caseIdx + 2, total: s.nCases }) : after ? t(after.type === 'challenge' ? 'ruling.toBench' : after.type === 'lab' ? 'ruling.toLab' : 'ruling.toRead', { step: afterId }) : t('ruling.finish');
+    const afterTitle = after ? (after.type === 'lab' ? (game.labs.find((l) => l.id === after.lab)?.title ?? after.heading) : after.heading) : '';
+    const goLabel = !r.ok ? t('ruling.retry') : more ? t('ruling.next', { n: s.caseIdx + 2, total: s.nCases }) : after ? t(after.type === 'challenge' ? 'ruling.toBench' : after.type === 'lab' ? 'ruling.toLab' : 'ruling.toRead', { step: afterId, title: afterTitle }) : t('ruling.finish');
     const filing = r.ok && !more && !s.review && !s.done.includes(s.step);
     const lineLabel = ([from, to]) => (from === to ? t('ruling.lineOne', { from }) : t('ruling.lines', { from, to }));
     const items = r.ruling.items;
@@ -356,17 +404,18 @@ export function mount(root, game) {
     if (!el && down?.el && !down.el.isConnected && down.el.dataset.gaAction === 'done' && Date.now() - down.at < 1500 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10) el = root.querySelector('[data-ga-action="done"]');
     if (!el || !el.dataset.gaAction) return;
     if (el.dataset.gaAction === 'done' && game.state.phase === 'read' && !fast) return fileIt(); // the stamp thuds first
-    if (el.dataset.line) { jumpLine = Number(el.dataset.line); jumpText = el.dataset.text ?? null; }
-    if (!game.act(el.dataset.gaAction)) jumpLine = jumpText = null;
+    if (el.dataset.line) { jumpLine = Number(el.dataset.line); jumpTo = el.dataset.lineTo ? Number(el.dataset.lineTo) : jumpLine; jumpText = el.dataset.text ?? null; }
+    if (!game.act(el.dataset.gaAction)) jumpLine = jumpTo = jumpText = null;
   });
   document.addEventListener('keydown', (e) => {
     const s = game.state;
     if (e.key === 'Escape') {
+      if (e.defaultPrevented || root.querySelector('dialog[open]')) return;
       if (openUi) openUi.go();
       else if (indexOpen) showIndex(false);
       else if (s.held) game.act('cancel');
-      else if ((s.phase === 'read' || s.phase === 'question') && sheetOpen) { sheetOpen = false; render(); }
-    } else if (s.phase === 'read' && sheetOpen && s.view === 'full' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
+      else if ((s.phase === 'question' || (s.phase === 'read' && !reader)) && sheetOpen) { sheetOpen = false; render(); }
+    } else if (s.phase === 'read' && !reader && sheetOpen && s.view === 'full' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.live) { e.preventDefault(); game.act(e.target.dataset.gaAction); }
   });
   // drags on every bench: ui/drag.js plays the same action ids as tap-pick then tap-drop (descriptors in benches/index.js)
