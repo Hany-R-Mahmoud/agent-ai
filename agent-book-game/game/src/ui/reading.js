@@ -243,10 +243,12 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpTo = n
       h('span.kplabel', null, t('kp.label')),
       h('p.kphint', null, t('kp.hint')),
       h('ol.points', null, ...points.map((p) => h('li', null, h('button.pt', { type: 'button', 'data-ga-action': 'full', 'data-line': p.lines[0], 'data-line-to': p.lines[1], 'data-text': p.text }, p.text)))));
+    const doneOk = game.legal().some((x) => x.id === 'done');
     controls.replaceChildren(
-      h('button.tab.back', { type: 'button', 'data-ga-action': 'full', 'aria-label': t('kp.full') }, t('kp.book')),
+      // while Done is locked on the very first leaflet, the prompt names the Book tab (it owns `full`)
+      h('button.tab.back', { type: 'button', 'data-ga-action': 'full', 'aria-label': t('kp.full'), 'data-ga-prompt': !doneOk && s.step === 'S001' && !s.done.includes('S001') ? 'full' : null }, t('kp.book')),
       // R4: Done is offered once the full text's last page was reached; before that the same slot opens the book
-      game.legal().some((x) => x.id === 'done')
+      doneOk
         ? h('button.tab.next', { type: 'button', 'data-ga-action': 'done', 'data-ga-prompt': s.step === 'S001' && !s.done.includes('S001') ? 'done' : null }, t('read.done'))
         : h('button.tab.next', { type: 'button', onclick: () => game.act('full') }, t('read.next'))); // no data-ga-action: the Book tab owns `full`
   }

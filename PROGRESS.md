@@ -81,7 +81,7 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | D-26 | **Closed 2026-12-13**: `copy` passes after four Chapter 2 key points were reworded (U36). | `agent-book-game/qa/subsets/copy/verification.json` | Lead reworded the last one. |
 | D-27 | **Open 2026-12-13**: `spec` left 37/37 requirements unassessed because review evidence belongs to an older build. Fresh ticket ready. | `docs/worker-notes/ch3-f1-checks.md` | Independent review, import, and rerun. |
 | D-28 | **Open 2026-12-12**: Chapter 3 E1 `launch` passed with a package layout warning for non-game files. | `.logs/ch3-e1-verify.log` | Carry forward. |
-| D-29 | **Open 2026-12-13**: Chapter 4 E1 `onboarding` FAIL (en: no new labelled prompt beside the confirmation after Continue; `copy` repeats the same message) deterministic on rerun, passed at Chapter 3 E1 (2026-12-12). No Chapter 4 change touches the opening; cause not isolated (suspect hall or room-open changes since). | `.logs/ch4-e1-verify.log`, `.logs/ch4-e1-verify-onb.log` | Lead decides; check the opening prompts after Continue. |
+| D-29 | **Closed 2026-12-13 for `onboarding`**: the first prompt sits on the Book tab while Done is locked (R4). `copy` now reads the opened book text and flags a Chapter 2 book sentence over 25 words ("Chapter 1 compared context to an Agent's ..."); book text stays verbatim, so it stays open as a known result. | `docs/worker-notes/d29-onboarding.md` | Owner may decide. |
 | D-30 | **Open 2026-12-13**: Chapter 4 room art still placeholders (4 rooms). | `PROGRESS.md` Chapter 4 entry | Owner generates the images. |
 
 ## Prompt findings

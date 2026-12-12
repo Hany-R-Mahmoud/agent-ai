@@ -2,13 +2,13 @@
   "version": 1,
   "game": "agent-book-game",
   "gameVersion": "0.1.0",
-  "at": "2026-12-12T23:32:09.503Z",
+  "at": "2026-12-12T23:40:14.062Z",
   "scope": "subset",
   "status": "FAIL",
   "suites": {
     "onboarding": {
-      "status": "FAIL",
-      "summary": "en: replace the first prompt with a prompt for the next clickable, labelled action alongside the confirmation within 60 s in this language",
+      "status": "PASS",
+      "summary": "shipped locales show the goal and first prompt, then confirm the action and show the next prompt",
       "details": {
         "n": 2,
         "busy": 1,
@@ -32,31 +32,36 @@
               "key": "continue",
               "text": "Context Engineering",
               "ms": 100
+            },
+            "next": {
+              "key": "full",
+              "text": "Book",
+              "nearAction": true,
+              "ms": 100
             }
           }
         ],
-        "problems": [
-          "en: replace the first prompt with a prompt for the next clickable, labelled action alongside the confirmation within 60 s in this language"
-        ],
+        "problems": [],
         "unavailable": []
       }
     },
     "copy": {
       "status": "FAIL",
-      "summary": "en: replace the first prompt with a prompt for the next clickable, labelled action alongside the confirmation within 60 s in this language",
+      "summary": "en: sentence exceeds 25 words: \"Chapter 1 compared context to an Agent's \"current field of view for decision-making\": every judgment the model makes rests on the information it receives at that moment\"",
       "details": {
         "problems": [
-          "en: replace the first prompt with a prompt for the next clickable, labelled action alongside the confirmation within 60 s in this language"
+          "en: sentence exceeds 25 words: \"Chapter 1 compared context to an Agent's \"current field of view for decision-making\": every judgment the model makes rests on the information it receives at that moment\"",
+          "en: sentence reads above the plain-language limit: \"Chapter 1 compared context to an Agent's \"current field of view for decision-making\": every judgment the model makes rests on the information it receives at that moment\""
         ],
         "unavailable": [],
         "locales": {
           "en": {
-            "lines": 1294,
+            "lines": 1295,
             "sampledFrames": 128,
-            "maxSentence": 22,
-            "estimatedLongestLineSeconds": 12.666666666666666,
+            "maxSentence": 27,
+            "estimatedLongestLineSeconds": 27.666666666666668,
             "readingMetric": "estimated Flesch–Kincaid grade",
-            "maxReadingScore": 8.8,
+            "maxReadingScore": 18.2,
             "knownTermCounts": {},
             "jargonDensity": 0,
             "unexplained": {}
@@ -66,11 +71,11 @@
     }
   },
   "profile": "default",
-  "buildDigest": "sha256:e49eff81d303360d5da0f0001e9821aa56de44ba33c231c62615cc55371e5a68",
+  "buildDigest": "sha256:1c1073e7144de32d4b5b0015febd67befe081a5faa862cd53b2d893cbacde50b",
   "evidenceSet": {
     "id": "browser",
     "version": 2,
-    "buildDigest": "sha256:e49eff81d303360d5da0f0001e9821aa56de44ba33c231c62615cc55371e5a68"
+    "buildDigest": "sha256:1c1073e7144de32d4b5b0015febd67befe081a5faa862cd53b2d893cbacde50b"
   },
   "reportFile": "qa/subsets/onboarding-copy/verification.json",
   "savedFullReport": "qa/verification.json"
