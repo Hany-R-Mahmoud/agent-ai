@@ -1,0 +1,49 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { chapterInputs, readJson, root, validateCatalog } from '../tools/chapter-inputs.mjs';
+
+const catalog = readJson(join(root, 'agent-book-game/game/data/chapters.json'));
+
+test('catalog lists all ten chapters in order and rejects invalid paths and duplicate IDs', () => {
+  assert.equal(validateCatalog(catalog), catalog);
+  assert.deepEqual(catalog.chapters.map((e) => e.id), Array.from({ length: 10 }, (_, i) => `ch${i + 1}`));
+  assert.deepEqual(chapterInputs().map(({ entry }) => entry.id), ['ch1', 'ch2']);
+  assert.throws(() => chapterInputs('ch3'), /unbuilt chapter/);
+  for (const [index, change] of [
+    [1, { id: 'ch1' }],
+    [1, { number: 3 }],
+    [0, { dataFolder: 'data/../ch1/' }],
+    [0, { openingArt: 'art/../../local.webp' }],
+    [0, { openingArt: 'art/%2e%2e/local.webp' }],
+    [2, { openingArt: 'art/unbuilt.webp' }],
+  ]) {
+    const invalid = structuredClone(catalog);
+    Object.assign(invalid.chapters[index], change);
+    assert.throws(() => validateCatalog(invalid), /Invalid catalog/);
+  }
+});
+
+test('summaries list the required steps of both chapters in order', () => {
+  const totals = { ch1: [40, 35], ch2: [83, 73] };
+  for (const { entry, outDir } of chapterInputs()) {
+    const steps = readJson(join(outDir, 'steps.json'));
+    const { requiredSteps } = readJson(join(outDir, 'summary.json'));
+    assert.deepEqual([steps.length, requiredSteps.length], totals[entry.id]);
+    assert.deepEqual(requiredSteps, steps.filter((s) => s.required).map((s) => s.step));
+    assert.equal(new Set(requiredSteps).size, requiredSteps.length);
+  }
+});
+
+test('Chapter 1 generated counts and challenge lists match the accepted package', () => {
+  const [{ outDir, dataRoot }] = chapterInputs('ch1');
+  const output = (file) => readJson(join(outDir, file));
+  const steps = output('steps.json');
+  const source = readJson(join(dataRoot, 'coverage-map.json'));
+  assert.deepEqual(steps.map((s) => s.step), source.steps.map((s) => s.step));
+  assert.equal(output('book/index.json').length, 16);
+  assert.equal(output('rooms.json').length, 5);
+  assert.equal(output('questions.json').questions.length, 10);
+  assert.equal(output('labs.json').labs.length, 5);
+  assert.deepEqual(output('first-pass.json'), Object.fromEntries(source.steps.filter((s) => s.type === 'challenge').map((s) => [s.step, s.firstPass])));
+});

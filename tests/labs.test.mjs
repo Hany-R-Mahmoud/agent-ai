@@ -49,6 +49,20 @@ test('links: pinned commit for every lab with code, none for Lab 2-7', () => {
   }
 });
 
+test('Chapter 1 lab steps follow source-line order and the supplementary lab has no stars', () => {
+  const dir = new URL('../agent-book-game/game/data/ch1/', import.meta.url);
+  const read = (file) => JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
+  const byId = new Map(read('labs.json').labs.map((lab) => [lab.id, lab]));
+  const optional = read('steps.json').filter((s) => s.type === 'lab');
+  assert.deepEqual(optional.map((s) => s.lab), ['learning-from-experience', '1-1', '1-2', '1-3', '1-4']);
+  for (const step of optional) {
+    assert.equal(step.required, false);
+    assert.equal(step.lines[0], byId.get(step.lab).bookLine);
+  }
+  assert.deepEqual(byId.get('learning-from-experience').sourceExperiments, ['7-1', '7-2']);
+  assert.deepEqual(Object.keys(read('lab-stars.json')), ['1-1', '1-2', '1-3', '1-4']);
+});
+
 test('the mark toggles `labs`, never `done` or points, and Next still walks on', () => {
   const g = make();
   g.jump('S011');

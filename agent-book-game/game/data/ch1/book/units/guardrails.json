@@ -1,0 +1,153 @@
+{
+ "id": "guardrails",
+ "heading": "Guardrails and Safety",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Guardrails</strong> put constraints, verification, and correction into effect at the system's boundaries, controlling the exposure of sensitive information, unauthorized operations, and output that does not meet product requirements. Design starts by identifying the risks in the task—what data the model will read, which tools it can call, which actions have external effects—and then sets up the corresponding checks and controls at those points.</p>",
+   "lines": [
+    547,
+    547
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Evaluating guardrails has to cover both missed blocks and <strong>false refusals</strong>. The former asks whether dangerous requests get through; the latter asks whether clearly permitted tasks are wrongly blocked, such as authorized security testing or model distillation research that complies with the service's rules.</p>",
+   "lines": [
+    549,
+    549
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Types of Guardrails</h4>",
+   "lines": [
+    551,
+    551
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>By where the protection takes effect, this book divides guardrails into <strong>the context layer, the execution layer, and the data layer</strong>. The engineering value of this layering lies in progressively reducing safety's dependence on the model's judgment: information entering the context is checked for source and content, actual actions are then constrained by execution permissions, and final reads and writes must still pass data-layer rules. Working together, the three layers give a problem missed by one check a chance to be caught at a later boundary.</p>",
+   "lines": [
+    553,
+    553
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The context layer</strong> is concerned with what the model reads and how sources of information are distinguished. Common mechanisms include:</p>",
+   "lines": [
+    555,
+    555
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Relevance classification</strong>: Identifies requests that stray from the product's task—for example, a coding assistant asked &quot;How tall is the Empire State Building?&quot;—and, depending on the product's scope, either answers or steers the user back to the task.</li></ul>",
+   "lines": [
+    557,
+    557
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Safety classification</strong>: Identifies jailbreak requests that try to induce the model to break its safety rules, and prompt injection that tries to turn input data into control instructions. Prompt injection may appear in user input, or enter the context indirectly through web pages, documents, or tool results.</li></ul>",
+   "lines": [
+    558,
+    558
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Content moderation</strong>: Checks content involving sensitive topics such as violence or discrimination according to its purpose and the rules, distinguishing discussion and analysis from disallowed uses.</li></ul>",
+   "lines": [
+    559,
+    559
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Rule checks and source labeling</strong>: Limit input length, check field formats, mark untrusted sources, and separate instructions from data in the context. Database calls should also use execution-side mechanisms such as parameterized queries to handle the risk of SQL injection.</li></ul>",
+   "lines": [
+    560,
+    560
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Safety-critical checks should run outside the model's context.</strong> Once untrusted content has influenced the model's judgment, asking the same model to check itself in the same context easily carries the compromised premises forward. Source labeling and classifiers help reduce this problem, while independent permission and execution checks limit its actual consequences. Chapter 2 develops context organization and defenses against prompt injection.</p>",
+   "lines": [
+    562,
+    562
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Anthropic's <strong>Constitutional Classifiers</strong> show another way to organize classifiers: natural-language rules are used to generate synthetic data that trains the ability to check inputs and outputs. The later system judges the question and the answer together, so the classifier can understand meaning in the context of the conversation; for example, a phrase like &quot;food flavorings,&quot; which looks ordinary on its own, may in context actually refer to chemical reagents. To reduce computational overhead, the system first screens with a lightweight probe that reads internal activations, then passes suspicious conversations to a more powerful ensemble of classifiers for review. The first stage only filters, and the final judgment is made in the review stage, which helps balance cost against the false refusal rate<sup class=\"fn\" data-fn=\"ch1-3\"></sup>.</p>",
+   "lines": [
+    564,
+    564
+   ],
+   "notes": [
+    "ch1-3"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The execution layer</strong> is concerned with whether an operation the model proposes may take effect. Tool calls can be rated low, medium, or high risk according to reversibility, scope of privilege, financial impact, and data sensitivity, and checked dynamically against their actual arguments. Reading public material and modifying account information call for different controls, and high-risk operations can require an additional independent review or human confirmation.</p>",
+   "lines": [
+    568,
+    568
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Execution checks should be enforced by mechanisms with independent permission boundaries, such as a trusted review process, least-privilege credentials, sandboxes, and human approval. Even if the model has been influenced by untrusted content, actual calls must still pass these checks. The reply returned to the user is also an action: a PII (personally identifiable information) filter can check for sensitive fields such as ID numbers and phone numbers, and output validation can check whether content fits the product's purpose and brand requirements. Chapter 4 introduces tool risk and execution permissions.</p>",
+   "lines": [
+    570,
+    570
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The data layer</strong> directly controls access to and modification of resources. Row-level security policies in the database determine which records the current identity can access, constraints and validators check whether writes are legitimate, controlled views and stored procedures limit the operations that can be performed, and a trusted runtime binds the identity and the access context. When every actual read and write passes through these mechanisms and the runtime credentials are themselves permission-limited, the data layer can still reject unauthorized reads and writes even if code generated higher up omits its checks. Chapter 5 uses dynamically generated software to show how to anchor the trust boundary at this layer.</p>",
+   "lines": [
+    572,
+    572
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Human Intervention</h4>",
+   "lines": [
+    574,
+    574
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Human-in-the-loop</strong> (HITL) means the system asks a person to make a judgment or take over at certain steps. For example, an assistant can check a bill on its own, send the user the two plans that need the user's choice along with the price difference, and proceed once it gets an answer. Each extra request for approval costs the user another share of attention; whether to insert such a pause depends on the cost of a wrong choice and on whether the user has already given sufficiently clear authorization. In early deployment, human feedback can also help the team identify failure modes, add edge cases, and improve evaluation. A customer service system can transfer a problem to a human agent, and a Coding Agent can hand unresolved issues and its current changes back to the developer.</p>",
+   "lines": [
+    576,
+    576
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Two kinds of situations are especially suited to triggering human intervention: one is <strong>exceeding a failure threshold</strong>, such as the number of retries or operations reaching a cap; the other is <strong>high-risk operations</strong>, such as large refunds, payments, or data modifications that are hard to undo. Trigger conditions should be written into the execution rules so the system can stop promptly, save its state, and hand over.</p>",
+   "lines": [
+    578,
+    578
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>At handover, the system should provide the original goal, the steps completed, the current results, the reason for failure, and the items awaiting decision. If the user is temporarily offline, the system can save the task and wait, or continue low-risk independent work according to preset rules; operations that need authorization should remain pending. This way, the person taking over can judge the next step immediately, and the task can resume from its saved state.</p>",
+   "lines": [
+    580,
+    580
+   ]
+  }
+ ]
+}

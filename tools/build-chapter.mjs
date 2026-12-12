@@ -1,53 +1,88 @@
-// Chapter part of the build (Spec 2a): steps, rules, rooms, first-pass and cases for game/data/ch2/.
-// Called by build-data.mjs. Prints every problem and exits 1 before writing any file.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Chapter part of the build (Spec 2a): steps, rules, rooms, first-pass and cases.
+// Called by build-data.mjs. Returns validated output without writing any file.
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { chapterInputs, readJson } from './chapter-inputs.mjs';
 
-const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const pretty = (x) => `${JSON.stringify(x, null, 1)}\n`;
 
 // "L195, L357-367, L372" -> [[195,195],[357,367],[372,372]]; sections with no L numbers give none (K36).
 const lineRanges = (section) => [...section.matchAll(/L(\d+)(?:-(\d+))?/g)].map((m) => [Number(m[1]), Number(m[2] ?? m[1])]);
 
-export function buildChapter(bf, outDir) {
+export function buildChapter({ entry, dataRoot, contentRoot, gameDir, checks } = chapterInputs('ch2')[0]) {
   const problems = [];
   const bad = (msg) => problems.push(msg);
 
-  const cov = readJson(join(bf, 'data/coverage-map.json'));
-  const sections = readJson(join(bf, 'data/sections.json')).units;
-  const knowledge = readJson(join(bf, 'data/knowledge-rules.json')).rules;
-  const rooms = readJson(join(bf, 'content/rooms.json'));
-  const firstPass = readJson(join(bf, 'content/first-pass.json'));
-  const artDir = join(bf, 'agent-book-game/game/art');
+  const cov = readJson(join(dataRoot, 'coverage-map.json'));
+  const sections = readJson(join(dataRoot, 'sections.json')).units;
+  const knowledge = readJson(join(dataRoot, 'knowledge-rules.json')).rules;
+  const rooms = readJson(join(contentRoot, 'rooms.json'));
+  const firstPass = readJson(join(contentRoot, 'first-pass.json'));
+  const labs = readJson(join(dataRoot, 'labs.json'));
+  const questions = readJson(join(dataRoot, 'thought-questions.json')).questions;
+  const artDir = join(gameDir, 'art');
 
   const heading = Object.fromEntries(sections.map((u) => [u.id, u.heading]));
   const families = {};
-  for (const f of readdirSync(join(bf, 'data/cases'))) {
-    const j = readJson(join(bf, 'data/cases', f));
-    if (Array.isArray(j.cases)) families[f.replace(/\.json$/, '')] = j;
+  for (const f of readdirSync(join(dataRoot, 'cases')).filter((name) => name.endsWith('.json'))) {
+    const j = readJson(join(dataRoot, 'cases', f));
+    if (Array.isArray(j.cases)) {
+      const family = f.slice(0, -5);
+      if (j.family !== family) bad(`${f}: expected family ${family}`);
+      if (new Set(j.cases.map((c) => c.id)).size !== j.cases.length) bad(`${f}: duplicate case id`);
+      families[family] = j;
+    }
   }
 
   // 83 steps, 73 required, every unit known.
   const steps = cov.steps;
-  if (steps.length !== 83) bad(`steps: ${steps.length}, want 83`);
-  const required = steps.filter((s) => s.required).length;
-  if (required !== 73) bad(`required steps: ${required}, want 73`);
-  for (const s of steps) if (!heading[s.unit]) bad(`${s.step}: unit "${s.unit}" is not in sections.json`);
+  if (steps.length !== checks.steps) bad(`steps: ${steps.length}, want ${checks.steps}`);
+  const requiredSteps = steps.filter((s) => s.required).map((s) => s.step);
+  if (!requiredSteps.length || requiredSteps.length !== checks.required) bad(`required steps: ${requiredSteps.length}, want ${checks.required}`);
+  if (new Set(steps.map((s) => s.step)).size !== steps.length) bad('steps: duplicate step id');
+  const idPattern = entry.id === 'ch2' ? /^S\d{3}$/ : new RegExp(`^C${entry.number}-S\\d{3}$`);
+  const ruleIds = new Set(knowledge.map((r) => r.id));
+  for (const s of steps) {
+    if (!idPattern.test(s.step)) bad(`invalid step id: ${s.step}`);
+    if (!Object.hasOwn(heading, s.unit)) bad(`${s.step}: unit "${s.unit}" is not in sections.json`);
+    for (const id of s.rules ?? []) if (!ruleIds.has(id)) bad(`${s.step}: unknown rule ${id}`);
+  }
+  const labSteps = steps.filter((s) => s.type === 'lab');
+  if (labs.labs.length !== checks.labs || labSteps.length !== checks.labs) bad(`expected ${checks.labs} lab cards and steps`);
+  if (new Set(labSteps.map((s) => s.lab)).size !== labSteps.length) bad('lab steps: duplicate lab id');
+  let lastLabLine = 0;
+  for (const step of labSteps) {
+    const lab = labs.labs.find((lab) => lab.id === step.lab && lab.unit === step.unit);
+    if (!lab || step.required) bad(`${step.step}: invalid optional lab ${step.lab}`);
+    if (lab?.bookLine !== undefined) {
+      const unit = sections.find((s) => s.id === step.unit);
+      if (!unit || lab.bookLine !== step.lines[0] || lab.bookLine < unit.lines[0] ||
+          lab.bookLine > unit.lines[1] || lab.bookLine < lastLabLine) bad(`${step.step}: invalid lab source line ${lab.bookLine}`);
+      lastLabLine = lab.bookLine;
+    }
+  }
+  const questionSteps = steps.filter((s) => s.type === 'question');
+  if (questionSteps.length !== questions.length || questionSteps.some((s, i) => s.question !== questions[i].id)) bad('question steps do not match authored question order');
 
   // Rooms: each step in exactly one room (ranges by step id, in hall order).
   const index = Object.fromEntries(steps.map((s, i) => [s.step, i]));
   const roomOf = {};
+  if (new Set(rooms.map((r) => r.id)).size !== rooms.length) bad('rooms: duplicate room id');
+  let nextRoomStart = 0;
   for (const r of rooms) {
     if (r.nameKey !== `room.${r.id}`) bad(`room ${r.id}: nameKey must be room.${r.id}`);
-    if (!existsSync(join(artDir, r.art))) bad(`room ${r.id}: art ${r.art} not in game/art`);
+    if (!r.placeholder && !existsSync(join(artDir, r.art))) bad(`room ${r.id}: art ${r.art} not in game/art`);
     const [a, b] = r.steps.map((id) => index[id]);
     if (a === undefined || b === undefined || a > b) {
       bad(`room ${r.id}: bad step range ${r.steps.join('-')}`);
       continue;
     }
+    if (a !== nextRoomStart) bad(`room ${r.id}: out of step order`);
+    nextRoomStart = b + 1;
     for (let i = a; i <= b; i++) (roomOf[steps[i].step] ??= []).push(r.id);
   }
   for (const s of steps) if ((roomOf[s.step] ?? []).length !== 1) bad(`${s.step}: in rooms [${(roomOf[s.step] ?? []).join(', ')}], want exactly one`);
+  for (const s of steps) if (s.room && s.room !== roomOf[s.step]?.[0]) bad(`${s.step}: authored room ${s.room} differs from the room range`);
 
   // First pass: one list per challenge step, known case ids of the step's family and tag.
   const challenges = steps.filter((s) => s.type === 'challenge');
@@ -65,11 +100,9 @@ export function buildChapter(bf, outDir) {
     }
   }
   for (const id of Object.keys(firstPass)) if (!challenges.some((s) => s.step === id)) bad(`first-pass: ${id} is not a challenge step`);
-  if (challenges.length !== 23) bad(`challenge steps: ${challenges.length}, want 23`);
+  if (challenges.length !== checks.challenges) bad(`challenge steps: ${challenges.length}, want ${checks.challenges}`);
 
-  console.log(`${problems.length} chapter problems`);
-  for (const p of problems) console.log(p);
-  if (problems.length) process.exit(1);
+  if (problems.length) return { problems };
 
   const out = {
     'steps.json': pretty(steps.map((s) => ({ ...s, heading: heading[s.unit], room: roomOf[s.step][0], ...(s.type === 'challenge' && { firstPass: firstPass[s.step] }) }))),
@@ -77,12 +110,20 @@ export function buildChapter(bf, outDir) {
     'rooms.json': pretty(rooms),
     'first-pass.json': pretty(firstPass),
     // lab cards (title, link at the pinned commit); the game reads it for the lab stub
-    'labs.json': pretty(readJson(join(bf, 'data/labs.json'))),
+    'labs.json': pretty(labs),
     ...Object.fromEntries(Object.entries(families).map(([f, j]) => [`cases/${f}.json`, `${JSON.stringify({ family: j.family, replay: j.replay, cases: j.cases })}\n`])),
     // The pet-shop cases name this file as `cagesFile`; shipped unchanged beside them.
-    'cases/petshop-cages.json': `${JSON.stringify(readJson(join(bf, 'data/cases/petshop-cages.json')))}\n`,
   };
-  mkdirSync(join(outDir, 'cases'), { recursive: true });
-  for (const [name, text] of Object.entries(out)) writeFileSync(join(outDir, name), text);
-  console.log(`wrote ${Object.keys(out).length} chapter files: ${steps.length} steps (${required} required), ${rooms.length} rooms, ${Object.keys(families).length} families, ${challenges.length} first-pass lists`);
+  const shared = new Set(Object.values(families).flatMap((f) => f.cases.map((c) => c.cagesFile).filter(Boolean)));
+  for (const path of shared) {
+    const file = path.replace(/^cases\//, '');
+    if (!/^[\w-]+\.json$/.test(file) || !existsSync(join(dataRoot, 'cases', file))) {
+      bad(`invalid or missing shared case asset: ${file}`);
+      continue;
+    }
+    out[`cases/${file}`] = `${JSON.stringify(readJson(join(dataRoot, 'cases', file)))}\n`;
+  }
+  out['summary.json'] = pretty({ requiredSteps });
+  const counts = `${steps.length} steps (${requiredSteps.length} required), ${rooms.length} rooms, ${Object.keys(families).length} families, ${challenges.length} first-pass lists`;
+  return { out, problems, counts };
 }

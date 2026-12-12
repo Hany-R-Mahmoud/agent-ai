@@ -5,6 +5,17 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildBook } from '../tools/build-book.mjs';
+import { chapterInputs } from '../tools/chapter-inputs.mjs';
+
+test('Chapter 1 figures use their own asset folder and retain attribution', () => {
+  const result = buildBook(chapterInputs('ch1')[0]);
+  assert.deepEqual(result.problems, []);
+  const illustrated = result.index.filter((unit) => unit.figures.length);
+  const figures = illustrated.flatMap((unit) => unit.figures);
+  assert.equal(figures.length, 7);
+  assert.ok(figures.every((file) => /^ch1\/[\w-]+\.svg$/.test(file)));
+  assert.ok(illustrated.every((unit) => unit.figureCredit.includes('Apache-2.0')));
+});
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const assets = join(root, 'agent-book-game', 'game', 'assets', 'book');

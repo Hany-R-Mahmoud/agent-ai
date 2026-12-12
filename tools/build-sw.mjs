@@ -1,13 +1,13 @@
 // Writes the precache list and version hash into game/sw.js. Usage: node tools/build-sw.mjs [game-folder]
 // Run it again after any change to a listed file (every merge): a new hash is what makes browsers fetch the update and show the Update notice.
-// The list: index.html, the manifest, the top-level CSS, and every file under src, i18n, data/ch2, fonts, assets/book and art (not art/social.png).
+// The list: index.html, the manifest, the top-level CSS, and every file under src, i18n, data, fonts, assets/book and art (not art/social.png).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const defaultGame = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../agent-book-game/game');
-const FOLDERS = ['src', 'i18n', 'data/ch2', 'fonts', 'assets/book', 'art'];
+const FOLDERS = ['src', 'i18n', 'data', 'fonts', 'assets/book', 'art'];
 const SKIP = new Set(['art/social.png']);
 const START = '/* build-sw:start */';
 const END = '/* build-sw:end */';

@@ -1,0 +1,115 @@
+{
+  "family": "sort-bins",
+  "answers": [
+    {
+      "id": "C1-S003-1",
+      "assignments": {
+        "card-1": "tools",
+        "card-2": "environment",
+        "card-3": "context",
+        "card-4": "model",
+        "card-5": "environment",
+        "card-6": "context"
+      }
+    },
+    {
+      "id": "C1-S003-2",
+      "assignments": {
+        "card-1": "environment",
+        "card-2": "tools",
+        "card-3": "model",
+        "card-4": "context",
+        "card-5": "context",
+        "card-6": "tools"
+      }
+    },
+    {
+      "id": "C1-S005-1",
+      "assignments": {
+        "card-1": "observation",
+        "card-2": "action",
+        "card-3": "observation",
+        "card-4": "action",
+        "card-5": "observation",
+        "card-6": "observation"
+      }
+    },
+    {
+      "id": "C1-S005-2",
+      "assignments": {
+        "card-1": "observation",
+        "card-2": "action",
+        "card-3": "observation",
+        "card-4": "action",
+        "card-5": "observation",
+        "card-6": "action"
+      }
+    },
+    {
+      "id": "C1-S022-1",
+      "assignments": {
+        "card-1": "workflow",
+        "card-2": "agent",
+        "card-3": "agent",
+        "card-4": "workflow",
+        "card-5": "workflow",
+        "card-6": "agent"
+      }
+    },
+    {
+      "id": "C1-S022-2",
+      "assignments": {
+        "card-1": "workflow",
+        "card-2": "agent",
+        "card-3": "workflow",
+        "card-4": "agent",
+        "card-5": "workflow",
+        "card-6": "agent"
+      }
+    },
+    {
+      "id": "C1-S025-1",
+      "assignments": {
+        "card-1": "continue",
+        "card-2": "wait",
+        "card-3": "continue",
+        "card-4": "wait",
+        "card-5": "continue",
+        "card-6": "wait"
+      }
+    },
+    {
+      "id": "C1-S025-2",
+      "assignments": {
+        "card-1": "wait",
+        "card-2": "continue",
+        "card-3": "wait",
+        "card-4": "continue",
+        "card-5": "wait",
+        "card-6": "continue"
+      }
+    },
+    {
+      "id": "C1-S027-1",
+      "assignments": {
+        "card-1": "verification",
+        "card-2": "context",
+        "card-3": "correction",
+        "card-4": "tools",
+        "card-5": "constraints",
+        "card-6": "verification"
+      }
+    },
+    {
+      "id": "C1-S027-2",
+      "assignments": {
+        "card-1": "constraints",
+        "card-2": "context",
+        "card-3": "tools",
+        "card-4": "verification",
+        "card-5": "correction",
+        "card-6": "correction"
+      }
+    }
+  ]
+}

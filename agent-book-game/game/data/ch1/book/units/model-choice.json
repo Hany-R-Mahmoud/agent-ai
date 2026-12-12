@@ -1,0 +1,70 @@
+{
+ "id": "model-choice",
+ "heading": "How to Choose a Model",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Choosing the right model is often more effective than endlessly polishing prompts.</strong> The model determines how complex a task the Agent can understand, whether it picks the right tools, and how it adjusts after an error. If planning or tool-use errors keep recurring after you have confirmed that the task information is sufficient and the tools work, compare model capability first, then decide how much to invest in prompts and orchestration.</p>",
+   "lines": [
+    437,
+    437
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Closed-source models suit fast integration through service APIs.</strong> OpenAI's GPT series and Anthropic's Claude series are the examples this book discusses. When evaluating them, look at task capability, and also check the tool-calling methods the API offers, context capacity, service limits, and cost.</p>",
+   "lines": [
+    439,
+    439
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Open-weight models offer room for deployment and customization.</strong> Models such as DeepSeek, Kimi, and GLM can be self-deployed or post-trained under the license terms of the specific version. Private deployment helps control where data flows, and fine-tuning can adapt a model to specific tasks. <strong>For workloads where model capability is already sufficient and call volume is steady, and for workloads that need strict control over data flow, I evaluate open-weight options first.</strong></p>",
+   "lines": [
+    441,
+    441
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>At the time of writing, my empirical judgment is that open-weight models are catching up quickly enough that the gap has narrowed to under six months.</p>",
+   "lines": [
+    443,
+    443
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Evaluate model capability, product interface, and usage rules together.</strong> When the same model is offered through a chat product, a Coding Agent, or an API, the tools it can call, its permissions, and its runtime limits may differ. Work involving cybersecurity, model distillation and extraction, private data, or high-risk operations also requires checking the service's usage rules item by item.</p>",
+   "lines": [
+    445,
+    445
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>For multi-step Agent tasks, I start with a reasoning model.</strong> Planning, tool selection, result checking, and failure recovery all require continuous judgment, and spending more reasoning compute on these steps usually improves the quality of task completion. For single-step classification, simple format conversion, or clicking a fixed position whose target is already clear in Computer Use, a lighter model may be enough.</p>",
+   "lines": [
+    447,
+    447
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Measure speed over the whole task.</strong> Agents often make many sequential calls, and the time the model takes to generate each round accumulates into end-to-end latency. If a task needs twenty rounds of inference and each round takes two seconds longer, the total grows by forty seconds. Waiting for the first token, model generation, and tool execution all count toward that time.</p>",
+   "lines": [
+    449,
+    449
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Check multimodal capability against the form of the input.</strong> When the Agent needs to understand images, audio, or video, evaluate the relevant capability with real material from the task, such as small text in interface screenshots, interruptions in speech, or continuous motion in video.</p>",
+   "lines": [
+    451,
+    451
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+  "family": "messages",
+  "replay": "Vary whether both conversion results are present.",
+  "cases": [
+    {
+      "id": "C1-S011-1",
+      "tag": "messages",
+      "rules": [
+        "C1-K06",
+        "C1-K19"
+      ],
+      "ask": "Is the conversion record ready for the next call? Find any missing result.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the conversion tool for exchange rates."
+        },
+        {
+          "role": "user",
+          "content": "Convert both quarterly amounts to dollars."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "q1",
+              "name": "convert",
+              "arguments": "{\"euros\": 100}"
+            },
+            {
+              "id": "q2",
+              "name": "convert",
+              "arguments": "{\"euros\": 200}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "q1",
+          "result_of": "convert",
+          "content": "{\"dollars\": 110}"
+        }
+      ]
+    },
+    {
+      "id": "C1-S011-2",
+      "tag": "messages",
+      "rules": [
+        "C1-K06",
+        "C1-K19"
+      ],
+      "ask": "Is the conversion record ready for the next call? Find any missing result.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Use the conversion tool for exchange rates."
+        },
+        {
+          "role": "user",
+          "content": "Convert both quarterly amounts to dollars."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "q1",
+              "name": "convert",
+              "arguments": "{\"euros\": 100}"
+            },
+            {
+              "id": "q2",
+              "name": "convert",
+              "arguments": "{\"euros\": 200}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "q1",
+          "result_of": "convert",
+          "content": "{\"dollars\": 110}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "q2",
+          "result_of": "convert",
+          "content": "{\"dollars\": 220}"
+        }
+      ]
+    }
+  ]
+}

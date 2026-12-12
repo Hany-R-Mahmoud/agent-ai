@@ -1,0 +1,611 @@
+{
+  "source": "book/chapter1.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+  "units": [
+    {
+      "id": "intro",
+      "level": 1,
+      "heading": "Getting Started with AI Agents",
+      "part": null,
+      "lines": [
+        1,
+        6
+      ],
+      "keyPoints": [
+        {
+          "text": "An agent chooses actions toward a goal and adjusts its plan when it sees the results.",
+          "lines": [
+            [
+              3,
+              5
+            ]
+          ]
+        }
+      ],
+      "words": 186,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C1-K01"
+      ]
+    },
+    {
+      "id": "agent-parts",
+      "level": 2,
+      "heading": "Modern Agent = LLM + Context + Tools",
+      "part": "Modern Agent = LLM + Context + Tools",
+      "lines": [
+        7,
+        38
+      ],
+      "keyPoints": [
+        {
+          "text": "The model chooses an action using current context and available tools. The environment provides observations and receives actions.",
+          "lines": [
+            [
+              9,
+              27
+            ]
+          ]
+        }
+      ],
+      "words": 794,
+      "figures": [
+        {
+          "figure": "Figure 1-1",
+          "caption": "The closed-loop interaction between the Agent and the Environment, and the Model–Harness structure inside the Agent",
+          "file": "book/images/revised/fig1-1.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch1-harness",
+        "ch1-rag"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C1-K02"
+      ]
+    },
+    {
+      "id": "observation-action",
+      "level": 3,
+      "heading": "Observation and Action Spaces: The Interface Between Model and World",
+      "part": "Modern Agent = LLM + Context + Tools",
+      "lines": [
+        39,
+        80
+      ],
+      "keyPoints": [
+        {
+          "text": "Observation is what can be received. Action is what can be issued within the interface and its permissions.",
+          "lines": [
+            [
+              41,
+              45
+            ]
+          ]
+        }
+      ],
+      "words": 1609,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch1-agent-products",
+        "ch1-alphaevolve",
+        "ch1-multica"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": true,
+      "rules": [
+        "C1-K03"
+      ]
+    },
+    {
+      "id": "tools",
+      "level": 3,
+      "heading": "Tools: The Agent's Senses and Limbs",
+      "part": "Modern Agent = LLM + Context + Tools",
+      "lines": [
+        81,
+        127
+      ],
+      "keyPoints": [
+        {
+          "text": "Tool definitions expose callable interfaces. Dedicated tools can enforce rules for high-risk operations.",
+          "lines": [
+            [
+              97,
+              99
+            ],
+            [
+              126,
+              126
+            ]
+          ]
+        }
+      ],
+      "words": 770,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C1-K04"
+      ]
+    },
+    {
+      "id": "model",
+      "level": 3,
+      "heading": "LLM: The Agent's Brain",
+      "part": "Modern Agent = LLM + Context + Tools",
+      "lines": [
+        128,
+        163
+      ],
+      "keyPoints": [
+        {
+          "text": "The model may choose and format a call. The runtime still enforces permission, persists state and validates results.",
+          "lines": [
+            [
+              134,
+              146
+            ]
+          ]
+        }
+      ],
+      "words": 1028,
+      "figures": [
+        {
+          "figure": "Figure 1-2",
+          "caption": "Three Levels of Agent Capability Updates",
+          "file": "book/images/revised/fig1-2.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch1-1"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C1-K05"
+      ]
+    },
+    {
+      "id": "context",
+      "level": 3,
+      "heading": "Context: The Agent's Current Field of View",
+      "part": "Modern Agent = LLM + Context + Tools",
+      "lines": [
+        164,
+        195
+      ],
+      "keyPoints": [
+        {
+          "text": "Compare context components by removing one at a time. Missing tool results can make a model repeat work.",
+          "lines": [
+            [
+              176,
+              190
+            ]
+          ]
+        }
+      ],
+      "words": 1153,
+      "figures": [
+        {
+          "figure": "Figure 1-3",
+          "caption": "The complete baseline and the four ablation groups of Experiment 1-1",
+          "file": "book/images/revised/fig1-3.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "1-1",
+          "stars": 2,
+          "title": "The Critical Role of Context"
+        }
+      ],
+      "footnoteRefs": [
+        "ch1-context-runs"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C1-K06"
+      ]
+    },
+    {
+      "id": "react",
+      "level": 3,
+      "heading": "The ReAct Loop",
+      "part": "Modern Agent = LLM + Context + Tools",
+      "lines": [
+        196,
+        317
+      ],
+      "keyPoints": [
+        {
+          "text": "A basic ReAct loop adds each action and result to history. It ends on a final answer or when the harness reaches its limit.",
+          "lines": [
+            [
+              198,
+              206
+            ],
+            [
+              207,
+              277
+            ]
+          ]
+        }
+      ],
+      "words": 1926,
+      "figures": [
+        {
+          "figure": "Figure 1-4",
+          "caption": "Agent trajectory—the ReAct loop for a multi-currency aggregation task",
+          "file": "book/images/revised/fig1-4.svg"
+        },
+        {
+          "figure": "Figure 1-5",
+          "caption": "Model-driven tool calling: a client-side loop versus a server-hosted loop",
+          "file": "book/images/revised/fig1-5.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "1-2",
+          "stars": 1,
+          "title": "Multi-Round Search and Query Refinement with Kimi K3"
+        },
+        {
+          "id": "1-3",
+          "stars": 1,
+          "title": "A Hosted Research Loop with the Responses API"
+        }
+      ],
+      "footnoteRefs": [
+        "ch1-2",
+        "ch1-context-runs",
+        "ch1-custom",
+        "ch1-hosted",
+        "ch1-k3",
+        "ch1-react"
+      ],
+      "hasCode": true,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C1-K07"
+      ]
+    },
+    {
+      "id": "harness",
+      "level": 2,
+      "heading": "Harness Engineering: Competitiveness Beyond the Model",
+      "part": "Harness Engineering: Competitiveness Beyond the Model",
+      "lines": [
+        318,
+        392
+      ],
+      "keyPoints": [
+        {
+          "text": "The harness assembles context, exposes tools, constrains actions, verifies results and corrects failures.",
+          "lines": [
+            [
+              326,
+              346
+            ]
+          ]
+        }
+      ],
+      "words": 1357,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch1-claude-harness",
+        "ch1-connectionism"
+      ],
+      "hasCode": true,
+      "hasMath": true,
+      "hasTable": true,
+      "rules": [
+        "C1-K08"
+      ]
+    },
+    {
+      "id": "engineering-scope",
+      "level": 3,
+      "heading": "From Prompt Engineering to Graph Engineering: An Expanding Engineering Scope",
+      "part": "Harness Engineering: Competitiveness Beyond the Model",
+      "lines": [
+        393,
+        414
+      ],
+      "keyPoints": [
+        {
+          "text": "Prompt, context, harness and graph engineering address expanding parts of the running system.",
+          "lines": [
+            [
+              395,
+              407
+            ]
+          ]
+        }
+      ],
+      "words": 509,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch1-graph-engineering",
+        "ch1-langchain-harness"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C1-K09"
+      ]
+    },
+    {
+      "id": "principles",
+      "level": 3,
+      "heading": "Core Principles for Building Effective Agents",
+      "part": "Harness Engineering: Competitiveness Beyond the Model",
+      "lines": [
+        415,
+        434
+      ],
+      "keyPoints": [
+        {
+          "text": "Start with a simple design and add structure when measured failures or requirements justify it.",
+          "lines": [
+            [
+              417,
+              430
+            ]
+          ]
+        }
+      ],
+      "words": 620,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch1-anthropic-building-effective-agents"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C1-K10"
+      ]
+    },
+    {
+      "id": "model-choice",
+      "level": 3,
+      "heading": "How to Choose a Model",
+      "part": "Harness Engineering: Competitiveness Beyond the Model",
+      "lines": [
+        435,
+        452
+      ],
+      "keyPoints": [
+        {
+          "text": "Evaluate models on the real task, including the capability, cost, latency and operating constraints that matter.",
+          "lines": [
+            [
+              437,
+              452
+            ]
+          ]
+        }
+      ],
+      "words": 446,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C1-K11"
+      ]
+    },
+    {
+      "id": "orchestration",
+      "level": 3,
+      "heading": "Orchestration Patterns: Workflow vs. Autonomous",
+      "part": "Harness Engineering: Competitiveness Beyond the Model",
+      "lines": [
+        453,
+        544
+      ],
+      "keyPoints": [
+        {
+          "text": "A workflow follows predefined paths. An autonomous agent chooses its next action from feedback. One system can combine both.",
+          "lines": [
+            [
+              461,
+              474
+            ],
+            [
+              499,
+              513
+            ]
+          ]
+        }
+      ],
+      "words": 2223,
+      "figures": [
+        {
+          "figure": "Figure 1-6",
+          "caption": "The execution loop of an autonomous Agent",
+          "file": "book/images/revised/fig1-6.svg"
+        },
+        {
+          "figure": "Figure 1-7",
+          "caption": "The n8n workflow editor interface",
+          "file": "book/images/revised/n8n-workflow-grayscale.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "1-4",
+          "stars": 1,
+          "title": "Text-to-Image Workflow vs. Direct Generation"
+        }
+      ],
+      "footnoteRefs": [
+        "ch1-codex-harness",
+        "ch1-frameworks",
+        "ch1-image-prompt",
+        "ch1-n8n"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C1-K12"
+      ]
+    },
+    {
+      "id": "guardrails",
+      "level": 3,
+      "heading": "Guardrails and Safety",
+      "part": "Harness Engineering: Competitiveness Beyond the Model",
+      "lines": [
+        545,
+        581
+      ],
+      "keyPoints": [
+        {
+          "text": "Label untrusted material at input, check actual calls at execution and enforce access at the data layer. Keep operations awaiting authorization pending.",
+          "lines": [
+            [
+              553,
+              580
+            ]
+          ]
+        }
+      ],
+      "words": 1117,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch1-3"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C1-K13"
+      ]
+    },
+    {
+      "id": "harness-functions",
+      "level": 3,
+      "heading": "The Five Harness Functions and the Structure of the Book",
+      "part": "Harness Engineering: Competitiveness Beyond the Model",
+      "lines": [
+        582,
+        603
+      ],
+      "keyPoints": [
+        {
+          "text": "Context management, tool interfaces, constraints, verification and correction are five responsibilities of the harness.",
+          "lines": [
+            [
+              584,
+              602
+            ]
+          ]
+        }
+      ],
+      "words": 438,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch1-long-running"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C1-K14"
+      ]
+    },
+    {
+      "id": "design-patterns",
+      "level": 2,
+      "heading": "Design Patterns That Run Through the Book",
+      "part": "Design Patterns That Run Through the Book",
+      "lines": [
+        604,
+        617
+      ],
+      "keyPoints": [
+        {
+          "text": "A boundary set checks the intended fix and a retention set checks behavior that already worked.",
+          "lines": [
+            [
+              606,
+              616
+            ]
+          ]
+        }
+      ],
+      "words": 655,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C1-K15"
+      ]
+    },
+    {
+      "id": "summary",
+      "level": 2,
+      "heading": "Chapter Summary",
+      "part": "Chapter Summary",
+      "lines": [
+        618,
+        633
+      ],
+      "keyPoints": [
+        {
+          "text": "Supply the relevant observations, constrain what can happen and check actual state changes before reporting success.",
+          "lines": [
+            [
+              620,
+              630
+            ]
+          ]
+        }
+      ],
+      "words": 575,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C1-K16"
+      ]
+    }
+  ]
+}

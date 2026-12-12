@@ -1,0 +1,22 @@
+{
+ "id": "intro",
+ "heading": "Getting Started with AI Agents",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When you use Deep Research to investigate a topic, it searches and reads over and over, then assembles a report. Manus can operate a browser to complete online tasks, the Doubao phone assistant can book tickets and send messages on your phone, and Pine AI can phone a carrier on the user's behalf and negotiate a lower bill. All of these are applications of AI Agents.</p>",
+   "lines": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When you ask Cursor to fix a function, it locates the function, edits the file, and runs the tests. If the tests still fail, the error messages become the basis for its next edit; only when they pass does it have evidence to report back to you. The order of searching, editing, and testing could be written into a program in advance, but exactly which line to change, and where to go back to after a failure, depends on what the run reveals along the way. This process of choosing actions toward a goal and then revising the plan based on the results also takes place in tasks such as research and phone negotiation.</p>",
+   "lines": [
+    5,
+    5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+  "version": "1",
+  "note": "Citations point to data/book/chapter1.md.",
+  "goal": "Decide what an agent can see and do, how its loop advances, and what its harness must enforce.",
+  "player": "An adult learning to build AI agents, playing in English on phone or desktop.",
+  "ruleSources": [
+    {
+      "id": "ai-agent-book-ch1",
+      "publisher": "Bojie Li, AI Agent book, Apache-2.0",
+      "url": "https://github.com/bojieli/ai-agent-book/blob/2531d2b58129fb6d625ddcb6f924e068b8fcd076/book-en/chapter1.md",
+      "version": "2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+      "summary": "Getting Started with AI Agents",
+      "scope": "Deciding rules for Chapter 1."
+    }
+  ],
+  "rules": [
+    {
+      "id": "C1-K01",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "An agent chooses actions toward a goal and adjusts its plan when it sees the results.",
+      "misconception": "The next action is fixed before the run starts.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L3-5",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K02",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "The model chooses an action using current context and available tools. The environment provides observations and receives actions.",
+      "misconception": "The model sees the entire environment directly.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L9-27",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K03",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Observation is what can be received. Action is what can be issued within the interface and its permissions.",
+      "misconception": "A tool that reads an account can also change it.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L41-45",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K04",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Tool definitions expose callable interfaces. Dedicated tools can enforce rules for high-risk operations.",
+      "misconception": "Every operation should go through a general executor.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L97-99, L126",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K05",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "The model may choose and format a call. The runtime still enforces permission, persists state and validates results.",
+      "misconception": "Native tool calling gives the model execution authority.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L134-146",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K06",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Compare context components by removing one at a time. Missing tool results can make a model repeat work.",
+      "misconception": "Remembering that a tool was called is enough to know its result.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L176-190",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K07",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A basic ReAct loop adds each action and result to history. It ends on a final answer or when the harness reaches its limit.",
+      "misconception": "A tool call is already the final answer.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L198-206, L207-277",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K08",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "The harness assembles context, exposes tools, constrains actions, verifies results and corrects failures.",
+      "misconception": "A model saying a refund worked proves the transaction succeeded.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L326-346",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K09",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Prompt, context, harness and graph engineering address expanding parts of the running system.",
+      "misconception": "Changing instructions alone is equivalent to redesigning the execution graph.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L395-407",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K10",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Start with a simple design and add structure when measured failures or requirements justify it.",
+      "misconception": "An agent needs a complex workflow from the start.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L417-430",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K11",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Evaluate models on the real task, including the capability, cost, latency and operating constraints that matter.",
+      "misconception": "A general leaderboard determines the right model for every task.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L437-452",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K12",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A workflow follows predefined paths. An autonomous agent chooses its next action from feedback. One system can combine both.",
+      "misconception": "An LLM inside a fixed workflow makes the whole path autonomous.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L461-474, L499-513",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K13",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Label untrusted material at input, check actual calls at execution and enforce access at the data layer. Keep operations awaiting authorization pending.",
+      "misconception": "An instruction on a web page grants the agent permission to act.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L553-580",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K14",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Context management, tool interfaces, constraints, verification and correction are five responsibilities of the harness.",
+      "misconception": "The five responsibilities are all prompt-writing tasks.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L584-602",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K15",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A boundary set checks the intended fix and a retention set checks behavior that already worked.",
+      "misconception": "Passing only the new failure cases proves a change is safe to keep.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L606-616",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K16",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Supply the relevant observations, constrain what can happen and check actual state changes before reporting success.",
+      "misconception": "The agent can report success as soon as it dispatches a call.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L620-630",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K17",
+      "kind": "fact",
+      "boundary": "approximate",
+      "statement": "With a fixed amount of new history each round, cumulative input is a triangular sum. Prefix caching can reuse processing for earlier inputs.",
+      "misconception": "The last request's size equals the cumulative input.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L204, L612, L637",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K18",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "When a decision is pending, save the task and leave the action on hold. Already authorized independent work may continue under preset rules.",
+      "misconception": "Silence counts as permission.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L574-580",
+      "dependsOn": []
+    },
+    {
+      "id": "C1-K19",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Carry each result back with its matching call so the next round can use the right observation.",
+      "misconception": "One conversion result can stand in for every conversion.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L204-208, L245-249",
+      "dependsOn": []
+    }
+  ]
+}

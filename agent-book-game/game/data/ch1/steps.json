@@ -1,0 +1,682 @@
+[
+ {
+  "step": "C1-S001",
+  "type": "read",
+  "unit": "intro",
+  "lines": [
+   1,
+   6
+  ],
+  "required": true,
+  "room": "C1-room-intake",
+  "rules": [
+   "C1-K01"
+  ],
+  "heading": "Getting Started with AI Agents"
+ },
+ {
+  "step": "C1-S002",
+  "type": "read",
+  "unit": "agent-parts",
+  "lines": [
+   7,
+   38
+  ],
+  "required": true,
+  "room": "C1-room-intake",
+  "rules": [
+   "C1-K02"
+  ],
+  "heading": "Modern Agent = LLM + Context + Tools"
+ },
+ {
+  "step": "C1-S003",
+  "type": "challenge",
+  "unit": "agent-parts",
+  "lines": [
+   9,
+   27
+  ],
+  "required": true,
+  "room": "C1-room-intake",
+  "rules": [
+   "C1-K02"
+  ],
+  "family": "sort-bins",
+  "challenge": "agent-parts",
+  "tag": null,
+  "firstPass": [
+   "C1-S003-1",
+   "C1-S003-2"
+  ],
+  "heading": "Modern Agent = LLM + Context + Tools"
+ },
+ {
+  "step": "C1-S004",
+  "type": "read",
+  "unit": "observation-action",
+  "lines": [
+   39,
+   80
+  ],
+  "required": true,
+  "room": "C1-room-intake",
+  "rules": [
+   "C1-K03"
+  ],
+  "heading": "Observation and Action Spaces: The Interface Between Model and World"
+ },
+ {
+  "step": "C1-S005",
+  "type": "challenge",
+  "unit": "observation-action",
+  "lines": [
+   41,
+   45
+  ],
+  "required": true,
+  "room": "C1-room-intake",
+  "rules": [
+   "C1-K03"
+  ],
+  "family": "sort-bins",
+  "challenge": "spaces",
+  "tag": null,
+  "firstPass": [
+   "C1-S005-1",
+   "C1-S005-2"
+  ],
+  "heading": "Observation and Action Spaces: The Interface Between Model and World"
+ },
+ {
+  "step": "C1-S006",
+  "type": "read",
+  "unit": "tools",
+  "lines": [
+   81,
+   127
+  ],
+  "required": true,
+  "room": "C1-room-intake",
+  "rules": [
+   "C1-K04"
+  ],
+  "heading": "Tools: The Agent's Senses and Limbs"
+ },
+ {
+  "step": "C1-S007",
+  "type": "read",
+  "unit": "model",
+  "lines": [
+   128,
+   163
+  ],
+  "required": true,
+  "room": "C1-room-intake",
+  "rules": [
+   "C1-K05"
+  ],
+  "heading": "LLM: The Agent's Brain"
+ },
+ {
+  "step": "C1-S008",
+  "type": "lab",
+  "unit": "model",
+  "lines": [
+   152,
+   152
+  ],
+  "required": false,
+  "room": "C1-room-intake",
+  "rules": [
+   "C1-K05"
+  ],
+  "lab": "learning-from-experience",
+  "heading": "LLM: The Agent's Brain"
+ },
+ {
+  "step": "C1-S009",
+  "type": "read",
+  "unit": "context",
+  "lines": [
+   164,
+   195
+  ],
+  "required": true,
+  "room": "C1-room-loop",
+  "rules": [
+   "C1-K06"
+  ],
+  "heading": "Context: The Agent's Current Field of View"
+ },
+ {
+  "step": "C1-S010",
+  "type": "lab",
+  "unit": "context",
+  "lines": [
+   178,
+   178
+  ],
+  "required": false,
+  "room": "C1-room-loop",
+  "rules": [
+   "C1-K06"
+  ],
+  "lab": "1-1",
+  "heading": "Context: The Agent's Current Field of View"
+ },
+ {
+  "step": "C1-S011",
+  "type": "challenge",
+  "unit": "context",
+  "lines": [
+   184,
+   191
+  ],
+  "required": true,
+  "room": "C1-room-loop",
+  "rules": [
+   "C1-K06",
+   "C1-K19"
+  ],
+  "family": "messages",
+  "challenge": "missing-result",
+  "tag": null,
+  "firstPass": [
+   "C1-S011-1",
+   "C1-S011-2"
+  ],
+  "heading": "Context: The Agent's Current Field of View"
+ },
+ {
+  "step": "C1-S012",
+  "type": "read",
+  "unit": "react",
+  "lines": [
+   196,
+   317
+  ],
+  "required": true,
+  "room": "C1-room-loop",
+  "rules": [
+   "C1-K07"
+  ],
+  "heading": "The ReAct Loop"
+ },
+ {
+  "step": "C1-S013",
+  "type": "challenge",
+  "unit": "react",
+  "lines": [
+   198,
+   277
+  ],
+  "required": true,
+  "room": "C1-room-loop",
+  "rules": [
+   "C1-K07"
+  ],
+  "family": "run-loop",
+  "challenge": "react",
+  "tag": null,
+  "firstPass": [
+   "C1-S013-1",
+   "C1-S013-2"
+  ],
+  "heading": "The ReAct Loop"
+ },
+ {
+  "step": "C1-S014",
+  "type": "lab",
+  "unit": "react",
+  "lines": [
+   278,
+   278
+  ],
+  "required": false,
+  "room": "C1-room-loop",
+  "rules": [
+   "C1-K07"
+  ],
+  "lab": "1-2",
+  "heading": "The ReAct Loop"
+ },
+ {
+  "step": "C1-S015",
+  "type": "lab",
+  "unit": "react",
+  "lines": [
+   294,
+   294
+  ],
+  "required": false,
+  "room": "C1-room-loop",
+  "rules": [
+   "C1-K07"
+  ],
+  "lab": "1-3",
+  "heading": "The ReAct Loop"
+ },
+ {
+  "step": "C1-S016",
+  "type": "read",
+  "unit": "harness",
+  "lines": [
+   318,
+   392
+  ],
+  "required": true,
+  "room": "C1-room-routes",
+  "rules": [
+   "C1-K08"
+  ],
+  "heading": "Harness Engineering: Competitiveness Beyond the Model"
+ },
+ {
+  "step": "C1-S017",
+  "type": "read",
+  "unit": "engineering-scope",
+  "lines": [
+   393,
+   414
+  ],
+  "required": true,
+  "room": "C1-room-routes",
+  "rules": [
+   "C1-K09"
+  ],
+  "heading": "From Prompt Engineering to Graph Engineering: An Expanding Engineering Scope"
+ },
+ {
+  "step": "C1-S018",
+  "type": "read",
+  "unit": "principles",
+  "lines": [
+   415,
+   434
+  ],
+  "required": true,
+  "room": "C1-room-routes",
+  "rules": [
+   "C1-K10"
+  ],
+  "heading": "Core Principles for Building Effective Agents"
+ },
+ {
+  "step": "C1-S019",
+  "type": "read",
+  "unit": "model-choice",
+  "lines": [
+   435,
+   452
+  ],
+  "required": true,
+  "room": "C1-room-routes",
+  "rules": [
+   "C1-K11"
+  ],
+  "heading": "How to Choose a Model"
+ },
+ {
+  "step": "C1-S020",
+  "type": "read",
+  "unit": "orchestration",
+  "lines": [
+   453,
+   544
+  ],
+  "required": true,
+  "room": "C1-room-routes",
+  "rules": [
+   "C1-K12"
+  ],
+  "heading": "Orchestration Patterns: Workflow vs. Autonomous"
+ },
+ {
+  "step": "C1-S021",
+  "type": "lab",
+  "unit": "orchestration",
+  "lines": [
+   489,
+   489
+  ],
+  "required": false,
+  "room": "C1-room-routes",
+  "rules": [
+   "C1-K12"
+  ],
+  "lab": "1-4",
+  "heading": "Orchestration Patterns: Workflow vs. Autonomous"
+ },
+ {
+  "step": "C1-S022",
+  "type": "challenge",
+  "unit": "orchestration",
+  "lines": [
+   499,
+   513
+  ],
+  "required": true,
+  "room": "C1-room-routes",
+  "rules": [
+   "C1-K12"
+  ],
+  "family": "sort-bins",
+  "challenge": "orchestration",
+  "tag": null,
+  "firstPass": [
+   "C1-S022-1",
+   "C1-S022-2"
+  ],
+  "heading": "Orchestration Patterns: Workflow vs. Autonomous"
+ },
+ {
+  "step": "C1-S023",
+  "type": "read",
+  "unit": "guardrails",
+  "lines": [
+   545,
+   581
+  ],
+  "required": true,
+  "room": "C1-room-safety",
+  "rules": [
+   "C1-K13"
+  ],
+  "heading": "Guardrails and Safety"
+ },
+ {
+  "step": "C1-S024",
+  "type": "challenge",
+  "unit": "guardrails",
+  "lines": [
+   553,
+   572
+  ],
+  "required": true,
+  "room": "C1-room-safety",
+  "rules": [
+   "C1-K13"
+  ],
+  "family": "injection",
+  "challenge": "guardrails",
+  "tag": null,
+  "firstPass": [
+   "C1-S024-1",
+   "C1-S024-2",
+   "C1-S024-3"
+  ],
+  "heading": "Guardrails and Safety"
+ },
+ {
+  "step": "C1-S025",
+  "type": "challenge",
+  "unit": "guardrails",
+  "lines": [
+   574,
+   580
+  ],
+  "required": true,
+  "room": "C1-room-safety",
+  "rules": [
+   "C1-K18"
+  ],
+  "family": "sort-bins",
+  "challenge": "wait",
+  "tag": null,
+  "firstPass": [
+   "C1-S025-1",
+   "C1-S025-2"
+  ],
+  "heading": "Guardrails and Safety"
+ },
+ {
+  "step": "C1-S026",
+  "type": "read",
+  "unit": "harness-functions",
+  "lines": [
+   582,
+   603
+  ],
+  "required": true,
+  "room": "C1-room-safety",
+  "rules": [
+   "C1-K14"
+  ],
+  "heading": "The Five Harness Functions and the Structure of the Book"
+ },
+ {
+  "step": "C1-S027",
+  "type": "challenge",
+  "unit": "harness-functions",
+  "lines": [
+   584,
+   602
+  ],
+  "required": true,
+  "room": "C1-room-safety",
+  "rules": [
+   "C1-K14"
+  ],
+  "family": "sort-bins",
+  "challenge": "harness",
+  "tag": null,
+  "firstPass": [
+   "C1-S027-1",
+   "C1-S027-2"
+  ],
+  "heading": "The Five Harness Functions and the Structure of the Book"
+ },
+ {
+  "step": "C1-S028",
+  "type": "read",
+  "unit": "design-patterns",
+  "lines": [
+   604,
+   617
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K15"
+  ],
+  "heading": "Design Patterns That Run Through the Book"
+ },
+ {
+  "step": "C1-S029",
+  "type": "read",
+  "unit": "summary",
+  "lines": [
+   618,
+   633
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K16"
+  ],
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S030",
+  "type": "question",
+  "unit": "summary",
+  "lines": [
+   636,
+   636
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K02"
+  ],
+  "question": "C1-Q1",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S031",
+  "type": "challenge",
+  "unit": "summary",
+  "lines": [
+   637,
+   637
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K17"
+  ],
+  "family": "prefix-cache",
+  "challenge": "history-growth",
+  "tag": "kv-work",
+  "firstPass": [
+   "C1-S031-1",
+   "C1-S031-2"
+  ],
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S032",
+  "type": "question",
+  "unit": "summary",
+  "lines": [
+   637,
+   637
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K17"
+  ],
+  "question": "C1-Q2",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S033",
+  "type": "question",
+  "unit": "summary",
+  "lines": [
+   638,
+   638
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K05"
+  ],
+  "question": "C1-Q3",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S034",
+  "type": "question",
+  "unit": "summary",
+  "lines": [
+   639,
+   639
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K06"
+  ],
+  "question": "C1-Q4",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S035",
+  "type": "question",
+  "unit": "summary",
+  "lines": [
+   640,
+   640
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K03"
+  ],
+  "question": "C1-Q5",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S036",
+  "type": "question",
+  "unit": "summary",
+  "lines": [
+   641,
+   641
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K12"
+  ],
+  "question": "C1-Q6",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S037",
+  "type": "question",
+  "unit": "summary",
+  "lines": [
+   642,
+   642
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K13"
+  ],
+  "question": "C1-Q7",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S038",
+  "type": "question",
+  "unit": "summary",
+  "lines": [
+   643,
+   643
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K04"
+  ],
+  "question": "C1-Q8",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S039",
+  "type": "question",
+  "unit": "summary",
+  "lines": [
+   644,
+   644
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K18"
+  ],
+  "question": "C1-Q9",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C1-S040",
+  "type": "question",
+  "unit": "summary",
+  "lines": [
+   645,
+   645
+  ],
+  "required": true,
+  "room": "C1-room-review",
+  "rules": [
+   "C1-K09"
+  ],
+  "question": "C1-Q10",
+  "heading": "Chapter Summary"
+ }
+]

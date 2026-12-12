@@ -1,0 +1,268 @@
+{
+ "id": "react",
+ "heading": "The ReAct Loop",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>ReAct</strong> (Reasoning + Acting) is a typical implementation of this loop, interleaving reasoning and action<sup class=\"fn\" data-fn=\"ch1-react\"></sup>. The model first analyzes the current information and chooses an action, then adjusts its plan according to the <strong>observation</strong> the tool returns. In the examples that follow, we use a brief <code>reasoning</code> field to show the basis for each round's decision, helping readers see how the actions connect.</p>",
+   "lines": [
+    198,
+    198
+   ],
+   "notes": [
+    "ch1-react"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The sequence of decisions, actions, and observations accumulated as a task runs is called a <strong>trajectory</strong>. Message history is one way to record a trajectory: user messages hold the task, assistant messages hold decisions and call requests, and tool messages hold execution results. A complete run record can also include timestamps, environment state, and verification results for debugging and evaluation.</p>",
+   "lines": [
+    202,
+    202
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this section's basic implementation, <strong>each round's context = a relatively stable prefix + the accumulated message history</strong>. The prefix contains the system prompt and tool definitions, while the message history grows with each interaction. Figure 1-4 excerpts three rounds of messages from Experiment 1-1. Look at the three conversion requests in the first round: which result corresponds to the 2.1 million euros of the second quarter?</p>",
+   "lines": [
+    204,
+    204
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch1/fig1-4.svg\" width=\"900\" height=\"1210\" alt=\"Figure 1-4: Agent trajectory—the ReAct loop for a multi-currency aggregation task\" loading=\"lazy\"><figcaption>Figure 1-4: Agent trajectory—the ReAct loop for a multi-currency aggregation task</figcaption></figure>",
+   "lines": [
+    206,
+    206
+   ],
+   "w": 900,
+   "h": 1210
+  },
+  {
+   "kind": "p",
+   "html": "<p>The euro request has the ID <code>convert_currency_0</code>. The Harness validates the arguments and executes the tool, then writes the same ID into the <code>tool_call_id</code> of the tool message. That is how you find the result of $2,282,608.70 and then check whether the second round's sum used it correctly. This amount can be recomputed: in the experiment's fixed exchange-rate table, 1 US dollar buys 0.92 euros, and dividing 2,100,000 by 0.92 and rounding to two decimal places gives this number. The reverse rate of 1.087 returned by the tool has already been rounded; multiplying the euro amount by it directly would be off by $91.30.<sup class=\"fn\" data-fn=\"ch1-context-runs\"></sup></p>",
+   "lines": [
+    208,
+    208
+   ],
+   "notes": [
+    "ch1-context-runs"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The run loop can be expressed in the Python-style pseudocode below. The Model decides the next step; the Harness assembles the context and validates and dispatches calls; tools execute in the Environment and return observations. Here the loop ends when the model stops requesting tools; the verification and exit mechanisms of production systems are developed later.</p>",
+   "lines": [
+    210,
+    210
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">history = [user_request]\n\nrepeat:\n    context = stable_prefix + history\n    decision = Model(context)\n    history.append(decision)\n\n    if decision has no tool call:\n        return decision.answer\n\n    for call in decision.tool_calls:  # independent calls can run in parallel\n        validated_call = Harness.validate(call)\n        observation = Harness.dispatch(validated_call)\n        history.append(observation)</code></pre>",
+   "lines": [
+    212,
+    227
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Below is an excerpt of messages in the order of the August baseline run, keeping the original call IDs and parameter names; conversion results list only the amount and currency, and the calculation code is abbreviated. When you reach the second round, trace where each term in the sum comes from: there are four quarterly revenue figures, so why did the tool return only three converted results?</p>",
+   "lines": [
+    229,
+    229
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">message_history = [\n  {role: &quot;user&quot;,\n   content: &quot;Q1 2.5M USD, Q2 2.1M EUR, Q3 1.8M GBP, Q4 380M JPY. Convert to USD with the tools and compute total annual revenue and average quarterly revenue.&quot;},\n\n  # Round 1: request three currency conversions\n  {role: &quot;assistant&quot;,\n   reasoning: &quot;First convert the EUR, GBP, and JPY revenue to USD.&quot;,\n   tool_calls: [\n     {id: &quot;convert_currency_0&quot;, name: &quot;convert_currency&quot;,\n      args: {amount: 2100000, from_currency: &quot;EUR&quot;, to_currency: &quot;USD&quot;}},\n     {id: &quot;convert_currency_1&quot;, name: &quot;convert_currency&quot;,\n      args: {amount: 1800000, from_currency: &quot;GBP&quot;, to_currency: &quot;USD&quot;}},\n     {id: &quot;convert_currency_2&quot;, name: &quot;convert_currency&quot;,\n      args: {amount: 380000000, from_currency: &quot;JPY&quot;, to_currency: &quot;USD&quot;}}\n   ]},\n  {role: &quot;tool&quot;, tool_call_id: &quot;convert_currency_0&quot;, content: &quot;2282608.70 USD&quot;},\n  {role: &quot;tool&quot;, tool_call_id: &quot;convert_currency_1&quot;, content: &quot;2278481.01 USD&quot;},\n  {role: &quot;tool&quot;, tool_call_id: &quot;convert_currency_2&quot;, content: &quot;2541806.02 USD&quot;},\n\n  # Round 2: compute from the conversion results\n  {role: &quot;assistant&quot;,\n   reasoning: &quot;Q1 is already in USD; add the other three converted amounts, then divide the sum by 4.&quot;,\n   tool_calls: [\n     {id: &quot;code_interpreter_3&quot;, name: &quot;code_interpreter&quot;,\n      args: {code: &quot;&quot;&quot;\n        total = 2500000 + 2282608.70 + 2278481.01 + 2541806.02\n        average = total / 4\n        print(round(total, 2), round(average, 2))\n      &quot;&quot;&quot;}}\n   ]},\n  {role: &quot;tool&quot;, tool_call_id: &quot;code_interpreter_3&quot;,\n   content: &quot;9602895.73 2400723.93&quot;},\n\n  # Round 3: deliver the result\n  {role: &quot;assistant&quot;,\n   reasoning: &quot;Calculation done; report the results to two decimal places.&quot;,\n   content: &quot;Total annual revenue is $9,602,895.73; average quarterly revenue is $2,400,723.93.&quot;}\n]</code></pre>",
+   "lines": [
+    231,
+    270
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The first quarter's 2.5 million dollars is already in the user message and can go straight into the sum. The other three amounts come from the tool's returns; adding all four and dividing by 4 lets you check the final quarterly average. The model was called three times and tools four times in all: in the first round the model requested three independent conversions at once, in the second it requested running the summation code, and in the third it answered the user directly.</p>",
+   "lines": [
+    272,
+    272
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Recording the execution as a structured trajectory also helps developers improve the system. A developer can follow the user request, model decisions, call arguments, and tool results to locate where a failure happened; by aggregating many trajectories, they can identify repeated operations, improve tool interfaces, or refine decision paths. Experience that has been evaluated and filtered can be written into a knowledge base or used as post-training data to improve the model. Chapters 7 through 9 cover evaluation, post-training, and continual evolution, respectively.</p>",
+   "lines": [
+    274,
+    274
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The currency task took only a few tool calls. Search and analysis tasks often need longer loops and are more likely to run into missing information and tool failures. The next two experiments show how such tasks advance step by step, and what the client and the server are each responsible for.</p>",
+   "lines": [
+    276,
+    276
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 1-2 ★: Multi-Round Search and Query Refinement with Kimi K3</strong></p>",
+   "lines": [
+    278,
+    278
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>A research task usually needs several rounds of retrieval: first establish the basic facts, then chase down the missing evidence, and finally synthesize the results. In this experiment, Kimi K3 checks ASEAN membership and the status of Indonesia's capital. The task also requires it to keep searching, after the initial retrieval, for facts that have not yet been confirmed.</p>",
+   "lines": [
+    280,
+    280
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Kimi K3 uses a Mixture of Experts (MoE) architecture with about 2.8 trillion parameters in total, and supports native vision and a context of one million tokens. MoE can be likened to a team of experts: for each token, a routing mechanism selects only some of the experts to take part in the computation, keeping computational cost in check. Its post-training includes reinforcement learning aimed at general tasks, programming, and Agent tasks, with a focus on improving long-horizon execution<sup class=\"fn\" data-fn=\"ch1-k3\"></sup>.</p>",
+   "lines": [
+    282,
+    282
+   ],
+   "quote": true,
+   "notes": [
+    "ch1-k3"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this trajectory, the model first searched ASEAN's official membership materials, then followed up on the member list and accession dates, and then narrowed its queries to the laws, presidential decrees, and judicial materials related to Indonesia's capital relocation. The task ended with a structured answer that included source links.</p>",
+   "lines": [
+    284,
+    284
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tracing this process reveals a three-way division of labor. <strong>The model</strong> decides what to query, the call arguments, and the next search; <strong>the client Harness</strong> fetches the tool definitions, calls the model, passes requests to Formula, and appends the results to the context; <strong>the Formula tool service</strong> performs the web searches and returns the results. The search results of one round thereby enter the next round's request, and the model can revise its queries accordingly<sup class=\"fn\" data-fn=\"ch1-2\"></sup>.</p>",
+   "lines": [
+    286,
+    286
+   ],
+   "quote": true,
+   "notes": [
+    "ch1-2"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Training can internalize the tool-calling policy into the model's parameters, while the search implementation and the return of results are handled by the runtime system. The same division applies to tools such as code execution: the model decides what to run, the tool service provides the execution environment, and the Harness organizes the calls and the feedback.</p>",
+   "lines": [
+    288,
+    288
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 1-3 ★: A Hosted Research Loop with the Responses API</strong></p>",
+   "lines": [
+    294,
+    294
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Searching is often followed by computation. To find the closest pair among a set of capitals, for example, you first need their coordinates, then must enumerate the city pairs and compute the distances. This experiment uses Bailian's <code>qwen3.7-plus</code> and calls two server-hosted tools through the Responses API: <code>web_search</code> to obtain material and sources, and <code>code_interpreter</code> to run Python in a sandbox for computation and plotting<sup class=\"fn\" data-fn=\"ch1-hosted\"></sup>.</p>",
+   "lines": [
+    296,
+    296
+   ],
+   "quote": true,
+   "notes": [
+    "ch1-hosted"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For the first task, this run computed over ten capitals: those of Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, and Vietnam. After searching for the coordinates, the model wrote code to enumerate the <math><mrow><mn>10</mn><mo>×</mo><mn>9</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>45</mn></mrow></math> pairs of cities and computed great-circle distances with the Haversine formula on a spherical model of the Earth with a radius of 6,371 kilometers. With the coordinates used in this run, the closest pair was Kuala Lumpur and Singapore, about 316 kilometers apart. Search supplied the inputs, code performed a computation that can be checked, and the model then assembled the sources, assumptions, and results into an answer.</p>",
+   "lines": [
+    298,
+    298
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The second task was &quot;Search for Bitcoin's trend over the past month and do a technical analysis.&quot; The system prompt specified that when the data source or indicators were unclear, the model should first ask the user for clarification. The model therefore first asked about the data source and the indicators to analyze; only after the user specified CoinGecko's daily BTC/USD closing prices, along with MA7, MA20, RSI14, MACD(12,26,9), period return, and maximum drawdown, did the model start searching and computing.</p>",
+   "lines": [
+    300,
+    300
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The code execution receipts for this run reveal an easily overlooked detail. After repeated timeouts when accessing the market-data API directly, the model's final Python snippet generated 31 consecutive dates and then wrote 31 prices directly into a list. The code computed the indicators from these numbers and saved a chart in the sandbox. In its report, the model said the prices came from the search material. The execution receipts show how the indicators were computed, but where the price list came from remains unclear.</p>",
+   "lines": [
+    302,
+    302
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In both tasks, search and code execution were hosted on the server; the model decided its next actions from the returned results, and the server-side Harness linked the successive calls. The client sent the task and received the results; when a clarifying question came up, it submitted the user's additional information and continued the existing context. Figure 1-5 compares this structure with the client-side loop of Experiment 1-2 and illustrates the two divisions of labor with concrete search and computation steps.</p>",
+   "lines": [
+    304,
+    304
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch1/fig1-5.svg\" width=\"900\" height=\"1240\" alt=\"Figure 1-5: Model-driven tool calling: a client-side loop versus a server-hosted loop\" loading=\"lazy\"><figcaption>Figure 1-5: Model-driven tool calling: a client-side loop versus a server-hosted loop</figcaption></figure>",
+   "lines": [
+    306,
+    306
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 1240
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Interface Note: Freeform Tool Calling</strong></p>",
+   "lines": [
+    310,
+    310
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tool arguments can also take the form of freeform text. For example, once a custom tool is declared with <code>type: &quot;custom&quot;</code> in the OpenAI Responses API, the model can send Python code or an SQL query directly, reducing the escaping needed to put multiline text into a JSON string<sup class=\"fn\" data-fn=\"ch1-custom\"></sup>. Ordinary function tools, by contrast, receive structured arguments according to a JSON schema.</p>",
+   "lines": [
+    312,
+    312
+   ],
+   "quote": true,
+   "notes": [
+    "ch1-custom"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Argument format and execution location are two independent design choices. A freeform custom tool is still received, validated, executed, and answered by the application side; a hosted code interpreter, by contrast, has its sandbox and execution loop provided by the server.</p>",
+   "lines": [
+    314,
+    314
+   ],
+   "quote": true
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "source": "chapter1/README.en.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+ "labs": [
+  {
+   "id": "1-1",
+   "title": "The Critical Role of Context",
+   "unit": "context",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter1/context",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 178,
+   "stars": 2,
+   "sourceExperiments": [
+    "1-1"
+   ],
+   "description": "Demonstrates the importance of various Agent context components through systematic ablation experiments. Supports direct Alibaba Cloud Model Studio Qwen plus SiliconFlow Qwen, ByteDance Doubao, Moonshot Kimi, and other providers."
+  },
+  {
+   "id": "1-2",
+   "title": "Multi-Round Search and Query Refinement with Kimi K3",
+   "unit": "react",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter1/web-search-agent",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 278,
+   "stars": 1,
+   "sourceExperiments": [
+    "1-2"
+   ],
+   "description": "Implements an Agent with basic deep search capabilities, capable of multi-round searching and information integration."
+  },
+  {
+   "id": "1-3",
+   "title": "A Hosted Research Loop with the Responses API",
+   "unit": "react",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter1/search-codegen",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 294,
+   "stars": 1,
+   "sourceExperiments": [
+    "1-3"
+   ],
+   "description": "Builds an Agent with basic deep search and code sandbox capabilities, utilizing tools like web search and code execution for complex analysis."
+  },
+  {
+   "id": "1-4",
+   "title": "Text-to-Image Workflow vs. Direct Generation",
+   "unit": "orchestration",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter1/image-gen-workflow",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 489,
+   "stars": 1,
+   "sourceExperiments": [
+    "1-4"
+   ],
+   "description": "A real two-route comparison across concrete/broad requirements × workflow (kimi-k3 rewriting + Tongyi Wanxiang) vs. native (Gemini / GPT-Image 2): for concrete requirements the native route is more faithful (the poster copy was dropped into the negative prompts by the rewriting node); for broad requirements, the rewriting node's scene concretization brings imagination, but GPT-Image 2 can supply viewpoints on its own—empirical evidence that the adapter layer is internalized by the model."
+  },
+  {
+   "id": "learning-from-experience",
+   "title": "Learning from Experience",
+   "unit": "model",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter1/learning-from-experience",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 152,
+   "stars": null,
+   "sourceExperiments": [
+    "7-1",
+    "7-2"
+   ],
+   "description": "Compares traditional reinforcement learning (Q-learning) with LLM-based in-context learning, reproducing key insights from Shunyu Yao's \"The Second Half\" blog post. Demonstrates how LLMs can surpass traditional RL with 250-400x sample efficiency through a treasure hunt game."
+  }
+ ]
+}

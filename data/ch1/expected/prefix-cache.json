@@ -1,0 +1,15 @@
+{
+  "family": "prefix-cache",
+  "answers": [
+    {
+      "id": "C1-S031-1",
+      "withoutCache": 10,
+      "withCache": 4
+    },
+    {
+      "id": "C1-S031-2",
+      "withoutCache": 36,
+      "withCache": 8
+    }
+  ]
+}

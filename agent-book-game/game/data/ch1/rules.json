@@ -1,0 +1,235 @@
+{
+ "C1-K01": {
+  "id": "C1-K01",
+  "statement": "An agent chooses actions toward a goal and adjusts its plan when it sees the results.",
+  "section": "L3-5",
+  "lines": [
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "C1-K02": {
+  "id": "C1-K02",
+  "statement": "The model chooses an action using current context and available tools. The environment provides observations and receives actions.",
+  "section": "L9-27",
+  "lines": [
+   [
+    9,
+    27
+   ]
+  ]
+ },
+ "C1-K03": {
+  "id": "C1-K03",
+  "statement": "Observation is what can be received. Action is what can be issued within the interface and its permissions.",
+  "section": "L41-45",
+  "lines": [
+   [
+    41,
+    45
+   ]
+  ]
+ },
+ "C1-K04": {
+  "id": "C1-K04",
+  "statement": "Tool definitions expose callable interfaces. Dedicated tools can enforce rules for high-risk operations.",
+  "section": "L97-99, L126",
+  "lines": [
+   [
+    97,
+    99
+   ],
+   [
+    126,
+    126
+   ]
+  ]
+ },
+ "C1-K05": {
+  "id": "C1-K05",
+  "statement": "The model may choose and format a call. The runtime still enforces permission, persists state and validates results.",
+  "section": "L134-146",
+  "lines": [
+   [
+    134,
+    146
+   ]
+  ]
+ },
+ "C1-K06": {
+  "id": "C1-K06",
+  "statement": "Compare context components by removing one at a time. Missing tool results can make a model repeat work.",
+  "section": "L176-190",
+  "lines": [
+   [
+    176,
+    190
+   ]
+  ]
+ },
+ "C1-K07": {
+  "id": "C1-K07",
+  "statement": "A basic ReAct loop adds each action and result to history. It ends on a final answer or when the harness reaches its limit.",
+  "section": "L198-206, L207-277",
+  "lines": [
+   [
+    198,
+    206
+   ],
+   [
+    207,
+    277
+   ]
+  ]
+ },
+ "C1-K08": {
+  "id": "C1-K08",
+  "statement": "The harness assembles context, exposes tools, constrains actions, verifies results and corrects failures.",
+  "section": "L326-346",
+  "lines": [
+   [
+    326,
+    346
+   ]
+  ]
+ },
+ "C1-K09": {
+  "id": "C1-K09",
+  "statement": "Prompt, context, harness and graph engineering address expanding parts of the running system.",
+  "section": "L395-407",
+  "lines": [
+   [
+    395,
+    407
+   ]
+  ]
+ },
+ "C1-K10": {
+  "id": "C1-K10",
+  "statement": "Start with a simple design and add structure when measured failures or requirements justify it.",
+  "section": "L417-430",
+  "lines": [
+   [
+    417,
+    430
+   ]
+  ]
+ },
+ "C1-K11": {
+  "id": "C1-K11",
+  "statement": "Evaluate models on the real task, including the capability, cost, latency and operating constraints that matter.",
+  "section": "L437-452",
+  "lines": [
+   [
+    437,
+    452
+   ]
+  ]
+ },
+ "C1-K12": {
+  "id": "C1-K12",
+  "statement": "A workflow follows predefined paths. An autonomous agent chooses its next action from feedback. One system can combine both.",
+  "section": "L461-474, L499-513",
+  "lines": [
+   [
+    461,
+    474
+   ],
+   [
+    499,
+    513
+   ]
+  ]
+ },
+ "C1-K13": {
+  "id": "C1-K13",
+  "statement": "Label untrusted material at input, check actual calls at execution and enforce access at the data layer. Keep operations awaiting authorization pending.",
+  "section": "L553-580",
+  "lines": [
+   [
+    553,
+    580
+   ]
+  ]
+ },
+ "C1-K14": {
+  "id": "C1-K14",
+  "statement": "Context management, tool interfaces, constraints, verification and correction are five responsibilities of the harness.",
+  "section": "L584-602",
+  "lines": [
+   [
+    584,
+    602
+   ]
+  ]
+ },
+ "C1-K15": {
+  "id": "C1-K15",
+  "statement": "A boundary set checks the intended fix and a retention set checks behavior that already worked.",
+  "section": "L606-616",
+  "lines": [
+   [
+    606,
+    616
+   ]
+  ]
+ },
+ "C1-K16": {
+  "id": "C1-K16",
+  "statement": "Supply the relevant observations, constrain what can happen and check actual state changes before reporting success.",
+  "section": "L620-630",
+  "lines": [
+   [
+    620,
+    630
+   ]
+  ]
+ },
+ "C1-K17": {
+  "id": "C1-K17",
+  "statement": "With a fixed amount of new history each round, cumulative input is a triangular sum. Prefix caching can reuse processing for earlier inputs.",
+  "section": "L204, L612, L637",
+  "lines": [
+   [
+    204,
+    204
+   ],
+   [
+    612,
+    612
+   ],
+   [
+    637,
+    637
+   ]
+  ]
+ },
+ "C1-K18": {
+  "id": "C1-K18",
+  "statement": "When a decision is pending, save the task and leave the action on hold. Already authorized independent work may continue under preset rules.",
+  "section": "L574-580",
+  "lines": [
+   [
+    574,
+    580
+   ]
+  ]
+ },
+ "C1-K19": {
+  "id": "C1-K19",
+  "statement": "Carry each result back with its matching call so the next round can use the right observation.",
+  "section": "L204-208, L245-249",
+  "lines": [
+   [
+    204,
+    208
+   ],
+   [
+    245,
+    249
+   ]
+  ]
+ }
+}

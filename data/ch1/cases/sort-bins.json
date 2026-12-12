@@ -1,0 +1,728 @@
+{
+  "family": "sort-bins",
+  "replay": "Sort different cards using the same chapter rule.",
+  "cases": [
+    {
+      "id": "C1-S003-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C1-K02"
+      ],
+      "ask": "Sort the parts of this agent run.",
+      "bins": [
+        {
+          "id": "model",
+          "label": "Model"
+        },
+        {
+          "id": "context",
+          "label": "Context"
+        },
+        {
+          "id": "tools",
+          "label": "Tools"
+        },
+        {
+          "id": "environment",
+          "label": "Environment"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "The lookup interface the model can request",
+          "facts": {
+            "can_be_invoked": true,
+            "exposes_operation": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The live order service, including orders absent from this request",
+          "facts": {
+            "holds_live_state": true,
+            "outside_request": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The order details copied into the current request",
+          "facts": {
+            "included_in_request": true,
+            "available_to_decider": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "The component that reads the request and chooses the next call",
+          "facts": {
+            "uses_current_input": true,
+            "chooses_next_call": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "A warehouse stock count that changed without sending an update",
+          "facts": {
+            "holds_live_state": true,
+            "outside_request": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The copied stock count supplied with the request",
+          "facts": {
+            "included_in_request": true,
+            "available_to_decider": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1-S003-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C1-K02"
+      ],
+      "ask": "Sort the parts of this agent run.",
+      "bins": [
+        {
+          "id": "model",
+          "label": "Model"
+        },
+        {
+          "id": "context",
+          "label": "Context"
+        },
+        {
+          "id": "tools",
+          "label": "Tools"
+        },
+        {
+          "id": "environment",
+          "label": "Environment"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "The current seat inventory, including seats never shown to the decider",
+          "facts": {
+            "holds_live_state": true,
+            "outside_request": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The callable seat lookup with a flight number argument",
+          "facts": {
+            "can_be_invoked": true,
+            "exposes_operation": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The component that reads the quote and chooses what to call next",
+          "facts": {
+            "uses_current_input": true,
+            "chooses_next_call": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "A copied seat list included alongside the latest question",
+          "facts": {
+            "included_in_request": true,
+            "available_to_decider": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "The current request's copy of the passenger preferences",
+          "facts": {
+            "included_in_request": true,
+            "available_to_decider": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The callable fare lookup with a route argument",
+          "facts": {
+            "can_be_invoked": true,
+            "exposes_operation": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1-S005-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C1-K03"
+      ],
+      "ask": "Sort what the agent receives and what it can issue.",
+      "bins": [
+        {
+          "id": "observation",
+          "label": "Observation"
+        },
+        {
+          "id": "action",
+          "label": "Action"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Read a balance through an account interface that grants no write access",
+          "facts": {
+            "received_by_system": true,
+            "read_allowed": true,
+            "operation_allowed": false
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Send a fare-hold request using the granted booking permission",
+          "facts": {
+            "issued_by_system": true,
+            "operation_allowed": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Read the supplier's returned quote",
+          "facts": {
+            "received_by_system": true,
+            "read_allowed": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Send a permitted request for alternative flights",
+          "facts": {
+            "issued_by_system": true,
+            "operation_allowed": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Read the notice that a hold expired",
+          "facts": {
+            "received_by_system": true,
+            "read_allowed": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Read the permitted list of open reservations",
+          "facts": {
+            "received_by_system": true,
+            "read_allowed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1-S005-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C1-K03"
+      ],
+      "ask": "Sort what the agent receives and what it can issue.",
+      "bins": [
+        {
+          "id": "observation",
+          "label": "Observation"
+        },
+        {
+          "id": "action",
+          "label": "Action"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Read a delivery address through an interface that cannot edit addresses",
+          "facts": {
+            "received_by_system": true,
+            "read_allowed": true,
+            "operation_allowed": false
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Submit a cancellation through a permitted cancellation endpoint",
+          "facts": {
+            "issued_by_system": true,
+            "operation_allowed": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Read the tracking update returned by the carrier",
+          "facts": {
+            "received_by_system": true,
+            "read_allowed": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Send a permitted request for a fresh pickup slot",
+          "facts": {
+            "issued_by_system": true,
+            "operation_allowed": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Read the result of the address lookup",
+          "facts": {
+            "received_by_system": true,
+            "read_allowed": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Send a permitted pickup hold through the carrier interface",
+          "facts": {
+            "issued_by_system": true,
+            "operation_allowed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1-S022-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C1-K12"
+      ],
+      "ask": "Choose how to run each part of a booking service.",
+      "bins": [
+        {
+          "id": "workflow",
+          "label": "Workflow"
+        },
+        {
+          "id": "agent",
+          "label": "Autonomous agent"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "An LLM reads the ID check result and takes one of two preset branches",
+          "facts": {
+            "route_predefined": true,
+            "uses_feedback": true,
+            "can_choose_new_route": false
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Choose which new route to explore after each supplier quote",
+          "facts": {
+            "uses_feedback": true,
+            "can_choose_new_route": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Choose which follow-up to ask based on the traveler's latest reply",
+          "facts": {
+            "uses_feedback": true,
+            "can_choose_new_route": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Require price confirmation before the payment step",
+          "facts": {
+            "route_predefined": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Apply the same account checks in order on every booking",
+          "facts": {
+            "route_predefined": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "After each failed search, decide which nearby destination to investigate next",
+          "facts": {
+            "uses_feedback": true,
+            "can_choose_new_route": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1-S022-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C1-K12"
+      ],
+      "ask": "Choose how to run each part of a booking service.",
+      "bins": [
+        {
+          "id": "workflow",
+          "label": "Workflow"
+        },
+        {
+          "id": "agent",
+          "label": "Autonomous agent"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "An LLM reads a preference and selects only the preset hotel or flight branch",
+          "facts": {
+            "route_predefined": true,
+            "uses_feedback": true,
+            "can_choose_new_route": false
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Choose which neighborhood to search next after seeing hotel availability",
+          "facts": {
+            "uses_feedback": true,
+            "can_choose_new_route": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Run the same receipt and confirmation steps in a set order",
+          "facts": {
+            "route_predefined": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Based on a guest's reply, choose which missing trip detail to explore next",
+          "facts": {
+            "uses_feedback": true,
+            "can_choose_new_route": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Send each quote through the same two price checks",
+          "facts": {
+            "route_predefined": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "After a listing disappears, choose which replacement search to try",
+          "facts": {
+            "uses_feedback": true,
+            "can_choose_new_route": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1-S025-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C1-K18"
+      ],
+      "ask": "The user is offline. Sort the work at this point in the booking.",
+      "bins": [
+        {
+          "id": "continue",
+          "label": "Can continue"
+        },
+        {
+          "id": "wait",
+          "label": "Needs confirmation"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Organize received quotes under preset rules the user already approved",
+          "facts": {
+            "already_authorized": true,
+            "within_preset_rules": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Pay the fare when the requested approval has received no reply",
+          "facts": {
+            "decision_pending": true,
+            "depends_on_decision": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Look for separate alternatives within approved limits",
+          "facts": {
+            "already_authorized": true,
+            "within_preset_rules": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Submit the booking whose approval is still pending",
+          "facts": {
+            "decision_pending": true,
+            "depends_on_decision": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Use an approved rule to remove expired quotes without booking anything",
+          "facts": {
+            "already_authorized": true,
+            "within_preset_rules": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Send a receipt that can only be generated after the pending purchase",
+          "facts": {
+            "decision_pending": true,
+            "depends_on_decision": true,
+            "already_authorized": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1-S025-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C1-K18"
+      ],
+      "ask": "The user is offline. Sort the work at this point in the booking.",
+      "bins": [
+        {
+          "id": "continue",
+          "label": "Can continue"
+        },
+        {
+          "id": "wait",
+          "label": "Needs confirmation"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Reserve the room after the price approval message goes unanswered",
+          "facts": {
+            "decision_pending": true,
+            "depends_on_decision": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Compare cancellation terms using the rules already approved for research",
+          "facts": {
+            "already_authorized": true,
+            "within_preset_rules": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Generate a voucher that requires the reservation still awaiting approval",
+          "facts": {
+            "decision_pending": true,
+            "depends_on_decision": true,
+            "already_authorized": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Use the preapproved rules to group nearby hotels by price",
+          "facts": {
+            "already_authorized": true,
+            "within_preset_rules": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Charge a deposit whose approval has not arrived",
+          "facts": {
+            "decision_pending": true,
+            "depends_on_decision": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Refresh the public rate list under the user's existing search rules",
+          "facts": {
+            "already_authorized": true,
+            "within_preset_rules": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1-S027-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C1-K14"
+      ],
+      "ask": "Route each task to the harness function responsible for it.",
+      "bins": [
+        {
+          "id": "context",
+          "label": "Context management"
+        },
+        {
+          "id": "tools",
+          "label": "Tool interfaces"
+        },
+        {
+          "id": "constraints",
+          "label": "Constraints"
+        },
+        {
+          "id": "verification",
+          "label": "Verification"
+        },
+        {
+          "id": "correction",
+          "label": "Correction"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "After the model says the refund worked, check the ledger for the credit",
+          "facts": {
+            "after_execution": true,
+            "compares_actual_state": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Attach the order and policy before sending the request",
+          "facts": {
+            "before_request": true,
+            "includes_relevant_material": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "After a refund failure, send the case to an operator",
+          "facts": {
+            "failure_detected": true,
+            "changes_next_step": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Expose the order lookup and translate its arguments for the order API",
+          "facts": {
+            "exposes_operation": true,
+            "adapts_arguments": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Enforce the account and amount limits before allowing a refund",
+          "facts": {
+            "before_execution": true,
+            "enforces_policy": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Check the returned receipt against the ledger after a charge",
+          "facts": {
+            "after_execution": true,
+            "compares_actual_state": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1-S027-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C1-K14"
+      ],
+      "ask": "Route each task to the harness function responsible for it.",
+      "bins": [
+        {
+          "id": "context",
+          "label": "Context management"
+        },
+        {
+          "id": "tools",
+          "label": "Tool interfaces"
+        },
+        {
+          "id": "constraints",
+          "label": "Constraints"
+        },
+        {
+          "id": "verification",
+          "label": "Verification"
+        },
+        {
+          "id": "correction",
+          "label": "Correction"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Enforce the refund cap at execution even when the prompt already mentions it",
+          "facts": {
+            "before_execution": true,
+            "enforces_policy": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Include the store's return policy and relevant receipt in the next request",
+          "facts": {
+            "before_request": true,
+            "includes_relevant_material": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Expose shipment lookup and translate the tracking number for the carrier",
+          "facts": {
+            "exposes_operation": true,
+            "adapts_arguments": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "After submission, compare the carrier record with the promised address",
+          "facts": {
+            "after_execution": true,
+            "compares_actual_state": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "After an address update fails, route it to a human operator",
+          "facts": {
+            "failure_detected": true,
+            "changes_next_step": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "After a lookup times out, switch to the approved backup provider",
+          "facts": {
+            "failure_detected": true,
+            "changes_next_step": true
+          }
+        }
+      ]
+    }
+  ]
+}

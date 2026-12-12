@@ -1,0 +1,650 @@
+{
+ "v": 1,
+ "units": {
+  "intro": {
+   "lines": [
+    1,
+    6
+   ],
+   "points": [
+    {
+     "text": "An agent chooses actions toward a goal and adjusts its plan when it sees the results.",
+     "lines": [
+      3,
+      5
+     ]
+    }
+   ]
+  },
+  "agent-parts": {
+   "lines": [
+    7,
+    38
+   ],
+   "points": [
+    {
+     "text": "The model chooses an action using current context and available tools. The environment provides observations and receives actions.",
+     "lines": [
+      9,
+      27
+     ]
+    }
+   ]
+  },
+  "observation-action": {
+   "lines": [
+    39,
+    80
+   ],
+   "points": [
+    {
+     "text": "Observation is what can be received. Action is what can be issued within the interface and its permissions.",
+     "lines": [
+      41,
+      45
+     ]
+    }
+   ]
+  },
+  "tools": {
+   "lines": [
+    81,
+    127
+   ],
+   "points": [
+    {
+     "text": "Tool definitions expose callable interfaces. Dedicated tools can enforce rules for high-risk operations.",
+     "lines": [
+      97,
+      126
+     ]
+    }
+   ]
+  },
+  "model": {
+   "lines": [
+    128,
+    163
+   ],
+   "points": [
+    {
+     "text": "The model may choose and format a call. The runtime still enforces permission, persists state and validates results.",
+     "lines": [
+      134,
+      146
+     ]
+    }
+   ]
+  },
+  "context": {
+   "lines": [
+    164,
+    195
+   ],
+   "points": [
+    {
+     "text": "Compare context components by removing one at a time. Missing tool results can make a model repeat work.",
+     "lines": [
+      176,
+      190
+     ]
+    }
+   ]
+  },
+  "react": {
+   "lines": [
+    196,
+    317
+   ],
+   "points": [
+    {
+     "text": "A basic ReAct loop adds each action and result to history. It ends on a final answer or when the harness reaches its limit.",
+     "lines": [
+      198,
+      277
+     ]
+    }
+   ]
+  },
+  "harness": {
+   "lines": [
+    318,
+    392
+   ],
+   "points": [
+    {
+     "text": "The harness assembles context, exposes tools, constrains actions, verifies results and corrects failures.",
+     "lines": [
+      326,
+      346
+     ]
+    }
+   ]
+  },
+  "engineering-scope": {
+   "lines": [
+    393,
+    414
+   ],
+   "points": [
+    {
+     "text": "Prompt, context, harness and graph engineering address expanding parts of the running system.",
+     "lines": [
+      395,
+      407
+     ]
+    }
+   ]
+  },
+  "principles": {
+   "lines": [
+    415,
+    434
+   ],
+   "points": [
+    {
+     "text": "Start with a simple design and add structure when measured failures or requirements justify it.",
+     "lines": [
+      417,
+      430
+     ]
+    }
+   ]
+  },
+  "model-choice": {
+   "lines": [
+    435,
+    452
+   ],
+   "points": [
+    {
+     "text": "Evaluate models on the real task, including the capability, cost, latency and operating constraints that matter.",
+     "lines": [
+      437,
+      452
+     ]
+    }
+   ]
+  },
+  "orchestration": {
+   "lines": [
+    453,
+    544
+   ],
+   "points": [
+    {
+     "text": "A workflow follows predefined paths. An autonomous agent chooses its next action from feedback. One system can combine both.",
+     "lines": [
+      461,
+      513
+     ]
+    }
+   ]
+  },
+  "guardrails": {
+   "lines": [
+    545,
+    581
+   ],
+   "points": [
+    {
+     "text": "Label untrusted material at input, check actual calls at execution and enforce access at the data layer. Keep operations awaiting authorization pending.",
+     "lines": [
+      553,
+      580
+     ]
+    }
+   ]
+  },
+  "harness-functions": {
+   "lines": [
+    582,
+    603
+   ],
+   "points": [
+    {
+     "text": "Context management, tool interfaces, constraints, verification and correction are five responsibilities of the harness.",
+     "lines": [
+      584,
+      602
+     ]
+    }
+   ]
+  },
+  "design-patterns": {
+   "lines": [
+    604,
+    617
+   ],
+   "points": [
+    {
+     "text": "A boundary set checks the intended fix and a retention set checks behavior that already worked.",
+     "lines": [
+      606,
+      616
+     ]
+    }
+   ]
+  },
+  "summary": {
+   "lines": [
+    618,
+    633
+   ],
+   "points": [
+    {
+     "text": "Supply the relevant observations, constrain what can happen and check actual state changes before reporting success.",
+     "lines": [
+      620,
+      630
+     ]
+    }
+   ]
+  }
+ },
+ "rules": {
+  "C1-K01": {
+   "points": [
+    {
+     "text": "An agent chooses actions toward a goal and adjusts its plan when it sees the results.",
+     "lines": [
+      3,
+      5
+     ]
+    }
+   ]
+  },
+  "C1-K02": {
+   "points": [
+    {
+     "text": "The model chooses an action using current context and available tools. The environment provides observations and receives actions.",
+     "lines": [
+      9,
+      27
+     ]
+    }
+   ]
+  },
+  "C1-K03": {
+   "points": [
+    {
+     "text": "Observation is what can be received. Action is what can be issued within the interface and its permissions.",
+     "lines": [
+      41,
+      45
+     ]
+    }
+   ]
+  },
+  "C1-K04": {
+   "points": [
+    {
+     "text": "Tool definitions expose callable interfaces. Dedicated tools can enforce rules for high-risk operations.",
+     "lines": [
+      97,
+      99
+     ]
+    },
+    {
+     "text": "Tool definitions expose callable interfaces. Dedicated tools can enforce rules for high-risk operations.",
+     "lines": [
+      126,
+      126
+     ]
+    }
+   ]
+  },
+  "C1-K05": {
+   "points": [
+    {
+     "text": "The model may choose and format a call. The runtime still enforces permission, persists state and validates results.",
+     "lines": [
+      134,
+      146
+     ]
+    }
+   ]
+  },
+  "C1-K06": {
+   "points": [
+    {
+     "text": "Compare context components by removing one at a time. Missing tool results can make a model repeat work.",
+     "lines": [
+      176,
+      190
+     ]
+    }
+   ]
+  },
+  "C1-K07": {
+   "points": [
+    {
+     "text": "A basic ReAct loop adds each action and result to history. It ends on a final answer or when the harness reaches its limit.",
+     "lines": [
+      198,
+      206
+     ]
+    },
+    {
+     "text": "A basic ReAct loop adds each action and result to history. It ends on a final answer or when the harness reaches its limit.",
+     "lines": [
+      207,
+      277
+     ]
+    }
+   ]
+  },
+  "C1-K08": {
+   "points": [
+    {
+     "text": "The harness assembles context, exposes tools, constrains actions, verifies results and corrects failures.",
+     "lines": [
+      326,
+      346
+     ]
+    }
+   ]
+  },
+  "C1-K09": {
+   "points": [
+    {
+     "text": "Prompt, context, harness and graph engineering address expanding parts of the running system.",
+     "lines": [
+      395,
+      407
+     ]
+    }
+   ]
+  },
+  "C1-K10": {
+   "points": [
+    {
+     "text": "Start with a simple design and add structure when measured failures or requirements justify it.",
+     "lines": [
+      417,
+      430
+     ]
+    }
+   ]
+  },
+  "C1-K11": {
+   "points": [
+    {
+     "text": "Evaluate models on the real task, including the capability, cost, latency and operating constraints that matter.",
+     "lines": [
+      437,
+      452
+     ]
+    }
+   ]
+  },
+  "C1-K12": {
+   "points": [
+    {
+     "text": "A workflow follows predefined paths. An autonomous agent chooses its next action from feedback. One system can combine both.",
+     "lines": [
+      461,
+      474
+     ]
+    },
+    {
+     "text": "A workflow follows predefined paths. An autonomous agent chooses its next action from feedback. One system can combine both.",
+     "lines": [
+      499,
+      513
+     ]
+    }
+   ]
+  },
+  "C1-K13": {
+   "points": [
+    {
+     "text": "Label untrusted material at input, check actual calls at execution and enforce access at the data layer. Keep operations awaiting authorization pending.",
+     "lines": [
+      553,
+      580
+     ]
+    }
+   ]
+  },
+  "C1-K14": {
+   "points": [
+    {
+     "text": "Context management, tool interfaces, constraints, verification and correction are five responsibilities of the harness.",
+     "lines": [
+      584,
+      602
+     ]
+    }
+   ]
+  },
+  "C1-K15": {
+   "points": [
+    {
+     "text": "A boundary set checks the intended fix and a retention set checks behavior that already worked.",
+     "lines": [
+      606,
+      616
+     ]
+    }
+   ]
+  },
+  "C1-K16": {
+   "points": [
+    {
+     "text": "Supply the relevant observations, constrain what can happen and check actual state changes before reporting success.",
+     "lines": [
+      620,
+      630
+     ]
+    }
+   ]
+  },
+  "C1-K17": {
+   "points": [
+    {
+     "text": "With a fixed amount of new history each round, cumulative input is a triangular sum. Prefix caching can reuse processing for earlier inputs.",
+     "lines": [
+      204,
+      204
+     ]
+    },
+    {
+     "text": "With a fixed amount of new history each round, cumulative input is a triangular sum. Prefix caching can reuse processing for earlier inputs.",
+     "lines": [
+      612,
+      612
+     ]
+    },
+    {
+     "text": "With a fixed amount of new history each round, cumulative input is a triangular sum. Prefix caching can reuse processing for earlier inputs.",
+     "lines": [
+      637,
+      637
+     ]
+    }
+   ]
+  },
+  "C1-K18": {
+   "points": [
+    {
+     "text": "When a decision is pending, save the task and leave the action on hold. Already authorized independent work may continue under preset rules.",
+     "lines": [
+      574,
+      580
+     ]
+    }
+   ]
+  },
+  "C1-K19": {
+   "points": [
+    {
+     "text": "Carry each result back with its matching call so the next round can use the right observation.",
+     "lines": [
+      204,
+      208
+     ]
+    },
+    {
+     "text": "Carry each result back with its matching call so the next round can use the right observation.",
+     "lines": [
+      245,
+      249
+     ]
+    }
+   ]
+  }
+ },
+ "answers": {
+  "C1-Q1": {
+   "lines": [
+    9,
+    9
+   ],
+   "points": [
+    {
+     "text": "Check what information the model received, then test one change at a time on the same tasks.",
+     "lines": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  "C1-Q2": {
+   "lines": [
+    13,
+    17
+   ],
+   "points": [
+    {
+     "text": "Growing history makes total input quadratic. Caching reuses work, compression summarizes history, and trimming drops it.",
+     "lines": [
+      13,
+      17
+     ]
+    }
+   ]
+  },
+  "C1-Q3": {
+   "lines": [
+    21,
+    21
+   ],
+   "points": [
+    {
+     "text": "Shift planning to the model as it improves. Keep permission checks, budgets, state and recovery in the harness.",
+     "lines": [
+      21,
+      21
+     ]
+    }
+   ]
+  },
+  "C1-Q4": {
+   "lines": [
+    25,
+    25
+   ],
+   "points": [
+    {
+     "text": "Detect repeated calls and stalled state. Fix the cause or stop at a defined limit after saving progress.",
+     "lines": [
+      25,
+      25
+     ]
+    }
+   ]
+  },
+  "C1-Q5": {
+   "lines": [
+    29,
+    31
+   ],
+   "points": [
+    {
+     "text": "Map the product’s inputs, actions and execution path. Use an observable failure point to guide the improvement.",
+     "lines": [
+      29,
+      31
+     ]
+    }
+   ]
+  },
+  "C1-Q6": {
+   "lines": [
+    35,
+    35
+   ],
+   "points": [
+    {
+     "text": "Use fixed steps for predictable booking checks and an agent for unclear requests. Recheck state when plans change.",
+     "lines": [
+      35,
+      35
+     ]
+    }
+   ]
+  },
+  "C1-Q7": {
+   "lines": [
+    39,
+    39
+   ],
+   "points": [
+    {
+     "text": "Check the target and scope of deletion, the caller’s authorization and whether the file can be recovered.",
+     "lines": [
+      39,
+      39
+     ]
+    }
+   ]
+  },
+  "C1-Q8": {
+   "lines": [
+    43,
+    43
+   ],
+   "points": [
+    {
+     "text": "Use predefined choices when the action set is small or control matters. Expect less flexibility.",
+     "lines": [
+      43,
+      43
+     ]
+    }
+   ]
+  },
+  "C1-Q9": {
+   "lines": [
+    47,
+    47
+   ],
+   "points": [
+    {
+     "text": "Save the pending action and its context. Continue independent work while authorization is pending.",
+     "lines": [
+      47,
+      47
+     ]
+    }
+   ]
+  },
+  "C1-Q10": {
+   "lines": [
+    51,
+    57
+   ],
+   "points": [
+    {
+     "text": "Stronger models can reduce format repair. Keep deterministic validation before execution.",
+     "lines": [
+      51,
+      57
+     ]
+    }
+   ]
+  }
+ }
+}

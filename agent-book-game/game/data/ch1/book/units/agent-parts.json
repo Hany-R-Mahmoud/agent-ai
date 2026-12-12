@@ -1,0 +1,110 @@
+{
+ "id": "agent-parts",
+ "heading": "Modern Agent = LLM + Context + Tools",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>This book sums up the three functional elements of a modern Agent in one formula: <strong>Agent = LLM (Large Language Model) + Context + Tools</strong>.</p>",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>The LLM is the Agent's brain</strong>, responsible for understanding the task, planning steps, and choosing actions. Pre-training gives the model its language ability and world knowledge; post-training further shapes behaviors such as following instructions, reasoning, and calling tools. Chapter 8 introduces post-training methods such as supervised fine-tuning and reinforcement learning.</li></ul>",
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Context is the Agent's current field of view for decision-making</strong>. It holds the information this decision needs: instructions, tool definitions, observations of the environment, user memory, domain knowledge, message history, the Agent's own state, and task progress.</li></ul>",
+   "lines": [
+    12,
+    12
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Tools are the Agent's senses and limbs</strong>, obtaining information or performing operations through interfaces. The tool system includes definitions, a calling protocol, and adapters; it supports observation operations such as searching, reading, and taking screenshots, as well as writing, executing code, delegating to sub-Agents, and communicating with the user.</li></ul>",
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A single tool can serve several roles. When the model reads a file through the command line, for example, the returned contents become the basis for its next decision; when it runs a program through the command line, it may also change the state of files or processes.</p>",
+   "lines": [
+    15,
+    15
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose you have just opened a package and want to ask customer service, &quot;Can I still return this after opening it?&quot; The system can use <strong>Retrieval-Augmented Generation</strong> (RAG) to look up the store's current return policy and then ask the model to answer according to its terms.<sup class=\"fn\" data-fn=\"ch1-rag\"></sup> Following a single query makes the responsibility of each part clear. The policy text and its index live in an external knowledge base; a retrieval tool finds the relevant passages for the question, and the program that calls the model places those passages, together with their sources, into the request. When the model reads the clause on &quot;opened items,&quot; it can explain the terms; if the terms also differ by product category, it must first ask what you bought.</p>",
+   "lines": [
+    17,
+    17
+   ],
+   "notes": [
+    "ch1-rag"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this return-policy query, issuing the retrieval is the Agent's action, and the returned clauses are the observation it receives from the Environment. Whether the next step is to answer or to ask a follow-up question depends on what the clauses say. This forms the closed loop that reinforcement learning and control theory describe, as shown in Figure 1-1.</p>",
+   "lines": [
+    21,
+    21
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch1/fig1-1.svg\" width=\"900\" height=\"730\" alt=\"Figure 1-1: The closed-loop interaction between the Agent and the Environment, and the Model–Harness structure inside the Agent\" loading=\"lazy\"><figcaption>Figure 1-1: The closed-loop interaction between the Agent and the Environment, and the Model–Harness structure inside the Agent</figcaption></figure>",
+   "lines": [
+    23,
+    23
+   ],
+   "w": 900,
+   "h": 730
+  },
+  {
+   "kind": "p",
+   "html": "<p>The outer layer of the figure draws the boundary between the Agent and the Environment. Files, databases, web pages, users, other Agents, and physical or simulated worlds can all be environments it interacts with. The inner layer shows the division of labor in a production implementation: <strong>the Model is responsible for understanding, reasoning, and decision-making; the Harness sits inside the Agent boundary but outside the Model, organizing context, tool interfaces, the run loop, and state, and enforcing constraints, verification, and correction.</strong> The Harness can create, isolate, or proxy an environment; file contents, process state, and the like change within the Environment as actions are taken.<sup class=\"fn\" data-fn=\"ch1-harness\"></sup></p>",
+   "lines": [
+    25,
+    25
+   ],
+   "notes": [
+    "ch1-harness"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This book therefore uses two complementary decompositions: <strong>&quot;LLM + Context + Tools&quot; describes the functional composition, and &quot;Model + Harness&quot; describes the production implementation.</strong> Context is organized by the Harness and supplied to the Model; tool calls are decided by the Model, validated and dispatched by the Harness, and then executed by the tool or the Environment. A simple system can start with context assembly and tool dispatch and gradually add the constraints, verification, and correction that production operation requires.</p>",
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Readers familiar with reinforcement learning can read the table below through three questions: who decides the next step, on what basis, and how that decision is put into action. This is a rough analogy by function.</p>",
+   "lines": [
+    31,
+    31
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Intuition</th>\n<th>Engineering Element</th>\n<th>Related RL Concept</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Brain</strong></td>\n<td>LLM</td>\n<td><strong>Policy</strong></td>\n<td>Decides what to do next based on the current information</td>\n</tr>\n<tr>\n<td><strong>Current field of view</strong></td>\n<td>Context</td>\n<td><strong>Observations and history</strong></td>\n<td>Organizes information returned by the Environment and existing history into a basis for decision</td>\n</tr>\n<tr>\n<td><strong>Senses and limbs</strong></td>\n<td>Tools and adapters</td>\n<td><strong>Observation and action interfaces</strong></td>\n<td>Specifies how to read information from the Environment, how to issue actions, and the format of calls and returns</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    33,
+    37
+   ]
+  }
+ ]
+}

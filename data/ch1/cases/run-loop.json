@@ -1,0 +1,45 @@
+{
+  "family": "run-loop",
+  "replay": "Vary the reply at the round limit.",
+  "cases": [
+    {
+      "id": "C1-S013-1",
+      "tag": "run-loop",
+      "rules": [
+        "C1-K07"
+      ],
+      "ask": "Count the model calls and tool results. Does the scripted run finish within two rounds?",
+      "maxRounds": 2,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            "lookup_quote"
+          ]
+        },
+        "final"
+      ]
+    },
+    {
+      "id": "C1-S013-2",
+      "tag": "run-loop",
+      "rules": [
+        "C1-K07"
+      ],
+      "ask": "Count the model calls and tool results. Does the scripted run finish within two rounds?",
+      "maxRounds": 2,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            "lookup_quote"
+          ]
+        },
+        {
+          "tool_calls": [
+            "lookup_alternative"
+          ]
+        },
+        "final"
+      ]
+    }
+  ]
+}

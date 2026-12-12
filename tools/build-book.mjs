@@ -1,16 +1,13 @@
-// Renders the 42 reading units of Chapter 2 to JSON (PLAN section 4, "Chapters as data" and "Book text unchanged").
+// Renders chapter reading units to JSON (PLAN section 4, "Chapters as data" and "Book text unchanged").
 // buildBook() returns { units, footnotes, index, problems } and writes nothing; tools/build-data.mjs writes the files.
 // Figures and Temml fonts are copied by hand into game/assets/book/ and game/fonts/temml/; this script only checks them.
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { basename, dirname, join } from 'node:path';
+import { basename, join } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import temml from 'temml';
+import { chapterInputs, readJson } from './chapter-inputs.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const assetDir = join(root, 'agent-book-game', 'game', 'assets', 'book');
-const NO_MATH_LINES = [716, 726, 876, 912]; // currency text, never math (R15)
-const UNIT_COUNT = 42;
 const DEF = /^\[\^[^\]]+\]:/; // footnote definition line (R12)
 const PANDOC_ATTR = /(!\[[^\]]*\]\([^)]*\))\{[^}]*\}/; // {height=55%} after an image
 
@@ -88,7 +85,7 @@ function makeMd() {
 
 // Width and height of an asset in game/assets/book/: SVG viewBox or WebP header (VP8, VP8L, VP8X).
 function imageSize(file) {
-  const buf = readFileSync(join(assetDir, file));
+  const buf = readFileSync(file);
   if (file.endsWith('.svg')) {
     const vb = /viewBox="([\d.\s-]+)"/.exec(buf.toString('utf8', 0, 2000));
     const [, , w, h] = vb ? vb[1].trim().split(/\s+/).map(Number) : [];
@@ -147,8 +144,9 @@ function blocksOf(md, text, from, env) {
       const kids = inline.children.filter((c) => c.type !== 'softbreak');
       if (kids.length === 1 && kids[0].type === 'image') {
         const caption = kids[0].content;
-        const name = basename(kids[0].attrGet('src')).replace(/\.png$/, '.webp');
-        const size = existsSync(join(assetDir, name)) ? imageSize(name) : null;
+        const name = env.figureFolder + basename(kids[0].attrGet('src')).replace(/\.png$/, '.webp');
+        const file = join(env.gameDir, 'assets/book', name);
+        const size = existsSync(file) ? imageSize(file) : null;
         if (!size) env.problems.push(`figure file missing or unreadable: assets/book/${name}`);
         const alt = md.utils.escapeHtml(caption);
         const img = `<img src="assets/book/${name}" width="${size?.w}" height="${size?.h}" alt="${alt}" loading="lazy">`;
@@ -180,22 +178,25 @@ function blocksOf(md, text, from, env) {
 
 // ---- main ------------------------------------------------------------------
 
-export function buildBook() {
+export function buildBook({ gameDir, dataRoot, bookFile, checks, figureFolder } = chapterInputs('ch2')[0]) {
   const problems = [];
-  const env = { problems };
+  const env = { problems, gameDir, figureFolder };
   const md = makeMd();
-  const load = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
-  const sections = load('data/sections.json').units;
-  const noteSrc = load('data/book/footnotes.json');
-  const chapter = readFileSync(join(root, 'data', 'book', 'chapter2.md'), 'utf8').split('\n');
+  const sections = readJson(join(dataRoot, 'sections.json')).units;
+  const noteSrc = readJson(join(dataRoot, 'book/footnotes.json'));
+  const chapter = readFileSync(bookFile, 'utf8').split('\n');
 
   const footnotes = Object.fromEntries(Object.entries(noteSrc).map(([id, n]) => [id, md.renderInline(n.text, env)]));
-  if (Object.keys(footnotes).length !== 30) problems.push(`expected 30 footnotes, found ${Object.keys(footnotes).length}`);
+  if (checks.notes !== undefined && Object.keys(footnotes).length !== checks.notes) problems.push(`expected ${checks.notes} footnotes, found ${Object.keys(footnotes).length}`);
 
   const units = [];
   const index = [];
   for (const s of sections) {
     const [from, to] = s.lines;
+    if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || from > to || to > chapter.length) {
+      problems.push(`${s.id}: invalid source lines ${s.lines}`);
+      continue;
+    }
     const text = chapter
       .slice(from - 1, to)
       .map((l) => (DEF.test(l) ? '' : l.replace(PANDOC_ATTR, '$1')))
@@ -215,7 +216,7 @@ export function buildBook() {
       for (const id of b.notes ?? []) if (!footnotes[id]) problems.push(`${where}: footnote ref [^${id}] has no note`);
       if (/\sstyle\s*=/i.test(b.html)) problems.push(`${where}: style attribute`);
       if (/<svg/i.test(b.html)) problems.push(`${where}: inline <svg`);
-      if (b.html.includes('<math') && NO_MATH_LINES.some((n) => n >= b.lines[0] && n <= b.lines[1])) problems.push(`${where}: <math> on a currency line`);
+      if (b.html.includes('<math') && checks.currencyLines?.some((n) => n >= b.lines[0] && n <= b.lines[1])) problems.push(`${where}: <math> on a currency line`);
     }
     index.push({
       id: s.id,
@@ -223,37 +224,43 @@ export function buildBook() {
       lines: s.lines,
       blocks: blocks.length,
       figures: blocks.filter((b) => b.kind === 'figure').map((b) => /src="assets\/book\/([^"]+)"/.exec(b.html)[1]),
+      ...(checks.figureCredit && blocks.some((b) => b.kind === 'figure') && { figureCredit: checks.figureCredit }),
       notes: [...new Set(blocks.flatMap((b) => b.notes ?? []))],
     });
   }
   for (const [id, html] of Object.entries(footnotes)) {
     if (/\sstyle\s*=/i.test(html) || /<svg/i.test(html)) problems.push(`footnote ${id}: style attribute or <svg`);
   }
-  if (units.length !== UNIT_COUNT) problems.push(`expected ${UNIT_COUNT} units, found ${units.length}`);
+  if (units.length !== checks.units) problems.push(`expected ${checks.units} units, found ${units.length}`);
+  const figures = index.flatMap((u) => u.figures);
+  if (checks.figures !== undefined && (figures.length !== checks.figures || new Set(figures).size !== figures.length)) {
+    problems.push(`expected ${checks.figures} distinct figures, found ${new Set(figures).size} of ${figures.length}`);
+  }
   return { units, footnotes, index, problems };
 }
 
-// The nine thought questions (Spec 6a), rendered with the same markdown-it rules as the units: the question inline, the reference answer unchanged as blocks.
-export function buildQuestions() {
+// Thought questions (Spec 6a), rendered with the same markdown-it rules as the units: the question inline, the reference answer unchanged as blocks.
+export function buildQuestions({ dataRoot, checks } = chapterInputs('ch2')[0]) {
   const problems = [];
   const env = { problems };
   const md = makeMd();
-  const load = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
-  const heading = Object.fromEntries(load('data/sections.json').units.map((u) => [u.id, u.heading]));
-  const questions = load('data/thought-questions.json').questions.map((q) => {
+  const heading = Object.fromEntries(readJson(join(dataRoot, 'sections.json')).units.map((u) => [u.id, u.heading]));
+  const questions = readJson(join(dataRoot, 'thought-questions.json')).questions.map((q) => {
     for (const u of q.relatedUnits) if (!heading[u]) problems.push(`${q.id}: related unit ${u} is not a unit`);
     const html = md.render(q.referenceAnswer, env);
     if (/\sstyle\s*=/i.test(html) || /<svg/i.test(html)) problems.push(`${q.id}: style attribute or <svg in the answer`);
     return { id: q.id, stars: q.stars, question: md.renderInline(q.question, env), answer: html, related: q.relatedUnits.map((id) => ({ id, heading: heading[id] })) };
   });
-  if (questions.length !== 9) problems.push(`expected 9 questions, found ${questions.length}`);
+  if (questions.length !== checks.questions) problems.push(`expected ${checks.questions} questions, found ${questions.length}`);
   return { questions, problems };
 }
 
 // Command line: node tools/build-book.mjs prints the problem list and the counts; writes nothing.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { units, footnotes, index, problems } = buildBook();
-  for (const p of problems) console.log(p);
-  console.log(`${problems.length} problems; ${units.length} units, ${index.reduce((n, u) => n + u.blocks, 0)} blocks, ${Object.keys(footnotes).length} notes`);
-  process.exit(problems.length ? 1 : 0);
+  for (const inputs of chapterInputs(process.argv[2])) {
+    const { units, footnotes, index, problems } = buildBook(inputs);
+    for (const p of problems) console.log(`${inputs.bookFile}: ${p}`);
+    console.log(`${problems.length} problems; ${units.length} units, ${index.reduce((n, u) => n + u.blocks, 0)} blocks, ${Object.keys(footnotes).length} notes`);
+    if (problems.length) process.exitCode = 1;
+  }
 }

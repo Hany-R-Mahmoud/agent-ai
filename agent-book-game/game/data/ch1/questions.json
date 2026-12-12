@@ -1,0 +1,161 @@
+{
+ "v": 1,
+ "questions": [
+  {
+   "id": "C1-Q1",
+   "stars": 2,
+   "question": "If you could improve only one of the model, the context, or the tools first, how would you decide where investment pays off most? Which evaluation results would make you change your choice?",
+   "answer": "<p>Start by checking whether the model actually received the information it needed to complete the task. This step exposes omissions directly and makes them easy to fix locally. Then analyze the failure trajectories: when business facts, past decisions, or task state are missing, improve the context; when an interface for observation or execution is missing, add tools; when the model has enough information and suitable tools but still cannot reason its way through, compare stronger models. Adjust one factor at a time on the same task set, and record completion rate, error types, time, and cost.</p>\n",
+   "related": [
+    {
+     "id": "agent-parts",
+     "heading": "Modern Agent = LLM + Context + Tools"
+    },
+    {
+     "id": "model-choice",
+     "heading": "How to Choose a Model"
+    }
+   ]
+  },
+  {
+   "id": "C1-Q2",
+   "stars": 3,
+   "question": "Suppose each round adds roughly the same amount of new messages, and every round supplies the model with the complete prior history. Why does cumulative input grow approximately quadratically with the number of rounds? Which costs do caching, compression, and history trimming each change?",
+   "answer": "<p>Count only the message history first, and assume each round adds 100 tokens. The first three rounds send 100, 200, and 300 tokens. The third request carries only 300 tokens of history, yet the three requests together have already sent 600. The first number can be read off the third request; the second requires adding up the history input across all three usage records. In general, if each round adds <math><mi>m</mi></math> tokens, round <math><mi>i</mi></math> sends about <math><mrow><mi>m</mi><mi>i</mi></mrow></math> tokens, and the first <math><mi>n</mi></math> rounds send about <math><mrow><mi>m</mi><mi>n</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></math> in total. If there is also a fixed system prompt of length <math><mi>P</mi></math> that counts toward the input every round, add <math><mrow><mi>n</mi><mi>P</mi></mrow></math> to the total.</p>\n<p>Still counting only the message history from this example, suppose that from the second round on the service can fully reuse the previous round's input: round two hits 100 tokens in the cache and round three hits 200. Over the three rounds, 300 of the 600 input tokens hit the cache and the other 300 are processed for the first time. Caching reuses the prefix computation for those 300 tokens.</p>\n<p>Compression replaces history with a shorter summary, at the cost of summarization calls and cache rebuilds; trimming removes part of the history outright and must preserve the goal, the state, and the pairing between calls and their results. Prefer to process history in batches at stage boundaries or length thresholds. This cuts the summarization calls and cache rebuilds that per-round compression would cause, as well as the information loss that accumulates over repeated compression. Move large artifacts out of the context and read them on demand, or isolate exploration in a sub-agent, then compare information loss against cost.</p>\n",
+   "related": [
+    {
+     "id": "react",
+     "heading": "The ReAct Loop"
+    },
+    {
+     "id": "context",
+     "heading": "Context: The Agent's Current Field of View"
+    }
+   ]
+  },
+  {
+   "id": "C1-Q3",
+   "stars": 2,
+   "question": "Models are taking on more and more tool-calling decisions, while the Harness must support longer and more complex tasks. How will the responsibilities of the two change? Which mechanisms can be simplified, and which need to be strengthened?",
+   "answer": "<p>Once the model can plan and choose tools directly, fixed routing, format repair, and some heuristic prompting can be simplified one by one. The longer the task, the more the Harness needs to organize context, manage tool interfaces, and enforce constraints, verification, and correction. Mechanisms worth strengthening include permission checks, budgets and timeouts, repeated-call detection, persistent state, and error recovery. After every model upgrade, use controlled task evaluations to decide which rules can be removed; identity, authorization, and external execution remain the responsibility of the trusted runtime and environment.</p>\n",
+   "related": [
+    {
+     "id": "model",
+     "heading": "LLM: The Agent's Brain"
+    },
+    {
+     "id": "harness",
+     "heading": "Harness Engineering: Competitiveness Beyond the Model"
+    }
+   ]
+  },
+  {
+   "id": "C1-Q4",
+   "stars": 2,
+   "question": "In the experiment, missing tool results led to repeated calls. In a production system, what other causes could produce a similar loop? How would you detect it, recover, and set termination conditions?",
+   "answer": "<p>Common causes include a tool that keeps returning the same error, a model that keeps requesting a capability that does not exist, compression that drops completed state, messages that do not conform to the interface format, and a task that lacks required input. Detect repetition by combining the tool name, arguments, returned results, and state changes. Once a loop is found, first identify the cause of the error, then supply missing information, change course, or restore state. The runtime sets limits on rounds, time, cost, and consecutive failures; when a limit is reached, it saves progress and ends or hands off the task according to the task's rules.</p>\n",
+   "related": [
+    {
+     "id": "context",
+     "heading": "Context: The Agent's Current Field of View"
+    },
+    {
+     "id": "react",
+     "heading": "The ReAct Loop"
+    }
+   ]
+  },
+  {
+   "id": "C1-Q5",
+   "stars": 1,
+   "question": "Choose an AI product you use daily and list the main information in its context, its available operations, and its execution strategy. At which step is it most likely to fail? How would you improve it?",
+   "answer": "<p>Take a travel assistant as an example. Its context holds the destination, dates, budget, user preferences, and earlier search results; its operations include searching flights, looking up hotels, revising a draft itinerary, and asking for confirmation; its execution strategy can combine autonomous search with a fixed booking process. If it keeps recommending options over budget, check whether the budget made it into the current input, whether prices are refreshed in time, and whether the filtering rules are actually applied, then evaluate the improvement on the same set of itinerary tasks.</p>\n<p>One way to test this is to put the same fare into two delegations. Both users want a ticket for under 1,200 yuan, and in both cases the cheapest fare the airline's customer-service representative quotes is 1,250 yuan. One is a business traveler who, faced with small overruns like this in the past, has cared more about arriving on time; the other is traveling with family and always checks the total budget first. If both have asked the assistant to book for them, the assistant can accept the 50-yuan difference for the first traveler, in line with that traveler's established trade-off, and report the actual fare after booking. For the second traveler, the assistant should send the quote first and let the traveler decide. If the business traveler's request adds &quot;the reimbursement cap this time is 1,200 yuan,&quot; the assistant must also stop before ticketing. If the business traveler later says the extra 50 yuan was not acceptable this time, the assistant should remember the correction and ask first the next time a similar fare comes up. While waiting for a reply, the assistant can also ask the representative whether the fare can be held, or look for other flights.</p>\n",
+   "related": [
+    {
+     "id": "observation-action",
+     "heading": "Observation and Action Spaces: The Interface Between Model and World"
+    },
+    {
+     "id": "tools",
+     "heading": "Tools: The Agent's Senses and Limbs"
+    },
+    {
+     "id": "orchestration",
+     "heading": "Orchestration Patterns: Workflow vs. Autonomous"
+    }
+   ]
+  },
+  {
+   "id": "C1-Q6",
+   "stars": 2,
+   "question": "Design a process for a flight booking customer service system: which steps suit a workflow, and which suit an autonomous Agent? When the user changes the itinerary at short notice, how do the two parts work together?",
+   "answer": "<p>Organize identity verification, order-status checks, price confirmation, payment, and booking as a process with explicit preconditions; hand requirement clarification, searching for alternative flights, and comparing options to an autonomous Agent. The order of payment and ticketing, as well as seat-hold and timeout rules, follow the specific business interfaces. When the user changes the date, create a new itinerary version, cancel stale quotes and pending operations, and recheck price and authorization. Operations such as refunds and large payments request confirmation according to risk rules, and their results are checked against receipts.</p>\n",
+   "related": [
+    {
+     "id": "orchestration",
+     "heading": "Orchestration Patterns: Workflow vs. Autonomous"
+    }
+   ]
+  },
+  {
+   "id": "C1-Q7",
+   "stars": 3,
+   "question": "The same <code>delete_file</code> tool carries different risks when deleting a temporary file and when deleting a critical system file. How would you combine arguments, resource scope, and recoverability into a dynamic risk assessment?",
+   "answer": "<p>Risk assessment should consider the tool type, arguments, target resource, caller identity, and consequences of the operation together. First have the server resolve and normalize the target path and check whether the real resource falls within the authorized scope; then weigh the file's importance, the scale of the deletion, and the availability of backup and recovery. Symbolic links and changes to the resource after the check must also be handled at execution time. Low-risk temporary files can be cleaned up directly under the rules; critical resources call for preview, confirmation, or a ban on deletion, with a record of the result. The model supplies the task intent; the runtime enforces access control.</p>\n",
+   "related": [
+    {
+     "id": "tools",
+     "heading": "Tools: The Agent's Senses and Limbs"
+    },
+    {
+     "id": "guardrails",
+     "heading": "Guardrails and Safety"
+    }
+   ]
+  },
+  {
+   "id": "C1-Q8",
+   "stars": 2,
+   "question": "An open-ended action space allows content and combinations of operations that are hard to enumerate in advance. In what tasks is it better to restrict actions to a small set of predefined options? What benefits and costs does that restriction bring?",
+   "answer": "<p>Refunds, payments, and account-status changes suit predefined operations with structured arguments, which make amount ranges, state transitions, and authorization conditions easy to check. Restricting the options reduces invalid combinations and makes testing and tracing easier, but it also reduces flexibility in handling new needs. Provide explicit operations for in-scope tasks and, for out-of-scope requests, an entry point for clarification, human handling, or controlled extension; check coverage against real cases.</p>\n",
+   "related": [
+    {
+     "id": "observation-action",
+     "heading": "Observation and Action Spaces: The Interface Between Model and World"
+    },
+    {
+     "id": "tools",
+     "heading": "Tools: The Agent's Senses and Limbs"
+    }
+   ]
+  },
+  {
+   "id": "C1-Q9",
+   "stars": 2,
+   "question": "When an Agent needs human confirmation, the user may be offline, slow to respond, or give vague instructions. What state should the system save, what work can it continue, and which operations must wait?",
+   "answer": "<p>Save the original goal, completed items, operations awaiting confirmation, current arguments, authorization state, and the versions of related artifacts. Work that is already authorized and independent, such as organizing materials, can continue; payments, deletions, or external submissions that require confirmation stay on hold. Notify the user through the channel they chose, with reminder and timeout rules. If the reply is vague, keep clarifying; before resuming, recheck price, inventory, identity, and environment state to confirm that the original operation is still valid.</p>\n",
+   "related": [
+    {
+     "id": "guardrails",
+     "heading": "Guardrails and Safety"
+    }
+   ]
+  },
+  {
+   "id": "C1-Q10",
+   "stars": 3,
+   "question": "Give an example of an engineering method that will be simplified as models improve. Explain what problem it originally solved, and how the underlying system design principle continues to apply.",
+   "answer": "<p>For example, once models generate structured calls more reliably, the dedicated logic for repairing JSON and filling in missing arguments can shrink; interface Schema validation, authorization checks, and error handling continue to keep calls reliable.</p>\n<p>External knowledge bases can also shift their division of labor as learning ability changes: some stable knowledge moves into model parameters, while external systems handle real-time updates, exact retrieval, access control, and source traceability.</p>\n<p>Capability interfaces can expand from a large number of specialized tools to &quot;a Skill's textual procedure plus a general-purpose executor.&quot; As models get better at understanding interfaces and following procedures, more and more operations can be carried by general executors, and the number of specialized tools can drop. The model generates commands according to the procedure and the runtime checks arguments and permissions; standardized calls carry structured arguments and support validation and cross-system interoperability.</p>\n<p>Prompts and tool definitions can also be loaded on demand. Early implementations often placed them in fixed positions to help models recognize and follow them; as instruction following improves and training covers dynamic loading, Skills and dynamically discovered tools can be appended later in the context, reducing what must be supplied up front.</p>\n",
+   "related": [
+    {
+     "id": "model",
+     "heading": "LLM: The Agent's Brain"
+    },
+    {
+     "id": "engineering-scope",
+     "heading": "From Prompt Engineering to Graph Engineering: An Expanding Engineering Scope"
+    }
+   ]
+  }
+ ]
+}

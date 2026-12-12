@@ -1,0 +1,62 @@
+{
+ "id": "summary",
+ "heading": "Chapter Summary",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>An Agent's capability comes from the cooperation of the LLM, context, and tools.</strong> Recall the flight example: the 1,250-yuan quote is an observation provided by the customer service representative, the purpose of the business trip and the user's past feedback make up the current context, and on that basis the model chooses to accept the quote or keep asking. The assistant continues negotiating by phone; to tell the user &quot;Your ticket is booked,&quot; it still needs confirmation that the booking succeeded.</p>",
+   "lines": [
+    620,
+    620
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Extending context and tools is one of the most important engineering levers for improving an Agent's capability.</strong> With the model held fixed, supplying key material and providing the necessary operations can often make a previously impossible task feasible. The Manus and OpenClaw cases illustrate this kind of extension; tools, arguments, permissions, and the runtime environment together define the boundaries of action.</p>",
+   "lines": [
+    622,
+    622
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>How context is organized affects every round of decision-making.</strong> The basic implementation supplies the model with a relatively stable prefix plus the accumulated message history. In the ablation experiment, tool definitions tell the model which capabilities are available, tool results provide the facts needed for computation, and message history preserves the steps already completed. When existing records are enough to recover the basis for a decision, the model can still complete the task after past reasoning information is removed. ReAct links reasoning, action, and new observations so that the task can advance step by step.</p>",
+   "lines": [
+    624,
+    624
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The Harness is the key to building engineering competitiveness in Agent products.</strong> When every candidate model meets the basic capability requirements, context management, tool interfaces, constraints, verification, and correction determine whether the product can deliver reliably and sustainably.</p>",
+   "lines": [
+    626,
+    626
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Orchestration should start simple and add complexity as needed.</strong> Try a single call first; use a workflow when several fixed steps are needed, and bring in an autonomous Agent only when the path must adjust to feedback. The three can also be combined.</p>",
+   "lines": [
+    628,
+    628
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>What if the assistant starts handling orders it was never authorized to process? Begin by investigating along three lines: data sources, tool permissions, and state changes. From which records did the model see the order, why did the execution layer accept the operation, and did access control in the Environment block it? When an operation is high-risk or exceeds its authorization, the assistant can stop and ask a person to handle it. Suppose the investigation finds that one authorization rule was written too broadly; a proposer can change just that rule. A reviewer then builds a boundary set from the unauthorized orders and a retention set from normal orders, and checks that after the change, what should be blocked is blocked and what should go through still goes through. Rules can be loaded on demand, and changes are appended to the history so the old version can be restored if necessary. These practices will come up again and again in later chapters.</p>",
+   "lines": [
+    630,
+    630
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Return once more to the booking call. When the representative quotes 1,250 yuan, the assistant has to see the quote, the user's budget, and the conditions agreed earlier, all at once. If the call has already lasted half an hour, which messages should the next round keep, and which information can be stored elsewhere and fetched when needed? Chapter 2 answers this question starting from the actual input of a single model call. How the Agent of reinforcement learning relates to the LLM Agent discussed here is developed further in Chapter 8.</p>",
+   "lines": [
+    632,
+    632
+   ]
+  }
+ ]
+}

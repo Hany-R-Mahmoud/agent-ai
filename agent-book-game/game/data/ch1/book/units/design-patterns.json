@@ -1,0 +1,54 @@
+{
+ "id": "design-patterns",
+ "heading": "Design Patterns That Run Through the Book",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Imagine an Agent tasked with updating a customer service policy. A reviewer needs to be able to find the original text of the clauses that changed; when the model runs, it only needs to see the policy's table of contents first; after the update, the old version must still be retrievable, and the questions it used to answer correctly must be re-verified. This single task already involves the design patterns below.</p>",
+   "lines": [
+    606,
+    606
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Proposer–Reviewer</strong> assigns producing and judging to two independent roles. In the policy-update example, one Agent drafts the change and another checks it against the original clauses. How the review is done depends on what is submitted: slides can be reviewed by their rendered result, code by its test output, and tool calls by their arguments. The reviewer needs to understand the task background and should judge from an independent context, which reduces the influence of the producer's existing conclusions on the review. A model reviewing its own work tends to carry over its earlier assumptions; independent review increases the chance of finding blind spots, while permission boundaries and deterministic checks continue to constrain execution. Chapter 3 uses it to update knowledge, Chapter 4 uses it to review tool calls and introduces the read-only Sidecar variant, and the PPT, video, and log cases of Chapter 5, the UI evaluation of Chapter 7, the rule revisions of Chapter 9, and the peer collaboration of Chapter 10 all use this pattern too.</p>",
+   "lines": [
+    608,
+    608
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Progressive Disclosure</strong> first offers a searchable catalog or summary and then loads details on demand. This both controls context overhead and helps the model narrow its choices first. Agent Skills in Chapter 2 keep metadata resident in context and load the body on demand; the layered retrieval of Chapter 3, the proactive tool discovery and paginated truncation of Chapter 4, and Agent discovery in Chapter 10 all take a similar approach.</p>",
+   "lines": [
+    610,
+    610
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Append-only</strong> expresses change through appended records, preserving history for caching, replay, and auditing. In Chapter 2, a stable prefix helps reuse the KV Cache; the earlier a change occurs, the more of the subsequent cache it usually invalidates. Chapter 3's event-based memory records state changes as new events, Chapter 4's practice of adding tool schemas to later context on demand also relies on keeping the existing prefix, and Chapter 6's ingestion log appends events from all kinds of sources to a single record for dispatch, replay, and troubleshooting. When state needs to be compressed or updated, a new version can be generated while the records needed for tracing are preserved.</p>",
+   "lines": [
+    612,
+    612
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Boundary Set + Retention Set</strong> validates a change from two directions: one set holds the problems this change is meant to fix, and the other holds tasks the old version already got right. For example, after fixing a class of tool argument errors, you must rerun those error samples and also check the tasks that could already be completed. Testing only the target samples risks mistaking overfitting to them for progress; testing only existing abilities risks accepting a change that has no effect at all. The regression evaluation of Chapter 7, the separation of training and evaluation in Chapter 8, and the update validation of Chapter 9 all use this kind of comparison, checking for both gains and regressions.</p>",
+   "lines": [
+    614,
+    614
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Minimal Diff + Reversible</strong> requires every change to have a clear scope and provenance and to be restorable to the previous version. Small steps make it easy to attribute an effect to a specific change and to withdraw it after a failure. The knowledge updates of Chapter 3, the code patches of Chapter 5, and the prompt and program updates of Chapter 9 all follow this idea. Context, external artifacts, and model parameters each have their own means of recovery: saving input snapshots, artifact versions, or model checkpoints makes it possible to restore the corresponding state, while external side effects that have already occurred need compensation mechanisms.</p>",
+   "lines": [
+    616,
+    616
+   ]
+  }
+ ]
+}

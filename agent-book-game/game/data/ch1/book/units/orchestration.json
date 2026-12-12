@@ -1,0 +1,334 @@
+{
+ "id": "orchestration",
+ "heading": "Orchestration Patterns: Workflow vs. Autonomous",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Once a user request arrives, who decides the next step? A single model call suits tasks where the available material is sufficient and the deliverable is clear; when fixed steps recur, a program can organize them into a workflow; when the path must change in response to environmental feedback, the choice can be handed to the model. This division of labor determines how context passes between calls and when tools run.</p>",
+   "lines": [
+    455,
+    455
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take &quot;extracting personal memories from a million chat messages.&quot; One design first segments the conversations, then has several Agents extract facts, check the original wording, identify the people mentioned in the conversations, and curate the memories, with yet another Agent reviewing the merged results. The system also uses a graph to record relationships between facts, keeps a register of which chat records have been processed, and stores each version of the results as a read-only snapshot. Each of these mechanisms solves a real problem, but introducing them all at the outset adds to the burden of passing information, synchronizing state, and locating errors. If every new situation prompts yet another branch, semantic judgments the model could have made from context gradually harden into fixed rules that are hard to maintain.</p>",
+   "lines": [
+    457,
+    457
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A better starting point is to give a sufficiently capable Agent a clear goal, the necessary context, and composable tools, and let it verify material, compare accounts, and resolve conflicts, while the program enforces rules that must always hold, such as permissions, protection of the source material, and atomic publication. If evaluation shows the system keeps failing on the same kind of task, then add a dedicated verifier, an independent Agent, or a deterministic process. <strong>The complexity of the structure should be driven by business constraints and actual failures.</strong> Manus sums up this trade-off as &quot;Less structure, more intelligence.&quot;</p>",
+   "lines": [
+    459,
+    459
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Workflow Pattern: Predefined Orchestration</h4>",
+   "lines": [
+    461,
+    461
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A <strong>Workflow</strong> organizes models and tools through predefined code paths. The developer specifies the nodes, the connections, and the branching conditions, and an LLM can be used inside a node to understand or generate content. Given different inputs, the system enters the corresponding branch according to conditions set in the program.</p>",
+   "lines": [
+    463,
+    463
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For a flight booking, a simplified business process can be designed as four nodes:</p>",
+   "lines": [
+    465,
+    465
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Verify user identity</strong>: Confirm the account and its operation permissions through an identity service.</li></ol>",
+   "lines": [
+    467,
+    467
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Search for and confirm a flight</strong>: Query available flights and have the user confirm the itinerary, fare, and change and refund rules.</li></ol>",
+   "lines": [
+    468,
+    468
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Complete payment</strong>: With the user's authorization, process the order charge through the payment interface.</li></ol>",
+   "lines": [
+    469,
+    469
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Confirm the booking</strong>: Complete ticketing or confirmation according to the supplier's process, and send the booking result to the user.</li></ol>",
+   "lines": [
+    470,
+    470
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Inside the search node, the model can turn a natural-language request into dates, a destination, and filter criteria, while the program checks the identity, quote, and authorization status required to enter the payment node. Real booking interfaces may require holding a seat before payment or ticketing; the workflow should order its steps according to the supplier's protocol and provide compensation paths for failures.</p>",
+   "lines": [
+    472,
+    472
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The strength of a workflow is <strong>explicit process control</strong>: key steps, branches, and checkpoints can all be inspected, and the developer can enforce rules such as &quot;pay only after the amount is confirmed&quot; in code. It also makes it easy to limit each node's permissions and data access.</p>",
+   "lines": [
+    474,
+    474
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For a fixed process to handle exceptions well, the developer has to design the corresponding branches in advance. If the user changes the itinerary during payment, or a flight is canceled and the options need to be compared again, the system can only follow branches already designed or hand control to a human. The more exceptions a task has, the more it costs to maintain those branches.</p>",
+   "lines": [
+    476,
+    476
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Another intuitive workflow is <strong>text-to-image generation</strong>. The user might say only, &quot;Draw me a scene of programmers at work after AGI has been achieved.&quot; The workflow can arrange two nodes:</p>",
+   "lines": [
+    478,
+    478
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Prompt rewriting</strong>: An LLM expands the broad request into subject, setting, composition, lighting, and style. For example, it might conceive the scene as &quot;a programmer relaxing on the beach, directing AI employees through a brain-computer interface,&quot; then turn that into a prompt suited to the target model.</li></ol>",
+   "lines": [
+    480,
+    480
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Image generation</strong>: Hand the prepared prompt to the image model and obtain the image.</li></ol>",
+   "lines": [
+    481,
+    481
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In some Stable Diffusion workflows, developers habitually use comma-separated English tags, quality words, and negative prompts. The rewriting node can standardize this format and can also add compositional detail. Stable Diffusion can also accept natural-language descriptions<sup class=\"fn\" data-fn=\"ch1-image-prompt\"></sup>. The LLM node here turns the user's request into input suited to the image model and adds creative detail, so it can be regarded as an <strong>adapter layer</strong> in the Harness.</p>",
+   "lines": [
+    483,
+    483
+   ],
+   "notes": [
+    "ch1-image-prompt"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When the image generation service can understand natural-language requests directly, <strong>I prefer to submit the original description as is, dropping rewriting calls that exist only to adapt the input format.</strong> Each rewrite is one more chance for a constraint to be lost or altered. Only when a broad request calls for exploring composition, or a series of images needs a consistent style, should a rewriting node take on these explicit creative tasks.</p>",
+   "lines": [
+    485,
+    485
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 1-4 ★: Text-to-Image Workflow vs. Direct Generation</strong></p>",
+   "lines": [
+    489,
+    489
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Send the same request along two routes. On the <strong>workflow route</strong>, Kimi K3 first rewrites the prompt, which is then passed to Tongyi Wanxiang to generate the image; on the <strong>direct generation route</strong>, the original request is submitted to an image generation service. This record uses two direct generation services: a Gemini image model and GPT-Image 2.</p>",
+   "lines": [
+    491,
+    491
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The comparison covers two kinds of requests. The concrete requests are a programmer working overtime on the weekend, potted plants on a windowsill in morning light, and a poster for noise-canceling headphones carrying the copy &quot;Peace and quiet, even alone late at night&quot;; the broad requests are a scene of programmers at work after AGI has been achieved and a morning in a future city.</p>",
+   "lines": [
+    493,
+    493
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take the headphone poster. The rewriting node added matte black headphones, a midnight-blue background, moonlit rim lighting, and empty space, while also putting <code>text</code> into the negative prompt and suggesting that the Chinese copy be added in post-production. The workflow thus split what had been a single poster deliverable into image generation plus later layout.</p>",
+   "lines": [
+    495,
+    495
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>As models grow more capable, some of this adaptation work can be handed to the model or the service interface. Instruction tuning and reasoning models have reduced reliance on some few-shot examples and &quot;think step by step&quot; prompts; structured output and native tool calling have reduced the work needed for format repair and tolerant JSON parsing; and image models' language understanding has simplified prompt rewriting. <strong>After a model upgrade, proactively clean out adapter code that no longer serves a purpose.</strong> Format translation and patching steps that were once necessary can turn into extra calls, extra latency, and extra points of failure.</p>",
+   "lines": [
+    497,
+    497
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Autonomous Agent: Dynamic Decision-Making</h4>",
+   "lines": [
+    499,
+    499
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An <strong>Autonomous Agent</strong> chooses its next step based on task progress and environmental feedback, which suits problems whose execution paths are hard to list fully in advance. When a user says, &quot;Book me a flight to Shanghai next Wednesday,&quot; the Agent can search for flights first, verify identity when it hits a login requirement, and then resume searching; when it finds that the cheapest option involves a layover, it asks the user whether that is acceptable, and on hearing &quot;nonstop only&quot; adjusts its criteria. It decides the concrete steps within the scope of its authorization, while key operations such as payment remain bound by business rules.</p>",
+   "lines": [
+    501,
+    501
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When a query fails, the model can retry with modified arguments, try a different way of querying, or ask the user for more information. The Harness records each attempt and limits the time or resources the task may use.</p>",
+   "lines": [
+    503,
+    503
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Both loops in Figure 1-6 pass through a budget check. On the left, a tool has returned a result; on the right, the model is ready to finish, but acceptance checking finds something missing. When the model calls a final output tool such as <code>final_answer</code>, or returns a reply without tool calls, the Harness checks whether all the required results are present. Only if verification passes is the result delivered; if a required artifact is missing, the Harness tells the model what is still missing and lets it continue. On an unrecoverable error, when the error count exceeds its limit, or when the maximum number of rounds is reached, the Harness saves progress and reports the unfinished parts or escalates to a human.</p>",
+   "lines": [
+    505,
+    505
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch1/fig1-6.svg\" width=\"900\" height=\"882\" alt=\"Figure 1-6: The execution loop of an autonomous Agent\" loading=\"lazy\"><figcaption>Figure 1-6: The execution loop of an autonomous Agent</figcaption></figure>",
+   "lines": [
+    507,
+    507
+   ],
+   "w": 900,
+   "h": 882
+  },
+  {
+   "kind": "p",
+   "html": "<p>Autonomous loops suit scenarios where the number of steps varies with the task, such as Coding Agents fixing real code issues, Computer Use Agents operating interfaces, and research tasks that search and analyze repeatedly. SWE-bench, for instance, measures code-repair ability using issues from real software repositories. In such tasks, the next step often depends on the test output, interface state, or search results just obtained.</p>",
+   "lines": [
+    509,
+    509
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Choosing and Mixing the Two Patterns</h4>",
+   "lines": [
+    511,
+    511
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Workflows and autonomous Agents can be combined: the program specifies the key processes, verification conditions, and permissions, and an autonomous Agent runs inside the nodes that need flexible judgment. Follow the solid line along the top of Figure 1-7. A Telegram message first goes through a type check, voice messages are transcribed to text first, and finally a Telegram node sends the reply back. Now look at the dashed lines below the AI Agent: tools such as Gmail and Google Calendar are attached to this node, and which one to call is decided by the model based on the content of the message<sup class=\"fn\" data-fn=\"ch1-n8n\"></sup>.</p>",
+   "lines": [
+    513,
+    513
+   ],
+   "notes": [
+    "ch1-n8n"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch1/n8n-workflow-grayscale.svg\" width=\"2044\" height=\"782\" alt=\"Figure 1-7: The n8n workflow editor interface\" loading=\"lazy\"><figcaption>Figure 1-7: The n8n workflow editor interface</figcaption></figure>",
+   "lines": [
+    515,
+    515
+   ],
+   "w": 2044,
+   "h": 782
+  },
+  {
+   "kind": "p",
+   "html": "<p>Another approach is to <strong>have an autonomous Agent generate a workflow first, then execute the workflow once it has been checked</strong>. The Agent designs the topology for the task and generates orchestration code; the runtime system validates the code, permissions, and inputs, and then executes along the generated path. For data or steps that are processed repeatedly, this reduces the overhead of calling the model at every dispatch, while keeping the flexibility of designing the process dynamically at the start of the task. Chapter 10 discusses this form further.</p>",
+   "lines": [
+    517,
+    517
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tool Reference: Agent Frameworks and Platforms</strong></p>",
+   "lines": [
+    521,
+    521
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Frameworks differ in how much of the run loop, state management, and tool integration they encapsulate.<sup class=\"fn\" data-fn=\"ch1-frameworks\"></sup></p>",
+   "lines": [
+    523,
+    523
+   ],
+   "quote": true,
+   "notes": [
+    "ch1-frameworks"
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Framework/Platform</th>\n<th>Core Positioning</th>\n<th>Orchestration</th>\n<th>Development Approach</th>\n<th>Typical Uses</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Codex Harness</strong></td>\n<td>Embeddable Agent runtime</td>\n<td>Autonomous loop</td>\n<td>Code and interface integration</td>\n<td>Coding Agents, Agents embedded in products</td>\n</tr>\n<tr>\n<td><strong>Claude Agent SDK</strong></td>\n<td>Reuses Claude Code's tools and run loop</td>\n<td>Autonomous loop</td>\n<td>Python, TypeScript</td>\n<td>Coding tasks, complex tool-using tasks</td>\n</tr>\n<tr>\n<td><strong>LangChain / LangGraph</strong></td>\n<td>Model and tool integration, state-graph orchestration</td>\n<td>Workflow and autonomous loop</td>\n<td>Code</td>\n<td>Multi-step tasks, persistent state and recovery</td>\n</tr>\n<tr>\n<td><strong>n8n</strong></td>\n<td>Visual automation platform</td>\n<td>Workflows and Agent nodes</td>\n<td>Visual, code nodes</td>\n<td>Business automation, connecting services</td>\n</tr>\n<tr>\n<td><strong>Dify</strong></td>\n<td>LLM application development platform</td>\n<td>Workflows, chat, and Agent nodes</td>\n<td>Visual and API</td>\n<td>RAG, knowledge bases, and business applications</td>\n</tr>\n<tr>\n<td><strong>CrewAI</strong></td>\n<td>Multi-Agent teams and process orchestration</td>\n<td>Crews and Flows</td>\n<td>Code</td>\n<td>Role assignment, collaboration, and business processes</td>\n</tr>\n<tr>\n<td><strong>OpenClaw</strong></td>\n<td>Self-hostable personal assistant</td>\n<td>Autonomous loop and event-driven</td>\n<td>Configuration and extensions</td>\n<td>Multiplatform messaging, personal tasks, and tool integration</td>\n</tr>\n<tr>\n<td><strong>DeepSeek Harness</strong></td>\n<td>Plugin-based Agent runtime</td>\n<td>Composable loops and plugins</td>\n<td>Code and configuration</td>\n<td>Customizing runtime mechanisms, Agent development and research</td>\n</tr>\n<tr>\n<td><strong>Pi</strong></td>\n<td>Minimal Agent and Coding Agent toolkit</td>\n<td>Autonomous loop and extensions</td>\n<td>Code</td>\n<td>Custom tools, run loops, and coding assistants</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    525,
+    535
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take Codex as an example. Developers can hand it tasks directly in the desktop app, the command line, or an editor. To embed this capability in your own product, you need to think about how to start the runtime, receive events, and handle approvals. There are three common ways to integrate: <code>codex exec</code> suits non-interactive tasks in scripts and CI; the Codex SDK makes it easy to start, resume, and handle task events from application code; and the app-server uses bidirectional JSON-RPC communication to support sessions, event streams, and approval interactions, which suits building a custom client<sup class=\"fn\" data-fn=\"ch1-codex-harness\"></sup>. The Claude Agent SDK, for its part, opens Claude Code's tools, loop, and context management to applications, and developers can configure permissions, sessions, and hooks through the SDK.</p>",
+   "lines": [
+    537,
+    537
+   ],
+   "quote": true,
+   "notes": [
+    "ch1-codex-harness"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once we have settled how a task advances, we still need to check whether each step may be executed and whether it meets requirements after execution. The guardrails introduced next put constraints, verification, and correction into effect at exactly these points.</p>",
+   "lines": [
+    543,
+    543
+   ]
+  }
+ ]
+}

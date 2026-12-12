@@ -1,0 +1,127 @@
+{
+ "id": "observation-action",
+ "heading": "Observation and Action Spaces: The Interface Between Model and World",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>The observation space describes which observations the Agent may receive; the action space describes which actions it may issue.</strong> The context of a single call carries the concrete information, while the available tools provide the interfaces for interacting with the Environment. Besides tools, user input and event notifications can also bring in observations; the arguments, permissions, and runtime environment of tool calls together limit the range of actions.</p>",
+   "lines": [
+    41,
+    41
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Imagine two separate failures. In the first, the model can explain every charge on a bill but cannot get hold of this month's bill. After the user authorizes access, someone still has to retrieve the bill and hand it to the model before it can tell which charge is in dispute. In the second, the user asks the assistant to change their plan, and the assistant has already found a suitable one, but the account interface only allows queries. Reading the bill again will not let it make the change; it needs the corresponding operation permission. The Harness's job is to put what has been read into context, receive the action the model chooses, check its arguments and permissions, and then dispatch it for execution.</p>",
+   "lines": [
+    43,
+    43
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Therefore, <strong>with the underlying model held fixed, adjusting the observation and action spaces is an important engineering lever for improving task performance.</strong> If the model misses a key fact, the relevant data can be brought into context; if it keeps choosing the wrong one of several similar tools, duplicate interfaces can be merged, or only the tools the current task needs can be loaded.</p>",
+   "lines": [
+    45,
+    45
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Watching video raises the opposite problem: the picture is always there, but changes worth re-evaluating are few. Suppose an assistant is waiting for a file upload. Calling the main model every time the progress bar moves adds a great deal of computation; looking only once every ten seconds risks missing a failure message that flashes by. <strong>In my view, sparsifying the observation space is a fundamental problem in Agent design.</strong> The system can watch the Environment continuously and hand the main model only those changes that might alter its next action, together with the necessary context.</p>",
+   "lines": [
+    47,
+    47
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Manus: combining research, programming, and computer control in one task.</strong> Deep Research excels at searching and reading, Coding Agents can write and run code, and Computer Use Agents can operate interfaces. Manus integrated a browser, a file system, code execution, and a command line into a cloud sandbox, so that a single Agent can first look up material, then process files and run code, and finally complete operations through the browser. The browser and file reading increased the information available; code and command execution increased the operations that can be combined. <strong>In my view, this combination was an important breakthrough for general-purpose Agents: one Agent can cross previously separate product boundaries and chain gathering material, processing data, and executing operations into a complete task.</strong></p>",
+   "lines": [
+    49,
+    49
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>OpenClaw: extending the interface into the user's digital life.</strong> OpenClaw receives tasks and returns results through messaging channels such as WhatsApp, Telegram, Slack, Discord, and iMessage, and uses a Gateway running on the user's own device to connect the messaging channels, models, and tools. Once the relevant tools are configured and authorized, the Agent can work with local files and also connect to cloud services such as Google Drive and Notion. Material scattered across the user's accounts and devices can thus enter the processing of a single task. Early Manus worked mainly in a cloud sandbox, and users had to upload files; the Google Drive connector and My Computer desktop feature it added later extended its reach to cloud files and local resources. This evolution shows that growth in product capability often comes from extending the observation and action interfaces<sup class=\"fn\" data-fn=\"ch1-agent-products\"></sup>.</p>",
+   "lines": [
+    51,
+    51
+   ],
+   "notes": [
+    "ch1-agent-products"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Products differ in their tasks, but all of them can be understood in terms of three aspects: the basis for decisions, the available operations, and the execution strategy:</p>",
+   "lines": [
+    55,
+    55
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Agent Product</th>\n<th>Main Information in Context</th>\n<th>Available Tools and Operations</th>\n<th>Execution Strategy</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Coding Agents such as Cursor</strong></td>\n<td>Requirements, code snippets, directory listings, terminal output</td>\n<td>Code search, file read/write, command execution</td>\n<td>Understand requirements → search relevant code → edit code → test and verify → debug and fix</td>\n</tr>\n<tr>\n<td><strong>Search Agents such as Deep Research</strong></td>\n<td>Search results, web page content, paper abstracts and citations</td>\n<td>Search queries, web reading, report generation</td>\n<td>Adjust search direction based on existing information, gradually synthesizing a complete report</td>\n</tr>\n<tr>\n<td><strong>Computer Control Agents such as Browser Use</strong></td>\n<td>Screenshots, DOM or accessibility tree, operation results</td>\n<td>Click, type, scroll, screenshot, execute code</td>\n<td>Read the interface → identify target elements → perform operations → verify results</td>\n</tr>\n<tr>\n<td><strong>Phone Assistant Agents such as Doubao</strong></td>\n<td>Phone screenshots, app interface state, system feedback</td>\n<td>Tap, swipe, type, open apps</td>\n<td>Understand needs → locate target app → perform operations → confirm completion</td>\n</tr>\n<tr>\n<td><strong>Personal Task Agents such as Pine AI and Meta Muse</strong></td>\n<td>Account records, bills, and service-provider information read with authorization</td>\n<td>Make calls, send emails, fill out forms, confirm with user</td>\n<td>Gather information → formulate negotiation strategy → contact service provider → negotiate → report results</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    57,
+    63
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>How does a request become an executable task?</strong> While building a personal task assistant at Pine, I found that users often state only a goal, such as &quot;Book me a flight for my business trip, ideally under 1,200 yuan.&quot; The assistant first has to pin down the dates, the destination, and what matters most for this trip, then gather the missing information and agree with the user on how it plans to proceed and which conditions are negotiable, and only then contact the service provider. New information obtained along the way may send the task back to an earlier step.</p>",
+   "lines": [
+    65,
+    65
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose the lowest fare the customer service representative can find is 1,250 yuan. The model weighs common sense, this particular trip, and what it remembers of the user's habits. For a user on a business trip who is usually willing to pay a little more for a convenient itinerary, Pine might book it on the spot; for a family vacation where the user has previously made clear that total cost matters, it might first tell the user about the difference and keep asking the representative to look for other flights. If the user later adds, &quot;Next time a fare is over budget, ask me first,&quot; that feedback gives the next decision a basis more specific than general experience.</p>",
+   "lines": [
+    67,
+    67
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take another scenario: a bank's customer service representative offers to mail documents to the user's home, but the assistant remembers that the user is traveling abroad. What needs to change this time is the delivery method: the assistant on the call can explain right there that the user cannot receive mail, and push for delivery by email. Or consider a bill reduction: if the representative agrees verbally on the phone, the assistant can accurately report the merchant's promise, but confirming that the charge was actually reduced requires the next bill as a new observation. An assistant's action space can extend to real phone calls, yet its conclusions remain bounded by its observation space.</p>",
+   "lines": [
+    69,
+    69
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Viewed by what is being delegated, the applications in this book fall into three kinds: personal errands, office collaboration, and scientific exploration. The same assistant can take on tasks of different kinds; what differs is who authorizes it, what it can change, and who signs off on the result in the end. In the office, can a ticket be closed once a colleague hands back the results of a check? Suppose a project lead, in a Multica ticket, mentions the assistant by name and asks it to check a discrepancy in a budget spreadsheet. The comment triggers the check, but the ticket still belongs to its original owner and its status stays unchanged. The assistant hands back the two amounts and their sources, which answers the colleague's question; whether the budget as a whole is ready to submit is still for the owner to judge in light of the other open items.<sup class=\"fn\" data-fn=\"ch1-multica\"></sup></p>",
+   "lines": [
+    71,
+    71
+   ],
+   "notes": [
+    "ch1-multica"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same question applies to scientific work: on what grounds do we say progress has been made? When Google DeepMind's AlphaEvolve searched for matrix multiplication algorithms, the model proposed candidate programs, and an evaluator ran them, checking whether the products were computed correctly and how many multiplications were used. Later rounds of search could keep improving the programs that performed well. The research team reported that one of the resulting algorithms multiplies two <math><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow></math> complex matrices with 48 scalar multiplications. &quot;Using fewer multiplications&quot; has a definite thing to count, and the algorithm must still produce the correct matrix product.<sup class=\"fn\" data-fn=\"ch1-alphaevolve\"></sup></p>",
+   "lines": [
+    73,
+    73
+   ],
+   "notes": [
+    "ch1-alphaevolve"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The action spaces of these systems are <strong>open-ended</strong>. Search terms, typed text, generated code, and combinations of operations are hard to enumerate in advance, yet every action is still limited by tools, arguments, permissions, and the runtime environment. For exactly this reason, an executable plan must leave room for new observations to change the next step.</p>",
+   "lines": [
+    79,
+    79
+   ]
+  }
+ ]
+}

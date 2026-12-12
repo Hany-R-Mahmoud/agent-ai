@@ -1,0 +1,73 @@
+{
+ "id": "principles",
+ "heading": "Core Principles for Building Effective Agents",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Before starting a design, first find out which step the user actually wants to hand off. I once ran a shopping experiment: the assistant picked ten products, and at first the shopper liked none of them. She had hoped for something attractive, inexpensive, and ideally free of negative reviews. Only after browsing Taobao herself and comparing a range of options did she gradually make up her mind about where she was willing to compromise—and the item she finally chose was one of the original ten. Judging by the final purchase alone, the first recommendation seems to have been enough. But when she first saw the list, she had not yet formed preferences firm enough to decide. The assistant could help her check specifications and compare prices, or lay out the representative differences for her to browse and choose from herself.</p>",
+   "lines": [
+    417,
+    417
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Apply the same question to disputing a bill and the answer changes. A user who wants to understand a charge might have given up because it meant waiting an hour on hold; the assistant waits and verifies on their behalf, saving exactly the time they wanted to save. There are also tasks a person could not originally do alone, such as someone who cannot program using an assistant to build a small tool they need. When choosing the scope of delegation, ask the user: if someone did this for you, which step would you most like to skip? And which step do you want to take part in yourself, because doing it is where the value lies?</p>",
+   "lines": [
+    419,
+    419
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Anthropic distills its experience of building effective Agents into three principles: keep it simple, keep it transparent, and take care in designing the interface between the Agent and its tools<sup class=\"fn\" data-fn=\"ch1-anthropic-building-effective-agents\"></sup>.</p>",
+   "lines": [
+    421,
+    421
+   ],
+   "notes": [
+    "ch1-anthropic-building-effective-agents"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Keep it simple.</strong> Start with the simplest solution that solves the task, and add mechanisms only after evaluation reveals a stable problem. Calling the API directly often makes inputs, outputs, and control flow easier to see; when using a framework, you should still be able to trace how it organizes context and calls tools.</p>",
+   "lines": [
+    423,
+    423
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Keep it transparent.</strong> A developer who wants to know why a refund failed can follow the execution record to the payment interface's receipt. The user, on the other hand, cares whether the money has been refunded and who handles the next step. Task plans, tool logs, and key decisions can all be recorded, and progress and items awaiting confirmation can then be communicated to the user.</p>",
+   "lines": [
+    425,
+    425
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Design the tool interface well.</strong> ACI (Agent-Computer Interface) means designing tools around how the Agent uses them: names should be intuitive, parameters should come with concrete examples, return values should support the next decision, and places prone to misuse should carry enforceable constraints. The clearer the interface, the more easily the model can turn intent into the right operation.</p>",
+   "lines": [
+    427,
+    427
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Here we can borrow the manufacturing method of <strong>mistake-proofing</strong> (poka-yoke). A SIM card's notched corner helps the user see which way it goes in, and a microwave's door interlock stops it from heating while the door is open. In tool design, the counterparts are using enumerations to limit operation types, validating arguments to check formats, and using permission control to limit scope. The model understands an interface through its tool definitions and returned results; a vague description causes repeated misuse across many calls, while a clear interface backed by enforced constraints cuts errors off at the source.</p>",
+   "lines": [
+    429,
+    429
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Next we look at design trade-offs in three areas: model selection, orchestration patterns, and guardrails and safety. The choice of model determines the decision-making capability available, orchestration organizes the execution path, and guardrails put constraints, verification, and correction into effect on concrete operations.</p>",
+   "lines": [
+    433,
+    433
+   ]
+  }
+ ]
+}

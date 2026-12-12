@@ -1,0 +1,76 @@
+{
+ "id": "engineering-scope",
+ "heading": "From Prompt Engineering to Graph Engineering: An Expanding Engineering Scope",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Before changing the prompt for a failed task, first look at where the failure happened. If the model misread a constraint, start by checking the instructions; if the bill never reached the model at all, start with how information is organized; if the task lost steps it had already completed after an interruption, examine the runtime mechanisms. As tasks extend to running across days and collaborating among many participants, sustained operation and execution structure also affect the outcome. The five engineering perspectives below each offer an entry point for diagnosis.</p>",
+   "lines": [
+    395,
+    395
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Prompt Engineering</strong> focuses on how instructions are expressed. How the task goals, constraints, and examples are written directly affects how the model understands the request and produces its result.</p>",
+   "lines": [
+    397,
+    397
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Context Engineering</strong> goes further, organizing all the information the model can see, including system instructions, tool definitions, conversation history, and external knowledge. The prompt is only one part of it; retrieval, compression, and state organization also affect decisions.</p>",
+   "lines": [
+    399,
+    399
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Harness Engineering</strong> focuses on how the model runs and interacts with the Environment. It organizes context construction, tool dispatch, permissions, verification, and error recovery into an executable system that lets the model complete tasks continuously.</p>",
+   "lines": [
+    401,
+    401
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Loop Engineering</strong> focuses on sustained autonomous operation: after one run ends, who discovers the next piece of work, when to start again, when to verify results, and by what criteria a task counts as truly done. Chapter 10 develops this perspective alongside multi-agent collaboration systems.</p>",
+   "lines": [
+    403,
+    403
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Graph Engineering</strong> focuses on combining multiple execution units. Agent loops, deterministic programs, and human approvals can serve as nodes; edges specify routing and dependencies; structured state passes between nodes and is checkpointed at key boundaries. Discussions that emerged in 2026 used this name to sum up these orchestration problems<sup class=\"fn\" data-fn=\"ch1-graph-engineering\"></sup>.</p>",
+   "lines": [
+    405,
+    405
+   ],
+   "notes": [
+    "ch1-graph-engineering"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Harness carries context management and the loop of a single task, and an outer scheduling mechanism can launch tasks repeatedly; an execution graph can contain Agent loops, and a loop can in turn call a graph-style workflow to complete a subtask.</p>",
+   "lines": [
+    407,
+    407
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When every candidate model is already capable of the task, engineering practice outside the model often determines how products differ.</strong> LangChain's improvements on Terminal Bench 2.0 provide a concrete example: holding the model fixed at GPT-5.2-Codex and adjusting only the Harness, they raised the score from 52.8% to 66.5%, moving from outside the top thirty into the top five on the leaderboard at the time. The changes included self-checking before completion, detecting repeated operations, supplementing environment information, and allocating the reasoning budget. The gain came from analyzing failure patterns in run trajectories and then repeatedly revising and evaluating the Harness on that basis<sup class=\"fn\" data-fn=\"ch1-langchain-harness\"></sup>.</p>",
+   "lines": [
+    409,
+    409
+   ],
+   "notes": [
+    "ch1-langchain-harness"
+   ]
+  }
+ ]
+}

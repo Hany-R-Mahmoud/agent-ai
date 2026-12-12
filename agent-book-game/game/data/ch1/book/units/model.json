@@ -1,0 +1,142 @@
+{
+ "id": "model",
+ "heading": "LLM: The Agent's Brain",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The LLM is the Agent's decision-making core. On receiving a request, it first identifies the goal and constraints in what the user said, then breaks a complex task into executable steps. During execution it must also judge what to do next, whether to call a tool, which tool to choose, and how to fill in its arguments. These abilities rest on the knowledge and language skills accumulated in pre-training and are shaped by post-training into decision-making behavior suited to the task. Workflows and autonomous Agents both need this kind of judgment; the actual operations are carried out through the Harness, tools, and the Environment.</p>",
+   "lines": [
+    130,
+    130
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Planning and thinking things through before acting help the Agent compare options, predict outcomes, and cut down on wasted attempts. For example, the model can use mathematical rules to check a calculation, use causal relationships to analyze a fault, and then order its operations by their dependencies. It compares alternatives in its reasoning first and only requests tool execution once it has chosen an action. Traditional reinforcement-learning systems can also organize exploration using learned policies, value functions, environment models, or planning algorithms; what distinguishes LLM Agents is that, before starting any particular task, they have already acquired broad knowledge and problem-solving patterns through large-scale pre-training, and post-training further strengthens how those abilities are put to use.</p>",
+   "lines": [
+    132,
+    132
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Native Tool Calling in the Model</h4>",
+   "lines": [
+    134,
+    134
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The industry uses the phrase &quot;Model as Agent&quot; to describe a trend: more and more planning and tool-calling decisions are made by the model. Through post-training, especially reinforcement learning, a model can learn when to call a tool, which tool to call, what arguments to pass, and how to proceed once it has the result. The developer provides goals, interfaces, and constraints, and the model arranges the concrete steps as the task progresses.</p>",
+   "lines": [
+    136,
+    136
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The model's autonomous decisions need the support of a Harness. The word harness originally referred to reins and tack—gear that transfers a horse's strength to a vehicle and controls its direction. In an Agent, the Harness organizes the model's capability into a task process that can keep running, taking on context management, tool interfaces, constraints, verification, and correction. The second half of this chapter introduces these five functions one by one.</p>",
+   "lines": [
+    138,
+    138
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The more operations a model can arrange on its own, the wider the potential reach of its mistakes. The model and the Harness therefore need to be optimized together: the model improves the quality of planning and tool selection, while the Harness manages permissions, checks results, and handles failures. Model providers can improve both at once, and this joint iteration is a significant engineering advantage.</p>",
+   "lines": [
+    140,
+    140
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The Co-Evolution of Model Capability and the Harness</strong></p>",
+   "lines": [
+    142,
+    142
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In &quot;The Bitter Lesson,&quot; Rich Sutton looked back on a long-term trend in AI research: search and learning methods that can exploit more computation have gradually overtaken methods that depend on extensive hand-crafted domain design<sup class=\"fn\" data-fn=\"ch1-1\"></sup>. Along the same line, decisions once handled by external processes, such as choosing tools and sequencing steps, can be gradually internalized into the model through training.</p>",
+   "lines": [
+    144,
+    144
+   ],
+   "quote": true,
+   "notes": [
+    "ch1-1"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This book's position is: <strong>agree with the direction, be pragmatic about the pace.</strong> Models will keep taking over some of the Harness's decision-making responsibilities, but a round of training and deployment takes time, while business rules and user preferences change constantly. The constraints of real business are also hard to write into model parameters all at once. So wherever the model cannot yet perform reliably, the Harness fills the gap for now. <strong>The model's capability boundary today is exactly where the Harness's value lies today.</strong> This division of labor shifts as model capability changes: each time the model masters a class of decisions, the Harness can drop the corresponding orchestration and turn to new difficulties. Enforcing permissions, persisting state, and validating results remain the job of the runtime system.</p>",
+   "lines": [
+    146,
+    146
+   ],
+   "quote": true
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Agent Learning Mechanisms: From Contextual Adaptation to Persistent Updates</h4>",
+   "lines": [
+    150,
+    150
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After a tool reports an error, the Agent learns, this time, to look for the file along a different path. Tomorrow, in a new session, will it still remember the lesson? Following Figure 1-2 to see where that experience is stored distinguishes three different kinds of update.</p>",
+   "lines": [
+    152,
+    152
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch1/fig1-2.svg\" width=\"900\" height=\"586\" alt=\"Figure 1-2: Three Levels of Agent Capability Updates\" loading=\"lazy\"><figcaption>Figure 1-2: Three Levels of Agent Capability Updates</figcaption></figure>",
+   "lines": [
+    154,
+    154
+   ],
+   "w": 900,
+   "h": 586
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Contextual adaptation</strong> happens during task execution. Once the model reads examples, task state, or retrieval results, it can adjust its subsequent behavior. For example, if a tool reports that a file does not exist, the model can look up the path again and carry on. This path is fast and cheap, and its effectiveness depends on the capacity of the context window and how the information is organized. For the experience to carry over to later tasks, the relevant information has to be saved and supplied to the model again. Chapter 2 introduces methods for organizing context.</p>",
+   "lines": [
+    156,
+    156
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>External artifacts</strong> can preserve experience across tasks. Facts and experience go into knowledge documents, strategies that can be expressed in language go into prompts or Skills, and deterministic procedures and constraints are written as programs or Harness logic. These artifacts are easy to audit and revise, and at run time they take part in decisions and execution through the context or tool interfaces. Chapters 3 through 5 introduce the corresponding foundations of knowledge and programs, and Chapter 9 discusses how to generate, validate, and publish updates from evaluated run trajectories.</p>",
+   "lines": [
+    158,
+    158
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Model parameters</strong>, by contrast, are updated through training. Capabilities such as understanding medical images, language style, and implicit decision policies involve vast numbers of patterns that are hard to write down as rules one by one; they can be learned through post-training from data and feedback. Parameter updates require investment in training, evaluation, and deployment, and the goal is for the model to apply what it has learned to new tasks as well. Chapter 8 develops the relevant methods.</p>",
+   "lines": [
+    160,
+    160
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A single failure can first be used to correct the operation at hand, and later be written up as a project note for the next Agent to consult. If the same kind of error recurs across many projects, those cases can also be used for training.</p>",
+   "lines": [
+    162,
+    162
+   ]
+  }
+ ]
+}

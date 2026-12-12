@@ -1,0 +1,230 @@
+[
+ {
+  "id": "intro",
+  "heading": "Getting Started with AI Agents",
+  "lines": [
+   1,
+   6
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "agent-parts",
+  "heading": "Modern Agent = LLM + Context + Tools",
+  "lines": [
+   7,
+   38
+  ],
+  "blocks": 12,
+  "figures": [
+   "ch1/fig1-1.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch1-rag",
+   "ch1-harness"
+  ]
+ },
+ {
+  "id": "observation-action",
+  "heading": "Observation and Action Spaces: The Interface Between Model and World",
+  "lines": [
+   39,
+   80
+  ],
+  "blocks": 14,
+  "figures": [],
+  "notes": [
+   "ch1-agent-products",
+   "ch1-multica",
+   "ch1-alphaevolve"
+  ]
+ },
+ {
+  "id": "tools",
+  "heading": "Tools: The Agent's Senses and Limbs",
+  "lines": [
+   81,
+   127
+  ],
+  "blocks": 15,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "model",
+  "heading": "LLM: The Agent's Brain",
+  "lines": [
+   128,
+   163
+  ],
+  "blocks": 16,
+  "figures": [
+   "ch1/fig1-2.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch1-1"
+  ]
+ },
+ {
+  "id": "context",
+  "heading": "Context: The Agent's Current Field of View",
+  "lines": [
+   164,
+   195
+  ],
+  "blocks": 16,
+  "figures": [
+   "ch1/fig1-3.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch1-context-runs"
+  ]
+ },
+ {
+  "id": "react",
+  "heading": "The ReAct Loop",
+  "lines": [
+   196,
+   317
+  ],
+  "blocks": 28,
+  "figures": [
+   "ch1/fig1-4.svg",
+   "ch1/fig1-5.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch1-react",
+   "ch1-context-runs",
+   "ch1-k3",
+   "ch1-2",
+   "ch1-hosted",
+   "ch1-custom"
+  ]
+ },
+ {
+  "id": "harness",
+  "heading": "Harness Engineering: Competitiveness Beyond the Model",
+  "lines": [
+   318,
+   392
+  ],
+  "blocks": 20,
+  "figures": [],
+  "notes": [
+   "ch1-connectionism",
+   "ch1-claude-harness"
+  ]
+ },
+ {
+  "id": "engineering-scope",
+  "heading": "From Prompt Engineering to Graph Engineering: An Expanding Engineering Scope",
+  "lines": [
+   393,
+   414
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "ch1-graph-engineering",
+   "ch1-langchain-harness"
+  ]
+ },
+ {
+  "id": "principles",
+  "heading": "Core Principles for Building Effective Agents",
+  "lines": [
+   415,
+   434
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "ch1-anthropic-building-effective-agents"
+  ]
+ },
+ {
+  "id": "model-choice",
+  "heading": "How to Choose a Model",
+  "lines": [
+   435,
+   452
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "orchestration",
+  "heading": "Orchestration Patterns: Workflow vs. Autonomous",
+  "lines": [
+   453,
+   544
+  ],
+  "blocks": 38,
+  "figures": [
+   "ch1/fig1-6.svg",
+   "ch1/n8n-workflow-grayscale.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch1-image-prompt",
+   "ch1-n8n",
+   "ch1-frameworks",
+   "ch1-codex-harness"
+  ]
+ },
+ {
+  "id": "guardrails",
+  "heading": "Guardrails and Safety",
+  "lines": [
+   545,
+   581
+  ],
+  "blocks": 18,
+  "figures": [],
+  "notes": [
+   "ch1-3"
+  ]
+ },
+ {
+  "id": "harness-functions",
+  "heading": "The Five Harness Functions and the Structure of the Book",
+  "lines": [
+   582,
+   603
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch1-long-running"
+  ]
+ },
+ {
+  "id": "design-patterns",
+  "heading": "Design Patterns That Run Through the Book",
+  "lines": [
+   604,
+   617
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "summary",
+  "heading": "Chapter Summary",
+  "lines": [
+   618,
+   633
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ }
+]

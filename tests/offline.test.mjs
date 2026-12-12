@@ -1,16 +1,22 @@
-// Offline: the precache list in sw.js covers every file a full play reads, the version is current, the manifest and head lines are wired.
-// Written, not run before P4 (PLAN R43). Run `node tools/build-sw.mjs` after any change to a listed file, or the first two tests fail.
-import { test } from 'node:test';
+// Offline: the generated precache covers a full play, and the manifest and head lines are wired.
+// Build in a temporary copy so this test can run before the lead regenerates the tracked worker.
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { precacheFiles, versionOf } from '../tools/build-sw.mjs';
+import { build, precacheFiles, versionOf } from '../tools/build-sw.mjs';
 
 const game = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../agent-book-game/game');
 const read = (f) => fs.readFileSync(path.join(game, f), 'utf8');
 const sw = read('sw.js');
-const block = sw.slice(sw.indexOf('/* build-sw:start */'), sw.indexOf('/* build-sw:end */'));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-book-offline-'));
+after(() => fs.rmSync(temp, { force: true, recursive: true }));
+fs.cpSync(game, temp, { recursive: true });
+build(temp);
+const generated = fs.readFileSync(path.join(temp, 'sw.js'), 'utf8');
+const block = generated.slice(generated.indexOf('/* build-sw:start */'), generated.indexOf('/* build-sw:end */'));
 const listed = [...block.matchAll(/^ {2}'([^']+)',$/gm)].map((m) => m[1]);
 
 const everyFile = (rel) => fs.readdirSync(path.join(game, rel), { withFileTypes: true }).flatMap((d) => {
@@ -19,10 +25,13 @@ const everyFile = (rel) => fs.readdirSync(path.join(game, rel), { withFileTypes:
 });
 
 test('the precache list covers every file under the listed folders (and nothing from social.png)', () => {
-  const need = ['src', 'i18n', 'data/ch2', 'fonts', 'assets/book', 'art'].flatMap(everyFile).filter((f) => f !== 'art/social.png');
+  const need = ['src', 'i18n', 'data', 'fonts', 'assets/book', 'art'].flatMap(everyFile).filter((f) => f !== 'art/social.png');
   assert.ok(need.length > 150, 'the folders hold the chapter');
   assert.deepEqual(need.filter((f) => !listed.includes(f)), [], 'every file is listed');
   assert.ok(!listed.includes('art/social.png'));
+  assert.ok(listed.includes('data/chapters.json'));
+  for (const id of ['ch1', 'ch2']) assert.ok(listed.includes(`data/${id}/summary.json`));
+  assert.ok(listed.includes('assets/book/ch1/fig1-1.svg'));
   for (const f of ['index.html', 'manifest.webmanifest', 'LICENSE-book.txt', ...fs.readdirSync(game).filter((n) => n.endsWith('.css'))]) assert.ok(listed.includes(f), `${f} is listed`);
   assert.deepEqual(listed.filter((f) => !fs.existsSync(path.join(game, f))), [], 'no listed file is missing');
 });

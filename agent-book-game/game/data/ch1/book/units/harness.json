@@ -1,0 +1,175 @@
+{
+ "id": "harness",
+ "heading": "Harness Engineering: Competitiveness Beyond the Model",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Two customer service applications use the same model, and both tell the user, &quot;Your refund has been issued.&quot; The first saved only that sentence; the second can also pull up the refund amount and transaction status returned by the payment service. To determine which refund actually went through, you can work backward from the reply: what did the payment service execute? Which receipt did the model see before it answered? If the call timed out, who recorded this transaction as pending investigation, and how was the next step decided?</p>",
+   "lines": [
+    320,
+    320
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The model generating a sentence and the payment system changing state are two things, each of which has to be verified separately. Today's LLMs take the connectionist approach of neural networks, learning the conditional probability of tokens from data and generating answers or tool requests step by step.<sup class=\"fn\" data-fn=\"ch1-connectionism\"></sup> Even if every decoding run produces the same reply, that tells us nothing about whether the money was refunded. The application has to send the operation request for execution, record the result the tool returns, and then hand that result to the model so the final reply can be checked against it. Organizing these steps is the problem Harness engineering sets out to solve.</p>",
+   "lines": [
+    322,
+    322
+   ],
+   "notes": [
+    "ch1-connectionism"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>So far we have explained the Agent's functional composition in terms of the LLM, context, and tools. When it comes to code and services, the Model makes decisions based on its input; the Harness organizes the input, dispatches tool calls, and handles feedback; and tools or the Environment carry out the actual operations. This book sums up this division of labor in the formulas below and groups the Harness's responsibilities into five functions:</p>",
+   "lines": [
+    326,
+    326
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Agent = Model + Harness</strong></p>",
+   "lines": [
+    328,
+    328
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Harness = Context management + Tool interfaces + Constraints + Verification + Correction</strong></p>",
+   "lines": [
+    330,
+    330
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Agent <math><mo stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">↔</mo></math> Environment</strong></p>",
+   "lines": [
+    332,
+    332
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Context management and tool interfaces keep the Agent running; constraints, verification, and correction make its execution reliable. Take a refund Agent. The Harness organizes the refund policy, the order, and the reason for the request into context, and uses tool interfaces to look up the order and initiate the refund; it checks permission and amount rules before execution and queries the transaction status afterward. If the request times out, it first establishes whether the refund actually happened, then decides, based on idempotency, whether to retry, compensate, roll back, or escalate to a human.</p>",
+   "lines": [
+    334,
+    334
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This division of labor also helps us decide where the system's boundaries lie. Tool definitions, call adapters, sandbox permissions, and reset mechanisms belong to the Harness; files and processes that change inside the sandbox as operations run, external databases, web pages, users, and the physical world belong to the Environment. Even when a simulated environment is deployed in the same process as the Agent, the two still carry separate responsibilities: the evolution of the environment and the choice of actions.</p>",
+   "lines": [
+    336,
+    336
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Function</th>\n<th>Responsibility and Design Points</th>\n<th>Practical Examples</th>\n<th>See</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Context (context management)</strong></td>\n<td>Selects and organizes the information the current decision needs; preserves task progress and key evidence</td>\n<td>System prompts, knowledge bases, Agent status bar, Sidecar bypass queries</td>\n<td>Chapters 2 and 3</td>\n</tr>\n<tr>\n<td><strong>Tools (tool interfaces)</strong></td>\n<td>Provides observation and action interfaces; intuitive names, parameters with examples, clear return values and errors</td>\n<td>MCP tools, code interpreter, search tools</td>\n<td>Chapter 4</td>\n</tr>\n<tr>\n<td><strong>Constrain (constraints)</strong></td>\n<td>Grants capabilities on the principle of least privilege and checks operations, arguments, and scope of authorization before execution</td>\n<td>File access scope, refund amount limits, tool call approval</td>\n<td>Chapter 4</td>\n</tr>\n<tr>\n<td><strong>Verify (verification)</strong></td>\n<td>Checks operations against inspectable rules, tool results, and environment state; also checks data provenance and validity</td>\n<td>Linters, type checks, tests, transaction status checks</td>\n<td>Chapters 5 and 6</td>\n</tr>\n<tr>\n<td><strong>Correct (correction)</strong></td>\n<td>Chooses retry, resumption, compensation, rollback, or human takeover according to the type of error, and caps the number of recovery attempts</td>\n<td>Silent retries, resumed generation, escalation to a human after a circuit breaker trips</td>\n<td>Chapters 2 and 5</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    338,
+    344
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Constraints can start by keeping sensitive capabilities off by default: capabilities that touch sensitive resources or have external side effects are enabled only after explicit authorization, much like a phone app requesting camera or location permission. Verification has to connect the model's claims to evidence that can be checked. A successful refund, for example, should be confirmed by the status in the transaction system; when a tool returns JSON, its field types, values, and provenance must also be checked. Both model output and content from external tools can be affected by misinformation or prompt injection, so trustworthy verification logic should run inside an independent execution boundary.</p>",
+   "lines": [
+    346,
+    346
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Correction has to balance task recovery against the user experience. For transient failures, automatic retries within a budget avoid interrupting the user too often; when external side effects are involved, the execution status must be confirmed first. Persistent failures should stop the repetition and explain the current progress and what needs human attention. Adding these five functions to the earlier loop gives the following pseudocode:</p>",
+   "lines": [
+    348,
+    348
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">history = [user_request, Environment.observe()]\n\nwhile Harness.within_budget():\n    decision = Model(Harness.build_context(history))\n    history.append(decision)\n\n    if decision has no tool call:\n        verdict = Harness.verify_completion(decision, Environment)\n        if verdict.passed:\n            return decision.answer\n        history.append(verdict.feedback)\n        continue\n\n    for call in decision.tool_calls:\n        permission = Harness.constrain(call)\n        if permission.denied:\n            history.append(permission.feedback)\n            continue\n\n        result = Harness.dispatch(call)\n        verdict = Harness.verify(result, Environment)\n        if not verdict.passed:\n            result = Harness.correct(call, result, verdict)\n        history.append(result)\n\nreturn Harness.report_incomplete(history)</code></pre>",
+   "lines": [
+    350,
+    377
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This loop places constraints before execution, places verification at tool return and at task completion, and brings the outcome of correction back into context. Chapter 2 develops the API message loop, and Chapters 4 and 5 cover tool execution and automatic verification.</p>",
+   "lines": [
+    379,
+    379
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Moving from demo to production shifts the engineering focus from wiring up context and tools to constraints, verification, and correction.</strong> A demo can show off capability with a handful of tasks that go smoothly; a product has to keep delivering through varying inputs, service failures, and long-running operation. Permissions, state, verification, and recovery therefore become the focus of engineering investment. Claude Code offers a concrete example: beyond reading and writing files, executing commands, and searching, it provides permission rules, context compression, and file checkpoints. Permission rules decide whether to ask for confirmation based on the tool type, the scope of the operation, and the selected mode; checkpoints support restoring the file changes they have recorded<sup class=\"fn\" data-fn=\"ch1-claude-harness\"></sup>. In auto mode, Claude Code also has an independent classifier review tool calls. This is a kind of work well suited to a dedicated judgment model such as Jev: the main model has to think through how to complete the task, while the auxiliary model only needs to answer one narrowly scoped question, such as &quot;Does this operation go beyond what the user just asked for?&quot; Chapter 4 uses tool approval to show how to divide this work.</p>",
+   "lines": [
+    381,
+    381
+   ],
+   "notes": [
+    "ch1-claude-harness"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>From these product mechanisms, we can distill several pieces of work to consider when building a Harness:</p>",
+   "lines": [
+    383,
+    383
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Process state management</strong>: Records which step execution has reached, which operations have completed, and which results still await confirmation.</li></ul>",
+   "lines": [
+    385,
+    385
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Context compression</strong>: As information grows, retains key facts, constraints, and progress to make room for later decisions.</li></ul>",
+   "lines": [
+    386,
+    386
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Permission classification</strong>: Distinguishes reads, modifications, external calls, and other operations, and enforces rules according to risk and scope of authorization.</li></ul>",
+   "lines": [
+    387,
+    387
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Circuit Breaker</strong>: Stops retrying after consecutive failures reach a threshold, so that one fault does not keep consuming resources or spread its impact—much like a breaker tripping when an electrical circuit faults.</li></ul>",
+   "lines": [
+    388,
+    388
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Error recovery</strong>: Catches exceptions and, drawing on checkpoints and environment state, chooses to roll back to a stable state, try again, or hand control back to a human.</li></ul>",
+   "lines": [
+    389,
+    389
+   ]
+  }
+ ]
+}

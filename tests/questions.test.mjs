@@ -16,6 +16,15 @@ test('nine question steps, Q1 to Q9', () => {
   assert.deepEqual(questionSteps.map((s) => s.question), ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9']);
 });
 
+test('Chapter 1 questions have matching rendered answers and cited key points', () => {
+  const dir = join(bf, 'agent-book-game/game/data/ch1');
+  const questions = JSON.parse(readFileSync(join(dir, 'questions.json'), 'utf8')).questions;
+  const { answers } = JSON.parse(readFileSync(join(dir, 'key-points.json'), 'utf8'));
+  assert.deepEqual(questions.map((q) => q.id), Array.from({ length: 10 }, (_, i) => `C1-Q${i + 1}`));
+  assert.deepEqual(Object.keys(answers), questions.map((q) => q.id));
+  assert.ok(questions.every((q) => q.answer && answers[q.id].points.length));
+});
+
 test('20 code points after trimming: 19 fails, 20 passes', () => {
   assert.equal(enough('x'.repeat(19)), false);
   assert.equal(enough('x'.repeat(20)), true);

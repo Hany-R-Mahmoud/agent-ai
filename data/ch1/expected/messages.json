@@ -1,0 +1,20 @@
+{
+  "family": "messages",
+  "answers": [
+    {
+      "id": "C1-S011-1",
+      "ready": false,
+      "defects": [
+        {
+          "index": 4,
+          "defect": "missing_result"
+        }
+      ]
+    },
+    {
+      "id": "C1-S011-2",
+      "ready": true,
+      "defects": []
+    }
+  ]
+}

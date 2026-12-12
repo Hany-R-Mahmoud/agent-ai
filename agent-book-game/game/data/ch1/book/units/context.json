@@ -1,0 +1,147 @@
+{
+ "id": "context",
+ "heading": "Context: The Agent's Current Field of View",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When making a decision, a person needs to look at the task description, reference manuals, past correspondence, and the latest data together. An Agent needs a similar collection of information, and that is its context. The amount of information one LLM call can accept is limited by the context window, and the Harness selects and organizes what goes into it. From the API's perspective, this book's basic implementation includes five kinds of information:</p>",
+   "lines": [
+    166,
+    166
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>System Prompt</strong>: Constructed by the developer or the Harness, it describes the Agent's identity, task boundaries, and rules of conduct. Prompt engineering shapes how the Agent works by adjusting these instructions. The system prompt can stay relatively stable throughout a session; depending on the product configuration, it can also carry user memory that persists across sessions, such as preferences, past behavior, and background information, or have the current environment state injected into it. Actual permissions are enforced by the Harness and by access control in the Environment. Chapter 3 introduces user memory.</li></ul>",
+   "lines": [
+    168,
+    168
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Tool Definitions</strong>: Declare the names, functions, and parameter formats of the available tools, helping the model choose operations and construct requests. In this book's basic implementation, tool definitions sit at the front of the request together with the system prompt, forming a relatively stable prefix. When there are many tools, full schemas can also be loaded on demand while keeping the existing prefix; Chapters 2 and 4 develop this approach.</li></ul>",
+   "lines": [
+    169,
+    169
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>User Messages</strong>: Contain the user's task and any additional input, and may also carry external knowledge obtained through RAG (Retrieval-Augmented Generation), such as information from after the training data cutoff or private domain material. Chapter 3 introduces retrieval and knowledge organization.</li></ul>",
+   "lines": [
+    170,
+    170
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Assistant Messages</strong>: Include text for the user in <code>content</code>, tool call requests in <code>tool_calls</code>, and whatever reasoning information the service provides. This book abbreviates reasoning information as <code>reasoning</code>; different services may return the reasoning content, a summary of it, or opaque state used for continuation. When calling a tool, a response may contain reasoning information plus the call request; when finishing the task, it may contain reasoning information plus the final text. The exact fields and their visibility are determined by the model service.</li></ul>",
+   "lines": [
+    171,
+    171
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Tool Results</strong>: Contain the return value, error, or status after execution. Appended to the message history, they provide the basis for the next decision. From them the model judges whether an operation succeeded and whether it needs to adjust, and avoids repeating attempts within the current task.</li></ul>",
+   "lines": [
+    172,
+    172
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>On every model call, the Harness sends the relatively stable prefix (system prompt and tool definitions) together with the ever-growing message history. That way, even if the currency conversion tool returned its result in the previous round, the model can still read it in this round when it computes the total.</p>",
+   "lines": [
+    174,
+    174
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>What each kind of information contributes to decisions can be examined with an <strong>ablation study</strong>: hold the task and running conditions fixed, remove one kind of information at a time, and compare how behavior changes. Experiment 1-1 keeps the system prompt and the current user task, fixing the role, constraints, and task requirements, and ablates tool definitions, tool results, past reasoning information, and message history in turn.</p>",
+   "lines": [
+    176,
+    176
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 1-1 ★★: The Critical Role of Context</strong></p>",
+   "lines": [
+    178,
+    178
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Agent is asked to total a company's quarterly revenue: 2.5 million US dollars in the first quarter, 2.1 million euros in the second, 1.8 million pounds sterling in the third, and 380 million yen in the fourth. The task requires converting the revenue to US dollars with a currency conversion tool, then using a calculation tool to find total annual revenue and average quarterly revenue, rounded to two decimal places. The model thus has to choose tools and also remember which steps it has completed and what they returned.</p>",
+   "lines": [
+    180,
+    180
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The experiment sets up a complete baseline and four ablation groups, each allowed at most five rounds. When past reasoning information is removed, the model may still reason afresh in every round; when tool definitions are removed, the request no longer offers any tools; when tool results are removed, the call records are kept but their returned content is hidden; when message history is removed, only the system prompt, tool definitions, and current user task remain. Try predicting first: knowing only that &quot;the yen rate has already been looked up,&quot; versus knowing &quot;how many dollars 380 million yen converts to&quot;—which step of the calculation can each support? Figure 1-3 shows the results of the five groups.</p>",
+   "lines": [
+    182,
+    182
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch1/fig1-3.svg\" width=\"900\" height=\"638\" alt=\"Figure 1-3: The complete baseline and the four ablation groups of Experiment 1-1\" loading=\"lazy\"><figcaption>Figure 1-3: The complete baseline and the four ablation groups of Experiment 1-1</figcaption></figure>",
+   "lines": [
+    184,
+    184
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 638
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the Kimi K3 run of August 25, 2026, the <strong>complete baseline</strong> finished the task in three rounds and four tool calls, arriving at total annual revenue of $9,602,895.73 and average quarterly revenue of $2,400,723.93. <strong>With past reasoning information removed</strong>, it also reached the correct result in the same number of rounds and calls: the tool records already held the conversion results, from which the model could reconstruct the information it needed for the next calculation.</p>",
+   "lines": [
+    186,
+    186
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>With tool definitions removed</strong>, the model issued no tool calls and reported that it lacked a currency conversion tool. <strong>With tool results removed</strong>, the model made nine calls and still had not finished within the five-round limit; the existing call records could not tell it how many dollars each conversion produced. <strong>With message history removed</strong>, the model made fifteen calls in total, repeating the conversions over and over, and likewise exhausted its five-round budget; work done earlier never entered the next round's context, so the task's progress could not accumulate.</p>",
+   "lines": [
+    188,
+    188
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Now give the same problem to a different model. On September 1, DeepSeek V4 Flash, with past reasoning information removed, likewise used three rounds and four tool calls, yet arrived at $9,600,000.00. Where did the missing $2,895.73 go? The first conversion call holds the clue: second-quarter revenue was 2.1 million euros, and the model wrote the amount as <code>2.1</code>, intending to work in millions. The tool received 2.1 euros, converted it, rounded to two decimal places, and returned 2.28 dollars. The model then counted that as 2.28 million dollars in the total, so the rounding error from the conversion was magnified a millionfold. The other two amounts were written the same way. Even though the final total was printed to two decimal places, the digits rounded away earlier could not be recovered.<sup class=\"fn\" data-fn=\"ch1-context-runs\"></sup></p>",
+   "lines": [
+    190,
+    190
+   ],
+   "quote": true,
+   "notes": [
+    "ch1-context-runs"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This comparison shows what each kind of information does: tool definitions provide callable capabilities, tool results provide facts about the Environment, and message history preserves task progress. The value of past reasoning information depends on whether the basis for the current decision can be recovered from other records.</p>",
+   "lines": [
+    192,
+    192
+   ],
+   "quote": true
+  }
+ ]
+}

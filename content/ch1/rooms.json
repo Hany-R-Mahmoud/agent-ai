@@ -1,0 +1,57 @@
+[
+  {
+    "id": "C1-room-intake",
+    "nameKey": "room.C1-room-intake",
+    "title": "Intake Desk",
+    "steps": [
+      "C1-S001",
+      "C1-S008"
+    ],
+    "art": "ch1-intake.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C1-room-loop",
+    "nameKey": "room.C1-room-loop",
+    "title": "Loop Workshop",
+    "steps": [
+      "C1-S009",
+      "C1-S015"
+    ],
+    "art": "ch1-loop.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C1-room-routes",
+    "nameKey": "room.C1-room-routes",
+    "title": "Route Office",
+    "steps": [
+      "C1-S016",
+      "C1-S022"
+    ],
+    "art": "ch1-routes.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C1-room-safety",
+    "nameKey": "room.C1-room-safety",
+    "title": "Inspection Station",
+    "steps": [
+      "C1-S023",
+      "C1-S027"
+    ],
+    "art": "ch1-safety.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C1-room-review",
+    "nameKey": "room.C1-room-review",
+    "title": "Reading Room",
+    "steps": [
+      "C1-S028",
+      "C1-S040"
+    ],
+    "art": "ch1-review.webp",
+    "placeholder": true
+  }
+]

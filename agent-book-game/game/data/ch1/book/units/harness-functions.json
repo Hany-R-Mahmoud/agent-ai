@@ -1,0 +1,57 @@
+{
+ "id": "harness-functions",
+ "heading": "The Five Harness Functions and the Structure of the Book",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>&quot;LLM + Context + Tools&quot; describes the functional composition; &quot;Model + Harness&quot; describes the production implementation.</strong> The former explains where capability comes from; the latter explains how the system runs.</p>",
+   "lines": [
+    584,
+    584
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The table below lists the Harness functions discussed in each chapter and the risks associated with them.</p>",
+   "lines": [
+    586,
+    586
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Harness Function</th>\n<th>Main Chapters</th>\n<th>Technical Content</th>\n<th>Safety and Reliability Concerns</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Context management</td>\n<td>Chapter 2</td>\n<td>Prompt engineering, status bar, context compression, Agent Skills</td>\n<td>Prompt injection, context contamination, lost progress</td>\n</tr>\n<tr>\n<td>Context management (across sessions)</td>\n<td>Chapter 3</td>\n<td>User memory, RAG, structured indexing, Agentic RAG</td>\n<td>Exposure of sensitive information, provenance and privacy</td>\n</tr>\n<tr>\n<td>Tool interfaces and constraints</td>\n<td>Chapter 4</td>\n<td>Tool classification, permission control, MCP, proactive tool discovery</td>\n<td>Misoperation, unauthorized access, irreversible operations</td>\n</tr>\n<tr>\n<td>Verification</td>\n<td>Chapters 5 and 7</td>\n<td>Test-driven development, codified rules, artifact evaluation</td>\n<td>Identity and responsibility boundaries, misjudged results</td>\n</tr>\n<tr>\n<td>Correction</td>\n<td>Chapters 2 and 5</td>\n<td>Context reconstruction, safe retries, state verification, rollback and human takeover</td>\n<td>Duplicate execution, failed recovery, error propagation</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    588,
+    594
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Chapter 6 further extends the modalities and timing of interaction, such as images, voice, interface operation, and asynchronous events; these capabilities need corresponding context and tool interfaces to carry them. Chapter 7 measures the performance of the Agent as a whole, Chapters 8 and 9 improve capability through parameter updates and external-artifact updates respectively, and Chapter 10 studies how multiple Agents divide work, communicate, and coordinate.</p>",
+   "lines": [
+    596,
+    596
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Safety runs through all of these chapters. Controls at the context and execution layers are mainly organized by the Harness, while data-layer access control takes effect on the Environment side. Each chapter explains, in terms of its specific techniques, where these controls belong and how they work together.</p>",
+   "lines": [
+    598,
+    598
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Anthropic's case study of long-running Agents shows the five functions working together: an <strong>initializer Agent</strong> sets up the environment and breaks down the task list, and subsequent <strong>coding Agents</strong> work through it item by item, leaving a progress record and artifacts that can be picked up at the end of each session. A new session reads these records and continues working, while tests and the task checklist help the system judge which features remain unfinished. This arrangement mitigates the difficulty of handing off across contexts and the problem of declaring completion prematurely<sup class=\"fn\" data-fn=\"ch1-long-running\"></sup>. Chapter 2 starts with context organization, and Chapter 5 goes on to discuss the complete Harness of a Coding Agent.</p>",
+   "lines": [
+    600,
+    600
+   ],
+   "notes": [
+    "ch1-long-running"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "id": "tools",
+ "heading": "Tools: The Agent's Senses and Limbs",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Tools turn the model's decisions into reads of, or operations on, the external environment. Search and read tools bring back observations; tools such as file writing and command execution carry out actions. From the returned results, the model learns the effect of its operation and then decides whether to continue, retry, or end the task.</p>",
+   "lines": [
+    83,
+    83
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>By primary purpose, this book divides tools into five types. One interface can serve several purposes; a voice call, for example, can both gather information and convey a request.</p>",
+   "lines": [
+    85,
+    85
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Perception Tools</strong> obtain information: search engines provide material from the web, file-reading tools access local documents, and API and database interfaces connect to external services and enterprise data.</p>",
+   "lines": [
+    87,
+    87
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Execution Tools</strong> perform operations: running code, modifying files, executing system commands, or calling external APIs to carry decisions out in the Environment.</p>",
+   "lines": [
+    89,
+    89
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Collaboration Tools</strong> support division of labor and coordination: delegating specialized tasks to sub-Agents, collecting their results, and coordinating the work of multiple Agents. When a decision needs human involvement, the system can also request confirmation through a user communication interface.</p>",
+   "lines": [
+    91,
+    91
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Event Trigger Tools</strong> bring external events into the run. A new email, a scheduled time arriving, or a Webhook callback can each trigger a task. An event adapter converts these inputs into observations the Agent can process, and a scheduling mechanism starts or resumes execution; trigger rules can be configured by the developer or registered through an approved tool call.</p>",
+   "lines": [
+    93,
+    93
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>User Communication Tools</strong> deliver information to the user and collect feedback, for example by sending text messages, placing voice calls, or sending email. They are used to report progress and request confirmation, and can also proactively remind the user to deal with something.</p>",
+   "lines": [
+    95,
+    95
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Chapter 4 develops the design of these five types of tools. Interface definitions affect whether the model can choose the right tool and fill in its arguments correctly, error handling determines whether work can continue after a failure, and permission control limits the scope of an operation's effects. MCP (Model Context Protocol) provides a uniform way to discover and call tools, reducing the adaptation work between different systems.</p>",
+   "lines": [
+    97,
+    97
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tool Calling</strong> is the model's ability to request an operation in an agreed format. The common form, Function Calling, expresses the request as a tool name plus structured arguments. This book uses the term &quot;tool calling&quot; throughout.</p>",
+   "lines": [
+    99,
+    99
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take a weather query for Beijing. The model can write out the city name, but the actual temperature appears in context only after the Harness performs the query. Here are the messages for this call, in four steps:</p>",
+   "lines": [
+    101,
+    101
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">Step 1: declare the tool            Step 2: model decides to call\ntools: [{                          assistant: {\n  name: &quot;get_weather&quot;,               tool_calls: [{\n  parameters: {                        id: &quot;call_1&quot;,\n    city: &quot;string&quot;                     function: &quot;get_weather&quot;,\n  }                                    arguments: {city: &quot;Beijing&quot;}\n}]                                   }]\n                                   }\n\nStep 3: result appended to context  Step 4: model replies from result\ntool: {                            assistant: {\n  tool_call_id: &quot;call_1&quot;,              content: &quot;Beijing today: 28°C, sunny.&quot;\n  content: '{&quot;temp&quot;:28,&quot;sky&quot;:&quot;sunny&quot;}'\n}                                  }</code></pre>",
+   "lines": [
+    103,
+    118
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Here, <code>call_1</code> links the tool's return value to the call request. The developer describes how to call the tool, writes the function that queries the weather, and hands the result back to the model; the model decides whether to call, which tool to call, and what arguments to pass. Chapter 2 examines the API message structure further.</p>",
+   "lines": [
+    120,
+    120
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When designing tools, start by providing just enough capability. For basic arithmetic, a calculator with clearly defined parameters is enough; once the task grows to reading spreadsheets, cleaning missing values, computing statistics, and plotting charts, a constrained Python code interpreter makes it easier to combine these steps. As general-purpose capability expands, isolation and resource management have to keep pace: code runs in a sandbox, network access is off by default, file access is confined to an authorized working directory, and limits are placed on execution time, CPU, memory, and output size.</p>",
+   "lines": [
+    122,
+    122
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To record one run, a single logging tool will do. A task that runs for hours or even days is better served by a controlled virtual working directory that holds plans, intermediate results, run logs, and final artifacts, so the Agent can pick up its work across multiple runs. The directory should restrict readable and writable paths, capacity, and file types, and check whether a path crosses the authorized boundary.</p>",
+   "lines": [
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Operations such as payments, data deletion, sending email, and production deployment carry higher risk or are governed by explicit business rules. They are best wrapped as dedicated tools with clear parameters, restricted permissions, and end-to-end auditability, with previews and human confirmation added where necessary. <strong>General-purpose foundational capabilities support composition and exploration; dedicated tools enforce the constraints and business rules for high-risk operations.</strong></p>",
+   "lines": [
+    126,
+    126
+   ]
+  }
+ ]
+}

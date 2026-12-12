@@ -1,0 +1,34 @@
+{
+  "family": "run-loop",
+  "answers": [
+    {
+      "id": "C1-S013-1",
+      "modelCalls": 2,
+      "toolMessages": 1,
+      "totalMessages": 5,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "C1-S013-2",
+      "modelCalls": 2,
+      "toolMessages": 2,
+      "totalMessages": 6,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "outcome": "round_limit"
+    }
+  ]
+}
