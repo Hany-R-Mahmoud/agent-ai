@@ -312,6 +312,11 @@ export function createGame({ chapter, cases, labs = [] }) {
     chapter, labs, rules,
     reset, act, legal, tags, subscribe: (f) => (listeners.add(f), () => listeners.delete(f)),
     isOpen: openable,
+    // a harness episode (window.__GA__.reset without ?step=) is one playable bench picked by seed: it ends 'won', on a blank in-memory save
+    episodeStep: (seed) => {
+      const ok = steps.filter((x) => x.type === 'challenge' && plugins[x.family] && cases[x.family] && x.firstPass?.length && x.firstPass.every((c) => cases[x.family].cases.some((y) => y.id === c)));
+      return ok.length ? ok[Math.abs(seed) % ok.length].step : null;
+    },
     roomLit: (r) => roomLit(steps, s.done, r),
     // the engine build of the capsule as sent (messages ribbons need it)
     sent: () => plug().engineBuild(ctx()),

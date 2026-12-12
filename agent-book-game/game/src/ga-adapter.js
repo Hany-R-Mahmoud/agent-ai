@@ -11,7 +11,8 @@ export function installGA(game) {
     // ?step=<id> starts on that step (any step, open or not) and the run ends when it is done
     reset(seed) {
       const want = Number.isInteger(seed) ? seed : Number(params.get('seed')) || 1;
-      game.reset(want, params.get('step'));
+      // no ?step= and no builder ?hook=1: one bench picked by seed, so an agent episode ends and replays the same every time
+      game.reset(want, params.get('step') || (params.get('hook') === '1' ? null : game.episodeStep(want)));
     },
     state: jsonState,
     // won when the current step is done in this run: a `?step=` run stops there; a full run walks on to the next step.
@@ -34,4 +35,19 @@ export function installGA(game) {
   if (params.get('hook') === '1') {
     window.__abg = { jump: (step) => game.jump(step), finishAll: () => game.finishAll(), state: jsonState };
   }
+  // ga verify needs every legal action, idle included, to have a clickable [data-ga-action]. The game has no Wait button: a 1 px control, invisible and outside the tab order, stands for it.
+  const idle = document.createElement('button');
+  idle.type = 'button';
+  idle.tabIndex = -1;
+  idle.setAttribute('aria-hidden', 'true');
+  idle.dataset.gaAction = 'idle';
+  Object.assign(idle.style, { position: 'fixed', left: '0', bottom: '0', width: '1px', height: '1px', padding: '0', border: '0', opacity: '0', zIndex: '1' });
+  idle.addEventListener('click', () => game.act('idle'));
+  document.body.append(idle);
+  // The title screen otherwise holds still (ga verify render wants motion within 1.5 s): its button takes the halo pulse the bench "target" knob already uses (box-shadow only, so the click target never moves). shortcut: inline style, move to style.css (app.js owner) when it can.
+  const app = document.getElementById('app');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const pulse = () => { const go = app.querySelector('.title .go'); if (go && motion.matches) go.style.animation = 'target-pulse 1s ease-in-out infinite'; };
+  new MutationObserver(pulse).observe(app, { childList: true });
+  pulse();
 }
