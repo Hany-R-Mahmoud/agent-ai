@@ -51,6 +51,22 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | # | Blocker | Evidence | Unlock |
 |---|---|---|---|
 | D-1 | **Closed 2026-12-11** (`5348cef`): all 15 owner images in `game/art/`; title (key art / tall key art), bench Clerk and tab icon show them at both sizes, no grey shape left. Still to show, each in its own spec (not blockers): `area-ch2` and six `part-*` (Spec 2 area and part openings), `chapter-end` (Spec 8), three icons in the manifest (Spec 7), `social.png` only if the owner publishes. Was: 0 of 14 owner images in `assets/`: `icon-512.png` 512×512, `icon-192.png` 192×192, `icon-maskable-512.png` 512×512, `key-art.webp` 1600×1200, `key-art-tall.webp` 1080×1920, `area-ch2.webp` 1600×1200, `part-api.webp`, `part-cache.webp`, `part-prompts.webp`, `part-skills.webp`, `part-status.webp`, `part-compression.webp`, `chapter-end.webp` (each 1200×900), `social.png` 1200×630; plus the concept's added slot `cast-clerk.webp` 900×1200 transparent (GATE 1, kept by default). Grey placeholder shapes stand in (D9). | `assets/` empty at start (dispatcher brief). Prompts written only after OWNER GATE 1 (`visual-assets-prompt.md`). | Owner sends images; dispatcher runs `/orchestrator-workflow assets agent-book-game`. |
+| D-2 | **Open 2026-12-12**: `i18n` FAIL: step 3 text "Example: lowering $80 a month to $60 ..." clips (desktop and phone) | `.logs/close-final-verify.log` | Owner decision after the demo |
+| D-3 | **Open 2026-12-12**: `copy` FAIL: sentence "A Coding Agent typically needs three kinds of background: ..." above the plain-language limit | `.logs/close-final-verify.log` | Owner decision after the demo |
+| D-4 | **Open 2026-12-12**: `firstlook` NOT_RUN: needs an independent newcomer review (`qa/firstlook.json`) | `.logs/close-final-verify.log` | Owner decision after the demo |
+| D-5 | **Open 2026-12-12**: `blind` NOT_RUN / stale FAIL: no isolated blind report for this build; `blind-3` never reached an ending; not re-run, owner decision 2026-12-12 | `.logs/close-final-verify.log`, `agent-book-game/qa/playtest-v2.json` | Owner decision after the demo |
+| D-6 | **Open 2026-12-12**: `ux` HUNG: no result after 1385 s, stopped by PID at the 25-minute limit; page/browser closed | `.logs/close-final-verify.log` | Owner decision after the demo |
+| D-7 | **Open 2026-12-12**: `anim` FAIL (test tool): "browser.newContext: Target page, context or browser has been closed" after the `ux` stop; not re-run | `.logs/close-final-verify.log` | Owner decision after the demo |
+| D-8 | **Open 2026-12-12**: `art` FAIL (test tool): same closed-browser crash; earlier Run 2c art findings (A2, A9, A15-A17) stay open | `.logs/close-final-verify.log`, `.logs/report-verify-2c.log` | Owner decision after the demo |
+| D-9 | **Open 2026-12-12**: `world` FAIL (test tool): same closed-browser crash; earlier world fill 10%/12% finding stays open | `.logs/close-final-verify.log`, `.logs/verify-2-ga-c.log` | Owner decision after the demo |
+| D-10 | **Open 2026-12-12**: `life` FAIL (test tool): same closed-browser crash; not re-run | `.logs/close-final-verify.log` | Owner decision after the demo |
+| D-11 | **Open 2026-12-12**: `outcome` FAIL: idle 0/6, random 0/40, informed 12/12 won; "no agent ever lost" | `.logs/close-final-verify.log` | Owner decision after the demo |
+| D-12 | **Open 2026-12-12**: `difficulty` NOT_RUN: 0/12 episodes completed (closed browser); earlier Run 2 finding: only 2 measurable beats | `.logs/close-final-verify.log`, `.logs/verify-2-ga-f.log` | Owner decision after the demo |
+| D-13 | **Open 2026-12-12**: `dominance` NOT_RUN: 0/40 episodes completed (closed browser); Run 2 was HUNG | `.logs/close-final-verify.log`, `.logs/verify-2-ga-g.log` | Owner decision after the demo |
+| D-14 | **Open 2026-12-12**: `groundTruth` NOT_RUN: 0/12 episodes completed (closed browser); Run 2 was HUNG | `.logs/close-final-verify.log`, `.logs/verify-2-ga-h.log` | Owner decision after the demo |
+| D-15 | **Open 2026-12-12**: `spec` FAIL: 19 of 19 not assessed; `review` belongs to an older playable build | `.logs/close-final-verify.log` | Owner decision after the demo |
+| D-16 | **Open 2026-12-12**: `review` stale FAIL: not re-run, owner decision 2026-12-12; last result `review-2` | `agent-book-game/qa/review.json` | Owner decision after the demo |
+| D-17 | **Open 2026-12-12**: `art-review` stale FAIL: not re-run, owner decision 2026-12-12; `art-review-3` mean 2.9 (below 3.5) | `agent-book-game/qa/art-review.json` | Owner decision after the demo |
 
 ## Prompt findings
 | # | Spec section | Prompt says | Data needs | Built |
@@ -63,6 +79,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 
 ## Next
+
+- Chapter 2 demo closed on 2026-12-12. Next: chapter pipeline and new rules (owner).
 
 - Gate 4 feedback received 2026-12-12. Exact words and the reviewed build ID are in `docs/gate4-feedback.md`. Stage B starts with the reading and text fixes, then tracks each reported problem through repair and verification.
 

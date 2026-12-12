@@ -1,4 +1,4 @@
-Done with deferred blockers: 0
+Done with deferred blockers: 16
 
 # Agent Book Game — Owner Gate 4 Report (Chapter 2: Context Engineering)
 
@@ -8,7 +8,7 @@ The Agent Book game teaches Chapter 2, “Context Engineering,” of Bojie Li's 
 
 ## 2. Checks
 
-Latest result wins across `verify-2`, `verify-2b`, and `verify-2c` (`docs/verify/2026-12-12-run2.md`, `agent-book-game/qa/`).
+Latest result wins across `verify-2`, `verify-2b`, and `verify-2c` (`docs/verify/2026-12-12-run2.md`, `agent-book-game/qa/`). The close run (2026-12-12, `main` after the harness merge, rows marked "Close run" at the end of the table) supersedes those results for the same check.
 
 | Check | Source / Run | Result | Counts / Notes | Evidence / Log |
 | --- | --- | --- | --- | --- |
@@ -54,6 +54,20 @@ Latest result wins across `verify-2`, `verify-2b`, and `verify-2c` (`docs/verify
 | `ga verify`: `blind` | Run 2c | FAIL | `"the blind player never reached an ending"` (`blind-3` in `qa/playtest-v2.json`) | `.logs/report-verify-2c.log` |
 | `ga verify`: `art` | Run 2c | FAIL | live A2 (14× `outsideShare: 1`) & A9 failed; A1, A8 `NOT_RUN`; A15–A17 staging missing; record PASS w/ warning | `.logs/report-verify-2c.log` |
 | `ga verify`: `ux` | Run 2c | HUNG | silent 15 min after `[ga] ux started`, stopped at 11:36 (exit 144; subset JSON recorded page crash) | `.logs/report-verify-2c.log` |
+| `node tools/check.mjs` (after `build-data`, `build-sw`) | Close run | PASS | 77 files, 0 failed | `.logs/close-final-build.log` |
+| Unit tests (`node --test --test-concurrency=1 tests/*.test.mjs`) | Close run | PASS | 428/428 pass, 0 fail | `.logs/close-final-unit.log` |
+| E2E (`tests/e2e/*.test.mjs`, serial) | Close run | PASS | 58/58 pass, 0 fail (169 s) | `.logs/close-final-e2e.log` |
+| `npx ga spec-check agent-book-game --lint` | Close run | PASS | contract well formed | `.logs/close-final-spec.log` |
+| `ga verify`: `launch`, `render`, `input`, `restart`, `coreLoop`, `feel`, `onboarding`, `readability`, `assets` | Close run | PASS | nine suites pass | `.logs/close-final-verify.log` |
+| `ga verify`: `i18n` | Close run | FAIL | step 3 text `"Example: lowering $80 a month to $60 earns the commission; cancelling ..."` clips (desktop and phone, `1001/informed`) | `.logs/close-final-verify.log` |
+| `ga verify`: `copy` | Close run | FAIL | `"A Coding Agent typically needs three kinds of background: ..."` above the plain-language limit | `.logs/close-final-verify.log` |
+| `ga verify`: `outcome` | Close run | FAIL | idle 0/6, random 0/40, informed 12/12 won; "no agent ever lost" | `.logs/close-final-verify.log` |
+| `ga verify`: `spec` | Close run | FAIL | 19 of 19 not assessed; `review` belongs to an older playable build (not re-run, owner decision 2026-12-12) | `.logs/close-final-verify.log` |
+| `ga verify`: `ux` | Close run | HUNG | ran 1385 s with no result; stopped by PID at the 25-minute limit; log shows "page.evaluate: Target page, context or browser has been closed" | `.logs/close-final-verify.log` |
+| `ga verify`: `anim`, `art`, `world`, `life` | Close run | FAIL (test tool) | "browser.newContext: Target page, context or browser has been closed" within milliseconds after the `ux` stop; not real results, not re-run | `.logs/close-final-verify.log` |
+| `ga verify`: `difficulty`, `dominance`, `groundTruth` | Close run | NOT_RUN | 0 episodes completed, same closed-browser message | `.logs/close-final-verify.log` |
+| `ga verify`: `firstlook`, `blind` | Close run | NOT_RUN | `firstlook` needs an independent newcomer; `blind` has no isolated report for this build (not re-run, owner decision 2026-12-12) | `.logs/close-final-verify.log` |
+| `ga verify`: `notext`, `coverage`, `determinism`, `env`, `mastery` | Close run | NOT_APPLICABLE | per `ga.json` | `.logs/close-final-verify.log` |
 
 ## 3. Page table (`390×844` and `1280×800`, from `docs/verify/pages.md`)
 
@@ -114,9 +128,20 @@ Measured on `darwin` with Chromium `159.0.8154.6` using system math fonts (`Temm
 | 2 | `R17` | Exception to rule 1 (no quizzes): the 9 ungraded thought questions ask for a written answer and show the book's reference answer (`D6`). | None in Runs 2/2b/2c (`spec` Run 2c is `not_assessed` across all 19 rows due to stale `review-2`; in `review-2` `R17` was `built`, whereas `review-1` had `R17` missing before `fix-play`). Waives only "no quizzes", not building the questions. | No failing check excused in Runs 2/2b/2c. |
 | 3 | `R19` | Exception to rule 5 (game mode art): owner images and grey placeholders replace generated/code-drawn key art; 17 book figures inside reading pages are licensed content (`Apache-2.0` in contract). | `assets` (`PASS`, 17 owner-authorized files); `art.shots` (`NOT_APPLICABLE`, `A13` relative to supplied board), `art.style` (`PASS`, no style pack). `review-2` (`qa/review.json`) flags a paperwork mismatch (`LicenseRef-Owner-Authorized` vs `Apache-2.0`, no `THIRD_PARTY_NOTICES.md`). Does not excuse `art` live `A2`/`A9` or missing `A15–A17` staging. | `assets` / `art.style` PASS; no failing check excused in Runs 2/2b/2c. |
 
-## 5. Known problems (O-8: fix rounds cut after round 3)
+## Gate 4 repairs
+
+- Reading: `d403a3f`
+- Rooms: `e2c68ca`
+- Benches and modal: `e014989`
+- Engine: `c1fd231`
+- Delegation: `a7c7fdc`
+- Harness (adapter, controls, animation cases, bench layouts): `f9d13e9`, merged in `7080bdb`
 
 Rounds used / left at O-8 (`PROGRESS.md`): **art/look** `3 of 3` (0 left; round 3 = `art-review-3` review only), **readability** `2 of 3` (1 left; now **PASS** in `verify-2b`), **phone** `2 of 3` (1 left), **blind-driven play** `3 of 3` (0 left; round 3 = `blind-3` review only; earlier O-6 slice rounds `3 of 3` used), **onboarding** `1 of 3` (2 left; now **PASS** in `verify-2b`), **harness G6/G7** `3 of 3` (0 left).
+
+## 5. Known problems (O-8: fix rounds cut after round 3)
+
+**Close run, 2026-12-12 (owner decision):** `review`, `art-review` and `blind` were not re-run. Their last results below stay as known problems, marked "not re-run, owner decision 2026-12-12". The `ga verify` suites that crashed or did not run in the close run (`ux` HUNG; `anim`, `art`, `world`, `life`, `difficulty`, `dominance`, `groundTruth`) are a test-tool problem and were not re-run. Deferred blockers (16): `i18n`, `copy`, `firstlook`, `blind`, `ux`, `anim`, `art`, `world`, `life`, `outcome`, `difficulty`, `dominance`, `groundTruth`, `spec`, `review`, `art-review`. Log paths are in `PROGRESS.md` Appendix D.
 
 ### Art-review-3 (`agent-book-game/qa/art-review.json`; art/look 3 of 3 used, 0 left, review only)
 - `art-review-3` overall: verdict **FAIL**, mean **2.9** (animation 2, effects 2, life 2; silhouette 3, material 3, lighting 3, composition 3, ui 3; palette 4, identity 4); motion not assessed (still captures only; later benches reached by seeding save) — `agent-book-game/qa/art-review.json` (art/look 3 of 3).
