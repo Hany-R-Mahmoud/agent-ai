@@ -140,6 +140,11 @@
   .sop-shelf { order: 2; }
   .sop-railbox { order: 3; }
   .sop .pr-lane { order: 4; }
+  /* fix-phone: the five gates (44 px rows, no gap) fit above the fold at 390 x 844; the shelf caption stays for screen readers (its section is labelled) */
+  .sop-parcel { padding: 4px 0 2px; }
+  .sop-parcel .pr-slot { min-height: 0; padding: 4px; }
+  .sop-shelf .pr-cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sop-rail { gap: 0; }
 }
 .sop-parcel .pr-slot { flex-direction: row; flex-wrap: wrap; }
 .sop-parcel .pr-drop { flex: 1; }
