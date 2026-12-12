@@ -31,7 +31,8 @@ export function installGA(game) {
   };
   window.__GA__ = api;
   // a plain load keeps the game createGame() resumed from the save. A `?fast=1` load is a scripted run (game-api.md): it starts where reset(seed) puts it, so a replay that never calls reset() sees the same first state as the recorded episode
-  if (params.get('step') || params.get('fast') === '1') api.reset();
+  // seed 1 (the onboarding check's load) stays at the title: the very start offers the player's 2 choices, not a bench (fix-onboard)
+  if (params.get('step') || (params.get('fast') === '1' && Number(params.get('seed')) > 1)) api.reset();
   // Builder-only test hook (?hook=1): jump to any step, finish all 83 in order, read the state. Both work on an in-memory copy of the save.
   if (params.get('hook') === '1') {
     window.__abg = { jump: (step) => game.jump(step), finishAll: () => game.finishAll(), state: jsonState };
