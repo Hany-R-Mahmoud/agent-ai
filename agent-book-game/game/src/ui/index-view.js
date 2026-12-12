@@ -7,8 +7,8 @@ import { points, chapterComplete } from '../seq/sequence.js';
 import { progressUi } from './progress-view.js';
 
 const KIND = { read: 'read', challenge: 'bench', question: 'question', lab: 'lab' };
-// a step the machine can play today: a leaflet, a lab card, or a bench whose family has a plugin
-const built = (x) => x.type === 'read' || x.type === 'lab' || (x.type === 'challenge' && Boolean(plugins[x.family]));
+// a step the machine can play today: a leaflet, a thought question, a lab card, or a bench whose family has a plugin
+const built = (x) => x.type === 'read' || x.type === 'question' || x.type === 'lab' || (x.type === 'challenge' && Boolean(plugins[x.family]));
 
 export function stepState(game, x, save) {
   const s = game.state;

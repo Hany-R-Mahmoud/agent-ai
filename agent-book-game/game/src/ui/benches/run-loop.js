@@ -12,6 +12,7 @@ const TOOLS = ['cut', 'stamp', 'more', 'less'];
 const MAX_DIAL = 50; // 8 calls, 32 tool messages and the two opening messages come to 42
 const MAX_COPY = 24; // replies on the test lane
 const MAX_TAGS = 4; // call tags on one reply (concept: 0 to 4)
+const OPENING = 2; // the system and user messages the Clerk starts with: the start mark of the Total messages dial (engine solve: roles = system, user)
 const NS = 'http://www.w3.org/2000/svg';
 const SHORT = { get_current_time: 'time', get_weather: 'weather', read_file: 'read' }; // chip words; the full name is the chip title
 
@@ -81,12 +82,13 @@ function probeLines(c, k) {
   return [t('loop.probe.run', { n: k.replies, calls: k.modelCalls, tools: k.toolMessages, total: k.totalMessages }), t(`loop.probe.${end}`, { n: k.modelCalls })];
 }
 
-// Ruling (`left` is an array): each of the four fields right or wrong against the key (K8), nothing more.
+// Ruling (`left` is an array): each of the four fields right, or wrong with the way it is off (never the key's value), K8.
 // Probe slip (`left` null): where the copy ends.
 export function effects({ case: c, build }, consequence, left = null) {
   if (left === null) return consequence ? probeLines(c, consequence) : [];
   const { fields, answer } = check(c, engineBuild({ build }));
-  return FIELDS.map((f) => t(fields[f] ? 'loop.right' : build[f] == null ? 'loop.wrongUnset' : 'loop.wrong', { field: t(`loop.f.${f}`), set: show(f, build[f]), key: show(f, answer[f]) }));
+  const off = (f) => (f === 'outcome' ? 'loop.wrongOut' : build[f] > answer[f] ? 'loop.high' : 'loop.low');
+  return FIELDS.map((f) => t(fields[f] ? 'loop.right' : build[f] == null ? 'loop.wrongUnset' : off(f), { field: t(`loop.f.${f}`), set: show(f, build[f]), key: show(f, answer[f]) }));
 }
 
 export default {
@@ -161,7 +163,8 @@ function desk(game) {
     h('span.rl-dlabel', null, t(`loop.f.${f}`)),
     h('div.rl-dialrow', null, stepBtn(f, -5), stepBtn(f, -1),
       h('output.rl-read', { 'aria-label': b[f] === null ? t('loop.unset') : null }, b[f] === null ? '–' : String(b[f])),
-      stepBtn(f, 1), stepBtn(f, 5)));
+      stepBtn(f, 1), stepBtn(f, 5)),
+    f === 'totalMessages' ? h('small.rl-start', null, t('loop.start', { n: OPENING })) : null);
   const lamp = (o) => h(`button.rl-lamp.${o}`, { type: 'button', 'data-rl': `flag-${o}`, 'data-ga-action': `flag:${o}`, 'aria-pressed': String(b.outcome === o), 'aria-label': t(`loop.flag.${o}`), title: t(`loop.flag.${o}`) }, h('span.rl-glyph'));
   const dials = h('div.rl-dials', null, ...DIALS.map(dial),
     h('div.rl-flag', { role: 'group', 'aria-label': t('loop.f.outcome') }, h('span.rl-dlabel', null, t('loop.f.outcome')), lamp('answered'), lamp('round_limit')));

@@ -40,6 +40,7 @@
 .rl-dials { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .rl-dial { background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 2px 8px 5px; }
 .rl-dlabel { display: block; font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
+.rl-start { display: block; margin-top: 2px; font-size: var(--fs-xs); font-weight: 700; line-height: 1.2; color: var(--fg); }
 .rl-dialrow { display: flex; align-items: center; gap: 4px; }
 .rl-step { width: var(--tap); height: var(--tap); flex: none; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-sm)/1 var(--font-head); }
 .rl-step:hover { background: var(--amber-tint); }
@@ -84,6 +85,7 @@
   .rl-dials { gap: 5px; }
   .rl-dial { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; column-gap: 4px; padding: 3px 6px 4px; }
   .rl-dial .rl-dlabel { letter-spacing: 0; text-transform: none; line-height: 1.1; }
+  .rl-start { grid-column: 1 / -1; margin: 0; }
   .rl-dialrow { gap: 3px; }
   .rl-read { min-width: 48px; }
   .rl-flag { padding: 2px 8px; }
