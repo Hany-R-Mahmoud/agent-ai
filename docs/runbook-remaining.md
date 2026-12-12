@@ -3,15 +3,14 @@
 How this works. You (the agent reading this) do the steps below and write `docs/run-report.md`. Later the owner asks a separate Claude session (the dispatcher) to check your report. That session re-checks every acceptance line itself with git, files and processes, so a step counts as DONE only with evidence it can reproduce.
 
 Start prompt for the owner to give you:
-`Use GPT-6.2 Sol at medium as lead and Antigravity 3 (Gemini 4 Hydrogen at extra high) as the only subagent provider. Read docs/runbook-remaining.md and resume Stage A from the first row that is not DONE. Update docs/run-report.md after every step.`
-(Stage B: same, with "Stage B" and the owner's feedback saved in `docs/gate4-feedback.md`.)
+`Use GPT-6.2 Sol at medium as lead and Gemini 4 Hydrogen at extra high on the owner-selected Antigravity instance. Read docs/runbook-remaining.md and resume from the first row that is not DONE in docs/run-report.md. Update the run report after every step.`
 
 ## Orchestration
 
 - GPT-6.2 Sol at medium owns sequencing, verification, local commits, the run report and the owner gate.
-- Use T3 `delegate_task` with provider instance `antigravity` (Antigravity 3), driver `antigravity`, model `gemini-4-hydrogen`, and `options: {"thought_level":"xhigh"}`. Run at most one assignment at a time.
+- Use T3 `delegate_task` with provider instance `antigravity_antigravity_8` (Antigravity 8, selected after the account switch), driver `antigravity`, model `gemini-4-hydrogen`, and `options: {"thought_level":"xhigh"}`. Run at most one assignment at a time.
 - Reuse the provider, with a new child run for each assignment. For fresh-eyes checks, give each child only its brief and the required session inputs. Keep results from other reviews and prior implementation context out of the prompt.
-- A1 and A2 are already DONE at `cb3364f`. Resume at A3. The Antigravity 3 connectivity check passed with `READY`.
+- Stage A and the owner feedback record are complete. Resume repairs in B2 from `docs/run-report.md`.
 
 ## The project in short
 - A static browser game that teaches the book "AI Agents in Depth" (Chapter 2, Context Engineering). Built with the Game-Anything harness (`npx ga ...`, installed inside the build; Node 24). No database, no sign-in.
@@ -26,7 +25,7 @@ Start prompt for the owner to give you:
 ## Rules
 1. Read `PROGRESS.md` only with search plus offset and limit: `## Next`, `## Executor notes`, `## Appendix D`, `## Prompt findings`. Never read a whole long file.
 2. Build-only: local commits in BF. No GitHub, no push, no deploy, no publish. Commit nothing outside BF.
-3. Save each delegated assignment in `BF/docs/briefs/<id>.md`. Use T3 worktree isolation for a code-writing assignment. For A3, use the shared checkout and give the writer ownership of `REPORT.md` only. If Antigravity 3 fails to start or complete a required assignment, record the exact error and mark the step BLOCKED.
+3. Save each delegated assignment in `BF/docs/briefs/<id>.md`. Use T3 worktree isolation for a code-writing assignment. For A3, use the shared checkout and give the writer ownership of `REPORT.md` only. If the selected provider fails to start or complete a required assignment, record the exact error and mark the step BLOCKED.
 4. Test once. Do not re-run checks nobody asked for.
 5. Never print process environments: no `pgrep -fl`, no `ps e` (they can print a token). `pgrep -f "<pattern>"` prints PIDs only. Stop only a process you started, by PID. A `ga` run silent for 15 minutes is hung: stop it by PID and record it as hung.
 6. Before you stop for any reason, stop every background task and server you started. The only exception: `npx ga serve` at OWNER GATE 4 stays running for the owner.
@@ -51,7 +50,7 @@ Stage A ends when A1 to A5 are DONE. Stop there. The owner plays the game and wr
 Read these two files first: `~/.claude/skills/orchestrator-workflow/references/game-mode.md` and `~/.claude/skills/orchestrator-workflow/references/lead.md` (sections "Owner gates", "Checks", "P5 Finish").
 - **B1 Record the verdict.** As step 5 of "Owner gates" in `game-mode.md`: the owner's exact words, the build ID from `npx ga build-id agent-book-game`, the requirement IDs. Invent nothing.
 - **B2 Fixes the owner asked for.** At most 3 rounds per failure group (O-8 cut only the earlier rounds, not these). Merge per rule 7.
-- **B3 Re-run the stale reviews** on the changed build: `review`, `art-review`, `blind`. Delegate each review to a new Antigravity 3 child with fresh eyes, one at a time. Prepare with `npx ga session <kind> agent-book-game ...` as `game-mode.md` says and import with `npx ga session <kind> agent-book-game --finish <session.json>`. Then run `npx ga verify agent-book-game` (output to `.logs/`).
+- **B3 Re-run the stale reviews** on the changed build: `review`, `art-review`, `blind`. Delegate each review to a new child on the selected provider with fresh eyes, one at a time. Prepare with `npx ga session <kind> agent-book-game ...` as `game-mode.md` says and import with `npx ga session <kind> agent-book-game --finish <session.json>`. Then run `npx ga verify agent-book-game` (output to `.logs/`).
 - **B4 P5 Finish.** As in `lead.md`: sweep, speed pass, design audit and `DESIGN.md`, a fresh-eyes tester pass over the journeys, `AGENTS.md` (append a `## This build` section, never replace Game-Anything's text), `REPORT.md` first line, commit. Skip the Arabic review (the game is English only) and any Docker step (no database).
 - **B5 Finish check.** `python3 ~/.claude/skills/orchestrator-workflow/scripts/owf.py status <BF>` reports database none, 0 uncommitted files, and the report line `Done with deferred blockers: N`. The last commit has the subject `FINISHED`.
 

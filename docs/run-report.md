@@ -19,7 +19,7 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 | ID | Step | Status | Evidence | Acceptance |
 |---|---|---|---|---|
 | B1 | Record the owner's verdict | DONE | `npx ga build-id agent-book-game` matched the Gate 4 digest. A text comparison confirmed the wording in `docs/gate4-feedback.md` matches `agent-book-game/requirements.json` verbatim. `npx ga spec-check agent-book-game --lint` returned “contract is well formed.” `kill -TERM 41030` stopped the review server and command session 40015 exited 143. | owner's exact words stored; build ID recorded; nothing invented |
-| B2 | Fixes the owner asked for | BLOCKED | Reading and backgrounds merged. Antigravity 3 reached its individual quota during `docs/briefs/gate4-benches-r1.md`. The bench worktree contains no source edits. Resume that brief when the quota resets. | each feedback item mapped to a commit or a stated reason; check 75+/0 after merges |
+| B2 | Fixes the owner asked for | DOING | Reading and backgrounds merged. The owner switched to Antigravity 8 after Antigravity 3 reached its quota. T3 lists Gemini 4 Hydrogen at extra high on the new active instance. Resume `docs/briefs/gate4-benches-r1.md`; the prior bench worktree contains no source edits. | each feedback item mapped to a commit or a stated reason; check 75+/0 after merges |
 | B3 | Re-run stale reviews, then `ga verify` | TODO | | `qa/review.json`, `qa/art-review.json`, a blind result dated after the last code commit; `ga verify` log in `.logs/` |
 | B4 | P5 Finish | TODO | | sweep, speed pass, `DESIGN.md`, fresh-eyes result, `AGENTS.md` `## This build`; committed |
 | B5 | Finish check | TODO | | `owf.py status`: database none, 0 uncommitted, `Done with deferred blockers: N`; last commit `FINISHED` |
@@ -54,6 +54,7 @@ Use the Gate 4 report as the baseline. Record a commit and direct check for each
 - 2026-12-12 13:18 EET — Reading round 1 merged at `579019b`. Lead review added rail recalculation on resize, disposed the reader's observer and key handler, and corrected index focus. `node tools/build-data.mjs && node tools/build-sw.mjs && node tools/check.mjs`: 0 data/chapter problems, service worker `87a7728108fc`, 75 files checked, 0 failed. Started the room-art round.
 - 2026-12-12 14:09 EET — Rooms and R19 merged at `e2c68ca`. Lead capped canvas resolution at twice CSS size and stopped scheduling frames while the canvas is detached. Regenerated data and cache, then `node tools/check.mjs` passed 76/76 and `npx ga spec-check agent-book-game --lint` reported “contract is well formed.” `node --test --test-concurrency=1 tests/e2e/reading-r1.test.mjs tests/e2e/j1-first-two-minutes.test.mjs tests/e2e/j8-offline.test.mjs` passed 7/7. Bench round follows.
 - 2026-12-12 14:16 EET — Bench round ended with “You have reached your Antigravity quota for this period.” The provider reported 2h17m17s until reset at failure. `git status --short --untracked-files=all` in the bench worktree showed only `?? node_modules`. `git diff --stat` was empty. No bench edits were merged.
+- 2026-12-12 14:22 EET — The owner switched accounts. The T3 capability check found Antigravity 8 as the only enabled Antigravity instance. Resuming the bench brief with the same model and reasoning level.
 
 ## Defaults taken without asking the owner
 (each with its reason)
