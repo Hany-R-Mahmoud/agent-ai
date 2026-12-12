@@ -5,7 +5,7 @@ For the agent that writes the packages for Chapters 3 to 10. Chapter 1 package: 
 ## What is already built (don't ask for it again)
 
 - The book hall with 10 chapter cards, the whole-book save (`agent-book-game:v2` in `localStorage`, per browser), `AB2` transfer codes, and old Chapter 2 saves and `AB1` codes.
-- Every built chapter is open. Entering one before the earlier chapters are done shows a notice with "Go anyway" and "Back" (U35).
+- Every built chapter is open. Entering a chapter for the first time before the earlier chapters are done shows a notice with "Go anyway" and "Back" (U35).
 - Per-chapter data: `content/chN/`, `data/chN/`, `game/data/chN/`, catalog `game/data/chapters.json`, room art `game/art/chN-*.webp`. `node tools/build-data.mjs` builds every chapter.
 - Bench families: the Chapter 2 families plus `sort-bins` (Chapter 1). List the family for each challenge in the package's `PREP.md` before asking for a new one.
 
