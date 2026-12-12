@@ -100,3 +100,10 @@ Chapter 1 run (execution prompt: `prompts/library/collections/ai-agent-book-game
 - [x] Stage E: E1 end-of-chapter checks and E2 open-chapter change complete. Results are in `docs/verify/2026-12-12-ch1.md` and open findings are in Appendix D.
 - [x] Chapter 1 closed 2026-12-12. Owner decision (2026-12-12): no full-chapter play and no `review`/`art-review`/`blind` unless the owner asks (`AGENTS.md` rules 4 and 5). Open failures: `REPORT.md` and Appendix D. Handoff for the next chapter packages: `docs/ch1-handoff.md`.
 - Next: the owner returns to the package-writing agent for Chapters 3 to 10. Each chapter run is stages A, C, D, E (Stage B is done).
+
+Chapter 3 run (owner: "execute", 2026-12-12; execution prompt `prompts/library/collections/ai-agent-book-games/03-agent-book-ch3/execution-prompt.md`, PKG3 = that folder). Lead Opus 5.5 high in this session; executor `gpt-6.2-sol` low through `delegate_task`, same as Chapter 1.
+
+- [ ] Stage A: PKG3 data (worker `ch3-stage-a-writer`, brief in `docs/briefs/`).
+- [ ] Stage C: catalog entry built, first room plays, screenshots to the owner, no wait.
+- [ ] Stage D: rest of Chapter 3.
+- [ ] Stage E: end-of-chapter checks once (suite list in the execution prompt), `REPORT.md` "Chapter 3", Appendix D, commit `Chapter 3 closed`.
