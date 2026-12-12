@@ -37,12 +37,12 @@ Reusable for later chapters:
 
 ## Rules for later chapters
 
-Owner decision, 2026-12-12, after the Chapter 2 demo took about 35 hours, 14 of them in verify and review loops before the owner played it. These rules apply to every chapter after Chapter 2. The orchestrator-workflow skill carries the same test budget for all builds.
+Owner decision, 2026-12-12, after the Chapter 2 demo took about 35 hours, 14 of them in verify and review loops before the owner played it. These rules apply to every chapter added after the Chapter 2 demo, starting with Chapter 1. The orchestrator-workflow skill carries the same test budget for all builds.
 
 Chapter pipeline:
 1. A chapter is content on the existing game: reading units, key points, rulings, thought questions, cases and room art. Don't change the step machine, reading, save, transfer, style or harness adapter unless the chapter cannot be built without it; record the reason in `docs/PLAN.md`.
-2. Challenges reuse the existing bench families first. Before planning a chapter, list which existing family fits each challenge. A new family needs a written reason and counts against the chapter's time budget. The first task before Chapter 3 is an inventory of the 16 families, marking which work as general templates.
-3. Each chapter has a time budget in hours, written in `docs/PLAN.md` before work starts. When it runs out, stop, tell the owner what is left and wait.
+2. Challenges reuse the existing bench families first. Before planning a chapter, list which existing family fits each challenge. A new family needs a written reason in `docs/PLAN.md`. The family fit for Chapter 1 is in the Chapter 1 package's `PREP.md`.
+3. The lead decides the rooms from the chapter's challenges. For each room image, the lead writes a prompt in the chapter's `visual-assets-prompt.md`; the owner generates the images, and grey placeholder shapes stand in until they arrive.
 4. The owner plays the first finished room of the chapter before the rest is built. Their words decide what changes.
 
 Test budget:
