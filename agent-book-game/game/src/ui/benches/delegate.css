@@ -84,3 +84,14 @@
   .dg-hint { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
   .dg-hint .putdown { margin: 0; }
 }
+
+/* the two doors drawn in CSS (desktop): a desk with its legs, an arched annex door on its mat, so the panels carry art and not a lone line */
+@media (min-width: 601px) {
+  .dg-route { min-height: 200px; }
+  .dg-zone { position: relative; }
+  .dg-zone::before, .dg-zone::after { content: ""; position: absolute; left: 50%; translate: -50% 0; pointer-events: none; }
+  .dg-zone.main::before { bottom: 46px; width: min(76%, 150px); height: 24px; background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); }
+  .dg-zone.main::after { bottom: 12px; width: min(60%, 116px); height: 36px; border: solid var(--fg); border-width: 0 8px; }
+  .dg-zone.annex::before { bottom: 20px; width: 76px; height: 100px; background: radial-gradient(circle at 78% 58%, var(--amber) 0 5px, var(--fg) 5.5px 8px, transparent 8.5px), var(--violet-deep); border: 3px solid var(--fg); border-radius: 38px 38px 0 0; box-shadow: var(--shadow-sm); }
+  .dg-zone.annex::after { bottom: 10px; width: 110px; height: 10px; background: var(--pink); border: var(--bw) solid var(--fg); border-radius: var(--r-full); }
+}

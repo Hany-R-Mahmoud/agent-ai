@@ -23,7 +23,6 @@ export function labCard(game, st, stars = {}) {
     n || marked ? h('div.lmeta', null,
       n ? h('span.lstars', null, h('span.lrate', null, t('lab.rating')), h('span.lst', { role: 'img', 'aria-label': t('lab.stars', { n }) }, '★'.repeat(n) + '☆'.repeat(3 - n))) : null,
       marked ? h('span.labbadge', null, t('lab.badge')) : null) : null,
-    h('p', null, t(code ? 'lab.note' : 'lab.nocode')),
     h('div.cardrow', null,
       code ? h('a.pill', { href: lab.url, target: '_blank', rel: 'noopener', 'aria-label': t('lab.linkAria', { id: st.lab }) }, t('lab.link')) : null,
       h('button.pill', { type: 'button', 'data-ga-action': 'mark', 'aria-pressed': String(marked), onclick: () => { refocus = true; } }, t(code ? 'lab.mark' : 'lab.markNo')),

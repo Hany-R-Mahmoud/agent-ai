@@ -146,7 +146,6 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
 
 /* title */
 .title::before { content: ""; position: absolute; left: -120px; bottom: -120px; width: 380px; height: 380px; border-radius: 50%; background: var(--amber); }
-.title::after { content: ""; position: absolute; right: 8px; top: 60px; width: 90px; height: 90px; border-radius: 50%; background: var(--pink); }
 .plate { position: absolute; z-index: 2; left: 50%; translate: -50% 0; width: min(1066px, 100%); top: 63%; bottom: 0; background: var(--white); border: var(--bw) solid var(--fg); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background-image: var(--dots-violet); background-size: var(--dots-size); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
 .eyebrow { font-size: var(--fs-sm); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 2px 16px; }
 .plate h1 { font-size: var(--fs-4xl); line-height: 1; letter-spacing: -.02em; padding-bottom: 14px; background: var(--squiggle) repeat-x center bottom / var(--squiggle-size); }
@@ -233,7 +232,7 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
   .tab { bottom: 12px; } .tab.back { left: 14px; } .tab.next { right: 14px; }
   .effects li { font-size: var(--fs-base); }
   .rule .statement { font-size: var(--fs-base); }
-  .plate { left: 0; translate: none; width: 100%; top: max(44%, calc(85vw + 10px)); gap: 16px; } /* starts right under the hatch art (it fills about 85% of the width in height), so no cream band shows */
+  .plate { left: 0; translate: none; width: 100%; top: max(44%, calc(85vw + 10px)); gap: 12px; } /* starts right under the hatch art (it fills about 85% of the width in height), so no cream band shows */
   .plate h1 { font-size: var(--fs-4xl); max-width: 340px; }
   .go { width: 280px; }
 }
@@ -390,6 +389,7 @@ button.irow:hover { background: var(--violet-tint); }
 /* slice-look: owner art placement (moved here from art/slots.css), the probe slip beside the Clerk, the forward pill, focus on outlined controls, reduced motion */
 .window .clerk { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: 202px; height: 270px; object-fit: contain; object-position: 50% 100%; }
 .title .key { position: absolute; z-index: 1; left: 50%; translate: -50% 0; top: 0; width: min(1066px, 100%); height: 100%; object-fit: cover; object-position: 50% 0; }
+@media (min-width: 1067px) { .title .key { -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); } } /* wider than the art: its side edges fade into the page */
 @media (max-width: 600px) {
   .window .clerk { width: 150px; height: 200px; }
   .title .key { left: 0; translate: none; width: 100%; height: 82%; }
@@ -406,7 +406,7 @@ button.irow:hover { background: var(--violet-tint); }
 }
 
 /* slice-fix: first-play slice. Picked ribbon and hook targets, readable ribbon end labels, the compact phone board, the probe slip clear of the hall map and lever, title line, leaflet count */
-.plate .how { max-width: 34ch; font-size: var(--fs-base); font-weight: 600; line-height: 1.35; color: var(--fg); }
+.plate .how { max-width: 34ch; font-size: var(--fs-read); font-weight: 600; line-height: 1.35; color: var(--fg); }
 .sheet > p.before { flex: none; padding: 2px 24px 0 22px; font-size: var(--fs-sm); font-weight: 600; color: var(--fg-soft); }
 .rid, .call .id { color: var(--fg); font-weight: 700; overflow-wrap: anywhere; }
 .rid { display: block; }
@@ -451,7 +451,7 @@ button.irow:hover { background: var(--violet-tint); }
   .call .nm { letter-spacing: -.03em; }
   .probeslip { font-size: var(--fs-xs); line-height: 1.25; max-height: 132px; }
 }
-@media (min-width: 601px) { .plate .how { max-width: 60ch; } }
+@media (min-width: 601px) { .plate .how { max-width: 60ch; } .plate { top: auto; min-height: 37%; padding-top: 12px; } .plate::after { content: ""; flex: none; height: 22px; } } /* the card grows with its text and keeps room under the button (offline.css owns its bottom padding) */
 @media (max-width: 600px) { .hatch.work .coldmark { left: 12px; top: 126px; width: 126px; padding: 2px 6px; border-radius: var(--r-md); text-align: center; line-height: 1.15; } }
 @media (max-width: 600px) { .lever-art { top: 3px; } }
 
@@ -523,7 +523,7 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
 .ptag.left { translate: -100% -50%; } .ptag.left::after { left: 100%; top: 50%; margin-top: -6px; border-left-color: var(--fg); }
 /* top bar: each counter says what it counts */
 .slbl { font-size: var(--fs-xs); font-weight: 700; }
-.plate .area { display: block; font-size: var(--fs-sm); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg); }
+.plate .area { display: block; font-size: var(--fs-read); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg); }
 .kpmark { background: var(--amber); color: var(--fg); border-radius: 4px; padding: 0 2px; }
 @media (max-width: 600px) {
   .bar .pts .u { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
@@ -547,7 +547,8 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
 }
 
 /* slice-fix-5: lamp label, visible pins, plain rail chips, ruling cue and win band, title source line, phone End row and stamp, probe slip */
-.plate .src { font-size: var(--fs-sm); font-weight: 600; color: var(--fg); }
+.plate .src, .plate .eyebrow { font-size: var(--fs-read); font-weight: 600; color: var(--fg); }
+.plate .eyebrow { font-weight: 700; }
 .lampcap.l2 { width: 250px; white-space: nowrap; line-height: 1.15; }
 .endspot[aria-pressed="true"] { background: var(--amber-tint); border-style: solid; box-shadow: 0 0 0 3px var(--violet-deep), var(--shadow-pop); }
 [aria-pressed="true"] > .pinlbl { font-weight: 800; }
