@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T22:07:55.876Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "assets": {
+      "status": "PASS",
+      "summary": "39 asset files (owner-authorized 39)",
+      "details": {
+        "problems": [],
+        "notes": [
+          "39 asset files (owner-authorized 39)"
+        ],
+        "stats": {
+          "files": 39,
+          "pixelFiles": 0,
+          "bySource": {
+            "owner-authorized": 39
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:28d50e4c2b330bfa5641089147c8f45c77cd173e8397e423f19f2527378e3971",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:28d50e4c2b330bfa5641089147c8f45c77cd173e8397e423f19f2527378e3971"
+  },
+  "reportFile": "qa/subsets/assets/verification.json",
+  "savedFullReport": "qa/verification.json"
+}
