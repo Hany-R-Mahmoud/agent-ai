@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "assets: files under game/assets/ (the only folder checkManifest walks), paths relative to it. reuse: the Outfit, Plus Jakarta Sans and Temml fonts, paths relative to game/. outside: shipped files that live in game/art/, paths relative to game/; same entry shape as assets, kept apart so the harness check does not look for them under game/assets/.",
+  "note": "assets: files under game/assets/ (the only folder checkManifest walks), paths relative to it. reuse: the Outfit, Plus Jakarta Sans and Temml fonts, paths relative to game/. outside: shipped files that live in game/art/, paths relative to game/; same entry shape as assets, kept apart so the harness check does not look for them under game/assets/. See workspace-root THIRD_PARTY_NOTICES.md and agent-book-game/game/LICENSE-book.txt for upstream Apache-2.0 source attribution.",
   "assets": [
     {
       "path": "book/fig2-1.svg",
@@ -11,7 +11,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -23,7 +23,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -35,7 +35,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -47,7 +47,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -59,7 +59,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -71,7 +71,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -83,7 +83,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: converted and resized (1600x2636) from Bojie Li's Chapter 2 book figure (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -95,7 +95,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -107,7 +107,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -119,7 +119,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -131,7 +131,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -143,7 +143,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -155,7 +155,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -167,7 +167,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -179,7 +179,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -191,7 +191,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     },
     {
@@ -203,7 +203,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "docs/worker-notes/book-build.md: copied from the chapter 2 book figures; the owner confirms the book rights"
+        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
     }
   ],
@@ -294,13 +294,13 @@
         "w": 1600,
         "h": 1200
       },
-      "use": "area opening card (chapter 2), room-open.js",
+      "use": "room backdrop for \"entry\" (stage.js) and area opening card (chapter 2, room-open.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -316,7 +316,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -326,13 +326,13 @@
         "w": 1200,
         "h": 900
       },
-      "use": "chapter end screen",
+      "use": "room backdrop for \"close\" (stage.js), opening card (room-open.js), and chapter end screen (chapter-end.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -348,7 +348,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -364,7 +364,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -380,7 +380,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -396,7 +396,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -412,7 +412,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -422,13 +422,13 @@
         "w": 1200,
         "h": 900
       },
-      "use": "opening card of part \"api\", room-open.js",
+      "use": "room backdrop for \"api\" (stage.js) and opening card of part \"api\" (room-open.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -438,13 +438,13 @@
         "w": 1200,
         "h": 900
       },
-      "use": "opening card of part \"cache\", room-open.js",
+      "use": "room backdrop for \"cache\" (stage.js) and opening card of part \"cache\" (room-open.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -454,13 +454,13 @@
         "w": 1200,
         "h": 900
       },
-      "use": "opening card of part \"compression\", room-open.js",
+      "use": "room backdrop for \"compression\" (stage.js) and opening card of part \"compression\" (room-open.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -470,13 +470,13 @@
         "w": 1200,
         "h": 900
       },
-      "use": "opening card of part \"prompts\", room-open.js",
+      "use": "room backdrop for \"prompts\" (stage.js) and opening card of part \"prompts\" (room-open.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -486,13 +486,13 @@
         "w": 1200,
         "h": 900
       },
-      "use": "opening card of part \"skills\", room-open.js",
+      "use": "room backdrop for \"skills\" (stage.js) and opening card of part \"skills\" (room-open.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -502,13 +502,13 @@
         "w": 1200,
         "h": 900
       },
-      "use": "opening card of part \"status\", room-open.js",
+      "use": "room backdrop for \"status\" (stage.js) and opening card of part \"status\" (room-open.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -524,7 +524,7 @@
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "PROGRESS.md D-1 and O-4: the owner delivered these images on 2026-12-11 and kept them as delivered"
+        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     }
   ]

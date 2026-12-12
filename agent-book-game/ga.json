@@ -56,6 +56,17 @@
   "world": {
     "layout": "spatial"
   },
+  "life": {
+    "cast": "solo",
+    "dialogue": "none",
+    "depth": "flat"
+  },
+  "art": {
+    "staging": {
+      "grounding": "not-applicable",
+      "reason": "Fixed-camera counter-hatch desk interface where the Clerk bust is framed behind a counter sill without a walkable floor plane or planted foot contacts."
+    }
+  },
   "ux": {
     "consequences": "reaction",
     "numericMeters": false,

@@ -13,6 +13,7 @@ import { questionSheet, loadQuestions } from './question.js';
 import { labCard, loadLabStars } from './lab-card.js';
 import { creditsView } from './credits.js';
 import { chapterEnd } from './chapter-end.js';
+import { createStage } from './stage.js';
 
 // Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
 const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
@@ -44,9 +45,46 @@ export function mount(root, game) {
   // The Clerk's life runs from script, not CSS, so it also plays under a paused test clock: a slow breath at the hatch and a short hop and wobble when a bench action lands.
   // Reduced motion: the loop only clears its styles; the changed bench and the held poses in art.css say what happened.
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const phoneMedia = matchMedia('(max-width: 600px)');
+  const stage = createStage(still);
+  stage.warm(chapter.rooms.map((r) => `art/${r.art}`));
   let landed = -1e6; // performance.now() of the last bench action
   let clerk = null;
-  game.onAct((_, was) => { if (was === 'bench') landed = performance.now(); });
+  let actorRev = 0;
+  let actorAction = null;
+  let actorPose = 'work';
+  let poseHoldUntil = -1e6;
+  game.onAct((id, was) => {
+    const now = performance.now();
+    if (was === 'bench' || was === 'ruling' || was === 'read' || was === 'question' || was === 'lab') landed = now;
+    actorRev += 1;
+    actorAction = id;
+    if (game.state.phase === 'ruling' && game.state.result) actorPose = game.state.result.ok ? 'celebrate' : 'fail';
+    else if (was === 'bench') actorPose = actorPose === 'work' && now < poseHoldUntil ? 'react' : 'work';
+    else actorPose = actorPose === 'react' && now < poseHoldUntil ? 'work' : 'react';
+    poseHoldUntil = now + 240;
+  });
+  window.__GA_LIFE__ = () => {
+    const world = root.querySelector('[data-ga-world]');
+    const img = root.querySelector('.window .clerk');
+    if (!world || !img || !img.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true })) return { actors: [] };
+    const wr = world.getBoundingClientRect();
+    const cr = img.getBoundingClientRect();
+    if (!wr.width || !cr.height) return { actors: [] };
+    const now = performance.now();
+    return {
+      actors: [{
+        id: 'clerk',
+        role: 'npc',
+        x: (cr.left + cr.width * 0.5) - wr.left,
+        y: (cr.top - wr.top) + cr.height * 0.08,
+        height: cr.height * 0.9,
+        state: now < poseHoldUntil ? actorPose : 'idle',
+        revision: actorRev,
+        action: actorAction,
+      }],
+    };
+  };
   (function life() {
     requestAnimationFrame(life);
     if (!clerk?.isConnected) clerk = root.querySelector('.window .clerk');
@@ -147,6 +185,7 @@ export function mount(root, game) {
     }
     warm();
     root.replaceChildren(s.phase === 'title' ? titleView() : roomView(s));
+    stage.sync();
     reader?.layout();
     if (s.family) plugins[s.family].after?.(root, game);
     if (s.family && s.phase === 'bench') markDrag(root, drags[s.family]);
@@ -162,8 +201,10 @@ export function mount(root, game) {
   }
 
   function titleView() {
-    return h('main.screen.title', { 'data-ga-world': '', 'data-ga-art-stage': '' },
-      h('picture', null, h('source', { media: '(max-width: 600px)', srcset: 'art/key-art-tall.webp', width: 1080, height: 1920 }), art('key-art.webp', 1600, 1200, 'key')),
+    const file = phoneMedia.matches ? 'art/key-art-tall.webp' : 'art/key-art.webp';
+    stage.setScene({ file, roomId: 'title', focalTop: 0.12 });
+    return h('main.screen.title', { 'data-ga-world': '', 'data-room': 'title', 'data-room-art': file },
+      stage.canvas,
       h('section.plate', null,
         h('span.area', null, t('title.area')), h('span.eyebrow', { 'data-ga-copy': 'subtitle' }, t('subtitle')), h('h1', { 'data-ga-copy': 'title' }, t('title')), h('span.src', null, t('title.source')),
         h('div.lampline', { 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div.lamp'))),
@@ -182,7 +223,7 @@ export function mount(root, game) {
     // the Clerk answers a ruling: a short reaction, then a held pose (art.css)
     const mood = s.phase === 'ruling' ? (s.result.ok ? '.mood-win' : '.mood-wrong') : '';
     const nodes = [
-      h(`div.window${mood}`, null, art('cast-clerk.webp', 900, 1200, 'clerk')),
+      h(`div.window${mood}`, null, h('img.clerk', { src: 'art/cast-clerk.webp', width: 900, height: 1200, alt: '', 'data-ga-art-actor': 'clerk' })),
       h('div.sill', null, h('div.pile')),
     ];
     if (bench) {
@@ -264,6 +305,8 @@ export function mount(root, game) {
     const st = steps.find((x) => x.step === s.step);
     const roomMeta = chapter.rooms.find((r) => r.id === st.room);
     const roomName = t(roomMeta.nameKey);
+    const roomArt = `art/${roomMeta.art}`;
+    stage.setScene({ file: roomArt, roomId: roomMeta.id, focalTop: 0.38 });
     const plug = plugins[s.family];
     let desk;
     if (s.phase === 'bench' || s.phase === 'ruling') desk = plug.desk(game);
@@ -272,7 +315,7 @@ export function mount(root, game) {
     const room = h('div.room', null,
       bar(s, st, roomName),
       hatch(s), desk, rail(s));
-    const main = h('main.screen.bench', { 'data-ga-world': '', 'data-ga-world-surface': '', 'data-ga-art-stage': '' }, room); // the room's painted page counts as the world where no card covers it (art.mjs worldShare)
+    const main = h('main.screen.bench', { 'data-ga-world': '', 'data-room': roomMeta.id, 'data-room-art': roomArt }, stage.canvas, room);
     let overlay = null;
     const due = openingFor(chapter, s);
     if (due) {
@@ -420,7 +463,15 @@ export function mount(root, game) {
   });
   // drags on every bench: ui/drag.js plays the same action ids as tap-pick then tap-drop (descriptors in benches/index.js)
   initDrag({ root, game, drags, onDrag: () => { swallow = Date.now() + 60; } });
-  addEventListener('resize', () => game.state.phase !== 'title' && document.activeElement?.tagName !== 'TEXTAREA' && render()); // a phone keyboard resizes the window: keep the typing
+  addEventListener('resize', () => {
+    if (game.state.phase === 'title') {
+      const file = phoneMedia.matches ? 'art/key-art-tall.webp' : 'art/key-art.webp';
+      stage.setScene({ file, roomId: 'title', focalTop: 0.12 });
+      stage.sync();
+      return;
+    }
+    if (document.activeElement?.tagName !== 'TEXTAREA') render();
+  }); // a phone keyboard resizes the window: keep the typing
 
   // a room opening freezes the room under it: the game lists its Continue (and nothing else) while it is up
   game.setOpening({ due: (s) => Boolean(openingFor(chapter, s)), done: () => openUi?.go() });

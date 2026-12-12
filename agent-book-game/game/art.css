@@ -36,7 +36,7 @@
 @media (min-width: 601px) { .hatch.lab .ticket.say { width: 380px; } }
 @media (max-width: 600px) {
   .window.mood-wrong::after, .window.mood-win::after { width: 34px; height: 34px; font-size: var(--fs-md); }
-  .clerkrule { width: 84px; height: 104px; }
+  .clerkrule { width: 84px; height: 104px; margin: 0 0 8px; }
   .clerkrule .clerk { width: 76px; height: 100px; }
   .clerkrule::after { width: 30px; height: 30px; font-size: var(--fs-base); }
   .hatch.lab .tube { display: none; }

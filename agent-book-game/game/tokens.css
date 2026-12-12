@@ -7,7 +7,9 @@
   --fg-soft: #475569;
   --muted: #F1F5F9;
   --line-soft: #E2E8F0;
-  --dim: #1E293B99;
+  --dim: #1E293B73;
+  --tray: rgba(255, 253, 245, 0.44);
+  --tag-scrim: rgba(255, 253, 245, 0.94);
 
   /* colour: the four confetti hues, plus a darker violet for text-bearing fills (white on it is 5.7:1; white on --violet is 4.2:1) */
   --violet: #8B5CF6;
@@ -50,7 +52,7 @@
   --tap: 44px;
   --bar-h: 44px;
   --rail-h: 62px;
-  --hatch-h: 340px;
+  --hatch-h: 296px;
   --sheet-w: 720px;
   --read-w: 620px;
   --bw: 2px;

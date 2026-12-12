@@ -1,0 +1,25 @@
+# Third-Party and Owner Asset Notices
+
+This workspace is currently prepared for **private review/staging** (`scope: private` in `agent-book-game/game/assets/manifest.json` under `LicenseRef-Owner-Authorized`); it does not grant public redistribution rights for owner-delivered artwork.
+
+## 1. Book Text, Reference Answers, and Chapter 2 Figures (`Apache-2.0`)
+
+- **Work**: *AI Agent Book* — Chapter 2 ("Context Engineering"), Chapter 2 reference answers, and Figures `2-1` through `2-17`.
+- **Author / Source**: Bojie Li (`https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076`, pinned commit `2531d2b58129fb6d625ddcb6f924e068b8fcd076`).
+- **Upstream License**: Apache License 2.0 (full text shipped locally in `agent-book-game/game/LICENSE-book.txt`).
+- **Local Modifications / Provenance**:
+  - `agent-book-game/game/data/ch2/book/` & `questions.json`: Chapter 2 Markdown text and reference answers split/parsed into paged reading units and question answers with footnote/math markup cleaned for local static rendering.
+  - `agent-book-game/game/assets/book/fig2-1.svg` .. `fig2-6.svg`, `fig2-8.svg` .. `fig2-17.svg` (16 files): copied unchanged from upstream Chapter 2 figures.
+  - `agent-book-game/game/assets/book/fig2-7.webp` (1 file): converted and resized (`1600×2636`) from the upstream Chapter 2 figure (see `docs/worker-notes/book-build.md`).
+  - Per Gate 4 owner authorization (`agent-book-game/requirements.json` R19 and `docs/gate4-feedback.md`), `agent-book-game/game/assets/manifest.json` tracks all 17 files under `LicenseRef-Owner-Authorized` (`holder: "Project owner"`, `scope: "private"`) while preserving upstream Apache-2.0 attribution and source pointers here and in `credits.js`.
+
+## 2. Owner-Delivered Game Artwork (`LicenseRef-Owner-Authorized`)
+
+- **Files**: All 15 files in `agent-book-game/game/art/` (`area-ch2.webp`, `cast-clerk.webp`, `chapter-end.webp`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `key-art.webp`, `key-art-tall.webp`, `part-api.webp`, `part-cache.webp`, `part-compression.webp`, `part-prompts.webp`, `part-skills.webp`, `part-status.webp`, `social.png`).
+- **Provenance**: Generated via an AI agent by the project owner, delivered on `2026-12-11`, and kept as delivered under `LicenseRef-Owner-Authorized` (`scope: "private"`).
+
+## 3. Fonts and Typesetting
+
+- **Outfit** (`agent-book-game/game/fonts/OFL-Outfit.txt`): SIL Open Font License 1.1 (`@fontsource/outfit` v5.2.8).
+- **Plus Jakarta Sans** (`agent-book-game/game/fonts/OFL-PlusJakartaSans.txt`): SIL Open Font License 1.1 (`@fontsource/plus-jakarta-sans` v5.3.1).
+- **Temml** (`agent-book-game/game/fonts/temml/LICENSE`): MIT License (Ron Kok, `temml` v0.14.1, MathML font/CSS).
