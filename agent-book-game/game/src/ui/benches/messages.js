@@ -13,8 +13,10 @@ const KEEP_OF = { id_swap: 'K7', missing_result: 'K5', unknown_call_id: 'K5', sy
 // Ids are read by sight: each id has its own colour and shape (0 circle, 1 square, 2 diamond, 3 hexagon for an id no call holds), never colour alone.
 const allCalls = (c) => c.messages.filter((m) => m.role === 'assistant').flatMap((m) => m.tool_calls ?? []);
 const idIndex = (c, id) => { const i = allCalls(c).findIndex((x) => x.id === id); return i < 0 || i > 2 ? 3 : i; };
-// the id breaks after "call_", never in the middle of the number
-const idTag = (c, id) => { const [, head = '', rest] = /^(call_)?(.*)$/.exec(id); return h(`span.idt.s${idIndex(c, id)}`, null, h('i.shp', { 'aria-hidden': 'true' }), head, head ? h('wbr') : null, rest); };
+// an id stays on one line (the slips are sized for it)
+const idTag = (c, id) => { const [, head = '', rest] = /^(call_)?(.*)$/.exec(id); return h(`span.idt.s${idIndex(c, id)}`, null, h('i.shp', { 'aria-hidden': 'true' }), head, rest); };
+// a tool name may wrap only after an underscore, never inside a word
+const breakable = (name) => name.split('_').flatMap((p, i, a) => (i < a.length - 1 ? [`${p}_`, h('wbr')] : [p]));
 let moved = false; // the first-capsule cue goes away for good after the player's first move
 let note = null; // the short line that says what the last move did (and how to undo it); a new capsule clears it
 let bump = null; // the tool slip (original index) whose ribbon now shares a hook with the one just moved; the next move clears it
@@ -188,7 +190,7 @@ function desk(game) {
     const wire = s.build.wires[orig] ?? m.tool_call_id;
     const drop = dropOf(pos);
     const head = [
-      h('button.grab', { type: 'button', 'data-ga-action': held ? null : `pick:slip:${pos}`, 'data-drag': `slip:${pos}`, 'aria-label': `${m.role} · ${t('bench.slip', { n: pos + 1 })}` }, m.role),
+      h('button.grab', { type: 'button', 'data-ga-action': held ? null : `pick:slip:${pos}`, 'data-drag': `slip:${pos}`, 'aria-label': `${m.role} · ${t('bench.slip', { n: pos + 1 })}` }, h('small.sn', { 'aria-hidden': 'true' }, t('bench.slip', { n: pos + 1 })), m.role), // the number the Clerk's rulings use
       h('button.pinbtn', { type: 'button', 'data-ga-action': `pin:${pos}`, 'aria-pressed': pinned.has(orig), 'aria-label': `${t(pinned.has(orig) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.slip', { n: pos + 1 })}` }, h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t(pinned.has(orig) ? 'bench.pinned' : 'bench.pinLbl'))),
     ];
     let body;
@@ -196,7 +198,7 @@ function desk(game) {
       body = [
         h('code.meta', null, t('bench.calls', { n: m.tool_calls.length })),
         h('div.calls', null, ...m.tool_calls.map((call) => h('div.call', null,
-          h('code.nm', null, call.name), idTag(c, call.id),
+          h('code.nm', null, ...breakable(call.name)), idTag(c, call.id),
           h('button.hook', { type: 'button', onclick: held ? null : (e) => say(e.currentTarget, t('bench.hookFirst')), 'data-hook': call.id, 'data-drop': `hook:${call.id}`, 'data-ga-action': held?.kind === 'ribbon' ? `wire:${held.tool}:${call.id}` : null, 'data-target': held?.kind === 'ribbon' ? '1' : null, 'aria-label': t('bench.hook', { id: call.id }) }, h('span.knob'))))),
       ];
     } else if (m.role === 'tool') {
@@ -208,6 +210,7 @@ function desk(game) {
         h('button.ribbon', { type: 'button', 'data-tool': orig, 'data-c': idIndex(c, wire), 'data-drag': `ribbon:${orig}`, 'data-ga-action': held?.kind === 'slip' ? null : held ? (held.tool === orig ? 'cancel' : `pick:ribbon:${orig}`) : `pick:ribbon:${orig}`, 'aria-pressed': held?.kind === 'ribbon' && held.tool === orig, 'data-held': held?.kind === 'ribbon' && held.tool === orig ? '1' : null, 'aria-label': t('bench.ribbon', { role: t('bench.slip', { n: pos + 1 }) }) }, h('span.knob')),
       ];
     } else body = [h('span.txt', null, m.content ?? '')];
+    body.unshift(h('small.slipno', { 'aria-hidden': 'true' }, t('bench.slip', { n: pos + 1 })));
     return {
       tone: TONE[m.role], pinned: pinned.has(orig), head, body,
       attrs: { 'data-drop': `slip:${pos}`, ...(bump === orig ? { 'data-bump': '1' } : {}), ...(drop ? { 'data-ga-action': drop, 'data-live': '1', role: 'button', tabindex: 0 } : {}), ...(held?.kind === 'slip' && held.pos === pos ? { 'data-held': '1' } : {}) },
@@ -232,7 +235,7 @@ function desk(game) {
 
   const canProbe = game.legal().some((a) => a.id === 'probe');
   const probeBtn = canProbe ? h('button.putdown.probe', { type: 'button', 'data-ga-action': 'probe' }, t('bench.probeCost')) : null;
-  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t(held.kind === 'ribbon' ? 'bench.cancelPick' : 'bench.cancel'))) : h('p.hint', { role: 'status' }, h('span.htxt', null, note ? `${note} ${t('bench.thenSend')}` : t(first ? 'bench.hint1' : 'bench.hint')), probeBtn);
+  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t(held.kind === 'ribbon' ? 'bench.cancelPick' : 'bench.cancel'))) : h('p.hint', { role: 'status' }, h('span.htxt', null, note ? `${note} ${t('bench.thenSend')}` : t(first ? 'bench.hint1' : 'bench.hint', { call: empty[0]?.name })), probeBtn);
   const slip = s.probe?.consequence ? h('div.probeslip', { role: 'status' }, h('small', null, t('bench.probeTitle')), h('ul', null, ...effects({ case: c, build: s.build }, s.probe.consequence).map((e) => h('li', null, e)))) : null;
   return h('section.desk', { 'aria-label': t('bench.customer') },
     (() => { const cap = strip({ items, tail }); cap.classList.toggle('intro', intro); return cap; })(),
