@@ -62,6 +62,21 @@ function tags(ctx, id) {
   if (kind !== 'move' && kind !== 'wheel') return [];
   const next = structuredClone(ctx.build);
   act({ case: ctx.case, build: next }, id);
+  if (kind === 'move' && ctx.case.items) {
+    const rank = new Map(ctx.case.scopeOrder.map((s, i) => [s, i]));
+    const scope = new Map(ctx.case.items.map((it) => [it.name, it.scope]));
+    const inv = (ord) => {
+      const r = ord.map((n) => rank.get(scope.get(n)));
+      let count = 0;
+      for (let i = 0; i < r.length; i += 1) for (let j = i + 1; j < r.length; j += 1) if (r[i] > r[j]) count += 1;
+      return count;
+    };
+    const before = inv(ctx.build.order);
+    const after = inv(next.order);
+    if (after < before) return ['K20:follow'];
+    if (after > before) return ['K20:violate'];
+    return ctx.fam.actionTags(ctx.case, engineBuild({ case: ctx.case, build: next }));
+  }
   return ctx.fam.actionTags(ctx.case, engineBuild({ case: ctx.case, build: next }));
 }
 

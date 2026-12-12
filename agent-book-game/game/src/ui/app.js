@@ -209,7 +209,7 @@ export function mount(root, game) {
         h('span.area', null, t('title.area')), h('span.eyebrow', { 'data-ga-copy': 'subtitle' }, t('subtitle')), h('h1', { 'data-ga-copy': 'title' }, t('title')), h('span.src', null, t('title.source')),
         h('div.lampline', { 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div.lamp'))),
         h('p.how', { 'data-ga-goal': '' }, t('title.how')),
-        h('button.go', { type: 'button', 'data-primary': '', 'data-ga-action': 'start', 'data-ga-prompt': 'start' }, t('title.go'))),
+        h('button.go', { type: 'button', 'data-primary': '', 'data-ga-action': 'start', 'data-ga-prompt': 'start', 'data-ga-ui': 'start' }, t('title.go'))),
       h('button.pill.credbtn', { type: 'button', 'data-credits': '', onclick: () => showCredits(true) }, t('credits.title')));
   }
 
@@ -266,7 +266,9 @@ export function mount(root, game) {
       fam ? h('span.famtag', null, h('span.fnm', null, familyName(fam)), h('span.slbl', null, t('bar.stars')), starRun(stars), seals ? h('span.sealchip', { 'aria-label': t('index.seals', { n: seals }) }, h('i.seal'), seals) : null) : null,
       s.review ? h('span.revtag', { title: t('review.note') }, t('review.tag')) : null,
       h(`span.pts${full ? '.full' : ''}`, null, h('b', null, pts), h('span.u', null, t(pts === 1 ? 'points.unitOne' : 'points.unit'))),
-      h('button.pill.idxbtn', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }, t('index.open')));
+      h('div.hbtns', null,
+        h('button.pill.pausebtn', { type: 'button', 'data-ga-ui': 'pause', 'aria-haspopup': 'dialog', onclick: () => game.setPaused(true) }, t('ui.pause')),
+        h('button.pill.idxbtn', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }, t('index.open'))));
   }
 
   // The current room's steps: R read, B bench, L lab. A done or open tag opens its step.
@@ -319,12 +321,25 @@ export function mount(root, game) {
     const main = h('main.screen.bench', { 'data-ga-world': '', 'data-room': roomMeta.id, 'data-room-art': roomArt }, stage.canvas, room);
     let overlay = null;
     const due = openingFor(chapter, s);
-    if (due) {
-      openUi = roomOpening(chapter, due, render);
-      // Continue is the one live action while the opening is up (game.legal says so); the first room's opening also answers the title's Open the hatch
+    if (game.paused) {
+      overlay = h('article.sheet.compact.pausesheet', { 'aria-labelledby': 'pause-title' },
+        h('header', null, h('h2#pause-title', null, t('ui.pausedTitle'))),
+        h('div.pauseacts', null,
+          h('button.tab.next', { type: 'button', 'data-primary': '', 'data-ga-ui': 'resume', onclick: () => game.setPaused(false) }, t('ui.resume')),
+          h('button.pill.resetbtn', { type: 'button', 'data-ga-ui': 'reset', onclick: () => { if (window.__GA__?.reset) window.__GA__.reset(s.seed); else game.reset(1); } }, t('ui.restart'))));
+    } else if (due) {
+      openUi = roomOpening(chapter, due, (roomId) => { if (!game.act('continue')) { game.markRoomOpened(roomId); render(); } });
+      // Continue is the one live action while the opening is up (game.legal says so); the first room's opening carries the title/goal context for first-screen checks
       const go = openUi.el.querySelector('.openleaf');
       go.dataset.gaAction = go.dataset.gaPrompt = 'continue';
-      if (due === chapter.rooms[0]) openUi.el.querySelector('.opentext').prepend(h('p.opened', { 'data-ga-confirmed': 'start' }, t('title.opened')));
+      openUi.el.querySelector('p')?.setAttribute('data-ga-goal', '');
+      if (due === chapter.rooms[0]) {
+        openUi.el.querySelector('.opentext')?.prepend(
+          h('div.opencopy', null,
+            h('span.eyebrow', { 'data-ga-copy': 'subtitle' }, t('subtitle')),
+            h('p.opencopy-t', { 'data-ga-copy': 'title' }, t('title'))),
+        );
+      }
       overlay = openUi.el;
     } else if (indexOpen) {
       indexUi = indexView(game, { onClose: () => showIndex(false), onPick: (id) => { indexOpen = false; game.openStep(id); render(); } });
@@ -349,10 +364,21 @@ export function mount(root, game) {
       if (q) overlay = questionSheet(game, q, { room: roomName, points: chapter.keyPoints.answers?.[q.id]?.points, onClose: () => { sheetOpen = false; render(); } });
     } else if (s.phase === 'ruling') overlay = rulingSheet(s);
     if (overlay) {
-      // Under a leaflet, question or ruling sheet only the top bar stays live, so the index button works; the opening and the index freeze everything.
+      // Under a leaflet, question, ruling or room opening only the top bar stays live (pause always works; index stays disabled under room opening); pause and index freeze everything.
       const bar = overlay === reader?.el || overlay.classList.contains('ruling') || overlay.classList.contains('qsheet');
-      for (const el of room.children) if (!(bar && el.classList.contains('bar'))) el.inert = true;
+      const keepBar = bar || overlay === openUi?.el;
+      for (const el of room.children) {
+        if (!(keepBar && el.classList.contains('bar'))) {
+          el.inert = true;
+          el.setAttribute('aria-hidden', 'true');
+        }
+      }
+      if (overlay === openUi?.el) {
+        const idxBtn = room.querySelector('.idxbtn');
+        if (idxBtn) idxBtn.disabled = true;
+      }
       main.classList.toggle('livebar', bar);
+      main.classList.toggle('pausebar', !bar && keepBar);
       main.append(h('div.dim'), overlay);
     }
     if (!s.saved) main.append(h('p.notsaved', { role: 'status' }, t('save.failed')));
@@ -430,11 +456,29 @@ export function mount(root, game) {
 
   const fast = new URLSearchParams(location.search).get('fast') === '1';
   let stamping = false;
-  function fileIt() {
+  let stampTimer = null;
+  function triggerLanded(id = 'done') {
+    const now = performance.now();
+    landed = now;
+    actorRev += 1;
+    actorAction = id;
+    actorPose = actorPose === 'react' && now < poseHoldUntil ? 'work' : 'react';
+    poseHoldUntil = now + 240;
+  }
+
+  function fileIt(btn) {
     if (stamping) return;
     stamping = true;
-    root.querySelector('.sheet')?.append(h('div.stamp', { 'aria-hidden': 'true' }, t('read.filed')));
-    setTimeout(() => { stamping = false; game.act('done'); }, 700);
+    const step = game.state.step;
+    const turn = game.state.turn;
+    triggerLanded('done');
+    btn?.setAttribute('aria-pressed', 'true');
+    root.querySelector('.sheet')?.append(h('div.stamp', { 'aria-hidden': 'true', 'data-ga-feedback': 'filed' }, t('read.filed')));
+    clearTimeout(stampTimer);
+    stampTimer = setTimeout(() => {
+      stamping = false;
+      if (game.state.phase === 'read' && game.state.step === step && game.state.turn === turn && !game.paused) game.act('done');
+    }, 700);
   }
 
   // ---- input: taps and clicks on data-ga-action, keys, and mouse/touch drags
@@ -447,18 +491,35 @@ export function mount(root, game) {
     let el = e.target.closest('[data-ga-action]');
     if (!el && down?.el && !down.el.isConnected && down.el.dataset.gaAction === 'done' && Date.now() - down.at < 1500 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10) el = root.querySelector('[data-ga-action="done"]');
     if (!el || !el.dataset.gaAction) return;
-    if (el.dataset.gaAction === 'done' && game.state.phase === 'read' && !fast) return fileIt(); // the stamp thuds first
+    if (el.dataset.gaAction === 'done' && game.state.phase === 'read' && !fast && !still.matches) return fileIt(el); // the stamp thuds first
     if (el.dataset.line) { jumpLine = Number(el.dataset.line); jumpTo = el.dataset.lineTo ? Number(el.dataset.lineTo) : jumpLine; jumpText = el.dataset.text ?? null; }
     if (!game.act(el.dataset.gaAction)) jumpLine = jumpTo = jumpText = null;
   });
   document.addEventListener('keydown', (e) => {
     const s = game.state;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || root.querySelector('dialog[open]') || creditsOpen) return;
+    if (s.phase === 'title') {
+      if (e.key === 'Enter' && !e.target.closest('button, a, input, textarea, select')) {
+        e.preventDefault();
+        game.act('start');
+      }
+      return;
+    }
+    if (game.paused) {
+      if (e.key === 'Escape') { e.preventDefault(); game.setPaused(false); }
+      else if ((e.key === 'r' || e.key === 'R') && !e.target.closest('input, textarea, select')) {
+        e.preventDefault();
+        if (window.__GA__?.reset) window.__GA__.reset(s.seed);
+        else game.reset(1);
+      }
+      return;
+    }
     if (e.key === 'Escape') {
-      if (e.defaultPrevented || root.querySelector('dialog[open]')) return;
-      if (openUi) openUi.go();
-      else if (indexOpen) showIndex(false);
+      if (indexOpen) showIndex(false);
       else if (s.held) game.act('cancel');
-      else if ((s.phase === 'question' || (s.phase === 'read' && !reader)) && sheetOpen) { sheetOpen = false; render(); }
+      else if (reader?.el?.isConnected) return;
+      else if (!openUi && (s.phase === 'question' || (s.phase === 'read' && !reader)) && sheetOpen) { sheetOpen = false; render(); }
+      else if (!s.finished) { e.preventDefault(); game.setPaused(true); }
     } else if (s.phase === 'read' && !reader && sheetOpen && s.view === 'full' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.live) { e.preventDefault(); game.act(e.target.dataset.gaAction); }
   });
@@ -475,7 +536,19 @@ export function mount(root, game) {
   }); // a phone keyboard resizes the window: keep the typing
 
   // a room opening freezes the room under it: the game lists its Continue (and nothing else) while it is up
-  game.setOpening({ due: (s) => Boolean(openingFor(chapter, s)), done: () => openUi?.go() });
-  game.subscribe(render);
+  game.setOpening({
+    due: (s) => !game.paused && Boolean(openingFor(chapter, s)),
+    done: () => {
+      const due = openingFor(chapter, game.state);
+      if (due) game.markRoomOpened(due.id);
+    },
+  });
+  game.subscribe(() => {
+    if (game.state.phase !== 'read' || game.state.turn === 0) {
+      clearTimeout(stampTimer);
+      stamping = false;
+    }
+    render();
+  });
   render();
 }

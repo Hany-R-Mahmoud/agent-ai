@@ -55,7 +55,7 @@
   .cc-tray { order: 1; } /* the stamps sit above the rail so the first screen shows what to pick up */
   .cc-rail { order: 2; }
   .cc-till { order: 3; }
-  .cc-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px 6px 6px; }
+  .cc-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px 6px 6px; }
   .cc-req { padding: 4px 4px 5px; }
   .cc-slot { flex-direction: column; gap: 0; padding: 2px 0; }
   .cc-slot svg { width: 20px; height: 20px; }

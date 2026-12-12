@@ -86,23 +86,33 @@
       }
     }
   },
+  "playtest": {
+    "rollouts": 3,
+    "rolloutDepth": 2
+  },
   "onboarding": {
-    "firstAction": "start"
+    "firstAction": "continue"
   },
   "anim": {
     "cases": [
-      { "id": "pick-piece", "seed": 1001, "prefix": [], "action": "pick:piece" },
-      { "id": "probe", "seed": 1001, "prefix": ["pick:piece", "put:fixed_fee"], "action": "probe" },
-      { "id": "send", "seed": 1001, "prefix": [], "action": "send" },
-      { "id": "put-percentage", "seed": 1001, "prefix": ["pick:piece"], "action": "put:percentage_based_one_time" },
-      { "id": "put-fixed-fee", "seed": 1001, "prefix": ["pick:piece"], "action": "put:fixed_fee" },
-      { "id": "put-prepayment", "seed": 1001, "prefix": ["pick:piece"], "action": "put:prepayment" },
-      { "id": "cancel", "seed": 1001, "prefix": ["pick:piece"], "action": "cancel" },
-      { "id": "ruling-continue", "seed": 1001, "prefix": ["send"], "action": "continue" },
-      { "id": "dial-10", "seed": 1001, "prefix": ["send", "continue"], "action": "dial:countedSavingsUSD:-10" },
-      { "id": "dial-1", "seed": 1001, "prefix": ["send", "continue"], "action": "dial:countedSavingsUSD:-1" },
-      { "id": "dial1", "seed": 1001, "prefix": ["send", "continue"], "action": "dial:countedSavingsUSD:1" },
-      { "id": "dial10", "seed": 1001, "prefix": ["send", "continue"], "action": "dial:countedSavingsUSD:10" }
+      { "id": "opening-continue", "seed": 1001, "prefix": [], "action": "continue" },
+      { "id": "opening-full", "seed": 1001, "prefix": ["continue"], "action": "full" },
+      { "id": "opening-next", "seed": 1001, "prefix": ["continue", "full"], "action": "next" },
+      { "id": "opening-back", "seed": 1001, "prefix": ["continue", "full", "next"], "action": "back" },
+      { "id": "opening-points", "seed": 1001, "prefix": ["continue", "full"], "action": "points" },
+      { "id": "opening-done", "seed": 1001, "prefix": ["continue"], "action": "done" },
+      { "id": "pick-piece", "seed": 1001, "prefix": ["continue", "done"], "action": "pick:piece" },
+      { "id": "probe", "seed": 1001, "prefix": ["continue", "done", "pick:piece", "put:fixed_fee"], "action": "probe" },
+      { "id": "send", "seed": 1001, "prefix": ["continue", "done"], "action": "send" },
+      { "id": "put-percentage", "seed": 1001, "prefix": ["continue", "done", "pick:piece"], "action": "put:percentage_based_one_time" },
+      { "id": "put-fixed-fee", "seed": 1001, "prefix": ["continue", "done", "pick:piece"], "action": "put:fixed_fee" },
+      { "id": "put-prepayment", "seed": 1001, "prefix": ["continue", "done", "pick:piece"], "action": "put:prepayment" },
+      { "id": "cancel", "seed": 1001, "prefix": ["continue", "done", "pick:piece"], "action": "cancel" },
+      { "id": "ruling-continue", "seed": 1001, "prefix": ["continue", "done", "send"], "action": "continue" },
+      { "id": "dial-10", "seed": 1001, "prefix": ["continue", "done", "send", "continue"], "action": "dial:countedSavingsUSD:-10" },
+      { "id": "dial-1", "seed": 1001, "prefix": ["continue", "done", "send", "continue"], "action": "dial:countedSavingsUSD:-1" },
+      { "id": "dial1", "seed": 1001, "prefix": ["continue", "done", "send", "continue"], "action": "dial:countedSavingsUSD:1" },
+      { "id": "dial10", "seed": 1001, "prefix": ["continue", "done", "send", "continue"], "action": "dial:countedSavingsUSD:10" }
     ]
   },
   "firstlook": {

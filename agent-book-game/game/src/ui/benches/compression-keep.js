@@ -7,7 +7,7 @@
 // compression.js keeps the shared parts (hint, probe button and slip, lever, scroll and focus keeping); this file gives the panel, moves, tags and effects.
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
-import { check, consequence as consequenceOf, kind as kindOf, FACT_PARTS, MECHANISMS } from '../../engine/families/compression.js';
+import { solve, check, consequence as consequenceOf, kind as kindOf, FACT_PARTS, MECHANISMS } from '../../engine/families/compression.js';
 
 export const isKeep = (c) => ['keep', 'layer', 'fact'].includes(kindOf(c));
 
@@ -76,7 +76,13 @@ export function act(ctx, id) {
 export function tags(ctx, id) {
   const kind = id.split(':')[0];
   if (kind === 'send') return ctx.fam.actionTags(ctx.case, engineBuild(ctx));
-  if (!['put', 'slot', 'pin', 'join'].includes(kind)) return [];
+  if (kind === 'join') {
+    const part = id.slice(5);
+    const need = solve(ctx.case).missing.includes(part);
+    const adding = !ctx.build.missing.includes(part);
+    return [adding === need ? 'K46:follow' : 'K46:violate'];
+  }
+  if (!['put', 'slot', 'pin'].includes(kind)) return [];
   const next = { case: ctx.case, build: structuredClone(ctx.build), held: ctx.held };
   act(next, id);
   return ctx.fam.actionTags(ctx.case, engineBuild(next));

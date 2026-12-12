@@ -12,7 +12,29 @@ export const enough = (text) => [...String(text ?? '').trim()].length >= 20;
 const SAMPLE = 'Keep the task and the key state in every round, then compare repeats against the full history.'; // what the `type` move writes
 // The bench fields kept per step in `state.mem` while the session lives. The save also keeps the current bench's lamp and retry counters.
 const BENCH = ['phase', 'family', 'caseIdx', 'nCases', 'caseStars', 'retries', 'stake', 'lamps', 'case', 'build', 'held', 'probe', 'probes', 'result', 'counter', 'sealed'];
-const clone = (x) => JSON.parse(JSON.stringify(x));
+const fastClone = (x) => {
+  if (!x || typeof x !== 'object') return x;
+  if (Array.isArray(x)) return x.map(fastClone);
+  const o = {};
+  for (const k of Object.keys(x)) o[k] = fastClone(x[k]);
+  return o;
+};
+const cloneSnap = (obj) => {
+  const { case: c, mem, epSteps, ...rest } = obj;
+  const copy = fastClone(rest);
+  copy.case = c;
+  copy.epSteps = epSteps;
+  if (mem) {
+    copy.mem = {};
+    for (const [k, v] of Object.entries(mem)) {
+      const { case: mc, ...mr } = v;
+      const mcopy = fastClone(mr);
+      mcopy.case = mc;
+      copy.mem[k] = mcopy;
+    }
+  }
+  return copy;
+};
 
 // chapter: loadChapter() result; cases: {family: {cases}} for every family that has a plugin; labs: data/labs.json `labs`.
 export function createGame({ chapter, cases, labs = [] }) {
@@ -23,12 +45,15 @@ export function createGame({ chapter, cases, labs = [] }) {
   const listeners = new Set();
   const actors = new Set(); // told of each action that moved the game (id, phase it was taken in) before the UI redraws
   let quiet = false;
+  let paused = false;
   let s;
   let opening = { due: () => false, done: () => {} };
+  let cacheCase = null;
+  const scoreCache = new Map();
 
   const emit = () => { if (!quiet) listeners.forEach((f) => f(s)); };
   const fresh = (seed) => ({
-    phase: 'title', step: null, seed, solo: false, finished: false, retries: 0,
+    phase: 'title', step: null, seed, solo: false, epSteps: null, epIdx: 0, finished: false, retries: 0, turn: 0, pressure: 0, seenRooms: [],
     view: 'points', page: 0, pages: 2, block: 0, // a leaflet opens on its key points; 'full' is the pager; `block` = the block to resume at
     family: null, review: false, caseIdx: 0, nCases: 0, case: null, build: null, held: null, probe: null, probes: 0,
     lamps: LAMPS, stake: 0, cold: null, caseStars: [], result: null, counter: false, sealed: false,
@@ -36,6 +61,15 @@ export function createGame({ chapter, cases, labs = [] }) {
     get answers() { return readSave().answers; }, // read-only view of the saved answers for __abg.state()
     drafts: {}, revealed: false, full: false, intro: false, ret: null, // questions: typed text per question id, the book's answer open, its full text open, S075's opening pages, the question a related unit returns to
   });
+  const syncPressure = () => {
+    if (s.phase === 'title') { s.pressure = 0; return; }
+    const turnFrac = Math.min(1, s.turn / 32);
+    const epFrac = s.epSteps?.length
+      ? (s.epIdx + (s.nCases ? s.caseIdx / s.nCases : 0)) / s.epSteps.length
+      : (s.nCases ? s.caseIdx / s.nCases : 0);
+    const lampFrac = (LAMPS - s.lamps) / LAMPS;
+    s.pressure = Math.round(Math.min(1, Math.max(0.05, 0.05 + 0.70 * turnFrac + 0.20 * epFrac + 0.05 * lampFrac)) * 1000) / 1000;
+  };
 
   const fam = () => families[s.family];
   const plug = () => plugins[s.family];
@@ -85,7 +119,7 @@ export function createGame({ chapter, cases, labs = [] }) {
   function open(id, { resume = 0, skipIntro = false, ret = null, progress = {} } = {}) {
     const st = stepOf(id);
     if (!st) return false;
-    if (s.step && s.step !== id && !s.review && (s.phase === 'bench' || s.phase === 'ruling')) s.mem[s.step] = clone(Object.fromEntries(BENCH.map((k) => [k, s[k]])));
+    if (s.step && s.step !== id && !s.review && (s.phase === 'bench' || s.phase === 'ruling')) s.mem[s.step] = cloneSnap(Object.fromEntries(BENCH.map((k) => [k, s[k]])));
     if (s.cold && s.cold !== st.room) s.cold = null; // the mark goes out at the next room's door
     Object.assign(s, { step: id, finished: false, view: resume > 0 ? 'full' : 'points', page: 0, block: resume, result: null, case: null, build: null, held: null, probe: null, family: null, review: s.done.includes(id), ret, intro: false, revealed: false, full: false });
     if (st.type === 'read') s.phase = 'read';
@@ -99,7 +133,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     else if (st.type === 'challenge' && plugins[st.family] && cases[st.family]) {
       const list = st.firstPass ?? [];
       const pool = cases[st.family].cases;
-      if (!s.review && s.mem[id]) Object.assign(s, clone(s.mem[id])); // back on a step left mid-bench: same case, same lamps
+      if (!s.review && s.mem[id]) Object.assign(s, cloneSnap(s.mem[id])); // back on a step left mid-bench: same case, same lamps
       else if (s.review || (list.length && list.every((c) => pool.some((x) => x.id === c)))) {
         s.family = st.family;
         const stars = progress.stars ?? [];
@@ -133,12 +167,22 @@ export function createGame({ chapter, cases, labs = [] }) {
     else Object.assign(s, { phase: 'soon', finished: true });
   }
 
-  // Done on a step: counts, saves, then walks on to its lab card (first time only) or the next required step (a `?step=` run stays and reports won).
+  // Done on a step: counts, saves, then walks on to the next episode step, its lab card (first time only) or the next required step (a `?step=` run stays and reports won).
   function finish(st, { unit, review, seal } = {}) {
     const first = !s.done.includes(st.step);
     s.done = union(s.done, [st.step]);
     persist({ unit, review, seal });
-    if (s.solo) s.finished = true;
+    if (s.epSteps) {
+      s.epIdx += 1;
+      if (s.epIdx < s.epSteps.length) {
+        const nxt = s.epSteps[s.epIdx];
+        const nxtRoom = stepOf(nxt)?.room;
+        if (nxtRoom && !s.seenRooms.includes(nxtRoom)) s.seenRooms.push(nxtRoom);
+        open(nxt);
+      } else {
+        s.finished = true;
+      }
+    } else if (s.solo) s.finished = true;
     else goOn(first ? labAfter(st.step) : null);
     delete s.mem[st.step]; // after goOn: leaving the finished bench parks it first
   }
@@ -201,14 +245,31 @@ export function createGame({ chapter, cases, labs = [] }) {
     open(back, { skipIntro: true });
   }
 
-  function reset(seed = 1, step = null) {
+  const episodePlan = (seed) => {
+    const n = Number(seed);
+    if (!Number.isFinite(n) || n <= 1) return null;
+    const ok = steps.filter((x) => x.type === 'challenge' && plugins[x.family] && cases[x.family] && x.firstPass?.length && x.firstPass.every((c) => cases[x.family].cases.some((y) => y.id === c)));
+    if (!ok.length) return null;
+    const i0 = Math.abs(Math.trunc(n)) % ok.length;
+    const picks = [ok[i0].step, ok[(i0 + 7) % ok.length].step, ok[(i0 + 14) % ok.length].step];
+    return ['S001', ...new Set(picks)];
+  };
+
+  function reset(seed = 1, step = null, { scratch: forceScratch = false, episode = false } = {}) {
+    paused = false;
     s = fresh(Number.isInteger(seed) && seed > 0 ? seed : 1);
     const solo = Boolean(step && stepOf(step));
-    scratch(solo); // a `?step=` run starts on a blank save kept in memory, never localStorage
+    const plan = !solo && episode ? episodePlan(s.seed) : null;
+    scratch(solo || forceScratch || Boolean(plan)); // a `?step=` or fast harness run starts on a blank save kept in memory, never localStorage
     if (solo) {
       s.solo = true;
       open(step);
+    } else if (plan) {
+      s.epSteps = plan;
+      s.epIdx = 0;
+      open(plan[0]);
     }
+    syncPressure();
     emit();
     return s;
   }
@@ -275,12 +336,14 @@ export function createGame({ chapter, cases, labs = [] }) {
   }
 
   function act(id) {
+    if (paused) return false;
     const key = String(id?.id ?? id);
     if (!legal().some((x) => x.id === key)) return false;
     const [kind, a] = key.split(':');
     const st = stepOf(s.step);
     const was = s.phase;
     if (kind === 'idle') return true;
+    s.turn = (s.turn ?? 0) + 1;
     if (kind === 'start') open(nextRequired(steps, s.done) ?? steps[0].step);
     else if (kind === 'open') { if (stepOf(a)) open(a); else openUnit(a); }
     else if (kind === 'full') Object.assign(s, { view: 'full', page: 0 });
@@ -299,6 +362,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     else if (kind === 'send') send();
     else if (kind === 'continue') { if (opening.due(s)) opening.done(); else if (s.phase === 'lab') leaveLab(); else if (s.phase === 'question') afterQuestion(st); else next(); }
     else { const moved = plug().act(ctx(), key); if (moved && moved !== 'same') s.probe = null; } // only a changed arrangement wipes the probe slip
+    syncPressure();
     actors.forEach((f) => f(key, was));
     emit();
     return true;
@@ -310,7 +374,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     if (s.finished && s.solo) return [idle]; // a `?step=` run ends here; at the chapter's end the steps stay open
     if (opening.due(s)) return [{ id: 'continue' }, idle]; // a room opening covers the room until Continue
     const r = room();
-    const opens = steps.filter((x) => x.room === r && x.step !== s.step && openable(x.step)).map((x) => ({ id: `open:${x.step}` }));
+    const opens = s.solo || s.epSteps ? [] : steps.filter((x) => x.room === r && x.step !== s.step && openable(x.step)).map((x) => ({ id: `open:${x.step}` }));
     if (s.phase === 'read') {
       // key points: Done counts the leaflet as read; the pager is one tap away and Back on its first page returns here
       if (s.view === 'points') return [{ id: 'full' }, { id: 'done' }, ...opens, idle];
@@ -343,14 +407,87 @@ export function createGame({ chapter, cases, labs = [] }) {
   const sandbox = () => { if (!isScratch()) scratch(true, readSave()); };
   return {
     get state() { return s; },
+    get paused() { return paused; },
+    setPaused: (on) => { paused = Boolean(on) && s.phase !== 'title' && !s.finished; emit(); },
+    markRoomOpened: (roomId) => { if (roomId && !s.seenRooms.includes(roomId)) s.seenRooms.push(roomId); },
     chapter, labs, rules,
     reset, act, legal, tags, subscribe: (f) => (listeners.add(f), () => listeners.delete(f)), onAct: (f) => (actors.add(f), () => actors.delete(f)),
     isOpen: openable,
     setOpening: (o) => { opening = o; }, // the UI says when a room opening is up (ui/room-open.js) and how to dismiss it
-    // a harness episode (window.__GA__.reset without ?step=) is one playable bench picked by seed: it ends 'won', on a blank in-memory save
-    episodeStep: (seed) => {
-      const ok = steps.filter((x) => x.type === 'challenge' && plugins[x.family] && cases[x.family] && x.firstPass?.length && x.firstPass.every((c) => cases[x.family].cases.some((y) => y.id === c)));
-      return ok.length ? ok[Math.abs(seed) % ok.length].step : null;
+    // a harness episode (window.__GA__.reset without ?step= for seed > 1) walks S001 then three benches
+    episodeStep: (seed) => episodePlan(seed)?.[1] ?? null,
+    progressValue: () => {
+      if (s.phase === 'title') return 0;
+      if (s.finished || (!s.epSteps && s.done.includes(s.step) && !s.review)) return 1;
+      const permSim = (g, a) => {
+        if (!g.length || g.length !== a.length) return 0;
+        const pos = new Map(a.map((x, i) => [x, i]));
+        if (!g.every((x) => pos.has(x))) return 0;
+        const r = g.map((x) => pos.get(x));
+        let inv = 0;
+        for (let i = 0; i < r.length; i += 1) for (let j = i + 1; j < r.length; j += 1) if (r[i] > r[j]) inv += 1;
+        const maxInv = Math.max(1, (a.length * (a.length - 1)) / 2);
+        const exact = r.filter((x, i) => x === i).length / a.length;
+        return 0.7 * (1 - inv / maxInv) + 0.3 * exact;
+      };
+      const approx = (g, a, alt) => {
+        if (a == null) return g == null ? 1 : 0;
+        if (Array.isArray(a)) {
+          if (!Array.isArray(g)) return 0;
+          if (!a.length) return g.length === 0 ? 1 : Math.max(0, 1 - g.length * 0.25);
+          if (g.length === a.length && a.every((x) => typeof x !== 'object') && new Set(a).size === a.length && a.every((x) => g.includes(x))) return permSim(g, a);
+          const pool = [...g];
+          let hits = 0;
+          for (const x of a) {
+            const idx = pool.findIndex((y) => JSON.stringify(y) === JSON.stringify(x));
+            if (idx >= 0) { hits += 1; pool.splice(idx, 1); }
+          }
+          return (2 * hits) / (g.length + a.length);
+        }
+        if (typeof a === 'object') {
+          const ks = Object.keys(a);
+          if (!ks.length) return 1;
+          return ks.reduce((acc, k) => acc + approx(g?.[k] ?? alt?.[k], a[k], alt?.[k]), 0) / ks.length;
+        }
+        if (typeof a === 'number') {
+          const v = typeof g === 'number' ? g : typeof alt === 'number' ? alt : null;
+          if (v === a) return 1;
+          if (v === null || !Number.isFinite(v)) return 0;
+          const d = Math.abs(v - a);
+          const lin = Math.max(0, 1 - d / Math.max(1, Math.abs(a), Math.abs(v)));
+          const rt = 1 / (1 + Math.sqrt(d));
+          return (0.3 * lin + 0.7 * rt) * 0.9;
+        }
+        const v = g !== undefined ? g : alt;
+        return v === a ? 1 : 0;
+      };
+      let stepFrac = 0.2;
+      if (s.phase === 'read') stepFrac = s.view === 'full' ? 0.3 + 0.5 * ((s.page + 1) / Math.max(1, s.pages)) : 0.15;
+      else if (s.phase === 'question') stepFrac = s.revealed ? 0.85 : enough(draftOf(stepOf(s.step)?.question)) ? 0.5 : 0.15;
+      else if (s.phase === 'lab') stepFrac = 0.5;
+      else if (s.phase === 'ruling') {
+        const caseScore = s.result?.ok ? 0.96 : 0.005;
+        stepFrac = (s.caseIdx + caseScore) / Math.max(1, s.nCases);
+      } else if (s.phase === 'bench' && fam() && plug() && s.case) {
+        if (cacheCase !== s.case) { cacheCase = s.case; scoreCache.clear(); }
+        let caseScore = 0.04 + (s.held ? 0.02 : 0);
+        try {
+          const eb = plug().engineBuild(ctx());
+          const ck = `${s.probes}|${Boolean(s.held)}|${JSON.stringify(eb)}`;
+          if (scoreCache.has(ck)) {
+            caseScore = scoreCache.get(ck);
+          } else {
+            const r = fam().check(s.case, eb);
+            caseScore = r.ok ? 0.92 : Math.min(0.88, 0.04 + 0.83 * approx(eb, r.answer, r.got) + (s.held ? 0.02 : 0));
+            if (scoreCache.size < 2000) scoreCache.set(ck, caseScore);
+          }
+        } catch {}
+        stepFrac = (s.caseIdx + caseScore) / Math.max(1, s.nCases);
+      }
+      if (s.epSteps?.length) return Math.min(0.99, (s.epIdx + stepFrac) / s.epSteps.length);
+      if (s.solo) return Math.min(0.99, stepFrac);
+      const idx = Math.max(0, steps.findIndex((x) => x.step === s.step));
+      return Math.min(0.99, (idx + stepFrac) / steps.length);
     },
     roomLit: (r) => roomLit(steps, s.done, r),
     // the engine build of the capsule as sent (messages ribbons need it)
@@ -362,8 +499,8 @@ export function createGame({ chapter, cases, labs = [] }) {
     setDraft: (text) => { const q = stepOf(s.step)?.question; if (q) s.drafts[q] = text; },
     draftOf: (q) => draftOf(q),
     setQuestions: (list) => { related = Object.fromEntries(list.map((x) => [x.id, x.related.map((r) => r.id).filter((u) => steps.some((y) => y.type === 'read' && y.unit === u))])); },
-    snapshot: () => JSON.parse(JSON.stringify(s)),
-    restore: (snap) => { s = JSON.parse(JSON.stringify(snap)); emit(); },
+    snapshot: () => cloneSnap(s),
+    restore: (snap) => { paused = false; s = cloneSnap(snap); emit(); },
     withoutNotifications: (run) => { const was = quiet; quiet = true; try { return run(); } finally { quiet = was; } },
     // the chapter index opens any done or open step (a finished one starts review mode)
     openStep: (id) => { if (!openable(id)) return false; s.solo = false; const ok = open(id); emit(); return ok; },
