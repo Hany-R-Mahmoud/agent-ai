@@ -23,6 +23,7 @@ export function createGame({ chapter, cases, labs = [] }) {
   const listeners = new Set();
   let quiet = false;
   let s;
+  let opening = { due: () => false, done: () => {} };
 
   const emit = () => { if (!quiet) listeners.forEach((f) => f(s)); };
   const fresh = (seed) => ({
@@ -48,7 +49,7 @@ export function createGame({ chapter, cases, labs = [] }) {
       answers: answer ? { ...cur.answers, [answer[0]]: answer[1] } : cur.answers,
       done: union(cur.done, s.done),
       best: Object.fromEntries(Object.keys({ ...cur.best, ...s.best }).map((k) => [k, Math.max(cur.best[k] ?? 0, s.best[k] ?? 0)])),
-      at: { step, block: s.block },
+      at: { step, block: s.block, ...(s.family && !s.review && s.caseStars.length ? { stars: s.caseStars } : {}) },
       reads: unit ? { ...cur.reads, [unit]: (cur.reads[unit] ?? 0) + 1 } : cur.reads,
       reviews: review ? { ...cur.reviews, [review]: (cur.reviews[review] ?? 0) + 1 } : cur.reviews,
       seals: seal ? { ...cur.seals, [seal]: (cur.seals[seal] ?? 0) + 1 } : cur.seals, // a beaten counter-case (I-15); local only
@@ -71,7 +72,7 @@ export function createGame({ chapter, cases, labs = [] }) {
   }
 
   // Opens any step. A finished step reopens: reading from page 1, or a seeded replay of its bench.
-  function open(id, { resume = 0, skipIntro = false, ret = null } = {}) {
+  function open(id, { resume = 0, skipIntro = false, ret = null, stars = [] } = {}) {
     const st = stepOf(id);
     if (!st) return false;
     if (s.step && s.step !== id && !s.review && (s.phase === 'bench' || s.phase === 'ruling')) s.mem[s.step] = clone(Object.fromEntries(BENCH.map((k) => [k, s[k]])));
@@ -91,10 +92,11 @@ export function createGame({ chapter, cases, labs = [] }) {
       if (!s.review && s.mem[id]) Object.assign(s, clone(s.mem[id])); // back on a step left mid-bench: same case, same lamps
       else if (s.review || (list.length && list.every((c) => pool.some((x) => x.id === c)))) {
         s.family = st.family;
-        Object.assign(s, { caseIdx: 0, nCases: s.review ? 1 : list.length, caseStars: [], retries: 0, stake: !s.review && s.cold === st.room ? 1 : 0 });
+        const won = s.review ? 0 : Math.min(stars.length, list.length); // capsules already won before a reload
+        Object.assign(s, { caseIdx: Math.min(won, list.length - 1), nCases: s.review ? 1 : list.length, caseStars: stars.slice(0, won), retries: 0, stake: !s.review && s.cold === st.room ? 1 : 0 });
         s.lamps = LAMPS - s.stake; // a lit cold mark starts every case of a later bench in this room with one lamp burnt
         const seed = s.review ? caseSeed((readSave().reviews[id] ?? 0) + 1) : 0;
-        startCase(s.review ? fam().generate(seed, st.tag, 'review') : pool.find((c) => c.id === list[0]), seed % 2 === 1);
+        startCase(s.review ? fam().generate(seed, st.tag, 'review') : pool.find((c) => c.id === list[s.caseIdx]), seed % 2 === 1);
       } else s.phase = 'soon'; // an empty or missing first-pass case: the step stops here instead of throwing
     } else s.phase = 'soon'; // no plugin for this family yet (and question steps): the run stops here
     persist();
@@ -137,7 +139,14 @@ export function createGame({ chapter, cases, labs = [] }) {
     s.labs = save.labs;
     s.saved = isSaved();
     // a reload on Q1 after its opening pages were read goes straight to the question (block 0 and a read on file)
-    if (save.at.step && stepOf(save.at.step)) open(save.at.step, { resume: save.at.block, skipIntro: save.at.block === 0 && (save.reads['thought-questions'] ?? 0) > 0 });
+    if (save.at.step && stepOf(save.at.step)) {
+      open(save.at.step, { resume: save.at.block, skipIntro: save.at.block === 0 && (save.reads['thought-questions'] ?? 0) > 0, stars: save.at.stars });
+      // a reload on the last ruling: every capsule is won, so the bench is filed and play moves on
+      if (s.family && !s.review && s.caseStars.length >= s.nCases) {
+        s.best[s.family] = Math.max(s.best[s.family] ?? 0, Math.min(...s.caseStars));
+        finish(stepOf(save.at.step));
+      }
+    }
   }
 
   // ---- thought questions (Spec 6a). Related-unit data comes from the UI (data/ch2/questions.json) through setQuestions.
@@ -196,7 +205,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     let stars = 0;
     if (r.ok) {
       stars = Math.max(1, s.lamps);
-      if (!s.review) s.caseStars.push(stars);
+      if (!s.review) { s.caseStars.push(stars); persist(); } // a reload mid-bench or on the last ruling keeps the won capsules
       else if (s.counter && s.retries === 0) s.sealed = true; // beaten on the first send; saved with the replay count at Continue
     } else {
       s.lamps = Math.max(0, s.lamps - 1);
@@ -265,7 +274,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     else if (kind === 'mark') mark(st);
     else if (kind === 'probe') probe();
     else if (kind === 'send') send();
-    else if (kind === 'continue') { if (s.phase === 'lab') leaveLab(); else if (s.phase === 'question') afterQuestion(st); else next(); }
+    else if (kind === 'continue') { if (opening.due(s)) opening.done(); else if (s.phase === 'lab') leaveLab(); else if (s.phase === 'question') afterQuestion(st); else next(); }
     else { const moved = plug().act(ctx(), key); if (moved && moved !== 'same') s.probe = null; } // only a changed arrangement wipes the probe slip
     emit();
     return true;
@@ -275,6 +284,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     const idle = { id: 'idle', label: 'Wait', idle: true };
     if (s.phase === 'title') return [{ id: 'start' }, idle];
     if (s.finished && s.solo) return [idle]; // a `?step=` run ends here; at the chapter's end the steps stay open
+    if (opening.due(s)) return [{ id: 'continue' }, idle]; // a room opening covers the room until Continue
     const r = room();
     const opens = steps.filter((x) => x.room === r && x.step !== s.step && openable(x.step)).map((x) => ({ id: `open:${x.step}` }));
     if (s.phase === 'read') {
@@ -312,6 +322,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     chapter, labs, rules,
     reset, act, legal, tags, subscribe: (f) => (listeners.add(f), () => listeners.delete(f)),
     isOpen: openable,
+    setOpening: (o) => { opening = o; }, // the UI says when a room opening is up (ui/room-open.js) and how to dismiss it
     // a harness episode (window.__GA__.reset without ?step=) is one playable bench picked by seed: it ends 'won', on a blank in-memory save
     episodeStep: (seed) => {
       const ok = steps.filter((x) => x.type === 'challenge' && plugins[x.family] && cases[x.family] && x.firstPass?.length && x.firstPass.every((c) => cases[x.family].cases.some((y) => y.id === c)));

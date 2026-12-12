@@ -28,6 +28,7 @@
 @keyframes ruletext { from { opacity: 0; translate: 0 6px; } }
 @media (prefers-reduced-motion: no-preference) {
   .window .clerk { animation: clerk-idle 4.8s ease-in-out infinite; }
+  .title .go { animation: target-pulse 1s ease-in-out infinite; } /* box-shadow only (style.css), so the click target never moves */
   .window.mood-wrong .clerk, .clerkrule.mood-wrong .clerk { animation: clerk-wrong .6s ease-out both; }
   .window.mood-win .clerk, .clerkrule.mood-win .clerk { animation: clerk-win .7s var(--ease-bounce) both; }
   .window.mood-wrong::after, .window.mood-win::after, .clerkrule::after { animation: bubble-pop .35s var(--ease-bounce) .2s both; }

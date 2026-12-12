@@ -63,6 +63,26 @@ test('S007 key builds on all three cases finish the step, save best and walk on 
   assert.equal(JSON.parse(store.get('agent-book-game:v1')).at.step, 'S008');
 });
 
+test('a reload mid-bench resumes at the next capsule; on the last ruling it keeps the points and moves on', () => {
+  const g = make();
+  g.reset(1);
+  g.act('start');
+  for (let i = 0; i < 6; i++) g.act('done');
+  const again = () => createGame({ chapter, cases: { messages: json('cases/messages.json') }, labs: [] });
+  const win = () => { key(g).forEach((id) => g.act(id)); g.act('send'); };
+  win(); g.act('continue'); // capsule 1 won
+  win(); g.act('continue'); // capsule 2 won
+  let r = again();
+  assert.equal(r.state.step, 'S007');
+  assert.equal(r.state.caseIdx, 2);
+  assert.equal(r.state.caseStars.length, 2);
+  win(); // capsule 3 sent: the ruling shows, the step is not done yet
+  r = again();
+  assert.equal(r.state.step, 'S008'); // reload on the last ruling files the bench and moves on
+  assert.ok(r.state.done.includes('S007'));
+  assert.ok(r.state.best.messages >= 1);
+});
+
 test('a probe burns one lamp and never the last one', () => {
   const g = make();
   g.reset(1, 'S007');
