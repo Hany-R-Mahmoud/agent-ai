@@ -39,12 +39,12 @@ function desk(game) {
     }, text));
   return h('section.desk.sort-desk', { 'aria-label': t('bench.customer') },
     h('div.capsule.sort-capsule', null,
+      h('div.sort-cards', { 'aria-label': t('bench.sortBins.cards') }, ...cardsIn(undefined)),
       h('div.sort-bins', null, ...c.bins.map(({ id, label }) => h('div.sort-bin', null,
         h('button.sort-target', {
           type: 'button', disabled: !held, 'data-ga-action': held ? destination(id) : null,
         }, label),
-        ...cardsIn(id)))),
-      h('div.sort-cards', { 'aria-label': t('bench.sortBins.cards') }, ...cardsIn(undefined))),
+        ...cardsIn(id))))),
     h('p.hint', null, t('bench.sortBins.hint')),
     h('button.lever', { type: 'button', 'data-ga-action': 'send', disabled: c.cards.some(({ id }) => !build.assignments[id]) },
       h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),

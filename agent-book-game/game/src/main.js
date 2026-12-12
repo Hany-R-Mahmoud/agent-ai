@@ -23,6 +23,9 @@ let catalog;
 let summaries = {};
 let hall;
 let busy = false;
+let activeChapter;
+let disposeChapter;
+let returningToHall = false;
 
 async function loadGame(entry) {
   const base = entry.dataFolder;
@@ -105,6 +108,27 @@ function showHall(focusChapter) {
   });
 }
 
+async function returnToHall() {
+  if (!activeChapter || returningToHall) return;
+  returningToHall = true;
+  if (!direct && history.state?.bookChapter) {
+    history.back();
+    return;
+  }
+  if (direct) summaries = await loadSummaries(catalog, summaries);
+  finishChapterExit();
+}
+
+function finishChapterExit() {
+  const id = activeChapter;
+  if (!id) return;
+  activeChapter = null;
+  returningToHall = false;
+  disposeChapter?.();
+  disposeChapter = null;
+  showHall(id);
+}
+
 async function enterChapter(id) {
   const entry = catalog.chapters.find((item) => item.id === id);
   if (busy || !entry?.built || !hall) return;
@@ -132,14 +156,22 @@ async function enterChapter(id) {
       const game = createGame(data);
       if (sameOpening) game.markRoomOpened(firstRoom.id);
       game.startChapter();
-      const unmount = mount(root, game, { ...data, onHall: () => {
+      const unmount = mount(root, game, { ...data, onHall: returnToHall });
+      disposeChapter = () => {
         unmount();
         game.destroy();
-        showHall(id);
-      } });
+      };
     }, { focusHeading: true });
+    if (!direct) {
+      const state = { bookChapter: id };
+      if (history.state?.bookChapter) history.replaceState(state, '');
+      else history.pushState(state, '');
+    }
+    activeChapter = id;
     leaveHall();
-    root.replaceChildren(h('main.screen', null, opening.el));
+    root.replaceChildren(h('main.screen', null,
+      h('header.bar.chapter-navigation', null, h('button.pill.hallbtn', { type: 'button', onclick: returnToHall }, t('hall.back'))),
+      opening.el));
     opening.focus();
   } catch (error) {
     const notice = h('p.book-entry-error', { role: 'alert' }, 'Could not load this chapter. Select it again to retry.');
@@ -159,12 +191,23 @@ try {
     if (!entry) throw new Error('Chapter unavailable');
     const data = await loadGame(entry);
     const game = createGame({ ...data, sandboxed: true });
-    mount(root, game, data);
+    activeChapter = entry.id;
+    const unmount = mount(root, game, { ...data, onHall: returnToHall });
     installGA(game, params);
+    disposeChapter = () => {
+      unmount();
+      game.destroy();
+      delete window.__GA__;
+      delete window.__abg;
+      document.querySelector('body > [data-ga-action="idle"]')?.remove();
+      delete document.documentElement.dataset.gaFlow;
+      delete document.documentElement.dataset.gaState;
+    };
   } else {
     summaries = await loadSummaries(catalog);
     showHall();
     onBookSaveChange(refreshHall);
+    window.addEventListener('popstate', finishChapterExit);
   }
   registerOffline();
 } catch (error) {

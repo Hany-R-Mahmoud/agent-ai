@@ -5,6 +5,7 @@
   "hall.inProgress": "{done}/{total} steps complete",
   "roomEnd.complete": "{room} complete",
   "hall.title": "The Book",
+  "hall.back": "Book hall",
   "hall.chapter": "Chapter {n}",
   "hall.done": "Done {done}/{total}",
   "hall.locked": "Locked",

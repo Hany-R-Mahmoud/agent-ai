@@ -80,6 +80,39 @@ test('J11 legacy v1 opens Chapter 2 and resumes at S002', async (t) => {
   assert.ok(await page.locator('.rail .tag.done').count(), 'legacy completed step appears in the Chapter 2 rail');
 });
 
+test('J11 top bar Book hall returns from a phone reading to the chapter tile', async (t) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  await page.goto(BASE);
+  const tile = page.locator(CH1);
+  const originalLength = await page.evaluate(() => history.length);
+  await tile.tap();
+  await page.locator(OPENING).tap();
+  await page.locator(OPENING).tap();
+  await page.locator('.sheet.kp').waitFor();
+  assert.equal(await page.evaluate(() => history.length), originalLength + 1);
+  await page.locator('.bar').getByRole('button', { name: 'Book hall', exact: true }).tap();
+  await tile.waitFor();
+  assert.ok(await tile.evaluate((el) => el === document.activeElement));
+});
+
+test('J11 browser Back returns from Chapter 2 with saved progress and tile focus', async (t) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  await seedLegacy(page, legacy);
+  await page.goto(BASE);
+  await enterCh2(page);
+  await page.locator('.sheet > header .leaf').waitFor();
+  const saved = await page.evaluate((key) => localStorage.getItem(key), BOOK_SAVE);
+  await page.goBack();
+  const tile = page.locator(CH2);
+  await tile.waitFor();
+  assert.ok(await tile.evaluate((el) => el === document.activeElement));
+  assert.equal(await page.evaluate((key) => localStorage.getItem(key), BOOK_SAVE), saved);
+});
+
 test('J11 completed Chapter 1 unlocks Chapter 2 and returns from the end to the hall', async (t) => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   t.after(() => ctx.close());

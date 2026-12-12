@@ -10,6 +10,7 @@ export function chapterEnd(game, { onIndex, onCredits, onHall }) {
   const save = game.readSave();
   const got = badges(steps, save).map((id) => steps.find((x) => x.step === id));
   const el = h('main.screen.end', { 'data-ga-world': '', 'data-ga-art-stage': '' },
+    onHall ? h('header.bar.chapter-navigation', null, h('button.pill.hallbtn', { type: 'button', onclick: onHall }, t('hall.back'))) : null,
     h('article.endcard', { 'aria-labelledby': 'endtitle' },
       h('img.endart', { src: 'art/chapter-end.webp', width: 1200, height: 900, alt: t('chapter.alt') }),
       h('div.endtext', null,
@@ -23,7 +24,6 @@ export function chapterEnd(game, { onIndex, onCredits, onHall }) {
             : h('p', null, t('chapter.noBadges'))),
         h('p.endmore', null, t('chapter.more')),
         h('div.endrow', null,
-          onHall ? h('button.pill', { type: 'button', onclick: onHall }, 'Book hall') : null,
           h('button.pill.fwd.endindex', { type: 'button', onclick: onIndex }, t('index.open')),
           h('button.pill', { type: 'button', 'data-credits': '', onclick: onCredits }, t('credits.title'))))));
   return { el, focus: () => el.querySelector('.endindex').focus({ preventScroll: true }) };

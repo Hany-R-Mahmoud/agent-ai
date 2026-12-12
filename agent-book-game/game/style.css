@@ -16,6 +16,9 @@ code, pre { font-family: var(--font-mono); font-weight: 600; }
 .bar { flex: none; height: var(--bar-h); background: transparent; color: var(--fg); border-bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; position: relative; z-index: 2; }
 .bar h1 { font-size: var(--fs-md); letter-spacing: -.01em; background: var(--violet-deep); color: var(--on-accent); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 2px 14px; box-shadow: var(--shadow-sm); }
 .bar .where { font-size: var(--fs-xs); font-weight: 700; color: var(--fg); background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 1px 12px; box-shadow: var(--shadow-sm); }
+.bar .hallbtn { white-space: nowrap; }
+.bar.chapter-navigation { position: absolute; inset: 0 0 auto; justify-content: end; z-index: 7; pointer-events: none; }
+.chapter-navigation .hallbtn { pointer-events: auto; }
 
 /* hatch: open room wall behind the Clerk and widgets */
 .hatch { position: relative; flex: none; height: var(--hatch-h); overflow: hidden; background: transparent; border-bottom: 0; }
@@ -45,6 +48,39 @@ code, pre { font-family: var(--font-mono); font-weight: 600; }
 /* desk, capsule, slips */
 .desk { position: relative; flex: 1; min-height: 0; padding: 8px 36px 10px; display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 10px 24px; align-content: center; }
 .desk:has(> .capsule.empty) { align-content: stretch; }
+.screen .desk.work-desk {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: stretch;
+  overflow-y: auto;
+}
+.work-desk > * { flex: none; }
+.work-desk > .ticket { position: static; max-width: min(100%, 640px); }
+.screen .desk.work-desk > .capsule[class] { align-self: stretch; max-height: none; overflow: auto; }
+.screen .work-desk > .hint { align-self: start; }
+.screen .work-desk > .lever {
+  align-self: end;
+  width: auto;
+  height: var(--tap);
+  min-height: var(--tap);
+  padding: 0 14px 0 63px;
+  background: var(--violet-deep);
+  border: var(--bw) solid var(--fg);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+.screen .work-desk > .lever .lever-art {
+  left: 8px; top: 8px; width: 46px; height: 22px;
+  border: 0; background: none; box-shadow: none;
+}
+.screen .work-desk > .lever .slot-line { left: 2px; top: 7px; width: 42px; height: 9px; }
+.screen .work-desk > .lever .ball { left: 0; top: 0; width: 22px; height: 22px; }
+.work-desk .lever .lbl { position: static; padding: 0; color: var(--on-accent); background: none; border: 0; box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .work-desk .lever:hover .ball { transform: translateX(5px); }
+  .work-desk .lever:active .ball { transform: translateX(22px); }
+}
 .capsule { position: relative; min-width: 0; overflow-x: auto; background: var(--tray); border: var(--bw) solid var(--fg); border-radius: var(--r-lg); box-shadow: var(--shadow-pink); padding: 14px 20px 66px; min-height: 0; }
 .capsule.empty { grid-column: 1 / -1; padding: 0; background: var(--tray); box-shadow: var(--shadow-card); }
 .slips { display: flex; gap: 16px; align-items: stretch; height: 204px; }

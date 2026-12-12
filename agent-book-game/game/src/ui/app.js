@@ -43,21 +43,17 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   let intakeComplete = false;
   let save = readSave(); // read once per render: best, seals, reviews, answers
 
-  // The Clerk's life runs from script, not CSS, so it also plays under a paused test clock: a slow breath at the hatch and a short hop and wobble when a bench action lands.
-  // Reduced motion: the loop only clears its styles; the changed bench and the held poses in art.css say what happened.
+  // Report Clerk reactions to the harness. The visible portrait changes pose only on a ruling.
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const phoneMedia = matchMedia('(max-width: 600px)');
-  const stage = createStage(still);
+  const stage = createStage();
   stage.warm(chapter.rooms.filter((r) => !r.placeholder).map((r) => `art/${r.art}`));
-  let landed = -1e6; // performance.now() of the last bench action
-  let clerk = null;
   let actorRev = 0;
   let actorAction = null;
   let actorPose = 'work';
   let poseHoldUntil = -1e6;
   const stopAct = game.onAct((id, was) => {
     const now = performance.now();
-    if (was === 'bench' || was === 'ruling' || was === 'read' || was === 'question' || was === 'lab') landed = now;
     actorRev += 1;
     actorAction = id;
     if (game.state.phase === 'ruling' && game.state.result) actorPose = game.state.result.ok ? 'celebrate' : 'fail';
@@ -86,17 +82,6 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       }],
     };
   };
-  let lifeFrame;
-  (function life() {
-    lifeFrame = requestAnimationFrame(life);
-    if (!clerk?.isConnected) clerk = root.querySelector('.window .clerk');
-    if (!clerk) return;
-    if (still.matches) { clerk.style.scale = clerk.style.rotate = clerk.style.translate = ''; return; }
-    const now = performance.now(), p = Math.min(1, (now - landed) / 560), hop = Math.sin(Math.PI * p);
-    clerk.style.scale = String(1 + .02 * Math.sin(now / 160) + .06 * hop);
-    clerk.style.rotate = `${.8 * Math.sin(now / 160 + 1) + 6 * Math.sin(3 * Math.PI * p) * (1 - p)}deg`;
-    clerk.style.translate = `0 ${-12 * hop}px`;
-  })();
 
   // Leaflet texts load once and ahead of the player (this step and the next two), so a leaflet never opens blank and a late render never swallows a tap.
   const loading = new Map();
@@ -167,6 +152,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     if (signal.aborted) return;
     const s = game.state;
     const key = `${s.phase}:${s.step}`;
+    const benchScroll = key === lastKey ? root.querySelector('.work-desk')?.scrollTop : 0;
     if (key !== lastKey) {
       intakeComplete = false;
       sheetOpen = true;
@@ -185,10 +171,10 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       const title = t('roomEnd.complete', { room: room.title ?? t(room.nameKey) });
       const heading = h('h2', { tabindex: -1 }, title);
       root.replaceChildren(h('main.screen', null,
+        h('header.bar.chapter-navigation', null, hallButton(() => { game.act('continue'); onHall(); })),
         h('article.sheet.compact.opening', { 'aria-label': title },
           h('div.opentext', null, heading,
             h('div.cardrow', null,
-              h('button.pill', { type: 'button', onclick: () => { game.act('continue'); onHall(); } }, t('hall.title')),
               h('button.pill.fwd', { type: 'button', onclick: () => game.act('continue') }, t('roomOpen.continue')))))));
       heading.focus();
       return;
@@ -196,12 +182,14 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     // Credits and the chapter-complete scene (all required steps done; the index opens over the room) are whole pages
     if (creditsOpen || (s.phase === 'soon' && chapterComplete(steps, s.done) && !indexOpen)) {
       const page = creditsOpen ? creditsView({ onClose: () => showCredits(false) }) : chapterEnd(game, { onIndex: () => showIndex(true), onCredits: () => showCredits(true), onHall });
+      if (creditsOpen && onHall) page.el.querySelector('header')?.append(hallButton());
       root.replaceChildren(page.el);
       page.focus();
       return;
     }
     warm();
     root.replaceChildren(s.phase === 'title' ? titleView() : roomView(s));
+    if (benchScroll) root.querySelector('.work-desk')?.scrollTo(0, benchScroll);
     stage.sync();
     reader?.layout();
     if (s.family) plugins[s.family].after?.(root, game);
@@ -222,6 +210,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     stage.setScene({ file, roomId: 'title', focalTop: 0.12 });
     return h('main.screen.title', { 'data-ga-world': '', 'data-room': 'title', 'data-room-art': file },
       stage.canvas,
+      onHall ? h('header.bar.chapter-navigation', null, hallButton()) : null,
       h('section.plate', null,
         h('span.area', null, t('title.area')), h('span.eyebrow', { 'data-ga-copy': 'subtitle' }, t('subtitle')), h('h1', { 'data-ga-copy': 'title' }, t('title')), h('span.src', null, t('title.source')),
         h('div.lampline', { 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div.lamp'))),
@@ -230,15 +219,21 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       h('button.pill.credbtn', { type: 'button', 'data-credits': '', onclick: () => showCredits(true) }, t('credits.title')));
   }
 
-  function hatch(s) {
-    const bench = s.phase === 'bench' || s.phase === 'ruling';
+  function customerSlip(s) {
     const c = s.case;
     // a bench states its task as an action; a family with no line of its own keeps the first sentence of the capsule's question
     const taskKey = `bench.task.${s.family}`;
     const rawAsk = c ? (plugins[s.family]?.ask?.(c) ?? c.ask) : '';
     const ask = c ? (t(taskKey) !== taskKey ? t(taskKey) : rawAsk.split(/(?<=[.?!]) /)[0]) : '';
+    return h('div.ticket', null,
+      h('small', null, h('span.cs', null, t('bench.customer'), s.nCases > 1 ? ' · ' : ''), s.nCases > 1 ? t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases }) : ''),
+      ask, c.synthetic || c.Note ? h('span.eg', null, t('example.data')) : null);
+  }
+
+  function hatch(s) {
+    const bench = s.phase === 'bench' || s.phase === 'ruling';
     const here = chapter.rooms.findIndex((r) => r.steps && steps.find((x) => x.step === s.step)?.room === r.id);
-    // the Clerk answers a ruling: a short reaction, then a held pose (art.css)
+    // The Clerk changes pose when answering a ruling (art.css).
     const mood = s.phase === 'ruling' ? (s.result.ok ? '.mood-win' : '.mood-wrong') : '';
     const nodes = [
       h(`div.window${mood}`, null, h('img.clerk', { src: 'art/cast-clerk.webp', width: 900, height: 1200, alt: '', 'data-ga-art-actor': 'clerk' })),
@@ -246,7 +241,6 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     ];
     if (bench) {
       nodes.push(
-        h('div.ticket', null, h('small', null, h('span.cs', null, t('bench.customer'), s.nCases > 1 ? ' · ' : ''), s.nCases > 1 ? t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases }) : ''), ask, c.synthetic || c.Note ? h('span.eg', null, t('example.data')) : null),
         progress(s) ? h('p.pnote', null, progress(s)) : null,
         h('div.pipe'), h('div.tube', { 'aria-hidden': 'true' }, h(`div.lamp${s.phase === 'ruling' && s.result.ok ? '' : '.dark'}`)),
         h('span.lampcap.l2', null, t('bench.lampsHelp')),
@@ -268,6 +262,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     : null);
 
   // Top bar: title, room name, the family tag on a bench (stars from `best`, brass seal count), the review mark, points, the index.
+  const hallButton = (onClick = onHall) => h('button.pill.hallbtn', { type: 'button', onclick: onClick }, t('hall.back'));
   function bar(s, st, roomName) {
     const fam = st.family;
     const seals = fam ? save.seals[fam] ?? 0 : 0;
@@ -285,7 +280,8 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       h(`span.pts${full ? '.full' : ''}`, null, h('b', null, pts), h('span.u', null, t(pts === 1 ? 'points.unitOne' : 'points.unit'))),
       h('div.hbtns', null,
         h('button.pill.pausebtn', { type: 'button', 'data-ga-ui': 'pause', 'aria-haspopup': 'dialog', onclick: () => game.setPaused(true) }, t('ui.pause')),
-        h('button.pill.idxbtn', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }, t('index.open'))));
+        h('button.pill.idxbtn', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }, t('index.open')),
+        onHall ? hallButton() : null));
   }
 
   // The current room's steps: R read, B bench, L lab. A done or open tag opens its step.
@@ -332,7 +328,11 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     stage.setScene({ file: roomArt, roomId: roomMeta.id, focalTop: 0.38 });
     const plug = plugins[s.family];
     let desk;
-    if (s.phase === 'bench' || s.phase === 'ruling') desk = plug.desk(game);
+    if (s.phase === 'bench' || s.phase === 'ruling') {
+      desk = plug.desk(game);
+      desk.classList.add('work-desk');
+      desk.prepend(customerSlip(s));
+    }
     else if (s.phase === 'lab' || s.phase === 'soon') desk = h('section.desk', null, card(s));
     else desk = h('section.desk', null, h('div.capsule.empty'), !sheetOpen ? h('button.openleaf', { type: 'button', onclick: () => { sheetOpen = true; render(); } }, t(s.phase === 'question' ? 'question.open' : 'read.open', { step: st.step, title: st.heading })) : null);
     const room = h('div.room', null,
@@ -384,10 +384,14 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       if (q) overlay = questionSheet(game, q, { room: roomName, points: chapter.keyPoints.answers?.[q.id]?.points, onClose: () => { sheetOpen = false; render(); } });
     } else if (s.phase === 'ruling') overlay = rulingSheet(s);
     if (overlay) {
-      // Under a leaflet, question, ruling or room opening only the top bar stays live (pause always works; index stays disabled under room opening); pause and index freeze everything.
+      // Only the top bar stays live outside the overlay. Pause and index leave only Book hall enabled.
       const bar = overlay === reader?.el || overlay.classList.contains('ruling') || overlay.classList.contains('qsheet');
       const keepBar = bar || overlay === openUi?.el;
       for (const el of room.children) {
+        if (onHall && !keepBar && el.classList.contains('bar')) {
+          for (const button of el.querySelectorAll('button:not(.hallbtn)')) button.disabled = true;
+          continue;
+        }
         if (!(keepBar && el.classList.contains('bar'))) {
           el.inert = true;
           el.setAttribute('aria-hidden', 'true');
@@ -398,7 +402,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
         if (idxBtn) idxBtn.disabled = true;
       }
       main.classList.toggle('livebar', bar);
-      main.classList.toggle('pausebar', !bar && keepBar);
+      main.classList.toggle('pausebar', !bar && (keepBar || Boolean(onHall)));
       main.append(h('div.dim'), overlay);
     }
     if (!s.saved) main.append(h('p.notsaved', { role: 'status' }, t('save.failed')));
@@ -479,7 +483,6 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   let stampTimer = null;
   function triggerLanded(id = 'done') {
     const now = performance.now();
-    landed = now;
     actorRev += 1;
     actorAction = id;
     actorPose = actorPose === 'react' && now < poseHoldUntil ? 'work' : 'react';
@@ -576,7 +579,6 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     stopAct();
     stopRender();
     clearTimeout(stampTimer);
-    cancelAnimationFrame(lifeFrame);
     stage.destroy();
     reader?.dispose();
     delete window.__GA_LIFE__;
