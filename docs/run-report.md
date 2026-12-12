@@ -19,7 +19,7 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 | ID | Step | Status | Evidence | Acceptance |
 |---|---|---|---|---|
 | B1 | Record the owner's verdict | DONE | `npx ga build-id agent-book-game` matched the Gate 4 digest. A text comparison confirmed the wording in `docs/gate4-feedback.md` matches `agent-book-game/requirements.json` verbatim. `npx ga spec-check agent-book-game --lint` returned “contract is well formed.” `kill -TERM 41030` stopped the review server and command session 40015 exited 143. | owner's exact words stored; build ID recorded; nothing invented |
-| B2 | Fixes the owner asked for | DOING | Reading and backgrounds merged. The owner switched to Antigravity 8 after Antigravity 3 reached its quota. T3 lists Gemini 4 Hydrogen at extra high on the new active instance. Resume `docs/briefs/gate4-benches-r1.md`; the prior bench worktree contains no source edits. | each feedback item mapped to a commit or a stated reason; check 75+/0 after merges |
+| B2 | Fixes the owner asked for | BLOCKED | Reading and backgrounds merged. The Antigravity 8 run for `docs/briefs/gate4-benches-r1.md` failed with “Verify your Google account, then retry this turn.” `git status --short --untracked-files=all` was empty in the worker checkout at `3712801`. | each feedback item mapped to a commit or a stated reason; check 75+/0 after merges |
 | B3 | Re-run stale reviews, then `ga verify` | TODO | | `qa/review.json`, `qa/art-review.json`, a blind result dated after the last code commit; `ga verify` log in `.logs/` |
 | B4 | P5 Finish | TODO | | sweep, speed pass, `DESIGN.md`, fresh-eyes result, `AGENTS.md` `## This build`; committed |
 | B5 | Finish check | TODO | | `owf.py status`: database none, 0 uncommitted, `Done with deferred blockers: N`; last commit `FINISHED` |
@@ -55,6 +55,7 @@ Use the Gate 4 report as the baseline. Record a commit and direct check for each
 - 2026-12-12 14:09 EET — Rooms and R19 merged at `e2c68ca`. Lead capped canvas resolution at twice CSS size and stopped scheduling frames while the canvas is detached. Regenerated data and cache, then `node tools/check.mjs` passed 76/76 and `npx ga spec-check agent-book-game --lint` reported “contract is well formed.” `node --test --test-concurrency=1 tests/e2e/reading-r1.test.mjs tests/e2e/j1-first-two-minutes.test.mjs tests/e2e/j8-offline.test.mjs` passed 7/7. Bench round follows.
 - 2026-12-12 14:16 EET — Bench round ended with “You have reached your Antigravity quota for this period.” The provider reported 2h17m17s until reset at failure. `git status --short --untracked-files=all` in the bench worktree showed only `?? node_modules`. `git diff --stat` was empty. No bench edits were merged.
 - 2026-12-12 14:22 EET — The owner switched accounts. The T3 capability check found Antigravity 8 as the only enabled Antigravity instance. Resuming the bench brief with the same model and reasoning level.
+- 2026-12-12 14:23 EET — Antigravity 8 rejected the delegated run with “Verify your Google account, then retry this turn.” The bench worktree is clean. B2 remains blocked on the selected account.
 
 ## Defaults taken without asking the owner
 (each with its reason)
