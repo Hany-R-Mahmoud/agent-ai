@@ -32,3 +32,15 @@ Owner's exact words:
 - U34: كمان أنت بتفقد إحساسك بالأجزاء الخاصة باللعبة نفسها والـ pointers أو المحاولات أو زرار الـ send، يعني الـ layer اللي فوق. كلها بتختلط مع الـ background الورق فممكن ندور على حل ليها.
 
 Reading (lead): the play layer (text, panels, lamps, attempts, Send, pointers) is not separated from the backdrop and the paper background. Fix: two clear layers in both chapters. Backdrop pushed back (dimmed and softened under a scrim); every piece of the play layer on a solid, opaque surface with a firm border and shadow; no text directly on art; decorative background dots kept out of play areas.
+
+## Round 4 (owner, 2026-12-12, before the full-chapter play)
+
+U35, owner's exact words:
+
+> كمان كان في ملخص كنت عايز أقولها، بمعنى: أنا بدأنا نضيف sections جديدة في الـgame وهي إن ممكن أنت تدخل من أي مرحلة لو أنت خلصتها قبل كده. وده طبعًا هيعتمد على الـmemory اللي موجودة داخلين.
+>
+> خلينا نقول إن هي تبقى مفتوحة أصلاً من غير lock لو أنت حابب إن أنت تدخل، وهيجي لك بس تنبيه: إن أنت الأفضل إن أنت تخلص المراحل اللي قبل. عشان أنا مثلاً لو أنا داخل على section 3 أو section 5 مباشرة، أقدر أتعامل معهم مباشرة ويظهر لي التنبيه بس إنه هو الأفضل إن أنا أبدأ بالترتيب.
+>
+> والـ local أو الـ indexed DB بيحطس بالـ progress بتاعك في كل متصفح عشان يبقى معروف إن أنت خلصت حاجة معينة أو هكذا.
+
+Lead reading: "sections" are the book chapters in the hall. Every built chapter opens with no lock; entering one before the earlier chapters are done shows a notice that it is better to go in order, with "Go anyway" and "Back". Progress stays per browser in `localStorage`, as it is now. Brief: `docs/briefs/ch1-e2-open-chapters.md`.

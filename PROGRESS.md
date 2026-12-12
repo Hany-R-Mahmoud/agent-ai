@@ -70,6 +70,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | D-15 | **Open 2026-12-12**: `spec` FAIL: 19 of 19 not assessed; `review` belongs to an older playable build | `.logs/close-final-verify.log` | Owner decision after the demo |
 | D-16 | **Open 2026-12-12**: `review` stale FAIL: not re-run, owner decision 2026-12-12; last result `review-2` | `agent-book-game/qa/review.json` | Owner decision after the demo |
 | D-17 | **Open 2026-12-12**: `art-review` stale FAIL: not re-run, owner decision 2026-12-12; `art-review-3` mean 2.9 (below 3.5) | `agent-book-game/qa/art-review.json` | Owner decision after the demo |
+| D-18 | **Open 2026-12-12**: Chapter 1 spec lint FAIL (product requirements): `R32: user requirement must quote the request verbatim`. | `.logs/ch1-e1-lint.log` | Correct the requirement quote. |
+| D-19 | **Open 2026-12-12**: U32 (product): the book hall feels too plain. | `docs/ch1-slice-feedback.md` | Deferred by the owner. |
 
 ## Prompt findings
 | # | Spec section | Prompt says | Data needs | Built |

@@ -257,3 +257,19 @@ Under owner decision O-5 ("run to the end", no owner questions between gates):
 2. **Full-room backdrop pictures.** Decide whether to add one picture per room to address the world fill and art findings. The staging checks also need valid staging evidence.
 3. **R19 licence wording**: confirm whether to update `game/assets/manifest.json` (`LicenseRef-Owner-Authorized`, `scope: private`) and add a workspace-root `THIRD_PARTY_NOTICES.md` to match R19 (`Apache-2.0`), or update R19 to confirm owner-authorized status for the 17 figures.
 4. **Which known problems to fix after GATE 4**: choose which items from Section 5 to fix in Stage B (e.g., `blind-3` P2s on S014 off-by-one numbering, S009 form feel, S016 six-door menu / phone doors below fold; `art-review-3` ruling overlay timing and `"More below"` overlap, S001 6th bullet clip, phone 200 px cream gap and S007 tags/pins; `i18n` `"Leaflet"` clip; `outcome` / `difficulty` / `ux` / `dominance` / `groundTruth` harness hangs; `controls` kernel vs opt-out; `at.lamps` reload persistence; K36 key points; stale `review` re-run).
+
+## Chapter 1 and the book world
+
+The book hall connects both chapters. The game saves progress across the book and transfers it with an AB2 code. Chapter 1 has five rooms, 40 steps, nine challenges, ten thought questions, five labs, and owner-supplied art.
+
+- U24–U27 set the direction: connect the chapters in one world, choose rooms from the challenges, use placeholders while the owner makes the art, and drop the hours budget. See [the book world plan](docs/ch1-world-plan.md).
+- In round 1, U28–U31 led to still background circles, a still Clerk, questions beside their cards, and two ways back to the hall. The owner deferred the plain hall (U32).
+- In round 2, the owner approved building the other four rooms.
+- In round 3, U33–U34 led to a dimmed backdrop and solid surfaces for text and controls. See [the slice feedback](docs/ch1-slice-feedback.md).
+
+Data and service worker builds passed. The source check passed 83 of 83 files. The oracle matched 170 of 170 cases, including all 19 Chapter 1 cases. See [the verification record](docs/verify/2026-12-12-ch1.md) for commands and logs.
+
+### Known problems
+
+- Spec lint (product requirements): `R32: user requirement must quote the request verbatim`. Its quote joins U28 and U29 without the U29 label that appears between them in the request record. Evidence: `.logs/ch1-e1-lint.log`.
+- U32 (product, owner-deferred): the book hall feels too plain. See [round 1 feedback](docs/ch1-slice-feedback.md).
