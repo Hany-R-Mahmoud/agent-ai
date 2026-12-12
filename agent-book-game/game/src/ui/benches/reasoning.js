@@ -160,16 +160,26 @@ function passbackSpec(game) {
   const door = (o) => {
     const here = b.outcome === o;
     const copyHere = k && k.outcome === o;
-    return h(`button.th-door.${o}${here ? '.on' : ''}${copyHere ? '.copy' : ''}`, { type: 'button', 'data-th': `door-${o}`, 'data-ga-action': held ? `door:${o}` : null, disabled: !held, 'aria-pressed': String(here), 'aria-label': t('think.door.aria', { name: t(`think.door.${o}`), sub: t(`think.door.${o}.sub`) }) },
+    const label = t(`think.door.${o}`);
+    const sub = t(`think.door.${o}.sub`);
+    return h(`button.th-door.${o}${here ? '.on' : ''}${copyHere ? '.copy' : ''}${held ? '' : '.wait'}`, {
+      type: 'button',
+      'data-th': `door-${o}`,
+      'data-ga-action': held ? `door:${o}` : null,
+      'aria-pressed': String(here),
+      'aria-label': t(held ? 'think.door.aria' : 'think.door.ariaNeed', { name: label, sub }),
+      onclick: held ? null : (e) => say(e.currentTarget, t('think.pickFirst')),
+    },
       icon(ICONS[o]),
-      h('span.th-dl', null, t(`think.door.${o}`)),
-      h('span.th-ds', null, t(`think.door.${o}.sub`)),
+      h('span.th-dl', null, label),
+      h('span.th-ds', null, sub),
       here ? h('span.th-here', null, t('think.here.capsule')) : null,
       copyHere ? h('span.th-here.copy', null, t('think.here.copy')) : null);
   };
 
   return {
-    piece: t('think.piece'), pick: t('think.pick'), pickId: 'pick:capsule', pieceIcon: ICONS.capsule,
+    piece: held ? t('think.pieceHeld') : t('think.piece'), pick: held ? t('think.drop') : t('think.pick'), pickId: 'pick:capsule', pieceIcon: ICONS.capsule,
+    pickFirst: t('think.pickFirst'),
     real: t('think.real'), realBody: view(c, false),
     lane: t('think.lane'), laneBody: view({ ...c, ...b.copy }, true),
     wall: t('think.wall'), wallBody: h('div.th-doors', null, ...DOORS.map(door)),
@@ -191,11 +201,11 @@ function desk(game) {
   const lines = (x) => (isPassback(c) ? probeLines(x) : bind.probeLines(c, x));
 
   const piece = h('button.th-piece', { type: 'button', 'data-th': 'piece', 'data-ga-action': held ? 'cancel' : sp.pickId, 'aria-pressed': String(Boolean(held)), 'aria-label': sp.pick }, icon(sp.pieceIcon ?? ICONS.capsule), h('span', null, sp.piece));
-  const probeBtn = h('button.th-go', { type: 'button', 'data-th': 'probe', 'data-ga-action': canProbe ? 'probe' : null, disabled: !canProbe, title: canProbe ? null : t('think.probe.none') }, t('bench.probe'));
+  const probeBtn = h('button.th-go', { type: 'button', 'data-th': 'probe', 'data-ga-action': canProbe ? 'probe' : null, disabled: !canProbe, 'aria-label': canProbe ? t('think.probeAria') : t('think.probe.none'), title: canProbe ? t('think.probeAria') : t('think.probe.none') }, t('bench.probe'));
   const note = s.probe ? h(`div.th-note${s.probe.refused ? '.refused' : ''}`, { role: 'status' }, ...lines(s.probe.refused ? s.probe : k).map((x) => h('p', null, x))) : null;
   const hint = held
     ? h('p.hint.held.th-hint', null, sp.held, h('button.putdown', { type: 'button', 'data-th': 'put', 'data-ga-action': 'cancel' }, t('bench.cancel')))
-    : h('p.hint', null, sp.hint);
+    : h('p.hint', { role: 'status' }, h('span.htxt', null, sp.hint));
   return h('section.desk', { 'aria-label': t('bench.customer') },
     h('div.capsule.th', null,
       h('p.th-ask', null, h('b', null, t('think.asked')), ` ${c.ask}`),
@@ -203,16 +213,20 @@ function desk(game) {
         h('section.th-panel.real', { 'aria-label': sp.real },
           h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '1'), sp.real), piece),
           sp.realBody),
-        h('section.th-panel.copy', { 'aria-label': sp.lane },
-          h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '2'), sp.lane), probeBtn),
-          sp.laneBody,
-          note),
         h('section.th-panel.wall', { 'aria-label': sp.wall },
-          h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '3'), sp.wall)),
-          sp.wallBody))),
+          h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '2'), sp.wall)),
+          h('p.th-cue', null, t(held ? 'think.wallCueHeld' : 'think.wallCue')),
+          sp.wallBody),
+        h('section.th-panel.copy', { 'aria-label': sp.lane },
+          h('div.th-head', null, h('h3.th-cap', null, h('b.th-num', null, '3'), sp.lane), probeBtn),
+          h('p.th-cue', null, t('think.laneTip')),
+          sp.laneBody,
+          note))),
     hint,
     lever);
 }
+
+const say = (el, text) => { const line = el.closest('.desk')?.querySelector('.hint .htxt'); if (line) line.textContent = text; };
 
 // Every action redraws the desk, so keep the capsule's scroll, put focus back on the same control, and show the probe note after a probe.
 const keep = { id: null, cap: 0, focus: null, probe: null, held: false, wired: false };

@@ -43,9 +43,9 @@ code, pre { font-family: var(--font-mono); font-weight: 600; }
 .hallmap .here { background: var(--violet-deep); border-style: solid; box-shadow: 0 0 0 3px var(--violet-tint), 0 0 0 5px var(--fg); }
 
 /* desk, capsule, slips */
-.desk { position: relative; flex: 1; min-height: 0; padding: 8px 36px 10px; display: grid; grid-template-columns: 1fr 88px; gap: 10px 24px; align-content: center; }
+.desk { position: relative; flex: 1; min-height: 0; padding: 8px 36px 10px; display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 10px 24px; align-content: center; }
 .desk:has(> .capsule.empty) { align-content: stretch; }
-.capsule { position: relative; background: var(--tray); border: var(--bw) solid var(--fg); border-radius: var(--r-lg); box-shadow: var(--shadow-pink); padding: 14px 20px 66px; min-height: 0; }
+.capsule { position: relative; min-width: 0; overflow-x: auto; background: var(--tray); border: var(--bw) solid var(--fg); border-radius: var(--r-lg); box-shadow: var(--shadow-pink); padding: 14px 20px 66px; min-height: 0; }
 .capsule.empty { grid-column: 1 / -1; padding: 0; background: var(--tray); box-shadow: var(--shadow-card); }
 .slips { display: flex; gap: 16px; align-items: stretch; height: 204px; }
 .slip { position: relative; flex: 1 1 0; min-width: 0; background: var(--t); border: var(--bw) solid var(--fg); border-left: 10px solid var(--c); border-radius: var(--r-md); box-shadow: var(--shadow-pop); padding: 4px 10px 12px 8px; display: flex; flex-direction: column; gap: 4px; }
@@ -146,7 +146,7 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
 
 /* title */
 .plate { position: absolute; z-index: 2; left: 50%; translate: -50% 0; width: min(680px, calc(100% - 48px)); bottom: 16px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-lg); box-shadow: var(--shadow-violet); background-image: var(--dots-violet); background-size: var(--dots-size); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px 28px 16px; text-align: center; }
-.eyebrow { font-size: var(--fs-sm); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 2px 16px; }
+.eyebrow { font-size: var(--fs-base); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 2px 16px; }
 .plate h1 { font-size: var(--fs-3xl); line-height: 1; letter-spacing: -.02em; padding-bottom: 10px; background: var(--squiggle) repeat-x center bottom / var(--squiggle-size); }
 .go { margin-top: 8px; width: 300px; height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: var(--bw) solid var(--fg); border-radius: var(--r-full); background: var(--violet-deep); color: var(--on-accent); font: 700 var(--fs-md)/1 var(--font-body); box-shadow: var(--shadow-pop); }
 .go::after { content: "→"; content: "→" / ""; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--white); color: var(--fg); font-size: var(--fs-md); }
@@ -178,29 +178,31 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
 .tab.back[data-ga-action]:hover, .endspot[data-ga-action]:hover, .putdown:hover, .close:hover { background: var(--amber); }
 .tab.back:not([data-ga-action]) { cursor: default; }
 
+/* tablet and small laptop 601..1199 px moved below slice-fix-3 so static layout overrides desktop absolute coords */
+
 /* phone 390 x 844 */
 @media (max-width: 600px) {
   .pipe, .hallmap, .skipnote, .hatch::before, .hatch::after, .title::before, .title::after { display: none; }
-  /* every phone hatch (bench, lab, bare): the Clerk's window is one column (--col, 84 to 134 px by width) and the note and hall map flow beside it, so the band fits any width from 320 up */
-  .hatch { --col: clamp(84px, calc(71vw - 143px), 134px); height: auto; min-height: calc(var(--col) * 1.28 + 22px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 4px 8px; padding: 8px 8px 8px calc(var(--col) + 16px); }
-  .window { left: 8px; top: 8px; width: var(--col); height: calc(var(--col) * 1.28); }
-  .hatch .window .clerk { width: calc(var(--col) - 22px); height: calc((var(--col) - 22px) * 4 / 3); }
-  .sill { left: 2px; top: calc(var(--col) * 1.28 + 4px); width: calc(var(--col) + 12px); height: 12px; }
-  .pile { left: calc(var(--col) - 36px); top: -11px; width: 36px; }
+  /* every phone hatch (bench, lab, bare): the Clerk's window is one column (--col, 72 to 116 px by width) and the note and hall map flow beside it, so the band fits cleanly from 320 up */
+  .hatch { --col: clamp(72px, calc(58vw - 104px), 116px); height: auto; min-height: calc(var(--col) * 1.28 + 16px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 3px 8px; padding: 6px 8px 6px calc(var(--col) + 14px); }
+  .window { left: 8px; top: 6px; width: var(--col); height: calc(var(--col) * 1.28); }
+  .hatch .window .clerk { width: calc(var(--col) - 20px); height: calc((var(--col) - 20px) * 4 / 3); }
+  .sill { left: 2px; top: calc(var(--col) * 1.28 + 2px); width: calc(var(--col) + 12px); height: 12px; }
+  .pile { left: calc(var(--col) - 34px); top: -11px; width: 34px; }
   .hatch .ticket, .hatch .hallmap { position: static; }
-  .hatch .hallmap { margin-top: 4px; }
-  .hatch .ticket { grid-column: 1 / -1; width: fit-content; max-width: 100%; justify-self: start; height: auto; max-height: none; padding: 0 4px 1px; border-radius: 4px; font-size: var(--fs-sm); line-height: 1.05; overflow: visible; box-shadow: var(--shadow-sm); }
+  .hatch .hallmap { margin-top: 2px; }
+  .hatch .ticket { grid-column: 1 / -1; width: fit-content; max-width: 100%; justify-self: start; height: auto; max-height: none; padding: 1px 6px; border-radius: 4px; font-size: var(--fs-sm); line-height: 1.08; overflow: visible; box-shadow: var(--shadow-sm); }
   .hatch .ticket small { font-size: 11px; line-height: 1; letter-spacing: .02em; }
   .hatch .pnote, .hatch .lampcap { padding: 1px 6px; border-radius: var(--r-sm); box-shadow: none; font-size: var(--fs-xs); line-height: 1.14; }
-  .ticket .eg { display: block; margin: 2px 0 0; width: max-content; }
+  .ticket .eg, .hatch.work .ticket .eg { display: inline; margin: 0 0 0 6px; padding: 0 6px; width: auto; }
   .lamp { width: 36px; height: 36px; }
   .desk { padding: 8px; grid-template-columns: 1fr auto 76px; grid-template-rows: 1fr auto; gap: 6px 8px; }
   .capsule { grid-column: 1 / -1; padding: 8px 8px 6px 12px; border-radius: var(--r-md); overflow: auto; align-self: start; max-height: 100%; }
   .capsule.empty { align-self: stretch; }
-  .slips { flex-direction: column; gap: 6px; height: auto; padding-right: 56px; }
-  .slip, .slip.ast { flex: none; display: grid; grid-template-columns: 82px 1fr 44px; align-items: center; column-gap: 4px; padding: 0 0 0 6px; min-height: var(--tap); border-left-width: 8px; }
+  .slips { flex-direction: column; gap: 8px; height: auto; padding-right: 74px; }
+  .slip, .slip.ast { flex: none; display: grid; grid-template-columns: 68px minmax(0, 1fr) 44px; align-items: center; column-gap: 4px; padding: 0 0 0 6px; min-height: var(--tap); border-left-width: 8px; }
   .slip-head { display: contents; }
-  .grab { grid-column: 1; grid-row: 1; padding: 0 6px; }
+  .grab { grid-column: 1; grid-row: 1; min-width: 0; width: 68px; padding: 0 2px; font-size: 12px; }
   .pinbtn { grid-column: 3; grid-row: 1; }
   .slip-body { grid-column: 2; grid-row: 1; display: block; padding: 2px 0; }
   .txt { font-size: var(--fs-sm); line-height: 1.2; }
@@ -210,8 +212,8 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
   .tol .rid::before { content: " "; }
   .calls { flex-direction: column; gap: 6px; }
   .call { min-height: var(--tap); padding: 2px 8px; }
-  .hook { left: auto; right: -104px; top: 50%; bottom: auto; translate: 0 -50%; }
-  .ribbon { left: auto; right: -48px; top: 50%; bottom: auto; translate: 0 -50%; }
+  .hook { left: auto; right: -108px; top: 50%; bottom: auto; translate: 0 -50%; }
+  .ribbon { left: auto; right: -56px; top: 50%; bottom: auto; translate: 0 -50%; }
   .slips .endspot { display: none; }
   .endspot.alt { display: flex; grid-column: 2; grid-row: 2; width: 88px; height: var(--tap); flex-direction: row; gap: 6px; align-self: end; }
   .hint { position: static; z-index: auto; grid-column: 1; grid-row: 2; width: fit-content; max-width: 100%; justify-self: start; font-size: var(--fs-sm); line-height: 1.14; padding: 2px 6px; border-radius: var(--r-sm); align-self: center; }
@@ -231,8 +233,8 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
   .sheet .page { padding: 4px 24px 0 22px; }
   .page h2 { font-size: var(--fs-xl); }
   .page .block, .page .verdict { font-size: var(--fs-base); line-height: 1.55; }
-  .controls { height: 72px; }
-  .tab { bottom: 12px; } .tab.back { left: 14px; } .tab.next { right: 14px; }
+  .controls { height: auto; min-height: 68px; justify-content: space-between; gap: 10px; padding: 8px 14px; }
+  .tab { position: static; min-width: 92px; padding: 0 14px; }
   .effects li { font-size: var(--fs-base); }
   .rule .statement { font-size: var(--fs-base); }
   .plate { left: 10px; right: 10px; top: auto; bottom: 12px; translate: none; width: auto; padding: 12px 16px 14px; gap: 6px; }
@@ -363,7 +365,7 @@ button.irow:hover { background: var(--violet-tint); }
 .revn { font-size: var(--fs-xs); font-weight: 700; color: var(--fg-soft); }
 
 .opentext { padding: 16px 24px 4px; display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
-.opentext .eyebrow { align-self: flex-start; }
+.opentext .eyebrow { align-self: flex-start; font-size: var(--fs-read); }
 .opentext h2 { font-size: var(--fs-2xl); line-height: 1.05; letter-spacing: -.02em; }
 .opentext p { font-size: var(--fs-read); }
 .openart { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 50dvh; object-fit: cover; border-bottom: var(--bw) solid var(--fg); }
@@ -448,7 +450,7 @@ button.irow:hover { background: var(--violet-tint); }
   .tol .rid { display: block; }
   .tol .rid::before { content: none; }
   /* the working hatch: the ticket, note, tube and lamps flow in the grid set up for every hatch above */
-  .hatch.work { align-content: start; row-gap: 8px; }
+  .hatch.work { align-content: start; row-gap: 2px; }
   .hatch.work .pnote, .hatch.work .tube, .hatch.work .lamps, .hatch.work .lampcap { position: static; }
   .hatch.work .ticket small { font-size: var(--fs-xs); letter-spacing: .02em; margin-bottom: 1px; }
   .hatch.work .pnote, .hatch.work .lampcap.l2, .hatch .hallmap { grid-column: 1 / -1; }
@@ -456,7 +458,7 @@ button.irow:hover { background: var(--violet-tint); }
   .hatch.work .tube { order: 1; width: auto; min-width: 56px; height: 34px; }
   .hatch.work .lamps { order: 2; grid-column: 2; justify-self: end; width: max-content; }
   .hatch.work .lampcap.l2 { order: 3; }
-  .hatch.work .hallmap { order: 4; }
+  .hatch.work .hallmap { order: 4; margin-top: 0; justify-self: start; }
   .hatch.work .lamps { gap: 8px; }
   .hatch.work .lamps .lamp { width: 30px; height: 30px; }
   .hatch.work .coldmark { left: 12px; top: 126px; width: calc(var(--col) - 8px); }
@@ -469,7 +471,7 @@ button.irow:hover { background: var(--violet-tint); }
   .desk:has(.probeslip) :is(.hint, .endspot.alt, .lever) { grid-row: 3; }
 }
 @media (max-width: 600px) {
-  .desk { padding-top: 6px; row-gap: 4px; }
+  .desk { padding-top: 4px; padding-bottom: 4px; row-gap: 4px; }
   .capsule { padding-top: 6px; padding-bottom: 4px; }
   .hint { line-height: 1.15; }
   .call { padding: 2px 4px 2px 6px; }
@@ -503,7 +505,6 @@ svg.over .rb-dot { stroke-width: 3; } svg.over .rb-dot.c0 { fill: var(--pink); }
   .tol .rid { display: inline-block; font-size: var(--fs-xs); padding: 0 8px; margin-top: 2px; white-space: nowrap; }
   .tol .rid::before { content: none; }
   .hatch.note .ticket .cs { display: none; }
-  .hatch.work.note .hallmap { display: none; } /* the rail and the index already show where the player is; its row pays for the progress note */
 }
 
 
@@ -528,8 +529,8 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
 .endspot.hole .waits { width: 100%; }
 .endspot.hole .waits .idt { max-width: 100%; }
 /* first capsule: tags pointing at the parts */
-.capsule.intro { padding-top: 34px; padding-bottom: 60px; }
-.capsule.intro .slips { height: 204px; }
+.capsule.intro { padding-top: 28px; padding-bottom: 46px; }
+.capsule.intro .slips { height: 190px; }
 .parts { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
 .ptag { position: absolute; padding: 1px 8px; font-size: var(--fs-xs); font-weight: 700; line-height: 1.2; white-space: nowrap; color: var(--fg); background: var(--amber-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); }
 .ptag::after { content: ""; position: absolute; border: 6px solid transparent; }
@@ -543,10 +544,15 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
 .kpmark { background: var(--amber); color: var(--fg); border-radius: 4px; padding: 0 2px; }
 @media (max-width: 600px) {
   .bar .pts .u { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
-  .ticket .eg, .hatch.work .ticket .eg { display: inline-block; margin: 2px 0 0; font-size: var(--fs-xs); padding: 0 8px; }
-  .capsule.intro { padding-top: 30px; }
-  .capsule.intro .slips { height: auto; }
-  .ptag.k-hook, .ptag.k-ribbon { white-space: normal; text-align: center; max-width: 54px; line-height: 1.1; padding: 1px 4px; }
+  .capsule.intro { padding-top: 27px; }
+  .capsule.intro .slips { height: auto; gap: 2px; }
+  .capsule.intro .slip, .capsule.intro .slip.ast { padding-top: 0; padding-bottom: 0; }
+  .capsule.intro .txt { font-size: var(--fs-xs); line-height: 1.05; }
+  .capsule.intro .calls { gap: 2px; }
+  .capsule.intro .call { min-height: 44px; padding: 1px 4px 1px 6px; line-height: 1.05; }
+  .capsule.intro .call .idt, .capsule.intro .ridw { margin-top: 1px; }
+  .ptag.below { translate: -50% 4px; }
+  .ptag.k-hook, .ptag.k-ribbon { white-space: normal; text-align: center; max-width: 60px; line-height: 1.1; padding: 1px 4px; }
   .idt { font-size: var(--fs-xs); padding: 1px 8px 1px 4px; gap: 4px; }
   .idt .shp { width: 16px; height: 16px; } .idt .shp::after { inset: 2px; } .idt.s2 .shp::after { inset: 3px 3px 2px; }
   .ridw, .call .idt { margin-top: 2px; }
@@ -590,29 +596,31 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
   .rail .tag.idx { display: none; }
   .stamp { top: auto; bottom: 96px; left: auto; right: 16px; translate: none; font-size: var(--fs-2xl); padding: 4px 16px; }
 }
-@media (max-width: 600px) { .capsule.intro { padding-bottom: 6px; } }
+@media (max-width: 600px) { .capsule.intro { padding-bottom: 23px; } }
 /* fix-phone: 44 px ribbon and hook ends; the points unit and the Best label give way on a narrow bar so the room pill stays whole */
 @media (max-width: 600px) { .hook .knob, .ribbon .knob { width: 44px; height: 44px; } }
-@media (max-width: 440px) { .bar .slbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+@media (max-width: 440px) { .bar .slbl, .bar .pts .u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 @media (max-width: 400px) { .bar:has(.revtag) .pts .u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
-@media (max-width: 380px) { .bar .pts .u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 @media (min-width: 601px) and (max-height: 860px) { .plate { gap: 4px; } .plate h1 { font-size: var(--fs-2xl); } }
 
-/* s007-endrow: on a phone the messages strip (the one with an End row) must fit above its sticky End row at rest (390 x 844, capsule 2: 5 slips).
-   A role chip takes its own width (user and tool chips are 44 px, not the 82 px that "assistant" needs) and slip text sets on 1.2 lines, not the 17 px parent strut. */
+/* s007-endrow: on a phone the messages strip (the one with an End row) keeps uniform slip alignment above its sticky End row (390 x 844, capsule 2: 5 slips). */
 @media (max-width: 600px) {
-  .slips:has(.endspot) .slip { grid-template-columns: auto 1fr 44px; }
+  .slips:has(.endspot) .slip { grid-template-columns: 68px minmax(0, 1fr) 44px; }
   .slips:has(.endspot) .slip-body { padding: 0; line-height: 1.2; }
   .slips:has(.endspot) .slip:not(.tol) .slip-body { font-size: var(--fs-sm); }
 }
 
 /* fix-look-b: no text under 18 px on a desktop screen (the readability check reads 1080p); phone sizes stay as set above */
 @media (min-width: 900px) {
-  :root .bar .where, :root .famtag, :root .revtag, :root .pts, :root .pts b, :root .idxbtn, :root .slbl, :root .leaf, :root .kplabel, :root .kphint, :root .sheet > p.before, :root .tab, :root .pill, :root .hallmap, :root .ticket small, :root .pnote, :root .lampcap, :root .coldmark, :root .eg, :root .tag, :root .tag b, :root .tag .n, :root .stepcard small, :root .labcard .lrate, :root .legend, :root .imeta .kind, :root .imeta .state, :root .rcount, :root .revn { font-size: var(--fs-read); }
+  :root .bar .where, :root .famtag, :root .revtag, :root .pts, :root .pts b, :root .idxbtn, :root .slbl, :root .leaf, :root .kplabel, :root .kphint, :root .sheet > p.before, :root .tab, :root .pill, :root .hallmap, :root .ticket small, :root .pnote, :root .lampcap, :root .coldmark, :root .eg, :root .tag, :root .tag b, :root .tag .n, :root .stepcard small, :root .labcard .lrate, :root .legend, :root .imeta .kind, :root .imeta .state, :root .rcount, :root .revn, :root .hint, :root .hint .putdown, :root .probeslip, :root .probeslip small, :root .eyebrow { font-size: var(--fs-read); }
   :root .tag { width: 72px; height: 52px; letter-spacing: -.01em; }
   :root .rail { gap: 6px; }
   :root .tag.idx { width: auto; }
   :root .ticket small { letter-spacing: .02em; }
+}
+@media (min-width: 1200px) {
+  :root .hallmap { top: 214px; }
+  :root .hatch > .pnote { top: 256px; }
   :root .lampcap.l2 { top: 92px; width: 240px; white-space: normal; line-height: 1.1; }
   :root .lamps { top: 142px; }
   :root .coldmark { top: 146px; }
@@ -639,6 +647,29 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
   .slips .endspot, .slips .endspot.hole { width: 148px; }
   .slips .idt { font-size: calc(var(--fs-xs) - 2px); gap: 4px; padding-right: 6px; }
   .slips .idt .shp { width: 16px; height: 16px; } .slips .idt .shp::after { inset: 2px; } .slips .idt.s2 .shp::after { inset: 3px 3px 2px; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .slips .endspot, .slips .endspot.hole { width: 112px; }
+  .slips > .slip.ast { flex: 2 1 0; }
+}
+@media (min-width: 601px) and (max-width: 1199px) {
+  .pipe { display: none; }
+  .capsule.intro { padding-top: 28px; padding-bottom: 54px; }
+  .capsule.intro .slips { height: auto; min-height: 172px; }
+  .hatch { height: auto; min-height: 212px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: start; gap: 6px 12px; padding: 10px 24px 10px 276px; }
+  .window { left: 20px; top: 10px; width: 226px; height: 192px; }
+  .window .clerk { width: 152px; height: 202px; }
+  .sill { left: 12px; top: 198px; width: 242px; height: 12px; }
+  .pile { left: 164px; top: -14px; width: 52px; }
+  .hatch .ticket, .hatch .hallmap, .hatch > .pnote, .hatch .tube, .hatch .lamps, .hatch .lampcap, .hatch .coldmark { position: static; }
+  .hatch .ticket { grid-column: 1 / -1; max-width: 100%; }
+  .hatch > .pnote { grid-column: 1 / -1; max-width: 100%; }
+  .hatch.work .tube { grid-column: 1; width: auto; max-width: 240px; min-width: 120px; height: 34px; }
+  .hatch.work .lamps { grid-column: 2; justify-self: end; }
+  .hatch.work .lampcap.l2 { grid-column: 1 / -1; width: fit-content; }
+  .hatch .hallmap { grid-column: 1; width: fit-content; }
+  .hatch .coldmark { grid-column: 2; justify-self: end; }
+  .probeslip { left: 20px; width: 248px; }
 }
 /* the room's step dock: 17 steps shrink to fit the row instead of pushing the Index button off the edge */
 @media (min-width: 601px) {
@@ -695,12 +726,14 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
 @media (max-width: 600px) and (max-height: 680px) {
   .bar { height: 38px; padding: 0 6px; }
   .rail { height: 50px; }
-  .hatch { --col: 66px; min-height: 96px; padding: 4px 6px 4px calc(var(--col) + 12px); gap: 2px 6px; }
+  .hatch { --col: 62px; min-height: 86px; padding: 4px 6px 4px calc(var(--col) + 10px); gap: 2px 6px; }
   .hatch.work { row-gap: 2px; }
-  .hatch .ticket { padding: 2px 8px; font-size: 13px; line-height: 1.12; }
+  .hatch .ticket { padding: 1px 6px; font-size: 13px; line-height: 1.1; }
   .hatch .ticket small, .hatch .pnote, .hatch.work .lampcap.l2 { display: none; }
-  .hatch.work .tube { height: 28px; min-width: 44px; }
+  .hatch.work .tube { height: 26px; min-width: 44px; }
   .hatch.work .tube .lamp, .hatch.work .lamps .lamp { width: 22px; height: 22px; }
+  .hatch.work .hallmap { grid-column: 1; grid-row: 3; padding: 1px 6px; gap: 6px; }
+  .hatch.work .hallmap .lamp { width: 11px; height: 11px; }
   .desk { padding: 4px 6px; gap: 4px 6px; }
   .hint { font-size: 12px; line-height: 1.12; padding: 2px 8px; gap: 2px 6px; }
   .hint .putdown { min-height: 36px; padding: 0 10px; font-size: 12px; }

@@ -158,6 +158,7 @@ export default {
   tags,
   engineBuild,
   desk: (game) => desk(game),
+  ask: (c) => (c.query !== undefined ? t('att.ask.mask', { q: c.query + 1, word: wordOf(c, c.query) }) : null),
   maxProbes: 1, // one what-if per case (concept): a copy of the row or matrix, never the real one
   effects,
   after: (root, game) => after(root, game),
@@ -251,7 +252,7 @@ function desk(game) {
       h('span.at-one', null, h('b', null, '1')));
     lanes = [
       lane('real', t('att.cap.row'), [], strip(t('att.cap.row'), row(c.weights, b.missing)), dial('bead', t('att.f.missing'), b.missing, 2)),
-      lane('copy', t('att.cap.lane'), [h('div.at-tools', null, probeBtn)], strip(t('att.cap.lane'), row(b.copy.weights, b.copy.bead)), dial('cbead', t('att.f.bead'), b.copy.bead, 2), rod, noteEl),
+      lane('copy', t('att.cap.lane'), [h('div.at-tools', null, probeBtn)], strip(t('att.cap.lane'), row(b.copy.weights, b.copy.bead)), h('div.at-rowcontrols', null, dial('cbead', t('att.f.bead'), b.copy.bead, 2), h('div.at-rodbox', null, rod)), noteEl),
     ];
   } else {
     const grid = (m, rows) => h('ol.at-grid', { 'aria-label': t('att.matrix') }, ...m.map((r, i) => h('li.at-mrow', { 'aria-label': t('att.row', { n: i + 1 }) },

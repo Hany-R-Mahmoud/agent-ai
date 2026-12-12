@@ -6,7 +6,7 @@
 .ps-question b { font-family: var(--font-head); }
 
 /* the wall: 10 by 10 at 40 px; each cage is scenery with its number and a disc (solid = black cat, hollow = white cat) */
-.ps-wall { background: var(--violet-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-md); padding: 8px 10px 10px; }
+.ps-wall { background: var(--violet-scrim); border: var(--bw) solid var(--fg); border-radius: var(--r-md); padding: 8px 10px 10px; }
 .ps-grid { display: grid; grid-template-columns: repeat(10, 40px); gap: 2px; }
 .ps-cage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 40px; height: 40px; background: var(--amber-tint); border: 1px solid var(--fg); border-radius: 4px; color: var(--fg); }
 .ps-cage b { font: 700 var(--fs-xs)/1 var(--font-mono); }
@@ -16,8 +16,8 @@
 
 /* sources and the runner */
 .ps-sources { display: flex; flex-direction: column; gap: 8px; }
-.ps-tray { display: flex; align-items: center; gap: 10px; }
-.ps-note { margin: 0; font-size: var(--fs-sm); color: var(--fg-soft); }
+.ps-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ps-note { margin: 0; flex: 1 1 180px; font-size: var(--fs-sm); color: var(--fg-soft); }
 .ps-runner { min-width: var(--tap); min-height: var(--tap); display: inline-flex; align-items: center; gap: 8px; padding: 0 14px 0 8px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-full); box-shadow: var(--shadow-sm); font: 800 var(--fs-sm)/1 var(--font-head); color: var(--fg); }
 .ps-runner[aria-pressed="true"] { background: var(--amber); }
 .ps-token { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--pink); border: var(--bw) solid var(--fg); }
@@ -40,8 +40,8 @@
 .ps-slot b { display: inline-flex; align-items: center; gap: 8px; font: 800 var(--fs-base)/1 var(--font-head); }
 .ps-slot:enabled { background: var(--amber-tint); cursor: pointer; border-style: solid; }
 .ps-dials { display: flex; flex-wrap: wrap; gap: 8px; }
-.ps-dial { flex: 1 1 220px; background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 2px 8px 5px; }
-.ps-dlabel { display: block; font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
+.ps-dial { flex: 1 1 220px; background: var(--amber-scrim); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 8px 5px; }
+.ps-dlabel { display: inline-block; width: fit-content; padding: 0 8px; margin-bottom: 2px; background: var(--amber); border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
 .ps-dialrow { display: flex; align-items: center; gap: 4px; }
 .ps-step { width: var(--tap); height: var(--tap); flex: none; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-sm)/1 var(--font-head); color: var(--fg); }
 .ps-step:hover { background: var(--amber-tint); }
@@ -74,7 +74,8 @@
 
 /* phone 390 x 844: one column, the capsule scrolls; the question, the sources and the answer first, then the wall as 10 shelves of 44 px */
 @media (max-width: 600px) {
-  .capsule.ps { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+  .capsule.ps { display: flex; flex-direction: column; gap: 6px; padding: 6px 8px; }
+  .ps-question { padding: 4px 8px; }
   .ps-lead { display: contents; }
   .ps-question { order: 1; }
   .ps-work { order: 2; }

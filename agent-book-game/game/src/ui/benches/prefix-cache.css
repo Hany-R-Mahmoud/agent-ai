@@ -6,9 +6,9 @@
 .kv-n { display: flex; align-items: baseline; gap: 8px; margin: 0; font: 800 var(--fs-sm)/1.2 var(--font-head); color: var(--fg); }
 .kv-n b { font: 800 var(--fs-lg)/1 var(--font-mono); }
 .kv-stack { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; }
-.kv-dial { display: flex; flex-direction: column; gap: 2px; align-self: flex-start; max-width: 100%; background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 2px 8px 6px; }
-.kv-dlabel { font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
-.kv-wheels { display: flex; gap: 4px; }
+.kv-dial { display: flex; flex-direction: column; gap: 2px; align-self: flex-start; max-width: 100%; background: var(--amber-scrim); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 8px 6px; }
+.kv-dlabel { width: fit-content; padding: 0 8px; margin-bottom: 2px; background: var(--amber); border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
+.kv-wheels { display: flex; gap: 4px; max-width: 100%; overflow-x: auto; padding-bottom: 2px; }
 .kv-wheel { display: flex; flex-direction: column; gap: 3px; }
 .kv-step { width: var(--tap); height: var(--tap); background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-lg)/1 var(--font-head); }
 .kv-step:hover { background: var(--amber-tint); }
@@ -23,17 +23,18 @@
 .pc-lanes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; min-width: 0; }
 .pc-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .pc-real { display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow-x: auto; padding-bottom: 2px; }
-.pc-lane { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 6px 8px 8px; border: var(--bw) solid var(--fg); border-radius: var(--r-md); background: var(--violet-tint); }
+.pc-lane { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 6px 8px 8px; border: var(--bw) solid var(--fg); border-radius: var(--r-md); background: var(--violet-scrim); }
 .pc-lane.old, .pc-lane.new { min-width: min-content; } /* the shared scroll box (.pc-real) scrolls, the lane card grows with its strip */
-.pc-lane.new { background: var(--amber-tint); }
-.pc-lane.copy { border-style: dashed; background: var(--pink-tint); }
-.pc-cap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0; font: 800 var(--fs-base)/1.1 var(--font-head); color: var(--fg); }
+.pc-lane.new { background: var(--amber-scrim); }
+.pc-lane.copy { border-style: dashed; background: var(--pink-scrim); }
+.pc-cap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: fit-content; padding: 1px 8px; border-radius: var(--r-sm); background: var(--tag-scrim); margin: 0; font: 800 var(--fs-base)/1.1 var(--font-head); color: var(--fg); }
 .pc-sum { font: 700 var(--fs-xs)/1.2 var(--font-mono); color: var(--fg); }
 .pc-head { display: flex; flex-direction: column; gap: 4px; }
 
-/* a strip: blocks side by side; width grows with the log of the tokens, 76px floor */
+/* a strip: blocks side by side; new strip adds 48px gutters so 44px cut buttons never touch block labels */
 .pc-strip { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0 26px 0 26px; min-width: min-content; }
 .pc-lane.old .pc-strip { padding: 0 26px; }
+.pc-lane.new .pc-strip { gap: 48px; padding: 6px 50px; }
 .pc-lane.copy .pc-strip { padding: 0 2px 4px; overflow-x: auto; }
 .pc-cell { position: relative; display: flex; flex: var(--grow, 1) 1 86px; min-width: 86px; }
 .pc-cell.slot { flex: none; min-width: 0; width: var(--tap); }
@@ -50,14 +51,14 @@
 
 /* cut slots on the new strip: a 44px tap strip over each block edge, a dashed line, the scissors when placed */
 .pc-cut { position: absolute; top: -6px; bottom: -6px; width: var(--tap); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 0; background: none; border: 0; color: var(--fg); z-index: 1; cursor: pointer; }
-.pc-cut.edge { right: -26px; }
-.pc-cut.lead { left: -26px; }
+.pc-cut.edge { right: -46px; }
+.pc-cut.lead { left: -46px; }
 .pc-line { flex: 1; width: 0; margin-top: 2px; border-left: 3px dashed var(--fg); }
 .pc-cut svg { position: absolute; top: -2px; width: 26px; height: 26px; padding: 2px; background: var(--amber); border: var(--bw) solid var(--fg); border-radius: 50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .pc-cut.on .pc-line { border-left: 5px solid var(--fg); margin-top: 24px; }
 .pc-cut:hover .pc-line { border-left-color: var(--violet-deep); }
 .pc-cut:focus-visible { outline: 3px solid var(--violet-deep); outline-offset: -3px; border-radius: var(--r-sm); }
-.pc-read { margin: 2px 0 0; font-size: var(--fs-sm); font-weight: 700; line-height: 1.3; color: var(--fg); background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); padding: 3px 8px; }
+.pc-read { margin: 2px 0 0; width: fit-content; max-width: 100%; font-size: var(--fs-sm); font-weight: 700; line-height: 1.2; color: var(--fg); background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); padding: 2px 8px; }
 
 /* test lane: tools, probe, the copy's own numbers */
 .pc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }

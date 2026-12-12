@@ -140,7 +140,7 @@ function desk(game) {
 
   const real = c.modelReplies;
   const rollLane = h('section.rl-lane.roll', { 'aria-label': t('loop.roll') },
-    h('div.rl-side', null, h('h3.rl-cap', null, t('loop.roll')), h('span.rl-count', null, t('loop.count', { n: real.length }))),
+    h('div.rl-side', null, h('h3.rl-cap', null, t('loop.roll')), h('span.rl-count', null, t('loop.count', { n: real.length })), h('span.rl-capbadge', null, t('loop.cap', { cap: c.maxRounds }))),
     h('ol.rl-strip', { tabindex: 0, 'aria-label': t('loop.rollAria', { n: real.length }) }, ...real.map((r, i) => slip(r, i, { label: slipLabel(r, i) }))));
 
   const tool = (name) => h('button.rl-tool', { type: 'button', 'data-rl': `tool-${name}`, 'data-ga-action': held?.tool === name ? 'cancel' : `pick:${name}`, 'aria-pressed': String(held?.tool === name), 'aria-label': t(`loop.tool.${name}`), title: t(`loop.tool.${name}`) }, icon(ICONS[name]));
@@ -166,14 +166,16 @@ function desk(game) {
       stepBtn(f, 1), stepBtn(f, 5)),
     f === 'totalMessages' ? h('small.rl-start', null, t('loop.start', { n: OPENING })) : null);
   const lamp = (o) => h(`button.rl-lamp.${o}`, { type: 'button', 'data-rl': `flag-${o}`, 'data-ga-action': `flag:${o}`, 'aria-pressed': String(b.outcome === o), 'aria-label': t(`loop.flag.${o}`), title: t(`loop.flag.${o}`) }, h('span.rl-glyph'), h('span.rl-lw', null, t(`loop.word.${o}`)));
-  const dials = h('div.rl-dials', null, ...DIALS.map(dial),
+  const dials = h('div.rl-dials', null,
+    h('p.rl-guide', null, t('loop.guide', { n: OPENING, cap: c.maxRounds })),
+    ...DIALS.map(dial),
     h('div.rl-flag', { role: 'group', 'aria-label': t('loop.f.outcome') }, h('span.rl-dlabel', null, t('loop.f.outcome')), lamp('answered'), lamp('round_limit')));
 
   const hint = held
     ? h('p.hint.held.rl-hint', null, t(`loop.held.${held.tool}`), h('button.putdown', { type: 'button', 'data-rl': 'put', 'data-ga-action': 'cancel' }, t('bench.cancel')))
     : h('p.hint', null, t('loop.hint'));
   return h('section.desk', { 'aria-label': t('bench.customer') },
-    h('div.capsule.rl', null, h('div.rl-lanes', null, rollLane, copyLane), dials),
+    h('div.capsule.rl', null, rollLane, dials, copyLane),
     hint,
     h('button.lever', { type: 'button', 'data-ga-action': 'send' },
       h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),

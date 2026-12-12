@@ -19,7 +19,16 @@ function normalize(j) {
     best: ints(j.best),
     answers: text(j.answers),
     // `at.stars` (only while a bench is part won): the stars of the capsules already won, so a reload resumes at capsule stars.length + 1
-    at: { step: typeof at.step === 'string' ? at.step : null, block: Number.isInteger(at.block) && at.block >= 0 ? at.block : 0, ...(Array.isArray(at.stars) && at.stars.length && at.stars.every((n) => Number.isInteger(n) && n >= 1 && n <= 3) ? { stars: at.stars } : {}) },
+    at: {
+      step: typeof at.step === 'string' ? at.step : null,
+      block: Number.isInteger(at.block) && at.block >= 0 ? at.block : 0,
+      ...(Array.isArray(at.stars) && at.stars.length && at.stars.every((n) => Number.isInteger(n) && n >= 1 && n <= 3) ? { stars: at.stars } : {}),
+      ...(Number.isInteger(at.lamps) && at.lamps >= 0 && at.lamps <= 3 ? { lamps: at.lamps } : {}),
+      ...(at.stake === 0 || at.stake === 1 ? { stake: at.stake } : {}),
+      ...(Number.isSafeInteger(at.retries) && at.retries > 0 ? { retries: at.retries } : {}),
+      ...(Number.isInteger(at.probes) && at.probes > 0 && at.probes < 3 ? { probes: at.probes } : {}),
+      ...(typeof at.cold === 'string' ? { cold: at.cold } : {}),
+    },
     reads: ints(j.reads),
     reviews: ints(j.reviews),
     labs: union(strings(j.labs), []),

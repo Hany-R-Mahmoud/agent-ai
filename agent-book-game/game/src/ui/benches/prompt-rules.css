@@ -140,11 +140,15 @@
   .sop-shelf { order: 2; }
   .sop-railbox { order: 3; }
   .sop .pr-lane { order: 4; }
-  /* fix-phone: the five gates (44 px rows, no gap) fit above the fold at 390 x 844; the shelf caption stays for screen readers (its section is labelled) */
+  /* fix-phone: the five gates (44 px rows, no gap) fit cleanly at 320-390 px; tools stay on one compact row */
   .sop-parcel { padding: 4px 0 2px; }
   .sop-parcel .pr-slot { min-height: 0; padding: 4px; }
+  .sop-crate { padding: 4px 8px; gap: 2px 10px; }
+  .sop-tools { gap: 4px; }
+  .sop-tools .sop-tool { flex-direction: row; justify-content: center; gap: 4px; padding: 2px 4px; border-top-width: var(--bw); border-left: 6px solid var(--tc); }
   .sop-shelf .pr-cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .sop-rail { gap: 0; }
+  .sop-gate { gap: 6px; }
 }
 .sop-parcel .pr-slot { flex-direction: row; flex-wrap: wrap; }
 .sop-parcel .pr-drop { flex: 1; }

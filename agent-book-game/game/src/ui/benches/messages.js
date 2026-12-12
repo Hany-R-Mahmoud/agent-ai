@@ -20,9 +20,10 @@ const breakable = (name) => name.split('_').flatMap((p, i, a) => (i < a.length -
 let moved = false; // the first-capsule cue goes away for good after the player's first move
 let note = null; // the short line that says what the last move did (and how to undo it); a new capsule clears it
 let bump = null; // the tool slip (original index) whose ribbon now shares a hook with the one just moved; the next move clears it
+const keep = { id: null, top: 0, left: 0, focus: null, wired: false, ro: null };
 
 // build = {order: original slip indexes as sent, wires: {tool slip: call id}, pins: [original index, -1 = the end gap]}
-const init = (c) => { note = null; bump = null; return { order: c.messages.map((_, i) => i), wires: {}, pins: [] }; };
+const init = (c) => { note = null; bump = null; keep.id = c.id; keep.top = 0; keep.left = 0; keep.focus = null; return { order: c.messages.map((_, i) => i), wires: {}, pins: [] }; };
 const engineBuild = ({ case: c, build }) => ({
   order: build.order,
   wires: build.wires,
@@ -166,8 +167,33 @@ export default {
   rulingAnswer: (r) => ({ defects: [...r.left, ...r.answer.defects] }),
   effects,
   after: (root, game) => {
+    const s = game.state;
     const desk = root.querySelector('.desk');
-    if (desk && game.state.case) { drawRibbons(desk, game); if (desk.querySelector('.capsule.intro')) drawParts(desk); }
+    const cap = desk?.querySelector('.capsule');
+    if (!desk || !cap || !s.case) return;
+    if (!keep.wired) {
+      keep.wired = true;
+      document.addEventListener('focusin', (e) => { keep.focus = e.target.closest?.('.desk [data-msg]')?.dataset.msg ?? null; });
+    }
+    if (keep.id !== s.case.id) Object.assign(keep, { id: s.case.id, top: 0, left: 0, focus: null });
+    cap.scrollTop = keep.top;
+    cap.scrollLeft = keep.left;
+    cap.addEventListener('scroll', () => { keep.top = cap.scrollTop; keep.left = cap.scrollLeft; }, { passive: true });
+    if (s.phase === 'bench' && !s.held && document.activeElement === document.body && keep.focus) desk.querySelector(`[data-msg="${keep.focus}"]`)?.focus({ preventScroll: true });
+    const redraw = () => {
+      if (!desk.isConnected) return;
+      drawRibbons(desk, game);
+      if (cap.classList.contains('intro')) drawParts(desk);
+    };
+    redraw();
+    keep.ro?.disconnect();
+    if (typeof ResizeObserver !== 'undefined') {
+      keep.ro = new ResizeObserver(redraw);
+      keep.ro.observe(cap);
+      const slips = cap.querySelector('.slips');
+      if (slips) keep.ro.observe(slips);
+    }
+    document.fonts?.ready?.then(redraw);
   },
 };
 
@@ -190,8 +216,8 @@ function desk(game) {
     const wire = s.build.wires[orig] ?? m.tool_call_id;
     const drop = dropOf(pos);
     const head = [
-      h('button.grab', { type: 'button', 'data-ga-action': held ? null : `pick:slip:${pos}`, 'data-drag': `slip:${pos}`, 'aria-label': `${m.role} · ${t('bench.slip', { n: pos + 1 })}` }, h('small.sn', { 'aria-hidden': 'true' }, t('bench.slip', { n: pos + 1 })), m.role), // the number the Clerk's rulings use
-      h('button.pinbtn', { type: 'button', 'data-ga-action': `pin:${pos}`, 'aria-pressed': pinned.has(orig), 'aria-label': `${t(pinned.has(orig) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.slip', { n: pos + 1 })}` }, h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t(pinned.has(orig) ? 'bench.pinned' : 'bench.pinLbl'))),
+      h('button.grab', { type: 'button', 'data-msg': `grab:${orig}`, 'data-ga-action': held ? null : `pick:slip:${pos}`, 'data-drag': `slip:${pos}`, 'aria-label': `${m.role} · ${t('bench.slip', { n: pos + 1 })}` }, h('small.sn', { 'aria-hidden': 'true' }, t('bench.slip', { n: pos + 1 })), m.role), // the number the Clerk's rulings use
+      h('button.pinbtn', { type: 'button', 'data-msg': `pin:${orig}`, 'data-ga-action': `pin:${pos}`, 'aria-pressed': pinned.has(orig), 'aria-label': `${t(pinned.has(orig) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.slip', { n: pos + 1 })}` }, h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t(pinned.has(orig) ? 'bench.pinned' : 'bench.pinLbl'))),
     ];
     let body;
     if (m.role === 'assistant' && m.tool_calls) {
@@ -199,7 +225,7 @@ function desk(game) {
         h('code.meta', null, t('bench.calls', { n: m.tool_calls.length })),
         h('div.calls', null, ...m.tool_calls.map((call) => h('div.call', null,
           h('code.nm', null, ...breakable(call.name)), idTag(c, call.id),
-          h('button.hook', { type: 'button', onclick: held ? null : (e) => say(e.currentTarget, t('bench.hookFirst')), 'data-hook': call.id, 'data-drop': `hook:${call.id}`, 'data-ga-action': held?.kind === 'ribbon' ? `wire:${held.tool}:${call.id}` : null, 'data-target': held?.kind === 'ribbon' ? '1' : null, 'aria-label': t('bench.hook', { id: call.id }) }, h('span.knob'))))),
+          h('button.hook', { type: 'button', 'data-msg': `hook:${call.id}`, onclick: held ? null : (e) => say(e.currentTarget, t('bench.hookFirst')), 'data-hook': call.id, 'data-drop': `hook:${call.id}`, 'data-ga-action': held?.kind === 'ribbon' ? `wire:${held.tool}:${call.id}` : null, 'data-target': held?.kind === 'ribbon' ? '1' : null, 'aria-label': t('bench.hook', { id: call.id }) }, h('span.knob'))))),
       ];
     } else if (m.role === 'tool') {
       body = [
@@ -207,13 +233,13 @@ function desk(game) {
         h('div.ridw', { 'aria-label': t('bench.rid', { id: wire }) }, idTag(c, wire)),
         bump === orig ? h('span.bumpt', { role: 'status' }, t('bench.bumped')) : null,
         // picked ribbon: tap it again to put it down; another ribbon while one is picked swaps the pick
-        h('button.ribbon', { type: 'button', 'data-tool': orig, 'data-c': idIndex(c, wire), 'data-drag': `ribbon:${orig}`, 'data-ga-action': held?.kind === 'slip' ? null : held ? (held.tool === orig ? 'cancel' : `pick:ribbon:${orig}`) : `pick:ribbon:${orig}`, 'aria-pressed': held?.kind === 'ribbon' && held.tool === orig, 'data-held': held?.kind === 'ribbon' && held.tool === orig ? '1' : null, 'aria-label': t('bench.ribbon', { role: t('bench.slip', { n: pos + 1 }) }) }, h('span.knob')),
+        h('button.ribbon', { type: 'button', 'data-msg': `ribbon:${orig}`, 'data-tool': orig, 'data-c': idIndex(c, wire), 'data-drag': `ribbon:${orig}`, 'data-ga-action': held?.kind === 'slip' ? null : held ? (held.tool === orig ? 'cancel' : `pick:ribbon:${orig}`) : `pick:ribbon:${orig}`, 'aria-pressed': held?.kind === 'ribbon' && held.tool === orig, 'data-held': held?.kind === 'ribbon' && held.tool === orig ? '1' : null, 'aria-label': t('bench.ribbon', { role: t('bench.slip', { n: pos + 1 }) }) }, h('span.knob')),
       ];
     } else body = [h('span.txt', null, m.content ?? '')];
     body.unshift(h('small.slipno', { 'aria-hidden': 'true' }, t('bench.slip', { n: pos + 1 })));
     return {
       tone: TONE[m.role], pinned: pinned.has(orig), head, body,
-      attrs: { 'data-drop': `slip:${pos}`, ...(bump === orig ? { 'data-bump': '1' } : {}), ...(drop ? { 'data-ga-action': drop, 'data-live': '1', role: 'button', tabindex: 0 } : {}), ...(held?.kind === 'slip' && held.pos === pos ? { 'data-held': '1' } : {}) },
+      attrs: { 'data-drop': `slip:${pos}`, ...(bump === orig ? { 'data-bump': '1' } : {}), ...(drop ? { 'data-msg': `slip:${orig}`, 'data-ga-action': drop, 'data-live': '1', role: 'button', tabindex: 0 } : {}), ...(held?.kind === 'slip' && held.pos === pos ? { 'data-held': '1' } : {}) },
     };
   });
 
@@ -226,7 +252,7 @@ function desk(game) {
   const pristine = !s.build.pins.length && !Object.keys(s.build.wires).length && order.every((o, i) => o === i);
   const defects = solve(c).defects;
   const first = intro && !moved && pristine && !c.synthetic && defects.length === 1 && defects[0].defect === 'missing_result';
-  const end = h(`button.endspot${empty.length ? '.hole' : ''}`, { type: 'button', 'data-drop': `slip:${len}`, 'data-ga-action': endAct, 'aria-pressed': pinned.has(-1), 'aria-label': `${t(pinned.has(-1) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.end')}` },
+  const end = h(`button.endspot${empty.length ? '.hole' : ''}`, { type: 'button', 'data-msg': 'end', 'data-drop': `slip:${len}`, 'data-ga-action': endAct, 'aria-pressed': pinned.has(-1), 'aria-label': `${t(pinned.has(-1) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.end')}` },
     h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t('bench.pinLbl')),
     empty.length ? h('span.waits', null, ...empty.map((x) => idTag(c, x.id))) : null,
     h('span.elbl', null, t('bench.end')),
@@ -234,8 +260,8 @@ function desk(game) {
   const tail = [end];
 
   const canProbe = game.legal().some((a) => a.id === 'probe');
-  const probeBtn = canProbe ? h('button.putdown.probe', { type: 'button', 'data-ga-action': 'probe' }, t('bench.probeCost')) : null;
-  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-ga-action': 'cancel' }, t(held.kind === 'ribbon' ? 'bench.cancelPick' : 'bench.cancel'))) : h('p.hint', { role: 'status' }, h('span.htxt', null, note ? `${note} ${t('bench.thenSend')}` : t(first ? 'bench.hint1' : 'bench.hint', { call: empty[0]?.name })), probeBtn);
+  const probeBtn = canProbe ? h('button.putdown.probe', { type: 'button', 'data-msg': 'probe', 'data-ga-action': 'probe' }, t('bench.probeCost')) : null;
+  const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-msg': 'cancel', 'data-ga-action': 'cancel' }, t(held.kind === 'ribbon' ? 'bench.cancelPick' : 'bench.cancel'))) : h('p.hint', { role: 'status' }, h('span.htxt', null, note ? `${note} ${t('bench.thenSend')}` : t(first ? 'bench.hint1' : 'bench.hint', { call: empty[0]?.name })), probeBtn);
   const slip = s.probe?.consequence ? h('div.probeslip', { role: 'status' }, h('small', null, t('bench.probeTitle')), h('ul', null, ...effects({ case: c, build: s.build }, s.probe.consequence).map((e) => h('li', null, e)))) : null;
   return h('section.desk', { 'aria-label': t('bench.customer') },
     (() => { const cap = strip({ items, tail }); cap.classList.toggle('intro', intro); return cap; })(),
@@ -280,25 +306,31 @@ export function drawRibbons(desk, game) {
   const phone = matchMedia('(max-width: 600px)').matches;
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'over');
-  svg.setAttribute('width', box.width);
-  svg.setAttribute('height', box.height);
+  svg.setAttribute('width', '1');
+  svg.setAttribute('height', '1');
   svg.setAttribute('aria-hidden', 'true');
+  const ox = box.left + cap.clientLeft - cap.scrollLeft;
+  const oy = box.top + cap.clientTop - cap.scrollTop;
   const mid = (el) => {
     const r = el.getBoundingClientRect();
-    return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top];
+    return [r.left + r.width / 2 - ox, r.top + r.height / 2 - oy];
   };
   const s = game.state;
+  const hooks = [...cap.querySelectorAll('[data-hook]')];
+  let idx = 0;
   for (const rb of cap.querySelectorAll('button.ribbon')) {
     const tool = +rb.dataset.tool;
     const id = s.build.wires[tool] ?? s.case.messages[tool].tool_call_id;
-    const hook = [...cap.querySelectorAll('[data-hook]')].find((e) => e.dataset.hook === id);
+    const hook = hooks.find((e) => e.dataset.hook === id);
     const [x1, y1] = mid(rb);
     const c = rb.dataset.c;
     if (hook) {
       const [x2, y2] = mid(hook);
-      const d = phone ? `M${x1} ${y1} C${x1 + 40} ${y1},${x2 + 40} ${y2},${x2} ${y2}` : `M${x1} ${y1} C${x1} ${y1 + 50 + Math.abs(x1 - x2) * 0.1},${x2} ${y2 + 50 + Math.abs(x1 - x2) * 0.1},${x2} ${y2}`;
+      const bend = phone ? 16 + (idx % 3) * 7 : 50 + Math.abs(x1 - x2) * 0.1;
+      const d = phone ? `M${x1} ${y1} C${x1 + bend} ${y1},${x2 + bend} ${y2},${x2} ${y2}` : `M${x1} ${y1} C${x1} ${y1 + bend},${x2} ${y2 + bend},${x2} ${y2}`;
       ribbon(svg, d, c);
       dot(svg, x2, y2, 9, c);
+      idx += 1;
     } else {
       const d = phone ? `M${x1} ${y1} C${x1 + 14} ${y1},${x1 + 20} ${y1 + 6},${x1 + 22} ${y1 + 14}` : `M${x1} ${y1} C${x1} ${y1 + 12},${x1 + 6} ${y1 + 18},${x1 + 6} ${y1 + 26}`;
       ribbon(svg, d, c);
@@ -318,19 +350,21 @@ export function drawParts(desk) {
   const first = (sel) => cap.querySelector(sel);
   const plan = [
     ['slip', '.slip .grab', 'above'],
-    ['pin', '.slip .pinicon', 'above'],
+    ['pin', phone ? '.slip .pinicon' : '.slip:nth-child(2) .pinicon', 'above'],
     ['hook', 'button.hook .knob', phone ? 'above' : 'left'],
-    ['ribbon', 'button.ribbon .knob', phone ? 'above' : 'right'],
-    ['gap', '.slips .endspot', phone ? 'right' : 'above'],
+    ['ribbon', 'button.ribbon .knob', phone ? 'below' : 'right'],
+    ['gap', '.slips .endspot', phone ? 'below' : 'above'],
   ];
   const layer = h('div.parts', { 'aria-hidden': 'true' });
+  const ox = box.left + cap.clientLeft - cap.scrollLeft;
+  const oy = box.top + cap.clientTop - cap.scrollTop;
   for (const [key, sel, side] of plan) {
     const el = first(sel);
     if (!el) continue;
     const r = el.getBoundingClientRect();
     const tag = h(`span.ptag.${side}.k-${key}`, null, t(`bench.part.${key}`));
-    const x = r.left - box.left + cap.scrollLeft;
-    const y = r.top - box.top + cap.scrollTop;
+    const x = r.left - ox;
+    const y = r.top - oy;
     Object.assign(tag.style, side === 'above' ? { left: `${x + r.width / 2}px`, top: `${y}px` } : side === 'below' ? { left: `${x + r.width / 2}px`, top: `${y + r.height}px` } : side === 'right' ? { left: `${x + r.width + 8}px`, top: `${y + r.height / 2}px` } : { left: `${x - 8}px`, top: `${y + r.height / 2}px` });
     layer.append(tag);
   }

@@ -13,12 +13,13 @@
 }
 @media (max-width: 600px) {
   .sheet.book { top: 9%; height: 91%; }
-  .sheet.book .controls { height: calc(68px + env(safe-area-inset-bottom)); }
-  .sheet.book .tab { bottom: calc(10px + env(safe-area-inset-bottom)); }
-  .sheet.book .count { flex-direction: column; gap: 3px; }
+  .sheet.book .controls { height: auto; min-height: calc(64px + env(safe-area-inset-bottom)); justify-content: space-between; gap: 10px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .sheet.book .tab { position: static; width: auto; min-width: 92px; padding: 0 14px; }
+  .sheet.book .count { flex-direction: column; gap: 3px; min-width: 0; }
 }
 @media (max-width: 360px) {
-  .sheet.book .tab { width: 92px; }
+  .sheet.book .controls { padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); gap: 8px; }
+  .sheet.book .tab { min-width: 82px; padding: 0 12px; }
 }
 @media (max-height: 520px) and (min-width: 601px) { /* phone held sideways */
   .sheet.book { top: 8px; height: calc(100dvh - 16px); }

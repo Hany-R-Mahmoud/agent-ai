@@ -165,7 +165,14 @@ export function spec(game) {
   const { case: c, build: b, held, probe } = game.state;
   const k = probe?.consequence ?? null; // the copy's cracks and door, or its tray, once probed
   const edit = kindOf(c) === 'edit';
-  const target = (key, on, copyHere, ic, label, sub, action) => h(`button.th-door.${key}${on ? '.on' : ''}${copyHere ? '.copy' : ''}`, { type: 'button', 'data-th': `door-${key}`, 'data-ga-action': held ? action : null, disabled: !held, 'aria-pressed': String(on), 'aria-label': t('think.door.aria', { name: label, sub }) },
+  const target = (key, on, copyHere, ic, label, sub, action) => h(`button.th-door.${key}${on ? '.on' : ''}${copyHere ? '.copy' : ''}${held ? '' : '.wait'}`, {
+    type: 'button',
+    'data-th': `door-${key}`,
+    'data-ga-action': held ? action : null,
+    'aria-pressed': String(on),
+    'aria-label': t(held ? 'think.door.aria' : 'think.door.ariaNeed', { name: label, sub }),
+    onclick: held ? null : (e) => { const line = e.currentTarget.closest('.desk')?.querySelector('.hint .htxt'); if (line) line.textContent = t(edit ? 'think.pickFirst' : 'think.bind.pickFirst'); },
+  },
     icon(ICONS[ic]), h('span.th-dl', null, label), h('span.th-ds', null, sub),
     on ? h('span.th-here', null, t(edit ? 'think.here.capsule' : 'think.bind.here.rack')) : null,
     copyHere ? h('span.th-here.copy', null, t('think.here.copy')) : null);
@@ -175,8 +182,8 @@ export function spec(game) {
       h('div.th-doors', null, ...DOORS.map((d) => target(d, b.result === d, k?.result === d, d, t(`think.bind.door.${d}`), t(`think.bind.door.${d}.sub`), `door:${d}`))))
     : h('div.th-doors.two', null, ...[['yes', true], ['no', false]].map(([id, v]) => target(`tray-${id}`, b.allowed === v, k && k.allowed === v, v ? 'accepted' : 'refused', t(`think.bind.tray.${id}`), t(`think.bind.tray.${id}.sub`), `tray:${id}`)));
   return {
-    piece: t(edit ? 'think.piece' : 'think.bind.rack'),
-    pick: t(edit ? 'think.pick' : 'think.bind.pickRack'),
+    piece: held ? t(edit ? 'think.pieceHeld' : 'think.bind.rackHeld') : t(edit ? 'think.piece' : 'think.bind.rackPick'),
+    pick: held ? t(edit ? 'think.drop' : 'think.bind.dropRack') : t(edit ? 'think.pick' : 'think.bind.pickRack'),
     pickId: edit ? 'pick:capsule' : 'pick:rack',
     pieceIcon: edit ? null : ICONS.rack,
     real: t(edit ? 'think.real' : 'think.bind.rackReal'),

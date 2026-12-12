@@ -5,7 +5,7 @@
 .cc-terms { font-size: var(--fs-sm); font-weight: 700; color: var(--fg-soft); }
 
 /* the rail: one card per request in time order, a line under them as the time axis */
-.cc-rail { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; padding: 10px 8px 8px; border: var(--bw) solid var(--fg); border-radius: var(--r-md); background: var(--violet-tint); }
+.cc-rail { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; padding: 10px 8px 8px; border: var(--bw) solid var(--fg); border-radius: var(--r-md); background: var(--violet-scrim); }
 .cc-rail > li { display: flex; min-width: 0; }
 .cc-req { flex: 1; display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; text-align: left; padding: 5px 7px 6px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-top: 8px solid var(--violet-deep); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: inherit; }
 .cc-req.live { cursor: pointer; outline: var(--bw) dashed var(--fg); outline-offset: 2px; }

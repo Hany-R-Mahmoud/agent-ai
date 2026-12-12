@@ -10,7 +10,7 @@ export const LAMPS = 3;
 // A3: a thought answer counts at 20 code points or more after trimming (code points, never UTF-16 units)
 export const enough = (text) => [...String(text ?? '').trim()].length >= 20;
 const SAMPLE = 'Keep the task and the key state in every round, then compare repeats against the full history.'; // what the `type` move writes
-// the bench fields kept per step in `state.mem` while the session lives, so leaving a step and coming back refunds no lamp (a reload resets them)
+// The bench fields kept per step in `state.mem` while the session lives. The save also keeps the current bench's lamp and retry counters.
 const BENCH = ['phase', 'family', 'caseIdx', 'nCases', 'caseStars', 'retries', 'stake', 'lamps', 'case', 'build', 'held', 'probe', 'probes', 'result', 'counter', 'sealed'];
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
@@ -45,12 +45,21 @@ export function createGame({ chapter, cases, labs = [] }) {
   const openable = (id) => s.done.includes(id) || isOpen(steps, s.done, id);
 
   function persist({ unit, review, seal, answer, step = s.step } = {}) {
+    const bench = s.family && !s.review && (s.phase === 'bench' || s.phase === 'ruling');
+    const wonCapsule = bench && s.phase === 'ruling' && s.result?.ok;
+    const retryOnResume = bench && s.phase === 'ruling' && !s.result?.ok;
     s.saved = writeSave((cur) => ({
       ...cur,
       answers: answer ? { ...cur.answers, [answer[0]]: answer[1] } : cur.answers,
       done: union(cur.done, s.done),
       best: Object.fromEntries(Object.keys({ ...cur.best, ...s.best }).map((k) => [k, Math.max(cur.best[k] ?? 0, s.best[k] ?? 0)])),
-      at: { step, block: s.block, ...(s.family && !s.review && s.caseStars.length ? { stars: s.caseStars } : {}) },
+      at: {
+        step, block: s.block,
+        ...(s.cold ? { cold: s.cold } : {}),
+        ...(bench && s.caseStars.length ? { stars: s.caseStars } : {}),
+        ...(bench ? { stake: s.stake } : {}),
+        ...(bench && !wonCapsule ? { lamps: s.lamps, retries: s.retries + Number(retryOnResume), probes: retryOnResume ? 0 : s.probes } : {}),
+      },
       reads: unit ? { ...cur.reads, [unit]: (cur.reads[unit] ?? 0) + 1 } : cur.reads,
       reviews: review ? { ...cur.reviews, [review]: (cur.reviews[review] ?? 0) + 1 } : cur.reviews,
       seals: seal ? { ...cur.seals, [seal]: (cur.seals[seal] ?? 0) + 1 } : cur.seals, // a beaten counter-case (I-15); local only
@@ -73,7 +82,7 @@ export function createGame({ chapter, cases, labs = [] }) {
   }
 
   // Opens any step. A finished step reopens: reading from page 1, or a seeded replay of its bench.
-  function open(id, { resume = 0, skipIntro = false, ret = null, stars = [] } = {}) {
+  function open(id, { resume = 0, skipIntro = false, ret = null, progress = {} } = {}) {
     const st = stepOf(id);
     if (!st) return false;
     if (s.step && s.step !== id && !s.review && (s.phase === 'bench' || s.phase === 'ruling')) s.mem[s.step] = clone(Object.fromEntries(BENCH.map((k) => [k, s[k]])));
@@ -93,11 +102,18 @@ export function createGame({ chapter, cases, labs = [] }) {
       if (!s.review && s.mem[id]) Object.assign(s, clone(s.mem[id])); // back on a step left mid-bench: same case, same lamps
       else if (s.review || (list.length && list.every((c) => pool.some((x) => x.id === c)))) {
         s.family = st.family;
+        const stars = progress.stars ?? [];
         const won = s.review ? 0 : Math.min(stars.length, list.length); // capsules already won before a reload
-        Object.assign(s, { caseIdx: Math.min(won, list.length - 1), nCases: s.review ? 1 : list.length, caseStars: stars.slice(0, won), retries: 0, stake: !s.review && s.cold === st.room ? 1 : 0 });
-        s.lamps = LAMPS - s.stake; // a lit cold mark starts every case of a later bench in this room with one lamp burnt
+        const stake = s.review ? 0 : progress.stake ?? Number(s.cold === st.room);
+        const retries = s.review ? 0 : progress.retries ?? 0;
+        Object.assign(s, { caseIdx: Math.min(won, list.length - 1), nCases: s.review ? 1 : list.length, caseStars: stars.slice(0, won), retries, stake });
+        s.lamps = s.review ? LAMPS : Math.min(progress.lamps ?? LAMPS, LAMPS - stake);
         const seed = s.review ? caseSeed((readSave().reviews[id] ?? 0) + 1) : 0;
-        startCase(s.review ? fam().generate(seed, st.tag, 'review') : pool.find((c) => c.id === list[s.caseIdx]), seed % 2 === 1);
+        const capsule = s.review ? fam().generate(seed, st.tag, 'review')
+          : retries ? fam().generate(caseSeed(1000 + retries), st.tag, 'retry')
+          : pool.find((c) => c.id === list[s.caseIdx]);
+        startCase(capsule, seed % 2 === 1);
+        if (!s.review) s.probes = progress.probes ?? 0;
       } else s.phase = 'soon'; // an empty or missing first-pass case: the step stops here instead of throwing
     } else s.phase = 'soon'; // no plugin for this family yet (and question steps): the run stops here
     persist();
@@ -141,7 +157,8 @@ export function createGame({ chapter, cases, labs = [] }) {
     s.saved = isSaved();
     // a reload on Q1 after its opening pages were read goes straight to the question (block 0 and a read on file)
     if (save.at.step && stepOf(save.at.step)) {
-      open(save.at.step, { resume: save.at.block, skipIntro: save.at.block === 0 && (save.reads['thought-questions'] ?? 0) > 0, stars: save.at.stars });
+      s.cold = save.at.cold ?? null;
+      open(save.at.step, { resume: save.at.block, skipIntro: save.at.block === 0 && (save.reads['thought-questions'] ?? 0) > 0, progress: save.at });
       // a reload on the last ruling: every capsule is won, so the bench is filed and play moves on
       if (s.family && !s.review && s.caseStars.length >= s.nCases) {
         s.best[s.family] = Math.max(s.best[s.family] ?? 0, Math.min(...s.caseStars));
@@ -206,7 +223,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     let stars = 0;
     if (r.ok) {
       stars = Math.max(1, s.lamps);
-      if (!s.review) { s.caseStars.push(stars); persist(); } // a reload mid-bench or on the last ruling keeps the won capsules
+      if (!s.review) s.caseStars.push(stars); // a reload mid-bench or on the last ruling keeps the won capsules
       else if (s.counter && s.retries === 0) s.sealed = true; // beaten on the first send; saved with the replay count at Continue
     } else {
       s.lamps = Math.max(0, s.lamps - 1);
@@ -216,6 +233,7 @@ export function createGame({ chapter, cases, labs = [] }) {
     s.held = null;
     s.probe = null;
     s.phase = 'ruling';
+    if (!s.review) persist();
   }
 
   function next() {
@@ -223,10 +241,12 @@ export function createGame({ chapter, cases, labs = [] }) {
     if (!s.result.ok) {
       s.retries += 1;
       startCase(fam().generate(caseSeed(1000 + s.retries), st.tag, 'retry')); // same slot, new seed, one lamp lighter
+      if (!s.review) persist();
     } else if (s.caseIdx + 1 < s.nCases) {
       s.caseIdx += 1;
       s.lamps = LAMPS - s.stake; // each case of a bench opens with fresh lamps
       startCase(cases[s.family].cases.find((c) => c.id === st.firstPass[s.caseIdx]));
+      if (!s.review) persist();
     } else if (s.review) finish(st, { review: st.step, seal: s.sealed ? s.family : null }); // a replay: no new points, one more in `reviews`
     else {
       const stars = Math.min(...s.caseStars); // the step's stars = the lowest of its cases
@@ -243,6 +263,7 @@ export function createGame({ chapter, cases, labs = [] }) {
       s.lamps -= 1;
       s.probes += 1;
       s.probe = { consequence: fam().consequence(s.case, eb) };
+      if (!s.review) persist();
     }
   }
 

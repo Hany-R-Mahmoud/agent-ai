@@ -16,7 +16,8 @@ const plugin = plugins['run-loop'];
 const { effects } = await import('../agent-book-game/game/src/ui/benches/run-loop.js');
 
 const chapter = () => { const c = (f) => json(`data/ch2/${f}`); return { steps: c('steps.json'), rules: c('rules.json'), rooms: c('rooms.json'), firstPass: c('first-pass.json'), keyPoints: c('key-points.json'), unit: async () => ({ blocks: [] }) }; };
-const make = () => { store.clear(); return createGame({ chapter: chapter(), cases: { 'run-loop': json('data/ch2/cases/run-loop.json'), messages: json('data/ch2/cases/messages.json') }, labs: json('data/ch2/labs.json').labs }); };
+const loadGame = () => createGame({ chapter: chapter(), cases: { 'run-loop': json('data/ch2/cases/run-loop.json'), messages: json('data/ch2/cases/messages.json') }, labs: json('data/ch2/labs.json').labs });
+const make = () => { store.clear(); return loadGame(); };
 const tap = (g, ...ids) => ids.forEach((id) => assert.ok(g.act(id), id));
 const bench = (case_id) => { const g = make(); g.reset(1, 'S009'); assert.equal(g.state.case.id, 'loop-vancouver'); return g; };
 
@@ -85,4 +86,19 @@ test('a wrong commit burns a lamp, lights the mark and returns a new seed; the r
   assert.equal(lines.length, 4);
   tap(g, 'continue');
   assert.match(g.state.case.id, /retry/);
+});
+
+test('resuming after a failed send keeps the spent lamp and uses the same retry capsule', () => {
+  store.clear();
+  store.set('agent-book-game:v1', JSON.stringify({ v: 1, at: { step: 'S009', block: 0 } }));
+  const game = loadGame();
+  assert.equal(game.state.lamps, LAMPS);
+  tap(game, 'send');
+  const reloaded = loadGame();
+  assert.equal(reloaded.state.phase, 'bench');
+  assert.equal(reloaded.state.lamps, LAMPS - 1);
+  assert.equal(reloaded.state.cold, 'api');
+  tap(game, 'continue');
+  assert.equal(reloaded.state.case.id, game.state.case.id);
+  assert.equal(loadGame().state.case.id, game.state.case.id);
 });

@@ -218,7 +218,8 @@ export function mount(root, game) {
     const c = s.case;
     // a bench states its task as an action; a family with no line of its own keeps the first sentence of the capsule's question
     const taskKey = `bench.task.${s.family}`;
-    const ask = c ? (t(taskKey) !== taskKey ? t(taskKey) : c.ask.split(/(?<=[.?!]) /)[0]) : '';
+    const rawAsk = c ? (plugins[s.family]?.ask?.(c) ?? c.ask) : '';
+    const ask = c ? (t(taskKey) !== taskKey ? t(taskKey) : rawAsk.split(/(?<=[.?!]) /)[0]) : '';
     const here = chapter.rooms.findIndex((r) => r.steps && steps.find((x) => x.step === s.step)?.room === r.id);
     // the Clerk answers a ruling: a short reaction, then a held pose (art.css)
     const mood = s.phase === 'ruling' ? (s.result.ok ? '.mood-win' : '.mood-wrong') : '';
