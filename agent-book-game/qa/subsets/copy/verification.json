@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T22:14:22.875Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "copy": {
+      "status": "PASS",
+      "summary": "shipped locales have plain titles and short copy with terms introduced in the world",
+      "details": {
+        "problems": [],
+        "unavailable": [],
+        "locales": {
+          "en": {
+            "lines": 1281,
+            "sampledFrames": 128,
+            "maxSentence": 22,
+            "estimatedLongestLineSeconds": 12.666666666666666,
+            "readingMetric": "estimated Flesch–Kincaid grade",
+            "maxReadingScore": 8.8,
+            "knownTermCounts": {},
+            "jargonDensity": 0,
+            "unexplained": {}
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:58c153659d5e8d809e24062430489f5f6804a9fd3ec3fa35eb887558ed0b73f2",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:58c153659d5e8d809e24062430489f5f6804a9fd3ec3fa35eb887558ed0b73f2"
+  },
+  "reportFile": "qa/subsets/copy/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

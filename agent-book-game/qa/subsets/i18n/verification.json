@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T22:12:53.547Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "i18n": {
+      "status": "FAIL",
+      "summary": "1001/informed/desktop/en step 148: “White cats” clips, dial:black:-5 is obstructed, dial:black:-1 is obstructed, dial:black:1 is obstructed, dial:black:5 is obstructed; 1001/informed/phone/en step 148: “Shelf 7: cages 61 to 70” clips, “Shelf 8: cages 71 to 80” clips",
+      "details": {
+        "problems": [
+          "1001/informed/desktop/en step 148: “White cats” clips, dial:black:-5 is obstructed, dial:black:-1 is obstructed, dial:black:1 is obstructed, dial:black:5 is obstructed",
+          "1001/informed/phone/en step 148: “Shelf 7: cages 61 to 70” clips, “Shelf 8: cages 71 to 80” clips"
+        ],
+        "samples": {
+          "1001/informed/desktop/en": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "opening",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-desktop-en-0.jpg"
+              },
+              {
+                "step": 2,
+                "phase": "bench",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-desktop-en-2.jpg"
+              },
+              {
+                "step": 3,
+                "phase": "ruling",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-desktop-en-3.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "bench",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-desktop-en-8.jpg"
+              },
+              {
+                "step": 148,
+                "phase": "bench",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [
+                  "White cats"
+                ],
+                "blocked": [
+                  "dial:black:-5",
+                  "dial:black:-1",
+                  "dial:black:1",
+                  "dial:black:5"
+                ],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-desktop-en-148.jpg"
+              },
+              {
+                "step": 297,
+                "phase": "ruling",
+                "status": "won",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-desktop-en-297.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          },
+          "1001/informed/phone/en": {
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "opening",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-phone-en-0.jpg"
+              },
+              {
+                "step": 2,
+                "phase": "bench",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-phone-en-2.jpg"
+              },
+              {
+                "step": 3,
+                "phase": "ruling",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-phone-en-3.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "bench",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-phone-en-8.jpg"
+              },
+              {
+                "step": 148,
+                "phase": "bench",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [
+                  "Shelf 7: cages 61 to 70",
+                  "Shelf 8: cages 71 to 80"
+                ],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-phone-en-148.jpg"
+              },
+              {
+                "step": 297,
+                "phase": "ruling",
+                "status": "won",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "en",
+                "file": "qa/subsets/i18n/shots/i18n/1001-informed-phone-en-297.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          }
+        },
+        "diagnostics": {
+          "untranslated": [],
+          "glossary": {
+            "file": null,
+            "findings": []
+          },
+          "reading": {
+            "en": {
+              "units": "words",
+              "longest": 22,
+              "sentenceLimit": 25,
+              "metric": "estimated Flesch–Kincaid grade",
+              "densityLimit": 9,
+              "maxScore": 8.8,
+              "findings": []
+            }
+          }
+        },
+        "profiles": {
+          "desktop": {
+            "status": "FAIL",
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            }
+          },
+          "phone": {
+            "status": "FAIL",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:dcdba6253e2aa0312f65d9670ec41a411ff772d863cf4d7fc32b59925e9a0993",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:dcdba6253e2aa0312f65d9670ec41a411ff772d863cf4d7fc32b59925e9a0993"
+  },
+  "reportFile": "qa/subsets/i18n/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

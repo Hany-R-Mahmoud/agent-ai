@@ -306,7 +306,7 @@ The data build reported zero problems and the service worker precached 317 files
 ### Known problems
 
 - Chapter 3 room art still uses placeholders. At 390 pixels wide, the room-end screen is empty above the panel until the art arrives. Evidence is in the Stage D entry in `PROGRESS.md`.
-- `i18n` (product) found clipped Chapter 2 billing text on desktop step 3 and a clipped `billing` label on phone step 2. The phone label is the family name kept for screen readers but visually hidden in the top bar (the same pattern since Chapter 2); the desktop line is the Chapter 2 billing bench hint, which Chapter 3 did not change. Left for the owner to pick. Evidence is in `.logs/ch3-e1-verify.log`.
-- `copy` (product) flagged a Chapter 2 book sentence above the plain-language limit. Book text stays verbatim (same decision as Chapter 1 close). Evidence is in `.logs/ch3-e1-verify.log`.
-- `spec` (test evidence) left all 37 requirements unassessed because the review belongs to an older playable build. `review` runs only when the owner asks (`AGENTS.md` rule 5). Evidence is in `.logs/ch3-e1-verify.log`.
+- `i18n` cleared the Chapter 2 billing flags. Step 148 still has clipped labels and obstructed black dial controls. See `agent-book-game/qa/subsets/i18n/verification.json`.
+- `copy` passes (2026-12-13): four Chapter 2 key points reworded in plain sentences (owner U36); book text unchanged. See `agent-book-game/qa/subsets/copy/verification.json`.
+- `spec` left all 37 requirements unassessed because the review belongs to an older playable build. A fresh ticket is ready for an independent reviewer. See `docs/worker-notes/ch3-f1-checks.md`.
 - `launch` passed with a package layout warning for evidence and other non-game files. The captured file list was truncated. Evidence is in `.logs/ch3-e1-verify.log`.

@@ -77,9 +77,9 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | D-22 | **Closed 2026-12-12**: the order notice shows only for a chapter never entered; J1, J9, J11 pass 9/9. | `.logs/ch1-e3-journeys.log` | Lead fix in `seq/world.js`. |
 | D-23 | **Open 2026-12-12**: E2 verify subset started before the J11 label correction (verification evidence). Three playable files changed during the run. | `.logs/ch1-e2-verify.log` | Keep as run evidence. |
 | D-24 | **Open 2026-12-12**: Chapter 3 room art uses placeholders. The 390px room-end screen is empty above the panel. | Chapter 3 Stage D below | Integrate owner room art. |
-| D-25 | **Open 2026-12-12**: Chapter 3 E1 `i18n` failed on clipped Chapter 2 billing text and label. | `.logs/ch3-e1-verify.log` | Carry forward. |
-| D-26 | **Open 2026-12-12**: Chapter 3 E1 `copy` failed on a Chapter 2 book sentence. | `.logs/ch3-e1-verify.log` | Carry forward. |
-| D-27 | **Open 2026-12-12**: Chapter 3 E1 `spec` left 37/37 requirements unassessed because review evidence belongs to an older build. | `.logs/ch3-e1-verify.log` | Current-build review evidence. |
+| D-25 | **Open 2026-12-13**: `i18n` cleared billing. Step 148 has clipped labels and obstructed black dial controls. | `agent-book-game/qa/subsets/i18n/verification.json` | Carry forward. |
+| D-26 | **Closed 2026-12-13**: `copy` passes after four Chapter 2 key points were reworded (U36). | `agent-book-game/qa/subsets/copy/verification.json` | Lead reworded the last one. |
+| D-27 | **Open 2026-12-13**: `spec` left 37/37 requirements unassessed because review evidence belongs to an older build. Fresh ticket ready. | `docs/worker-notes/ch3-f1-checks.md` | Independent review, import, and rerun. |
 | D-28 | **Open 2026-12-12**: Chapter 3 E1 `launch` passed with a package layout warning for non-game files. | `.logs/ch3-e1-verify.log` | Carry forward. |
 
 ## Prompt findings

@@ -422,7 +422,8 @@ button.irow:hover { background: var(--violet-tint); }
 @media (min-width: 601px) { .sheet.opening { width: min(540px, calc(100% - 24px)); } }
 @media (max-width: 600px) {
   .bar { padding: 0 8px; gap: 4px; }
-  .bar h1, .bar .famtag, .pts .u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bar h1, .pts .u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bar .famtag { display: none; }
   .bar .where { margin-right: auto; padding: 1px 8px; white-space: normal; overflow: visible; line-height: 1.1; }
   .famtag, .revtag, .pts { padding: 1px 6px; gap: 3px; }
   .idxbtn { padding: 0 8px; }
@@ -450,6 +451,7 @@ button.irow:hover { background: var(--violet-tint); }
 }
 @media (min-width: 1080px) {
   .livebar .sheet.ruling { left: 400px; right: 20px; translate: none; width: fit-content; min-width: 0; max-width: min(565px, calc(100% - 420px)); top: calc(var(--bar-h) + var(--bw) + 178px); max-height: calc(100dvh - var(--bar-h) - var(--bw) - 188px); }
+  .livebar:has(.capsule.bl) .sheet.ruling { max-width: min(680px, calc(100% - 420px)); }
 }
 .leaf { white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .probeslip li + li { margin-top: 2px; }
@@ -757,6 +759,7 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
 @media (max-width: 600px) {
   .rail { gap: 8px; }
   .sheet.ruling { top: min(236px, calc(var(--bar-h) + var(--bw) + clamp(84px, calc(71vw - 143px), 134px) * 1.28 + 18px)); height: auto; max-height: calc(100dvh - min(236px, calc(var(--bar-h) + var(--bw) + clamp(84px, calc(71vw - 143px), 134px) * 1.28 + 18px))); }
+  .livebar:has(.capsule.bl) .sheet.ruling { top: 176px; max-height: calc(100dvh - 176px); }
   .sheet.ruling header { height: 38px; padding-left: 12px; }
   .sheet.ruling .page { padding: 2px 12px 6px; column-gap: 10px; }
   .sheet.ruling .clerkrule { width: 70px; height: 84px; margin: 0 0 4px; }

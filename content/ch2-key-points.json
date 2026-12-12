@@ -20,11 +20,11 @@
       "step": "S002",
       "lines": [7, 39],
       "points": [
-        { "text": "A Coding Agent typically needs three kinds of background: live code context, process conventions, and environment information.", "lines": [11, 15] },
-        { "text": "The quality of the context determines whether the model can bring its existing capabilities to bear.", "lines": [17, 17] },
-        { "text": "On background-heavy tasks, a sufficiently capable model with complete, accurate context can outperform a stronger model lacking necessary material.", "lines": [17, 17] },
+        { "text": "A Coding Agent usually needs three things. The current code, team rules, and details about where the code runs.", "lines": [11, 15] },
+        { "text": "The model needs good context to use the skills it already has.", "lines": [17, 17] },
+        { "text": "When details matter, a capable model with all the right facts can beat a stronger model missing key facts.", "lines": [17, 17] },
         { "text": "Building an AI-native team starts with documenting key knowledge, because code shows what the team did but not why.", "lines": [19, 19] },
-        { "text": "Both humans and models depend on Context; a model's readable background comes from team records and the Harness.", "lines": [23, 23] },
+        { "text": "Humans and models both need context. The model reads its background from team records and the Harness.", "lines": [23, 23] },
         { "text": "An Agent's next action depends on the interaction history up to the present moment.", "lines": [35, 35] }
       ]
     },
