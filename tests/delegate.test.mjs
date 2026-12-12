@@ -45,15 +45,20 @@ test('seeds 1 and 2 give different cases', () => {
 });
 
 test('odd seeds are counter-cases: a task so small that keeping it is right, or a brief with one field missing', () => {
+  const routeShapes = new Set();
   for (let seed = 1; seed <= 59; seed += 2) {
     const c = generate(seed);
     const a = solve(c);
-    if (shape(c) === 'route') assert.equal(a.decision, 'main_agent', `seed ${seed}`);
+    if (shape(c) === 'route') {
+      assert.equal(a.decision, 'main_agent', `seed ${seed}`);
+      routeShapes.add(c.clearDeliverable);
+    }
     else {
       assert.equal(shape(c), 'brief', `seed ${seed}`);
       assert.equal(a.missing.length, 1, `seed ${seed}`);
     }
   }
+  assert.equal(routeShapes.size, 2);
 });
 
 test('even seeds reach all three shapes', () => {

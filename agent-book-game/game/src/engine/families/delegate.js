@@ -79,7 +79,7 @@ const ASK = {
 };
 
 // Same seed, same case. Varies the task shape and which brief and reply fields are present (the family's `replay`).
-// Odd seed = counter-case: a task so small that keeping it is right, or a brief with exactly one field missing.
+// Odd seed = counter-case: a route missing one condition for delegation, or a brief with one field missing.
 // Even seed = a plain draw of any shape.
 export function generate(seed, tag, variant) {
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
@@ -88,7 +88,10 @@ export function generate(seed, tag, variant) {
   const kind = odd ? ['route', 'brief'][pickInt(r, 2)] : ['route', 'brief', 'reply'][pickInt(r, 3)];
   const c = { id: `delegate-s${seed}${sfx ? `-${sfx}` : ''}`, tag: tag ?? 'delegate', rules: ['K47'], ask: ASK[kind], synthetic: true };
   if (kind === 'route') {
-    if (odd) return { ...c, clearDeliverable: true, muchIntermediateMaterial: false };
+    if (odd) {
+      const clearDeliverable = pickInt(r, 2) === 0;
+      return { ...c, clearDeliverable, muchIntermediateMaterial: !clearDeliverable };
+    }
     return { ...c, clearDeliverable: r() < 0.5, muchIntermediateMaterial: r() < 0.5 };
   }
   const list = kind === 'brief' ? BRIEF : REPLY;
