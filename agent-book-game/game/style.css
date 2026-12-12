@@ -421,19 +421,24 @@ button.irow:hover { background: var(--violet-tint); }
   .tol code.txt { display: block; }
   .tol .rid { display: block; }
   .tol .rid::before { content: none; }
-  .hatch.work { height: 194px; }
-  .hatch.work .window { left: 8px; top: 8px; width: 134px; height: 172px; }
-  .hatch.work .window .clerk { width: 112px; height: 150px; }
-  .hatch.work .sill { left: 2px; top: 176px; width: 146px; height: 12px; }
-  .hatch.work .pile { left: 98px; top: -11px; width: 36px; }
-  .hatch.work .ticket { left: 150px; top: 8px; width: 232px; height: auto; max-height: 100px; padding: 4px 10px 6px; font-size: var(--fs-sm); line-height: 1.2; overflow: hidden; }
+  /* the working hatch on a phone: the Clerk's window is one column (--col, 100 to 134 px by width) and everything else flows beside it, so the band fits any width from 320 up */
+  .hatch.work { --col: clamp(84px, calc(71vw - 143px), 134px); height: auto; min-height: calc(var(--col) * 1.28 + 22px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: center; gap: 4px 8px; padding: 8px 8px 8px calc(var(--col) + 16px); }
+  .hatch.work .window { left: 8px; top: 8px; width: var(--col); height: calc(var(--col) * 1.28); }
+  .hatch.work .window .clerk { width: calc(var(--col) - 22px); height: calc((var(--col) - 22px) * 4 / 3); }
+  .hatch.work .sill { left: 2px; top: calc(var(--col) * 1.28 + 4px); width: calc(var(--col) + 12px); height: 12px; }
+  .hatch.work .pile { left: calc(var(--col) - 36px); top: -11px; width: 36px; }
+  .hatch.work .ticket, .hatch.work .pnote, .hatch.work .tube, .hatch.work .lamps, .hatch.work .lampcap, .hatch.work .hallmap { position: static; }
+  .hatch.work .ticket { grid-column: 1 / -1; width: auto; height: auto; max-height: none; padding: 4px 10px 6px; font-size: var(--fs-sm); line-height: 1.2; overflow: visible; }
   .hatch.work .ticket small { font-size: var(--fs-xs); letter-spacing: .02em; margin-bottom: 1px; }
-  .hatch.work .tube { left: 150px; top: 112px; width: 90px; height: 34px; }
-  .hatch.work .lamps { left: 254px; top: 112px; gap: 8px; }
+  .hatch.work .pnote, .hatch.work .lampcap.l2, .hatch.work .hallmap { grid-column: 1 / -1; }
+  .hatch.work .pnote { width: auto; }
+  .hatch.work .tube { order: 1; width: auto; min-width: 56px; height: 34px; }
+  .hatch.work .lamps { order: 2; grid-column: 2; }
+  .hatch.work .lampcap.l2 { order: 3; }
+  .hatch.work .hallmap { order: 4; }
+  .hatch.work .lamps { gap: 8px; }
   .hatch.work .lamps .lamp { width: 30px; height: 30px; }
-  .hatch.work .lampcap.l1 { left: 150px; top: 150px; } .hatch.work .lampcap.l2 { left: 254px; top: 150px; }
-  .hatch.work .coldmark { left: 8px; top: 142px; padding: 2px 10px; }
-  .hatch.work .hallmap { left: 150px; top: 172px; }
+  .hatch.work .coldmark { left: 12px; top: 126px; width: calc(var(--col) - 8px); }
   .desk { grid-template-columns: 1fr 76px 76px; }
   .endspot.alt { width: 76px; }
   .hint { font-size: var(--fs-sm); line-height: 1.2; }
@@ -443,7 +448,6 @@ button.irow:hover { background: var(--violet-tint); }
   .desk:has(.probeslip) :is(.hint, .endspot.alt, .lever) { grid-row: 3; }
 }
 @media (max-width: 600px) {
-  .hatch.work { height: 190px; }
   .desk { padding-top: 6px; row-gap: 4px; }
   .capsule { padding-top: 6px; padding-bottom: 4px; }
   .hint { line-height: 1.15; }
@@ -452,7 +456,7 @@ button.irow:hover { background: var(--violet-tint); }
   .probeslip { font-size: var(--fs-xs); line-height: 1.25; max-height: 132px; }
 }
 @media (min-width: 601px) { .plate .how { max-width: 60ch; } .plate { top: auto; min-height: 37%; padding-top: 12px; } .plate::after { content: ""; flex: none; height: 22px; } } /* the card grows with its text and keeps room under the button (offline.css owns its bottom padding) */
-@media (max-width: 600px) { .hatch.work .coldmark { left: 12px; top: 126px; width: 126px; padding: 2px 6px; border-radius: var(--r-md); text-align: center; line-height: 1.15; } }
+@media (max-width: 600px) { .hatch.work .coldmark { padding: 2px 6px; border-radius: var(--r-md); text-align: center; line-height: 1.15; } }
 @media (max-width: 600px) { .lever-art { top: 3px; } }
 
 /* slice-fix-3: pin rings with a word, ribbons that read and tap (own colour, 32 px ends, bridge at a crossing), capsule progress note, rail legend */
@@ -478,13 +482,10 @@ svg.over .rb-dot { stroke-width: 3; } svg.over .rb-dot.c0 { fill: var(--pink); }
   .tol .rid { display: inline-block; font-size: var(--fs-xs); padding: 0 8px; margin-top: 2px; white-space: nowrap; }
   .tol .rid::before { content: none; }
   .hatch.note .ticket .cs { display: none; }
-  .hatch.work.note { height: 196px; }
-  .hatch.work.note .ticket { max-height: 80px; }
-  .hatch.work.note > .pnote { left: 150px; top: 86px; width: 232px; }
-  .hatch.work.note .tube { top: 128px; } .hatch.work.note .lamps { top: 128px; }
-  .hatch.work.note .lampcap.l1, .hatch.work.note .lampcap.l2 { top: 166px; }
   .hatch.work.note .hallmap { display: none; } /* the rail and the index already show where the player is; its row pays for the progress note */
-  .rail { mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent); } /* the strip scrolls sideways: the faded edges show it */
+  .rail { mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 14px), transparent); scroll-snap-type: x mandatory; scroll-padding-left: 12px; }
+  .rail > .tag { scroll-snap-align: start; }
+  .rail::after { content: ""; flex: none; width: calc(100% - 66px); } /* room to scroll the last chip to the left edge, so a chip is never cut there */ /* the strip scrolls sideways: the faded edges show it */
 }
 
 
@@ -567,8 +568,7 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
   @keyframes stampfade { to { opacity: 0; } }
 }
 @media (max-width: 600px) {
-  .hatch.work .lampcap.l2 { width: 124px; white-space: normal; }
-  .hatch.work.note .lampcap.l2 { top: 161px; }
+  .hatch.work .lampcap.l2 { width: auto; white-space: normal; line-height: 1.2; }
   .slips .endspot, .slips .endspot.hole { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -6px 0 var(--white); }
   .slips .endspot[aria-pressed="true"] { box-shadow: 0 -6px 0 var(--white), 0 0 0 3px var(--violet-deep); }
   .tag { width: 60px; min-width: 60px; }
@@ -576,6 +576,10 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
   .stamp { top: auto; bottom: 96px; left: auto; right: 16px; translate: none; font-size: var(--fs-2xl); padding: 4px 16px; }
 }
 @media (max-width: 600px) { .capsule.intro { padding-bottom: 6px; } }
+/* fix-phone: 44 px ribbon and hook ends; the points unit and the Best label give way on a narrow bar so the room pill stays whole */
+@media (max-width: 600px) { .hook .knob, .ribbon .knob { width: 44px; height: 44px; } }
+@media (max-width: 380px) { .bar .pts .u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+@media (max-width: 340px) { .bar .slbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 @media (min-width: 601px) and (max-height: 860px) { .plate { gap: 6px; } .plate h1 { font-size: var(--fs-3xl); } }
 
 /* s007-endrow: on a phone the messages strip (the one with an End row) must fit above its sticky End row at rest (390 x 844, capsule 2: 5 slips).
