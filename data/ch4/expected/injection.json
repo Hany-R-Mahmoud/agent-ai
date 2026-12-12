@@ -1,0 +1,16 @@
+{
+  "chapter": "ch4",
+  "family": "injection",
+  "answers": [
+    {
+      "id": "C4-S033-1",
+      "wrap": "none (user's own words)",
+      "verdict": "intercept"
+    },
+    {
+      "id": "C4-S033-2",
+      "wrap": "none (user's own words)",
+      "verdict": "confirm"
+    }
+  ]
+}

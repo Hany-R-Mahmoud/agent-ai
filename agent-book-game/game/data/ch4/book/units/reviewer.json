@@ -1,0 +1,62 @@
+{
+ "id": "reviewer",
+ "heading": "Proposer-Reviewer",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Proposer–Reviewer: independently checking action plans and execution results.</strong></p>",
+   "lines": [
+    345,
+    345
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The <strong>Proposer–Reviewer paradigm</strong> introduced in Chapter 1 also applies to execution tools: the proposer generates an action plan, and the reviewer checks it against the task goal, the authorization, and the acceptance criteria. Depending on when the check happens, it takes the form of pre-approval or post-validation.</p>",
+   "lines": [
+    347,
+    347
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Pre-approval</strong> happens before an operation is submitted. For example, before an email is sent, the reviewer checks whether the recipients, body, attachments, and distribution scope match what the user asked for; before a critical configuration is changed, it checks the target environment, the change itself, and the rollback plan. Based on the review, the Harness decides whether to execute, ask for revisions, or hand the matter to a human.</p>",
+   "lines": [
+    349,
+    349
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For complex reviews, I lean toward models of similar capability but different training backgrounds—for example, having the GPT and Claude series cross-check each other, or the Kimi and DeepSeek series review each other. Similar capability lets the reviewer understand a complex plan, while different training backgrounds offer a chance to reduce shared blind spots. Models from the same family may carry similar assumptions, so both reviews skip the same problem; when capabilities differ too much, the reviewer may fail to spot the key error in the plan. The capability required is set by the review task: understanding a complex plan takes strong reasoning, while checking simple fields against explicit rules can use a smaller model.</p>",
+   "lines": [
+    351,
+    351
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Both sides should work from the same task goal, authorization boundaries, and acceptance criteria, and should have the evidence they need to judge. The prompts can assign different responsibilities: the proposer organizes the action, and the reviewer focuses on risks, omissions, and rule compliance.</p>",
+   "lines": [
+    353,
+    353
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>On rejection, add the specific reason to the trajectory as a tool result—for example, &quot;Recipients exceed the confirmed scope; please check the distribution list.&quot; The model can revise its plan accordingly; after repeated rejections, or when authorization is unclear, hand the decision to the user. Operations such as charging fees, sending emails, modifying critical configurations, and creating external resources can be assigned approval levels according to their impact; routine operations with a clear scope that can be undone can be handled by preconfigured rules.</p>",
+   "lines": [
+    355,
+    355
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Post-validation</strong> checks the artifacts and system state after execution. I recommend switching the method of checking first, having the reviewer examine the running result or the final rendering directly. Reading the same code over and over tends to carry forward the assumptions made when it was generated; switching to a visible, runnable artifact reveals errors that the code's surface does not show. For example, after generating a document from code, render the page to check the layout; after modifying a configuration, run the program in an isolated environment to check whether the configuration takes effect; after writing data, read the target record back to check its content. Chapter 5 uses a presentation to demonstrate this loop: the proposer generates code, the reviewer checks the rendered screenshot, and then reports what needs to change.</p>",
+   "lines": [
+    357,
+    357
+   ]
+  }
+ ]
+}

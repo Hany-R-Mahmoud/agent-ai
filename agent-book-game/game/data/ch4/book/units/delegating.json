@@ -1,0 +1,30 @@
+{
+ "id": "delegating",
+ "heading": "Collaboration Tools",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When another Agent is needed to verify material, or a business question comes up that only a person can decide, how does the current Agent hand the work off? Collaboration tools have to say what the other party is being asked to do and also agree on what result comes back. When delegating a search, say which set of material to find; when delegating a review, attach the plan to be checked; when asking a person for a decision, list the matters awaiting a decision.</p>",
+   "lines": [
+    461,
+    461
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When several Agents work at once, task assignment also has to become an allocation of machine resources. I have seen two kinds of failure on my own machines: parallel tasks each made a full copy of the code and filled a 3 TB disk in a single day; another batch of tasks saturated a hundred-core server until even logging in became difficult. You can give each task its own workspace that records only differences, reclaim temporary files when it finishes, and save the files to be delivered separately. Separate workspaces save disk space, but they cannot stop dozens of tasks from saturating the CPU at once. Set quotas for background tasks and give interactive requests higher priority, so that a person still has a chance to log in and deal with the failure.</p>",
+   "lines": [
+    463,
+    463
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Return to the customer email example. You can ask another Agent to extract delivery dates from the attachments, but you should also give it the identifiers of the original messages and require it to return &quot;date, the corresponding sentence, the attachment it came from.&quot; When the main Agent receives two conflicting dates, it can then tell that one refers to the order date and the other to the promised delivery date; receiving only &quot;Done&quot; leaves it no way to resolve the discrepancy.</p>",
+   "lines": [
+    465,
+    465
+   ]
+  }
+ ]
+}

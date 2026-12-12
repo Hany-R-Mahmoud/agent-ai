@@ -1,0 +1,59 @@
+{
+  "chapter": "ch4",
+  "family": "delegate",
+  "cases": [
+    {
+      "id": "C4-S041-1",
+      "tag": "delegate",
+      "rules": [
+        "C4-K28"
+      ],
+      "ask": "What is this sub-agent reply missing?",
+      "story": "The sub-agent answered: 'Done. The delivery date is 4 March.'",
+      "replyHas": [
+        "conclusions"
+      ]
+    },
+    {
+      "id": "C4-S041-2",
+      "tag": "delegate",
+      "rules": [
+        "C4-K28"
+      ],
+      "ask": "What is this sub-agent reply missing?",
+      "story": "The sub-agent answered with two dates and a note that one attachment could not be opened.",
+      "replyHas": [
+        "conclusions",
+        "unresolvedQuestions"
+      ]
+    },
+    {
+      "id": "C4-S043-1",
+      "tag": "delegate",
+      "rules": [
+        "C4-K29"
+      ],
+      "ask": "What is this delegation brief missing?",
+      "story": "Check the report's figures against their sources.",
+      "briefHas": [
+        "goal",
+        "scope",
+        "returnFormat"
+      ]
+    },
+    {
+      "id": "C4-S043-2",
+      "tag": "delegate",
+      "rules": [
+        "C4-K29"
+      ],
+      "ask": "What is this delegation brief missing?",
+      "story": "Find delivery dates in the attached emails.",
+      "briefHas": [
+        "goal",
+        "constraints",
+        "ambiguityHandling"
+      ]
+    }
+  ]
+}

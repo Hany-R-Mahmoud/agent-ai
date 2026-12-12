@@ -1,0 +1,81 @@
+{
+ "id": "sidecar",
+ "heading": "Sidecar",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Sidecar: a checking module that runs alongside the main loop.</strong></p>",
+   "lines": [
+    359,
+    359
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Sidecar borrows the &quot;sidecar&quot; metaphor from microservice architecture: an auxiliary module that runs alongside the main Agent and takes on a specialized task. Used for security checks, it reviews a concrete action before the call executes; used for context processing, it can also filter memories or compress tool results in parallel.</p>",
+   "lines": [
+    361,
+    361
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Claude Code's Auto Mode automatically decides whether a tool call may proceed. In the implementation Anthropic published in March 2026, ordinary allow rules handle some calls first, and the rest go to a model classifier; the classifier first makes a quick judgment, then analyzes the calls it stopped in more depth. It reads the user's messages and the tool calls, excluding the main model's explanatory text and tool-returned content, so that its judgment centers on the user's intent and the actual action<sup class=\"fn\" data-fn=\"ch4-auto-mode\"></sup>.</p>",
+   "lines": [
+    363,
+    363
+   ],
+   "notes": [
+    "ch4-auto-mode"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When designing your own checking module, you can take the tool name, target resource, arguments, operation type, and relevant authorization as input. Before deleting a file, for example, check whether the target lies within the allowed scope, whether it is an artifact due for cleanup, and whether extra confirmation is needed.</p>",
+   "lines": [
+    365,
+    365
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The check can run in parallel with the main model generating further content or with interface updates, to cut the added wait; the call under review, however, must wait to be cleared. Suppose the user says &quot;take a look at the config,&quot; yet the main model prepares to write back to the file. The path may be perfectly legitimate, but the meaning of the operation has changed from viewing to modifying. When designing this kind of check, you can have a judgment model such as Jev compare the user's actual words with the tool arguments and classify the call as &quot;matches the request,&quot; &quot;exceeds the request,&quot; or &quot;needs further confirmation.&quot; The classification feeds the approval process, while file access permissions are still checked call by call at the execution layer.</p>",
+   "lines": [
+    367,
+    367
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Proposer–Reviewer describes a division of responsibilities; Sidecar describes how an auxiliary module runs relative to the main loop. A Sidecar can play the reviewer, and a Sidecar can also do other jobs. Table 4-2 compares the two in the typical uses discussed in this section.</p>",
+   "lines": [
+    371,
+    371
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 4-2 Comparison of the Proposer–Reviewer Mechanism and the Sidecar Mechanism</p>",
+   "lines": [
+    373,
+    373
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Dimension</th>\n<th>Proposer–Reviewer</th>\n<th>Sidecar</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Main Role</td>\n<td>Independent check of a proposal or a result</td>\n<td>Takes on a specialized task alongside the main loop</td>\n</tr>\n<tr>\n<td>Timing</td>\n<td>Approval before an action, or validation after it</td>\n<td>Triggered as needed, can run in parallel with the main loop</td>\n</tr>\n<tr>\n<td>What Is Checked</td>\n<td>Plans, operations, and their results</td>\n<td>Tool calls, memories, tool outputs, etc.</td>\n</tr>\n<tr>\n<td>Input Organization</td>\n<td>Shared task criteria, plus the evidence needed for an independent judgment</td>\n<td>Selects the fields and context its role requires</td>\n</tr>\n<tr>\n<td>Typical Uses</td>\n<td>Approval of critical operations, document quality checks, configuration validation</td>\n<td>Call gating, memory filtering, output summarization</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    375,
+    381
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When used to supplement context, a Sidecar can filter relevant user memories, summarize long tool outputs, or look up data needed for later steps while the main model works on the current step. The main loop picks up the results at the appropriate point, reducing serial waiting.</p>",
+   "lines": [
+    383,
+    383
+   ]
+  }
+ ]
+}

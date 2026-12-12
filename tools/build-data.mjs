@@ -18,7 +18,7 @@ function prepare(inputs) {
   const labs = readJson(join(dataRoot, 'labs.json')).labs;
   const legacy = entry.id === 'ch2';
   const labStars = legacy ? readJson(join(contentRoot, 'lab-stars.json')) :
-    Object.fromEntries(labs.filter((lab) => lab.stars != null).map(({ id, stars, bookLine }) => [id, { stars, line: bookLine }]));
+    Object.fromEntries(labs.filter((lab) => lab.stars).map(({ id, stars, bookLine }) => [id, { stars, line: bookLine }]));
   const bookText = readFileSync(bookFile, 'utf8').split('\n');
   for (const { id, bookLine, sourceExperiments = [id] } of labs) {
     const e = labStars[id];

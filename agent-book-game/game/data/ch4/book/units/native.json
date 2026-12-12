@@ -1,0 +1,57 @@
+{
+ "id": "native",
+ "heading": "Multimodal Perception: Native Processing",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Ask two questions about the same PDF with charts: &quot;Which approach does the author recommend in the conclusion?&quot; and &quot;Which curve crosses the threshold first?&quot; The first can usually be answered by searching the extracted text; the second also needs the legend, the axes, and the spatial relationships among the curves. For images, audio, video, and PDFs, you can give them directly to a main model that supports the modality, convert them to text first, or let the model call multimodal analysis tools as needed.</p>",
+   "lines": [
+    285,
+    285
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Native Multimodal Processing</h4>",
+   "lines": [
+    287,
+    287
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Native multimodal processing</strong> lets the main model draw directly on visual, audio, or other inputs when answering. Vision-language models such as Qwen-VL and LLaVA typically consist of a visual encoder, a connector module, and a language model: the visual encoder extracts features from the image, the connector converts those features into a representation the language model can accept, and they then take part in reasoning alongside the text instructions<sup class=\"fn\" data-fn=\"ch4-vlm-architecture\"></sup>.</p>",
+   "lines": [
+    289,
+    289
+   ],
+   "notes": [
+    "ch4-vlm-architecture"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>With a <strong>Vision Transformer (ViT)</strong>, the image is divided into patches, and each patch is encoded into visual features. The model then receives these features through a connector such as a projection or resampler, and uses attention to relate the image content to the text question. To answer &quot;What is the number in the bottom-right corner of the table?&quot;, for example, the model has to use the text, the positions, and the table structure together.</p>",
+   "lines": [
+    291,
+    291
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When a task requires repeatedly checking the relationships among layout, charts, and text, I prefer to let a main model with the relevant capability look at the original material directly. Visual information then keeps participating in subsequent reasoning, reducing the chance of details getting lost through repeated paraphrasing.</p>",
+   "lines": [
+    293,
+    293
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>PDFs are usually parsed by an input-processing layer first, or their pages are rendered as images and given to the model. Keeping page images helps with analyzing layout, charts, and the correspondence between figures and text; long documents require controlling page count, resolution, and tiling so that the details the task needs fall within what the model can process.</p>",
+   "lines": [
+    295,
+    295
+   ]
+  }
+ ]
+}

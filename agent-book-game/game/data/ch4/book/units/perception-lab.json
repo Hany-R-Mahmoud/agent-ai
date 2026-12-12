@@ -1,0 +1,89 @@
+{
+ "id": "perception-lab",
+ "heading": "Experiment 4-2: Perception Tool MCP Server",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Perception tools can also turn what a human can recognize by eye into observations that can be checked. The Coscientist researchers put red, yellow, and blue color samples in three known wells of a plate and asked the assistant to work out which color was in which well. The plate reader returned absorbance data at each wavelength, and the assistant used Python to find the absorption peaks. What that gives is a mapping between wavelengths and wells; labeling each well with a color still requires interpreting those peaks. The paper records a detail: only after the researchers prompted the assistant to consider how different colors absorb light did it correctly identify the three samples.<sup class=\"fn\" data-fn=\"ch4-coscientist-colours\"></sup></p>",
+   "lines": [
+    267,
+    267
+   ],
+   "notes": [
+    "ch4-coscientist-colours"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 4-2 ★★: Perception Tool MCP Server</strong></p>",
+   "lines": [
+    271,
+    271
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment brings common information-gathering capabilities into a single MCP server, organizing the interfaces into five categories of scenarios:</p>",
+   "lines": [
+    273,
+    273
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Search and Retrieval</strong>: Web search, local knowledge base search, and file download.</li></ul>",
+   "lines": [
+    275,
+    275
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Multimodal Understanding</strong>: Webpage reading; PDF, Word, and PPT document extraction; image OCR and visual analysis; and audio/video transcription and analysis.</li></ul>",
+   "lines": [
+    276,
+    276
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>File System</strong>: File reading, content search, and directory browsing; the server also offers copy, move, and delete operations, whose permissions are managed as execution tools.</li></ul>",
+   "lines": [
+    277,
+    277
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Public Data Sources</strong>: Weather, stock prices, exchange rates, Wikipedia, and arXiv papers.</li></ul>",
+   "lines": [
+    278,
+    278
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Private Data Sources</strong>: Calendar and Notion content read with the user's authorization.</li></ul>",
+   "lines": [
+    279,
+    279
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This run covered the first four categories. Start with document reading: the tool opened a one-page PDF and returned the page count and the extracted text, which can be checked against the original page. Now the calendar query: it too returned an MCP response whose outer error flag was false, yet inside it said <code>success: false</code> and <code>missing_credentials</code>. From this the assistant can tell the user &quot;I don't yet have permission to read your calendar&quot;; answering &quot;you have nothing scheduled that day&quot; would treat a query that never succeeded as a query result. The Notion query likewise stopped at credential configuration.</p>",
+   "lines": [
+    281,
+    281
+   ],
+   "quote": true
+  }
+ ]
+}

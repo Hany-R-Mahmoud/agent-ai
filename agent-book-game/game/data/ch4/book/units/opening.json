@@ -1,0 +1,22 @@
+{
+ "id": "opening",
+ "heading": "Chapter opening",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In the science-fiction film <em>Her</em>, the AI assistant Samantha sorts emails, helps draft replies, handles publishing matters, and moves between different communication channels. An assistant like this has to turn its understanding of language into operations on external systems. An Agent carries out these interactions through <strong>tools</strong>. Tools are its &quot;senses, hands, and feet&quot;: they provide observations and they carry out actions. General-purpose Agents discussed in this book, such as Manus and OpenClaw, likewise reach the digital world through tools.</p>",
+   "lines": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose a user says: &quot;Find the delivery dates mentioned in my customers' emails, put them in a table, and send it to me.&quot; The model can decide which emails to look at, but reading the originals requires access to the mailbox, and sending the table requires a call to a sending interface. How should these tools be designed, and how does the model find them when it needs them? This chapter first distinguishes five categories of tools, then discusses how tools are described, connected, and discovered, and finally designs interfaces for perception, execution, and collaboration in turn. Event triggering and user communication also involve when to wake the Agent and how to deliver messages across channels; they are taken up in Chapter 6.</p>",
+   "lines": [
+    5,
+    5
+   ]
+  }
+ ]
+}

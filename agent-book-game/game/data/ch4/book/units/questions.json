@@ -1,0 +1,38 @@
+{
+ "id": "questions",
+ "heading": "Thought Questions",
+ "blocks": [
+  {
+   "kind": "li",
+   "html": "<ol><li>★★ MCP separates tool connection from the Agent framework. Choose one of the following needs—streaming results, bidirectional interaction, or managing the state of long-running tasks—explain which protocol capabilities and which host capabilities it requires, and discuss what design would have to be added to integrate it with today's MCP.</li></ol>",
+   "lines": [
+    516,
+    516
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>★★ When several MCP servers provide similar tools, how should one be chosen? Taking &quot;one returns a summary, the other returns the full text&quot; as an example, design tool descriptions, source identifiers, and selection criteria that let the Agent exploit this difference.</li></ol>",
+   "lines": [
+    517,
+    517
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>★★ Besides running checks after writing code, where else can &quot;execute–validate–feedback&quot; be applied? Choose two examples, describe the validation method, the failure feedback, and the cost, and discuss when immediate, sampled, or asynchronous validation is appropriate.</li></ol>",
+   "lines": [
+    518,
+    518
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>★★ Facing thousands of tools, how else can capabilities be organized besides proactive discovery? Drawing on category catalogs, workflow templates, or general executors, describe one approach, the conditions under which it applies, and its trade-offs.</li></ol>",
+   "lines": [
+    519,
+    519
+   ]
+  }
+ ]
+}

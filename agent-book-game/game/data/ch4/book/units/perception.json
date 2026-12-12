@@ -1,0 +1,54 @@
+{
+ "id": "perception",
+ "heading": "Perception Tools",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose a user wants to verify the total amount in a report. A search tool returns a matching snippet, which is enough to find the report but may not reveal what unit the amounts are in. Only when the model follows the snippet to the original table and sees the column names, units, and total row is it in a position to check the figure. Designing perception tools thus involves two connected questions: what material should this call return, and when the material is not enough, where can the model continue reading?</p>",
+   "lines": [
+    255,
+    255
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A single search may return tens of thousands of characters, and a PDF may run to hundreds of pages. You can apply the <strong>context-aware compression</strong> from Chapter 2, extracting the content relevant to the current question when output exceeds a set threshold. For example, with 10,000 characters as the trigger, return a summary while keeping an entry point for reading the original result, so the model can go on to check citations, tables, or details.</p>",
+   "lines": [
+    257,
+    257
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>List the search results first; read the full text only of the one the model selects.</strong> The returned list should include titles, locations, and summary snippets, helping the Agent judge which results are worth reading. When there are many results, use pagination or a cursor (<code>cursor</code>): return the first few by default and explain how to get the next page; return the total count too when it is available. The model can then decide, based on the evidence so far, whether to keep paging or open one of the results and read the original.</p>",
+   "lines": [
+    259,
+    259
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Read large files in segments, and mark the range when truncating.</strong> Read interfaces should support parameters such as <code>offset</code> and <code>limit</code>, and state whether they count in lines, bytes, or records. For example, return &quot;Showing lines 1–200 of 5000,&quot; along with the parameters for continuing. Range information helps the Agent judge whether the current content is complete, and makes it easy to go back by position. Silent truncation easily leads the model to believe it has read everything, and then to turn &quot;this passage doesn't mention it&quot; into &quot;the whole document doesn't mention it.&quot; If content in the middle is omitted, mark where the omission is and how to read the rest.</p>",
+   "lines": [
+    261,
+    261
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Use the read-only nature to organize caching and concurrency.</strong> Read-only access to business data can usually reuse results and also lends itself to parallel execution, such as reading five files at once or launching three independent searches. The cache key must include the query parameters, the user's identity, and the authorization scope; weather, stock prices, and search results also need a suitable time-to-live (TTL). Concurrent reads need rate control and must account for updates to external data: tasks that need a consistent view can coordinate multiple reads with snapshots, version numbers, or capture timestamps.</p>",
+   "lines": [
+    263,
+    263
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Choose the multimodal output according to the task.</strong> Screenshots, charts, and scanned documents can be given directly to a model that accepts visual input, or their text can first be extracted with tools such as OCR and document parsing. Extracted text is easy to search, cite, and compress; keeping the image helps with understanding page layout, row-column relationships in tables, and positions in an interface. For content that is mostly text, return the extraction first; when UIs, complex tables, or design drafts are involved, let the model view the corresponding image. The two forms can also be combined.</p>",
+   "lines": [
+    265,
+    265
+   ]
+  }
+ ]
+}

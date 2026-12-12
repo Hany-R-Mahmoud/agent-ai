@@ -344,6 +344,15 @@
       "check": {
         "kind": "play"
       }
+    },
+    {
+      "id": "R39",
+      "text": "Build Chapter 4, Tools, as a book hall area with 34 reading units, 9 challenges, four written thought questions and six optional labs in book order. Give it the new retry-ledger family for idempotent retries. Source: 04-agent-book-ch4/execution-prompt.md, section 1.",
+      "source": "user",
+      "quote": "أنا عايز أغطي محتويات الكتاب كُلّه",
+      "check": {
+        "kind": "play"
+      }
     }
   ],
   "ruleSources": [

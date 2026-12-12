@@ -1,0 +1,60 @@
+{
+ "id": "multimodal-lab",
+ "heading": "Experiment 4-3: Multimodal Information Extraction",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 4-3 ★★: Multimodal Information Extraction—A Comparative Analysis of Three Technical Paradigms</strong></p>",
+   "lines": [
+    317,
+    317
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses a bar chart of quarterly revenue, plus a PDF report containing that chart, to compare three ways of passing information. The chart shows revenue for the four quarters of $120 million, $150 million, $95 million, and $180 million; the body of the report describes only the trend. Two questions are asked of both the image and the PDF: &quot;Which quarter had the highest revenue, and how much was it?&quot; and &quot;Which quarter had the lowest revenue, how much was it, and how much higher was the fourth quarter?&quot;</p>",
+   "lines": [
+    319,
+    319
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Looking at the image directly</strong>, the original image or the PDF page image is given to the model together with the question. <strong>Extracting to text</strong>, the model answers from the OCR output and the PDF text extraction, respectively. <strong>Calling a tool on demand</strong>, the model first reads the extracted text, and when it finds the figures or their correspondences insufficient, calls <code>inspect_visual</code> to look at the original image before composing its answer. All three paths use the same Doubao model, so the comparison isolates the effect of how information is passed.</p>",
+   "lines": [
+    321,
+    321
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Across the four material–question combinations in this run, direct viewing and on-demand tool calls answered everything correctly; the text-extraction group never got a fully correct answer. One of its answers is easy to mark as correct by mistake: the model reading only the image's OCR output answered &quot;The first quarter was lowest, at $95 million, and the fourth quarter was $85 million higher.&quot; The amount and the difference are right, but the quarter is wrong. Looking back at the text the model received, the amounts above the bars were mixed in with the y-axis tick labels, and the quarter labels sat separately on the last line; picking two numbers out of that text still leaves no way to tell which quarter goes with which bar. Only when the visual tool looked back at the original image was $95 million matched to the third quarter.</p>",
+   "lines": [
+    323,
+    323
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Switch to the PDF containing the same chart, and the cause of error changes. The PDF's body mentions a mid-year dip and a rebound in the final quarter, while the exact amounts are all inside the embedded image. Asked about the highest revenue, the model reading only the body identified the fourth quarter and also said it could not give an exact figure. At that point, the most useful next step is to hand the page containing the chart to the visual tool.</p>",
+   "lines": [
+    325,
+    325
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Calling the visual tool on demand added an extra round of question and response, and latency in this run rose accordingly.</p>",
+   "lines": [
+    327,
+    327
+   ],
+   "quote": true
+  }
+ ]
+}

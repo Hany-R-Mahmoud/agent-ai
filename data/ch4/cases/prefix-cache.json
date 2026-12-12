@@ -1,0 +1,169 @@
+{
+  "chapter": "ch4",
+  "family": "prefix-cache",
+  "cases": [
+    {
+      "id": "C4-S018-1",
+      "tag": "prefix-cache",
+      "rules": [
+        "C4-K13"
+      ],
+      "ask": "The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?",
+      "story": "A new GitHub tool is inserted into the tool list at the start of the request.",
+      "blockSize": 1,
+      "previous": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "tool-defs",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "user-1",
+          "version": 1,
+          "tokens": 40
+        },
+        {
+          "id": "reply-1",
+          "version": 1,
+          "tokens": 600
+        },
+        {
+          "id": "user-2",
+          "version": 1,
+          "tokens": 50
+        },
+        {
+          "id": "reply-2",
+          "version": 1,
+          "tokens": 700
+        }
+      ],
+      "next": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "tool-defs",
+          "version": 2,
+          "tokens": 1800
+        },
+        {
+          "id": "user-1",
+          "version": 1,
+          "tokens": 40
+        },
+        {
+          "id": "reply-1",
+          "version": 1,
+          "tokens": 600
+        },
+        {
+          "id": "user-2",
+          "version": 1,
+          "tokens": 50
+        },
+        {
+          "id": "reply-2",
+          "version": 1,
+          "tokens": 700
+        },
+        {
+          "id": "user-3",
+          "version": 1,
+          "tokens": 60
+        }
+      ]
+    },
+    {
+      "id": "C4-S018-2",
+      "tag": "prefix-cache",
+      "rules": [
+        "C4-K13"
+      ],
+      "ask": "The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?",
+      "story": "A newly found tool definition is appended to the history after earlier discoveries.",
+      "blockSize": 1,
+      "previous": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 1800
+        },
+        {
+          "id": "tool-defs",
+          "version": 1,
+          "tokens": 1200
+        },
+        {
+          "id": "user-1",
+          "version": 1,
+          "tokens": 45
+        },
+        {
+          "id": "defs-stock",
+          "version": 1,
+          "tokens": 400
+        },
+        {
+          "id": "reply-1",
+          "version": 1,
+          "tokens": 700
+        },
+        {
+          "id": "user-2",
+          "version": 1,
+          "tokens": 55
+        }
+      ],
+      "next": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 1800
+        },
+        {
+          "id": "tool-defs",
+          "version": 1,
+          "tokens": 1200
+        },
+        {
+          "id": "user-1",
+          "version": 1,
+          "tokens": 45
+        },
+        {
+          "id": "defs-stock",
+          "version": 1,
+          "tokens": 400
+        },
+        {
+          "id": "reply-1",
+          "version": 1,
+          "tokens": 700
+        },
+        {
+          "id": "user-2",
+          "version": 1,
+          "tokens": 55
+        },
+        {
+          "id": "defs-github",
+          "version": 1,
+          "tokens": 500
+        },
+        {
+          "id": "user-3",
+          "version": 1,
+          "tokens": 60
+        }
+      ]
+    }
+  ]
+}

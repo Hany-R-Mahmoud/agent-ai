@@ -1,0 +1,25 @@
+{
+ "id": "principles",
+ "heading": "General Principles of Tool Design",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When tools were first being connected, the common practice was to wrap each API endpoint directly. This is quick to set up, but it tends to yield a set of very fine-grained interfaces. To complete one task, the Agent may have to look up objects, read attributes, and check conditions over and over before calling the interface that actually does the work. When designing tools, these operations can be consolidated around common tasks—for example, chaining contact lookup with message sending, or having log search return the relevant lines together with their surrounding context<sup class=\"fn\" data-fn=\"ch4-tool-design\"></sup>.</p>",
+   "lines": [
+    35,
+    35
+   ],
+   "notes": [
+    "ch4-tool-design"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tools should be designed around the tasks the Agent has to complete.</strong> This approach of designing interfaces from the Agent's point of view is called <strong>ACI</strong> (Agent-Computer Interface). Where HCI is concerned with how humans interact with computers, ACI is concerned with how a model chooses operations, constructs arguments, interprets feedback, and corrects its errors.</p>",
+   "lines": [
+    37,
+    37
+   ]
+  }
+ ]
+}

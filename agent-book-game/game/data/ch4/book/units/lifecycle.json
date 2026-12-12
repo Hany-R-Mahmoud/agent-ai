@@ -1,0 +1,38 @@
+{
+ "id": "lifecycle",
+ "heading": "Sub-Agent Lifecycle",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Manage the sub-Agent lifecycle.</strong></p>",
+   "lines": [
+    478,
+    478
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Collaboration interfaces can be organized into a few groups of primitives: launch, messaging, status, and discovery. <code>spawn_subagent</code> creates a sub-agent and assigns it a task, and <code>cancel_subagent</code> requests that it stop once the task has lost its purpose; <code>send_message_to_subagent</code> passes along additional requirements, and the sub-agent can likewise report progress or ask for clarification; <code>get_subagent_status</code> queries status and results. The system can also use <code>list_agents</code> to list Agents' responsibilities, availability, and task ownership, helping the main Agent find collaborators.</p>",
+   "lines": [
+    480,
+    480
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These interfaces can support several calling modes. A <strong>Synchronous Call</strong> waits for the result before continuing, suiting tasks that are short or whose result the next step depends on; an <strong>Asynchronous Call</strong> returns a task ID first, letting the main Agent do other work and then obtain the result through a status query or a completion event; <strong>Streaming Collaboration</strong> returns incremental messages continuously, making early use of intermediate results possible; <strong>Multi-turn Interaction</strong> lets the two sides ask follow-up questions and add conditions.</p>",
+   "lines": [
+    482,
+    482
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The task ID ties together creation, messages, results, and cancellation. The Harness has to maintain states such as queued, running, completed, failed, and canceled, make clear which states can still receive messages, and decide how to handle external operations that already happened before a cancellation. Context passing, collaboration topology, and division of labor among multiple Agents are developed in Chapter 10.</p>",
+   "lines": [
+    484,
+    484
+   ]
+  }
+ ]
+}

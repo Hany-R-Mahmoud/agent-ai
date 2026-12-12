@@ -2,8 +2,9 @@ import { mulberry32 } from '../rng.js';
 
 import { rules as firstChapter } from './sort-bins-ch1.js';
 import { rules as thirdChapter } from './sort-bins-ch3.js';
+import { rules as fourthChapter } from './sort-bins-ch4.js';
 
-const rules = { ...firstChapter, ...thirdChapter };
+const rules = { ...firstChapter, ...thirdChapter, ...fourthChapter };
 
 export function solve(c) {
   const decide = c.rules.length === 1 && Object.hasOwn(rules, c.rules[0]) && rules[c.rules[0]];

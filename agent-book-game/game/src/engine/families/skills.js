@@ -4,6 +4,7 @@
 // and draft (tag skill-draft: present -> missing).
 // Build: routing {skill: name|null, bodyArrives, nextReference: name|null}, a field left undefined is not placed (null is a real answer);
 // draft {missing: part[]} (the strips the player added to the written draft; [] = leave it as drafted).
+import { authoredDraw } from '../authored.js';
 import { mulberry32, pickInt } from '../rng.js';
 
 export const DRAFT_PARTS = ['name', 'description', 'appliesTo', 'order', 'confirmWhen', 'doneWhen'];
@@ -115,7 +116,9 @@ const ASK = {
 // Same seed, same case; `tag` picks the shape ('skill-routing' by default, or 'skill-draft').
 // Odd seed = counter-case: routing, a typed command that loads the body directly or a task no spine matches; draft, one that needs no extra clause.
 // Even seed = a plain draw.
-export function generate(seed, tag, variant) {
+export function generate(seed, tag, variant, pool = [], previous) {
+  const authored = authoredDraw(pool, previous, mulberry32(seed)); // an authored chapter plays its own cases
+  if (authored) return authored;
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);

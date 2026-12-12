@@ -1,0 +1,87 @@
+{
+ "source": "chapter4/README.en.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+ "labs": [
+  {
+   "id": "active-tool-discovery",
+   "title": "Active Tool Discovery",
+   "unit": "discovery-lab",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter4/active-tool-discovery",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 219,
+   "stars": 3,
+   "sourceExperiments": [
+    "4-1"
+   ],
+   "description": "Compare loading every tool with finding tools on demand."
+  },
+  {
+   "id": "active-tool-selection",
+   "title": "Active Tool Selection",
+   "unit": "hierarchy",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter4/active-tool-selection",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 188,
+   "stars": 0,
+   "sourceExperiments": [],
+   "description": "Let the agent choose the tools a task needs."
+  },
+  {
+   "id": "perception-tools",
+   "title": "Perception Tools",
+   "unit": "perception-lab",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter4/perception-tools",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 271,
+   "stars": 2,
+   "sourceExperiments": [
+    "4-2"
+   ],
+   "description": "Search, read files, parse documents and use public data."
+  },
+  {
+   "id": "multimodal-agent",
+   "title": "Multimodal Agent",
+   "unit": "multimodal-lab",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter4/multimodal-agent",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 317,
+   "stars": 2,
+   "sourceExperiments": [
+    "4-3"
+   ],
+   "description": "Compare native vision, extraction to text and analysis tools."
+  },
+  {
+   "id": "execution-tools",
+   "title": "Execution Tools",
+   "unit": "execution-lab",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter4/execution-tools",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 443,
+   "stars": 2,
+   "sourceExperiments": [
+    "4-4"
+   ],
+   "description": "Write files, run code and call outside systems with checks."
+  },
+  {
+   "id": "collaboration-tools",
+   "title": "Collaboration Tools",
+   "unit": "collab-lab",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter4/collaboration-tools",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 494,
+   "stars": 2,
+   "sourceExperiments": [
+    "4-5"
+   ],
+   "description": "Delegate to sub-agents, ask a human and send notices."
+  }
+ ]
+}

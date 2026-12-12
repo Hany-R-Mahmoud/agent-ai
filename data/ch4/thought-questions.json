@@ -1,0 +1,279 @@
+{
+  "source": "book/reference-answers-ch4.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076 (questions at chapter4.md lines 516-519)",
+  "rule": "Save your own answer to reveal the reference answer.",
+  "questions": [
+    {
+      "id": "C4-Q1",
+      "stars": 2,
+      "question": "MCP separates tool connection from the Agent framework. Choose one of the following needs—streaming results, bidirectional interaction, or managing the state of long-running tasks—explain which protocol capabilities and which host capabilities it requires, and discuss what design would have to be added to integrate it with today's MCP.",
+      "referenceAnswer": "Take long-running tasks as an example. Separate \"submit the computation\" from \"fetch the result\": submission returns a task ID, and progress is then obtained through status queries or notifications. The server must store task state and artifacts and define the transitions among queued, running, completed, failed, and canceled; the host must store the task ID, resume querying after a disconnect, and route new results back to the correct Agent task. When integrating, also check the MCP version in use, its extensions, and client support before deciding whether to use existing capabilities or add explicit business tools. The protocol connection closing, the client giving up waiting, and the background task being canceled are three states that must be handled separately. Cross-session event orchestration is also worth attention: new email and external callbacks need to wake the right tasks, and queuing, resumption, and retries need a common convention.\n\nOne test is to close the window showing progress and reopen it with the saved task number. If the latest status of the same task can still be retrieved, the task lifecycle has been decoupled from the window. Then cancel the task explicitly and check whether the executor really stops.",
+      "bookLine": 516,
+      "relatedUnits": [
+        "mcp",
+        "lifecycle",
+        "records"
+      ],
+      "keyPoints": [
+        {
+          "text": "Separate submitting a computation from fetching the result; submission returns a task ID.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "The server stores task state and artifacts, with queued, running, completed, failed and canceled transitions.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "The host stores the task ID, resumes querying after a disconnect and routes results to the right task.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Closing the connection, giving up waiting and canceling the task are three separate states.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Check the MCP version, extensions and client support before choosing existing features or business tools.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Test by closing and reopening with the saved task number, then cancel and check the executor stops.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C4-Q2",
+      "stars": 2,
+      "question": "When several MCP servers provide similar tools, how should one be chosen? Taking \"one returns a summary, the other returns the full text\" as an example, design tool descriptions, source identifiers, and selection criteria that let the Agent exploit this difference.",
+      "referenceAnswer": "Suppose a catalog service returns summaries and an archive service provides full text. The host can give the two tools the aliases `catalog.summary` and `archive.read_full`, binding each alias to the configured server identity and the tool name that server publishes. The descriptions spell out what material each covers, what it returns, how it paginates, how often it is updated, and what a call costs. To pick candidates from a batch of files, the model consults the catalog first; to verify a passage of original text or the conditions of a citation, it reads the full text. The host dispatches according to the bindings and checks the service version and authorized scope.\n\nWalk through it with a contract that exists in two versions: can the summary provide a document identifier and version that the archive service also recognizes? If so, use them to read the corresponding original; if the two services do not share numbering, relocate the document through the source link and verify the version. This tests whether the tool descriptions match what the tools actually return, and it also catches the error of \"picking the right summary but opening the wrong version.\"",
+      "bookLine": 517,
+      "relatedUnits": [
+        "descriptions",
+        "supply",
+        "mcp"
+      ],
+      "keyPoints": [
+        {
+          "text": "Give tools aliases such as catalog.summary and archive.read_full, bound to server identity and published tool name.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Descriptions state coverage, return, pagination, update rate and call cost.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Consult the catalog to pick candidates; read full text to verify a passage or citation.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "The host dispatches by binding and checks service version and authorized scope.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Check whether the summary supplies a document ID and version that the archive also recognizes.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        },
+        {
+          "text": "Without shared numbering, relocate the document through the source link and verify its version.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C4-Q3",
+      "stars": 2,
+      "question": "Besides running checks after writing code, where else can \"execute–validate–feedback\" be applied? Choose two examples, describe the validation method, the failure feedback, and the cost, and discuss when immediate, sampled, or asynchronous validation is appropriate.",
+      "referenceAnswer": "The first example is modifying a configuration: check the format and fields first, then start the service in an isolated environment and read its health status or behavioral results. On failure, return the offending field, startup diagnostics, and the actual state, so the Agent can decide whether to fix the configuration or restore the original value. The second example is generating a slide deck: render the pages, check whether text overflows or charts are obscured, and feed the page numbers and positions back to the generator. Format checks are cheap and can run immediately; if only one page's body text changed, render the changed page and its neighbors first. If the whole master template changed, it is worth rendering the full deck in the background and reading back every page's check results before delivery. Sampling decides which pages to check; asynchronous execution decides when to wait for results; the two choices can be combined.\n\nExternal operations can also have their results queried. For example, after an email is submitted, read the message status from the server; after an order is created, look up the record by business ID. Choose verification interfaces that read status, receipts, or audit records, and distinguish between meanings such as \"accepted\" and \"completed.\" When external effects are involved, prior approval and after-the-fact verification each carry their own responsibilities.",
+      "bookLine": 518,
+      "relatedUnits": [
+        "validation",
+        "records",
+        "reviewer"
+      ],
+      "keyPoints": [
+        {
+          "text": "Example one is configuration: check format and fields, then start in isolation and read health status.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "On failure return the offending field, startup diagnostics and actual state so the Agent can fix or restore.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "Example two is slides: render pages, check overflow and hidden charts, and send page and position back.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "Format checks are cheap and immediate; render the changed page and its neighbors first.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "If the master template changed, render the whole deck in the background and read every page's check.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "After external operations, read status, receipts or audit records, separating accepted from completed.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C4-Q4",
+      "stars": 2,
+      "question": "Facing thousands of tools, how else can capabilities be organized besides proactive discovery? Drawing on category catalogs, workflow templates, or general executors, describe one approach, the conditions under which it applies, and its trade-offs.",
+      "referenceAnswer": "For highly repetitive business, common tasks can be organized into workflow templates. For example, a research-summary template prescribes \"search for candidates → read the full text → verify sources → generate the report,\" exposing only the relevant tools at each step. Templates reduce the number of definitions exposed at once and help the model understand data dependencies between steps; they suit tasks with stable processes and controlled variation in input. For new tasks, keep an entry point for adjusting the steps or adding tools.\n\nOther methods can be combined as well: organize the catalog by domain and keep a few high-frequency tools resident; put detailed usage into Skills that are read on demand; use a general-purpose code executor to call stable libraries or APIs, reducing the number of specialized interfaces.",
+      "bookLine": 519,
+      "relatedUnits": [
+        "hierarchy",
+        "discovery",
+        "skills",
+        "choosing"
+      ],
+      "keyPoints": [
+        {
+          "text": "Organize repetitive business into workflow templates, such as search, read full text, verify sources, then report.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Expose only the tools relevant to each step; this reduces definitions and shows data dependencies.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Templates suit stable processes with controlled input variation; keep a way to adjust steps or add tools.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Combine templates with domain catalogs that keep a few high-frequency tools resident.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "text": "Put detailed usage into Skills read on demand.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "text": "Use a general code executor to call stable libraries or APIs, reducing specialized interfaces.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

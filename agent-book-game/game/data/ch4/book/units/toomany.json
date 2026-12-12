@@ -1,0 +1,22 @@
+{
+ "id": "toomany",
+ "heading": "What to Do When There Are Too Many Tools",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Once tools grow from a dozen to hundreds or thousands, the model has to find the right capability and also understand the differences between similar interfaces. Full definitions take up context; if they sit in the prompt prefix, adding, removing, or reordering tools can also shorten the reusable cache prefix. The more tools there are with similar names and purposes, the more likely the model is to pick the wrong entry point or overlook a capability it needs. Large tool libraries should therefore load on demand by default, with a well-designed category catalog and discovery interface, so that the model first finds the tools relevant to the current task and then chooses one according to what each is for.</p>",
+   "lines": [
+    165,
+    165
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Think of tool discovery as leafing through a handbook organized by task. The table of contents tells the model which section to look in; when a new need comes up mid-task, it can come back and keep looking; once it has chosen a capability, it reads the parameters, the order of operations, and the examples. The category index, active search, and Skills described below address these three problems respectively, and both dedicated tools and general executors can be offered to the model through these entry points.</p>",
+   "lines": [
+    167,
+    167
+   ]
+  }
+ ]
+}

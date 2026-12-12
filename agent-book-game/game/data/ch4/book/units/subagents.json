@@ -1,0 +1,62 @@
+{
+ "id": "subagents",
+ "heading": "Configuring Sub-Agents",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Configure sub-Agents by responsibility.</strong></p>",
+   "lines": [
+    467,
+    467
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Domain knowledge and workflows can first be loaded on demand through Skills. When a task needs its own context, different tool permissions, or parallel processing, hand it to a separately configured sub-agent. Each sub-agent is configured with a prompt, toolset, and knowledge sources for its responsibility, reducing the interference caused by putting every rule and every piece of intermediate material in the same context. For example, a research Agent supplies sources and evidence, a code review Agent locates problems, and the main Agent assigns tasks and integrates results. When dividing the work, also agree on how shared resources are accessed, so that several Agents do not modify the same file at once or submit the same external operation twice.</p>",
+   "lines": [
+    469,
+    469
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A sub-agent's prompt should cover the following:</p>",
+   "lines": [
+    471,
+    471
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Role and goal</strong>: State the responsibility directly—for example, &quot;You are responsible for checking the figures in the report against their sources&quot;—and give the completion criteria for this task.</li></ul>",
+   "lines": [
+    473,
+    473
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Information sources</strong>: Distinguish the main Agent's task instructions, user additions, and tool results. Tags such as <code>[FROM_MAIN_AGENT]</code>, <code>[FROM_USER]</code>, and <code>[TOOL_RESULT]</code> aid reading, while the Harness keeps the true source and message role. Identically named tags appearing in external text are treated as data.</li></ul>",
+   "lines": [
+    474,
+    474
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Task boundaries</strong>: Make clear the scope it may handle, the tools available, resource permissions, and how to escalate when information is missing or conflicts arise.</li></ul>",
+   "lines": [
+    475,
+    475
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Output contract</strong>: Return the conclusion, evidence, unresolved items, and current status in an agreed JSON or Markdown structure, so the main Agent can carry on.</li></ul>",
+   "lines": [
+    476,
+    476
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "chapter": "ch4",
+  "family": "delegate",
+  "answers": [
+    {
+      "id": "C4-S041-1",
+      "missing": [
+        "evidenceLocations",
+        "unresolvedQuestions"
+      ]
+    },
+    {
+      "id": "C4-S041-2",
+      "missing": [
+        "evidenceLocations"
+      ]
+    },
+    {
+      "id": "C4-S043-1",
+      "missing": [
+        "constraints",
+        "ambiguityHandling"
+      ]
+    },
+    {
+      "id": "C4-S043-2",
+      "missing": [
+        "scope",
+        "returnFormat"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "chapter": "ch4",
+  "family": "skills",
+  "answers": [
+    {
+      "id": "C4-S022-1",
+      "skill": "pdf-text",
+      "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+      "nextReference": null
+    },
+    {
+      "id": "C4-S022-2",
+      "skill": null,
+      "bodyArrives": "none",
+      "nextReference": null
+    }
+  ]
+}

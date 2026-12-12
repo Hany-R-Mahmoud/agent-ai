@@ -1,0 +1,14 @@
+{
+  "units": 34,
+  "notes": 27,
+  "figures": 4,
+  "questions": 4,
+  "labs": 6,
+  "steps": 53,
+  "required": 47,
+  "challenges": 9,
+  "minPoints": 3,
+  "maxPoints": 6,
+  "maxWords": 20,
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)"
+}

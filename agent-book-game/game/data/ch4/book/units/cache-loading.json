@@ -1,0 +1,58 @@
+{
+ "id": "cache-loading",
+ "heading": "Dynamic Loading and the KV Cache",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Make dynamic loading work with the KV Cache.</strong> Where tool definitions are placed affects prefix reuse. If every newly discovered tool modifies the tool list at the start of the request, the serialized prefix changes, and the cache can be reused only up to the first point of change. Comparing the left and right columns of Figure 4-3, the difference is where a new tool first appears. On the right, the system prompt, basic tools, and search interface stay stable, and new tool definitions are appended to the history as they are discovered; later requests keep the existing definitions in place and continue appending messages.</p>",
+   "lines": [
+    207,
+    207
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch4/fig4-3.svg\" width=\"900\" height=\"1050\" alt=\"Figure 4-3: KV Cache Optimization for Dynamic Tool Loading\" loading=\"lazy\"><figcaption>Figure 4-3: KV Cache Optimization for Dynamic Tool Loading</figcaption></figure>",
+   "lines": [
+    209,
+    209
+   ],
+   "w": 900,
+   "h": 1050
+  },
+  {
+   "kind": "p",
+   "html": "<p>OpenAI's <code>tool_search</code>, <code>defer_loading</code>, and <code>tool_search_output</code>, introduced in Chapter 2, as well as Anthropic's <code>tool_reference</code>, all support loading tool definitions on demand. A status bar can separately maintain a short list of available tool names to help the model keep track of its current capabilities.</p>",
+   "lines": [
+    211,
+    211
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 4-4 records two tool discoveries. By the time the model starts analyzing GitHub contributors, the tool definitions it used earlier to look up the stock price are still where they were.</p>",
+   "lines": [
+    213,
+    213
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch4/fig4-4.svg\" width=\"900\" height=\"1030\" alt=\"Figure 4-4: Context Structure After Dynamic Discovery—Tool Schemas Scattered Across the Trajectory\" loading=\"lazy\"><figcaption>Figure 4-4: Context Structure After Dynamic Discovery—Tool Schemas Scattered Across the Trajectory</figcaption></figure>",
+   "lines": [
+    215,
+    215
+   ],
+   "w": 900,
+   "h": 1030
+  },
+  {
+   "kind": "p",
+   "html": "<p>This design requires the model to understand tool definitions loaded partway through the session and to fill in arguments and issue calls based on them. Experiment 4-1 hands the same set of tasks to two tool-loading approaches and compares how many definitions each sends into the context.</p>",
+   "lines": [
+    217,
+    217
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "execution",
+ "heading": "Execution Tools",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Execution tools let an Agent write files, run programs, and modify external systems. Perception tools focus on getting useful information; execution tools must also manage the changes their operations cause. Their design has to answer three questions at once: does this operation fall within the task's authorization, how is the scope of execution limited, and how is the result confirmed afterward? Errors such as deleting a file by mistake, taking down a service, or submitting something twice all relate to these boundaries.</p>",
+   "lines": [
+    331,
+    331
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take &quot;change the shipping address on an existing order.&quot; Finding the new address the user gave, submitting the change, and reading the new address back from the order are three observable moments. If the connection drops after submission, the client knows only that it has not received an acknowledgment; it cannot conclude from that that the server did not write the change. On recovery, it can first query the order's current state and then decide whether to retry. If what it reads back is still the old address, it should also check whether the service may update with a delay; when a request identifier exists, it should preferably check the status of that particular change by its identifier. Resubmitting on the strength of a single read can still do the same operation twice.</p>",
+   "lines": [
+    333,
+    333
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Sometimes noticing something worth doing and actually doing it call for two different permissions. When OpenAI launched <strong>dots</strong>, it described the experience of an early user: his dot noticed he had forgotten to invoice a publication, prepared the invoice, and waited for his approval before sending it. According to the product description, when the user has not assigned new work, a dot can proactively look for leads in connected apps; at this stage its tools can only read—they cannot send messages, modify app content, or operate a browser.<sup class=\"fn\" data-fn=\"ch4-dots\"></sup></p>",
+   "lines": [
+    335,
+    335
+   ],
+   "notes": [
+    "ch4-dots"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Check arguments and permissions in layers.</strong></p>",
+   "lines": [
+    339,
+    339
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>First, check the input. A file tool should resolve the target path, confirm that the location actually accessed lies within the allowed scope, and handle symbolic links and other cases that can change the target location; a command tool should distinguish the program, its arguments, and any script that needs interpreting; an external API should validate field types, formats, and value ranges. When an argument is invalid, return the specific field and the reason, so the model can fix it and resubmit.</p>",
+   "lines": [
+    341,
+    341
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Second, check permissions. File access should be confined to a read/write scope, processes should run under a restricted identity, and external APIs should use authorization and credentials that match the task. Quotas and rate limits constrain resource use. A command blacklist can block known dangerous patterns, while command parsing and model review help judge what an operation means; the underlying file system, network, and process permissions limit its actual reach. Chapter 5 discusses further how these mechanisms combine.</p>",
+   "lines": [
+    343,
+    343
+   ]
+  }
+ ]
+}

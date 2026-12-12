@@ -1,0 +1,98 @@
+{
+ "id": "mcp",
+ "heading": "Tool Ecosystem: MCP",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Different model APIs and Agent frameworks each define tools in their own way—function calling, tool use, LangChain's Tool abstraction, and so on. An external service that has to adapt to each of these APIs and frameworks one by one ends up handling descriptions, parameters, and result formats over and over. The <strong>Model Context Protocol (MCP)</strong>, released by Anthropic in November 2024, provides a unified protocol through which model applications access tools and data<sup class=\"fn\" data-fn=\"ch4-mcp-origin\"></sup>.</p>",
+   "lines": [
+    120,
+    120
+   ],
+   "notes": [
+    "ch4-mcp-origin"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To understand MCP, start with its three roles: host, client, and server. The <strong>host</strong> is the Agent application or IDE, responsible for model interaction, context organization, and permission management; the <strong>MCP client</strong> inside the host handles protocol messages; the <strong>MCP server</strong> provides tools, resources, and prompt templates, and can run as a local process or be deployed as a remote service<sup class=\"fn\" data-fn=\"ch4-mcp-architecture\"></sup>.</p>",
+   "lines": [
+    122,
+    122
+   ],
+   "notes": [
+    "ch4-mcp-architecture"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tool definitions and invocation.</strong> The client obtains the available tools through <code>tools/list</code>, and the list can be returned in pages. Each tool includes a name, a description, and an <code>inputSchema</code>; structured results can also have their format fixed by an <code>outputSchema</code>. After the model chooses a tool and generates arguments, the host validates them, the client sends <code>tools/call</code>, and the server executes the call and returns the result. The host decides which definitions and results go into the model's context<sup class=\"fn\" data-fn=\"ch4-mcp-tools\"></sup>.</p>",
+   "lines": [
+    124,
+    124
+   ],
+   "notes": [
+    "ch4-mcp-tools"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 4-1, after the client obtains the weather tool's name and parameters, it still has to issue a call before it can find out the weather in Beijing. The companion implementation uses MCP 2026-07-28: every request carries the protocol version, client information, and capabilities, and the client can also call <code>server/discover</code> first to learn which versions and capabilities the server supports. Earlier versions established a session with an <code>initialize</code> handshake, so when connecting, the interaction style has to be chosen according to the versions both sides support<sup class=\"fn\" data-fn=\"ch4-mcp-versioning\"></sup>.</p>",
+   "lines": [
+    126,
+    126
+   ],
+   "notes": [
+    "ch4-mcp-versioning"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch4/fig4-1.svg\" width=\"900\" height=\"883\" alt=\"Figure 4-1: MCP Protocol Interaction Sequence\" loading=\"lazy\"><figcaption>Figure 4-1: MCP Protocol Interaction Sequence</figcaption></figure>",
+   "lines": [
+    128,
+    128
+   ],
+   "w": 900,
+   "h": 883
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same symptom—no weather—has two different starting points for diagnosis in Figure 4-1. If the host has connected to the server but cannot find the weather tool in the <code>tools/list</code> response, check which tools the server publishes and whether the client read every page of the list. If the model chose the right tool but the server complains that the city name is missing, find <code>arguments</code> in the call log and check whether the field name is <code>location</code>, as the tool definition requires.</p>",
+   "lines": [
+    130,
+    130
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Transports.</strong> stdio passes JSON-RPC messages through the standard input and standard output of a local subprocess. Streamable HTTP sends requests over HTTP, and the response can be JSON or an SSE stream returned incrementally. Streamable HTTP replaced the earlier HTTP+SSE transport and continues to use SSE for streaming responses<sup class=\"fn\" data-fn=\"ch4-mcp-transports\"></sup>.</p>",
+   "lines": [
+    132,
+    132
+   ],
+   "notes": [
+    "ch4-mcp-transports"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Resources and prompt templates.</strong> Resources provide readable data, such as file contents and database records; the host can list them by URI, read them, and select the relevant content. Prompt templates (prompts) provide reusable message or task templates for users and clients to choose from. Tools can also do searching and reading, so the three primitives are divided by interaction interface: tools provide an entry point for calls, resources an entry point for data, and prompt templates an entry point for tasks<sup class=\"fn\" data-fn=\"ch4-mcp-primitives\"></sup>.</p>",
+   "lines": [
+    134,
+    134
+   ],
+   "notes": [
+    "ch4-mcp-primitives"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>MCP's core value is letting one tool implementation serve many Agent products. A unified protocol allows the same server to be reused by compatible hosts such as Cursor, Claude Desktop, and OpenClaw, and lets developers put more of their effort into the capability itself and the quality of its feedback. The host converts the tool definitions in the protocol into interfaces the model can use.</p>",
+   "lines": [
+    136,
+    136
+   ]
+  }
+ ]
+}

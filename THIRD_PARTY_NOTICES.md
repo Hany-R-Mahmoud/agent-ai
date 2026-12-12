@@ -18,7 +18,8 @@ This workspace is currently prepared for **private review/staging** (`scope: pri
 - **Work**: *AI Agent Book* by Bojie Li, same source, pinned commit and Apache License 2.0 as above. Figure credit line shown in the reading pages and the playable Credits (from each chapter's `data/chN/build-checks.json` `figureCredit`): `Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)`.
 - **Chapter 1 (7 figures)**: `agent-book-game/game/assets/book/ch1/fig1-1.svg` .. `fig1-6.svg` and `n8n-workflow-grayscale.svg`, taken from the upstream Chapter 1 figures.
 - **Chapter 3 (15 figures)**: `agent-book-game/game/assets/book/ch3/fig3-1.svg` .. `fig3-15.svg`, taken from the upstream Chapter 3 figures.
-- **Text**: `agent-book-game/game/data/ch1/book/` and `data/ch3/book/` hold the chapter Markdown split into paged reading units, as for Chapter 2.
+- **Chapter 4 (4 figures)**: `agent-book-game/game/assets/book/ch4/fig4-1.svg` .. `fig4-4.svg`, taken from the upstream Chapter 4 figures.
+- **Text**: `agent-book-game/game/data/ch1/book/` and `data/ch3/book/` and `data/ch4/book/` hold the chapter Markdown split into paged reading units, as for Chapter 2.
 
 ## 2. Owner-Delivered Game Artwork (`LicenseRef-Owner-Authorized`)
 

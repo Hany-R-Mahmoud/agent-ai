@@ -1,0 +1,68 @@
+{
+ "id": "skills",
+ "heading": "Skills: On-Demand Lookup",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Chapter 2 introduced the <strong>Progressive Disclosure</strong> of Skills. From the standpoint of tool design, it organizes how a capability is used into a body of reference material that can be consulted on demand: the model chooses a Skill from its summary, reads the operating steps, and then calls tools or runs scripts as the task requires.</p>",
+   "lines": [
+    237,
+    237
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Progressive disclosure has three steps.</strong> At startup, load each Skill's <code>name</code> and <code>description</code>, so the model knows what capabilities exist and what tasks each suits; once one is selected, read the full <code>SKILL.md</code>; during execution, consult the documents, templates, or scripts it references<sup class=\"fn\" data-fn=\"ch4-skill-format\"></sup>. When handling a PDF, for example, first decide whether text extraction or form filling is needed, then read the corresponding instructions. This way, the details a specific operation requires can stay in the capability package and enter the context step by step as the task proceeds. The total cost of the catalog depends on the number of Skills and the length of their summaries.</p>",
+   "lines": [
+    239,
+    239
+   ],
+   "notes": [
+    "ch4-skill-format"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This resembles using a reference book: look at the table of contents, turn to the relevant entry, and keep consulting the examples when a specific question comes up. For capability libraries that are fairly small and consist mainly of workflows and reference material, I prefer a Skill catalog plus file reading. It reuses the model's ability to read documents and call general tools; at the start you only need to maintain summaries, references, and operating instructions, with no separate tool retrieval service. Once the library grows and the catalog becomes hard to browse, add keyword or semantic retrieval.</p>",
+   "lines": [
+    241,
+    241
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Dedicated tools can also be loaded on demand. The host can combine server namespaces, allowlists, and retrieval tools to decide which definitions the current task may see, then add them to the context through a tool search interface. Skills, for their part, keep steps, examples, and reference material in a single file structure, which is easy for authors to write and maintain.</p>",
+   "lines": [
+    243,
+    243
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same PDF form-filling instructions are used again and again across many sessions—can the model computation spent reading them be reused too? Two cases must be distinguished. Within one session, appending new instructions to the end gives the identical earlier prefix a chance to hit the cache. In a different session, even if the instruction text is exactly the same, the user request, materials, and position in front of it have usually changed, so an ordinary prefix cache cannot reuse that computation directly. The composable KV Cache research introduced in Chapter 2 tries to precompute such a segment on its own, then adjust its rotary position embeddings (RoPE) and splice it into the new context. The computation for relocation and splicing grows linearly with the segment's length.</p>",
+   "lines": [
+    245,
+    245
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>MCP and Skill Hubs can also share the work of distribution. Skill Hubs handle search, installation, and updates of capability packages; MCP's Skills extension lets clients discover and read Skills provided by a server<sup class=\"fn\" data-fn=\"ch4-skills-over-mcp\"></sup>. The same operational knowledge can be loaded from a local capability package or served by an MCP service that supports the extension.</p>",
+   "lines": [
+    247,
+    247
+   ],
+   "notes": [
+    "ch4-skills-over-mcp"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once the tool has been found, what should it return to the model to be useful? Back to the customer emails: returning only a file name is enough to locate the original message, but checking a delivery date requires reading the actual sentence. The design of perception tools starts from that difference.</p>",
+   "lines": [
+    251,
+    251
+   ]
+  }
+ ]
+}

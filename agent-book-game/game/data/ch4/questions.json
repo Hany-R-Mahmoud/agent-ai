@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "questions": [
+  {
+   "id": "C4-Q1",
+   "stars": 2,
+   "question": "MCP separates tool connection from the Agent framework. Choose one of the following needs—streaming results, bidirectional interaction, or managing the state of long-running tasks—explain which protocol capabilities and which host capabilities it requires, and discuss what design would have to be added to integrate it with today's MCP.",
+   "answer": "<p>Take long-running tasks as an example. Separate &quot;submit the computation&quot; from &quot;fetch the result&quot;: submission returns a task ID, and progress is then obtained through status queries or notifications. The server must store task state and artifacts and define the transitions among queued, running, completed, failed, and canceled; the host must store the task ID, resume querying after a disconnect, and route new results back to the correct Agent task. When integrating, also check the MCP version in use, its extensions, and client support before deciding whether to use existing capabilities or add explicit business tools. The protocol connection closing, the client giving up waiting, and the background task being canceled are three states that must be handled separately. Cross-session event orchestration is also worth attention: new email and external callbacks need to wake the right tasks, and queuing, resumption, and retries need a common convention.</p>\n<p>One test is to close the window showing progress and reopen it with the saved task number. If the latest status of the same task can still be retrieved, the task lifecycle has been decoupled from the window. Then cancel the task explicitly and check whether the executor really stops.</p>\n",
+   "related": [
+    {
+     "id": "mcp",
+     "heading": "Tool Ecosystem: MCP"
+    },
+    {
+     "id": "lifecycle",
+     "heading": "Sub-Agent Lifecycle"
+    },
+    {
+     "id": "records",
+     "heading": "Observability, Idempotency and Cancellation"
+    }
+   ]
+  },
+  {
+   "id": "C4-Q2",
+   "stars": 2,
+   "question": "When several MCP servers provide similar tools, how should one be chosen? Taking &quot;one returns a summary, the other returns the full text&quot; as an example, design tool descriptions, source identifiers, and selection criteria that let the Agent exploit this difference.",
+   "answer": "<p>Suppose a catalog service returns summaries and an archive service provides full text. The host can give the two tools the aliases <code>catalog.summary</code> and <code>archive.read_full</code>, binding each alias to the configured server identity and the tool name that server publishes. The descriptions spell out what material each covers, what it returns, how it paginates, how often it is updated, and what a call costs. To pick candidates from a batch of files, the model consults the catalog first; to verify a passage of original text or the conditions of a citation, it reads the full text. The host dispatches according to the bindings and checks the service version and authorized scope.</p>\n<p>Walk through it with a contract that exists in two versions: can the summary provide a document identifier and version that the archive service also recognizes? If so, use them to read the corresponding original; if the two services do not share numbering, relocate the document through the source link and verify the version. This tests whether the tool descriptions match what the tools actually return, and it also catches the error of &quot;picking the right summary but opening the wrong version.&quot;</p>\n",
+   "related": [
+    {
+     "id": "descriptions",
+     "heading": "Tool Descriptions: Purpose, Parameters, and Feedback"
+    },
+    {
+     "id": "supply",
+     "heading": "Skill Hubs and Third-Party Capabilities"
+    },
+    {
+     "id": "mcp",
+     "heading": "Tool Ecosystem: MCP"
+    }
+   ]
+  },
+  {
+   "id": "C4-Q3",
+   "stars": 2,
+   "question": "Besides running checks after writing code, where else can &quot;execute–validate–feedback&quot; be applied? Choose two examples, describe the validation method, the failure feedback, and the cost, and discuss when immediate, sampled, or asynchronous validation is appropriate.",
+   "answer": "<p>The first example is modifying a configuration: check the format and fields first, then start the service in an isolated environment and read its health status or behavioral results. On failure, return the offending field, startup diagnostics, and the actual state, so the Agent can decide whether to fix the configuration or restore the original value. The second example is generating a slide deck: render the pages, check whether text overflows or charts are obscured, and feed the page numbers and positions back to the generator. Format checks are cheap and can run immediately; if only one page's body text changed, render the changed page and its neighbors first. If the whole master template changed, it is worth rendering the full deck in the background and reading back every page's check results before delivery. Sampling decides which pages to check; asynchronous execution decides when to wait for results; the two choices can be combined.</p>\n<p>External operations can also have their results queried. For example, after an email is submitted, read the message status from the server; after an order is created, look up the record by business ID. Choose verification interfaces that read status, receipts, or audit records, and distinguish between meanings such as &quot;accepted&quot; and &quot;completed.&quot; When external effects are involved, prior approval and after-the-fact verification each carry their own responsibilities.</p>\n",
+   "related": [
+    {
+     "id": "validation",
+     "heading": "Validation Feedback and Long Outputs"
+    },
+    {
+     "id": "records",
+     "heading": "Observability, Idempotency and Cancellation"
+    },
+    {
+     "id": "reviewer",
+     "heading": "Proposer-Reviewer"
+    }
+   ]
+  },
+  {
+   "id": "C4-Q4",
+   "stars": 2,
+   "question": "Facing thousands of tools, how else can capabilities be organized besides proactive discovery? Drawing on category catalogs, workflow templates, or general executors, describe one approach, the conditions under which it applies, and its trade-offs.",
+   "answer": "<p>For highly repetitive business, common tasks can be organized into workflow templates. For example, a research-summary template prescribes &quot;search for candidates → read the full text → verify sources → generate the report,&quot; exposing only the relevant tools at each step. Templates reduce the number of definitions exposed at once and help the model understand data dependencies between steps; they suit tasks with stable processes and controlled variation in input. For new tasks, keep an entry point for adjusting the steps or adding tools.</p>\n<p>Other methods can be combined as well: organize the catalog by domain and keep a few high-frequency tools resident; put detailed usage into Skills that are read on demand; use a general-purpose code executor to call stable libraries or APIs, reducing the number of specialized interfaces.</p>\n",
+   "related": [
+    {
+     "id": "hierarchy",
+     "heading": "Hierarchical Organization and On-Demand Loading"
+    },
+    {
+     "id": "discovery",
+     "heading": "Model-Native Proactive Tool Discovery"
+    },
+    {
+     "id": "skills",
+     "heading": "Skills: On-Demand Lookup"
+    },
+    {
+     "id": "choosing",
+     "heading": "Choosing the Form of a Capability"
+    }
+   ]
+  }
+ ]
+}

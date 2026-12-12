@@ -1,0 +1,38 @@
+{
+ "id": "hitl",
+ "heading": "Human Intervention",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Request human intervention when a human decision is needed.</strong></p>",
+   "lines": [
+    486,
+    486
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>HITL (Human-in-the-Loop) suits steps that need the user to choose, authorize, or contribute professional judgment. A request should present the open question, the available actions, and their consequences together, so that a person can decide on that basis. For example, submit for approval once the plan is ready and execution needs explicit authorization; when the task lacks a necessary condition, ask for the missing information.</p>",
+   "lines": [
+    488,
+    488
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Human responses may be slow, so give each request a validity period and a timeout behavior. For example, after five minutes, save the pending state and pause the operations that depend on the answer, or carry out a pre-authorized conservative plan. Once a request has expired, been canceled, or been handled, a duplicate answer should return the current state; if a new decision is needed, create a new request. Notifications can be sent by priority: urgent requests go through the configured instant channels, and routine ones go to email or a to-do queue.</p>",
+   "lines": [
+    490,
+    490
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>People's approvals, rejections, and reasons for changes can also become feedback data. First save the task, evidence, and decision as they were at the time, then assess which lessons can be reused: explicit business rules can go into a knowledge base or a Skill, and preference judgments can be organized into evaluation or post-training samples. Chapter 9 discusses how to select such trajectories and choose an update method.</p>",
+   "lines": [
+    492,
+    492
+   ]
+  }
+ ]
+}

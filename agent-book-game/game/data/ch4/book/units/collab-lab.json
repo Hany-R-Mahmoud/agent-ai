@@ -1,0 +1,60 @@
+{
+ "id": "collab-lab",
+ "heading": "Experiment 4-5: Collaboration Tool MCP Server",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 4-5 ★★: Collaboration Tool MCP Server</strong></p>",
+   "lines": [
+    494,
+    494
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment implements interfaces for sub-agent management, human assistance, and notifications, and practices two ways of passing context as well as synchronous and asynchronous calls.</p>",
+   "lines": [
+    496,
+    496
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Start with a refund inquiry. The item was bought three days ago for S$80. The store policy says refunds may be approved within seven days of purchase for amounts under S$100. The main Agent hands &quot;decide whether this refund qualifies under the store policy&quot; to a sub-agent—which facts should it send along with the task?</p>",
+   "lines": [
+    498,
+    498
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Delegating synchronously with <code>mcp_spawn_subagent</code>, the group that passed only the necessary context left out the purchase record and sent just the store policy. The outer status of the receipt was <code>completed</code>, because the sub-agent had replied; opening the reply, however, the status inside was <code>need_info</code>, missing the amount and the purchase date. The main Agent used <code>mcp_send_message_to_subagent</code> to add &quot;the item is unused,&quot; which still did not answer those two questions. The group that had a model generate a summary passed along three days, S$80, and the store policy together, and only then got the judgment &quot;eligible for a refund.&quot;</p>",
+   "lines": [
+    500,
+    500
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Switching to asynchronous delegation, the launch receipt returns both a <code>task_id</code> and a <code>subagent_id</code>. In this experiment's interface, querying status, appending messages, or requesting cancellation takes <code>subagent_id</code> as the argument. Following that identifier, you can find the same sub-agent's record going from <code>running</code> to <code>completed</code>. Requests to a person have their own <code>request_id</code>: <code>mcp_request_admin_approval</code> asks for approval, and <code>mcp_request_admin_input</code> asks for additional information. In the live run, what the administrator approved was publishing this experiment record. Another request timed out after waiting one second, and its receipt stated both <code>approved: false</code> and <code>timeout: true</code>; on that basis, all that can be reported to the main Agent is that approval has not yet been obtained.</p>",
+   "lines": [
+    502,
+    502
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The companion server also provides interfaces for sending email, Telegram, and Slack messages.</p>",
+   "lines": [
+    504,
+    504
+   ],
+   "quote": true
+  }
+ ]
+}

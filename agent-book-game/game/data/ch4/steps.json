@@ -1,0 +1,951 @@
+[
+ {
+  "step": "C4-S001",
+  "type": "read",
+  "unit": "opening",
+  "lines": [
+   1,
+   6
+  ],
+  "required": true,
+  "room": "C4-room-shelf",
+  "rules": [
+   "C4-K01"
+  ],
+  "tag": "read",
+  "heading": "Chapter opening"
+ },
+ {
+  "step": "C4-S002",
+  "type": "read",
+  "unit": "classification",
+  "lines": [
+   7,
+   32
+  ],
+  "required": true,
+  "room": "C4-room-shelf",
+  "rules": [
+   "C4-K02"
+  ],
+  "tag": "read",
+  "heading": "Tool Classification"
+ },
+ {
+  "step": "C4-S003",
+  "type": "challenge",
+  "unit": "classification",
+  "lines": [
+   21,
+   31
+  ],
+  "required": true,
+  "room": "C4-room-shelf",
+  "rules": [
+   "C4-K02"
+  ],
+  "family": "sort-bins",
+  "challenge": "tool-classes",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C4-S003-1",
+   "C4-S003-2"
+  ],
+  "replay": [
+   "C4-S003-2"
+  ],
+  "heading": "Tool Classification"
+ },
+ {
+  "step": "C4-S004",
+  "type": "read",
+  "unit": "principles",
+  "lines": [
+   33,
+   40
+  ],
+  "required": true,
+  "room": "C4-room-shelf",
+  "rules": [
+   "C4-K03"
+  ],
+  "tag": "read",
+  "heading": "General Principles of Tool Design"
+ },
+ {
+  "step": "C4-S005",
+  "type": "read",
+  "unit": "forms",
+  "lines": [
+   41,
+   55
+  ],
+  "required": true,
+  "room": "C4-room-shelf",
+  "rules": [
+   "C4-K04"
+  ],
+  "tag": "read",
+  "heading": "Forms of Capability Expression"
+ },
+ {
+  "step": "C4-S006",
+  "type": "read",
+  "unit": "choosing",
+  "lines": [
+   56,
+   83
+  ],
+  "required": true,
+  "room": "C4-room-shelf",
+  "rules": [
+   "C4-K05"
+  ],
+  "tag": "read",
+  "heading": "Choosing the Form of a Capability"
+ },
+ {
+  "step": "C4-S007",
+  "type": "challenge",
+  "unit": "choosing",
+  "lines": [
+   56,
+   76
+  ],
+  "required": true,
+  "room": "C4-room-shelf",
+  "rules": [
+   "C4-K05"
+  ],
+  "family": "sort-bins",
+  "challenge": "tool-forms",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C4-S007-1",
+   "C4-S007-2"
+  ],
+  "replay": [
+   "C4-S007-2"
+  ],
+  "heading": "Choosing the Form of a Capability"
+ },
+ {
+  "step": "C4-S008",
+  "type": "read",
+  "unit": "descriptions",
+  "lines": [
+   84,
+   105
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K06"
+  ],
+  "tag": "read",
+  "heading": "Tool Descriptions: Purpose, Parameters, and Feedback"
+ },
+ {
+  "step": "C4-S009",
+  "type": "challenge",
+  "unit": "descriptions",
+  "lines": [
+   87,
+   96
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K06"
+  ],
+  "family": "sort-bins",
+  "challenge": "tool-descriptions",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C4-S009-1",
+   "C4-S009-2"
+  ],
+  "replay": [
+   "C4-S009-2"
+  ],
+  "heading": "Tool Descriptions: Purpose, Parameters, and Feedback"
+ },
+ {
+  "step": "C4-S010",
+  "type": "read",
+  "unit": "fidelity",
+  "lines": [
+   106,
+   117
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K07"
+  ],
+  "tag": "read",
+  "heading": "Fidelity of Parameter Passing"
+ },
+ {
+  "step": "C4-S011",
+  "type": "read",
+  "unit": "mcp",
+  "lines": [
+   118,
+   137
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K08"
+  ],
+  "tag": "read",
+  "heading": "Tool Ecosystem: MCP"
+ },
+ {
+  "step": "C4-S012",
+  "type": "read",
+  "unit": "supply",
+  "lines": [
+   138,
+   162
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K09"
+  ],
+  "tag": "read",
+  "heading": "Skill Hubs and Third-Party Capabilities"
+ },
+ {
+  "step": "C4-S013",
+  "type": "read",
+  "unit": "toomany",
+  "lines": [
+   163,
+   168
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K10"
+  ],
+  "tag": "read",
+  "heading": "What to Do When There Are Too Many Tools"
+ },
+ {
+  "step": "C4-S014",
+  "type": "read",
+  "unit": "hierarchy",
+  "lines": [
+   169,
+   189
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K11"
+  ],
+  "tag": "read",
+  "heading": "Hierarchical Organization and On-Demand Loading"
+ },
+ {
+  "step": "C4-S015",
+  "type": "lab",
+  "unit": "hierarchy",
+  "lines": [
+   188,
+   188
+  ],
+  "required": false,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K11"
+  ],
+  "lab": "active-tool-selection",
+  "tag": "lab",
+  "heading": "Hierarchical Organization and On-Demand Loading"
+ },
+ {
+  "step": "C4-S016",
+  "type": "read",
+  "unit": "discovery",
+  "lines": [
+   190,
+   206
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K12"
+  ],
+  "tag": "read",
+  "heading": "Model-Native Proactive Tool Discovery"
+ },
+ {
+  "step": "C4-S017",
+  "type": "read",
+  "unit": "cache-loading",
+  "lines": [
+   207,
+   218
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K13"
+  ],
+  "tag": "read",
+  "heading": "Dynamic Loading and the KV Cache"
+ },
+ {
+  "step": "C4-S018",
+  "type": "challenge",
+  "unit": "cache-loading",
+  "lines": [
+   207,
+   215
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K13"
+  ],
+  "family": "prefix-cache",
+  "challenge": "tool-loading",
+  "tag": "prefix-cache",
+  "firstPass": [
+   "C4-S018-1",
+   "C4-S018-2"
+  ],
+  "replay": [
+   "C4-S018-2"
+  ],
+  "heading": "Dynamic Loading and the KV Cache"
+ },
+ {
+  "step": "C4-S019",
+  "type": "read",
+  "unit": "discovery-lab",
+  "lines": [
+   219,
+   234
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K14"
+  ],
+  "tag": "read",
+  "heading": "Experiment 4-1: Proactive Tool Discovery"
+ },
+ {
+  "step": "C4-S020",
+  "type": "lab",
+  "unit": "discovery-lab",
+  "lines": [
+   219,
+   219
+  ],
+  "required": false,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K14"
+  ],
+  "lab": "active-tool-discovery",
+  "tag": "lab",
+  "heading": "Experiment 4-1: Proactive Tool Discovery"
+ },
+ {
+  "step": "C4-S021",
+  "type": "read",
+  "unit": "skills",
+  "lines": [
+   235,
+   252
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K15"
+  ],
+  "tag": "read",
+  "heading": "Skills: On-Demand Lookup"
+ },
+ {
+  "step": "C4-S022",
+  "type": "challenge",
+  "unit": "skills",
+  "lines": [
+   237,
+   241
+  ],
+  "required": true,
+  "room": "C4-room-catalog",
+  "rules": [
+   "C4-K15"
+  ],
+  "family": "skills",
+  "challenge": "skill-lookup",
+  "tag": "skills",
+  "firstPass": [
+   "C4-S022-1",
+   "C4-S022-2"
+  ],
+  "replay": [
+   "C4-S022-2"
+  ],
+  "heading": "Skills: On-Demand Lookup"
+ },
+ {
+  "step": "C4-S023",
+  "type": "read",
+  "unit": "perception",
+  "lines": [
+   253,
+   266
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K16"
+  ],
+  "tag": "read",
+  "heading": "Perception Tools"
+ },
+ {
+  "step": "C4-S024",
+  "type": "read",
+  "unit": "perception-lab",
+  "lines": [
+   267,
+   282
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K17"
+  ],
+  "tag": "read",
+  "heading": "Experiment 4-2: Perception Tool MCP Server"
+ },
+ {
+  "step": "C4-S025",
+  "type": "lab",
+  "unit": "perception-lab",
+  "lines": [
+   271,
+   271
+  ],
+  "required": false,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K17"
+  ],
+  "lab": "perception-tools",
+  "tag": "lab",
+  "heading": "Experiment 4-2: Perception Tool MCP Server"
+ },
+ {
+  "step": "C4-S026",
+  "type": "read",
+  "unit": "native",
+  "lines": [
+   283,
+   298
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K18"
+  ],
+  "tag": "read",
+  "heading": "Multimodal Perception: Native Processing"
+ },
+ {
+  "step": "C4-S027",
+  "type": "read",
+  "unit": "text-or-tool",
+  "lines": [
+   299,
+   316
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K19"
+  ],
+  "tag": "read",
+  "heading": "Multimodal Perception: Text and Tools"
+ },
+ {
+  "step": "C4-S028",
+  "type": "read",
+  "unit": "multimodal-lab",
+  "lines": [
+   317,
+   328
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K20"
+  ],
+  "tag": "read",
+  "heading": "Experiment 4-3: Multimodal Information Extraction"
+ },
+ {
+  "step": "C4-S029",
+  "type": "lab",
+  "unit": "multimodal-lab",
+  "lines": [
+   317,
+   317
+  ],
+  "required": false,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K20"
+  ],
+  "lab": "multimodal-agent",
+  "tag": "lab",
+  "heading": "Experiment 4-3: Multimodal Information Extraction"
+ },
+ {
+  "step": "C4-S030",
+  "type": "read",
+  "unit": "execution",
+  "lines": [
+   329,
+   344
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K21"
+  ],
+  "tag": "read",
+  "heading": "Execution Tools"
+ },
+ {
+  "step": "C4-S031",
+  "type": "read",
+  "unit": "reviewer",
+  "lines": [
+   345,
+   358
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K22"
+  ],
+  "tag": "read",
+  "heading": "Proposer-Reviewer"
+ },
+ {
+  "step": "C4-S032",
+  "type": "read",
+  "unit": "sidecar",
+  "lines": [
+   359,
+   384
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K23"
+  ],
+  "tag": "read",
+  "heading": "Sidecar"
+ },
+ {
+  "step": "C4-S033",
+  "type": "challenge",
+  "unit": "sidecar",
+  "lines": [
+   349,
+   367
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K23",
+   "C4-K22"
+  ],
+  "family": "injection",
+  "challenge": "call-approval",
+  "tag": "injection",
+  "firstPass": [
+   "C4-S033-1",
+   "C4-S033-2"
+  ],
+  "replay": [
+   "C4-S033-2"
+  ],
+  "heading": "Sidecar"
+ },
+ {
+  "step": "C4-S034",
+  "type": "read",
+  "unit": "validation",
+  "lines": [
+   385,
+   401
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K24"
+  ],
+  "tag": "read",
+  "heading": "Validation Feedback and Long Outputs"
+ },
+ {
+  "step": "C4-S035",
+  "type": "read",
+  "unit": "sandbox",
+  "lines": [
+   402,
+   422
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K25"
+  ],
+  "tag": "read",
+  "heading": "Isolation and Sandboxing"
+ },
+ {
+  "step": "C4-S036",
+  "type": "read",
+  "unit": "records",
+  "lines": [
+   423,
+   442
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K26"
+  ],
+  "tag": "read",
+  "heading": "Observability, Idempotency and Cancellation"
+ },
+ {
+  "step": "C4-S037",
+  "type": "challenge",
+  "unit": "records",
+  "lines": [
+   429,
+   437
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K26"
+  ],
+  "family": "retry-ledger",
+  "challenge": "safe-retry",
+  "tag": "retry-ledger",
+  "firstPass": [
+   "C4-S037-1",
+   "C4-S037-2"
+  ],
+  "replay": [
+   "C4-S037-2"
+  ],
+  "heading": "Observability, Idempotency and Cancellation"
+ },
+ {
+  "step": "C4-S038",
+  "type": "read",
+  "unit": "execution-lab",
+  "lines": [
+   443,
+   458
+  ],
+  "required": true,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K27"
+  ],
+  "tag": "read",
+  "heading": "Experiment 4-4: Execution Tool MCP Server"
+ },
+ {
+  "step": "C4-S039",
+  "type": "lab",
+  "unit": "execution-lab",
+  "lines": [
+   443,
+   443
+  ],
+  "required": false,
+  "room": "C4-room-workshop",
+  "rules": [
+   "C4-K27"
+  ],
+  "lab": "execution-tools",
+  "tag": "lab",
+  "heading": "Experiment 4-4: Execution Tool MCP Server"
+ },
+ {
+  "step": "C4-S040",
+  "type": "read",
+  "unit": "delegating",
+  "lines": [
+   459,
+   466
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K28"
+  ],
+  "tag": "read",
+  "heading": "Collaboration Tools"
+ },
+ {
+  "step": "C4-S041",
+  "type": "challenge",
+  "unit": "delegating",
+  "lines": [
+   465,
+   465
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K28"
+  ],
+  "family": "delegate",
+  "challenge": "reply-contract",
+  "tag": "delegate",
+  "firstPass": [
+   "C4-S041-1",
+   "C4-S041-2"
+  ],
+  "replay": [
+   "C4-S041-2"
+  ],
+  "heading": "Collaboration Tools"
+ },
+ {
+  "step": "C4-S042",
+  "type": "read",
+  "unit": "subagents",
+  "lines": [
+   467,
+   477
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K29"
+  ],
+  "tag": "read",
+  "heading": "Configuring Sub-Agents"
+ },
+ {
+  "step": "C4-S043",
+  "type": "challenge",
+  "unit": "subagents",
+  "lines": [
+   473,
+   476
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K29"
+  ],
+  "family": "delegate",
+  "challenge": "brief-contract",
+  "tag": "delegate",
+  "firstPass": [
+   "C4-S043-1",
+   "C4-S043-2"
+  ],
+  "replay": [
+   "C4-S043-2"
+  ],
+  "heading": "Configuring Sub-Agents"
+ },
+ {
+  "step": "C4-S044",
+  "type": "read",
+  "unit": "lifecycle",
+  "lines": [
+   478,
+   485
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K30"
+  ],
+  "tag": "read",
+  "heading": "Sub-Agent Lifecycle"
+ },
+ {
+  "step": "C4-S045",
+  "type": "read",
+  "unit": "hitl",
+  "lines": [
+   486,
+   493
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K31"
+  ],
+  "tag": "read",
+  "heading": "Human Intervention"
+ },
+ {
+  "step": "C4-S046",
+  "type": "read",
+  "unit": "collab-lab",
+  "lines": [
+   494,
+   505
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K32"
+  ],
+  "tag": "read",
+  "heading": "Experiment 4-5: Collaboration Tool MCP Server"
+ },
+ {
+  "step": "C4-S047",
+  "type": "lab",
+  "unit": "collab-lab",
+  "lines": [
+   494,
+   494
+  ],
+  "required": false,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K32"
+  ],
+  "lab": "collaboration-tools",
+  "tag": "lab",
+  "heading": "Experiment 4-5: Collaboration Tool MCP Server"
+ },
+ {
+  "step": "C4-S048",
+  "type": "read",
+  "unit": "summary",
+  "lines": [
+   506,
+   513
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K33"
+  ],
+  "tag": "read",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C4-S049",
+  "type": "read",
+  "unit": "questions",
+  "lines": [
+   514,
+   519
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K34"
+  ],
+  "tag": "read",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C4-S050",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   516,
+   516
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K08",
+   "C4-K30",
+   "C4-K26"
+  ],
+  "question": "C4-Q1",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C4-S051",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   517,
+   517
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K06",
+   "C4-K09",
+   "C4-K08"
+  ],
+  "question": "C4-Q2",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C4-S052",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   518,
+   518
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K24",
+   "C4-K26",
+   "C4-K22"
+  ],
+  "question": "C4-Q3",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C4-S053",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   519,
+   519
+  ],
+  "required": true,
+  "room": "C4-room-team",
+  "rules": [
+   "C4-K11",
+   "C4-K12",
+   "C4-K15",
+   "C4-K05"
+  ],
+  "question": "C4-Q4",
+  "tag": "question",
+  "heading": "Thought Questions"
+ }
+]

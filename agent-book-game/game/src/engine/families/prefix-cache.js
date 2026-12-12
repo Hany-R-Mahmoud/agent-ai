@@ -3,6 +3,7 @@
 // Pure, no DOM. `solve` is a line-by-line port of oracle/families/prefix_cache.py.
 // Build (what the bench sends): strip cases {seam} = token offset of the scissors (a block boundary of the new strip, see `boundaries`);
 // kv-work cases {withoutCache, withCache} = the two dials. What-if: `copy` = the altered new strip (blocks[]) or, for kv-work, a position count.
+import { authoredDraw, authoredRules } from '../authored.js';
 import { mulberry32, pickInt } from '../rng.js';
 
 const sig = (b) => JSON.stringify([b.id, b.version, b.tokens]); // python compares the (id, version, tokens) tuple
@@ -93,7 +94,7 @@ export function consequence(c, build = {}) {
 
 // The K rule behind a case: K16 for kv-work, K28 for the tool-loading tag, otherwise by what the first changed block shows.
 export function ruleOf(c) {
-  if (isKv(c)) return c.rules?.[0] ?? 'K16';
+  if (isKv(c) || authoredRules(c)) return c.rules?.[0] ?? 'K16'; // an authored chapter names its own rule
   if (c.tag === 'tool-loading') return 'K28';
   const { previous: p, next: n } = c;
   const lead = p.findIndex((b, i) => !n[i] || sig(b) !== sig(n[i]));
@@ -140,7 +141,9 @@ const tok = (r) => 10 + pickInt(r, 4991); // 10 to 5,000
 // drop or append. Odd seed = counter-case: the change is at the front (nothing reused) or there is none (all reused); tool-loading: an early
 // insert that costs little, or an append after a long history. Even seed = a plain draw. kv-work (not named by `replay`): only N varies, odd
 // seeds draw a large N where N squared tempts.
-export function generate(seed, tag, variant, pool) {
+export function generate(seed, tag, variant, pool, lastDraw) {
+  const authored = authoredDraw(pool ?? [], lastDraw, mulberry32(seed)); // an authored chapter plays its own cases
+  if (authored) return authored;
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const r = mulberry32(seed);
   const id = `prefix-cache-s${seed}${sfx ? `-${sfx}` : ''}`;

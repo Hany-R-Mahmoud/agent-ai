@@ -1,0 +1,110 @@
+{
+  "ch4-tool-design": {
+    "line": 39,
+    "text": "Anthropic, *Writing effective tools for AI agents—using AI agents*, 2025."
+  },
+  "ch4-skill-format": {
+    "line": 69,
+    "text": "Agent Skills, format specification, covering metadata, body, bundled resources, and progressive loading."
+  },
+  "ch4-code-mode": {
+    "line": 82,
+    "text": "Cloudflare, the MCP implementation of Code Mode; Armin Ronacher uses Pi 1.0 as an example to discuss the division between the tools a Harness provides and the execution environment."
+  },
+  "ch4-json-schema": {
+    "line": 100,
+    "text": "JSON Schema, object types and property constraints. The range of schema keywords a model API supports is defined by the corresponding service."
+  },
+  "ch4-tool-examples": {
+    "line": 102,
+    "text": "Anthropic, *Introducing advanced tool use on the Claude Developer Platform*, November 24, 2025, the Tool Use Examples section."
+  },
+  "ch4-mcp-origin": {
+    "line": 154,
+    "text": "Anthropic, *Introducing the Model Context Protocol*, November 25, 2024."
+  },
+  "ch4-mcp-architecture": {
+    "line": 155,
+    "text": "MCP specification, version 2026-07-28, the Architecture and Protocol Overview sections."
+  },
+  "ch4-mcp-tools": {
+    "line": 156,
+    "text": "MCP, Tools, covering the tool list, input and output schemas, and call results."
+  },
+  "ch4-mcp-versioning": {
+    "line": 157,
+    "text": "MCP, *Versioning and Compatibility*, explaining per-request metadata, capability discovery, and compatibility with the legacy handshake."
+  },
+  "ch4-mcp-transports": {
+    "line": 158,
+    "text": "MCP, the transports overview and the 2025-11-25 transport specification; the latter explains how Streamable HTTP replaces the earlier HTTP+SSE scheme."
+  },
+  "ch4-mcp-primitives": {
+    "line": 159,
+    "text": "MCP, the Resources and Prompts sections."
+  },
+  "ch4-skills-sh": {
+    "line": 160,
+    "text": "Vercel, *Introducing skills, the open agent skills ecosystem*, January 20, 2026."
+  },
+  "ch4-clawhub": {
+    "line": 161,
+    "text": "OpenClaw, ClawHub usage documentation."
+  },
+  "ch4-cursor-discovery": {
+    "line": 175,
+    "text": "Cursor, *Dynamic context discovery*, January 6, 2026."
+  },
+  "ch4-pi-no-mcp": {
+    "line": 176,
+    "text": "Mario Zechner, *What if you don’t need MCP at all?*, November 2, 2025, describing the design approach of CLIs plus documentation read on demand."
+  },
+  "ch4-pi-mcp-adapter": {
+    "line": 177,
+    "text": "pi-mcp-adapter, the project README's sections on the proxy tool, lazy server startup, and comparison with Pi's built-in MCP."
+  },
+  "mcp-zero-2025": {
+    "line": 198,
+    "text": "Xiang Fei, Xiawu Zheng, Hao Feng, *MCP-Zero: Proactive Toolchain Construction for LLM Agents from Scratch*, 2025. The roughly 98% reduction in overhead comes from the APIBank full-tool-set setting; see Table 1 of the paper."
+  },
+  "ch4-tool-search-eval": {
+    "line": 199,
+    "text": "Anthropic, *Introducing advanced tool use on the Claude Developer Platform*, November 24, 2025, the Tool Search Tool section."
+  },
+  "ch4-skills-over-mcp": {
+    "line": 249,
+    "text": "Model Context Protocol, *Skills Over MCP Charter*, describing the discovery, distribution, and reading responsibilities of the Skills extension."
+  },
+  "ch4-coscientist-colours": {
+    "line": 269,
+    "text": "Boiko et al., *Autonomous chemical research with large language models*, Nature, 2023. For the experimental setup, see Figure 4 and the simplified implementation released by the authors."
+  },
+  "ch4-vlm-architecture": {
+    "line": 297,
+    "text": "Bai et al., *Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond*, 2023; Liu et al., *Improved Baselines with Visual Instruction Tuning*, 2023; each describes a visual encoder and how it connects to the language model."
+  },
+  "ch4-text-models": {
+    "line": 307,
+    "text": "Z.AI, GLM-5.2 model documentation, input modality: text; DeepSeek, DeepSeek-V4-Flash model card, describing the text generation model and how to use it."
+  },
+  "ch4-dots": {
+    "line": 337,
+    "text": "OpenAI, *Introducing dots*, released September 29, 2026; the invoice case and the read-only restriction on proactive background lookups are in the release notes."
+  },
+  "ch4-auto-mode": {
+    "line": 369,
+    "text": "Anthropic, *How we built Claude Code auto mode: a safer way to skip permissions*, March 25, 2026, describing permission tiers, the call classifier, and input isolation."
+  },
+  "ch4-docker-isolation": {
+    "line": 420,
+    "text": "Docker, *Docker Engine security*, explaining how namespaces, resource controls, the kernel, and process privileges affect container isolation."
+  },
+  "ch4-firecracker": {
+    "line": 421,
+    "text": "Firecracker, Design, describing the KVM-based microVM architecture."
+  },
+  "ch4-idempotency": {
+    "line": 441,
+    "text": "Stripe, *Idempotent requests*, explaining idempotency keys, reuse of results for repeated requests, parameter consistency, and the retention period."
+  }
+}

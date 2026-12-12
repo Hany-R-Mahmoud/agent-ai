@@ -1,0 +1,65 @@
+{
+ "id": "text-or-tool",
+ "heading": "Multimodal Perception: Text and Tools",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Extract to Text</strong> splits processing into two steps: first obtain text with document parsing, OCR, or audio transcription tools, then let the language model handle retrieval, summarization, and question answering. Text models such as GLM 5.2 and DeepSeek V4 Flash can process the textual information in documents and audio/video this way<sup class=\"fn\" data-fn=\"ch4-text-models\"></sup>.</p>",
+   "lines": [
+    301,
+    301
+   ],
+   "notes": [
+    "ch4-text-models"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For PDFs that are mostly text, extracting the text directly is usually more compact than feeding in page screenshots, and it is easier to search and cite. The token count of image input depends on resolution, tiling, and the model's encoding scheme; the size of text input depends on the extracted content and the tokenizer.</p>",
+   "lines": [
+    303,
+    303
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Extraction results must preserve the relationships the task depends on. Plain OCR may recognize the numbers in a chart yet lose which axis label each number belongs to; reading only a PDF's text layer may miss charts embedded as images. Layout analysis and table parsing can further preserve paragraph order, row-column structure, or position markers.</p>",
+   "lines": [
+    305,
+    305
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Tool-Based Multimodal Analysis</h4>",
+   "lines": [
+    309,
+    309
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tool-based multimodal analysis</strong> lets the main model call visual, audio, or document analysis capabilities according to the current question. For example, <code>analyze_image</code>, <code>analyze_pdf</code>, and <code>analyze_audio</code> accept a file reference and a natural-language question and return the analysis. The main model decides when to call, what to ask, and how to use the result; the model inside the tool concentrates on the corresponding modality.</p>",
+   "lines": [
+    311,
+    311
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When the main model supports only text but the task depends on visual detail, I prefer to add analysis tools of this kind.</p>",
+   "lines": [
+    313,
+    313
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, the Agent first reads the body of a report and finds that the quarterly revenue the user asked about appears only in a chart, so it calls the image analysis tool and asks, &quot;What was the revenue in each quarter?&quot; Once the tool returns the figures and their quarters, the main model goes on to compute growth or differences. The main model's context only needs to keep the question and the analysis result; the original image is handled by the tool.</p>",
+   "lines": [
+    315,
+    315
+   ]
+  }
+ ]
+}

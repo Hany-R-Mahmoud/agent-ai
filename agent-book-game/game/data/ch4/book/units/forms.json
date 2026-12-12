@@ -1,0 +1,62 @@
+{
+ "id": "forms",
+ "heading": "Forms of Capability Expression",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>To hand &quot;deploy the application&quot; to a model, you can design three kinds of operating interface. The first exposes a single <code>deploy_app</code>, with the server carrying out every step; the second exposes build, package, and deploy separately, and the model decides when to call the next one; the third writes the steps into a Skill and lets the model execute them in a terminal. If the build fails, the first design depends on the tool result to tell the model which step went wrong, while the other two can hand the model the error from that build directly.</p>",
+   "lines": [
+    43,
+    43
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Dedicated Tools</strong> provide a structured interface for a well-defined operation. The developer defines the parameter schema, validation rules, execution logic, and return format, which makes the tool easy to test and authorize on its own; once the tool definition enters the context, how much space it takes depends on the length of its fields, descriptions, and examples.</li></ul>",
+   "lines": [
+    45,
+    45
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>General Executors and Skills</strong> work together: a terminal or code interpreter supplies the ability to execute, and a Skill explains the workflow, when it applies, and how to carry it out. The host can load just the names and summaries first, and read the full instructions and related resources once a Skill is selected.</li></ul>",
+   "lines": [
+    46,
+    46
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, a deployment Skill might explain, in order: build the project with <code>npm run build</code>, package the image with <code>docker build -t app:latest .</code>, and then use <code>kubectl apply -f deploy.yaml</code> to apply the resources defined in the manifest to the current cluster. The Agent carries out these steps through a terminal tool, reusing a single execution entry point.</p>",
+   "lines": [
+    48,
+    48
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How a tool is implemented and when the model reads its instructions are two separate questions. Hundreds of dedicated tools can be shown as an index only, with schemas loaded on demand; a small number of Skills can keep their catalog resident in context, with retrieval added once the collection grows. Choosing between a dedicated interface and a general executor affects how arguments are passed and how code is maintained; choosing between presenting everything at once and loading on demand affects which tools the model can see at a given step. The later section &quot;What to Do When There Are Too Many Tools&quot; discusses disclosure strategies.</p>",
+   "lines": [
+    50,
+    50
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>I recommend starting with general tools and adding dedicated interfaces as permission, parameter, and performance needs dictate.</strong> For example, if <code>code_interpreter</code> runs in a sandbox with SymPy, NumPy, and pandas installed, the Agent can write Python to do arithmetic, symbolic computation, array processing, and data analysis. This lets the model make full use of its code-generation ability: one interpreter can host many algorithms and can combine existing libraries to handle new problems nobody anticipated. The model is responsible for generating code; the runtime environment is responsible for executing it and for limiting access to files, the network, and resources.</p>",
+   "lines": [
+    52,
+    52
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Even with dedicated tools, I recommend consolidating operations that are functionally similar and frequently used together. When interfaces are too fine-grained, the model has to remember more names and responsibilities, and the same task takes more calls. The main criteria for consolidation are <strong>functional similarity</strong> and <strong>overlap in usage scenarios</strong>. For instance, <code>extract_pdf_text</code>, <code>extract_docx_content</code>, and <code>extract_pptx_content</code> all accept a document and extract its text, so they can be merged into <code>read_document</code>, with <code>file_type</code> distinguishing the formats. The model only has to choose one entry point, and new formats can reuse the same parameters and return structure.</p>",
+   "lines": [
+    54,
+    54
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "id": "choosing",
+ "heading": "Choosing the Form of a Capability",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Dedicated interfaces are especially suitable in the following four situations.</p>",
+   "lines": [
+    56,
+    56
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Fine-grained authorization and auditing are required.</strong> Writes to a production database can be wrapped as a narrowly scoped operation, with the server checking the user's permissions, the target table, and which fields may be changed, and recording the basis for the operation.</li></ol>",
+   "lines": [
+    58,
+    58
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Platform differences need to be hidden.</strong> Operations such as grep and find can be done through the shell, but a dedicated file search tool can unify the parameters and feedback across macOS, Windows, and Linux—for example, always returning the file name, line number, and matching snippet.</li></ol>",
+   "lines": [
+    59,
+    59
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>The operation is very frequent.</strong> A high-frequency operation can be given a short, stable entry point, avoiding the overhead of repeatedly generating scripts and explaining the workflow.</li></ol>",
+   "lines": [
+    60,
+    60
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Parameter relationships are complex.</strong> Nested objects, field dependencies, and complex value constraints are best expressed through a schema together with business-level validation.</li></ol>",
+   "lines": [
+    61,
+    61
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The more complex the parameters, the more the passing mechanism matters.</strong> Structured tool calls usually describe their input with JSON Schema, and some model services support constrained generation so that arguments satisfy the supported schema rules. The structure of the return value is fixed by the tool interface, and the host then passes the result to the model. Beyond type and format validation, permissions, whether objects exist, and whether combinations of fields satisfy business conditions still have to be checked by the Harness and the tool service.</p>",
+   "lines": [
+    63,
+    63
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A Skill can explain how to call dedicated tools, or it can guide the Agent in using a CLI. The latter requires the model to handle command-line syntax, quoting, and escaping all at once, and the rules differ between shells. The more complex the parameters, the more details the model has to get right. For deeply nested parameters, you can first write them out as JSON and have the command read that file, which avoids multiple layers of escaping and allows the content to be validated before execution.</p>",
+   "lines": [
+    65,
+    65
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Skills are easy for business staff to write and modify directly.</strong> People who know the business can write the steps themselves, or start from instructions the Agent has drafted. If the order of the workflow changes, a step applies only to some customers, or an example needs replacing, you just edit the text, without changing tool code or redeploying an interface. Under the Agent Skills specification, the metadata of a <code>SKILL.md</code> follows a prescribed format, the body is Markdown, and the Skill can bundle scripts, reference documents, and resources<sup class=\"fn\" data-fn=\"ch4-skill-format\"></sup>.</p>",
+   "lines": [
+    67,
+    67
+   ],
+   "notes": [
+    "ch4-skill-format"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When choosing the form a capability takes, weigh four dimensions together.</p>",
+   "lines": [
+    71,
+    71
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Security and Permissions</strong>: Dedicated interfaces make it easy to limit the scope of an operation; general executors control what they can do through sandboxing, credentials, and resource permissions.</li></ul>",
+   "lines": [
+    73,
+    73
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Parameter Complexity</strong>: Complex structures suit a schema plus business validation; simple operations can take their arguments directly through a CLI.</li></ul>",
+   "lines": [
+    74,
+    74
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Frequency of Change</strong>: Workflows that change often belong in Skills first, where business staff can edit the instructions and examples directly; stable, frequently reused low-level operations can then be wrapped as tools or scripts.</li></ul>",
+   "lines": [
+    75,
+    75
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Model Capability</strong>: For models that reliably generate code and handle the command line, prefer composing capabilities through Skills and general executors, keeping dedicated tools to a minimum; when a model is weaker and frequently gets complex parameters wrong, let structured interfaces carry more of the constraints.</li></ul>",
+   "lines": [
+    76,
+    76
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Code can also orchestrate multiple tool calls.</strong> When scraping several web pages and extracting fields, the model can generate one script that handles the looping, filtering, and aggregation. The full page text stays in variables inside the execution environment, and only the selected fields and summary statistics return to the context. Conditionals, loops, and exception handling in the program tie the steps together, and the model analyzes the aggregated result directly. For tasks whose steps are already clear—batch scraping, filtering, and statistics—I prefer to chain them in code, cutting down on round trips in which the model calls a tool and reads an intermediate result one step at a time. The more intermediate results there are and the leaner the returned fields, the more context this arrangement saves. Chapter 5 discusses this kind of code orchestration further.</p>",
+   "lines": [
+    78,
+    78
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Interfaces of this kind are often called <strong>Code Mode</strong>. Take Cloudflare's MCP server: the model first uses <code>search()</code> to write a query program that finds the endpoints and parameters it needs in the OpenAPI description, then uses <code>execute()</code> to submit JavaScript that calls those endpoints. To list the DNS records matching some condition, for example, the program can query page by page, filter, and return only the matching records. The first step avoids putting the entire API manual into the context; the second avoids a round trip to the model for every page of results. Which zones the executing identity can read, and whether it can modify records, is still decided by server-side authorization.<sup class=\"fn\" data-fn=\"ch4-code-mode\"></sup></p>",
+   "lines": [
+    80,
+    80
+   ],
+   "notes": [
+    "ch4-code-mode"
+   ]
+  }
+ ]
+}

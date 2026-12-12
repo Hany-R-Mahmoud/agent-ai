@@ -3,6 +3,7 @@
 // Three case shapes: 'route' (clearDeliverable + muchIntermediateMaterial -> decision), 'brief' (briefHas -> missing), 'reply' (replyHas -> missing).
 // Build (what the bench sends): route {decision: 'sub_agent'|'main_agent'}; brief or reply {missing: field[]} (the slips the player added to the written brief or reply).
 // An unset build (no decision, no `missing`) is wrong; `missing: []` is a real answer (send it as written).
+import { authoredDraw } from '../authored.js';
 import { mulberry32, pickInt } from '../rng.js';
 
 export const BRIEF = ['goal', 'scope', 'constraints', 'returnFormat', 'ambiguityHandling'];
@@ -81,7 +82,9 @@ const ASK = {
 // Same seed, same case. Varies the task shape and which brief and reply fields are present (the family's `replay`).
 // Odd seed = counter-case: a route missing one condition for delegation, or a brief with one field missing.
 // Even seed = a plain draw of any shape.
-export function generate(seed, tag, variant) {
+export function generate(seed, tag, variant, pool = [], previous) {
+  const authored = authoredDraw(pool, previous, mulberry32(seed)); // an authored chapter plays its own cases
+  if (authored) return authored;
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);

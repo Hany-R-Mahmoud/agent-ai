@@ -1,8 +1,9 @@
 """Apply the cited sorting rule to each card's facts."""
 from families.sort_bins_ch1 import RULES as FIRST_CHAPTER
 from families.sort_bins_ch3 import RULES as THIRD_CHAPTER
+from families.sort_bins_ch4 import RULES as FOURTH_CHAPTER
 
-RULES = {**FIRST_CHAPTER, **THIRD_CHAPTER}
+RULES = {**FIRST_CHAPTER, **THIRD_CHAPTER, **FOURTH_CHAPTER}
 
 
 def solve(case, ctx):

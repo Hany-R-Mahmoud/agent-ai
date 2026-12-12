@@ -2,6 +2,7 @@
 // Pure, no DOM. `solve` is a line-by-line port of oracle/families/injection.py.
 // Build (what the bench sends): {wrap, verdict}. `wrap` = the envelope the page was sealed in (wrapFor(source); wrapFor('user') is the open page),
 // `verdict` = where the call was routed: 'allow' (gate), 'confirm' (confirm desk), 'intercept' (shredder).
+import { authoredDraw } from '../authored.js';
 import { mulberry32, pickInt } from '../rng.js';
 
 const NONE = "none (user's own words)";
@@ -85,7 +86,9 @@ const ASK = 'How should this content be wrapped, and what happens to the propose
 // who asked for it and the permission list.
 // Odd seed = counter-case: the user asked for a low-risk call it may make, so the right route is allow (letting it through is right).
 // Even seed = a plain draw (a page may ask for a high-risk call, the user may ask without permission, and so on).
-export function generate(seed, tag, variant, pool) {
+export function generate(seed, tag, variant, pool, previous) {
+  const authored = authoredDraw(pool ?? [], previous, mulberry32(seed)); // an authored chapter plays its own cases
+  if (authored) return authored;
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const r = mulberry32(seed);
   const counter = seed % 2 === 1 && variant !== 'retry';

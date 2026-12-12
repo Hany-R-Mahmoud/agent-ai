@@ -1,0 +1,86 @@
+{
+ "id": "validation",
+ "heading": "Validation Feedback and Long Outputs",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Automated validation and feedback loop.</strong></p>",
+   "lines": [
+    385,
+    385
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>My recommendation: if the result of an operation can be validated automatically, build the validation into the tool's workflow.</strong> For example, after <code>write_file</code> writes code, it can call a syntax checker or linter for that language, organize the diagnostics into file location, line number, error type, and description, and return them together with the write status. Once the Agent sees &quot;Line 10: variable <code>result</code> is undefined,&quot; it can locate and fix the problem.</p>",
+   "lines": [
+    387,
+    387
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tools should report operation status and validation status separately: the file has been written, yet the check may fail. Syntax checking finds code that cannot be parsed, and static analysis can also catch some name, type, or rule problems; whether the functionality is correct requires the appropriate tests or run results.</p>",
+   "lines": [
+    389,
+    389
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Truncation and persistence of long outputs.</strong></p>",
+   "lines": [
+    391,
+    391
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Terminal logs and program output can be very long. You can set a threshold—for example, above 200 lines or 10,000 characters—beyond which the full result is saved as an artifact that can be revisited, and only the head and tail are returned to the context:</p>",
+   "lines": [
+    393,
+    393
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Keep the first 50 lines, which provide startup information and initial context.</li></ul>",
+   "lines": [
+    395,
+    395
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Keep the last 50 lines, which provide the final status or trailing errors.</li></ul>",
+   "lines": [
+    396,
+    396
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Mark the omitted range, e.g., &quot;8523 lines omitted in the middle; full output saved.&quot;</li></ul>",
+   "lines": [
+    397,
+    397
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Return the artifact reference and how to read it, so the Agent can continue viewing or searching with <code>read_file</code>.</li></ul>",
+   "lines": [
+    398,
+    398
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Give each call its own artifact identifier so that later output does not overwrite earlier records. The tool's return value should also keep the exit status, a truncation flag, and the artifact location, making it easy to match the current summary to the full record.</p>",
+   "lines": [
+    400,
+    400
+   ]
+  }
+ ]
+}

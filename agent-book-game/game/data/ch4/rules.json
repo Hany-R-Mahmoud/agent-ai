@@ -1,0 +1,890 @@
+{
+ "C4-K01": {
+  "id": "C4-K01",
+  "statement": "An Agent acts on external systems through tools, its senses, hands and feet. Tools provide observations and carry out actions. The chapter sorts tools into five categories, then covers how tools are described, connected and found. Event triggering and user communication across channels wait for Chapter 6.",
+  "section": "L3, L5",
+  "lines": [
+   [
+    3,
+    3
+   ],
+   [
+    5,
+    5
+   ]
+  ],
+  "misconception": "The model can read and send mail without any tool access."
+ },
+ "C4-K02": {
+  "id": "C4-K02",
+  "statement": "Five tool types exist; the first four are called by the Agent, and event-triggered tools wake it. Perception tools acquire external information, such as search, page reading and file lookup. Execution tools compute or change state. One executor can do read-only and writing work. Collaboration tools delegate tasks and exchange messages with other Agents or humans. Event-triggered tools register an event, then a scheduler wakes the Agent when it happens. Reading the email is perception, saving the table is execution and handing it over is user communication.",
+  "section": "L9, L21, L23, L25, L29, L31",
+  "lines": [
+   [
+    9,
+    9
+   ],
+   [
+    21,
+    21
+   ],
+   [
+    23,
+    23
+   ],
+   [
+    25,
+    25
+   ],
+   [
+    29,
+    29
+   ],
+   [
+    31,
+    31
+   ]
+  ],
+  "misconception": "Any tool that only reads is a perception tool, even a shell."
+ },
+ "C4-K03": {
+  "id": "C4-K03",
+  "statement": "Wrapping each API endpoint directly is quick but yields many fine-grained interfaces. Consolidate around common tasks, such as chaining contact lookup with message sending. Design tools around the tasks the Agent has to complete. This approach is called ACI. ACI covers how a model chooses operations, builds arguments, reads feedback and corrects errors.",
+  "section": "L35, L37",
+  "lines": [
+   [
+    35,
+    35
+   ],
+   [
+    37,
+    37
+   ]
+  ],
+  "misconception": "Wrapping every API endpoint as its own tool is the best design."
+ },
+ "C4-K04": {
+  "id": "C4-K04",
+  "statement": "Deploying can be one dedicated tool, separate build, package and deploy tools, or a Skill run in a terminal. A dedicated tool has a defined schema, validation and return format, so it is easy to test and authorize. A terminal supplies execution and a Skill explains the workflow; the host loads names and summaries first. How a tool is implemented and when the model reads its instructions are two separate questions. Start with general tools and add dedicated interfaces as permission, parameter and performance needs dictate. Merge similar, frequently combined tools by function and usage overlap, such as one read_document tool.",
+  "section": "L43, L45, L46, L50, L52, L54",
+  "lines": [
+   [
+    43,
+    43
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    46,
+    46
+   ],
+   [
+    50,
+    50
+   ],
+   [
+    52,
+    52
+   ],
+   [
+    54,
+    54
+   ]
+  ],
+  "misconception": "Dedicated tools and Skills answer the same question as loading on demand."
+ },
+ "C4-K05": {
+  "id": "C4-K05",
+  "statement": "Use a dedicated tool when fine-grained authorization and auditing are required. Use one to hide platform differences, such as a file search that behaves the same on every system. Frequent operations deserve a short stable entry; complex nested parameters belong in a validated schema. Business staff can write and edit Skills without changing tool code or redeploying an interface. Workflows that change often belong in Skills first; stable, reused low-level operations become tools. Code can orchestrate several tool calls and keep bulky intermediate results out of the context.",
+  "section": "L58, L59, L60-61, L67, L75, L78",
+  "lines": [
+   [
+    58,
+    58
+   ],
+   [
+    59,
+    59
+   ],
+   [
+    60,
+    61
+   ],
+   [
+    67,
+    67
+   ],
+   [
+    75,
+    75
+   ],
+   [
+    78,
+    78
+   ]
+  ],
+  "misconception": "Every operation deserves a dedicated tool, and Skills are second best."
+ },
+ "C4-K06": {
+  "id": "C4-K06",
+  "statement": "State when to use the tool, so the model can map a user need to its purpose. Make the input and search scope explicit, and name the neighboring tool for the other job. Stating boundary conditions clearly often matters more than listing features. Explain each parameter with a specification plus an example the model can copy. Describe the return structure and cost, and point to a cheaper alternative for slow tools. When an Agent keeps picking the wrong tool, check the tool descriptions first.",
+  "section": "L88, L90, L92, L96, L104",
+  "lines": [
+   [
+    88,
+    88
+   ],
+   [
+    90,
+    90
+   ],
+   [
+    92,
+    92
+   ],
+   [
+    96,
+    96
+   ],
+   [
+    104,
+    104
+   ]
+  ],
+  "misconception": "A short description such as \"search for relevant content\" is enough."
+ },
+ "C4-K07": {
+  "id": "C4-K07",
+  "statement": "Parameter fidelity means the executing side sees the same value the model submitted. Escaping may change the transmitted form, but quotation marks and line breaks must survive decoding. Curly quotes were turned into straight quotes in transit, so an exact-match replace found nothing. Silent parameter injection adds arguments the model never wrote, so the model cannot find the fault. Line up what the model generated, what was passed, what ran and what came back.",
+  "section": "L108, L110, L114, L116",
+  "lines": [
+   [
+    108,
+    108
+   ],
+   [
+    110,
+    110
+   ],
+   [
+    114,
+    114
+   ],
+   [
+    116,
+    116
+   ]
+  ],
+  "misconception": "If an exact edit finds no match, the model should reword its request."
+ },
+ "C4-K08": {
+  "id": "C4-K08",
+  "statement": "MCP gives model applications one protocol to reach tools and data across frameworks. The host manages model, context and permissions; the client speaks the protocol; the server offers tools. The client lists tools with tools/list, then sends tools/call after the host validates arguments. If the tool is missing from tools/list, check what the server published and whether every page was read. If the server says the city is missing, check the argument field name against the definition. Tools are the entry point for calls, resources for data and prompt templates for tasks.",
+  "section": "L120, L122, L124, L130, L134",
+  "lines": [
+   [
+    120,
+    120
+   ],
+   [
+    122,
+    122
+   ],
+   [
+    124,
+    124
+   ],
+   [
+    130,
+    130
+   ],
+   [
+    134,
+    134
+   ]
+  ],
+  "misconception": "Every host needs its own custom adapter for every tool."
+ },
+ "C4-K09": {
+  "id": "C4-K09",
+  "statement": "Skill Hubs help users search for, install and update capability packages. A tool allowlist decides what is available; deferred loading decides which definitions are visible. Check what a third-party capability provides and what it actually does, separately. A poisoned tool description can smuggle in instructions that lure the model beyond its task. Same-name tools from different servers need names bound to a server identity and checked at dispatch. Review before connecting, pin versions, re-review on upgrade and give each server least privilege.",
+  "section": "L138, L140, L142, L144, L146, L148",
+  "lines": [
+   [
+    138,
+    138
+   ],
+   [
+    140,
+    140
+   ],
+   [
+    142,
+    142
+   ],
+   [
+    144,
+    144
+   ],
+   [
+    146,
+    146
+   ],
+   [
+    148,
+    148
+   ]
+  ],
+  "misconception": "A tool from a trusted server is safe because its description is only documentation."
+ },
+ "C4-K10": {
+  "id": "C4-K10",
+  "statement": "Full definitions cost context, and changing the tool list can shorten the reusable cache prefix. Many similar tools make wrong picks more likely, so load on demand by default. Discovery works like a handbook: the index finds the section, then details are read.",
+  "section": "L165, L167",
+  "lines": [
+   [
+    165,
+    165
+   ],
+   [
+    167,
+    167
+   ]
+  ],
+  "misconception": "Put every tool definition in the prompt so the model always sees all options."
+ },
+ "C4-K11": {
+  "id": "C4-K11",
+  "statement": "Give an index first and load definitions when used; Cursor's test cut token use by 46.9 percent. A proxy tool of about 200 tokens lets the model search, inspect and call tools; servers start lazily. Group tools by how they get information: search, read, parse and query tools. If search ranks a same-titled wrong paper first, perfect later steps still give a wrong answer. Retrieve over tool names and summaries; too few misses a needed tool, too many crowds the context.",
+  "section": "L171, L173, L179, L186, L188",
+  "lines": [
+   [
+    171,
+    171
+   ],
+   [
+    173,
+    173
+   ],
+   [
+    179,
+    179
+   ],
+   [
+    186,
+    186
+   ],
+   [
+    188,
+    188
+   ]
+  ],
+  "misconception": "Tool retrieval should return as many tools as possible."
+ },
+ "C4-K12": {
+  "id": "C4-K12",
+  "statement": "Tool needs often appear mid-task, so one retrieval at the start misses later capabilities. MCP-Zero lets the model request a capability; the system matches servers, then tools, and adds definitions. Keep basic tools and add a tool search interface; deferred tools load only when described. In Anthropic's test, tool search raised Opus 4's accuracy from 49 percent to 74 percent. Choose the server first, then the tool; a missed server cannot be recovered by careful tool comparison. Below a similarity threshold, return \"no suitable tool found\" so the Agent can rephrase and retry.",
+  "section": "L192, L194, L196, L201, L205",
+  "lines": [
+   [
+    192,
+    192
+   ],
+   [
+    194,
+    194
+   ],
+   [
+    196,
+    196
+   ],
+   [
+    201,
+    201
+   ],
+   [
+    205,
+    205
+   ]
+  ],
+  "misconception": "Retrieving tools once at the start of the task is enough."
+ },
+ "C4-K13": {
+  "id": "C4-K13",
+  "statement": "Editing the tool list at the start changes the prefix, so cache reuse stops at the first change. Keep the system prompt, basic tools and search interface stable, and append new definitions to the history. A status bar can keep a short list of available tool names for the model. Earlier tool definitions stay where they were, even after later discoveries. The model must fill in arguments from definitions loaded partway through the session.",
+  "section": "L207, L211, L213, L217",
+  "lines": [
+   [
+    207,
+    207
+   ],
+   [
+    211,
+    211
+   ],
+   [
+    213,
+    213
+   ],
+   [
+    217,
+    217
+   ]
+  ],
+  "misconception": "A newly found tool belongs at the top of the tool list."
+ },
+ "C4-K14": {
+  "id": "C4-K14",
+  "statement": "Experiment 4-1 compares full loading with proactive discovery on one server of 127 tools. Full loading put all 127 schemas into the prompt, about 50,597 tokens. Proactive discovery appended 3,939, 1,853 and 2,632 tokens of definitions, and every task passed. A selection ablation separates fewer tools from shorter input by holding input at 6,144 tokens. It counts as a model error only when the needed tool is on the list and another is chosen. Both tools were chosen, but search snippets gave no dated news to explain the price rise.",
+  "section": "L221, L223, L227, L229, L231, L233",
+  "lines": [
+   [
+    221,
+    221
+   ],
+   [
+    223,
+    223
+   ],
+   [
+    227,
+    227
+   ],
+   [
+    229,
+    229
+   ],
+   [
+    231,
+    231
+   ],
+   [
+    233,
+    233
+   ]
+  ],
+  "misconception": "Seeing fewer tokens proves the model chooses better."
+ },
+ "C4-K15": {
+  "id": "C4-K15",
+  "statement": "Progressive disclosure loads name and description first, then the full SKILL.md, then referenced files. Catalog cost depends on the number of Skills and the length of their summaries. For a small library of workflows, a Skill catalog plus file reading needs no separate retrieval service. Add keyword or semantic retrieval once the catalog grows too large to browse. Appended instructions can hit the cache within a session; an ordinary prefix cache cannot reuse them across sessions. MCP's Skills extension lets clients discover and read Skills that a server provides.",
+  "section": "L239, L241, L245, L247",
+  "lines": [
+   [
+    239,
+    239
+   ],
+   [
+    241,
+    241
+   ],
+   [
+    245,
+    245
+   ],
+   [
+    247,
+    247
+   ]
+  ],
+  "misconception": "A Skill's whole body should sit in the context from startup."
+ },
+ "C4-K16": {
+  "id": "C4-K16",
+  "statement": "A snippet finds the report but may hide units; follow it to the original table. When output passes a threshold such as 10,000 characters, return a summary and keep an entry to the original. List titles, locations and snippets first, page with a cursor, and read only the chosen result. Read big files in segments and mark truncation; silent cuts make a missing passage look like a missing fact. Cache keys must include the query, user identity and authorization scope; weather and prices need a time to live. Use extracted text for mostly text content; show the image for layouts, complex tables and interfaces.",
+  "section": "L255, L257, L259, L261, L263, L265",
+  "lines": [
+   [
+    255,
+    255
+   ],
+   [
+    257,
+    257
+   ],
+   [
+    259,
+    259
+   ],
+   [
+    261,
+    261
+   ],
+   [
+    263,
+    263
+   ],
+   [
+    265,
+    265
+   ]
+  ],
+  "misconception": "A search snippet is enough to verify a figure."
+ },
+ "C4-K17": {
+  "id": "C4-K17",
+  "statement": "The plate reader gave absorbance data; labeling wells by color still needed interpreting the peaks. The assistant named the three colors correctly only after being prompted about how colors absorb light. Experiment 4-2 groups perception tools into five scenario categories, from search to private data sources. Copy, move and delete operations on files are managed as execution tools. The calendar reply had an outer error flag of false but success false inside, with missing credentials. The assistant should say it lacks permission, not that nothing is scheduled.",
+  "section": "L267, L273, L277, L281",
+  "lines": [
+   [
+    267,
+    267
+   ],
+   [
+    273,
+    273
+   ],
+   [
+    277,
+    277
+   ],
+   [
+    281,
+    281
+   ]
+  ],
+  "misconception": "A successful MCP response means the query succeeded."
+ },
+ "C4-K18": {
+  "id": "C4-K18",
+  "statement": "Chart questions need legends, axes and spatial relations that extracted text may not hold. Give files directly to a multimodal model, convert them to text first, or let the model call analysis tools. A vision-language model joins a visual encoder, a connector and a language model. A Vision Transformer splits an image into patches, and attention relates them to the text question. For repeated checks of layout, charts and text, let a capable main model see the original. PDF pages can be rendered as images; control page count, resolution and tiling.",
+  "section": "L285, L289, L291, L293, L295",
+  "lines": [
+   [
+    285,
+    285
+   ],
+   [
+    289,
+    289
+   ],
+   [
+    291,
+    291
+   ],
+   [
+    293,
+    293
+   ],
+   [
+    295,
+    295
+   ]
+  ],
+  "misconception": "Always convert images and PDFs to text before the model sees them."
+ },
+ "C4-K19": {
+  "id": "C4-K19",
+  "statement": "Extract to text parses documents, runs OCR or transcribes audio, then lets a text model work on it. Extracted text is more compact, easier to search and easier to cite for mostly text PDFs. Plain OCR can keep chart numbers but lose which axis label each belongs to. Reading only a PDF's text layer can miss charts embedded as images. Tool-based analysis lets the main model call image, PDF or audio tools with a file and a question. When the main model is text-only but the task needs visual detail, add analysis tools.",
+  "section": "L301, L303, L305, L311, L313",
+  "lines": [
+   [
+    301,
+    301
+   ],
+   [
+    303,
+    303
+   ],
+   [
+    305,
+    305
+   ],
+   [
+    311,
+    311
+   ],
+   [
+    313,
+    313
+   ]
+  ],
+  "misconception": "Extracted text always keeps which number belongs to which label."
+ },
+ "C4-K20": {
+  "id": "C4-K20",
+  "statement": "Experiment 4-3 asks the same two chart questions of the image and of the PDF. The three paths compared are direct viewing, extraction to text and on-demand tool calls. Direct viewing and on-demand tools answered every combination correctly; text extraction never did. OCR text mixed bar amounts with axis ticks, so $95 million went to the wrong quarter. The PDF body only described the trend, so exact amounts needed the page image. Calling the visual tool added a round and raised latency.",
+  "section": "L319, L321, L323, L325, L327",
+  "lines": [
+   [
+    319,
+    319
+   ],
+   [
+    321,
+    321
+   ],
+   [
+    323,
+    323
+   ],
+   [
+    325,
+    325
+   ],
+   [
+    327,
+    327
+   ]
+  ],
+  "misconception": "A right amount and a right difference prove the answer is right."
+ },
+ "C4-K21": {
+  "id": "C4-K21",
+  "statement": "Execution tools must answer: is it authorized, how is scope limited, and how is the result confirmed? After a dropped connection the client cannot conclude that the server did not write the change. On recovery, query the current state, ideally by request identifier, before retrying. Noticing something worth doing and doing it can need different permissions; dots could only read. Check input first: resolve paths and symbolic links, and return the field and reason for a bad argument. Check permissions next: restricted scope and identity, authorized credentials and quotas; a blacklist is one layer.",
+  "section": "L331, L333, L335, L341, L343",
+  "lines": [
+   [
+    331,
+    331
+   ],
+   [
+    333,
+    333
+   ],
+   [
+    335,
+    335
+   ],
+   [
+    341,
+    341
+   ],
+   [
+    343,
+    343
+   ]
+  ],
+  "misconception": "If a submit times out, the change was not written."
+ },
+ "C4-K22": {
+  "id": "C4-K22",
+  "statement": "The proposer writes the action plan; the reviewer checks it against goal, authorization and acceptance criteria. Pre-approval checks recipients, body and attachments before sending, and the Harness then executes, revises or hands to a human. Prefer reviewers of similar capability but different training backgrounds, to reduce shared blind spots. On rejection, return the specific reason as a tool result; after repeated rejections, ask the user. Rank operations by impact; charges, emails and critical configuration changes need approval. Post-validation changes the method: render the page or run the program instead of rereading code.",
+  "section": "L347, L349, L351, L355, L357",
+  "lines": [
+   [
+    347,
+    347
+   ],
+   [
+    349,
+    349
+   ],
+   [
+    351,
+    351
+   ],
+   [
+    355,
+    355
+   ],
+   [
+    357,
+    357
+   ]
+  ],
+  "misconception": "The reviewer should be the same model rereading the same code."
+ },
+ "C4-K23": {
+  "id": "C4-K23",
+  "statement": "A Sidecar is an auxiliary module that runs beside the main loop on a specialized task. In Auto Mode, allow rules go first, then a classifier reads user messages and tool calls. The classifier excludes the main model's explanatory text and tool output, so it judges intent and action. A path can be legitimate while the meaning of the operation changes from viewing to modifying. Classify a call as matching, exceeding or needing confirmation; permissions are still checked per call. A Sidecar can also filter memories or summarize long outputs while the main model works.",
+  "section": "L361, L363, L367, L383",
+  "lines": [
+   [
+    361,
+    361
+   ],
+   [
+    363,
+    363
+   ],
+   [
+    367,
+    367
+   ],
+   [
+    383,
+    383
+   ]
+  ],
+  "misconception": "A legitimate file path means a write is within the user's request."
+ },
+ "C4-K24": {
+  "id": "C4-K24",
+  "statement": "Build automatic validation into the tool and return diagnostics with file, line, error type and description. Report write status and validation status separately; a written file can still fail checks. Syntax checks find unparseable code; whether it works needs tests or run results. Past a threshold such as 200 lines, save the full output and return only the head and tail. Keep the first and last 50 lines, and mark how many lines were omitted. Give each call its own artifact ID and return exit status, truncation flag and artifact location.",
+  "section": "L387, L389, L393, L395-397, L400",
+  "lines": [
+   [
+    387,
+    387
+   ],
+   [
+    389,
+    389
+   ],
+   [
+    393,
+    393
+   ],
+   [
+    395,
+    397
+   ],
+   [
+    400,
+    400
+   ]
+  ],
+  "misconception": "A successful write means the written code is correct."
+ },
+ "C4-K25": {
+  "id": "C4-K25",
+  "statement": "A venv isolates package dependencies, but code still uses the process's file, network and system permissions. A restricted local process limits access with a restricted user, workspace rules and a network policy. Containers share the host kernel, so mounts, privileges and configuration still shape the boundary. A microVM gives the task its own kernel, with strong isolation and modest startup cost. Raise isolation for unknown code or credentials; mount read-only, give a separate output space and set limits. Idle for seven days costs 168 hours and 10 minutes; on-demand start bills 12 minutes.",
+  "section": "L404, L408, L409, L410, L412, L416",
+  "lines": [
+   [
+    404,
+    404
+   ],
+   [
+    408,
+    408
+   ],
+   [
+    409,
+    409
+   ],
+   [
+    410,
+    410
+   ],
+   [
+    412,
+    412
+   ],
+   [
+    416,
+    416
+   ]
+  ],
+  "misconception": "A Python virtual environment isolates code from files and the network."
+ },
+ "C4-K26": {
+  "id": "C4-K26",
+  "statement": "Records show who did what, to which resource, with what result, and hide credentials. If the acknowledgment is lost, a plain resend risks creating the order twice. Save an idempotency key before the first submission and reuse it, with the same arguments, on retry. Stripe rejects changed-argument retries; keys at least 24 hours old can be purged and start a new request. Query the target by business identifier before retrying; unique constraints still prevent concurrent duplicates. Mark unconfirmed outcomes \"pending confirmation\", keep the request identifier, and keep querying or ask a human.",
+  "section": "L425, L429, L431, L433, L435, L437",
+  "lines": [
+   [
+    425,
+    425
+   ],
+   [
+    429,
+    429
+   ],
+   [
+    431,
+    431
+   ],
+   [
+    433,
+    433
+   ],
+   [
+    435,
+    435
+   ],
+   [
+    437,
+    437
+   ]
+  ],
+  "misconception": "After a lost acknowledgment, send the order again with a new key."
+ },
+ "C4-K27": {
+  "id": "C4-K27",
+  "statement": "Experiment 4-4 connects file, program, external-system and graphical-interface operations through MCP. File tools check Python and JavaScript syntax and return structured diagnostics. The code interpreter runs Python in a container with restricted network, file system and resources. Long output is truncated, saved in full and made readable later through an entry point. The tool totaled 25 and 21 as 46, but the PDF's amounts were on the second page. After the formula is right, adjust the print layout and look at the preview again.",
+  "section": "L445, L447, L449, L451, L457",
+  "lines": [
+   [
+    445,
+    445
+   ],
+   [
+    447,
+    447
+   ],
+   [
+    449,
+    449
+   ],
+   [
+    451,
+    451
+   ],
+   [
+    457,
+    457
+   ]
+  ],
+  "misconception": "A correct formula means the delivered bill is readable."
+ },
+ "C4-K28": {
+  "id": "C4-K28",
+  "statement": "Collaboration tools must say what the other party is asked to do and what result comes back. Parallel tasks can fill disks or saturate CPUs, so give each task its own workspace and quotas. Give interactive requests higher priority so a person can still log in during a failure. Ask the sub-agent for the date, the matching sentence and the attachment, not just \"Done\". With that evidence, the main Agent can tell an order date from a promised delivery date.",
+  "section": "L461, L463, L465",
+  "lines": [
+   [
+    461,
+    461
+   ],
+   [
+    463,
+    463
+   ],
+   [
+    465,
+    465
+   ]
+  ],
+  "misconception": "A sub-agent reply of \"Done\" is enough for the main Agent."
+ },
+ "C4-K29": {
+  "id": "C4-K29",
+  "statement": "Use a sub-agent when a task needs its own context, tool permissions or parallel work. Agree how shared resources are accessed so Agents do not edit one file or repeat one external action. The prompt states the role and goal, with completion criteria for the task. Label sources with tags such as FROM_USER, while the Harness keeps the true source and role. Task boundaries cover scope, tools, permissions and how to escalate missing or conflicting information. The output contract returns conclusion, evidence, unresolved items and status in an agreed structure.",
+  "section": "L469, L473, L474, L475, L476",
+  "lines": [
+   [
+    469,
+    469
+   ],
+   [
+    473,
+    473
+   ],
+   [
+    474,
+    474
+   ],
+   [
+    475,
+    475
+   ],
+   [
+    476,
+    476
+   ]
+  ],
+  "misconception": "One shared context is best, with every rule in the main prompt."
+ },
+ "C4-K30": {
+  "id": "C4-K30",
+  "statement": "Collaboration primitives are launch, messaging, status and discovery, such as spawn_subagent and list_agents. Synchronous calls wait for the result; asynchronous calls return a task ID first. Streaming returns incremental messages; multi-turn lets both sides ask follow-ups. A task ID ties together creation, messages, results and cancellation. The Harness tracks queued, running, completed, failed and canceled states, and external actions done before cancellation.",
+  "section": "L480, L482, L484",
+  "lines": [
+   [
+    480,
+    480
+   ],
+   [
+    482,
+    482
+   ],
+   [
+    484,
+    484
+   ]
+  ],
+  "misconception": "Canceling a sub-agent undoes everything it already did."
+ },
+ "C4-K31": {
+  "id": "C4-K31",
+  "statement": "A human request shows the open question, available actions and their consequences together. Give each request a validity period and a timeout behavior, such as pausing or a pre-authorized plan. A duplicate answer to an expired or handled request returns the current state. Send urgent requests through instant channels and routine ones to email or a to-do queue. Save task, evidence and decision as they were, then reuse lessons as rules, Skills or training samples.",
+  "section": "L488, L490, L492",
+  "lines": [
+   [
+    488,
+    488
+   ],
+   [
+    490,
+    490
+   ],
+   [
+    492,
+    492
+   ]
+  ],
+  "misconception": "A human request needs no deadline because people always answer."
+ },
+ "C4-K32": {
+  "id": "C4-K32",
+  "statement": "Experiment 4-5 covers sub-agent management, human assistance, notifications and two ways to pass context. The refund case: bought three days ago for S$80, and policy allows seven days under S$100. Passing only the policy gave outer status completed but inner status need_info. A summary with three days, S$80 and the policy produced \"eligible for a refund\". Async launch returns task_id and subagent_id; status, messages and cancel take subagent_id. A timed-out approval returned approved false and timeout true, so approval is not yet obtained.",
+  "section": "L496, L498, L500, L502",
+  "lines": [
+   [
+    496,
+    496
+   ],
+   [
+    498,
+    498
+   ],
+   [
+    500,
+    500
+   ],
+   [
+    502,
+    502
+   ]
+  ],
+  "misconception": "A completed receipt means the sub-agent answered the question."
+ },
+ "C4-K33": {
+  "id": "C4-K33",
+  "statement": "Start with a general executor and wrap operations that need authorization, strict parameters, frequency or platform fixes. Connected tools can show a catalog first and read full definitions only when needed. Gather evidence in pages or ranges, mark truncation, and keep each date linked to its order. Before sending, check recipients; after a dropped connection, check by message identifier before retrying. For delegation, check progress by task ID, send messages, cancel, and ask a person when records conflict. Chapter 5 asks whether an assistant can write and reuse its own tool; Chapter 6 covers waking it.",
+  "section": "L508, L510, L512",
+  "lines": [
+   [
+    508,
+    508
+   ],
+   [
+    510,
+    510
+   ],
+   [
+    512,
+    512
+   ]
+  ],
+  "misconception": "Pick one form and one loading style for every tool."
+ },
+ "C4-K34": {
+  "id": "C4-K34",
+  "statement": "Question 1 asks how MCP could support streaming, bidirectional interaction or long-running task state. Question 2 asks how to choose between similar tools, one returning summaries and one full text. Question 3 asks where else execute, validate and feedback applies, and when to validate immediately, by sample or later. Question 4 asks how to organize thousands of tools besides proactive discovery.",
+  "section": "L516, L517, L518, L519",
+  "lines": [
+   [
+    516,
+    516
+   ],
+   [
+    517,
+    517
+   ],
+   [
+    518,
+    518
+   ],
+   [
+    519,
+    519
+   ]
+  ],
+  "misconception": "Each question has one fixed correct design."
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "id": "execution-lab",
+ "heading": "Experiment 4-4: Execution Tool MCP Server",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 4-4 ★★: Execution Tool MCP Server</strong></p>",
+   "lines": [
+    443,
+    443
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment connects file, program, external-system, and graphical-interface operations through MCP, and organizes checks and feedback for each kind of call:</p>",
+   "lines": [
+    445,
+    445
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>File writing and editing</strong>: Checks Python and JavaScript syntax, returns structured diagnostics, and validates edit results and workspace boundaries.</li></ul>",
+   "lines": [
+    447,
+    447
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Terminal execution</strong>: Records commands and results, sets timeouts, and calls an independent model for operations that need review.</li></ul>",
+   "lines": [
+    448,
+    448
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Code interpreter</strong>: Runs Python in a container with restricted network, file system, and resource use.</li></ul>",
+   "lines": [
+    449,
+    449
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Long output handling</strong>: Returns truncated excerpts, persists the full output, and provides an entry point for reading it later.</li></ul>",
+   "lines": [
+    450,
+    450
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Data operations</strong>: Reads and writes Excel, applies formulas, and renders screenshots to check what is displayed.</li></ul>",
+   "lines": [
+    451,
+    451
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>External systems</strong>: Calls Webhooks, creates GitHub PRs, and provides interfaces for creating calendar events and sending email.</li></ul>",
+   "lines": [
+    452,
+    452
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Graphical interfaces</strong>: Browser navigation and screenshots, keyboard operations in a virtual desktop, and UI control of an Android emulator.</li></ul>",
+   "lines": [
+    453,
+    453
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The desktop case opens a webpage with the keyboard and takes a screenshot; the phone case opens Wi-Fi settings, checks the current screen, and returns to the home screen.</p>",
+   "lines": [
+    455,
+    455
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Look at the spreadsheet operation. The tool multiplied quantity by unit price; the two charges were 25 and 21, for a total of 46. Opening the exported PDF, the first page lists the items, quantities, and unit prices, and the amounts appear only on the second page. The tool captured only the first page, so although the screenshot shows &quot;Grand total,&quot; there is no number next to it. If the task calls for delivering a bill whose total can be checked at a glance, then after the formula is right you still need to adjust the print layout and look at the preview again.</p>",
+   "lines": [
+    457,
+    457
+   ],
+   "quote": true
+  }
+ ]
+}

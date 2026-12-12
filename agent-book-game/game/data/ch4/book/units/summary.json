@@ -1,0 +1,30 @@
+{
+ "id": "summary",
+ "heading": "Chapter Summary",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Connecting a capability to a model involves two separate decisions. First, how should the model use the capability? <strong>I usually start with a general executor</strong>, letting the model write code to combine operations. When you run into operations that need their own authorization, complex parameters that are easy to get wrong, frequently repeated calls, or platform differences, wrap them as dedicated interfaces. Second, when does the model need to see the capability? Even if a tool is already connected through MCP, the model can look at the catalog first and read the full definition only when it is needed. The instructions, scripts, and reference material distributed through Skill Hubs can likewise be loaded on demand.</p>",
+   "lines": [
+    508,
+    508
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Use the delivery-date table from the opening to check whether the interfaces are sufficient. When the assistant <strong>gathers evidence</strong> from emails and attachments, long results can be paged or read by range, but truncation points must be marked, and compressing a table or image must preserve the link between each date and its order. Before the assistant <strong>executes</strong> a send, it must check the recipients and attachments; if the connection drops during sending, it should first check by message identifier whether the server accepted the message before deciding whether to retry. Scripts can run in a sandbox, while external writes need idempotency checks. For a task whose cancellation has been requested, the acknowledgment still has to be read back to confirm which operations actually stopped. When the work of searching attachments is <strong>delegated</strong> to another Agent, the main Agent must be able to check progress by task identifier, send additional messages, and cancel the task, and when two records contradict each other, it must be able to ask a person to decide.</p>",
+   "lines": [
+    510,
+    510
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tools now let the assistant find the delivery date of a given order. If neither the mailbox nor the spreadsheet system has a ready-made summary interface, can it write one itself and use it again next time? Chapter 5 starts from there. How to wake the assistant when a new email arrives, and how to deliver results when the user is offline, are left to Chapter 6.</p>",
+   "lines": [
+    512,
+    512
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+  "chapter": "ch4",
+  "family": "sort-bins",
+  "answers": [
+    {
+      "id": "C4-S003-1",
+      "assignments": {
+        "card-1": "perception",
+        "card-2": "execution",
+        "card-3": "collaboration",
+        "card-4": "communication",
+        "card-5": "event",
+        "card-6": "execution",
+        "card-7": "perception"
+      }
+    },
+    {
+      "id": "C4-S003-2",
+      "assignments": {
+        "card-1": "event",
+        "card-2": "perception",
+        "card-3": "execution",
+        "card-4": "collaboration",
+        "card-5": "communication",
+        "card-6": "execution",
+        "card-7": "perception",
+        "card-8": "collaboration"
+      }
+    },
+    {
+      "id": "C4-S007-1",
+      "assignments": {
+        "card-1": "dedicated",
+        "card-2": "executor",
+        "card-3": "dedicated",
+        "card-4": "skill",
+        "card-5": "dedicated",
+        "card-6": "executor",
+        "card-7": "dedicated"
+      }
+    },
+    {
+      "id": "C4-S007-2",
+      "assignments": {
+        "card-1": "dedicated",
+        "card-2": "executor",
+        "card-3": "dedicated",
+        "card-4": "skill",
+        "card-5": "dedicated",
+        "card-6": "skill",
+        "card-7": "dedicated"
+      }
+    },
+    {
+      "id": "C4-S009-1",
+      "assignments": {
+        "card-1": "purpose",
+        "card-2": "scope",
+        "card-3": "format",
+        "card-4": "result",
+        "card-5": "weak",
+        "card-6": "result",
+        "card-7": "format"
+      }
+    },
+    {
+      "id": "C4-S009-2",
+      "assignments": {
+        "card-1": "purpose",
+        "card-2": "scope",
+        "card-3": "format",
+        "card-4": "result",
+        "card-5": "weak",
+        "card-6": "purpose",
+        "card-7": "result"
+      }
+    }
+  ]
+}

@@ -35,11 +35,13 @@ import statusBar from './status-bar.js';
 import compression from './compression.js';
 import sortBins from './sort-bins.js';
 import rankList, { rankDrag } from './rank-list.js';
+import retryLedger from './retry-ledger.js';
 
 // One plugin per line, so parallel bench branches merge without a conflict here.
 export const plugins = {
   'sort-bins': sortBins,
   'rank-list': rankList,
+  'retry-ledger': retryLedger,
   compression,
   skills,
   'prompt-rules': promptRules,

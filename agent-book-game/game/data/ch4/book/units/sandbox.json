@@ -1,0 +1,92 @@
+{
+ "id": "sandbox",
+ "heading": "Isolation and Sandboxing",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Isolation and sandboxing of execution environments.</strong></p>",
+   "lines": [
+    402,
+    402
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>General-purpose tools such as a Python interpreter and a shell can execute programs the model generates. What they can access is determined jointly by the running identity, the file system, and the network policy. A Python virtual environment (venv) isolates package dependencies, but code in it still uses the file, network, and system permissions of the process it runs in; restricting those capabilities requires operating-system or virtualization mechanisms.</p>",
+   "lines": [
+    404,
+    404
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Common deployment options include:</p>",
+   "lines": [
+    406,
+    406
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Restricted local process</strong>: Runs on the local machine, with access controlled by a restricted user, workspace read/write rules, and network policy. Local execution by coding Agents usually takes this form, with the specific permissions determined by the host's configuration.</li></ul>",
+   "lines": [
+    408,
+    408
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Container</strong>: Uses namespaces to isolate the process, file system, and network views, and resource controls to limit usage. Containers share the kernel with the host, and the actual boundary also depends on mounted directories, process privileges, and container configuration<sup class=\"fn\" data-fn=\"ch4-docker-isolation\"></sup>.</li></ul>",
+   "lines": [
+    409,
+    409
+   ],
+   "notes": [
+    "ch4-docker-isolation"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>microVM or virtual machine</strong>: Uses virtualization to give the task its own kernel. microVMs such as Firecracker suit scenarios that need strong isolation while also caring about startup and resource overhead<sup class=\"fn\" data-fn=\"ch4-firecracker\"></sup>.</li></ul>",
+   "lines": [
+    410,
+    410
+   ],
+   "notes": [
+    "ch4-firecracker"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For local development with trusted input and a clearly scoped task, you can start with a restricted process and workspace rules; when you need to execute code of unknown origin or handle sensitive credentials, raise the isolation level, preferring containers or microVMs with their own kernel, and limit credential exposure. If the task only needs to read material, mount the relevant directories read-only; if it needs to write artifacts, provide a separate output space. The execution environment should also limit CPU, memory, disk, process count, and network access, and set a run time limit, so that runaway tasks can be terminated and resources reclaimed.</p>",
+   "lines": [
+    412,
+    412
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once an isolation method is chosen, there is still a cost question: whom is this environment for, and how long is it kept? When I built my first Agent, a single Go service handled concurrent requests from many users. Visiting web pages called a headless browser, and uploaded files could live in GCS or Google Drive until a task needed them. By my estimate at the time, keeping a cloud VM on standby for every user could cost tens of dollars per sandbox per month. Even if a user came by only once that month to get one thing done, the environment would be waiting for them the whole time.</p>",
+   "lines": [
+    414,
+    414
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>You can work out the numbers by breaking one assignment down. Suppose the user uploads a bill today and asks the assistant to check it next week. What needs to be kept for that week is the bill and the task record; if the check requires running a newly generated script, an isolated environment can be allocated only at that point, given just the files approved for this read, and reclaimed after the results are saved. Assume billing by instance running time, the same machine size, and 10 minutes for the check itself. Having the same machine sit idle for seven days before the check costs 168 hours and 10 minutes of compute. If starting on demand takes 2 minutes to prepare the environment, this run is billed for 12 minutes in total.</p>",
+   "lines": [
+    416,
+    416
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If next week the user wants to pick up a desktop that is already open, retrieving the files alone may not be enough. How long would it take to restore the application to the page it was on? Can unsaved work be recovered? Only after answering these two questions do you know whether it is worth keeping the environment. Chapter 5 will use this distinction again when discussing command-line sessions.</p>",
+   "lines": [
+    418,
+    418
+   ]
+  }
+ ]
+}

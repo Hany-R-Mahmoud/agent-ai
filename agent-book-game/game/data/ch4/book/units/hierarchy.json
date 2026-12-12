@@ -1,0 +1,86 @@
+{
+ "id": "hierarchy",
+ "heading": "Hierarchical Organization and On-Demand Loading",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Provide an index first; load definitions when they are used.</strong> A tool catalog can take up a great deal of context. Anthropic gives an example: five MCP servers, including GitHub and Slack, together provide 58 tools whose full definitions take about 55,000 tokens<sup class=\"fn\" data-fn=\"ch4-tool-search-eval\"></sup>. Cursor manages these descriptions as a file directory: the initial context provides only brief information such as tool names, and the Agent looks up full definitions as the task requires. In an A/B test Cursor published in January 2026, for tasks that actually called MCP tools, this approach cut the Agent's total token consumption by 46.9%; the savings vary with the number of MCP servers connected<sup class=\"fn\" data-fn=\"ch4-cursor-discovery\"></sup>.</p>",
+   "lines": [
+    171,
+    171
+   ],
+   "notes": [
+    "ch4-tool-search-eval",
+    "ch4-cursor-discovery"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Pi's early design, by contrast, favored CLI tools that come with a README, letting the Agent read the usage on demand and then invoke the capability from the command line<sup class=\"fn\" data-fn=\"ch4-pi-no-mcp\"></sup>. The community extension <code>pi-mcp-adapter</code> applies a similar idea to MCP: by default the model is given a single proxy tool of about 200 tokens, through which it searches for tools, inspects definitions, and issues calls in turn; servers are not started until their first call. Pi's later 0.99 release also added built-in MCP support, using on-demand discovery<sup class=\"fn\" data-fn=\"ch4-pi-mcp-adapter\"></sup>. These implementations treat protocol connection and context loading separately: the backend connects to MCP services, while the frontend uses a short index or a proxy interface to help the model find the capability it needs.</p>",
+   "lines": [
+    173,
+    173
+   ],
+   "notes": [
+    "ch4-pi-no-mcp",
+    "ch4-pi-mcp-adapter"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Organize the tool catalog by task.</strong> As tools multiply, they can be grouped by how they obtain information, so the model first locates a category and then chooses a specific interface:</p>",
+   "lines": [
+    179,
+    179
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Search tools</strong>: Locate where information is, starting from clues—for example, web search, knowledge base search, and file search.</li></ul>",
+   "lines": [
+    181,
+    181
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Read tools</strong>: Fetch content from a known location—for example, reading a webpage, a document, or a specified record.</li></ul>",
+   "lines": [
+    182,
+    182
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Parse tools</strong>: Extract information from unstructured content—for example, image OCR, video analysis, and audio transcription.</li></ul>",
+   "lines": [
+    183,
+    183
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Query tools</strong>: Access structured data by field and condition—for example, a weather API, a stock API, and database queries.</li></ul>",
+   "lines": [
+    184,
+    184
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take &quot;find out which datasets a paper used.&quot; Search first returns candidate papers and their locations, the read tool fetches the full text from that location, and the parse tool then helps locate the tables. If the first step ranks a different paper with the same title at the top, the answer will be wrong even if the later steps read the tables perfectly.</p>",
+   "lines": [
+    186,
+    186
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Narrow the tool set with retrieval first.</strong> Based on the task description, the host can run keyword or semantic retrieval over tool names, summaries, and parameter descriptions, and hand the model only the definitions of the matching tools. Return too few, and the interface needed for the next step may be missed; return too many, and they take up context and make the choice harder. The first retrieval can be based on the user's request, and later rounds can add tools as the task progresses.</p>",
+   "lines": [
+    188,
+    188
+   ]
+  }
+ ]
+}

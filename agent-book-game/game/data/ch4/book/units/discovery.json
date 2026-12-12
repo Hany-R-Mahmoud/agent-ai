@@ -1,0 +1,62 @@
+{
+ "id": "discovery",
+ "heading": "Model-Native Proactive Tool Discovery",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In complex tasks, tool needs often emerge only as execution unfolds. &quot;Debug the file,&quot; for example, may first require reading the file, and then retrieving dependencies, running tests, and analyzing errors. Retrieving only once at the start of the task easily misses capabilities needed later.</p>",
+   "lines": [
+    192,
+    192
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Let the Agent ask when it needs something.</strong> MCP-Zero has the model generate structured capability requests during execution—for example, using <code>server</code> to specify GitHub and <code>tool</code> to describe &quot;search repositories and return metadata.&quot; The system first matches servers, then matches tools within the server, and adds the selected definitions to the context; if the returned tools cannot accomplish the task, the model can adjust its request and keep searching. The MCP-tools dataset built in the paper contains 308 servers and 2,797 tools; in its APIBank full-tool-set test, tool prompt overhead fell by about 98% in both single-turn and multi-turn settings<sup class=\"fn\" data-fn=\"mcp-zero-2025\"></sup>.</p>",
+   "lines": [
+    194,
+    194
+   ],
+   "notes": [
+    "mcp-zero-2025"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In engineering practice, you can also keep basic tools such as <code>web_search</code> and <code>code_interpreter</code> and add a tool search interface. The model describes the capability it lacks, the search interface returns the definitions of a few matching tools, and the model picks one to call. Anthropic's Tool Search Tool takes this on-demand discovery approach: frequently used tools are loaded directly, and the rest are deferred through <code>defer_loading</code>. In an internal MCP evaluation Anthropic published, enabling tool search raised Opus 4's accuracy from 49% to 74%<sup class=\"fn\" data-fn=\"ch4-tool-search-eval\"></sup>.</p>",
+   "lines": [
+    196,
+    196
+   ],
+   "notes": [
+    "ch4-tool-search-eval"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Find the server first, then the tool.</strong> An MCP server usually provides a set of tools around one platform or business. The example in Figure 4-2 first selects the GitHub server by its capability description, then picks three candidates from its tools. Operations with the same name may belong to different platforms, so the first step can eliminate a batch of irrelevant candidates. But if that step misses the correct server, no amount of careful comparison among tools in the next step will recover it.</p>",
+   "lines": [
+    201,
+    201
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch4/fig4-2.svg\" width=\"900\" height=\"996\" alt=\"Figure 4-2: Hierarchical Tool Matching (Two-Level Semantic Search: Server-Level → Tool-Level)\" loading=\"lazy\"><figcaption>Figure 4-2: Hierarchical Tool Matching (Two-Level Semantic Search: Server-Level → Tool-Level)</figcaption></figure>",
+   "lines": [
+    203,
+    203
+   ],
+   "w": 900,
+   "h": 996
+  },
+  {
+   "kind": "p",
+   "html": "<p>With vector retrieval, embeddings of server and tool descriptions can be precomputed and updated incrementally when the catalog changes. Each level should check match quality: when the similarity of the server or tool candidates falls below a set threshold, return &quot;no suitable tool found&quot; so the Agent can add conditions, rephrase its need, and try again. For tasks that a general executor can handle, the Agent can also fall back on combining basic tools; how to create and save new tools is discussed in Chapter 9.</p>",
+   "lines": [
+    205,
+    205
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "classification",
+ "heading": "Tool Classification",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Take reading email as an example: the model chooses what to do next, the Harness checks the arguments and permissions and sends the request, and the mail service actually reads and writes the data. Chapter 1 classified tools by purpose into Perception, Execution, Collaboration, User Communication, and Event-Triggered tools. The first four are invoked proactively by the Agent; Event-Triggered tools let external events wake the Agent as well (Table 4-1).</p>",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 4-1 Invocation Direction and Main Purpose of the Five Tool Categories</p>",
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Tool Type</th>\n<th>Invocation Direction</th>\n<th>Main Purpose</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Perception Tools</td>\n<td>Agent actively invokes</td>\n<td>Acquire external information</td>\n</tr>\n<tr>\n<td>Execution Tools</td>\n<td>Agent actively invokes</td>\n<td>Perform computation or modify external state</td>\n</tr>\n<tr>\n<td>Collaboration Tools</td>\n<td>Agent actively invokes</td>\n<td>Delegate tasks, exchange messages, coordinate other Agents or humans</td>\n</tr>\n<tr>\n<td>User Communication Tools</td>\n<td>Agent actively invokes</td>\n<td>Reply to the user, present results, or send reminders</td>\n</tr>\n<tr>\n<td>Event-Triggered Tools</td>\n<td>Configured by the developer or registered by the Agent, triggered externally</td>\n<td>Wake the Agent when a specified event occurs</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    13,
+    19
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Perception Tools</strong> let an Agent acquire external information. Examples include web search <code>web_search</code>, knowledge base retrieval <code>knowledge_base_search</code>, webpage reading <code>fetch_url</code>, file name search <code>find_file</code>, file content search <code>grep_file</code>, and file reading <code>read_file</code>.</p>",
+   "lines": [
+    21,
+    21
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Execution Tools</strong> let an Agent perform computation or change external state. Examples include the command line <code>shell_exec</code>, the code interpreter <code>code_interpreter</code>, file writing <code>write_file</code>, file editing <code>edit_file</code>, and email sending <code>send_email</code>. The same general-purpose executor can carry out read-only computation and can also modify data.</p>",
+   "lines": [
+    23,
+    23
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Collaboration Tools</strong> support task delegation and message exchange. Examples include spawning a sub-agent <code>spawn_subagent</code>, sending a message <code>send_message_to_subagent</code>, canceling a sub-agent <code>cancel_subagent</code>, and discovering available Agents <code>list_agents</code>. Independent tasks can run in parallel—researching the careers of several OpenAI co-founders separately, for example—and different tasks can be handed to Agents configured with different models, tools, prompts, and contexts. Chapter 10 discusses division of labor and collaboration architectures further.</p>",
+   "lines": [
+    25,
+    25
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>User Communication Tools</strong> deliver information to the user. Examples include replying to a message <code>reply_to_user</code>, sending a structured card <code>send_card_to_user</code>, and sending a reminder <code>send_user_notification</code>. Once interaction spans several channels or needs background notifications, the system can wrap message sending as an explicit tool call, managing recipients, content, and delivery status in one place.</p>",
+   "lines": [
+    27,
+    27
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Event-Triggered Tools</strong> connect external events to the Agent's execution. Examples include a timer <code>set_timer</code>, background task monitoring <code>monitor_shell</code>, and event source connection <code>connect_channel</code>. The process has two steps. At registration, the events of interest are either configured in advance by the developer or declared by the Agent through an authorized call; when an event occurs, the scheduler receives the callback or event message and wakes the Agent to handle it. A new email, a system alert, a scheduled reminder, or the completion of a background task can each become a new entry point into execution.</p>",
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Return to the email task from the opening. Opening the original message to get the delivery date is perception; generating and saving the summary table changes the workspace, so it is execution; handing the table to the person who asked for it is user communication. Event triggering enters only if the system automatically resumes when the next customer email arrives. A single mail service can take on several of these roles. The next decision is how fine-grained the tools handed to the model should be: should it look up emails, read bodies, and find attachments as separate steps, or should the steps it usually performs together be combined for it?</p>",
+   "lines": [
+    31,
+    31
+   ]
+  }
+ ]
+}

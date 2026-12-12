@@ -1,0 +1,81 @@
+{
+ "id": "records",
+ "heading": "Observability, Idempotency and Cancellation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Observability of tool execution.</strong></p>",
+   "lines": [
+    423,
+    423
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Execution records should answer &quot;who initiated what operation, which resources it affected, and with what result.&quot; Each call should record the call ID, time, tool name, necessary arguments, target resource, execution status, and duration, and link to the task and the approval record. Credentials and sensitive content need to be redacted or access-restricted. Aggregating call frequency, success rate, timeout rate, and duration helps locate slow tools, repeated failures, and resource bottlenecks; when anomalies reach a threshold, trigger an alert or pause the related execution.</p>",
+   "lines": [
+    425,
+    425
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Idempotency and cancellation semantics.</strong></p>",
+   "lines": [
+    427,
+    427
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose the assistant submits an order, the merchant creates it, but the acknowledgment is lost on the way back. What the assistant sees is a request timeout. If it sends the same order again, how is the merchant to know the user wanted only one?</p>",
+   "lines": [
+    429,
+    429
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>One approach is for the assistant to save an <strong>idempotency key</strong> before the first submission. When the same user retries this order, it reuses the original key and the original arguments. The server associates the key with the operation type, arguments, and processing status, registering and deduplicating atomically. Even if two requests arrive, only one order is created; this is <strong>idempotency</strong>. Each network request can still have its own call ID, making it possible to trace which attempt timed out and which received an acknowledgment.</p>",
+   "lines": [
+    431,
+    431
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When integrating an external tool, read two conventions carefully: what happens when the same key comes with different arguments, and how long does the server remember the key? Stripe API v1, for example, rejects retries whose arguments have changed. Keys can be purged once they are at least 24 hours old; if an old key has been purged, submitting with it again is treated as a new request. An assistant resuming a task after several days should first check the previous operation by its business identifier.<sup class=\"fn\" data-fn=\"ch4-idempotency\"></sup></p>",
+   "lines": [
+    433,
+    433
+   ],
+   "notes": [
+    "ch4-idempotency"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Before retrying, you can also query the target's state—for example, look up the order by its business identifier, or read the file to confirm whether the expected content has been written. Concurrent requests may issue changes at the same moment after the query, so unique constraints, conditional updates, or server-side idempotency support are still needed to prevent duplicate operations.</p>",
+   "lines": [
+    435,
+    435
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Operations such as sending an email, making a phone call, or transferring money have external effects and can follow a &quot;pre-check, confirm, submit&quot; process: first check the target, content, amount, or other business conditions, then confirm as the authorization requires, and finally submit. Approval checks whether the action meets the requirements; idempotency and state queries handle retries after submission. When the server cannot yet confirm the outcome, mark the task as &quot;outcome pending confirmation,&quot; keep the request identifier, and continue querying or hand it to a human to verify.</p>",
+   "lines": [
+    437,
+    437
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Cancellation also needs a clear contract. A task that has not started can be removed from the queue; a local process that is running can be terminated and its resources reclaimed; when an external system has already accepted the request, you need to find out whether it supports cancellation, reversal, or compensation. The tool should return the current state so the Agent can distinguish &quot;stopped waiting,&quot; &quot;terminated,&quot; and &quot;external operation already completed.&quot;</p>",
+   "lines": [
+    439,
+    439
+   ]
+  }
+ ]
+}

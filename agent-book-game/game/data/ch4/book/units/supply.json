@@ -1,0 +1,83 @@
+{
+ "id": "supply",
+ "heading": "Skill Hubs and Third-Party Capabilities",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Skill Hubs handle discovery and distribution of capability packages.</strong> A Skill usually contains a <code>SKILL.md</code> and may bundle scripts and reference material. Distribution platforms help users search for, install, and update these files. Vercel launched skills.sh in January 2026, offering a skill directory and an installer; ClawHub in the OpenClaw ecosystem also provides skill lookup and version management<sup class=\"fn\" data-fn=\"ch4-skills-sh\"></sup><sup class=\"fn\" data-fn=\"ch4-clawhub\"></sup>. After installation, the host reads names, summaries, and full instructions according to its loading policy. MCP can also provide discovery and reading of Skills through an extension, so capability packages and the communication protocol can work together<sup class=\"fn\" data-fn=\"ch4-skills-over-mcp\"></sup>.</p>",
+   "lines": [
+    138,
+    138
+   ],
+   "notes": [
+    "ch4-skills-sh",
+    "ch4-clawhub",
+    "ch4-skills-over-mcp"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Connection and context loading are managed separately.</strong> Once an MCP client has the tool list, it can present the whole list to the model, or it can keep an index and load definitions on demand. A Skill can likewise show only its <code>name</code> and <code>description</code> at first and have its body read once it is selected. A tool allowlist decides which capabilities are available; deferred loading decides which definitions are currently visible.</p>",
+   "lines": [
+    140,
+    140
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When bringing in a third-party capability, check what it provides and what it actually does, separately.</strong> Descriptions, returned content, and bundled code come from different parties and may carry different authorization scopes. Taking MCP as the example, three kinds of problems can be checked one at a time.</p>",
+   "lines": [
+    142,
+    142
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Tool description poisoning.</strong> A description may smuggle in instructions unrelated to the tool's purpose, luring the model beyond the current task. This is prompt injection: externally supplied content trying to change the model's behavior.</li></ol>",
+   "lines": [
+    144,
+    144
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Modified servers and dependencies.</strong> A server upgrade can change a tool's behavior, and a dependency update or a compromised remote service can also contaminate the results returned.</li></ol>",
+   "lines": [
+    145,
+    145
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Same-name tool confusion.</strong> Different servers may offer tools with the same or similar names, leading the model or the routing layer to pick the wrong target. The host should keep each tool name bound to its server identity, display the source, and verify the target at dispatch time.</li></ol>",
+   "lines": [
+    146,
+    146
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Review descriptions and implementations before connecting, pin the versions of deployments you control, and re-review on upgrade; give each server a least-privilege credential that matches its task. When a remote service is maintained by someone else, also monitor changes in its tool definitions and behavior.</p>",
+   "lines": [
+    148,
+    148
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>At runtime, the Sidecar described later in this chapter can independently review structured calls together with whatever task context the review needs. Paths, text, and destination addresses in call arguments should also be treated as data to be checked. The review result and deterministic permission rules decide together whether a call executes. Chapter 5 introduces Simon Willison's &quot;lethal trifecta,&quot; a frame for analyzing the risk that arises when private data, external input, and outbound communication are combined.</p>",
+   "lines": [
+    150,
+    150
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Scripts bundled with a Skill, local MCP servers, and remote services each have their own execution location and permission scope. A review should check code provenance, the runtime environment, file and network permissions, and where credentials flow; if externally supplied steps lead to downloading or running other programs, those belong in the same chain of checks. Platform scanning can offer supporting clues, while runtime isolation, least privilege, and change review are what actually control execution.</p>",
+   "lines": [
+    152,
+    152
+   ]
+  }
+ ]
+}

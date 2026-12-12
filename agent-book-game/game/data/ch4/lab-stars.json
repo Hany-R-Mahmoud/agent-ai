@@ -1,0 +1,22 @@
+{
+ "active-tool-discovery": {
+  "stars": 3,
+  "line": 219
+ },
+ "perception-tools": {
+  "stars": 2,
+  "line": 271
+ },
+ "multimodal-agent": {
+  "stars": 2,
+  "line": 317
+ },
+ "execution-tools": {
+  "stars": 2,
+  "line": 443
+ },
+ "collaboration-tools": {
+  "stars": 2,
+  "line": 494
+ }
+}

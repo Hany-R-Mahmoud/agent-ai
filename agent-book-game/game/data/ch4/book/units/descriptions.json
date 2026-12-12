@@ -1,0 +1,74 @@
+{
+ "id": "descriptions",
+ "heading": "Tool Descriptions: Purpose, Parameters, and Feedback",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When writing a tool's description, start by imagining the request most likely to lead to its misuse. The user says, &quot;Find the clauses in the contract that mention liquidated damages,&quot; yet file name search returns only files whose names match; even with a path in hand, the model still has to read the body. A tool description should let the model judge from it which interface to choose, what to supply when calling it, and what questions the result is sufficient to answer.</p>",
+   "lines": [
+    86,
+    86
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>State when to use it.</strong> A web search description can read &quot;Use when you need real-time information or need to find facts you don't know,&quot; which lets the model map the user's need onto the tool's purpose. With nothing but &quot;Search for relevant content,&quot; the model has to guess the search scope and when the tool applies.</p>",
+   "lines": [
+    88,
+    88
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Make the input and search scope explicit.</strong> For example, a file name search tool can state: &quot;Matches against file names and paths; to find text inside files, use <code>grep_file</code>.&quot; Spelling out the division of labor between neighboring tools helps the model pick the right entry point on the first call. <strong>In my view, stating boundary conditions clearly often matters more than listing features.</strong> What input the tool accepts, what scope it searches, and how it behaves on empty results or errors all directly shape the model's next decision.</p>",
+   "lines": [
+    90,
+    90
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Explain parameters with a specification plus an example.</strong> <code>timestamp</code> can be described as &quot;RFC3339 format, e.g., <code>2024-03-15T14:30:00Z</code>.&quot; When working on a complex task, the model has to choose tools, extract information from the trajectory history, and weigh subsequent steps all at once; the parameter format is just one detail among many. A complete string gives it a format to copy directly, so it can construct the argument by imitation and is less likely to err while reinterpreting the terminology.</p>",
+   "lines": [
+    92,
+    92
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Likewise, <code>phone</code> can be described as: &quot;Phone number in E.164 international format: begins with <code>+</code>, followed by the country code and the number, digits only, no spaces or separators. E.g., <code>+8613888888888</code> (China) or <code>+12025551234</code> (USA).&quot;</p>",
+   "lines": [
+    94,
+    94
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Describe the return structure and the execution cost.</strong> For example, &quot;Returns a JSON array; each element contains three fields: <code>title</code>, <code>url</code>, and <code>snippet</code>,&quot; which helps the model pull out titles, sources, and summaries. Slow tools can note their expected latency in the measured environment along with an alternative entry point, e.g., &quot;Reading a full webpage may take 5–10 seconds; if you only need metadata, call <code>get_page_metadata</code>.&quot;</p>",
+   "lines": [
+    96,
+    96
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>You can also attach one to five verified invocation examples, covering the minimal arguments, common combinations, and complex conditions. JSON Schema can express types, required fields, value ranges, and some field dependencies<sup class=\"fn\" data-fn=\"ch4-json-schema\"></sup>; examples show how those rules apply to a concrete task—whether timestamps are in seconds or milliseconds, how filter conditions nest, which optional fields usually appear together. In internal tests with complex parameters that Anthropic reported in 2025, adding tool-use examples raised accuracy from 72% to 90%<sup class=\"fn\" data-fn=\"ch4-tool-examples\"></sup>.</p>",
+   "lines": [
+    98,
+    98
+   ],
+   "notes": [
+    "ch4-json-schema",
+    "ch4-tool-examples"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When an Agent keeps picking the wrong tool, I recommend <strong>checking the tool descriptions first</strong>: do several tools have similar names, is the search scope clear, do the parameters lack examples? The same method applies to a Skill's name, summary, and operating instructions.</p>",
+   "lines": [
+    104,
+    104
+   ]
+  }
+ ]
+}

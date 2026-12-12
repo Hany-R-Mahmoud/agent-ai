@@ -1,0 +1,431 @@
+[
+ {
+  "id": "opening",
+  "heading": "Chapter opening",
+  "lines": [
+   1,
+   6
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "classification",
+  "heading": "Tool Classification",
+  "lines": [
+   7,
+   32
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "principles",
+  "heading": "General Principles of Tool Design",
+  "lines": [
+   33,
+   40
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": [
+   "ch4-tool-design"
+  ]
+ },
+ {
+  "id": "forms",
+  "heading": "Forms of Capability Expression",
+  "lines": [
+   41,
+   55
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "choosing",
+  "heading": "Choosing the Form of a Capability",
+  "lines": [
+   56,
+   83
+  ],
+  "blocks": 15,
+  "figures": [],
+  "notes": [
+   "ch4-skill-format",
+   "ch4-code-mode"
+  ]
+ },
+ {
+  "id": "descriptions",
+  "heading": "Tool Descriptions: Purpose, Parameters, and Feedback",
+  "lines": [
+   84,
+   105
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "ch4-json-schema",
+   "ch4-tool-examples"
+  ]
+ },
+ {
+  "id": "fidelity",
+  "heading": "Fidelity of Parameter Passing",
+  "lines": [
+   106,
+   117
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "mcp",
+  "heading": "Tool Ecosystem: MCP",
+  "lines": [
+   118,
+   137
+  ],
+  "blocks": 9,
+  "figures": [
+   "ch4/fig4-1.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch4-mcp-origin",
+   "ch4-mcp-architecture",
+   "ch4-mcp-tools",
+   "ch4-mcp-versioning",
+   "ch4-mcp-transports",
+   "ch4-mcp-primitives"
+  ]
+ },
+ {
+  "id": "supply",
+  "heading": "Skill Hubs and Third-Party Capabilities",
+  "lines": [
+   138,
+   162
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch4-skills-sh",
+   "ch4-clawhub",
+   "ch4-skills-over-mcp"
+  ]
+ },
+ {
+  "id": "toomany",
+  "heading": "What to Do When There Are Too Many Tools",
+  "lines": [
+   163,
+   168
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "hierarchy",
+  "heading": "Hierarchical Organization and On-Demand Loading",
+  "lines": [
+   169,
+   189
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch4-tool-search-eval",
+   "ch4-cursor-discovery",
+   "ch4-pi-no-mcp",
+   "ch4-pi-mcp-adapter"
+  ]
+ },
+ {
+  "id": "discovery",
+  "heading": "Model-Native Proactive Tool Discovery",
+  "lines": [
+   190,
+   206
+  ],
+  "blocks": 6,
+  "figures": [
+   "ch4/fig4-2.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "mcp-zero-2025",
+   "ch4-tool-search-eval"
+  ]
+ },
+ {
+  "id": "cache-loading",
+  "heading": "Dynamic Loading and the KV Cache",
+  "lines": [
+   207,
+   218
+  ],
+  "blocks": 6,
+  "figures": [
+   "ch4/fig4-3.svg",
+   "ch4/fig4-4.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "discovery-lab",
+  "heading": "Experiment 4-1: Proactive Tool Discovery",
+  "lines": [
+   219,
+   234
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "skills",
+  "heading": "Skills: On-Demand Lookup",
+  "lines": [
+   235,
+   252
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch4-skill-format",
+   "ch4-skills-over-mcp"
+  ]
+ },
+ {
+  "id": "perception",
+  "heading": "Perception Tools",
+  "lines": [
+   253,
+   266
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "perception-lab",
+  "heading": "Experiment 4-2: Perception Tool MCP Server",
+  "lines": [
+   267,
+   282
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch4-coscientist-colours"
+  ]
+ },
+ {
+  "id": "native",
+  "heading": "Multimodal Perception: Native Processing",
+  "lines": [
+   283,
+   298
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch4-vlm-architecture"
+  ]
+ },
+ {
+  "id": "text-or-tool",
+  "heading": "Multimodal Perception: Text and Tools",
+  "lines": [
+   299,
+   316
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch4-text-models"
+  ]
+ },
+ {
+  "id": "multimodal-lab",
+  "heading": "Experiment 4-3: Multimodal Information Extraction",
+  "lines": [
+   317,
+   328
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "execution",
+  "heading": "Execution Tools",
+  "lines": [
+   329,
+   344
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch4-dots"
+  ]
+ },
+ {
+  "id": "reviewer",
+  "heading": "Proposer-Reviewer",
+  "lines": [
+   345,
+   358
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sidecar",
+  "heading": "Sidecar",
+  "lines": [
+   359,
+   384
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch4-auto-mode"
+  ]
+ },
+ {
+  "id": "validation",
+  "heading": "Validation Feedback and Long Outputs",
+  "lines": [
+   385,
+   401
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sandbox",
+  "heading": "Isolation and Sandboxing",
+  "lines": [
+   402,
+   422
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": [
+   "ch4-docker-isolation",
+   "ch4-firecracker"
+  ]
+ },
+ {
+  "id": "records",
+  "heading": "Observability, Idempotency and Cancellation",
+  "lines": [
+   423,
+   442
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch4-idempotency"
+  ]
+ },
+ {
+  "id": "execution-lab",
+  "heading": "Experiment 4-4: Execution Tool MCP Server",
+  "lines": [
+   443,
+   458
+  ],
+  "blocks": 11,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "delegating",
+  "heading": "Collaboration Tools",
+  "lines": [
+   459,
+   466
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "subagents",
+  "heading": "Configuring Sub-Agents",
+  "lines": [
+   467,
+   477
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "lifecycle",
+  "heading": "Sub-Agent Lifecycle",
+  "lines": [
+   478,
+   485
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "hitl",
+  "heading": "Human Intervention",
+  "lines": [
+   486,
+   493
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "collab-lab",
+  "heading": "Experiment 4-5: Collaboration Tool MCP Server",
+  "lines": [
+   494,
+   505
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "summary",
+  "heading": "Chapter Summary",
+  "lines": [
+   506,
+   513
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "questions",
+  "heading": "Thought Questions",
+  "lines": [
+   514,
+   519
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ }
+]

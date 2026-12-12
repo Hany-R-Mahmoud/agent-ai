@@ -1,0 +1,78 @@
+{
+ "id": "discovery-lab",
+ "heading": "Experiment 4-1: Proactive Tool Discovery",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 4-1 ★★★: Proactive Tool Discovery</strong></p>",
+   "lines": [
+    219,
+    219
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>How much does tool discovery reduce the definition text the model faces at each step? This experiment uses Qwen3-4B to compare full loading with proactive discovery on the same MCP server of 127 tools. Each group handles three tasks: look up Apple's stock price and related news; search for papers on transformers and download the top three; fetch contributor statistics for a GitHub repository and produce a chart. These tasks require, respectively, finance and search, paper retrieval and download, and data querying plus code execution.</p>",
+   "lines": [
+    221,
+    221
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Full Loading</strong>: Put the complete schemas of all tools into the system prompt. The companion run record of August 25, 2026, contains 127 tools; counted with a single tokenizer (o200k), the whole catalog comes to 50,597 tokens.</p>",
+   "lines": [
+    223,
+    223
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Proactive Discovery</strong>: The system prompt keeps only <code>web_search</code>, <code>code_interpreter</code>, and <code>discover_tools</code>. When the model hits a capability gap, it describes the need in natural language, e.g., &quot;I need the ability to look up stock prices.&quot; <code>discover_tools</code> retrieves five candidate tools by vector similarity, appends their full definitions to the conversation history, and updates the list of available tool names in the status bar. The model then picks a tool and carries on with the task.</p>",
+   "lines": [
+    225,
+    225
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Results</strong>: In the order of the tasks above, the proactive discovery group appended 3,939, 1,853, and 2,632 tokens of tool definitions. Both groups selected the capabilities each task required; the execution adapter filled in task arguments, handled batch downloads, and generated plotting code, and every task passed the tool-call and artifact checks.</p>",
+   "lines": [
+    227,
+    227
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Seeing shorter tool definitions, we still have to ask: does the model choose correctly because it reads less, or because there are fewer tools to confuse it? Between the original two groups, the filtering method, message placement, status bar, discovery prompt, and number of call rounds all changed as well. The companion single-step selection experiment (<code>selection_ablation.py</code>) narrows the question to &quot;which tool is chosen first.&quot; First, keep the same set of candidates and add filler text to the system message, to see whether a longer input changes the choice. Then keep those candidates, add an equal amount of distractor tools, and reduce the filler, so that both inputs come to 6,144 tokens. The correct tool remains in the original candidate set, so the effect of a few extra distractors can be examined on its own.</p>",
+   "lines": [
+    229,
+    229
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>When tools are sampled at random, the interface needed for the first step may not be on the list at all. Only when it is already on the list and the model picks something else does it count as a model error.</p>",
+   "lines": [
+    231,
+    231
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the step-by-step record of the stock task, the user actually asked two things: how much did the stock price change, and what news explains the change? The first retrieval found five tools, and the model chose <code>yfinance_quote</code>, ranked third. The quote came back at $310.34, up about 0.32% from the previous close of $309.35, so the first question can be checked directly. The second question used <code>web_search</code>, which was already in the initial catalog. It returned five search results whose snippets mostly listed market data and gave no specific event that could explain the day's gain. Both required tools were chosen, so capability coverage scored full marks; but a user who wants to know why the stock rose would still need to look for dated news reports.</p>",
+   "lines": [
+    233,
+    233
+   ],
+   "quote": true
+  }
+ ]
+}
