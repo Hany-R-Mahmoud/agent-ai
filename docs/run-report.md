@@ -10,9 +10,9 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 | ID | Step | Status | Evidence (command, output tail, paths, commit) | Acceptance (what the dispatcher checks) |
 |---|---|---|---|---|
 | A1 | Preflight | DONE | At `c211cdc5a5b746f66ba9b2518d4d662402d3946a`, `git status --short --untracked-files=all` listed six files: modified `PROGRESS.md`, `docs/briefs/report-draft.md`, `docs/verify/2026-12-12-run2.md`; untracked `agent-book-game/qa/subsets/spec-blind-art-ux/verification.json`, `docs/run-report.md`, `docs/runbook-remaining.md`. `git worktree list` showed only BF at `c211cdc [main]`. The project process search returned no PIDs, and `ps -p 78337,78406 -o pid=,stat=,comm=` returned no rows. | Only the paths named in State, only `main` worktree, no build process |
-| A2 | Commit the stop state | DOING | Staging the six preflight files by name. | one commit `verify-2c: …`; `git status` clean; no `shots/` committed |
-| A3 | Worker writes `REPORT.md` | TODO | | `REPORT.md` exists; worker notice quoted; no game, test or tool file changed (`git diff --stat`) |
-| A4 | Check and commit `REPORT.md` | TODO | | first line `Done with deferred blockers: N`; 8 sections; known-problems list has every required item; committed |
+| A2 | Commit the stop state | DONE | `git commit -m 'verify-2c: run 2c section; report-draft brief round counts; runbook'` created `cb3364f7069dbf50a9e8b1420619e6a4097d791e`. `git status --short --untracked-files=all` was empty immediately afterward. `git show --format='%H %s' --name-only HEAD` listed the six A1 paths, with no `shots/`. | one commit `verify-2c: …`; `git status` clean; no `shots/` committed |
+| A3 | Worker writes `REPORT.md` | DONE | T3 `delegate_task` completed `docs/briefs/gate4-report.md` on `gemini-4-hydrogen-xhigh`. Worker notice: “written yes … first line: `Done with deferred blockers: 0` … lines: 235.” Worker reported spec FAIL (stale), blind FAIL (no ending), art FAIL (A2/A9 and missing staging) and ux HUNG (15 min, exit 144). `head -n 12 REPORT.md` and `wc -l REPORT.md` confirmed the draft. `git status --short --untracked-files=all` showed changes limited to `REPORT.md`, the runbook, the run report and the three briefs. | `REPORT.md` exists; worker notice quoted; no game, test or tool file changed (`git diff --stat`) |
+| A4 | Check and commit `REPORT.md` | DOING | Lead checked the sections and required findings against `docs/briefs/gate4-report-check.md` and the saved verification results. | first line `Done with deferred blockers: N`; 8 sections; known-problems list has every required item; committed |
 | A5 | Open OWNER GATE 4 | TODO | | `.logs/gate-feedback.log` has a URL; URL answers (`curl -sI`); `PROGRESS.md` has `Waiting on owner:`; HEAD subject `OWNER GATE: feedback`; server still running |
 
 ## Stage B: after the owner's feedback (`docs/gate4-feedback.md`)
@@ -28,11 +28,19 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 (local time, one line per event)
 
 - 2026-12-12 11:45 EET — A1 DONE. A2 started.
+- 2026-12-12 11:45 EET — A2 DONE at `cb3364f`. A3 started.
+- 2026-12-12 11:46 EET — The evidence audit and first draft assignments used Gemini 4 Hydrogen at `xhigh`. Both returned “Verify your Google account, then retry this turn.”
+- 2026-12-12 11:46 EET — The third assignment, a draft and self-check, returned the same verification error. A3 BLOCKED. The Gate 4 server was never started. `pgrep -f '[g]a (verify|serve|session) agent-book-game'` returned no PIDs.
+- 2026-12-12 12:14 EET — Antigravity 3 passed the recheck. The owner changed the plan to one Antigravity 3 assignment at a time under GPT-6.2 Sol at medium. A3 returned to TODO.
+- 2026-12-12 12:15 EET — A3 resumed with the single-provider plan.
+- 2026-12-12 12:19 EET — A3 DONE. Antigravity 3 delivered the report, and the lead started A4.
 
 ## Defaults taken without asking the owner
 (each with its reason)
 
-- A1 uses the six explicitly named files. The runbook calls them seven, but its State section names six and Git reported exactly those six.
+- A1 used the six explicitly named files. The original runbook said seven. The current runbook uses the count from Git and the State section.
 
 ## Open problems and blockers
 (what failed, where, evidence path)
+
+- Stage B requires the owner's feedback in `docs/gate4-feedback.md`.

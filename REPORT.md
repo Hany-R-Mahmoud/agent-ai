@@ -1,0 +1,234 @@
+Done with deferred blockers: 0
+
+# Agent Book Game — Owner Gate 4 Report (Chapter 2: Context Engineering)
+
+## 1. What was built
+
+The Agent Book game teaches Chapter 2, “Context Engineering,” of Bojie Li's *AI Agents in Depth*. Its 83 steps cover 42 reading units and 16 challenge families, with lab cards, ungraded thought questions, and a chapter ending. Reading starts with key points and opens the full paged text, including the book's 17 figures. The browser game supports offline play, local saves, AB1 transfer codes, and credits. It uses the Playful Geometric style and all 15 owner-supplied images.
+
+## 2. Checks
+
+Latest result wins across `verify-2`, `verify-2b`, and `verify-2c` (`docs/verify/2026-12-12-run2.md`, `agent-book-game/qa/`).
+
+| Check | Source / Run | Result | Counts / Notes | Evidence / Log |
+| --- | --- | --- | --- | --- |
+| `node tools/check.mjs` | Run 2b | PASS | 75 files, 0 failed | `.logs/verify-2b-check.log` |
+| `npx ga spec-check agent-book-game --lint` | Run 2 | PASS | contract well formed | `.logs/verify-2-spec-check.log` |
+| Unit tests (`node --test tests/*.test.mjs`) | Run 2b | PASS | 417/417 pass, 0 fail (52 files incl. `tests/fix-play-b.test.mjs`) | `.logs/verify-2b-unit.log` |
+| Engine vs oracle (`check-engine.mjs <family>`) | Run 2 | PASS | 16/16 families, 0 mismatches, 200/200 seeds (400/400 compression) | `.logs/verify-2-engine-*.log` |
+| Oracle (`python3 oracle/run.py`) | Run 2 | PASS | 0 mismatches of 151 | `.logs/verify-2-oracle.log` |
+| E2E journeys J1–J10 (`tests/e2e/j*.test.mjs`) | Run 2b | PASS | 54/54 pass, 0 fail (10 files, 87 s) | `.logs/verify-2b-e2e.log` |
+| Pages (`tools/check-pages.mjs`) | Run 2 | PASS | 252 runs (42 units × 6 sizes), 0 problems | `docs/verify/pages.md`, `.logs/verify-2-pages.log` |
+| Headers (`serve-headers.mjs` + `curl -sI` × 5) | Run 2 | PASS | 5/5 HTTP 200; CSP, `nosniff`, `no-referrer`, MIME types match `vercel.json` | `.logs/verify-2-headers-*.log` |
+| `domain-review` | P4 | PASS / NOTES | 37 rules × 3 cases (`111` in `qa/ground-truth.json`), 9 `knowledge.json` verification updates | `docs/worker-notes/domain-review.md` |
+| `review-2` (manual) | P4 (older build) | FAIL (stale) | 16 built, 1 broken (`R1` = F-1 count), 2 not assessed (`R13`, `R14`); pre-`fix-look-b`/`fix-play-b`/`fix-onboard` | `agent-book-game/qa/review.json` |
+| `art-review-3` (manual) | P4 (round 3) | FAIL | mean 2.9 (below 3.5); life 2, animation 2, effects 2; motion not assessed | `agent-book-game/qa/art-review.json` |
+| `blind-3` (manual) | P4 (round 3) | FAIL | no ending reached (step cap at room 3 of 8); 4 P2, 6 P3, 0 console errors | `agent-book-game/qa/playtest-v2.json` |
+| `ga verify`: `launch` | Run 2 | PASS | loads, API complete, 0 errors; package layout WARNING (stray/QA/production files) | `.logs/verify-2-ga-a.log` |
+| `ga verify`: `restart` | Run 2 | PASS | reset and snapshot/restore exact | `.logs/verify-2-ga-a.log` |
+| `ga verify`: `onboarding` | Run 2b (was FAIL in 2) | PASS | 2 choices at start (`n 2, busy 1`), confirms `"The hatch is open."` in 100 ms, next `"Continue"` | `.logs/verify-2b-ga-a.log` |
+| `ga verify`: `controls` | Run 2b | NOT_RUN | `"No data-ga-state on <html>; see ux-contract.md 'Start, pause and reset'."` | `.logs/verify-2b-ga-a.log` |
+| `ga verify`: `assets` | Run 2 | PASS | 17 asset files (owner-authorized 17) | `.logs/verify-2-ga-a.log` |
+| `ga verify`: `life` | Run 2 | PASS | scene motion visible in ≥ half of idle samples | `.logs/verify-2-ga-a.log` |
+| `ga verify`: `notext` | Run 2 | NOT_APPLICABLE | `ga.json` `notext.textDriven` | `.logs/verify-2-ga-a.log` |
+| `ga verify`: `coverage` | Run 2 | NOT_APPLICABLE | opted out in `ga.json` `claims` | `.logs/verify-2-ga-a.log` |
+| `ga verify`: `render` | Run 2 | PASS | drawn and alive (desktop 195 colours, phone 213 colours) | `.logs/verify-2-ga-b.log` |
+| `ga verify`: `input` | Run 2 | PASS | clicked `"start"`, state changed, 2/2 actions clickable | `.logs/verify-2-ga-b.log` |
+| `ga verify`: `readability` | Run 2b (was FAIL in 2) | PASS | 33 texts readable at 1080p, 0 small/lowContrast/offscreen/occlusions (canvas not checked) | `.logs/verify-2b-ga-b.log` |
+| `ga verify`: `copy` | Run 2 | FAIL | `en`: S001 key-point sentence `"Every judgment the model makes..."` above grade-9 limit (maxScore 14.7) | `.logs/verify-2-ga-b.log` |
+| `ga verify`: `firstlook` | Run 2 | NOT_RUN | needs independent newcomer review in `qa/firstlook.json` | `.logs/verify-2-ga-b.log` |
+| `ga verify`: `anim` | Run 2 | PASS | 12 action cases passed motion, reduced-motion and frame-time checks | `.logs/verify-2-ga-b.log` |
+| `ga verify`: `production` | Run 2 | NOT_APPLICABLE | requires `--profile portfolio` | `.logs/verify-2-ga-b.log` |
+| `ga verify`: `i18n` | Run 2 | FAIL | `1001/informed/desktop/en` and `phone/en` step 0: `"Leaflet"` clips | `.logs/verify-2-ga-c.log` |
+| `ga verify`: `feel` | Run 2 | PASS | desktop U18 p95 click ack 16.4 ms (72 trials); phone 50.0 ms (72 trials) | `.logs/verify-2-ga-c.log` |
+| `ga verify`: `world` | Run 2 | FAIL | world fills 10% desktop (need ≥ 60%), 12% phone (need ≥ 50%); 8 shots < 45%; 16% world actions (need ≥ 60%) | `.logs/verify-2-ga-c.log` |
+| `ga verify`: `coreLoop` | Run 2 | PASS | 58 episodes ran clean, 21 reached an ending | `.logs/verify-2-ga-d.log` |
+| `ga verify`: `outcome` | Run 2 | FAIL | informed 58% (7/12, < 60%), random 35% (14/40, > 5%), idle 0/6; no agent ever lost | `.logs/verify-2-ga-e.log` |
+| `ga verify`: `difficulty` | Run 2 | FAIL | only 2 measurable beats (`bench` 1854, `ruling` 1829); K8, K12, K13 (plus 31 other K rules) in no beat | `.logs/verify-2-ga-f.log` |
+| `ga verify`: `dominance` | Run 2 | HUNG | silent 17 min after `[ga] browser started: chromium`, stopped by PID (31/40 `mono:gauge` saved on close) | `.logs/verify-2-ga-g.log` |
+| `ga verify`: `groundTruth` | Run 2 | HUNG | silent 15.5 min after `[ga] browser started: chromium`, stopped by PID (partial `mis:K12` 5/12 saved on close) | `.logs/verify-2-ga-h.log` |
+| `ga verify`: `determinism` | Run 2 | NOT_RUN | never reached due to `groundTruth` hang (`NOT_APPLICABLE` in subset JSON per `ga.json` `claims.agents`) | `.logs/verify-2-ga-h.log` |
+| `ga verify`: `env` | Run 2 | NOT_RUN | never reached due to `groundTruth` hang (`NOT_APPLICABLE` in subset JSON per `ga.json` `claims.agents`) | `.logs/verify-2-ga-h.log` |
+| `ga verify`: `mastery` | Run 2 | NOT_RUN | never reached due to `groundTruth` hang (`NOT_APPLICABLE` in subset JSON per `ga.json` `claims.agents`) | `.logs/verify-2-ga-h.log` |
+| `ga verify`: `spec` | Run 2c | FAIL | 0 built, 0 missing, 0 broken, 19 `not_assessed` of 19 (`review-2` belongs to an older playable build) | `.logs/report-verify-2c.log` |
+| `ga verify`: `blind` | Run 2c | FAIL | `"the blind player never reached an ending"` (`blind-3` in `qa/playtest-v2.json`) | `.logs/report-verify-2c.log` |
+| `ga verify`: `art` | Run 2c | FAIL | live A2 (14× `outsideShare: 1`) & A9 failed; A1, A8 `NOT_RUN`; A15–A17 staging missing; record PASS w/ warning | `.logs/report-verify-2c.log` |
+| `ga verify`: `ux` | Run 2c | HUNG | silent 15 min after `[ga] ux started`, stopped at 11:36 (exit 144; subset JSON recorded page crash) | `.logs/report-verify-2c.log` |
+
+## 3. Page table (`390×844` and `1280×800`, from `docs/verify/pages.md`)
+
+Measured on `darwin` with Chromium `159.0.8154.6` using system math fonts (`Temml-Local.css`; page counts vary by machine fonts). `tall` = a block taller than its page, alone in a scrolling frame (`fits, framed` = alone and framed without scrolling). Full 6-size output (252 runs, 0 problems) is in `docs/verify/pages.md`.
+
+| Unit | `390×844` (pages / splits / fn / chars) | `1280×800` (pages / splits / fn / chars) | Tall blocks (`390×844` \| `1280×800`) |
+| --- | --- | --- | --- |
+| `agent-status-bar-using-meta-information-to-manage-the-agent` | 3 / 1 / 0 / 41-41 | 3 / 0 / 0 / 72-72 | - \| - |
+| `caching-as-an-architectural-constraint` | 7 / 5 / 1 / 41-41 | 4 / 3 / 1 / 72-72 | - \| - |
+| `chapter-summary` | 2 / 0 / 0 / 41-41 | 2 / 1 / 0 / 72-72 | - \| - |
+| `composition-of-the-agent-status-bar` | 3 / 1 / 0 / 41-41 | 2 / 0 / 0 / 72-72 | - \| - |
+| `context-compression-strategies` | 1 / 0 / 0 / 41-41 | 1 / 0 / 0 / 72-72 | - \| - |
+| `context-putting-model-capability-to-work-on-a-specific-task` | 7 / 2 / 3 / 41-41 | 5 / 4 / 3 / 72-72 | - \| - |
+| `design-principles-for-compression-strategies` | 4 / 1 / 0 / 41-41 | 3 / 1 / 0 / 72-72 | - \| - |
+| `designing-tool-definitions` | 8 / 5 / 4 / 40-41 | 5 / 3 / 4 / 71-72 | - \| - |
+| `dynamic-prompts-and-agent-skills` | 2 / 1 / 0 / 41-41 | 2 / 0 / 0 / 72-72 | - \| - |
+| `few-shot-examples-showing-the-desired-behavior` | 2 / 1 / 0 / 41-41 | 2 / 0 / 0 / 72-72 | - \| - |
+| `from-api-messages-to-model-tokens-chat-template` | 9 / 6 / 5 / 41-41 | 8 / 4 / 5 / 72-72 | - \| - |
+| `from-cache-mechanics-to-designing-context-content` | 2 / 0 / 0 / 41-41 | 2 / 0 / 0 / 72-72 | - \| - |
+| `from-raw-records-to-explicit-state` | 7 / 6 / 1 / 40-41 | 5 / 2 / 1 / 71-72 | - \| - |
+| `how-agents-call-llms-the-api-level-context-structure` | 1 / 0 / 1 / 41-41 | 1 / 0 / 1 / 72-72 | - \| - |
+| `how-context-is-composed-at-the-api-level` | 9 / 3 / 0 / 40-41 | 7 / 3 / 0 / 71-72 | - \| - |
+| `how-to-write-a-usable-skill` | 5 / 1 / 1 / 41-41 | 3 / 1 / 1 / 72-72 | - \| - |
+| `implementing-the-agent-s-core-loop-in-code` | 5 / 1 / 0 / 41-41 | 5 / 1 / 0 / 72-72 | `code 271-370` \| `code 271-370` |
+| `intro` | 2 / 0 / 0 / 41-41 | 2 / 0 / 0 / 72-72 | - \| - |
+| `kv-cache-and-prompt-cache-two-levels-of-caching` | 2 / 0 / 1 / 41-41 | 2 / 1 / 1 / 72-72 | - \| - |
+| `kv-cache-friendly-context-design` | 16 / 9 / 3 / 40-41 | 11 / 6 / 3 / 71-72 | - \| - |
+| `multi-turn-interaction-with-tool-calls-the-core-loop-of-an-a` | 12 / 1 / 1 / 41-41 | 11 / 1 / 1 / 72-72 | `code 109-155; code 197-231` \| `code 109-155; code 161-189 (fits, framed); code 197-231` |
+| `organizing-rules-as-a-workflow` | 3 / 1 / 0 / 41-41 | 2 / 0 / 0 / 72-72 | - \| - |
+| `principles-and-constraints-of-kv-cache` | 11 / 6 / 0 / 40-41 | 8 / 4 / 0 / 71-72 | - \| - |
+| `production-grade-layered-compression` | 4 / 2 / 0 / 41-41 | 3 / 0 / 0 / 72-72 | - \| - |
+| `prompt-engineering-optimizing-the-system-prompt` | 1 / 0 / 0 / 41-41 | 1 / 0 / 0 / 72-72 | - \| - |
+| `prompt-injection-the-core-threat-to-context-security` | 7 / 3 / 1 / 40-41 | 5 / 3 / 1 / 71-72 | - \| - |
+| `refining-business-rules-spelling-out-product-conventions` | 5 / 3 / 0 / 41-41 | 3 / 1 / 0 / 72-72 | - \| - |
+| `relationship-between-skills-and-tools` | 5 / 2 / 0 / 40-41 | 4 / 0 / 0 / 71-72 | - \| - |
+| `research-extension-editable-and-composable-kv-cache` | 5 / 3 / 1 / 40-40 | 3 / 1 / 1 / 71-71 | - \| - |
+| `single-turn-request-the-simplest-api-call` | 3 / 0 / 0 / 41-41 | 3 / 0 / 0 / 72-72 | - \| - |
+| `skills-composable-units-of-domain-capability` | 5 / 4 / 2 / 41-41 | 4 / 3 / 2 / 72-72 | - \| - |
+| `skills-in-context` | 5 / 3 / 2 / 41-41 | 5 / 1 / 2 / 72-72 | - \| - |
+| `structured-prompts-hierarchy-and-content-boundaries` | 2 / 0 / 0 / 41-41 | 2 / 0 / 0 / 72-72 | - \| - |
+| `sub-agent-context-isolation` | 3 / 0 / 0 / 41-41 | 2 / 1 / 0 / 72-72 | - \| - |
+| `the-four-message-roles-in-the-example` | 2 / 1 / 0 / 41-41 | 2 / 1 / 0 / 72-72 | - \| - |
+| `thought-questions` | 4 / 3 / 0 / - | 3 / 2 / 0 / - | - \| - |
+| `three-purposes-of-compression` | 2 / 0 / 1 / 41-41 | 2 / 1 / 1 / 72-72 | - \| - |
+| `tone-and-style-how-to-address-the-user` | 1 / 0 / 0 / 41-41 | 1 / 0 / 0 / 72-72 | - \| - |
+| `trade-offs-between-compression-and-the-kv-cache` | 15 / 9 / 1 / 40-41 | 11 / 4 / 1 / 71-72 | - \| - |
+| `turning-repeated-computation-into-usable-knowledge` | 5 / 2 / 1 / 41-41 | 3 / 2 / 1 / 72-72 | - \| - |
+| `two-implementations-of-status-updates-and-their-cache-costs` | 12 / 9 / 0 / 40-41 | 7 / 4 / 0 / 71-72 | - \| - |
+| `where-the-agent-status-bar-sits-in-the-context` | 4 / 1 / 0 / 41-41 | 4 / 0 / 0 / 72-72 | - \| - |
+
+## 4. Owner exceptions
+
+`agent-book-game/requirements.json` records three owner exceptions (`R16`, `R17`, `R19`).
+
+| # | Req ID | Owner exception | `ga verify --details` items tied to it | Excused? |
+| --- | --- | --- | --- | --- |
+| 1 | `R16` | Exception to rule 1 (no lesson screens): full Chapter 2 text is read inside the world as paged reading (`D3`, `D4`), styled as part of the world. | `notext` (`NOT_APPLICABLE`, `ga.json` `notext.textDriven`), `world.checks.words` (`NOT_APPLICABLE`, text-driven mechanic); `spec` Run 2c lists `R16` `not_assessed` (stale `review-2` built-status). Does not excuse `world` fill (10%/12%), `copy` (S001 grade level), or `art` (`A2`, `A9`, `A15–A17`). | `notext` / `words` N/A by `ga.json`; no failing check excused in Runs 2/2b/2c. |
+| 2 | `R17` | Exception to rule 1 (no quizzes): the 9 ungraded thought questions ask for a written answer and show the book's reference answer (`D6`). | None in Runs 2/2b/2c (`spec` Run 2c is `not_assessed` across all 19 rows due to stale `review-2`; in `review-2` `R17` was `built`, whereas `review-1` had `R17` missing before `fix-play`). Waives only "no quizzes", not building the questions. | No failing check excused in Runs 2/2b/2c. |
+| 3 | `R19` | Exception to rule 5 (game mode art): owner images and grey placeholders replace generated/code-drawn key art; 17 book figures inside reading pages are licensed content (`Apache-2.0` in contract). | `assets` (`PASS`, 17 owner-authorized files); `art.shots` (`NOT_APPLICABLE`, `A13` relative to supplied board), `art.style` (`PASS`, no style pack). `review-2` (`qa/review.json`) flags a paperwork mismatch (`LicenseRef-Owner-Authorized` vs `Apache-2.0`, no `THIRD_PARTY_NOTICES.md`). Does not excuse `art` live `A2`/`A9` or missing `A15–A17` staging. | `assets` / `art.style` PASS; no failing check excused in Runs 2/2b/2c. |
+
+## 5. Known problems (O-8: fix rounds cut after round 3)
+
+Rounds used / left at O-8 (`PROGRESS.md`): **art/look** `3 of 3` (0 left; round 3 = `art-review-3` review only), **readability** `2 of 3` (1 left; now **PASS** in `verify-2b`), **phone** `2 of 3` (1 left), **blind-driven play** `3 of 3` (0 left; round 3 = `blind-3` review only; earlier O-6 slice rounds `3 of 3` used), **onboarding** `1 of 3` (2 left; now **PASS** in `verify-2b`), **harness G6/G7** `3 of 3` (0 left).
+
+### Art-review-3 (`agent-book-game/qa/art-review.json`; art/look 3 of 3 used, 0 left, review only)
+- `art-review-3` overall: verdict **FAIL**, mean **2.9** (animation 2, effects 2, life 2; silhouette 3, material 3, lighting 3, composition 3, ui 3; palette 4, identity 4); motion not assessed (still captures only; later benches reached by seeding save) — `agent-book-game/qa/art-review.json` (art/look 3 of 3).
+- `art-review-3` ruling sheet (`effects`, major): covers the bench, lamps, and Clerk (~65% at 1280×800, ~80% bottom at 390×844) by 450 ms after Send so lamp burn-out and stars appear only as sheet text — `qa/sessions/art-review-2026-12-12T09-07-58-982Z-zzCpac/shots/d07-wrong-send.png`, `d09-result.png`, `p03-ruling.png` (art/look 3 of 3).
+- `art-review-3` `"More below"` pill (`ui`, major): scroll pill sits over ruling text (`"before the second"` on desktop; `"It belongs at the annex door"` on phone) — `qa/sessions/art-review-2026-12-12T09-07-58-982Z-zzCpac/shots/d09-result.png`, `p03-ruling.png` (art/look 3 of 3).
+- `art-review-3` room backdrop & cast (`life`, major): same Clerk portrait, yellow disc, pipe, and dashed lamp header band in every room/bench with no room backdrop or second character (needs owner picture) — `qa/sessions/art-review-2026-12-12T09-07-58-982Z-zzCpac/shots/d13-bench-late.png`, `d06-bench-first.png`, `d12-bench-mid.png`, `d11-lab.png` (art/look 3 of 3).
+- `art-review-3` reading panels & index (`ui`, major): book page ~45% empty below text at 1280×800; S001 leaflet clips its 6th key point mid-row with two dark corner tick marks while S075 uses a soft fade; Index is a plain 83-row text list — `qa/sessions/art-review-2026-12-12T09-07-58-982Z-zzCpac/shots/d03-book.png`, `d02-leaflet.png`, `d10-index.png` (art/look 3 of 3).
+- `art-review-3` phone late bench (`composition`, major): at 390×844 room pill clips to `"Press and Ann..."`, ~200 px dead cream band sits between bench panel and instruction line, Clerk ~100 px tall — `qa/sessions/art-review-2026-12-12T09-07-58-982Z-zzCpac/shots/p02-bench-late.png` (art/look 3 of 3, phone 2 of 3).
+- `art-review-3` phone early bench S007 (`composition`, major): tutorial tags (`"hook"`, `"ribbon end"`) sit on the ribbon target and pin rings are ~24 px — `qa/sessions/art-review-2026-12-12T09-07-58-982Z-zzCpac/shots/p01-bench-early.png` (art/look 3 of 3, phone 2 of 3).
+- `art-review-3` minors (`ui`, `composition`): desktop pipe/violet lamp bar repeats unchanged and late-bench slip shadow touches instruction line (`d13-bench-late.png`); desktop title card covers lower half of Clerk and arch (`explore-title-desktop.png`) — `agent-book-game/qa/art-review.json` (art/look 3 of 3).
+
+### Blind-3 (`agent-book-game/qa/playtest-v2.json`; blind-driven play 3 of 3 used, 0 left, review only)
+- `blind-3` ending (`FAIL`): blind player never reached the chapter ending (step cap: played Entry, Tube Room, and Warm Shelf step 5 of 17 at 1280×800; saw title, room card, leaflet, Reasoning capsule 2 at 390×844; all sends 3 stars, 0 console errors) — `agent-book-game/qa/playtest-v2.json`, `qa/blind/play-Y7x1s4/1.png`, `2.png` (blind-driven play 3 of 3).
+- `blind-3` Attention bench capsule 2 S014 (P2): prompt asks about `"position 1 ('s)"` while blocks are numbered 1–4 (`'s` is block 2) and ruling says `"Block 2, 's"` (off-by-one numbering) — `qa/blind/play-Y7x1s4/3.png` (blind-driven play 3 of 3).
+- `blind-3` Run Loop bench S009 capsules 1–3 (P2): dials start blank, require inferring arithmetic and leaflet cap rule from a small caption, reading like a quiz form — `qa/blind/play-Y7x1s4/4.png` (blind-driven play 3 of 3).
+- `blind-3` Reasoning bench capsule 1 S016 (P2, 1280×800): disables six jargon-named Service wall doors (`Broken seal`, `Tool bell`, etc.) until pickup, then reads like a six-answer menu — `qa/blind/play-Y7x1s4/5.png` (blind-driven play 3 of 3).
+- `blind-3` Reasoning bench S016 at 390×844 (P2): Service wall doors and Probe sit below the fold of the scrolling play pane with no cue — `qa/blind/play-Y7x1s4/6.png` (blind-driven play 3 of 3, phone 2 of 3).
+- `blind-3` ruling separator (P3): post-bench ruling joins `"Stars for this capsule: 3 This bench is filed: +1 point."` with no separator — `qa/blind/play-Y7x1s4/8.png` (blind-driven play 3 of 3).
+- `blind-3` internal ID label (P3): ruling primary button reads `"On to leaflet S008"` / `"S010"` instead of the leaflet topic name — `qa/blind/play-Y7x1s4/9.png` (blind-driven play 3 of 3).
+- `blind-3` clipped key-point list (P3): leaflet key-point lists cut off at the bottom with fade and no `"more below"` hint (at 390×844 point 5 clips) — `qa/blind/play-Y7x1s4/10.png` (blind-driven play 3 of 3).
+- `blind-3` stray `"1"` glyph (P3): Attention bench capsule 1 (1280×800) shows a stray `"1"` under the test-lane bottom edge — `qa/blind/play-Y7x1s4/11.png` (blind-driven play 3 of 3).
+- `blind-3` Lab card S011 (P3): Tube Room step 9 shows unexplained `"BOOK RATING ★☆☆"` and large empty space — `qa/blind/play-Y7x1s4/12.png` (blind-driven play 3 of 3).
+
+### S007 Messages bench items still open
+- S007 capsule 1 `"pin"` wording (`blind-3` P3): `"pin"` reads as an unusual verb for flagging an unfixable fault (`"A pin marks a fault you cannot fix"`) — `qa/blind/play-Y7x1s4/7.png` (blind-driven play 3 of 3).
+- S007 phone early-bench tags and pin size (`art-review-3` major): at 390×844 `"hook"` and `"ribbon end"` tags sit on the ribbon target and pin rings are ~24 px — `qa/sessions/art-review-2026-12-12T09-07-58-982Z-zzCpac/shots/p01-bench-early.png` (art/look 3 of 3, phone 2 of 3).
+- S007 `.ptag` over hook knob on phone (`fix-phone-b`): callout tag overlaps the hook knob at phone widths — `docs/progress-archive.md` (phone 2 of 3).
+- S007 phone `"Hangs here too"` ribbon shift (`fix-play-b`): `"Hangs here too"` tag adds ~14 px to its slip at 390×844, shifting that slip's ribbon end down 14 px — `docs/worker-notes/fix-play-b.md` (blind-driven play 3 of 3, phone 2 of 3).
+- S007 capsule overlay scroll & ribbon/tag sync (`s007-endrow`, `slice-fix-5`): capsule scrolls 4 px at rest on phone (`svg.over` 424 px vs padding box 420 px), drawn ribbons and tags do not follow inner scroll, 360×640 capsule scrolls, uneven slip-body left column at 390×844 — `docs/worker-notes/s007-endrow.md`, `docs/worker-notes/slice-fix-5.md` (O-6 slice 3 of 3, phone 2 of 3).
+- S007 id pill wrap & phone hall-map hiding (`PROGRESS.md` `## Next`): listed in `PROGRESS.md` open items (`fix-play-b` later set `white-space: nowrap` and re-weighted S007 slips at 1280; phone S007/S009 still hide the hall map to fit the progress note) — `PROGRESS.md`, `docs/worker-notes/fix-play-b.md` (phone 2 of 3).
+
+### `ga verify` FAIL, HUNG, and NOT_RUN checks (harness G6/G7: 3 of 3 used, 0 left)
+- `spec` **FAIL** (Run 2c) & stale `review`: `review` was not re-run after `review-2` (`fix-look-b`, `fix-play-b`, `fix-onboard` changed the build), so all 19 rows are `not_assessed` (`review belongs to an older playable build`); `review-2` itself flagged `R1` (F-1 41 read steps vs 42 units), `R13`/`R14` partial, and `R19` licence — `.logs/report-verify-2c.log`, `agent-book-game/qa/review.json` (review stale).
+- `blind` **FAIL** (Run 2c): `"the blind player never reached an ending"` — `.logs/report-verify-2c.log`, `agent-book-game/qa/playtest-v2.json` (blind-driven play 3 of 3).
+- `art` **FAIL** (Run 2c): live `A2` (`outsideShare: 1` × 14) and `A9` (`contentShare` 0.16–0.40) failed; `A1`/`A8` `NOT_RUN` (`stage could not be captured`); `A15–A17` staging evidence missing (needs full-room picture / `__GA_ART_STAGE__` or `art.staging.grounding: "not-applicable"`) — `.logs/report-verify-2c.log`, `agent-book-game/qa/subsets/spec-blind-art-ux/verification.json` (art/look 3 of 3, G6/G7 3 of 3).
+- `ux` **HUNG** (Run 2c): silent 15 min after `[ga] ux started`, stopped at 11:36 (exit 144; subset JSON recorded page crash) — `.logs/report-verify-2c.log`, `docs/verify/2026-12-12-run2.md` (G6/G7 3 of 3).
+- `controls` **NOT_RUN** (Run 2b): `"No data-ga-state on <html>"` because the game does not use Game-Anything's `ga-kernel.js` — `.logs/verify-2b-ga-a.log`, `agent-book-game/qa/subsets/onboarding-controls/verification.json` (G6/G7 3 of 3).
+- `copy` **FAIL** (Run 2): 4 S001 key points in `content/ch2-key-points.json` lines 11–14 read above grade 9 (maxReadingScore 14.7) — `.logs/verify-2-ga-b.log`, `agent-book-game/qa/subsets/render-input-readability-copy-firstlook-anim-production/verification.json` (G6/G7 3 of 3).
+- `i18n` **FAIL** (Run 2): `1001/informed/desktop/en` and `phone/en` step 0 `"Leaflet"` (`rail.r`) clips in order rail — `.logs/verify-2-ga-c.log`, `agent-book-game/qa/subsets/i18n-feel-world/verification.json` (G6/G7 3 of 3).
+- `world` **FAIL** (Run 2): world fills 10% desktop (need ≥ 60%), 12% phone (need ≥ 50%), 16% world actions (need ≥ 60%), 8 shots < 45% (DOM cards on cream page with no full-room picture) — `.logs/verify-2-ga-c.log`, `agent-book-game/qa/subsets/i18n-feel-world/verification.json` (G6/G7 3 of 3, art/look 3 of 3).
+- `outcome` **FAIL** (Run 2): informed wins 58% (7/12, < 60%), random 35% (14/40, > 5%), idle 0/6, no agent ever lost — `.logs/verify-2-ga-e.log`, `agent-book-game/qa/subsets/outcome/verification.json` (G6/G7 3 of 3).
+- `difficulty` **FAIL** (Run 2): only 2 measurable beats (`bench` 1854, `ruling` 1829; `opening` and `closing` 0); K8, K12, K13 (plus 31 other K rules) appear in no beat — `.logs/verify-2-ga-f.log`, `agent-book-game/qa/subsets/difficulty/verification.json` (G6/G7 3 of 3).
+- `dominance` **HUNG** (Run 2): silent 17 min after `[ga] browser started: chromium`, stopped by PID (31/40 `mono:gauge` episodes saved) — `.logs/verify-2-ga-g.log`, `docs/verify/2026-12-12-run2.md` (G6/G7 3 of 3).
+- `groundTruth` **HUNG** (Run 2): silent 15.5 min after `[ga] browser started: chromium`, stopped by PID (`mis:K12` 5/12 saved; `determinism`, `env`, `mastery` unreached in Run 2 / `NOT_APPLICABLE` per `ga.json`) — `.logs/verify-2-ga-h.log`, `docs/verify/2026-12-12-run2.md` (G6/G7 3 of 3).
+- `firstlook` **NOT_RUN** (Run 2): needs independent newcomer review in `qa/firstlook.json` — `.logs/verify-2-ga-b.log` (not started).
+
+### Open items from `PROGRESS.md` `## Next` and worker notes
+- `docs/concept.md` §7 specifies reading sheet 620 px, built 720 px (`app`/CSS) — `PROGRESS.md` `## Next` (readability 2 of 3).
+- PLAN §6: per-step lamps reset on reload (`game.js` does not persist `at.lamps`; also goal 8 of `fix-play-b`) — `PROGRESS.md` `## Next`, `docs/worker-notes/fix-play-b.md` (blind-driven play 3 of 3).
+- `ga verify` U28/U7 unmeasured — `PROGRESS.md` `## Next` (G6/G7 3 of 3).
+- Key-point bullet tap jump to a later book page untested — `PROGRESS.md` `## Next` (untested).
+- Reading page counts depend on host machine math and fallback fonts (`Temml-Local.css`) — `PROGRESS.md` `## Next`, `docs/verify/pages.md` (default accepted).
+- Pager tick dots cap at 5 pages — `PROGRESS.md` `## Next` (UI limit).
+- Footnote popover and figure lightbox not exercised by an automated check — `PROGRESS.md` `## Next` (untested).
+- `roundHalfUp` copied across multiple engines (hoist to `engine/num.js` in P5) — `PROGRESS.md` `## Next` (P5 cleanup).
+- E-18 draw variety outside `billing` deferred to P5 — `PROGRESS.md` `## Next` (P5).
+- `compression` odd seeds never draw a `usage` counter-case — `PROGRESS.md` `## Next` (engine).
+- `pet-shop` runner clock costs are a worker default — `PROGRESS.md` `## Next` (design/engine).
+- `pet-shop` plugin fetches its wall file itself instead of inline `cagesFile` in `chapter.cases` (E-23, P5) — `PROGRESS.md` `## Next` (P5).
+- `injection` has no `refusal` export (unreachable while Probe button is disabled without a route) — `PROGRESS.md` `## Next` (engine/bench).
+- Phone `S009` run-loop layout: `PROGRESS.md` `## Next` notes test lane found by scrolling (`fix-play-b` moved test lane onto first screen at 390×844, leaving third dial cut at fold and end flag below fold) — `PROGRESS.md` `## Next`, `docs/worker-notes/fix-play-b.md` (phone 2 of 3, blind-driven play 3 of 3).
+- Phone `S007`/`S009` hide the hall map to fit the progress note — `PROGRESS.md` `## Next` (phone 2 of 3).
+- Shared `.hint` slot in `style.css` (`left:420px; top:-190px`) hits wrapped customer slips — `PROGRESS.md` `## Next` (art/look 3 of 3).
+- Clerk slip overlaps the hint at 1280 on long questions — `PROGRESS.md` `## Next` (art/look 3 of 3).
+- 601–1199 px viewport widths and full-chapter keyboard play not checked (J9 covered S001–S006 + S007) — `PROGRESS.md` `## Next` (untested).
+- Bench CSS `:focus-visible` overrides must keep the 3 px outline — `PROGRESS.md` `## Next` (maintenance constraint).
+- `attention` matrix `"one more row"` what-if not built — `PROGRESS.md` `## Next` (feature gap).
+- Clerk strip shrink on `pet-shop` (S065) not done — `PROGRESS.md` `## Next` (art/look 3 of 3).
+- `skills` reference folders identical per case — `PROGRESS.md` `## Next` (bench UI).
+- `ga shots` hangs at 0% CPU on most bench runs (covered by P4 `art-review` and `ga verify`) — `PROGRESS.md` `## Next` (harness).
+- Phone 320–360 px remaining overlaps (`fix-phone-b`, `fix-look-b`): `.pc-cut.edge` over block labels (S020, S040), S065 `.ps-runner` touches `.ps-note` at 320, S011 `pill.fwd` touches Lab chip at 320, S034 scrolls at 360/320, S019/S068 bands 275–310 px at 320, S068 clipped `"80% line"` and wrapped `"tokens in"` at 320 — `docs/progress-archive.md` (phone 2 of 3, readability 2 of 3).
+- Bench-internal text 15–17 px in `billing` and `compression` (S036 lists 9) and small text sizes kept at 601–899 px (`fix-look-b`) — `docs/progress-archive.md` (readability 2 of 3).
+- Seed-1 `?fast=1` onboarding trade-off (`fix-onboard`): `ga-adapter.js` skips `reset()` on `fast=1` for `seed <= 1` so onboarding shows 2 actions (`PASS`), meaning a seed-1 replay that never calls `reset()` starts at the title — `docs/progress-archive.md` (onboarding 1 of 3).
+- `domain-review` confirmation: `qa/ground-truth.json` `domainReviewer` is agent-reviewed and still needs human/owner confirmation on source book lines — `docs/worker-notes/domain-review.md` (domain-review 1).
+
+## 6. Defaults taken without asking the owner
+
+Under owner decision O-5 ("run to the end", no owner questions between gates):
+
+### Lead 10 defaults (`docs/progress-archive.md`)
+- **K36 left without key points**: `tools/check-key-points.mjs` (lines 85–93) accepts only bullets inside `chapter2.md` `L` line ranges, whereas K36 cites `"Chapter 2, answer 4"` in `reference-answers-ch2.md` with no chapter line range; ruling shows K36's statement only. Reason: avoid loosening the line checker or fabricating chapter lines without the owner.
+- **J1 `"every screen fits"` counts scroll-frame contents**: J1 treats content inside a scrolling frame as fitting when the frame sits inside the viewport (S001, S002, S004–S006 key-point lists scroll inside their sheet at 390×844; rail is a swipe strip). Reason: plan default without pausing for an owner question; noted here if a stricter zero-scroll rule is wanted.
+- **`chapter-end.webp` shown twice**: used for both the `close` room opening (`S074`) and the chapter-complete scene. Reason: 15 owner images provide no distinct `close` room picture; surfaced at GATE 4 if the owner wants a separate picture.
+- **Cache-cost `cost.why.first` shown on request 1 of every case**: adds `"The first write carries an extra charge, and the key prices every request through the cache."` (book L588 + `cost.hint`) on request 1 instead of adding a new `cost.keyLoss` key. Reason: minimal ruling clarification for K19/F-5 without introducing unapproved copy.
+- **J1–J10 runner and late-state seeding**: journeys use `node:test` + `playwright` (`@playwright/test` not installed) starting `tools/serve-headers.mjs`, and J3/J6/J7 seed late progress (`__abg.jump`/`finishAll`/`?step=` or `localStorage`) rather than replaying 83 steps linearly in each test. Reason: fits installed dependencies and keeps the suite under 2 minutes.
+
+### Lead 11 defaults (a)–(e) (`PROGRESS.md`) and P4 review defaults
+- **(a) S001 key-point wording kept as written (`copy` FAIL)**: the 4 S001 key points (`content/ch2-key-points.json` lines 11–14) remain verbatim from the book; G6/G7 spent all 3 rounds, so `fix-ga-c`'s plainer wording goes to GATE 4 for owner approval. Reason: key-point wording is owner-approved book content (O-1) and the round limit is spent.
+- **(b) No full-room background images added (`world` FAIL, `art` A2/A9/A15–A17)**: `world` (10%/12% vs 60%/50%) and `art` A2/A9/A15–A17 need a full-room picture beneath the DOM cards. Reason: no new images may be made without owner approval (O-4); raised as a GATE 4 decision.
+- **(c) R19 licence metadata left untouched**: `game/assets/manifest.json` records the 17 book figures as `LicenseRef-Owner-Authorized` (`scope: private`) while `requirements.json` R19 and `ruleSources` state `Apache-2.0`, and no workspace-root `THIRD_PARTY_NOTICES.md` exists. Reason: figures were delivered/authorized by the owner; listed for owner confirmation at GATE 4.
+- **(d) Harness episode stepping and invisible `idle` control**: `__GA__` plays one bench per episode (`episodeStep`, in-memory save) and mounts a 1 px invisible `[data-ga-action="idle"]` element (`aria-hidden`, `tabindex="-1"`). Reason: satisfies Game-Anything's episode and `input` checks without exposing a visible idle button to players.
+- **(e) Clerk `requestAnimationFrame` motion loop (`app.js`)**: drives `.window .clerk` `scale`/`rotate`/`translate` via `requestAnimationFrame` instead of CSS keyframes (`reduced-motion` clears inline styles to keep it still). Reason: `ga verify --only anim` disables CSS animations/transitions and inspects clock-driven motion.
+- **`review` not re-run after `review-2`**: `qa/review.json` was left at `review-2` even though `fix-look-b`, `fix-play-b`, and `fix-onboard` changed the build afterwards (causing `ga verify --only spec` to report all 19 rows `not_assessed`). Reason: O-7 handover and O-8 cutting P4 fix rounds; `review` re-run moves to Stage B after GATE 4 fixes.
+- **`domain-review` `knowledge.json` updates**: updated only the `verification` text of 9 rules (`K8, K19, K20, K23, K26, K32, K38, K40, K42`) to match oracle data and engines (`rule` and `source` unchanged). Reason: align verification criteria with the verified oracle without altering book rules.
+
+## 7. Prompt findings F-1 to F-5
+
+| # | Spec section | Prompt says | Data needs | Built |
+| --- | --- | --- | --- | --- |
+| F-1 | §0 Scope, §3, J3 | "42 reading units", "41 reading steps", and J3 "every unit in `sections.json` was shown" | Unit `thought-questions` (lines 1113–1123) has no read step in `coverage-map.json` | Its text opens S075 as paged reading, so every unit is shown (PLAN I-1) |
+| F-2 | §0 `requirements.json` | `ruleSources` from `data/knowledge-rules.json` | its `scope` is free text; the Game-Anything schema needs `public`/`private` | `public`, text moved to `summary` |
+| F-3 | data | `sections.json` `footnoteRefs` | `research-extension-editable-and-composable-kv-cache` lists `[]` but its text cites `ch2-2` | refs built from the text (R13) |
+| F-4 | §4, J3 | the full chapter text is read in the world; J3 "every unit in `sections.json` was shown" | owner decision O-1: key points first, full text on tap | J3 checks key points shown and full text reachable for every unit |
+| F-5 | §3 cache-cost (S023), K19 | the concept and K19's knowledge entry treat a single request as a plain stamp (no cache write pays off) | `data/expected/cache-cost.json` keys `cost-single-request` as `write` (saved −2,500) | built to the answer key; the ruling's till shows the net loss |
+
+## 8. For the owner at GATE 4
+
+1. **Accept plainer S001 key-point wording (`ga verify --only copy`)**: approve replacing `content/ch2-key-points.json` lines 11–14 with `fix-ga-c`'s wording (which made `--only copy` PASS) or keep the current lines:
+   - `"Every judgment the model makes rests on the information it receives at that moment."` → `"Every choice the model makes rests on what it knows at that moment."`
+   - `"Context engineering is the work of selecting, organizing, and updating that information."` → `"Context engineering means choosing, ordering and updating that information."`
+   - `"That information includes system instructions, tool definitions, user requests, message history, and task state."` → `"It covers system rules, tool lists, user requests, past messages and task state."`
+   - `"Before each model call, the Harness assembles the task background and latest progress into an input."` → `"Before each model call, the Harness packs the task background and latest progress into one input."`
+2. **Full-room backdrop pictures.** Decide whether to add one picture per room to address the world fill and art findings. The staging checks also need valid staging evidence.
+3. **R19 licence wording**: confirm whether to update `game/assets/manifest.json` (`LicenseRef-Owner-Authorized`, `scope: private`) and add a workspace-root `THIRD_PARTY_NOTICES.md` to match R19 (`Apache-2.0`), or update R19 to confirm owner-authorized status for the 17 figures.
+4. **Which known problems to fix after GATE 4**: choose which items from Section 5 to fix in Stage B (e.g., `blind-3` P2s on S014 off-by-one numbering, S009 form feel, S016 six-door menu / phone doors below fold; `art-review-3` ruling overlay timing and `"More below"` overlap, S001 6th bullet clip, phone 200 px cream gap and S007 tags/pins; `i18n` `"Leaflet"` clip; `outcome` / `difficulty` / `ux` / `dominance` / `groundTruth` harness hangs; `controls` kernel vs opt-out; `at.lamps` reload persistence; K36 key points; stale `review` re-run).
