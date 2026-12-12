@@ -28,7 +28,8 @@ Lead 10 rows (7) moved word for word to `docs/progress-archive.md` under "Lead 1
 | e2e-c (`6cfdaa8`) | 1 (J8 offline PASS 390/1280; 4 unit-test fixes; KV bench test 9/9) | diff stat (tests only), check 75/0 |
 | bench-fix (`9eab774`, sw `02aae52`) | 1 (items 1–4, 6 done; J3 4/4 0 console errors; item 5 over cap) | diff read (prompt-rules `touched`/`none:apply`, compression CSSOM), check 75/0, sw 204 |
 | s007-endrow (`9e0d374`) | 1 (S007 capsules 1–3 clear End at 390; 1280 unchanged; S065 320 px hatch clip measured, not fixed: shared phone hatch rules use fixed px for 390, proposed `@media (max-width: 381px)` in its notes) | diff read (CSS only), check 75/0, sw 204 |
-| final round on `1203584` | running: verify-1 (5466–5467), review (5472), art-review (5473), blind (5474); review sessions `review-…CrRMBN`, `art-review-…qF4Mdl`, blind `ga-blind-sBaEpC` | — |
+| final round on `1203584` | verify-1 FAIL (`19a261b`, `docs/verify/2026-12-12.md`: units 389/406, e2e 54/54, pages 210/210, headers PASS, ga verify 5 PASS / 11 FAIL / 5 NOT_RUN, hung after blind, stopped by PID); review FAIL; art-review FAIL 2.8; blind NOT_RUN (step cap) | imports done |
+| fix round 1 on `69a4584` | running: fix-units (G1–G5, n 65), fix-play (index `built()`, blind S007/S009/reload, n 66), fix-ga (G6–G7, n 67–68), fix-look (art 1, 2, 4, 5 and G8, n 69); next: fix-phone (art 3, S065 320/360 hatch, dock, Lamps caption, ribbon targets, n 70) | — |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 11 resumed after HANDOVER READY: phase 4, `112c7b3`)
