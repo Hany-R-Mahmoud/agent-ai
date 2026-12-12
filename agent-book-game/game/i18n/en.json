@@ -1245,7 +1245,7 @@
   "cmp.layer.4": "Archival summaries",
   "cmp.layer.5": "Whole-session compression",
   "cmp.path": "Failure path",
-  "cmp.pathText": "Retry cap or circuit breaker, save a recoverable state, then shrink the input or hand off to a human.",
+  "cmp.pathText": "Cap the retries and stop the loop. Save a state you can recover. Then shrink the input or hand off to a person.",
   "cmp.pathPin": "Failure-path card, loose. Tap to pin it to the situation card.",
   "cmp.pathUnpin": "Failure-path card, pinned to the situation card. Tap to unpin it.",
   "cmp.pathPinned": "pinned to the situation",
