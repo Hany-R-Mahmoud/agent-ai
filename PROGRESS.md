@@ -116,7 +116,7 @@ Chapter 3 run (owner: "execute", 2026-12-12; execution prompt `prompts/library/c
 - Chapter 3 follow-ups (owner U36, 2026-12-13): three checks fixed (`copy` and `i18n` pass; `spec` needs a full independent review: the 2026-12-13 review was blocked by the harness because it covered a partial playthrough; findings R4, R30, R34 fixed in `ch3-f2-review`). Variety: 10 challenges in 6 families (sort-bins 3, compression 2, rank-list 1 new, pet-shop 2, prompt-rules 1, run-loop 1), new benches styled.
 
 Chapters 4 to 10 queue (owner, 2026-12-13: "ابدأ تنفذ في الsections اللي بعد كده بالترتيب in queue من 4 لغاية 10"; placeholders for art; lead Opus 5.5 high; executor Sonnet 5.5 through the Agent tool from Chapter 4; Sol or Antigravity only when needed or for a second opinion). Packages `prompts/library/collections/ai-agent-book-games/0N-agent-book-chN/`. Generic briefs: `docs/briefs/book-stage-a.md`, `book-stage-cd.md`, `book-stage-e.md`. Per chapter: A (package), C+D (build and play every room), E (checks once), commit `Chapter N closed`.
-- [ ] Chapter 4
+- [ ] Chapter 4: A done (4 rooms, 53 steps, 9 challenges: sort-bins 3, prefix-cache, skills, injection, retry-ledger (new), delegate 2; check 18/18). C+D running (`chN-build`).
 - [ ] Chapter 5
 - [ ] Chapter 6
 - [ ] Chapter 7
