@@ -29,7 +29,11 @@ Lead 10 rows (7) moved word for word to `docs/progress-archive.md` under "Lead 1
 | bench-fix (`9eab774`, sw `02aae52`) | 1 (items 1–4, 6 done; J3 4/4 0 console errors; item 5 over cap) | diff read (prompt-rules `touched`/`none:apply`, compression CSSOM), check 75/0, sw 204 |
 | s007-endrow (`9e0d374`) | 1 (S007 capsules 1–3 clear End at 390; 1280 unchanged; S065 320 px hatch clip measured, not fixed: shared phone hatch rules use fixed px for 390, proposed `@media (max-width: 381px)` in its notes) | diff read (CSS only), check 75/0, sw 204 |
 | final round on `1203584` | verify-1 FAIL (`19a261b`, `docs/verify/2026-12-12.md`: units 389/406, e2e 54/54, pages 210/210, headers PASS, ga verify 5 PASS / 11 FAIL / 5 NOT_RUN, hung after blind, stopped by PID); review FAIL; art-review FAIL 2.8; blind NOT_RUN (step cap) | imports done |
-| fix round 1 on `69a4584` | running: fix-units (G1–G5, n 65), fix-play (index `built()`, blind S007/S009/reload, n 66), fix-ga (G6–G7, n 67–68), fix-look (art 1, 2, 4, 5 and G8, n 69); next: fix-phone (art 3, S065 320/360 hatch, dock, Lamps caption, ribbon targets, n 70) | — |
+| fix-units (`86fc17d`) + fix-units-b (`384c4f1`) | 2 (cap after 5 files; fresh worker for 10): all 15 failing unit files fixed, every one a stale test (cited commit) or a test wrong from the start; no game change | diff read (assert lines 11 removed, 31 added; no skips), check 75/0 |
+| fix-ga (`6b94d63`) | 1, cap: harness episode = one bench by seed on an in-memory save (`episodeStep`), `onboarding.firstAction`, `anim.cases`, idle control, title pulse; render, input PASS with `--only` | diff read, check 75/0, sw 204 |
+| fix-look (`6bc660e`) | 1: Clerk moods (idle, wrong shake, win hop, ruling portrait), S073 desk and door, S011 band, heading focus, title edges, 18 px labels | diff read (JS), check 75/0, sw 204 |
+| fix-play (`0db9e7c`) | 1: index lists S075–S083; S009 start mark and wrong-Send direction; S007 shared-hook note (the engine never bumped a ribbon: two ribbons share the hook), hint without the answer; `save.js` keeps `at.stars`; `game.js` reload patch handed to fix-ga-b | diff read (save, index), check 75/0, sw 204 |
+| fix round 2 on `2562210` | running: fix-phone (n 70, from `6bc660e`), fix-ga-b (reload patch, tests, copy/firstlook, anim, G7; n 72–73) | — |
 
 ## Executor notes
 Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 11 resumed after HANDOVER READY: phase 4, `112c7b3`)
