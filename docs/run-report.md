@@ -30,7 +30,7 @@ Use the Gate 4 report as the baseline. Record a commit and direct check for each
 
 | Group | Findings from Gate 4 | Acceptance evidence |
 |---|---|---|
-| Reading and text | S001 wording, leaflet rail and key-point clipping, overflow cues, ruling separator, next-leaflet ID, plain index, reading sheet and book space, pagination, bullet jump, footnotes and figure lightbox. | Copy and i18n checks, reading journeys, narrow and wide screenshots. |
+| Reading and text | S001 wording, leaflet rail and key-point clipping, overflow cues, ruling separator, next-leaflet ID, plain index, reading sheet and book space, pagination, bullet jump, footnotes and figure lightbox. | `d403a3f`, merged at `579019b`. Worker: copy and readability PASS. Lead: `node --test --test-concurrency=1 tests/gate4-reading-r1.test.mjs tests/e2e/reading-r1.test.mjs` 6/6, including live resize and narrow/phone/desktop coverage. Overall i18n remains open below. |
 | Rooms, artwork and rights | A distinct full-room backdrop in every room, Clerk and header repetition, ruling overlap and timing, late phone room badge and empty band, minor art overlaps, R19 mismatch, world and art staging. | Verify room images and credits, desktop and phone stage geometry, show motion evidence, rerun world and art checks. |
 | Blind play and phone benches | S007 pin wording, labels, rings, scroll and ribbon alignment, hall map and room badge. S009 dials, flags and scroll. S014 numbering and stray glyph. S016 jargon, selector feel and below-fold actions. S011 lab rating. Shared hint/focus, narrow overlaps and bench font sizes, S065 Clerk shrink. | Fresh run reaches the ending. Targeted checks at the affected sizes and with keyboard input. |
 | Challenge behavior and persistence | Save lamps per step, money rounding duplication, drawer variety, compression usage on odd seeds, pet-shop clock and wall data, injection refusal, attention extra row, skill folder variety. | Deterministic cases, reload and transfer checks, engine and oracle agreement. |
@@ -51,6 +51,7 @@ Use the Gate 4 report as the baseline. Record a commit and direct check for each
 - 2026-12-12 12:30 EET — The owner supplied Gate 4 feedback and requested fixes for every finding. B1 started.
 - 2026-12-12 12:31 EET — B1 DONE. The owner feedback is recorded and the old review server stopped. B2 starts with reading and text.
 - B2 baseline: `node --test tests/save.test.mjs tests/attention.test.mjs tests/reasoning.test.mjs tests/run-loop.test.mjs` passed 39/39 before changes. `content/rooms.json` maps the eight rooms to eight distinct existing owner-supplied WebP files. Rendering them during play is still pending.
+- 2026-12-12 13:18 EET — Reading round 1 merged at `579019b`. Lead review added rail recalculation on resize, disposed the reader's observer and key handler, and corrected index focus. `node tools/build-data.mjs && node tools/build-sw.mjs && node tools/check.mjs`: 0 data/chapter problems, service worker `87a7728108fc`, 75 files checked, 0 failed. Started the room-art round.
 
 ## Defaults taken without asking the owner
 (each with its reason)
@@ -62,3 +63,5 @@ Use the Gate 4 report as the baseline. Record a commit and direct check for each
 (what failed, where, evidence path)
 
 - Stage B starts from the verified Gate 4 baseline. Findings stay open until a check confirms the fix.
+- Reading round's `ga.mjs verify agent-book-game --only copy,readability,i18n --details` passed copy and readability. i18n still reports a desktop billing hint covering `span.eg` at step 20 and K26 ruling text clipping in its scrollbox on phone steps 5 and 40. Passed to the bench and room briefs. The old step 0 Leaflet clip no longer appeared.
+- Reading round could not collect harness stills. `ga.mjs shots agent-book-game` stayed at 0% CPU for 120 seconds and produced no `qa/shots`. Browser assertions independently passed the listed reading scenarios. The harness round owns the shots diagnosis.
