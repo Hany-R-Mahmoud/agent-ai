@@ -44,3 +44,17 @@ U35, owner's exact words:
 > والـ local أو الـ indexed DB بيحطس بالـ progress بتاعك في كل متصفح عشان يبقى معروف إن أنت خلصت حاجة معينة أو هكذا.
 
 Lead reading: "sections" are the book chapters in the hall. Every built chapter opens with no lock; entering one before the earlier chapters are done shows a notice that it is better to go in order, with "Go anyway" and "Back". Progress stays per browser in `localStorage`, as it is now. Brief: `docs/briefs/ch1-e2-open-chapters.md`.
+
+## Round 5 (owner, 2026-12-13, after the Chapter 3 close)
+
+U36, owner's exact words, replying to the lead's list of open items:
+
+> Okay صلح دولت.
+
+(on: "تلات فحوص فشلت، وما فيش ولا واحد منهم من الفصل التالت" — `i18n` Chapter 2 billing clips, `copy` long sentence, `spec` needs a review)
+
+> Yes, we need some varieties here.
+
+(on: "التنوع في اللعب: تمانية من العشر تحديات من نوع واحد، وهو فرز الكروت")
+
+Lead reading: fix the three failing checks. The `copy` sentences are Chapter 2 key points (our text, `content/ch2-key-points.json` lines 23–24); plainer key points are now approved, and the book text in `data/book/` stays verbatim. `spec` needs a `review` of the current build, which the owner now asks for. Chapter 3 gets more challenge variety: fewer `sort-bins`, other families where the book supports them, and a new family where none fits.
