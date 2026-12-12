@@ -19,7 +19,6 @@ code, pre { font-family: var(--font-mono); font-weight: 600; }
 /* hatch: the bright wall behind the capsule */
 .hatch { position: relative; flex: none; height: var(--hatch-h); overflow: hidden; background-color: var(--violet-tint); background-image: var(--dots-violet); background-size: var(--dots-size); border-bottom: var(--bw) solid var(--fg); }
 .hatch::before { content: ""; position: absolute; left: 30px; top: -18px; width: 380px; height: 380px; border-radius: 50%; background: var(--amber); }
-.hatch::after { content: ""; position: absolute; left: 1190px; top: 40px; width: 64px; height: 56px; background: var(--mint); clip-path: polygon(50% 0, 0 100%, 100% 100%); }
 .hatch > * { z-index: 1; }
 .window { position: absolute; left: 72px; top: 16px; width: 296px; height: 312px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-pop); overflow: hidden; }
 .sill { position: absolute; left: 56px; top: 322px; width: 328px; height: 16px; background: var(--pink); border: var(--bw) solid var(--fg); border-radius: var(--r-full); box-shadow: var(--shadow-sm); }
@@ -44,7 +43,8 @@ code, pre { font-family: var(--font-mono); font-weight: 600; }
 .hallmap .here { background: var(--violet-deep); border-style: solid; box-shadow: 0 0 0 3px var(--violet-tint), 0 0 0 5px var(--fg); }
 
 /* desk, capsule, slips */
-.desk { position: relative; flex: 1; min-height: 0; padding: 12px 36px 12px; display: grid; grid-template-columns: 1fr 88px; gap: 24px; }
+.desk { position: relative; flex: 1; min-height: 0; padding: 12px 36px 12px; display: grid; grid-template-columns: 1fr 88px; gap: 24px; align-content: center; }
+.desk:has(> .capsule.empty) { align-content: stretch; }
 .capsule { position: relative; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-lg); box-shadow: var(--shadow-pink); padding: 18px 20px 90px; min-height: 0; }
 .capsule.empty { grid-column: 1 / -1; padding: 0; box-shadow: var(--shadow-card); background-image: var(--dots); background-size: var(--dots-size); }
 .slips { display: flex; gap: 16px; align-items: stretch; height: 214px; }
@@ -145,8 +145,8 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
 .ghost { position: fixed; z-index: 50; pointer-events: none; background: var(--amber); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 4px 12px; font-size: var(--fs-xs); font-weight: 700; box-shadow: var(--shadow-sm); }
 
 /* title */
-.title::before { content: ""; position: absolute; left: -120px; bottom: -120px; width: 380px; height: 380px; border-radius: 50%; background: var(--amber); }
-.plate { position: absolute; z-index: 2; left: 50%; translate: -50% 0; width: min(1066px, 100%); top: 63%; bottom: 0; background: var(--white); border: var(--bw) solid var(--fg); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background-image: var(--dots-violet); background-size: var(--dots-size); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+.title::before { content: ""; position: absolute; left: -90px; bottom: -90px; width: 220px; height: 220px; border-radius: 50%; background: var(--amber); }
+.plate { position: absolute; z-index: 2; left: 50%; translate: -50% 0; width: min(1066px, 100%); top: 63%; bottom: 12px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-lg); background-image: var(--dots-violet); background-size: var(--dots-size); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
 .eyebrow { font-size: var(--fs-sm); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 2px 16px; }
 .plate h1 { font-size: var(--fs-4xl); line-height: 1; letter-spacing: -.02em; padding-bottom: 14px; background: var(--squiggle) repeat-x center bottom / var(--squiggle-size); }
 .go { margin-top: 8px; width: 300px; height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: var(--bw) solid var(--fg); border-radius: var(--r-full); background: var(--violet-deep); color: var(--on-accent); font: 700 var(--fs-md)/1 var(--font-body); box-shadow: var(--shadow-pop); }
@@ -194,7 +194,8 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
   .ticket .eg { display: block; margin: 2px 0 0; width: max-content; }
   .lamp { width: 36px; height: 36px; }
   .desk { padding: 8px; grid-template-columns: 1fr auto 76px; grid-template-rows: 1fr auto; gap: 6px 8px; }
-  .capsule { grid-column: 1 / -1; padding: 8px 8px 6px 12px; border-radius: var(--r-md); overflow: auto; }
+  .capsule { grid-column: 1 / -1; padding: 8px 8px 6px 12px; border-radius: var(--r-md); overflow: auto; align-self: start; max-height: 100%; }
+  .capsule.empty { align-self: stretch; }
   .slips { flex-direction: column; gap: 6px; height: auto; padding-right: 56px; }
   .slip, .slip.ast { flex: none; display: grid; grid-template-columns: 82px 1fr 44px; align-items: center; column-gap: 4px; padding: 0 0 0 6px; min-height: var(--tap); border-left-width: 8px; }
   .slip-head { display: contents; }
@@ -247,6 +248,7 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
 .pill { min-width: var(--tap); min-height: var(--tap); padding: 0 16px; border: var(--bw) solid var(--fg); border-radius: var(--r-full); background: var(--white); color: var(--fg); font: 700 var(--fs-base)/1 var(--font-body); box-shadow: var(--shadow-sm); }
 .pill:hover, .tab.back[aria-pressed="true"] { background: var(--amber); }
 .sheet.kp .page { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 16px; }
+.sheet.kp .page::after { content: ""; display: block; position: sticky; bottom: 0; height: 32px; margin-top: 4px; background: linear-gradient(transparent, var(--white)); pointer-events: none; } /* fade edge: more points below */
 .kplabel { display: inline-block; margin-right: 10px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--mint); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 2px 14px; }
 .kphint { display: inline; font-size: var(--fs-sm); color: var(--fg-soft); }
 .points { list-style: none; counter-reset: pt; display: flex; flex-direction: column; gap: 10px; margin: 12px 0 6px; padding-right: 4px; }
@@ -283,6 +285,8 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
 
 /* sequence: room rail by step, lab and soon card, probe slip */
 .rail { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 0 12px; }
+.rail { scroll-snap-type: x mandatory; scroll-padding-left: 12px; }
+.rail > .tag { scroll-snap-align: start; }
 .rail > :first-child { margin-left: auto; }
 .rail > :last-child { margin-right: auto; }
 button.tag { flex: none; font-family: var(--font-body); cursor: pointer; }
@@ -299,7 +303,8 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; }
 .probeslip { grid-column: 1 / -1; grid-row: 3; overflow: visible; background: var(--white); border: var(--bw) solid var(--fg); border-left: 8px solid var(--amber); border-radius: var(--r-sm); padding: 4px 10px; font-size: var(--fs-sm); line-height: 1.3; }
 .probeslip small { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-soft); }
 .probeslip ul { list-style: none; }
-.putdown.probe { margin-left: 8px; display: inline-block; }
+.putdown.probe { margin-left: 8px; display: inline-block; min-width: 84px; padding: 0 16px; background: var(--violet-deep); color: var(--on-accent); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font-size: var(--fs-sm); }
+.putdown.probe:hover { background: var(--violet-deep); }
 
 /* Spec 2c: top bar (family tag, review mark, points, index), chapter index, room opening, room-lamp pip */
 .bar { gap: 8px; justify-content: flex-start; height: calc(var(--bar-h) + var(--bw)); }
@@ -388,7 +393,7 @@ button.irow:hover { background: var(--violet-tint); }
 }
 
 /* slice-look: owner art placement (moved here from art/slots.css), the probe slip beside the Clerk, the forward pill, focus on outlined controls, reduced motion */
-.window .clerk { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: 202px; height: 270px; object-fit: contain; object-position: 50% 100%; }
+.window .clerk { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: 0; width: 202px; height: 270px; object-fit: contain; object-position: 50% 100%; }
 .title .key { position: absolute; z-index: 1; left: 50%; translate: -50% 0; top: 0; width: min(1066px, 100%); height: 100%; object-fit: cover; object-position: 50% 0; }
 @media (min-width: 1067px) { .title .key { -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); } } /* wider than the art: its side edges fade into the page */
 @media (max-width: 600px) {
@@ -398,7 +403,7 @@ button.irow:hover { background: var(--violet-tint); }
 @media (min-width: 1200px) {
   .probeslip { left: 396px; right: auto; width: min(690px, calc(100% - 590px)); bottom: calc(100% + 2px); max-height: 250px; overflow-y: auto; } /* the hatch's empty lower strip next to the Clerk: the capsule and its ribbons stay clear */
 }
-@media (max-width: 600px) and (max-height: 700px) { .plate { gap: 10px; } .plate h1 { font-size: var(--fs-3xl); } }
+@media (max-width: 600px) and (max-height: 700px) { .plate { gap: 4px; top: calc(85vw - 4px); } .plate h1 { font-size: var(--fs-2xl); padding-bottom: 8px; } }
 .pill.fwd { background: var(--violet-deep); color: var(--on-accent); }
 .pill.fwd:hover { background: var(--violet-deep); }
 .slip[data-live]:focus-visible, .slip[data-held]:focus-visible, .tag.here:focus-visible, .irow.here:focus-visible { outline: 3px solid var(--violet-deep); outline-offset: 3px; }
@@ -423,13 +428,13 @@ button.irow:hover { background: var(--violet-tint); }
   .tol .rid { display: block; }
   .tol .rid::before { content: none; }
   /* the working hatch: the ticket, note, tube and lamps flow in the grid set up for every hatch above */
-  .hatch.work { align-content: start; }
+  .hatch.work { align-content: start; row-gap: 8px; }
   .hatch.work .pnote, .hatch.work .tube, .hatch.work .lamps, .hatch.work .lampcap { position: static; }
   .hatch.work .ticket small { font-size: var(--fs-xs); letter-spacing: .02em; margin-bottom: 1px; }
   .hatch.work .pnote, .hatch.work .lampcap.l2, .hatch .hallmap { grid-column: 1 / -1; }
   .hatch.work .pnote { width: auto; }
   .hatch.work .tube { order: 1; width: auto; min-width: 56px; height: 34px; }
-  .hatch.work .lamps { order: 2; grid-column: 2; }
+  .hatch.work .lamps { order: 2; grid-column: 2; justify-self: end; width: max-content; }
   .hatch.work .lampcap.l2 { order: 3; }
   .hatch.work .hallmap { order: 4; }
   .hatch.work .lamps { gap: 8px; }
@@ -479,7 +484,7 @@ svg.over .rb-dot { stroke-width: 3; } svg.over .rb-dot.c0 { fill: var(--pink); }
   .tol .rid::before { content: none; }
   .hatch.note .ticket .cs { display: none; }
   .hatch.work.note .hallmap { display: none; } /* the rail and the index already show where the player is; its row pays for the progress note */
-  .rail { mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 30px), transparent); scroll-snap-type: x mandatory; scroll-padding-left: 12px; }
+  .rail { mask-image: linear-gradient(to right, transparent, #000 8px, #000 calc(100% - 30px), transparent); scroll-snap-type: x mandatory; scroll-padding-left: 12px; }
   .rail > .tag { scroll-snap-align: start; }
   .rail::after { content: ""; flex: none; width: calc(100% - 66px); } /* room to scroll the last chip to the left edge, so a chip is never cut there */ /* the strip scrolls sideways: the faded edges show it */
 }
@@ -581,6 +586,18 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
   .slips:has(.endspot) .slip { grid-template-columns: auto 1fr 44px; }
   .slips:has(.endspot) .slip-body { padding: 0; line-height: 1.2; }
   .slips:has(.endspot) .slip:not(.tol) .slip-body { font-size: var(--fs-sm); }
+}
+
+/* fix-look-b: no text under 18 px on a desktop screen (the readability check reads 1080p); phone sizes stay as set above */
+@media (min-width: 900px) {
+  :root .bar .where, :root .famtag, :root .revtag, :root .pts, :root .pts b, :root .idxbtn, :root .slbl, :root .leaf, :root .kplabel, :root .kphint, :root .sheet > p.before, :root .tab, :root .pill, :root .hallmap, :root .ticket small, :root .pnote, :root .lampcap, :root .coldmark, :root .eg, :root .tag, :root .tag b, :root .tag .n, :root .stepcard small, :root .labcard .lrate, :root .legend, :root .imeta .kind, :root .imeta .state, :root .rcount, :root .revn { font-size: var(--fs-read); }
+  :root .tag { width: 72px; height: 52px; letter-spacing: -.01em; }
+  :root .rail { gap: 6px; }
+  :root .tag.idx { width: auto; }
+  :root .ticket small { letter-spacing: .02em; }
+  :root .lampcap.l2 { top: 106px; width: 240px; white-space: normal; line-height: 1.1; }
+  :root .lamps { top: 150px; }
+  :root .coldmark { top: 156px; }
 }
 
 /* fix-play */
