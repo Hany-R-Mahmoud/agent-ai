@@ -12,8 +12,8 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 | A1 | Preflight | DONE | At `c211cdc5a5b746f66ba9b2518d4d662402d3946a`, `git status --short --untracked-files=all` listed six files: modified `PROGRESS.md`, `docs/briefs/report-draft.md`, `docs/verify/2026-12-12-run2.md`; untracked `agent-book-game/qa/subsets/spec-blind-art-ux/verification.json`, `docs/run-report.md`, `docs/runbook-remaining.md`. `git worktree list` showed only BF at `c211cdc [main]`. The project process search returned no PIDs, and `ps -p 78337,78406 -o pid=,stat=,comm=` returned no rows. | Only the paths named in State, only `main` worktree, no build process |
 | A2 | Commit the stop state | DONE | `git commit -m 'verify-2c: run 2c section; report-draft brief round counts; runbook'` created `cb3364f7069dbf50a9e8b1420619e6a4097d791e`. `git status --short --untracked-files=all` was empty immediately afterward. `git show --format='%H %s' --name-only HEAD` listed the six A1 paths, with no `shots/`. | one commit `verify-2c: …`; `git status` clean; no `shots/` committed |
 | A3 | Worker writes `REPORT.md` | DONE | T3 `delegate_task` completed `docs/briefs/gate4-report.md` on `gemini-4-hydrogen-xhigh`. Worker notice: “written yes … first line: `Done with deferred blockers: 0` … lines: 235.” Worker reported spec FAIL (stale), blind FAIL (no ending), art FAIL (A2/A9 and missing staging) and ux HUNG (15 min, exit 144). `head -n 12 REPORT.md` and `wc -l REPORT.md` confirmed the draft. `git status --short --untracked-files=all` showed changes limited to `REPORT.md`, the runbook, the run report and the three briefs. | `REPORT.md` exists; worker notice quoted; no game, test or tool file changed (`git diff --stat`) |
-| A4 | Check and commit `REPORT.md` | DOING | Lead checked the sections and required findings against `docs/briefs/gate4-report-check.md` and the saved verification results. | first line `Done with deferred blockers: N`; 8 sections; known-problems list has every required item; committed |
-| A5 | Open OWNER GATE 4 | TODO | | `.logs/gate-feedback.log` has a URL; URL answers (`curl -sI`); `PROGRESS.md` has `Waiting on owner:`; HEAD subject `OWNER GATE: feedback`; server still running |
+| A4 | Check and commit `REPORT.md` | DONE | `rg -n '^Done with deferred blockers: 0$\|^## [1-8]\.' REPORT.md` found the first line and eight numbered sections. Verified the known problems against saved runs, 42 page rows, four P2 and six P3 blind issues, and the three requirement exceptions actually recorded. `git diff --cached --check` passed. `git commit -m 'Document verification results for Owner Gate 4'` created `7669ff3`. | first line `Done with deferred blockers: N`; 8 sections; known-problems list has every required item; committed |
+| A5 | Open OWNER GATE 4 | DONE | `npx ga serve agent-book-game` is running in session 40015, node PID 41030. `curl -sI --max-time 5 http://127.0.0.1:24448/game/index.html` returned `HTTP/1.1 200 OK`. `npx ga build-id agent-book-game` returned version `0.1.0` and digest `sha256:a43fc9a2db051572565f3277b5ca18f44c851811ae65ce9cc7b7e56d4607ec02`. Captured evidence in `.logs/gate-feedback.log` and added the waiting line to `PROGRESS.md`. Verify the gate commit with `git log -1 --format='%H %s'`. | `.logs/gate-feedback.log` has a URL; URL answers (`curl -sI`); `PROGRESS.md` has `Waiting on owner:`; HEAD subject `OWNER GATE: feedback`; server still running |
 
 ## Stage B: after the owner's feedback (`docs/gate4-feedback.md`)
 | ID | Step | Status | Evidence | Acceptance |
@@ -34,11 +34,14 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 - 2026-12-12 12:14 EET — Antigravity 3 passed the recheck. The owner changed the plan to one Antigravity 3 assignment at a time under GPT-6.2 Sol at medium. A3 returned to TODO.
 - 2026-12-12 12:15 EET — A3 resumed with the single-provider plan.
 - 2026-12-12 12:19 EET — A3 DONE. Antigravity 3 delivered the report, and the lead started A4.
+- 2026-12-12 12:20 EET — A4 DONE at `7669ff3`. A5 started.
+- 2026-12-12 12:20 EET — A5 verified HTTP 200 and opened Gate 4. Stage A complete. The server stays running for the owner's review.
 
 ## Defaults taken without asking the owner
 (each with its reason)
 
 - A1 used the six explicitly named files. The original runbook said seven. The current runbook uses the count from Git and the State section.
+- The installed `ga serve` prints only the URL. The shell wrapper buffered that output, so the gate log records the verified listening address, HTTP response and digest from `ga build-id`.
 
 ## Open problems and blockers
 (what failed, where, evidence path)

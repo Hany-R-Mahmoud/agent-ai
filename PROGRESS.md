@@ -63,6 +63,9 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 
 ## Next
+
+Waiting on owner: feedback, http://127.0.0.1:24448/game/index.html, revision sha256:a43fc9a2db051572565f3277b5ca18f44c851811ae65ce9cc7b7e56d4607ec02
+
 - HANDOVER READY: phase 4 (lead 14, 2026-12-12). Stopped under O-7: 137k at resume, 157k after the verify-2b merge, so no new workers after the three launched at resume; all three finished and are committed/imported (rows above). Only `main`, no worktrees, workers, servers or `ga` processes. O-8 governs now: no more P4 fix rounds; every open finding is a known problem in `REPORT.md` and the GATE 4 note. Lead 13's next bullets moved word for word to `docs/progress-archive.md` under "Lead 14".
 - NEXT for lead 15 (read only `## Next` and `## Executor notes` on resume; this lead spent ~60k on resume reads): (1) at once, `report-draft` (brief saved: `docs/briefs/report-draft.md`; runs `ga verify --only spec,blind,art,ux` as verify-2c, then drafts `REPORT.md`; work in BF, no worktree). (2) Read `REPORT.md` first 10 lines and the known-problems section with offset/limit; commit. (3) OWNER GATE 4: `npx ga serve agent-book-game` in the background, output `.logs/gate-feedback.log` (left running), URL and revision with `grep`; `Waiting on owner:` line in `PROGRESS.md`; commit `OWNER GATE: feedback` last; SendMessage the dispatcher; end the turn with the gate note (URL, what to decide: S001 plainer wording, room pictures for world/art, R19 licence, which known problems to fix).
 - Round counts at O-8: art/look 3 of 3 (round 3 = art-review-3, review only), readability 2 of 3 (PASS), phone 2 of 3, blind-driven play 3 of 3 (round 3 = blind-3, review only), onboarding 1 of 3 (PASS), harness G6/G7 3 of 3. `controls` NOT_RUN is a known problem (no Game-Anything kernel, `data-ga-state` never set). `review` not re-run since `review-2` (build changed: fix-look-b, fix-play-b, fix-onboard).
