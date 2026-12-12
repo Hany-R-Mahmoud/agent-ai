@@ -113,4 +113,14 @@ Chapter 3 run (owner: "execute", 2026-12-12; execution prompt `prompts/library/c
 - [ ] Stage C: catalog entry built, first room plays, screenshots to the owner, no wait.
 - [x] Stage D done 2026-12-12 (`ch3-d1-rooms`): Privacy, Retrieval, Library, Evidence played to room end at 390 and 1280; 8 benches wrong then right, 9 questions, 10 labs; chapter end and credits. Fixed: room chip shows full name (phone hides family and best-stars chips), Send beside the sort hint, empty ruling lists removed, Chapter 3 end heading. Chapter 1 and 2 bench replays fine. check 85/0, 25 focused tests. Open: room art placeholders (owner images), room-end screen at 390 is empty above the panel until the art arrives.
 - [x] Stage E done 2026-12-12 (`ch3-e1-verify`): build-data 0, sw 317, check 85/85, oracle 190/190, units 458/458, journeys 65/65, lint pass; `ga verify` 11 suites: 8 pass, `i18n` (Chapter 2 billing clips), `copy` (book sentence, kept), `spec` (needs `review`) fail. Build `sha256:d6876b1549e3f9edb486d44127850b95deb8d657a70a49aaa3d8c0d2d3379f6d`. Results `docs/verify/2026-12-12-ch3.md`; known problems in `REPORT.md` "Chapter 3" and Appendix D. Chapter 3 closed. Owner art added 2026-12-13: area-ch3 (Brass Parcel Table-3), ch3-memory (Archive Drawer-1), ch3-privacy (Blank ribbon-5), ch3-retrieval (Twin Brass Chutes-6), ch3-library (Pastel divider stack-2), ch3-evidence (Blank Ledger-4); WebP q80, rooms 1200×900; placeholders off; build-data 0, sw 323, check 85/0, `ga verify --only assets` pass. Not looked at in the browser.
+- Chapter 3 follow-ups (owner U36, 2026-12-13): three checks fixed (`copy` and `i18n` pass; `spec` needs a full independent review: the 2026-12-13 review was blocked by the harness because it covered a partial playthrough; findings R4, R30, R34 fixed in `ch3-f2-review`). Variety: 10 challenges in 6 families (sort-bins 3, compression 2, rank-list 1 new, pet-shop 2, prompt-rules 1, run-loop 1), new benches styled.
+
+Chapters 4 to 10 queue (owner, 2026-12-13: "ابدأ تنفذ في الsections اللي بعد كده بالترتيب in queue من 4 لغاية 10"; placeholders for art; lead Opus 5.5 high; executor Sonnet 5.5 through the Agent tool from Chapter 4; Sol or Antigravity only when needed or for a second opinion). Packages `prompts/library/collections/ai-agent-book-games/0N-agent-book-chN/`. Generic briefs: `docs/briefs/book-stage-a.md`, `book-stage-cd.md`, `book-stage-e.md`. Per chapter: A (package), C+D (build and play every room), E (checks once), commit `Chapter N closed`.
+- [ ] Chapter 4
+- [ ] Chapter 5
+- [ ] Chapter 6
+- [ ] Chapter 7
+- [ ] Chapter 8
+- [ ] Chapter 9
+- [ ] Chapter 10
   - E1 verification and reporting complete. Results are in `docs/verify/2026-12-12-ch3.md`.
