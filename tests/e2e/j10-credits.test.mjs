@@ -1,4 +1,4 @@
-// J10 Credits: open Credits from the title; title, author, licence text, link, commit and the statement of changes are shown.
+// J10 Credits: open Credits from the book hall; title, author, licence text, link, commit and the statement of changes are shown.
 // Served by tools/serve-headers.mjs on port 5465 (the production headers, CSP included). Phone 390x844 with touch and desktop 1280x800.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -39,7 +39,7 @@ for (const size of SIZES) {
     page.on('pageerror', (e) => errors.push(`page: ${e.message}`));
     try {
       await page.goto(BASE);
-      await page.locator('.credbtn').click({ timeout: 10000 });
+      await page.locator('[data-hall-action="credits"]').click({ timeout: 10000 });
       assert.equal(await page.locator('h1#crtitle').innerText(), 'Credits');
       const body = await page.locator('.crbody').innerText();
       // title and author
@@ -65,9 +65,9 @@ for (const size of SIZES) {
       const changes = await page.locator('.crchanges').innerText();
       assert.match(changes, /shown unchanged/);
       assert.match(changes, /new material/);
-      // Back returns to the title
+      // Back returns to the book hall
       await page.locator('.crback').click();
-      assert.equal(await page.locator('.screen.title').count(), 1);
+      assert.equal(await page.locator('.book-hall').count(), 1);
       assert.deepEqual(errors, []);
     } finally {
       await ctx.close();

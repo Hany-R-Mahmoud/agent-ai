@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5464;
 const BASE = `http://127.0.0.1:${PORT}/`;
-const SAVE = 'agent-book-game:v1';
+import { BOOK_SAVE as SAVE, CH2, seedLegacy } from './fixtures/book-hall.mjs';
 const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 };
 let server;
 let browser;
@@ -48,19 +48,19 @@ async function assertFits(page, label) {
   assert.ok(f.scrollW <= f.vw, `${label}: page scrolls sideways (${f.scrollW} > ${f.vw})`);
   assert.deepEqual(f.bad, [], `${label}: elements beyond the viewport`);
 }
-const saved = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), SAVE);
+const saved = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)).chapters.ch2, SAVE);
 
-test('J1 phone 390x844: title to the S007 ruling and a retry', { timeout: 120000 }, async () => {
+test('J1 phone 390x844: book hall to the S007 ruling and a retry', { timeout: 120000 }, async () => {
   const ctx = await browser.newContext(PHONE);
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => m.type() === 'error' && errors.push(`console: ${m.text()}`));
   const tap = (loc) => loc.tap();
+  await seedLegacy(page);
   await page.goto(BASE);
-  const go = page.locator('.title .go');
+  const go = page.locator(CH2);
   await go.waitFor();
-  await assertFits(page, 'title');
   await tap(go);
 
   const doneIds = [];
@@ -76,7 +76,7 @@ test('J1 phone 390x844: title to the S007 ruling and a retry', { timeout: 120000
       assert.ok((await page.locator('.sheet .pt').count()) >= 3, `${id}: key points shown`);
       await assertFits(page, `leaflet ${id}`);
       await tap(done);
-      await page.waitForFunction(([k, s]) => JSON.parse(localStorage.getItem(k) ?? '{}').done?.includes(s), [SAVE, id]);
+      await page.waitForFunction(([k, s]) => JSON.parse(localStorage.getItem(k) ?? '{}').chapters?.ch2?.done.includes(s), [SAVE, id]);
       doneIds.push(id);
       await page.waitForFunction((s) => !document.querySelector('.sheet > header .leaf')?.textContent.includes(s), id);
     } else await page.waitForTimeout(100);

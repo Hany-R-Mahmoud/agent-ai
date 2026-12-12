@@ -8,6 +8,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { BOOK_SAVE, CH2, enterCh2, playFirstBench, seedLegacy } from './fixtures/book-hall.mjs';
 
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5470;
@@ -45,8 +46,9 @@ for (const size of SIZES) {
     const opening = async () => { if (await page.locator('.sheet.opening .openleaf').count()) await tap(page.locator('.sheet.opening .openleaf')); };
     try {
       // online: first load; the worker installs (all files cached), activates and takes control of this page
+      await seedLegacy(page);
       await page.goto(URL_PLAIN);
-      await page.locator('[data-ga-action="start"]').waitFor();
+      await page.locator(CH2).waitFor();
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 30000 });
       const cached = await page.evaluate(async () => {
         const names = (await caches.keys()).filter((k) => k.startsWith('abg-'));
@@ -62,10 +64,10 @@ for (const size of SIZES) {
       errors.length = 0; // only what happens offline counts from here (the failed probe above is expected)
       const res = await page.reload();
       assert.ok(res.fromServiceWorker(), 'the page itself came from the service worker');
-      await page.locator('[data-ga-action="start"]').waitFor();
+      await page.locator(CH2).waitFor();
 
       // play: start, six reading steps, then the S007 bench with the answer-key build
-      await tap(page.locator('[data-ga-action="start"]'));
+      await enterCh2(page, tap);
       for (let i = 0; i < 6; i++) {
         await page.locator('.sheet.opening .openleaf, .sheet [data-ga-action="done"]').first().waitFor();
         await opening();
@@ -74,24 +76,9 @@ for (const size of SIZES) {
       }
       await page.locator('.sheet.opening .openleaf, .screen.bench').first().waitFor();
       await opening();
-      const legal = () => page.evaluate(() => window.__GA__.legalActions().map((a) => a.id));
-      let rulings = 0;
-      for (let guard = 0; guard < 12; guard++) {
-        const ids = await legal();
-        if (ids.includes('continue')) { // a ruling is open
-          await tap(page.locator('.sheet.ruling [data-ga-action="continue"]'));
-          await page.waitForTimeout(500);
-          continue;
-        }
-        if (!ids.includes('send')) break; // the bench is filed: the next step opened
-        const pins = await page.evaluate(() => window.__GA__.legalActions().map((a) => a.id).filter((id) => id.startsWith('pin:') && window.__GA__.actionTags(id).length));
-        for (const id of pins) await tap(page.locator(`[data-ga-action="${id}"]`));
-        await tap(page.locator('[data-ga-action="send"]'));
-        await page.locator('.sheet.ruling').waitFor();
-        rulings++;
-      }
-      assert.ok(rulings >= 1, 'the challenge was played: at least one send and ruling');
-      const save = await page.evaluate(() => JSON.parse(localStorage.getItem('agent-book-game:v1')));
+      await playFirstBench(page, tap);
+      await page.waitForFunction((key) => JSON.parse(localStorage.getItem(key) ?? '{}').chapters?.ch2?.done.includes('S007'), BOOK_SAVE);
+      const save = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).chapters.ch2, BOOK_SAVE);
       assert.ok(save.done.includes('S006') && save.done.length >= 7, `reading steps and the bench are done: ${save.done}`);
       assert.equal(save.best.messages, 3, `the bench has a best score: ${JSON.stringify(save.best)}`);
       assert.deepEqual(errors, []);

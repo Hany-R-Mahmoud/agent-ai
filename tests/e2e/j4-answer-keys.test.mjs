@@ -1,6 +1,6 @@
 // J4 Answer keys (no browser): the engine on every case equals data/expected/, and the oracle equals it too.
 // The engine side runs `tools/check-engine.mjs <family>` and reads its "answer keys n/n" line (that script also runs the J5 seed checks; J5 has its own test, so the exit code is not judged here).
-// The oracle side runs `oracle/run.py` over all families and the transfer code.
+// The oracle side runs `oracle/run.py --chapter ch2` over all Chapter 2 families and the transfer code.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -39,7 +39,7 @@ test('J4 engine: every case equals data/expected', { concurrency: 4 }, async (t)
 });
 
 test('J4 oracle: every case equals data/expected (and the transfer code checks out)', async () => {
-  const { code, out } = await run('python3', [path.join(WT, 'oracle/run.py')]);
+  const { code, out } = await run('python3', [path.join(WT, 'oracle/run.py'), '--chapter', 'ch2']);
   const m = /TOTAL mismatches: (\d+) of (\d+)/.exec(out);
   assert.ok(m, `no TOTAL line:\n${out.slice(-600)}`);
   assert.equal(Number(m[2]), total + 1, 'oracle checked every case plus the transfer-code sample set');

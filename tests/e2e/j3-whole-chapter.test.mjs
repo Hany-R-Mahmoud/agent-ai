@@ -12,7 +12,7 @@ import { chromium } from 'playwright';
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5464;
 const BASE = `http://127.0.0.1:${PORT}/`;
-const SAVE = 'agent-book-game:v1';
+import { BOOK_SAVE, enterCh2, seedLegacy } from './fixtures/book-hall.mjs';
 const SIZES = { phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }, desktop: { viewport: { width: 1280, height: 800 } } };
 const json = (p) => JSON.parse(readFileSync(path.join(WT, p), 'utf8'));
 const steps = json('agent-book-game/game/data/ch2/steps.json');
@@ -104,17 +104,17 @@ for (const size of ['phone', 'desktop']) {
 
   test(`J3 ${size}: labs are not needed (73 required steps, no lab)`, { timeout: 120000 }, async () => {
     const { ctx, page, errors } = await newPage(size);
-    await page.goto(BASE);
     const done = steps.filter((x) => x.required && x.step !== 'S083').map((x) => x.step);
-    await page.evaluate(([k, d]) => localStorage.setItem(k, JSON.stringify({ v: 1, done: d, best: {}, answers: {}, at: { step: 'S083', block: 0 }, reads: { 'thought-questions': 1 }, reviews: {}, labs: [], seals: {} })), [SAVE, done]);
-    await page.reload();
+    await seedLegacy(page, { done, at: { step: 'S083', block: 0 }, reads: { 'thought-questions': 1 } });
+    await page.goto(BASE);
+    await enterCh2(page);
     await page.locator('#qa').waitFor();
     await page.locator('#qa').fill('A saved answer for the last thought question.');
     await page.locator('.qsave').click();
     await page.locator('.bookans').waitFor();
     await page.locator('[data-ga-action="continue"]').click();
     await page.locator('#endtitle').waitFor();
-    const save = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), SAVE);
+    const save = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).chapters.ch2, BOOK_SAVE);
     assert.deepEqual(save.done, steps.filter((x) => x.required).map((x) => x.step).sort(), 'exactly the 73 required steps are done, no lab');
     assert.deepEqual(save.labs, []);
     assert.match(await page.locator('#endtitle').textContent(), /Chapter 2 complete/);

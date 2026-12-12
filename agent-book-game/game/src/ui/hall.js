@@ -4,6 +4,8 @@ import { h } from './dom.js';
 export function mountHall(root, { catalog, statuses, issue, onEnter, onTransfer, onCredits, onRecover, focusChapter }) {
   const heading = h('h1#book-hall-title', { tabindex: -1 }, t('hall.title'));
   const list = h('ol.book-hall-list', { role: 'list' });
+  // Owner art only once it is in the catalog (U26): a missing file must never be requested.
+  if (catalog.hallArt) list.style.backgroundImage = `url("${catalog.hallArt}")`;
   const banner = h('div.book-hall-banner');
   const footer = h('footer.book-hall-footer', null,
     h('button.pill', { type: 'button', 'data-hall-action': 'transfer' }, t('hall.transfer')),

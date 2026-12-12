@@ -27,7 +27,7 @@
   padding: 18px;
   list-style: none;
   border-radius: var(--r-lg);
-  background: var(--dot-slate) url("art/world-map.webp") center / cover no-repeat;
+  background: var(--dot-slate) center / cover no-repeat;
 }
 
 .book-hall-tile {

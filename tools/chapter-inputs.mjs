@@ -8,7 +8,7 @@ const safePath = (path) => typeof path === 'string' &&
   path.split('/').every((part) => /^[\w-][\w.-]*$/.test(part));
 
 export function validateCatalog(catalog) {
-  if (!catalog || catalog.v !== 1 || !safePath(catalog.hallArt) || !catalog.hallArt.startsWith('art/') ||
+  if (!catalog || catalog.v !== 1 || (catalog.hallArt !== null && (!safePath(catalog.hallArt) || !catalog.hallArt.startsWith('art/'))) ||
       !Array.isArray(catalog.chapters) || !catalog.chapters.length) {
     throw new Error('Invalid chapter catalog');
   }

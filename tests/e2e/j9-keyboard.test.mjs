@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5464;
 const BASE = `http://127.0.0.1:${PORT}/`;
-const SAVE = 'agent-book-game:v1';
+import { BOOK_SAVE as SAVE, CH2, seedLegacy } from './fixtures/book-hall.mjs';
 let server;
 let browser;
 before(async () => {
@@ -48,12 +48,17 @@ test('J9 desktop 1280x800: keyboard only, one reading step and one challenge', {
     }
     assert.fail(`Tab never reached ${selector}`);
   }
-  const doneIds = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}').done ?? [], SAVE);
+  const doneIds = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}').chapters?.ch2?.done ?? [], SAVE);
 
+  await seedLegacy(page);
   await page.goto(BASE);
-  await page.locator('.title .go').waitFor();
-  await tabTo('.title .go');
+  await page.locator(CH2).waitFor();
+  await tabTo(CH2);
   await key('Enter');
+  await page.locator('.opening .openleaf').waitFor();
+  await tabTo('.opening .openleaf');
+  await key('Enter');
+  await page.locator('.opening').waitFor({ state: 'detached' });
 
   const finished = [];
   for (let i = 0; i < 40 && !(await page.locator('.lever').count()); i++) {
@@ -67,7 +72,7 @@ test('J9 desktop 1280x800: keyboard only, one reading step and one challenge', {
       await assertFocus(`leaflet ${id} opens with focus`);
       await tabTo('.sheet [data-ga-action="done"]');
       await key('Enter');
-      await page.waitForFunction(([k, s]) => JSON.parse(localStorage.getItem(k) ?? '{}').done?.includes(s), [SAVE, id]);
+      await page.waitForFunction(([k, s]) => JSON.parse(localStorage.getItem(k) ?? '{}').chapters?.ch2?.done.includes(s), [SAVE, id]);
       finished.push(id);
       await page.waitForFunction((s) => !document.querySelector('.sheet > header .leaf')?.textContent.includes(s), id);
     } else await page.waitForTimeout(100);
@@ -96,8 +101,8 @@ test('J9 desktop 1280x800: keyboard only, one reading step and one challenge', {
     await key('Enter');
     await ruling.waitFor({ state: 'detached' });
   }
-  await page.waitForFunction(([k]) => JSON.parse(localStorage.getItem(k) ?? '{}').done?.includes('S007'), [SAVE]);
-  const save = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), SAVE);
+  await page.waitForFunction((k) => JSON.parse(localStorage.getItem(k) ?? '{}').chapters?.ch2?.done.includes('S007'), SAVE);
+  const save = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).chapters.ch2, SAVE);
   assert.ok(save.best.messages >= 1, 'the bench scored stars');
   assert.deepEqual(await doneIds(), ['S001', 'S002', 'S003', 'S004', 'S005', 'S006', 'S007'], 'one challenge finished with the keyboard');
   assert.deepEqual(errors, [], 'no console or page errors');

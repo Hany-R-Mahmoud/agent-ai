@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5464;
 const BASE = `http://127.0.0.1:${PORT}/`;
-const SAVE = 'agent-book-game:v1';
+import { BOOK_SAVE, enterCh2, seedLegacy } from './fixtures/book-hall.mjs';
 const SIZES = { phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }, desktop: { viewport: { width: 1280, height: 800 } } };
 const steps = JSON.parse(readFileSync(path.join(WT, 'agent-book-game/game/data/ch2/steps.json'), 'utf8'));
 const before75 = steps.slice(0, steps.findIndex((x) => x.step === 'S075')).map((x) => x.step);
@@ -32,9 +32,9 @@ for (const size of ['phone', 'desktop']) {
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
     page.on('console', (m) => m.type() === 'error' && errors.push(`console: ${m.text()}`));
     const tap = (loc) => (SIZES[size].hasTouch ? loc.tap() : loc.click());
+    await seedLegacy(page, { done: before75, at: { step: 'S075', block: 0 } });
     await page.goto(BASE);
-    await page.evaluate(([k, done]) => localStorage.setItem(k, JSON.stringify({ v: 1, done, best: {}, answers: {}, at: { step: 'S075', block: 0 }, reads: {}, reviews: {}, labs: [], seals: {} })), [SAVE, before75]);
-    await page.reload();
+    await enterCh2(page, tap);
     const qa = page.locator('#qa');
     // S075 opens on the thought-questions unit (its key points), Done leads to Q1
     await page.locator('.opening .openleaf, .sheet [data-ga-action="done"]').first().waitFor();
@@ -47,7 +47,7 @@ for (const size of ['phone', 'desktop']) {
     await qa.waitFor();
     const save = page.locator('.qsave');
     const book = page.locator('.bookans');
-    const answers = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}').answers ?? {}, SAVE);
+    const answers = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}').chapters?.ch2?.answers ?? {}, BOOK_SAVE);
 
     await qa.pressSequentially('abcdefghij'); // 10 characters
     assert.equal((await qa.inputValue()).length, 10);
@@ -68,6 +68,7 @@ for (const size of ['phone', 'desktop']) {
     assert.equal((await answers()).Q1, text, 'the 40-character answer is saved');
 
     await page.reload();
+    await enterCh2(page, tap);
     await qa.waitFor();
     assert.equal(await qa.inputValue(), text, 'after reload the answer is still in the box');
     await book.waitFor();
