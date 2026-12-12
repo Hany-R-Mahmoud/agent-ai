@@ -151,15 +151,17 @@ function desk(game) {
     const button = (kind, id, selected) => h('button.pr-review-option', {
       type: 'button', 'data-ga-action': `review-${kind}:${id}`, 'data-pr': `review-${kind}:${id}`,
       'aria-pressed': String(selected),
-    }, REVIEW_LABELS[id]);
+    }, h('span', { 'aria-hidden': 'true' }, selected ? '✓' : ''), REVIEW_LABELS[id]);
     return h('section.desk.pr-review-desk', { 'aria-label': 'Knowledge review' },
       h('div.capsule.pr.pr-review-capsule', null,
         h('p', null, c.change),
+        h('p', { class: 'pr-review-path' }, 'Choose the procedure steps, then choose where it ends.'),
         h('ul', null, ...REVIEW_FACTS.map((key, index) => h('li', null, `${FACT_LABELS[index]}: ${c.review[key] ? 'Yes' : 'No'}`))),
+        h('div.pr-review-groups', null,
         h('fieldset', null, h('legend', null, 'Procedure steps'),
           ...REVIEW_STEPS.map((id) => button('step', id, b.steps.includes(id)))),
         h('fieldset', null, h('legend', null, 'Stopping outcome'),
-          ...REVIEW_OUTCOMES.map((id) => button('outcome', id, b.outcome === id)))),
+          ...REVIEW_OUTCOMES.map((id) => button('outcome', id, b.outcome === id))))),
       h('button.lever', { type: 'button', 'data-ga-action': 'send', disabled: !b.outcome },
         h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
         h('span.lbl', null, t('bench.send'))));

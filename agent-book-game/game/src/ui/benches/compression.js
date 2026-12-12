@@ -21,7 +21,7 @@ const fmt = (n) => Number(n).toLocaleString('en-US');
 const isTrigger = (c) => TRIGGER.includes(kindOf(c));
 const chunkField = (c) => ({ 'chunk-overlap': 'wholeIn', 'chunk-prefix': 'prefixFields' })[kindOf(c)];
 const chunkOptions = (c) => c.mode === 'chunk-overlap'
-  ? chunks(c).map(({ id, left, right }) => ({ id, text: `Chunk ${id} · tokens ${left}–${right}` }))
+  ? chunks(c).map(({ id, left, right }) => ({ id, left, right, text: `Chunk ${id} · tokens ${left}–${right}` }))
   : c.fields;
 const lineOf = (c) => Math.round(c.budget * c.thresholdShare);
 const totalOf = (c, b) => (b.tiles.length ? b.tiles.reduce((a, i) => a + c.requestInputs[i], 0) : null);
@@ -176,13 +176,25 @@ function desk(game) {
     const facts = c.mode === 'chunk-overlap'
       ? [`Document: ${c.documentTokens} tokens. Chunk size: ${c.chunkLength}. Overlap: ${c.overlap} tokens.`]
       : [`Source: ${c.source}`, `Original chunk: ${c.chunk}`];
+    const ruler = (left, right) => {
+      const band = (className, start, end) => {
+        const el = h(`span.${className}`);
+        el.style.left = `${100 * (start - 1) / c.documentTokens}%`;
+        el.style.width = `${100 * (end - start + 1) / c.documentTokens}%`;
+        return el;
+      };
+      return h('span.chunk-ruler', { 'aria-hidden': 'true' },
+        band('chunk-range', left, right), band('chunk-rule', ...c.conditionTokens));
+    };
     return h('section.desk.chunk-desk', { 'aria-label': 'Chunk selection' },
       h('div.capsule.cp.chunk-capsule', null,
         ...facts.map((line) => h('p', null, line)),
-        ...chunkOptions(c).map(({ id, text }) => h('button.chunk-option', {
+        c.conditionTokens ? h('p.chunk-legend', null, `Dashed marker: rule spans tokens ${c.conditionTokens.join('–')}`) : null,
+        h('div.chunk-options', null, ...chunkOptions(c).map(({ id, text, left, right }) => h('button.chunk-option', {
           type: 'button', 'data-ga-action': `chunk:${id}`, 'data-cp': `chunk:${id}`,
           'aria-pressed': String(b[field].includes(id)),
-        }, text))),
+        }, h('span.chunk-choice', null, text),
+        left == null ? null : ruler(left, right))))),
       h('button.lever', { type: 'button', 'data-ga-action': 'send' },
         h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
         h('span.lbl', null, t('bench.send'))));

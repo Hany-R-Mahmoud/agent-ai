@@ -25,10 +25,11 @@ function desk({ state: { case: c, build: { order } } }) {
       'data-rank-direction': direction,
       'data-ga-action': move(id, to),
       disabled: to < 0 || to >= order.length,
-    }, label);
+    }, h('span', { 'aria-hidden': 'true' }, direction < 0 ? '↑' : '↓'));
   };
   const label = ({ id, text }) => `${id}. ${text}`;
   return h('section.desk.rank-desk', { 'aria-label': 'Rank results' },
+    h('div.capsule.rank-capsule', null,
     h('p', null, c.rule),
     h('div.rank-sources', null, ...c.lists.map((name, list) => h('section', null,
       h('h3', null, name),
@@ -37,8 +38,9 @@ function desk({ state: { case: c, build: { order } } }) {
         .map((item) => h('li', { value: item.ranks[list] }, label(item))))))),
     h('h3', null, 'Merged order'),
     h('ol.rank-order', null, ...order.map((id, index) => h('li.rank-row', { 'data-rank-item': id },
+      h('span.rank-number', { 'aria-hidden': 'true' }, String(index + 1)),
       h('span.rank-grip', null, label(c.items.find((item) => item.id === id))),
-      controls(id, index, -1, 'Up'), controls(id, index, 1, 'Down')))),
+      controls(id, index, -1, 'Up'), controls(id, index, 1, 'Down'))))),
     h('button.lever', { type: 'button', 'data-ga-action': 'send' },
       h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
       h('span.lbl', null, t('bench.send'))));
