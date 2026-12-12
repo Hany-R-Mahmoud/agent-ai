@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "goal": "Build an agent's context the way Chapter 2 teaches: decide what goes into each model request, where it sits, and what to keep, compress, archive or hand to a sub-agent, so the model has what the next decision needs at the lowest recomputation cost and without letting outside content take control.",
+  "goal": "Use Chapter 1 to decide what an agent can see and do, how its loop advances, and what its harness must enforce. Build an agent's context the way Chapter 2 teaches: decide what goes into each model request, where it sits, and what to keep, compress, archive or hand to a sub-agent, so the model has what the next decision needs at the lowest recomputation cost and without letting outside content take control.",
   "player": "The owner: an adult changing careers into AI engineering, comfortable with computers, new to how agents call models. Plays in English on phone and desktop, often in short sessions, and replays to review.",
   "rules": [
     {
@@ -836,6 +836,310 @@
       "actionTags": [
         "K47:follow",
         "K47:violate"
+      ]
+    },
+    {
+      "id": "C1-K01",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "An agent chooses actions toward a goal and adjusts its plan when it sees the results.",
+      "misconception": "The next action is fixed before the run starts.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L3-5",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S001.",
+      "verification": "Complete C1-S001. This rule is taught in reading.",
+      "actionTags": [
+        "C1-K01:follow",
+        "C1-K01:violate"
+      ]
+    },
+    {
+      "id": "C1-K02",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "The model chooses an action using current context and available tools. The environment provides observations and receives actions.",
+      "misconception": "The model sees the entire environment directly.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L9-27",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S002. Practise it at C1-S003 on the sort-bins bench (agent parts).",
+      "verification": "Complete C1-S002. Check C1-S003-1, C1-S003-2 against data/ch1/expected/sort-bins.json.",
+      "actionTags": [
+        "C1-K02:follow",
+        "C1-K02:violate"
+      ]
+    },
+    {
+      "id": "C1-K03",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Observation is what can be received. Action is what can be issued within the interface and its permissions.",
+      "misconception": "A tool that reads an account can also change it.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L41-45",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S004. Practise it at C1-S005 on the sort-bins bench (spaces).",
+      "verification": "Complete C1-S004. Check C1-S005-1, C1-S005-2 against data/ch1/expected/sort-bins.json.",
+      "actionTags": [
+        "C1-K03:follow",
+        "C1-K03:violate"
+      ]
+    },
+    {
+      "id": "C1-K04",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Tool definitions expose callable interfaces. Dedicated tools can enforce rules for high-risk operations.",
+      "misconception": "Every operation should go through a general executor.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L97-99, L126",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S006.",
+      "verification": "Complete C1-S006. This rule is taught in reading.",
+      "actionTags": [
+        "C1-K04:follow",
+        "C1-K04:violate"
+      ]
+    },
+    {
+      "id": "C1-K05",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "The model may choose and format a call. The runtime still enforces permission, persists state and validates results.",
+      "misconception": "Native tool calling gives the model execution authority.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L134-146",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S007.",
+      "verification": "Complete C1-S007. This rule is taught in reading.",
+      "actionTags": [
+        "C1-K05:follow",
+        "C1-K05:violate"
+      ]
+    },
+    {
+      "id": "C1-K06",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Compare context components by removing one at a time. Missing tool results can make a model repeat work.",
+      "misconception": "Remembering that a tool was called is enough to know its result.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L176-190",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S009. Practise it at C1-S011 on the messages bench (missing result).",
+      "verification": "Complete C1-S009. Check C1-S011-1, C1-S011-2 against data/ch1/expected/messages.json.",
+      "actionTags": [
+        "C1-K06:follow",
+        "C1-K06:violate"
+      ]
+    },
+    {
+      "id": "C1-K07",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A basic ReAct loop adds each action and result to history. It ends on a final answer or when the harness reaches its limit.",
+      "misconception": "A tool call is already the final answer.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L198-206, L207-277",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S012. Practise it at C1-S013 on the run-loop bench (react).",
+      "verification": "Complete C1-S012. Check C1-S013-1, C1-S013-2 against data/ch1/expected/run-loop.json.",
+      "actionTags": [
+        "C1-K07:follow",
+        "C1-K07:violate"
+      ]
+    },
+    {
+      "id": "C1-K08",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "The harness assembles context, exposes tools, constrains actions, verifies results and corrects failures.",
+      "misconception": "A model saying a refund worked proves the transaction succeeded.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L326-346",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S016.",
+      "verification": "Complete C1-S016. This rule is taught in reading.",
+      "actionTags": [
+        "C1-K08:follow",
+        "C1-K08:violate"
+      ]
+    },
+    {
+      "id": "C1-K09",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Prompt, context, harness and graph engineering address expanding parts of the running system.",
+      "misconception": "Changing instructions alone is equivalent to redesigning the execution graph.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L395-407",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S017.",
+      "verification": "Complete C1-S017. This rule is taught in reading.",
+      "actionTags": [
+        "C1-K09:follow",
+        "C1-K09:violate"
+      ]
+    },
+    {
+      "id": "C1-K10",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Start with a simple design and add structure when measured failures or requirements justify it.",
+      "misconception": "An agent needs a complex workflow from the start.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L417-430",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S018.",
+      "verification": "Complete C1-S018. This rule is taught in reading.",
+      "actionTags": [
+        "C1-K10:follow",
+        "C1-K10:violate"
+      ]
+    },
+    {
+      "id": "C1-K11",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Evaluate models on the real task, including the capability, cost, latency and operating constraints that matter.",
+      "misconception": "A general leaderboard determines the right model for every task.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L437-452",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S019.",
+      "verification": "Complete C1-S019. This rule is taught in reading.",
+      "actionTags": [
+        "C1-K11:follow",
+        "C1-K11:violate"
+      ]
+    },
+    {
+      "id": "C1-K12",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A workflow follows predefined paths. An autonomous agent chooses its next action from feedback. One system can combine both.",
+      "misconception": "An LLM inside a fixed workflow makes the whole path autonomous.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L461-474, L499-513",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S020. Practise it at C1-S022 on the sort-bins bench (orchestration).",
+      "verification": "Complete C1-S020. Check C1-S022-1, C1-S022-2 against data/ch1/expected/sort-bins.json.",
+      "actionTags": [
+        "C1-K12:follow",
+        "C1-K12:violate"
+      ]
+    },
+    {
+      "id": "C1-K13",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Label untrusted material at input, check actual calls at execution and enforce access at the data layer. Keep operations awaiting authorization pending.",
+      "misconception": "An instruction on a web page grants the agent permission to act.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L553-580",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S023. Practise it at C1-S024 on the injection bench (guardrails).",
+      "verification": "Complete C1-S023. Check C1-S024-1, C1-S024-2, C1-S024-3 against data/ch1/expected/injection.json.",
+      "actionTags": [
+        "C1-K13:follow",
+        "C1-K13:violate"
+      ]
+    },
+    {
+      "id": "C1-K14",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Context management, tool interfaces, constraints, verification and correction are five responsibilities of the harness.",
+      "misconception": "The five responsibilities are all prompt-writing tasks.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L584-602",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S026. Practise it at C1-S027 on the sort-bins bench (harness).",
+      "verification": "Complete C1-S026. Check C1-S027-1, C1-S027-2 against data/ch1/expected/sort-bins.json.",
+      "actionTags": [
+        "C1-K14:follow",
+        "C1-K14:violate"
+      ]
+    },
+    {
+      "id": "C1-K15",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "A boundary set checks the intended fix and a retention set checks behavior that already worked.",
+      "misconception": "Passing only the new failure cases proves a change is safe to keep.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L606-616",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S028.",
+      "verification": "Complete C1-S028. This rule is taught in reading.",
+      "actionTags": [
+        "C1-K15:follow",
+        "C1-K15:violate"
+      ]
+    },
+    {
+      "id": "C1-K16",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Supply the relevant observations, constrain what can happen and check actual state changes before reporting success.",
+      "misconception": "The agent can report success as soon as it dispatches a call.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L620-630",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S029.",
+      "verification": "Complete C1-S029. This rule is taught in reading.",
+      "actionTags": [
+        "C1-K16:follow",
+        "C1-K16:violate"
+      ]
+    },
+    {
+      "id": "C1-K17",
+      "kind": "fact",
+      "boundary": "approximate",
+      "statement": "With a fixed amount of new history each round, cumulative input is a triangular sum. Prefix caching can reuse processing for earlier inputs.",
+      "misconception": "The last request's size equals the cumulative input.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L204, L612, L637",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S029. Practise it at C1-S031 on the prefix-cache bench (history growth).",
+      "verification": "Complete C1-S029. Check C1-S031-1, C1-S031-2 against data/ch1/expected/prefix-cache.json.",
+      "actionTags": [
+        "C1-K17:follow",
+        "C1-K17:violate"
+      ]
+    },
+    {
+      "id": "C1-K18",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "When a decision is pending, save the task and leave the action on hold. Already authorized independent work may continue under preset rules.",
+      "misconception": "Silence counts as permission.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L574-580",
+      "dependsOn": [],
+      "mechanic": "Read the cited passage during C1-S023. Practise it at C1-S025 on the sort-bins bench (wait).",
+      "verification": "Complete C1-S023. Check C1-S025-1, C1-S025-2 against data/ch1/expected/sort-bins.json.",
+      "actionTags": [
+        "C1-K18:follow",
+        "C1-K18:violate"
+      ]
+    },
+    {
+      "id": "C1-K19",
+      "kind": "fact",
+      "boundary": "exact",
+      "statement": "Carry each result back with its matching call so the next round can use the right observation.",
+      "misconception": "One conversion result can stand in for every conversion.",
+      "sourceId": "ai-agent-book-ch1",
+      "section": "L204-208, L245-249",
+      "dependsOn": [],
+      "mechanic": "Read the context unit during C1-S009. Practise it at C1-S011 on the messages bench (missing result).",
+      "verification": "Complete C1-S009. Check C1-S011-1, C1-S011-2 against data/ch1/expected/messages.json.",
+      "actionTags": [
+        "C1-K19:follow",
+        "C1-K19:violate"
       ]
     }
   ]

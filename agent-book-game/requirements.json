@@ -1,7 +1,7 @@
 {
   "version": 1,
   "frozen": true,
-  "userWords": "[clarify reply]\nU1: تتعلّم إزاي تبقى AI engineer عن طريق الAI agent book… عن طريق اللعب\nU2: الطرق التقليدية كانت دايمًا بتخلّيني بابقى مشغول عنها، ما باتابعش، باقف، ما باكمّلش\nU3: هتبقى إنجليزي بس في الأول، هتتلعب على الموبايل أو الكمبيوتر\nU4: أنا حابب إن إحنا نستخدم game anything\nU5: أنا عايز أغطي محتويات الكتاب كُلّه\nU6: الdemo دوّة يخلّيني أبقى غطيت كل محتويات الفصل مش أجزاء معيّنة منّه\nU7: هنبدأ بالفصل التاني بس\nU8: نعملها جزء جوّه اللعبة والtask تبقى هي القراية… achievement هو القراية، وإن القراية دي تتفتح جوّه اللعبة\nU9: trick or told كان القراية في مكان واللعبة في مكان… أنا مش حابب أعمل كده، أنا عايز كُلّه يبقى ماشي في تسلسل واحد\nU10: أ. القراية جوه العالم\nU11: أعتقد إن أنت توصل لآخر الصفحة وتدوس خلصت\nU12: أنا ما بحبش ال too much scrolling وخاصة في الموبايل، فخلينا يبقى بنظام الستيبر أو نظام البيجز، بتقلب صفحة لصفحة… بنكست وباك\nU13: أسئلة التفكير 9 تكتب إجابتك وبعد كده تشوف إجابة الكتاب\nU14: تجارب الكتاب الحقيقية… اختيارية برا اللعبة\nU15: خلي الإجابة بتاعته لغاية ما نعمل الديمو بتاعنا ونقف على الأرض ونبدأ نعمل أول مجموعة فصول جوه اللعبة\nU16: أشكال رمادية بسيطة… كبليس هولدرز، وبعد كده أول ما الصور توصل تقدر إن هي تحطها وتستخدمها مباشرة\nU17: لو احتجنا صور أنا ممكن أعمل لها generate عن طريق إن أنت تدّيني visual assets prompt\nU18: لو موجودة على الديسكتوب وموجودة على الموبايل ومعايا في معظم الوقت هيبقى استخدامي ليها بشكل كبير… أراجع عليها مرة واثنين وثلاثة لغاية ما أفهمها\nU19: Per device + transfer code\nU20: بنعمل صفحات ثابتة عشان نقلل استهلاك الكمبيوت تايم\nU21: ممكن ننشرها بعد كده\nU22: الأوركستريتور بتاعنا يبقى Opus 5.5، والإكسكيوتر… Sonnet 5.5\nU23: مكان المشروع… الانبابلشد\n\n[Owner Gate 4 feedback, 2026-12-12]\nخلينا نعتمد الصياغة الأبسط في أول نشر. محتاجين نضيف صورة خلفية كاملة لكل غرفة. الصور مسرح بها مني لأن أنا اللي عملتها generate عن طريق AI agent. ومحتاجين نصلح كل المشاكل المسجلة في التقرير.\n\nالevaluation الحقيقي هيبقى إن إحنا التقرير ده نفذنا كل اللي فيه. فكل ما يتصلح بشكل أفضل ونقدر نعمل عليه review, iteration, loop عشان نصلح ونتأكد ونtest ونتأكد إن كل حاجة شغالة تمام. كل ما التقرير النهائي هيبقى كويس وده اللي إحنا عايزين نوصل له.\n",
+  "userWords": "[clarify reply]\nU1: تتعلّم إزاي تبقى AI engineer عن طريق الAI agent book… عن طريق اللعب\nU2: الطرق التقليدية كانت دايمًا بتخلّيني بابقى مشغول عنها، ما باتابعش، باقف، ما باكمّلش\nU3: هتبقى إنجليزي بس في الأول، هتتلعب على الموبايل أو الكمبيوتر\nU4: أنا حابب إن إحنا نستخدم game anything\nU5: أنا عايز أغطي محتويات الكتاب كُلّه\nU6: الdemo دوّة يخلّيني أبقى غطيت كل محتويات الفصل مش أجزاء معيّنة منّه\nU7: هنبدأ بالفصل التاني بس\nU8: نعملها جزء جوّه اللعبة والtask تبقى هي القراية… achievement هو القراية، وإن القراية دي تتفتح جوّه اللعبة\nU9: trick or told كان القراية في مكان واللعبة في مكان… أنا مش حابب أعمل كده، أنا عايز كُلّه يبقى ماشي في تسلسل واحد\nU10: أ. القراية جوه العالم\nU11: أعتقد إن أنت توصل لآخر الصفحة وتدوس خلصت\nU12: أنا ما بحبش ال too much scrolling وخاصة في الموبايل، فخلينا يبقى بنظام الستيبر أو نظام البيجز، بتقلب صفحة لصفحة… بنكست وباك\nU13: أسئلة التفكير 9 تكتب إجابتك وبعد كده تشوف إجابة الكتاب\nU14: تجارب الكتاب الحقيقية… اختيارية برا اللعبة\nU15: خلي الإجابة بتاعته لغاية ما نعمل الديمو بتاعنا ونقف على الأرض ونبدأ نعمل أول مجموعة فصول جوه اللعبة\nU16: أشكال رمادية بسيطة… كبليس هولدرز، وبعد كده أول ما الصور توصل تقدر إن هي تحطها وتستخدمها مباشرة\nU17: لو احتجنا صور أنا ممكن أعمل لها generate عن طريق إن أنت تدّيني visual assets prompt\nU18: لو موجودة على الديسكتوب وموجودة على الموبايل ومعايا في معظم الوقت هيبقى استخدامي ليها بشكل كبير… أراجع عليها مرة واثنين وثلاثة لغاية ما أفهمها\nU19: Per device + transfer code\nU20: بنعمل صفحات ثابتة عشان نقلل استهلاك الكمبيوت تايم\nU21: ممكن ننشرها بعد كده\nU22: الأوركستريتور بتاعنا يبقى Opus 5.5، والإكسكيوتر… Sonnet 5.5\nU23: مكان المشروع… الانبابلشد\nU24: احنا المفروض دلوقتي هنبقى في وورلد معين جواه كل السكشنز. احنا بقينا سكشن 2 فمحتاجين نبني سكشن 1 وهيبقى حواليهم هم كلهم رابر يغطي كل التدرجات والانتقالات خلال اللعبة\nU25: عدد الغرف اعتقد انت اللي بتحدد على حسب التشالنجز الموجودة في كل مرحلة\nU26: لو انت محتاج اي حاجة من الفيجوال اسيتس انت بتديني البرومبت بتاعه انا بعملها جنريشن وانت اثناء البيلد بتحطها ببليس هولدر لغاية ما انا اديها لك تاني\nU27: ميزانية الساعات… مش محتاجينه ومش عايزينه\n\n[Owner Gate 4 feedback, 2026-12-12]\nخلينا نعتمد الصياغة الأبسط في أول نشر. محتاجين نضيف صورة خلفية كاملة لكل غرفة. الصور مسرح بها مني لأن أنا اللي عملتها generate عن طريق AI agent. ومحتاجين نصلح كل المشاكل المسجلة في التقرير.\n\nالevaluation الحقيقي هيبقى إن إحنا التقرير ده نفذنا كل اللي فيه. فكل ما يتصلح بشكل أفضل ونقدر نعمل عليه review, iteration, loop عشان نصلح ونتأكد ونtest ونتأكد إن كل حاجة شغالة تمام. كل ما التقرير النهائي هيبقى كويس وده اللي إحنا عايزين نوصل له.\n",
   "requirements": [
     {
       "id": "R1",
@@ -173,6 +173,105 @@
       "check": {
         "kind": "visual"
       }
+    },
+    {
+      "id": "R20",
+      "text": "One book hall lists all ten chapters in book order using a shared catalog. Unbuilt chapters show locked tiles.",
+      "source": "user",
+      "quote": "احنا المفروض دلوقتي هنبقى في وورلد معين جواه كل السكشنز. احنا بقينا سكشن 2 فمحتاجين نبني سكشن 1 وهيبقى حواليهم هم كلهم رابر يغطي كل التدرجات والانتقالات خلال اللعبة",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R21",
+      "text": "Chapter 1 opens first. Later built chapters unlock after the preceding chapter is complete. A valid Chapter 2 save or AB1 import preserves Chapter 2 access, including empty progress. Completed chapters stay open for review.",
+      "source": "user",
+      "quote": "احنا المفروض دلوقتي هنبقى في وورلد معين جواه كل السكشنز. احنا بقينا سكشن 2 فمحتاجين نبني سكشن 1 وهيبقى حواليهم هم كلهم رابر يغطي كل التدرجات والانتقالات خلال اللعبة",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R22",
+      "text": "Enter through the chapter opening, then start or resume the saved step and reading position. Return to the hall at chapter end. Future chapters add source data, area assets and a catalog entry. Reuse the existing step machine and benches where they fit.",
+      "source": "user",
+      "quote": "احنا المفروض دلوقتي هنبقى في وورلد معين جواه كل السكشنز. احنا بقينا سكشن 2 فمحتاجين نبني سكشن 1 وهيبقى حواليهم هم كلهم رابر يغطي كل التدرجات والانتقالات خلال اللعبة",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R23",
+      "text": "Save progress per device with separate chapter records. Read legacy Chapter 2 saves, accept AB1 imports and export AB2. Preview before merging progress by chapter. Preserve device-only reading and resume positions.",
+      "source": "user",
+      "quote": "Per device + transfer code",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R24",
+      "text": "Chapter 1 covers 16 reading units, nine challenges and ten thought questions across five rooms chosen to fit the challenges. Five optional labs run outside the game (U14). Reuse English phone and desktop play (U3), static pages (U20), and the existing reading, challenge and save flows. Retain A1 (R13, install and offline after first load), A2 (R14, reopen reading and replay with a new seed), and A3 (R15, 20 characters before the book answer opens) as assumptions.",
+      "source": "user",
+      "quote": "عدد الغرف اعتقد انت اللي بتحدد على حسب التشالنجز الموجودة في كل مرحلة",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R25",
+      "text": "The lead defines the room art slots and provides prompts. The owner generates the images. Use simple grey placeholders until the images arrive.",
+      "source": "user",
+      "quote": "لو انت محتاج اي حاجة من الفيجوال اسيتس انت بتديني البرومبت بتاعه انا بعملها جنريشن وانت اثناء البيلد بتحطها ببليس هولدر لغاية ما انا اديها لك تاني",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R26",
+      "text": "Chapter 1 has no hours budget.",
+      "source": "user",
+      "quote": "ميزانية الساعات… مش محتاجينه ومش عايزينه",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R27",
+      "text": "Owner exception to product rule 1: no lesson screens. Read the full Chapter 1 text on pages inside the game world, in sequence with play (U8–U12).",
+      "source": "user",
+      "quote": "نعملها جزء جوّه اللعبة والtask تبقى هي القراية… achievement هو القراية، وإن القراية دي تتفتح جوّه اللعبة",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R28",
+      "text": "Owner exception to product rule 1: no quizzes. Chapter 1 has ten written thought questions. After writing an answer, the player can reveal the book’s reference answer. Questions are ungraded. This reuses the Chapter 2 answer flow (U13).",
+      "source": "user",
+      "quote": "أسئلة التفكير 9 تكتب إجابتك وبعد كده تشوف إجابة الكتاب",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R29",
+      "text": "Product rule 5 still holds for challenges: play through moves on objects in the room, such as placing, routing or ordering them. Keep Next, Back and Done under eight letters (U11–U12).",
+      "source": "user",
+      "quote": "تتعلّم إزاي تبقى AI engineer عن طريق الAI agent book… عن طريق اللعب",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R30",
+      "text": "Owner exception to product rule 5: use owner-supplied art and grey placeholders while art is pending. Show seven licensed Chapter 1 book figures inside reading pages. Credit Bojie Li and retain the source, Apache-2.0 license and figure attribution in the book notices.",
+      "source": "user",
+      "quote": "لو انت محتاج اي حاجة من الفيجوال اسيتس انت بتديني البرومبت بتاعه انا بعملها جنريشن وانت اثناء البيلد بتحطها ببليس هولدر لغاية ما انا اديها لك تاني",
+      "check": {
+        "kind": "visual"
+      }
     }
   ],
   "ruleSources": [
@@ -190,6 +289,30 @@
       "url": "https://github.com/bojieli/ai-agent-book/blob/2531d2b58129fb6d625ddcb6f924e068b8fcd076/book-en/reference-answers.md",
       "version": "2531d2b58129fb6d625ddcb6f924e068b8fcd076",
       "summary": "Reference answers to the chapter's thought questions. Used for: Rules K36 and K39, and the thought-question reveal. Local copy: data/book/reference-answers-ch2.md.",
+      "scope": "public"
+    },
+    {
+      "id": "ai-agent-book-ch1",
+      "publisher": "Bojie Li, AI Agent book, Apache-2.0",
+      "url": "https://github.com/bojieli/ai-agent-book/blob/2531d2b58129fb6d625ddcb6f924e068b8fcd076/book-en/chapter1.md",
+      "version": "2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+      "summary": "Getting Started with AI Agents. Source for the 19 Chapter 1 rules, reading and figures.",
+      "scope": "public"
+    },
+    {
+      "id": "ai-agent-book-ch1-answers",
+      "publisher": "Bojie Li, AI Agent book, Apache-2.0",
+      "url": "https://github.com/bojieli/ai-agent-book/blob/2531d2b58129fb6d625ddcb6f924e068b8fcd076/book-en/reference-answers.md",
+      "version": "2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+      "summary": "Chapter 1 reference answers for the ten written thought questions.",
+      "scope": "public"
+    },
+    {
+      "id": "ai-agent-book-ch1-labs",
+      "publisher": "Bojie Li, AI Agent book, Apache-2.0",
+      "url": "https://github.com/bojieli/ai-agent-book/blob/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter1/README.en.md",
+      "version": "2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+      "summary": "Chapter 1 experiments index for the optional labs.",
       "scope": "public"
     }
   ]
