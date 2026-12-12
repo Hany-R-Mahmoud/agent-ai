@@ -199,7 +199,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     }
     // Credits and the chapter-complete scene (all required steps done; the index opens over the room) are whole pages
     if (creditsOpen || (s.phase === 'soon' && chapterComplete(steps, s.done) && !indexOpen)) {
-      const page = creditsOpen ? creditsView({ onClose: () => showCredits(false), chapterId }) : chapterEnd(game, { onIndex: () => showIndex(true), onCredits: () => showCredits(true), onHall });
+      const page = creditsOpen ? creditsView({ onClose: () => showCredits(false), chapterId }) : chapterEnd(game, { chapterId, onIndex: () => showIndex(true), onCredits: () => showCredits(true), onHall });
       if (creditsOpen && onHall) page.el.querySelector('header')?.append(hallButton());
       root.replaceChildren(page.el);
       page.focus();
@@ -443,6 +443,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     const effects = plugins[s.family].effects?.({ case: s.case, build: s.build }, r.consequence, r.left, r.ruling) ?? (r.consequence ?? []).map((d) => d?.text ?? String(d));
     // a win opens with what the player's move did about each defect (the plugin's `won`), never with the failure lines of the defects it pinned
     const won = r.ok ? plugins[s.family].won?.({ case: s.case, build: s.build }, r.consequence) : null;
+    const resultLines = won ?? effects;
     const more = s.caseIdx + 1 < s.nCases;
     // the button names where it leads: the next capsule, or the step that opens when this bench is filed
     const nxt = steps[steps.findIndex((x) => x.step === s.step) + 1];
@@ -491,7 +492,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
         h(`figure.clerkrule.mood-${r.ok ? 'win' : 'wrong'}`, { 'aria-hidden': 'true' }, art('cast-clerk.webp', 900, 1200, 'clerk')),
         h('h2', null, t(r.ok ? 'ruling.right' : 'ruling.wrong')),
         h('p.verdict', null, s.review ? t(r.ok ? 'review.right' : 'review.wrong') : r.ok ? `${t('ruling.stars', { n: r.stars })}${filing ? ` ${t('ruling.filed')}` : ''}` : `${t('ruling.burn', { n: s.lamps, total: LAMPS })} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
-        h(`ul.effects${r.ok ? '.ok' : ''}`, null, ...(won ?? effects).map((e) => h('li', null, e))),
+        resultLines.length ? h(`ul.effects${r.ok ? '.ok' : ''}`, null, ...resultLines.map((e) => h('li', null, e))) : null,
         rules, book),
       h('footer.controls', null, bookBtn, h('button.tab.next.wide', { type: 'button', 'data-ga-action': 'continue' }, goLabel)));
   }

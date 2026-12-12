@@ -64,7 +64,7 @@
   "credits.fonts": "Fonts: Outfit and Plus Jakarta Sans, under the SIL Open Font License 1.1.",
   "credits.ofl": "{name} licence",
   "credits.engine": "Made with Game-Anything (MIT License).",
-  "chapter.title": "Chapter 2 complete",
+  "chapter.title": "Chapter {n} complete",
   "chapter.lead": "All {n} required steps are done.",
   "chapter.badges": "Lab badges",
   "chapter.noBadges": "None yet. The labs are optional.",

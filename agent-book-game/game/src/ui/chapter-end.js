@@ -5,7 +5,7 @@ import { t } from '../i18n.js';
 import { badges } from '../seq/sequence.js';
 import { pointsOf, maxPoints } from './index-view.js';
 
-export function chapterEnd(game, { onIndex, onCredits, onHall }) {
+export function chapterEnd(game, { chapterId = 'ch2', onIndex, onCredits, onHall }) {
   const { steps } = game.chapter;
   const save = game.readSave();
   const got = badges(steps, save).map((id) => steps.find((x) => x.step === id));
@@ -14,7 +14,7 @@ export function chapterEnd(game, { onIndex, onCredits, onHall }) {
     h('article.endcard', { 'aria-labelledby': 'endtitle' },
       h('img.endart', { src: 'art/chapter-end.webp', width: 1200, height: 900, alt: t('chapter.alt') }),
       h('div.endtext', null,
-        h('h1#endtitle', null, t('chapter.title')),
+        h('h1#endtitle', null, t('chapter.title', { n: chapterId.slice(2) })),
         h('p.endlead', null, t('chapter.lead', { n: steps.filter((x) => x.required).length })),
         h('p.endpts', null, t('points.of', { n: pointsOf(game, save), total: maxPoints(steps) })),
         h('div.endbadges', null,
