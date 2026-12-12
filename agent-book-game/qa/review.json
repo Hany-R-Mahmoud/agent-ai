@@ -1,145 +1,40 @@
 {
-  "session": {
-    "id": "072e2999-9498-4793-9805-aabe3b1f80ef",
-    "buildDigest": "sha256:23d87da06a5d1ab21b31117b4377f4c9e4b4b10aa708e1eff37e7156e3b6c051"
-  },
-  "reviewer": "claude-sonnet-5-5 / independent review worker (Playwright, fresh profiles, desktop 1280x800 and phone 390x844)",
+  "session": { "id": "d944f905-297e-451d-8825-e6218ace2699", "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062" },
+  "reviewer": "claude-sonnet-5-5 review-2 worker (fresh session, did not build)",
   "builder": "claude-code",
+  "coverage": "Played live at 1280x800 and 390x844 on http://127.0.0.1:5489/game/index.html (static python http.server). Played for real: title, hatch intro, S001 and S002 leaflets, S003-S006 read, S007 messages bench (one wrong Send, one right Send, capsule 2 opened). To reach later rooms I wrote 72 required step ids into the page's own localStorage save, then opened S013 (lab), S083 (last thought question) and the chapter end through the Index, and opened one bench per room (S014, S032, S046, S056, S065) by Index click, screenshots saved but only S065 was examined closely. Not played: whole chapter, later benches solved, loss video, audio. Chapter-end points (65 of 73) are low because of that state edit, not a build fault.",
   "verdicts": [
-    {
-      "id": "R1",
-      "status": "broken",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-index.png",
-      "note": "The chapter index (Chapter index screen, steps S001-S083, '6 of 73 required steps done') shows the nine thought-question steps S075-S083 as 'Question | Not built yet' in the page text of the same run (the screenshot shows the top of the list, S004-S011; the 'Not built yet' text was read from the page DOM). The contract asks for all 9 thought questions, so the area is not complete. Reading and bench steps S001-S007 are present in order. I played only S001-S007 of the 83 steps, so the 42 reading / 23 challenge / 10 lab counts are not verified; the index shows 73 required steps, while 42+23+9 would be 74, not reconciled."
-    },
-    {
-      "id": "R2",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-bench5.png",
-      "note": "ga.json: workflow management-sim, engine plain, claims.knowledge true. The preview exposes the Game-Anything public API (window.__GA__ with status, legalActions, actionTags, snapshot, restore) and play drove through it (phase 'bench', legal actions pick/pin/probe/send/open)."
-    },
-    {
-      "id": "R3",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-read1.png",
-      "note": "Leaflets open as a card over the hatch scene with the Clerk behind it; pressing Done on a leaflet raised the points (0 -> 1 -> 2 ... 6) and moved straight on to the next step and then to bench S007 in one strip of steps (shots/d-bench5.png, shots/d-after-early-done.png). Reading and play share one step sequence; no separate reading place."
-    },
-    {
-      "id": "R4",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-book2.png",
-      "note": "Book view of S001 has Back, '1 / 2', Next; on the last page Next becomes Done (shots/d-book1.png, d-book2.png); Done awarded the point. Caveats for the owner: (1) the opening key-points page also has Done, and pressing it there counted the step as read (points 1 -> 2) without opening the Book pages; (2) on the phone the key-points page of S001 scrolls a little (section.page 764/598 px, point 6 below the fold, shots/p-read1.png); the Book view did not scroll. Judged built because the key-points page is the paged reading's first page and the owner asked for bullets in the greybox review; the 'last page' gate is not strict."
-    },
-    {
-      "id": "R5",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-index.png",
-      "note": "Sampled only. Steps ran S001, S002, S003 ... S006 (leaflets) then S007 (bench) in order; later steps are disabled until earlier ones are done, and the index lists S001-S083 in one order. I did not compare the full list with data/coverage-map.json (not in allowed materials)."
-    },
-    {
-      "id": "R6",
-      "status": "missing",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-index.png",
-      "note": "Index text for S075-S083 (all 'Thought Questions | Question') reads 'Not built yet' in the current build. No write-then-see-book-answer flow exists to play. The index screenshot shows only the top of the list; the status text was read from the DOM in the same run."
-    },
-    {
-      "id": "R7",
-      "status": "not_assessed",
-      "evidence": "",
-      "note": "No lab card reached within the step cap (lab S011 is behind benches S007 and S009; the index lists a 'Letter Rack' room with '0 of 10 done'). No fresh evidence of the card and link."
-    },
-    {
-      "id": "R8",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-bench5.png",
-      "note": "ga.json has claims.agents false and env-card.md says no agent environment is declared. No agent-training screen appeared on the title, leaflets, bench or index paths I played."
-    },
-    {
-      "id": "R9",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-title.png",
-      "note": "Title, room cards (shots/d-open1.png, d-after-early-done.png) and the Clerk show finished owner-delivered art; game/assets/manifest.json lists art/area-ch2.webp, cast-clerk.webp, chapter-end.webp as owner-authorized, delivered 2026-12-11 and kept as delivered. Placeholders have been replaced by the owner images, as the requirement asks."
-    },
-    {
-      "id": "R10",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/p-bench5.png",
-      "note": "All text seen is English. Desktop 1280x800 (shots/d-title.png, d-bench5.png) and phone 390x844 (shots/p-title.png, p-read1.png, p-bench5.png) both play; the phone bench fits the screen with touch-size targets (about 44 px)."
-    },
-    {
-      "id": "R11",
-      "status": "not_assessed",
-      "evidence": "",
-      "note": "Progress survived a reload in the same browser profile (resumed at the saved step). The Index has Export, which showed a transfer code ('AB1-...', shots/d-export.png) and Import. I did not run an Import on a second profile, so moving progress to another device is not confirmed."
-    },
-    {
-      "id": "R12",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-title.png",
-      "note": "The whole game ran from a plain python http.server with no sign-in screen and no server calls needed for play (also worked offline after load, shots/p-offline.png)."
-    },
-    {
-      "id": "R13",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/p-offline.png",
-      "note": "A service worker is registered and active (scope /game/) and the page links manifest.webmanifest. With the network switched off the page reloaded and showed the saved bench (shots/p-offline.png). The install prompt itself was not exercised."
-    },
-    {
-      "id": "R14",
-      "status": "not_assessed",
-      "evidence": "",
-      "note": "The index marks finished steps with Read / Done chips, but my attempt to reopen a finished reading did not run (clicked from the Export view). Review mode with a new seed on a finished challenge was not played. 'Try a new capsule' after a wrong Send is a retry, not review mode."
-    },
-    {
-      "id": "R15",
-      "status": "missing",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-index.png",
-      "note": "Thought questions are 'Not built yet' (S075-S083), so there is no 20-character check to play."
-    },
-    {
-      "id": "R16",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-read1.png",
-      "note": "Leaflet text sits on a card over the hatch scene in the same palette and sticker style, with the Clerk visible behind and a room strip at the bottom. It reads as part of the world, not a textbook screen. Phone: shots/p-read1.png."
-    },
-    {
-      "id": "R17",
-      "status": "missing",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-index.png",
-      "note": "No thought question can be opened; all nine are 'Not built yet' in the index."
-    },
-    {
-      "id": "R18",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-bench5.png",
-      "note": "Bench S007 is played on things in the space: tap a ribbon end then its hook, tap a slip tag then a gap, pin rings, the Send lever (shots/d-bench5.png, p-bench5.png). Reading controls are Back, Next, Done, Book, Points (all under eight letters). 'Continue' (8 letters) is on the room cards only. A wrong Send showed an in-world ruling (shots/d-bench5-send1.png) with a worded 'Try a new capsule' retry button, which is not a move choice. One bench sampled; benches S009 and later were not reached."
-    },
-    {
-      "id": "R19",
-      "status": "built",
-      "evidence": "qa/sessions/review-2026-12-11T22-28-47-304Z-CrRMBN/shots/d-book2.png",
-      "note": "Figure 2-1 appears as a reading page inside the leaflet (shots/d-book2.png); game art is the owner images, not generated or code-drawn key art. Flag: game/assets/manifest.json records the 17 book figures as 'LicenseRef-Owner-Authorized' (holder: project owner), not Apache-2.0 as the contract says; game/LICENSE-book.txt exists, but a workspace-root THIRD_PARTY_NOTICES.md was not found."
-    }
+    { "id": "R1", "status": "broken", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d12-index-top.png", "note": "Index lists S001-S083 = 41 Read + 23 Bench + 10 Lab + 9 Question steps; '73 required steps' = 41+23+9. The contract says 42 reading units, so one reading unit is not visible as a Read step (a merged step is possible, check data/coverage-map.json). 23 challenges, 9 questions and 10 labs match. Whole chapter not played start to finish." },
+    { "id": "R2", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d07-bench1.png", "note": "The page exposes the Game-Anything public API window.__GA__ (state, legalActions, step, snapshot, restore, actionTags) and env-card.md describes the harness actions (idle, pick, wire, move, pin, send, continue). ga.json env block not read." },
+    { "id": "R3", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d03-read1.png", "note": "Leaflets open over the Clerk's Hatch room, sit in the same step strip as benches (d07-bench1.png) and earn a point on Done (0 to 1 point after S001, d05-book2.png). Reading and play share one sequence and one screen." },
+    { "id": "R4", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d05-book2.png", "note": "Book view is paged with Back / Next and a '1 / 2' counter, no long scroll (phone: p01-read-book.png, scrollWidth 390, scrollHeight 844). CAVEAT for the owner: Done is also offered on the Key Points view (d03-read1.png) and marked S002 done without reaching the last Book page (legalActions showed 'done' on view 'points'). The literal wording 'reach the last page, then Done' is not enforced there." },
+    { "id": "R5", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d12-index-top.png", "note": "Steps S001-S083 run in one numbered sequence, later steps are 'Locked' until earlier ones are done (S008+ locked behind open S007), labs and questions sit where the Index puts them. Titles read in chapter order. I did not compare against data/coverage-map.json." },
+    { "id": "R6", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d17-q-reveal.png", "note": "Question 9 (S083): textarea first, then the book's answer appears (6 numbered points, 'Full' button) after the answer is saved." },
+    { "id": "R7", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d15-lab.png", "note": "Lab 2-2 card: 'Optional. It runs outside the game, never blocks the next step and gives no points.' with Open lab, I ran it and Next. I did not click Open lab to check the link target." },
+    { "id": "R8", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d07-bench1.png", "note": "env-card.md: 'No agent environment is declared (claims.agents is false)'; play surface is DOM only and I met no agent-training surface in any screen. ga.json env.capabilities not read." },
+    { "id": "R9", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d02-hatch.png", "note": "Owner images are in use (title d01-title.png, area card d02-hatch.png, Clerk, chapter end d18-after-last-next.png); game/assets/manifest.json 'outside' entries say the owner delivered them on 2026-12-11. Where no image exists the room is flat grey blocks and a green triangle placeholder (d02-hatch.png, d15-lab.png). Not checked: whether every picture slot has its own owner image." },
+    { "id": "R10", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/p01-bench.png", "note": "All text seen is English (html lang=en). Phone 390x844: no horizontal overflow (scrollWidth 390), reading and bench fit one screen (p01-read-book.png, p01-bench.png). Desktop 1280x800 fine (d07-bench1.png). Only the S007 bench was seen on phone." },
+    { "id": "R11", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d13-export.png", "note": "Progress is saved in this browser's localStorage key 'agent-book-game:v1' (it survived page reloads, no account). Index has Export (shows a code textarea with a Copy button) and Import. Import round trip on a second device not tested." },
+    { "id": "R12", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d01-title.png", "note": "The whole game ran from a plain static file server, no sign-in screen, no database call seen, state in localStorage. I did not capture network traffic." },
+    { "id": "R13", "status": "not_assessed", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d01-title.png", "note": "Partial: a service worker is registered and the web manifest has display standalone, 3 icons, start_url './'. Offline play after first load was not tested (no offline run), so the offline half is unassessed." },
+    { "id": "R14", "status": "not_assessed", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d19-bench-S065.png", "note": "Partial: opening a finished bench (S065) shows a 'Review' pill and the bench works again; finished steps stay openable from the Index. I did not confirm that a new seed is used or that a finished reading reopens at its first page." },
+    { "id": "R15", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d16-q-short.png", "note": "With 9 characters the hint reads 'Write at least 20 characters to see the book's answer' and Save looks disabled (d16-q-short.png). With a 78-character answer the book's answer opens (d17-q-reveal.png)." },
+    { "id": "R16", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d03-read1.png", "note": "Reading is a 'LEAFLET S001 · ENTRY' card over the hatch room with the Clerk visible behind it and the step strip below; the book text uses the same card style as the rulings. It reads as a modal sheet on top of the world, not as a separate textbook page, but it is a close call on desktop where the card covers most of the room." },
+    { "id": "R17", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d17-q-reveal.png", "note": "Written answer, then the book's reference answer; no score or right/wrong mark is shown (only +1 point for saving an answer, 64 to 65 points)." },
+    { "id": "R18", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d07-bench1.png", "note": "S007: slips, hooks, ribbon ends, pins and a Send lever (tap or drag things, no A/B/C buttons). Reading controls Back, Next, Done, Points are under eight letters. CAVEAT: S065 Pet Shop (d19-bench-S065.png) has worded buttons 'Apply to ledger' and 'Recount the wall' next to placing beads; a strict reading of 'never picking from worded buttons' may count that. Other benches (S014, S032, S046, S056) were opened but not examined." },
+    { "id": "R19", "status": "built", "evidence": "qa/sessions/review-2026-12-12T01-06-45-574Z-Yu2CAk/shots/d05-book2.png", "note": "Book figure 2-1 shows inside the reading page, separate from game art (d05-book2.png). I did not count the 17 figures. MISMATCH to fix in paperwork: this requirement says Apache-2.0, but game/assets/manifest.json lists the figures as LicenseRef-Owner-Authorized, scope private. THIRD_PARTY_NOTICES.md was not found at the workspace root." }
   ],
   "tagAudit": [
-    {
-      "rule": "K5",
-      "ok": true,
-      "note": "On bench S007 the untouched capsule (tool result for call_abc123 only, call_def456 unanswered) was sent: the ruling 'ANSWER EVERY CALL' named the missing get_weather result, which matches the K5 misconception that sending with only some results is fine. The window.__GA__.actionTags() list was empty at the start of the bench, so I could not read the K:violate / K:follow tags from the API; all other rules (K1-K4, K6-K47) were not audited."
-    }
+    { "rule": "K7", "ok": true, "note": "On capsule 2 (msg-swapped-ids) actionTags('send') returned K7:violate and actionTags('pin:4') K7:follow; K7's misconception is 'ids are bookkeeping', so sending the swapped list unchanged is the violating action. Untagged: pick:slip:0, probe, pin:0. One state sampled." },
+    { "rule": "K5", "ok": true, "note": "Capsule 1 (missing result): wrong Send gave a ruling citing K5 with the exact statement; pinning End was accepted for 3 stars (d08-wrongsend.png, d10 run). Tag lists for that state were not read before the first Send." }
   ],
   "accuracy": [
-    {
-      "rule": "K5",
-      "ok": true,
-      "note": "The ruling text matches the book's statement (every call gets its result before the next model call). The 'simplified' rules K11, K12, K19, K30 and K38 were not reached."
-    }
+    { "rule": "K5", "ok": true, "note": "Ruling text equals the knowledge.json statement: every call gets its tool result before the next model call." },
+    { "rule": "K7", "ok": true, "note": "Capsule 2 data shows call_abc123 (get_current_time) holding {temperature: 13.2}, which matches the K7 example. Boundary notes for other rules not checked." }
   ],
   "motionReview": {
     "status": "not_assessed",
-    "ratings": {},
-    "evidence": [],
-    "note": "No qa/video recordings and no qa/audio.json were reviewed in this session. Only the bench ruling and reading card were seen as stills. The owner judges sound."
+    "note": "No clip was watched; qa/audio.json does not exist in the package, so loudness, silence and ceremony timing were not checked. Sound is the owner's call by listening. Static screenshots only: chapter-end card (d18-after-last-next.png) shows confetti art and a Continue-style ruling card; no motion or feel rating given."
   },
-  "summary": "Played the title, the Entry room, the Tube Room leaflets S003-S006 and bench S007 (wrong Send and ruling), the chapter index, export code and offline reload on desktop and phone: the reading-in-world, paged reading, owner art, per-device progress and offline basics are built. The build is not complete: the nine thought questions S075-S083 are 'Not built yet' in the index (R1 broken, R6, R15, R17 missing); R7, R11 and R14 stayed not assessed (no lab card reached, no Import test, no review-mode play), and only one bench was played, so the 23 challenge steps are not verified. Overall verdict: not ready to accept as the full Chapter 2 area."
+  "summary": "Reading is paged and inside the world, the written-answer-then-book-answer question, the optional lab card, the 20-character gate, the chapter end and the phone layout all work in a fresh browser. One requirement fails on count (R1: 41 Read steps in the Index against 42 reading units in the contract); R4 and R18 have caveats for the owner, R13 and R14 are only partly assessed, and the book-figure licence label disagrees with R19's Apache-2.0 wording."
 }

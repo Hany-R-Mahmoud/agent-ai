@@ -1,90 +1,96 @@
 {
   "session": {
-    "id": "4def7b63-20a1-4f12-92b5-5b9bd0902d48",
-    "buildDigest": "sha256:5a22fad935afb11b9acc7b66d065291eb45ce35229101e53fdeb2722f1d768a9"
+    "id": "46042c9b-a7ec-49f3-a962-7ac3eeec506e",
+    "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062"
   },
-  "packId": "7095688b-6a97-4108-8ebb-9feb60877836",
-  "player": "blind-agent-slice-4",
+  "packId": "dec7cc07-cbb4-4ee1-a31f-b1de7d8a42f8",
+  "player": "blind-agent-2",
   "source": "agent",
   "reachedEnding": false,
   "firstPlay": {
-    "goal": "At the title I read 'Read the leaflets at the hatch, then check the capsules that come down the tube' and expected to read a few notes, then inspect message lists. The only control was 'Open the hatch', so I tapped it first. Unsure what 'check' would mean as an action.",
-    "firstAction": "Tapped 'Open the hatch', then Continue on the room card, then read two leaflets. At the first bench (S007) the question was 'Is this message list ready to send?', so my first real move was to pull Send on the untouched board.",
-    "result": "Send on the untouched board: 'The Clerk sends the capsule back', one lamp lost, and the room 'turns cold' so later benches start with one lamp less, plus a five-bullet lesson. I did not understand what to change. After 'Try a new capsule' (different example data), I tapped the End slot (it turned gold), tapped an open hook (board looked unchanged to me), then Send: 'The Clerk takes the capsule', 3 stars. Capsule 2 on desktop (crossed ribbons) I sent unchanged and lost a lamp. On the 390x844 run I swapped the two ribbons and got stars (second '3' in 'Stars so far: 3, 3'), and reached capsule 3 of 3 without playing it. I did not reach S008, S009, S010 or the lab card S011 at either size. I would want another go at capsule 1 to learn what pinning End meant.",
-    "startShot": "qa/blind/play-lKxd50/1.png",
-    "resultShot": "qa/blind/play-lKxd50/2.png"
+    "goal": "The title said: read the leaflets at the hatch, then check the capsules that come down the tube. I took it as a reading-then-checking job at a clerk's counter and pressed the big Open the hatch button, the only obvious control.",
+    "firstAction": "Pressed Open the hatch, then Continue on the room card, then read leaflet 1 and pressed Done.",
+    "result": "Four leaflets in a row (two at the hatch, four in the Tube Room) before the first bench. First bench (capsule 1 of 3) is a message list with a missing tool result; I pinned the empty End slot by guessing and got 3 stars with a plain ruling. Later benches (swap two ribbons, run-loop dials, attention weights) all gave 3 stars after the Clerk's rulings explained each one. I got through the Hatch, the Tube Room and the first bench of the Warm Shelf, then the step cap stopped me. I did not reach the chapter end.",
+    "startShot": "qa/blind/play-9b4fdz/1.png",
+    "resultShot": "qa/blind/play-9b4fdz/2.png"
   },
   "issues": [
     {
-      "severity": "P1",
-      "repro": "Desktop 1280x800, S007 bench, capsule 1. Read 'Is this message list ready to send?' and the instruction 'Tap a ribbon end, then its hook. Tap a slip tag, then a gap. Tap a pin ring to pin a slip, or the End slot. Then pull Send.' The board looks like a repair puzzle (open hook, a loose call id sitting in the End slot). I tapped the End slot (it went gold) then the open hook; nothing visibly moved. Send then gave 3 stars.",
-      "consequence": "There is no yes/no answer to the question. The real move (mark the faulty spot, then Send) is hidden behind four mechanics in one sentence, so the first bench reads as a menu of verbs, not one clear move. I could not tell why 3 stars arrived.",
-      "evidence": "qa/blind/play-lKxd50/3.png"
+      "severity": "P2",
+      "repro": "Tube Room bench 5 capsule 1: the text 'Every call needs a result of its own. Look for what is wrong, then fix it. A pin marks a fault you cannot fix' never says that the dashed End slot is where the missing weather result sits or that you should pin it. I only found it by tapping the dashed End box.",
+      "consequence": "The first real move of the game is a guess; the right move (pin the missing result) cannot be worked out from the words on screen.",
+      "evidence": "qa/blind/play-9b4fdz/3.png"
     },
     {
       "severity": "P2",
-      "repro": "S007 capsule 1: pull Send on the untouched board (the natural first try for 'ready to send?'). Same on capsule 2 with crossed ribbons.",
-      "consequence": "Heavy penalty for a first-minute guess: a lamp burns out, 'the room turns cold' and every later bench starts with one lamp less. The player has not yet been told what a lamp is, and Probe (costs 1 lamp) is easy to miss as the safe alternative.",
-      "evidence": "qa/blind/play-lKxd50/4.png"
+      "repro": "Warm Shelf bench 3 (attention): two dials are on screen, HIDDEN WEIGHT on the top row and BEAD ON THE TEST ROW on the test lane, and the prompt says 'Slide the bead into the gap so the row sums to 1'. The ruling only graded the hidden weight (0.15); the bead dial was not judged.",
+      "consequence": "Player cannot tell which dial counts; the prompt words point at the one that is not graded.",
+      "evidence": "qa/blind/play-9b4fdz/4.png"
     },
     {
       "severity": "P2",
-      "repro": "S007 capsule 2 ruling after Send, at 1280x800.",
-      "consequence": "Ruling card is too long: two red notes plus two lesson blocks; the last block ('MATCH EACH RESULT BY ITS ID') is cut off under the footer and needs a scroll nobody tells you about. Capsule 1 ruling is a five-bullet wall for one idea ('answer every call').",
-      "evidence": "qa/blind/play-lKxd50/5.png"
+      "repro": "Tube Room capsule 2: after the first ribbon is moved the hint changes to 'Slip 4 and Slip 5 both hang on get_weather' and (at 1280x800) the hooks and ribbon ends shift position, so a second tap pair aimed at the old positions hits nothing.",
+      "consequence": "Player taps empty space; only the hint line says anything. The hint itself is good, the moving targets are not.",
+      "evidence": "qa/blind/play-9b4fdz/5.png"
     },
     {
       "severity": "P2",
-      "repro": "Title, then S001 to S006: six leaflets in a row before the first capsule, each with about six full-sentence key points. The first one starts 'Chapter 1 compared context to ...' and mentions Figure 2-1 that the player never saw. Leaflet S002's points run below the fold (points 4 to 6 need a scroll).",
-      "consequence": "Too long to read and no move in the first six steps; I tapped Done to get through. Points were awarded for Done without any check that I read anything. The book links (tap a point to read in the book) work but are easy to miss.",
-      "evidence": "qa/blind/play-lKxd50/6.png"
+      "repro": "Tube Room capsule 3 had nothing wrong (the list was already correct) but the prompt still says 'Look for what is wrong, then fix it'.",
+      "consequence": "A player who hunts for a fault may pin or move something and lose a lamp; the answer 'send it as it is' is only revealed after the ruling.",
+      "evidence": "qa/blind/play-9b4fdz/6.png"
     },
     {
       "severity": "P2",
-      "repro": "Look at the S007 bench top bar and board at 1280x800: points, stars, lamps, tube lamp, hall map dots; labels slip tag, pin ring, hook, ribbon end, gap; step chips 'R S003 / B S007 / L S011' with the legend 'R leaflet - B bench - L lab card'.",
-      "consequence": "Too many new words and counters at once (four kinds of score). 'Stars so far: none' becomes 'Stars so far: 3, 3' on mobile with no explanation. Chip codes are cryptic until the legend is read.",
-      "evidence": "qa/blind/play-lKxd50/7.png"
-    },
-    {
-      "severity": "P2",
-      "repro": "390x844, bench S007 capsule 2: the layout.",
-      "consequence": "The End slot row is half hidden under the instruction text at the bottom of the board, so the 'End' target (needed in capsule 1) is partly covered. The step chip strip is wider than the screen (R S003 starts at x=-45, the Index chip at x=447) so part of the room map is off-screen.",
-      "evidence": "qa/blind/play-lKxd50/8.png"
+      "repro": "Lots of reading before play: 2 leaflets at the hatch, then 4 leaflets in the Tube Room ('leaflet 1 of 6 before the first capsule'), each with 4 to 6 key points. The Warm Shelf then opens with 17 steps in one room, and the step dock runs off the right edge at 1280 wide (the Index button sits past the edge).",
+      "consequence": "First bench arrives after about 6 screens of text; the 17-step room dock cannot be seen whole.",
+      "evidence": "qa/blind/play-9b4fdz/7.png"
     },
     {
       "severity": "P3",
-      "repro": "Title screen at 1280x800 and 390x844.",
-      "consequence": "Label reads 'AREA 1' and 'CHAPTER 2 - THE SORTING HALL' together; a new player cannot tell where they are in the book. The 'Open the hatch' button sits right at the bottom edge at 800px tall.",
-      "evidence": "qa/blind/play-lKxd50/1.png"
+      "repro": "Tube Room bench 7 (run loop) ending flag: two round icon buttons, a tick and a square, with no visible words. The meaning shows only as a tooltip. The roll on the capsule 2 board is cut off at the right edge with no scroll cue.",
+      "consequence": "Player has to guess what tick and square mean; replies 5 to 8 can be missed.",
+      "evidence": "qa/blind/play-9b4fdz/8.png"
     },
     {
       "severity": "P3",
-      "repro": "S007 capsule 1 success ruling at 1280x800.",
-      "consequence": "The success card ('The Clerk takes the capsule', 3 stars) still shows the red band 'End: no result came back for get_weather. The tray is empty.' It reads like a failure line on a win.",
-      "evidence": "qa/blind/play-lKxd50/2.png"
+      "repro": "Reload the page mid-bench: ribbons and pins reset, and after a wrong Send the lamps show 3 lit again (the ruling had said 2 of 3 lit and 'later benches start with one lamp less').",
+      "consequence": "A refresh quietly erases the lamp penalty the game just announced.",
+      "evidence": "qa/blind/play-9b4fdz/9.png"
     },
     {
       "severity": "P3",
-      "repro": "Tap Done on the room-entry card flow at 1280x800: Continue on 'Tube Room', then Done on leaflet S003 about 0.7s later. Also on 390x844, a 'FILED' stamp stays over the next leaflet's text for about 2s, and the first leaflet at 390 showed an empty board screenshot at 1.8s while the text was already present.",
-      "consequence": "The first Done tap on S003 did nothing (I had to tap again); the stamp covers the key points on mobile; the leaflet entrance may be slow or blank for a moment. Minor, but each looks broken for a second.",
-      "evidence": "qa/blind/play-lKxd50/9.png"
+      "repro": "Rulings say 'Slip 4' and 'Slip 5' but the cards on the board carry no slip number.",
+      "consequence": "Player cannot map the Clerk's wording to a card without guessing.",
+      "evidence": "qa/blind/play-9b4fdz/10.png"
+    },
+    {
+      "severity": "P3",
+      "repro": "At 390x844 the run-loop bench (bench 7) fills the board with the roll, three dials and the ending flag, so the Test lane replies sit below the fold and only their top edge shows. The Hall map is not shown at this size.",
+      "consequence": "Player on a phone does not see the test lane until they scroll the board; the board can look cut off.",
+      "evidence": "qa/blind/play-9b4fdz/11.png"
+    },
+    {
+      "severity": "P3",
+      "repro": "Rulings after each capsule show the result, then 5 to 6 bullets of book rule text with a 'More below' pill.",
+      "consequence": "The ruling is easy to read at the top but the rule text under it is long and mostly unread.",
+      "evidence": "qa/blind/play-9b4fdz/12.png"
     }
   ],
   "pending": [
-    "S007 capsule 3 not played at 1280x800 and not solved at 390x844 (reached it after solving capsules 1 and 2).",
-    "S008 (leaflet), S009 (second bench), S010 (leaflet) and S011 (lab card) not reached at either size.",
-    "Probe (costs 1 lamp) tapped once on desktop but I could not see what it changed; not understood.",
-    "Gap and slip-tag moves not tried; I did not learn what 'gap' does.",
-    "Time per moment not measured."
+    "chapter end not reached at 1280x800; stopped at Warm Shelf bench 3 capsule 1 (room 3 of 8) at the step cap",
+    "Warm Shelf benches 5 and later, all rooms after it, at both sizes",
+    "390x844: reached Tube Room bench 7 (run loop) after playing the title, hatch and bench 5 there; later rooms and chapter end not reached",
+    "scissors, stamp and call-tag tools on the run-loop bench were never needed in capsules 1 to 3 and were not tried",
+    "Open lab / I ran it never used"
   ],
-  "observations": "Fresh profile each run; no earlier exposure, hints or watched play. About 5 seconds: the title says read leaflets then check capsules; I would tap the one button, Open the hatch. About 60 seconds: I tapped Open the hatch, Continue, then read two key-point leaflets and tried one 'tap a point' (it opened the book with the sentence highlighted, which was clear). Last thing seen by 60 seconds: leaflet S002 with points hidden below the fold. First goal (read the leaflets) is reachable but long: six leaflets before any move. The bench question 'ready to send?' got a Send pull as the first try and a lamp penalty. Retry: used 'Try a new capsule' (new example data); changed the move to tapping the End slot and got stars. Second viewport 390x844 played S001 to S007 capsule 2 with a successful ribbon swap by tapping a ribbon end then a hook. Server on 127.0.0.1:5449; Playwright script in sessions folder (play.cjs).",
+  "observations": "Title: clear and friendly, one obvious button. Room cards, the progress dock at the bottom and the Hall map made it clear where I was. Leaflets: key points are readable; tapping a point opens the book page. Benches: each bench told me nothing at first, but the Clerk's ruling after each Send named exactly what was right or wrong, so I learned the move on capsule 1 and applied it on capsules 2 and 3. Capsule 1 of bench 5 felt like a menu of answers more than a move. Bench 7 (dials) was readable once I saw 'Start mark 2'. A wrong Send on capsule 2 (made by a mis-tap after a reload) cost a lamp and a warning that the room turns cold, which felt harsh for a first mistake. Points go up for each leaflet and bench. Retry: a wrong Send moved on to a 'new capsule' (button 'Try a new capsule') rather than a retry of the same one. At 1280x800 I reached Warm Shelf bench 3 (11 points); at 390x844 I reached Tube Room bench 7 (8 points). No crashes or console errors were seen. Fresh profile each size. Stopped by the step cap.",
   "isolated": true,
   "pack": {
     "game": "agent-book-game",
     "version": "0.1.0",
     "entry": "game/index.html",
-    "digest": "sha256:5a22fad935afb11b9acc7b66d065291eb45ce35229101e53fdeb2722f1d768a9",
-    "packId": "7095688b-6a97-4108-8ebb-9feb60877836",
+    "digest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062",
+    "packId": "dec7cc07-cbb4-4ee1-a31f-b1de7d8a42f8",
     "pipelineVersion": 2
   },
   "shotPathsRelativeTo": "game package root"
