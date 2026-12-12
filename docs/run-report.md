@@ -50,6 +50,7 @@ Use the Gate 4 report as the baseline. Record a commit and direct check for each
 - 2026-12-12 12:20 EET — A5 verified HTTP 200 and opened Gate 4. Stage A complete. The server stays running for the owner's review.
 - 2026-12-12 12:30 EET — The owner supplied Gate 4 feedback and requested fixes for every finding. B1 started.
 - 2026-12-12 12:31 EET — B1 DONE. The owner feedback is recorded and the old review server stopped. B2 starts with reading and text.
+- B2 baseline: `node --test tests/save.test.mjs tests/attention.test.mjs tests/reasoning.test.mjs tests/run-loop.test.mjs` passed 39/39 before changes. `content/rooms.json` maps the eight rooms to eight distinct existing owner-supplied WebP files. Rendering them during play is still pending.
 
 ## Defaults taken without asking the owner
 (each with its reason)
