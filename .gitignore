@@ -8,6 +8,8 @@ node_modules/
 agent-book-game/qa/shots/
 agent-book-game/qa/media/
 agent-book-game/qa/blind/
+agent-book-game/qa/sessions/
+agent-book-game/qa/subsets/*/shots/
 __pycache__/
 *.pyc
 .DS_Store

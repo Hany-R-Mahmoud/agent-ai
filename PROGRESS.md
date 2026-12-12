@@ -27,7 +27,7 @@ Lead 11 rows (8, e2e-c to fix-play) moved word for word to `docs/progress-archiv
 | fix-ga-c (`34d7d03`) | 3 (last) for G6/G7, cap: anim PASS (12 cases; harness turns CSS animation off, so the Clerk's breath and hop run from a `requestAnimationFrame` loop in `app.js`, still under reduced motion; `game.onAct`); feel PASS (p95 18 ms); title button still (pop on `.plate h1` only); `?fast=1` load calls `reset()`; `data-ga-world-surface` on the bench `main`; `cmp.pathText` plainer; `firstlook.en` matched. Still FAIL: copy (four S001 key points in `content/ch2-key-points.json` lines 11–14 read above grade 9; rewording in its notes made `--only copy` PASS), i18n (`"Leaflet" clips`, rail chip `rail.r` in `style.css`), world (10%/12% vs 60%/50%: needs a full-room picture under the cards), art (A2, A9; A15–A17 staging evidence missing: declare `art.staging.cases` or grounding not-applicable). Not run: ux (~10 min), coreLoop, outcome, difficulty, dominance, S023 informed seed 7, firstlook (needs a model session) | diff read (`app.js` loop), check 75/0, sw 204 |
 
 ## Executor notes
-Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 11 resumed after HANDOVER READY: phase 4, `112c7b3`)
+Workflow: orchestrator-workflow loaded via Skill tool on 2026-12-12 (lead 12 resumed after HANDOVER READY: phase 4, `4486df8`)
 Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Sign-in: none — no guest entry, banner, role switcher, `GUEST_MODE`, demo pack or `demo:reset` (owner decision; skipped brief items needing a database or sign-in).
