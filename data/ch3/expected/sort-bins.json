@@ -1,0 +1,182 @@
+{
+  "chapter": "ch3",
+  "family": "sort-bins",
+  "answers": [
+    {
+      "id": "C3-S004-1",
+      "assignments": {
+        "card-1": "recall",
+        "card-2": "sessions",
+        "card-3": "proactive",
+        "card-4": "recall",
+        "card-5": "sessions",
+        "card-6": "proactive"
+      }
+    },
+    {
+      "id": "C3-S004-2",
+      "assignments": {
+        "card-1": "sessions",
+        "card-2": "proactive",
+        "card-3": "recall",
+        "card-4": "sessions",
+        "card-5": "recall",
+        "card-6": "proactive"
+      }
+    },
+    {
+      "id": "C3-S009-1",
+      "assignments": {
+        "card-1": "advanced",
+        "card-2": "simple",
+        "card-3": "enhanced",
+        "card-4": "json",
+        "card-5": "simple",
+        "card-6": "json"
+      }
+    },
+    {
+      "id": "C3-S009-2",
+      "assignments": {
+        "card-1": "advanced",
+        "card-2": "enhanced",
+        "card-3": "simple",
+        "card-4": "json",
+        "card-5": "advanced",
+        "card-6": "enhanced"
+      }
+    },
+    {
+      "id": "C3-S017-1",
+      "assignments": {
+        "card-1": "redact",
+        "card-2": "retain",
+        "card-3": "redact",
+        "card-4": "retain",
+        "card-5": "redact",
+        "card-6": "retain"
+      }
+    },
+    {
+      "id": "C3-S017-2",
+      "assignments": {
+        "card-1": "redact",
+        "card-2": "retain",
+        "card-3": "redact",
+        "card-4": "retain",
+        "card-5": "redact",
+        "card-6": "retain"
+      }
+    },
+    {
+      "id": "C3-S021-1",
+      "assignments": {
+        "card-1": "fixed",
+        "card-2": "structure",
+        "card-3": "semantic",
+        "card-4": "structure",
+        "card-5": "fixed",
+        "card-6": "semantic"
+      }
+    },
+    {
+      "id": "C3-S021-2",
+      "assignments": {
+        "card-1": "fixed",
+        "card-2": "semantic",
+        "card-3": "structure",
+        "card-4": "structure",
+        "card-5": "semantic",
+        "card-6": "fixed"
+      }
+    },
+    {
+      "id": "C3-S027-1",
+      "assignments": {
+        "card-1": "sparse",
+        "card-2": "dense",
+        "card-3": "hybrid",
+        "card-4": "sparse",
+        "card-5": "dense",
+        "card-6": "hybrid"
+      }
+    },
+    {
+      "id": "C3-S027-2",
+      "assignments": {
+        "card-1": "sparse",
+        "card-2": "dense",
+        "card-3": "hybrid",
+        "card-4": "sparse",
+        "card-5": "hybrid",
+        "card-6": "dense"
+      }
+    },
+    {
+      "id": "C3-S032-1",
+      "assignments": {
+        "card-1": "summary",
+        "card-2": "source",
+        "card-3": "graph",
+        "card-4": "source",
+        "card-5": "summary",
+        "card-6": "graph"
+      }
+    },
+    {
+      "id": "C3-S032-2",
+      "assignments": {
+        "card-1": "graph",
+        "card-2": "source",
+        "card-3": "summary",
+        "card-4": "graph",
+        "card-5": "summary",
+        "card-6": "source"
+      }
+    },
+    {
+      "id": "C3-S035-1",
+      "assignments": {
+        "card-1": "navigate",
+        "card-2": "keyword",
+        "card-3": "semantic",
+        "card-4": "navigate",
+        "card-5": "keyword",
+        "card-6": "semantic"
+      }
+    },
+    {
+      "id": "C3-S035-2",
+      "assignments": {
+        "card-1": "navigate",
+        "card-2": "semantic",
+        "card-3": "keyword",
+        "card-4": "navigate",
+        "card-5": "keyword",
+        "card-6": "semantic"
+      }
+    },
+    {
+      "id": "C3-S042-1",
+      "assignments": {
+        "card-1": "prefix",
+        "card-2": "original",
+        "card-3": "omit",
+        "card-4": "prefix",
+        "card-5": "omit",
+        "card-6": "original"
+      }
+    },
+    {
+      "id": "C3-S042-2",
+      "assignments": {
+        "card-1": "prefix",
+        "card-2": "original",
+        "card-3": "omit",
+        "card-4": "prefix",
+        "card-5": "original",
+        "card-6": "omit"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "consolidation",
+ "heading": "Memory Compression and Organization Mechanisms",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A user who books flights often may mention &quot;window seat&quot; ten times. Nine of those may simply repeat details of the same booking; treating the number of mentions as the strength of the preference inflates the weight of a single event. Consolidation should first identify sources and events, then merge duplicate records, check for later corrections, and only then decide which patterns are fit to use in future tasks. Faced with &quot;That window seat last time was nice,&quot; the system can ask a judgment model such as Jev to read the statement and the related orders and decide only whether it is &quot;recalling the last flight,&quot; &quot;making a request for this trip,&quot; or &quot;expressing a long-term preference.&quot; If no order matches, or several interpretations are equally plausible, the original wording is kept and verified at booking time. One local judgment of this kind prevents the same experience from being counted again and again as new evidence.</p>",
+   "lines": [
+    263,
+    263
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Select what to consolidate.</strong> Access frequency, record age, emotional markers, and uniqueness can serve as ranking signals. For example, a record created three days ago, accessed five times, with a strong emotional marker and no duplicates deserves to be kept on its own; a record created ninety days ago, accessed only once, and closely duplicating three others can be merged with related records first. The system can first use these scores to pick out records that need consolidation, then apply business rules to decide whether to compress, merge, or delete them. Long-term constraints and contracts in force should be kept until they expire, even if they are rarely accessed.</li></ol>",
+   "lines": [
+    265,
+    265
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Cluster and summarize.</strong> Group similar records and keep their shared content in a single summary. For example, many conversations about the weather can be consolidated into &quot;The user often asks about the weather and is particularly concerned about rain.&quot; The specific dates and original questions are archived, and the summary links to the original records so that they can be consulted later.</li></ol>",
+   "lines": [
+    266,
+    266
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Extract patterns and procedures.</strong> From many shopping records, generalize &quot;prefers good value for money and pays attention to user reviews,&quot; or distill the steps the user follows to choose products.</li></ol>",
+   "lines": [
+    267,
+    267
+   ]
+  }
+ ]
+}

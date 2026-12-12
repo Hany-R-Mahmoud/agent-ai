@@ -1,0 +1,1048 @@
+[
+ {
+  "step": "C3-S001",
+  "type": "read",
+  "unit": "opening",
+  "lines": [
+   1,
+   10
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K01"
+  ],
+  "tag": "read",
+  "heading": "User Memory and Knowledge Base"
+ },
+ {
+  "step": "C3-S002",
+  "type": "read",
+  "unit": "user-memory",
+  "lines": [
+   11,
+   46
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K02"
+  ],
+  "tag": "read",
+  "heading": "User Memory System"
+ },
+ {
+  "step": "C3-S003",
+  "type": "read",
+  "unit": "evaluation",
+  "lines": [
+   47,
+   81
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K03"
+  ],
+  "tag": "read",
+  "heading": "Evaluating Memory Capabilities: A Three-Level Framework"
+ },
+ {
+  "step": "C3-S004",
+  "type": "challenge",
+  "unit": "evaluation",
+  "lines": [
+   64,
+   70
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K03"
+  ],
+  "family": "sort-bins",
+  "challenge": "memory-levels",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C3-S004-1",
+   "C3-S004-2"
+  ],
+  "replay": [
+   "C3-S004-2"
+  ],
+  "heading": "Evaluating Memory Capabilities: A Three-Level Framework"
+ },
+ {
+  "step": "C3-S005",
+  "type": "lab",
+  "unit": "evaluation",
+  "lines": [
+   72,
+   72
+  ],
+  "required": false,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K03"
+  ],
+  "lab": "user-memory",
+  "tag": "lab",
+  "heading": "Evaluating Memory Capabilities: A Three-Level Framework"
+ },
+ {
+  "step": "C3-S006",
+  "type": "lab",
+  "unit": "evaluation",
+  "lines": [
+   72,
+   72
+  ],
+  "required": false,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K03"
+  ],
+  "lab": "user-memory-evaluation",
+  "tag": "lab",
+  "heading": "Evaluating Memory Capabilities: A Three-Level Framework"
+ },
+ {
+  "step": "C3-S007",
+  "type": "read",
+  "unit": "hierarchy",
+  "lines": [
+   82,
+   93
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K04"
+  ],
+  "tag": "read",
+  "heading": "The Hierarchical Structure of Memory"
+ },
+ {
+  "step": "C3-S008",
+  "type": "read",
+  "unit": "formats",
+  "lines": [
+   94,
+   119
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K05"
+  ],
+  "tag": "read",
+  "heading": "Four Storage Formats for User Memory"
+ },
+ {
+  "step": "C3-S009",
+  "type": "challenge",
+  "unit": "formats",
+  "lines": [
+   100,
+   108
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K05"
+  ],
+  "family": "sort-bins",
+  "challenge": "memory-formats",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C3-S009-1",
+   "C3-S009-2"
+  ],
+  "replay": [
+   "C3-S009-2"
+  ],
+  "heading": "Four Storage Formats for User Memory"
+ },
+ {
+  "step": "C3-S010",
+  "type": "lab",
+  "unit": "formats",
+  "lines": [
+   110,
+   110
+  ],
+  "required": false,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K05"
+  ],
+  "lab": "mem0",
+  "tag": "lab",
+  "heading": "Four Storage Formats for User Memory"
+ },
+ {
+  "step": "C3-S011",
+  "type": "lab",
+  "unit": "formats",
+  "lines": [
+   110,
+   110
+  ],
+  "required": false,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K05"
+  ],
+  "lab": "memobase",
+  "tag": "lab",
+  "heading": "Four Storage Formats for User Memory"
+ },
+ {
+  "step": "C3-S012",
+  "type": "read",
+  "unit": "executable",
+  "lines": [
+   120,
+   202
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K06"
+  ],
+  "tag": "read",
+  "heading": "Advanced Knowledge Representation: Executable Code"
+ },
+ {
+  "step": "C3-S013",
+  "type": "read",
+  "unit": "cognitive",
+  "lines": [
+   203,
+   224
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K07"
+  ],
+  "tag": "read",
+  "heading": "Cognitive Science Foundations of User Memory"
+ },
+ {
+  "step": "C3-S014",
+  "type": "read",
+  "unit": "frameworks",
+  "lines": [
+   225,
+   260
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K08"
+  ],
+  "tag": "read",
+  "heading": "Memory Framework Case Studies"
+ },
+ {
+  "step": "C3-S015",
+  "type": "read",
+  "unit": "consolidation",
+  "lines": [
+   261,
+   268
+  ],
+  "required": true,
+  "room": "C3-room-memory",
+  "rules": [
+   "C3-K09"
+  ],
+  "tag": "read",
+  "heading": "Memory Compression and Organization Mechanisms"
+ },
+ {
+  "step": "C3-S016",
+  "type": "read",
+  "unit": "sanitization",
+  "lines": [
+   269,
+   284
+  ],
+  "required": true,
+  "room": "C3-room-privacy",
+  "rules": [
+   "C3-K10"
+  ],
+  "tag": "read",
+  "heading": "Privacy Protection: Log Sanitization"
+ },
+ {
+  "step": "C3-S017",
+  "type": "challenge",
+  "unit": "sanitization",
+  "lines": [
+   269,
+   283
+  ],
+  "required": true,
+  "room": "C3-room-privacy",
+  "rules": [
+   "C3-K10"
+  ],
+  "family": "sort-bins",
+  "challenge": "review-log",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C3-S017-1",
+   "C3-S017-2"
+  ],
+  "replay": [
+   "C3-S017-2"
+  ],
+  "heading": "Privacy Protection: Log Sanitization"
+ },
+ {
+  "step": "C3-S018",
+  "type": "lab",
+  "unit": "sanitization",
+  "lines": [
+   273,
+   273
+  ],
+  "required": false,
+  "room": "C3-room-privacy",
+  "rules": [
+   "C3-K10"
+  ],
+  "lab": "log-sanitization",
+  "tag": "lab",
+  "heading": "Privacy Protection: Log Sanitization"
+ },
+ {
+  "step": "C3-S019",
+  "type": "read",
+  "unit": "rag",
+  "lines": [
+   285,
+   305
+  ],
+  "required": true,
+  "room": "C3-room-retrieval",
+  "rules": [
+   "C3-K11"
+  ],
+  "tag": "read",
+  "heading": "RAG Basics: Building an Agent's Knowledge Acquisition Pipeline"
+ },
+ {
+  "step": "C3-S020",
+  "type": "read",
+  "unit": "chunking",
+  "lines": [
+   306,
+   321
+  ],
+  "required": true,
+  "room": "C3-room-retrieval",
+  "rules": [
+   "C3-K12"
+  ],
+  "tag": "read",
+  "heading": "Document Chunking"
+ },
+ {
+  "step": "C3-S021",
+  "type": "challenge",
+  "unit": "chunking",
+  "lines": [
+   308,
+   316
+  ],
+  "required": true,
+  "room": "C3-room-retrieval",
+  "rules": [
+   "C3-K12"
+  ],
+  "family": "sort-bins",
+  "challenge": "chunk-boundaries",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C3-S021-1",
+   "C3-S021-2"
+  ],
+  "replay": [
+   "C3-S021-2"
+  ],
+  "heading": "Document Chunking"
+ },
+ {
+  "step": "C3-S022",
+  "type": "read",
+  "unit": "dense",
+  "lines": [
+   322,
+   386
+  ],
+  "required": true,
+  "room": "C3-room-retrieval",
+  "rules": [
+   "C3-K13"
+  ],
+  "tag": "read",
+  "heading": "Dense Embeddings: Representing Text as Vectors"
+ },
+ {
+  "step": "C3-S023",
+  "type": "lab",
+  "unit": "dense",
+  "lines": [
+   360,
+   360
+  ],
+  "required": false,
+  "room": "C3-room-retrieval",
+  "rules": [
+   "C3-K13"
+  ],
+  "lab": "dense-embedding",
+  "tag": "lab",
+  "heading": "Dense Embeddings: Representing Text as Vectors"
+ },
+ {
+  "step": "C3-S024",
+  "type": "read",
+  "unit": "sparse",
+  "lines": [
+   387,
+   436
+  ],
+  "required": true,
+  "room": "C3-room-retrieval",
+  "rules": [
+   "C3-K14"
+  ],
+  "tag": "read",
+  "heading": "Sparse Representations: From Keywords to Relevance Scores"
+ },
+ {
+  "step": "C3-S025",
+  "type": "lab",
+  "unit": "sparse",
+  "lines": [
+   419,
+   419
+  ],
+  "required": false,
+  "room": "C3-room-retrieval",
+  "rules": [
+   "C3-K14"
+  ],
+  "lab": "sparse-embedding",
+  "tag": "lab",
+  "heading": "Sparse Representations: From Keywords to Relevance Scores"
+ },
+ {
+  "step": "C3-S026",
+  "type": "read",
+  "unit": "hybrid",
+  "lines": [
+   437,
+   482
+  ],
+  "required": true,
+  "room": "C3-room-retrieval",
+  "rules": [
+   "C3-K15"
+  ],
+  "tag": "read",
+  "heading": "Hybrid Retrieval: Merging Two Result Lists, Then Reranking"
+ },
+ {
+  "step": "C3-S027",
+  "type": "challenge",
+  "unit": "hybrid",
+  "lines": [
+   439,
+   441
+  ],
+  "required": true,
+  "room": "C3-room-retrieval",
+  "rules": [
+   "C3-K15"
+  ],
+  "family": "sort-bins",
+  "challenge": "retrieval-routing",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C3-S027-1",
+   "C3-S027-2"
+  ],
+  "replay": [
+   "C3-S027-2"
+  ],
+  "heading": "Hybrid Retrieval: Merging Two Result Lists, Then Reranking"
+ },
+ {
+  "step": "C3-S028",
+  "type": "lab",
+  "unit": "hybrid",
+  "lines": [
+   473,
+   473
+  ],
+  "required": false,
+  "room": "C3-room-retrieval",
+  "rules": [
+   "C3-K15"
+  ],
+  "lab": "retrieval-pipeline",
+  "tag": "lab",
+  "heading": "Hybrid Retrieval: Merging Two Result Lists, Then Reranking"
+ },
+ {
+  "step": "C3-S029",
+  "type": "read",
+  "unit": "organization",
+  "lines": [
+   483,
+   504
+  ],
+  "required": true,
+  "room": "C3-room-library",
+  "rules": [
+   "C3-K16"
+  ],
+  "tag": "read",
+  "heading": "Knowledge Organization and Retrieval"
+ },
+ {
+  "step": "C3-S030",
+  "type": "challenge",
+  "unit": "organization",
+  "lines": [
+   491,
+   493
+  ],
+  "required": true,
+  "room": "C3-room-library",
+  "rules": [
+   "C3-K16"
+  ],
+  "family": "pet-shop",
+  "challenge": "shop-count",
+  "tag": "pet-shop",
+  "firstPass": [
+   "C3-S030-1",
+   "C3-S030-2"
+  ],
+  "replay": [
+   "C3-S030-2"
+  ],
+  "heading": "Knowledge Organization and Retrieval"
+ },
+ {
+  "step": "C3-S031",
+  "type": "read",
+  "unit": "structured",
+  "lines": [
+   505,
+   543
+  ],
+  "required": true,
+  "room": "C3-room-library",
+  "rules": [
+   "C3-K17"
+  ],
+  "tag": "read",
+  "heading": "Structured Indexing: Building Hierarchies and Connections"
+ },
+ {
+  "step": "C3-S032",
+  "type": "challenge",
+  "unit": "structured",
+  "lines": [
+   505,
+   526
+  ],
+  "required": true,
+  "room": "C3-room-library",
+  "rules": [
+   "C3-K17"
+  ],
+  "family": "sort-bins",
+  "challenge": "index-routing",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C3-S032-1",
+   "C3-S032-2"
+  ],
+  "replay": [
+   "C3-S032-2"
+  ],
+  "heading": "Structured Indexing: Building Hierarchies and Connections"
+ },
+ {
+  "step": "C3-S033",
+  "type": "lab",
+  "unit": "structured",
+  "lines": [
+   532,
+   532
+  ],
+  "required": false,
+  "room": "C3-room-library",
+  "rules": [
+   "C3-K17"
+  ],
+  "lab": "structured-index",
+  "tag": "lab",
+  "heading": "Structured Indexing: Building Hierarchies and Connections"
+ },
+ {
+  "step": "C3-S034",
+  "type": "read",
+  "unit": "filesystem",
+  "lines": [
+   544,
+   571
+  ],
+  "required": true,
+  "room": "C3-room-library",
+  "rules": [
+   "C3-K18"
+  ],
+  "tag": "read",
+  "heading": "The Filesystem Paradigm: Organizing Knowledge with Directory Structures"
+ },
+ {
+  "step": "C3-S035",
+  "type": "challenge",
+  "unit": "filesystem",
+  "lines": [
+   544,
+   566
+  ],
+  "required": true,
+  "room": "C3-room-library",
+  "rules": [
+   "C3-K18"
+  ],
+  "family": "sort-bins",
+  "challenge": "filesystem-routing",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C3-S035-1",
+   "C3-S035-2"
+  ],
+  "replay": [
+   "C3-S035-2"
+  ],
+  "heading": "The Filesystem Paradigm: Organizing Knowledge with Directory Structures"
+ },
+ {
+  "step": "C3-S036",
+  "type": "read",
+  "unit": "updates",
+  "lines": [
+   572,
+   610
+  ],
+  "required": true,
+  "room": "C3-room-library",
+  "rules": [
+   "C3-K19"
+  ],
+  "tag": "read",
+  "heading": "How Knowledge Should Be Updated"
+ },
+ {
+  "step": "C3-S037",
+  "type": "read",
+  "unit": "agentic",
+  "lines": [
+   611,
+   648
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K20"
+  ],
+  "tag": "read",
+  "heading": "Agentic RAG: Letting the Agent Control Retrieval"
+ },
+ {
+  "step": "C3-S038",
+  "type": "challenge",
+  "unit": "agentic",
+  "lines": [
+   611,
+   621
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K20"
+  ],
+  "family": "run-loop",
+  "challenge": "search-again",
+  "tag": "run-loop",
+  "firstPass": [
+   "C3-S038-1",
+   "C3-S038-2"
+  ],
+  "replay": [
+   "C3-S038-2"
+  ],
+  "heading": "Agentic RAG: Letting the Agent Control Retrieval"
+ },
+ {
+  "step": "C3-S039",
+  "type": "lab",
+  "unit": "agentic",
+  "lines": [
+   625,
+   625
+  ],
+  "required": false,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K20"
+  ],
+  "lab": "agentic-rag",
+  "tag": "lab",
+  "heading": "Agentic RAG: Letting the Agent Control Retrieval"
+ },
+ {
+  "step": "C3-S040",
+  "type": "lab",
+  "unit": "agentic",
+  "lines": [
+   637,
+   637
+  ],
+  "required": false,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K20"
+  ],
+  "lab": "agentic-rag-for-user-memory",
+  "tag": "lab",
+  "heading": "Agentic RAG: Letting the Agent Control Retrieval"
+ },
+ {
+  "step": "C3-S041",
+  "type": "read",
+  "unit": "contextual",
+  "lines": [
+   649,
+   688
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K21"
+  ],
+  "tag": "read",
+  "heading": "Contextual Retrieval: Adding Background to Chunks"
+ },
+ {
+  "step": "C3-S042",
+  "type": "challenge",
+  "unit": "contextual",
+  "lines": [
+   651,
+   659
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K21"
+  ],
+  "family": "sort-bins",
+  "challenge": "chunk-prefix",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C3-S042-1",
+   "C3-S042-2"
+  ],
+  "replay": [
+   "C3-S042-2"
+  ],
+  "heading": "Contextual Retrieval: Adding Background to Chunks"
+ },
+ {
+  "step": "C3-S043",
+  "type": "lab",
+  "unit": "contextual",
+  "lines": [
+   661,
+   661
+  ],
+  "required": false,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K21"
+  ],
+  "lab": "contextual-retrieval",
+  "tag": "lab",
+  "heading": "Contextual Retrieval: Adding Background to Chunks"
+ },
+ {
+  "step": "C3-S044",
+  "type": "lab",
+  "unit": "contextual",
+  "lines": [
+   675,
+   675
+  ],
+  "required": false,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K21"
+  ],
+  "lab": "contextual-retrieval-for-user-memory",
+  "tag": "lab",
+  "heading": "Contextual Retrieval: Adding Background to Chunks"
+ },
+ {
+  "step": "C3-S045",
+  "type": "read",
+  "unit": "extraction",
+  "lines": [
+   689,
+   718
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K22"
+  ],
+  "tag": "read",
+  "heading": "Extracting Knowledge from Datasets: From Cases to Structured Representations"
+ },
+ {
+  "step": "C3-S046",
+  "type": "lab",
+  "unit": "extraction",
+  "lines": [
+   697,
+   697
+  ],
+  "required": false,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K22"
+  ],
+  "lab": "structured-knowledge-extraction",
+  "tag": "lab",
+  "heading": "Extracting Knowledge from Datasets: From Cases to Structured Representations"
+ },
+ {
+  "step": "C3-S047",
+  "type": "read",
+  "unit": "multimodal",
+  "lines": [
+   719,
+   738
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K23"
+  ],
+  "tag": "read",
+  "heading": "Frontier Exploration: Multimodal and Parametric Memory"
+ },
+ {
+  "step": "C3-S048",
+  "type": "read",
+  "unit": "summary",
+  "lines": [
+   739,
+   748
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K24"
+  ],
+  "tag": "read",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C3-S049",
+  "type": "read",
+  "unit": "questions",
+  "lines": [
+   749,
+   759
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K25"
+  ],
+  "tag": "read",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C3-S050",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   751,
+   751
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K02",
+   "C3-K05"
+  ],
+  "question": "C3-Q1",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C3-S051",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   752,
+   752
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K21",
+   "C3-K19"
+  ],
+  "question": "C3-Q2",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C3-S052",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   753,
+   753
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K23"
+  ],
+  "question": "C3-Q3",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C3-S053",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   754,
+   754
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K12",
+   "C3-K20"
+  ],
+  "question": "C3-Q4",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C3-S054",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   755,
+   755
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K01",
+   "C3-K16"
+  ],
+  "question": "C3-Q5",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C3-S055",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   756,
+   756
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K17"
+  ],
+  "question": "C3-Q6",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C3-S056",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   757,
+   757
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K18",
+   "C3-K19"
+  ],
+  "question": "C3-Q7",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C3-S057",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   758,
+   758
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K22"
+  ],
+  "question": "C3-Q8",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C3-S058",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   759,
+   759
+  ],
+  "required": true,
+  "room": "C3-room-evidence",
+  "rules": [
+   "C3-K19"
+  ],
+  "question": "C3-Q9",
+  "tag": "question",
+  "heading": "Thought Questions"
+ }
+]

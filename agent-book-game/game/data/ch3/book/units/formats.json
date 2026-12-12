@@ -1,0 +1,109 @@
+{
+ "id": "formats",
+ "heading": "Four Storage Formats for User Memory",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>If all you need is to change an email address, it is best to be able to go straight to that one item; if you need to understand why the address was changed, you have to read the story behind it. The upper left of Figure 3-2 stores the email, company, and job title as separate entries, while the upper right writes the title, team, and project together. Now look at the two cards below: to update the job title later, or to tell who it was that went to the cardiologist, which field should you check in each?</p>",
+   "lines": [
+    96,
+    96
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-2.svg\" width=\"900\" height=\"735\" alt=\"Figure 3-2: Comparison of Four Memory Strategies\" loading=\"lazy\"><figcaption>Figure 3-2: Comparison of Four Memory Strategies</figcaption></figure>",
+   "lines": [
+    98,
+    98
+   ],
+   "w": 900,
+   "h": 735
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Simple Notes</strong> write each memory as one short fact, such as &quot;User email: john@example.com.&quot; A single record is easy to read and write; when a hash table locates it by a stable key, lookups and updates usually take O(1) time on average. Semantic search over a large number of notes, however, requires a retrieval index. Splitting too finely also loses relationships: if &quot;Works as a senior engineer at TechCorp, responsible for recommendation system development&quot; is broken into three unconnected records for company, title, and project, the system later has to work out again whether they belong to the same job.</p>",
+   "lines": [
+    100,
+    100
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Enhanced Notes</strong> store a fact together with its background as a complete paragraph, for example: &quot;The user is a senior software engineer at TechCorp, has worked in machine learning for three years, and currently leads a five-person recommendation system project.&quot; The relationships among company, title, experience, and team are preserved within one paragraph. The cost is that some facts may be repeated across several paragraphs; when the job title changes, every related paragraph must be found and updated so that old and new records do not coexist.</p>",
+   "lines": [
+    102,
+    102
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>JSON Cards</strong> organize information as &quot;category—subcategory—key-value pair,&quot; for example <code>personal.contact.email</code> and <code>work.position.title</code>. Changing the title field leaves <code>work.company.name</code> and the other fields intact, which makes JSON Cards well suited to partial updates. Designing the categories, however, means dealing with information that cuts across them: &quot;Develops personal projects in Python on weekends&quot; touches on time, technical preference, and activity at once. One can store a single activity record with several tags, or link the relevant categories by reference, so that these associations survive.</p>",
+   "lines": [
+    104,
+    104
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Advanced JSON Cards</strong> add, beyond the fact itself, the source context <code>backstory</code>, the subject <code>person</code>, the relationship to the user <code>relationship</code>, and a timestamp. These fields help the system determine whom the information belongs to, when it was learned, and in what situations it applies. For example, &quot;Dr. Zhang&quot; might be the user's dentist or the user's father's cardiologist; storing the name together with the patient, the family relationship, and the specialty reduces confusion.</p>",
+   "lines": [
+    106,
+    106
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When the user says &quot;Arrange annual checkups for my family,&quot; the system can use <code>person</code> and <code>relationship</code> to find the family members and then read the relevant history from <code>backstory</code>. The richer the fields, the more relationships extraction and updating have to handle. I recommend a hybrid based on how important the information is and how much it needs to be linked: use Advanced JSON Cards for key people, contracts, and long-term preferences, keeping their sources and relationships; use Simple Notes for the many simple facts with few connections, lowering the cost of extraction and maintenance. The two kinds of records are linked by identifiers or references and retrieved together when needed.</p>",
+   "lines": [
+    108,
+    108
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 3-2 ★★: Comparing Four Memory Formats</strong></p>",
+   "lines": [
+    110,
+    110
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The companion implementation gives the four formats a common interface for generating, updating, and retrieving memories, and compares their final answers on the same 60 cases from Experiment 3-1.</p>",
+   "lines": [
+    112,
+    112
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this run, Simple Notes, Enhanced Notes, JSON Cards, and Advanced JSON Cards passed 48, 52, 51, and 49 cases, respectively. On Level 2, Enhanced Notes passed 16 cases and Advanced JSON Cards 12; on Level 3, both passed 19. Including memory maintenance, answering, and judging, Enhanced Notes used about 990,000 tokens and Advanced JSON Cards about 1.55 million, and the latter's model calls also took longer on average.</p>",
+   "lines": [
+    114,
+    114
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take a Level 2 case about streaming subscriptions. The user wants to cut spending and asks which services they subscribe to and what each costs. The Enhanced Notes group listed the monthly fees for Netflix, Disney+, and Max: $22.99, $19.99, and $19.99. The Advanced JSON Cards group reported only the price of Max, adding two cheaper Max plans. However specific its advice, it could not make up for the two missing bills.</p>",
+   "lines": [
+    116,
+    116
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Which update did the problem start with? Looking through the memories the Advanced JSON Cards group saved after each session: after the first session Netflix was still there; after the second, only records about Disney+ remained; after the third, only Max was left. By the time the question was asked, the first two subscriptions had disappeared from memory.</p>",
+   "lines": [
+    118,
+    118
+   ],
+   "quote": true
+  }
+ ]
+}

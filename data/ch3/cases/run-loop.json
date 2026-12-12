@@ -1,0 +1,51 @@
+{
+  "chapter": "ch3",
+  "family": "run-loop",
+  "cases": [
+    {
+      "id": "C3-S038-1",
+      "tag": "run-loop",
+      "rules": [
+        "C3-K20"
+      ],
+      "ask": "Count the model calls and tool results. Does the search finish within its limit?",
+      "maxRounds": 3,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            "search_handbook"
+          ]
+        },
+        {
+          "tool_calls": [
+            "read_clause"
+          ]
+        },
+        "final"
+      ]
+    },
+    {
+      "id": "C3-S038-2",
+      "tag": "run-loop",
+      "rules": [
+        "C3-K20"
+      ],
+      "ask": "Count the model calls and tool results. Does the search finish within its limit?",
+      "maxRounds": 2,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            "search_trips",
+            "search_bookings"
+          ]
+        },
+        {
+          "tool_calls": [
+            "read_itinerary"
+          ]
+        },
+        "final"
+      ]
+    }
+  ]
+}

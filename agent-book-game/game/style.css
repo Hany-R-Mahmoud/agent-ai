@@ -1,6 +1,10 @@
 /* The Clerk's Hatch. Playful Geometric look. Values come from tokens.css only: no raw colours here. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-weight: 500; font-size: var(--fs-base); }
+.math-tight { margin-left: -.1667em; }
+.book-align-left { text-align: left; }
+.book-align-center { text-align: center; }
+.book-align-right { text-align: right; }
 h1, h2, h3 { font-family: var(--font-head); font-weight: 800; }
 b, strong { font-weight: 700; }
 button { font: inherit; color: inherit; cursor: pointer; }

@@ -1,0 +1,78 @@
+{
+ "id": "questions",
+ "heading": "Thought Questions",
+ "blocks": [
+  {
+   "kind": "li",
+   "html": "<ol><li>★★ The user says: &quot;On May 1, I'm moving from A to B. From May 10 to 20, I'll be staying at Hotel C, so email my bills during that time.&quot; On May 15, how should the assistant answer questions about the home address, the temporary residence, and how bills are delivered? Design the recording and query rules, and explain how to handle typo corrections or addresses that conflict with one another.</li></ol>",
+   "lines": [
+    751,
+    751
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>★★ When a source document contains contradictory information, a contextual prefix may write the error into the index along with everything else. How would you store sources, versions, and uncertain items, and how would you use this information during retrieval and generation?</li></ol>",
+   "lines": [
+    752,
+    752
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>★★ Which spatial relationships are easily lost when a chart is converted into text? Give examples using a table, an architecture diagram, or a line chart, and design a scheme in which the original image, a structured representation, and a text index are retrieved together.</li></ol>",
+   "lines": [
+    753,
+    753
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>★★★ As models and long-context capabilities improve, which parts of the chunking, indexing, and retrieval pipeline might be handed over to the model? Analyze this in light of the discussion of search and learning in Rich Sutton's &quot;The Bitter Lesson,&quot; and design an experiment that compares feeding in everything with retrieving on demand, examining task quality, computational cost, and permission constraints.</li></ol>",
+   "lines": [
+    754,
+    754
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>★★★ If a model already has extensive domain knowledge, what should an external knowledge base still store? Discuss public common knowledge, continually updated rules, private material, and evidence that must be precisely traceable.</li></ol>",
+   "lines": [
+    755,
+    755
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li>★ Which queries do RAPTOR's multi-level summaries and GraphRAG's entity relationships and community summaries each support? Give one example each for a high-level overview, a local detail, and a multi-hop connection, and explain what evidence needs to be checked.</li></ol>",
+   "lines": [
+    756,
+    756
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"7\"><li>★★ How can directories, links, and vector indexes work together to organize knowledge? Design a knowledge base that people and Agents maintain together, and explain where navigation, semantic search, version updates, and permission filtering each fit.</li></ol>",
+   "lines": [
+    757,
+    757
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"8\"><li>★★★ After fields have been extracted from cases and clustered, how do you judge whether the prototypes are useful? Distinguish the importance of clustering features, the ability to predict outcomes, and causal explanation, and design a held-out evaluation and an expert review process.</li></ol>",
+   "lines": [
+    758,
+    758
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"9\"><li>★★★ Design incremental-update and periodic-reorganization workflows for a Markdown user-memory library. If the Reviewer and the Proposer use the same model, and the Reviewer can see only the fragments the Proposer selected, which errors are likely to slip through? Propose improvements in terms of evidence coverage, tool permissions, and review evaluation.</li></ol>",
+   "lines": [
+    759,
+    759
+   ]
+  }
+ ]
+}

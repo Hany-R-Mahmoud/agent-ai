@@ -1,0 +1,166 @@
+{
+ "id": "evaluation",
+ "heading": "Evaluating Memory Capabilities: A Three-Level Framework",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The public benchmark <strong>LoCoMo</strong> (Long-term Conversational Memory) contains long dialogues averaging about 300 turns across as many as 35 sessions, and tests memory through question answering, event summarization, and multimodal dialogue generation. The questions fall into five categories. Single-hop questions can be answered from one session; multi-hop questions require piecing together clues from several sessions; temporal-reasoning questions additionally require working out the order in which events happened. Open-domain knowledge questions require combining what the user said with outside knowledge. To continue the booking example: if the user has said only &quot;I'm going to Tokyo next week,&quot; answering &quot;What currency is used at the destination?&quot; requires both remembering the Tokyo clue and knowing that Japan uses the yen. If the question asks for a flight number the user never mentioned, the assistant should point out that the information is missing. Recognizing such unanswerable questions is exactly what the adversarial category tests.<sup class=\"fn\" data-fn=\"ch3-locomo\"></sup></p>",
+   "lines": [
+    49,
+    49
+   ],
+   "notes": [
+    "ch3-locomo"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Drawing on benchmarks of this kind and on the practice of memory products, I group the capabilities that deserve attention into eight categories:</p>",
+   "lines": [
+    53,
+    53
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Personal Information Retention</strong>: Accurately storing and retrieving long-term information such as the user's identity.</li></ul>",
+   "lines": [
+    55,
+    55
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Preference Tracking</strong>: Recording the user's preferences and updating them when the user states new ones explicitly.</li></ul>",
+   "lines": [
+    56,
+    56
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Context Switching</strong>: Picking up the relevant background again after the topic changes.</li></ul>",
+   "lines": [
+    57,
+    57
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Memory Update</strong>: Handling additions to and corrections of existing facts.</li></ul>",
+   "lines": [
+    58,
+    58
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Multi-Session Continuity</strong>: Using previously saved information in a new session.</li></ul>",
+   "lines": [
+    59,
+    59
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Complex Reasoning</strong>: Connecting several memory fragments. For example, if the user once mentioned a peanut allergy, a conversation about Thai food should draw on that and remind them to check the ingredients.</li></ul>",
+   "lines": [
+    60,
+    60
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Temporal Awareness</strong>: Storing dates, resolving relative time expressions, and calculating the intervals between events.</li></ul>",
+   "lines": [
+    61,
+    61
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Conflict Resolution</strong>: Detecting inconsistent information and judging it by source, time, and the person or object it applies to.</li></ul>",
+   "lines": [
+    62,
+    62
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Built around the actual tasks Agents perform, this book further adopts a three-level evaluation framework. Experiments 3-1 and 3-2 first use it to compare memory representations; Experiments 3-9 and 3-11 then use the same framework to evaluate retrieval methods.</p>",
+   "lines": [
+    64,
+    64
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Level 1: Basic Recall.</strong> Accurately storing and retrieving unambiguous information that the user provides directly. For example, if the user says &quot;My membership number is 12345,&quot; the full number should be available when they book a ticket later. This level mainly checks whether facts are lost, confused, or altered.</p>",
+   "lines": [
+    66,
+    66
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Level 2: Multi-Session Retrieval.</strong> Gathering all the relevant information from sessions held at different times and involving different people or things, then judging whom the current request concerns and which records it needs. If the user owns two cars but says only &quot;Schedule maintenance for my car,&quot; the system should first retrieve information about both cars and ask which one is meant. When the user asks about a loan's status, the system must distinguish the contract actually in force from quotes the user asked about in the past. When the user cancels a &quot;Los Angeles trip,&quot; the flights, hotels, and other bookings must be linked to that same trip.</p>",
+   "lines": [
+    68,
+    68
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Level 3: Proactive Service.</strong> Identifying, from the current task, related matters the user has not spelled out one by one. For example, when booking an international flight, linking to passport information saved months earlier and checking whether its validity meets the trip's requirements; when a phone breaks, gathering the device warranty, the credit card's extended warranty, and the carrier's insurance into a list of available options; when preparing tax documents, pulling together stock trades, freelance income, and property tax records from the whole year.</p>",
+   "lines": [
+    70,
+    70
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 3-1 ★: Evaluating Memory Systems with the Three-Level Framework</strong></p>",
+   "lines": [
+    72,
+    72
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The evaluation set contains 20 cases per level, 60 in total. Level 1 consists mostly of single sessions; Levels 2 and 3 contain several sessions spanning different times and different people or things, to test entity linking, information updates, and proactive reminders.</p>",
+   "lines": [
+    74,
+    74
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Each case runs in two steps. First the sessions are fed in one at a time: the model generates memories from the first session, and for every later session it receives only the existing memories and the new session, and produces updated memories. From that point on, the model can no longer read the earlier sessions; to answer a question about what was discussed, it can rely only on what was written into memory. After all the sessions have been processed, a new question is posed and the Agent must answer from memory.</p>",
+   "lines": [
+    76,
+    76
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Scoring uses LLM-as-a-judge: an independent judge model checks the facts the answer covers, and any errors, against a reference answer and a scoring rubric. This run used Doubao Seed 1.6 to generate memories and answers and a Moonshot model to score them. The judge can see the original conversations; the answering model sees only the memories that survived to the end.</p>",
+   "lines": [
+    78,
+    78
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>How should the scorecard be read? Suppose the user just wants to recover the account number for their broadband service. In the Enhanced Notes group, the assistant gives the correct number. The judge awards 4 points each for accuracy, recall, and reasoning but only 1 point for proactiveness, and the case still passes. The program's pass condition is at least 3 points (out of 4) on each of the first three criteria, with no important fact that the judge finds unsupported or contradicted by what was actually said. Proactiveness counts toward the overall score, so the pass count alone does not tell you how much the assistant volunteered help.</p>",
+   "lines": [
+    80,
+    80
+   ],
+   "quote": true
+  }
+ ]
+}

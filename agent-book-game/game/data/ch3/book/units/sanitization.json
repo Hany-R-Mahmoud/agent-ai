@@ -1,0 +1,67 @@
+{
+ "id": "sanitization",
+ "heading": "Privacy Protection: Log Sanitization",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>User memory often contains identity details, contact information, and account information. The system must decide, task by task, which fields enter the model's input, and, according to operational needs, which content enters the logs. Sanitization can happen before logs are written, replacing sensitive fragments with type labels or stable placeholders while keeping the structure needed for troubleshooting.</p>",
+   "lines": [
+    271,
+    271
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 3-3 ★★: Log Sanitization with a Local Model</strong></p>",
+   "lines": [
+    273,
+    273
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses Ollama to call a local Qwen3-0.6B that identifies sensitive fragments in logs on the local machine. A small model is suitable for deployment on consumer hardware, and you can switch to sizes such as 1.7B or 4B to compare detection quality with processing time. When raw logs must stay local, detection and replacement should also happen on the local machine, with only the sanitized result handed to downstream services.</p>",
+   "lines": [
+    275,
+    275
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The test material includes structured numbers such as national ID numbers and bank card numbers, semi-structured content such as addresses, and sensitive information revealed in natural language, such as passwords. The model returns the type, text position, and confidence of each item according to a JSON Schema, and the program replaces the original text accordingly. The control group uses regular expressions; the hybrid group applies regular expressions first and then lets the model handle the remaining text.</p>",
+   "lines": [
+    277,
+    277
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Look at two log lines first. The first contains a national ID number and a phone number; the regular expressions masked only the phone number, for a recall of <math><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>. In the second, the regular expressions found both the U.S. Social Security number and the bank card number, but also masked a ticket number with a similar format. Of the three spans it flagged, only two needed sanitizing, for a precision of <math><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow></math>. A check that only asks whether sensitive values remain in the log would pass the second line; the problem surfaces only when a support agent uses that log to look up the ticket and finds the lead has been lost.</p>",
+   "lines": [
+    279,
+    279
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Computing recall for each of all 12 samples and averaging gives about 50%, 69%, and 78% for the regular expressions, the model, and the hybrid scheme, respectively. Counting what remained after replacement, the three schemes left 9, 3, and 2 sensitive values. The trade-off also depends on processing time: on this machine, the regular expressions take about 0.1 milliseconds per line on average, while the model and the hybrid scheme both take close to 3 seconds. With large log volumes, regular expressions can handle fields with stable formats first, leaving the model to check only the fragments that need context to judge.</p>",
+   "lines": [
+    281,
+    281
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>As records accumulate, the next step is to find, among thousands or tens of thousands of entries, the content the current task needs. The RAG techniques introduced next apply both to shared knowledge bases and to user memory retrieval.</p>",
+   "lines": [
+    283,
+    283
+   ]
+  }
+ ]
+}

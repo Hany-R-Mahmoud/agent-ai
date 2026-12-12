@@ -1,0 +1,124 @@
+{
+ "id": "extraction",
+ "heading": "Extracting Knowledge from Datasets: From Cases to Structured Representations",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Knowledge can also come from organizing a large body of cases. In court judgments, support tickets, and repair records, much useful information is scattered through individual narratives. When a task requires inducing patterns from many cases, comparing outcomes, or deciding what to ask next, I recommend first extracting a uniform set of fields and then performing statistics and prototype analysis. Retrieving only a few similar cases makes it hard to see the distribution across the whole dataset; once the fields are uniform, statistics can be computed over the entire batch, providing an overview for later queries about individual cases.</p>",
+   "lines": [
+    691,
+    691
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The process has two steps. <strong>Knowledge extraction</strong> converts raw descriptions into structured records, defining each field's meaning, values, and source; <strong>pattern analysis</strong> then uses statistics and clustering to find similar cases and their shared characteristics. Figure 3-15 shows the pipeline from case extraction and feature encoding to prototype retrieval.</p>",
+   "lines": [
+    693,
+    693
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-15.svg\" width=\"900\" height=\"1077\" alt=\"Figure 3-15: Structured Knowledge Extraction Pipeline\" loading=\"lazy\"><figcaption>Figure 3-15: Structured Knowledge Extraction Pipeline</figcaption></figure>",
+   "lines": [
+    695,
+    695
+   ],
+   "w": 900,
+   "h": 1077
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 3-12 ★★★: Extracting Factors and Prototypes from Judicial Cases</strong></p>",
+   "lines": [
+    697,
+    697
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses criminal case material from CAIL2018, selecting samples from three charges—theft, intentional injury, and fraud—to build a teaching pipeline of &quot;factor discovery → field extraction → clustering → prototype explanation.&quot;<sup class=\"fn\" data-fn=\"ch3-cail\"></sup> For each charge, 120 cases are used for modeling and another 20 are held out, giving 360 modeling samples and 60 held-out samples in total.</p>",
+   "lines": [
+    699,
+    699
+   ],
+   "quote": true,
+   "notes": [
+    "ch3-cail"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Discovering and organizing fields.</strong> The model first reads the modeling samples in batches and proposes potentially useful factors, which are then merged into a modular schema. The common part holds fields relevant to many charges, such as voluntary surrender and compensation; the extensions hold information specific to particular charges, such as the amount involved or the extent of injury. This round of organizing produced 16 common fields and three extensions with 12, 12, and 11 fields. Each field also needs defined values and a missing state, so that extraction is consistent.</p>",
+   "lines": [
+    701,
+    701
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Encoding fields as vectors.</strong> Categorical fields can use one-hot encoding: taking theft, robbery, and fraud as an illustration, they are encoded as <code>[1,0,0]</code>, <code>[0,1,0]</code>, and <code>[0,0,1]</code>, where each position indicates only whether the case belongs to that category. Using 1, 2, and 3 instead would introduce, for some algorithms, an order and distance between categories. Fields such as &quot;voluntary surrender&quot; or &quot;compensation paid&quot; can use 1 and 0 for the two confirmed states; cases the source text does not mention should be handled separately, so that missing information is not automatically treated as a &quot;no.&quot;</p>",
+   "lines": [
+    703,
+    703
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>For non-negative values with a wide range, such as amounts of money, this implementation first compresses the scale with <math><mrow><mrow><mi>ln</mi><mo>⁡</mo></mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math> before standardization. If a field allows several categories at once—for example, a record that includes several disposal measures—an indicator bit can be set for each category, forming a multi-hot encoding.</p>",
+   "lines": [
+    705,
+    705
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Building case prototypes.</strong> The encoded features are standardized and then clustered separately for each charge. This implementation compares two to five clusters and chooses the grouping by silhouette coefficient, ending up with 11 prototypes. Each prototype stores its sample count, its main characteristics, and the median, quartiles, and range of the sample sentences. For example, one can compare different combinations of features, such as an unarmed fight after a quarrel versus a premeditated armed attack, in terms of what triggered the conflict, how the act was carried out, and how serious the injury was; the specific groupings are determined jointly by the extraction results and the clustering.</p>",
+   "lines": [
+    707,
+    707
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Explaining features and matches.</strong> From the differences between the standardized cluster centers, the program computes how much weight each feature carries in distinguishing prototypes. Prototype matching maps a new case into the same feature space and retrieves the statistical summary and supporting evidence of the nearest group, for the model to use in composing an explanation.</p>",
+   "lines": [
+    709,
+    709
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This run selected 12 of the 60 held-out samples, generated explanations for them, and handed them to an independent model for review. Look first at one theft sample: the prototype it matched contained only one modeling record, with a sentence of 4 months, so the minimum, median, and maximum were all 4. The generator reported this number faithfully and noted that only one record was available for reference. The reviewer gave &quot;Are the figures faithful to the prototype?&quot; 4 points (the maximum), yet the held-out sample's actual label was 8 months.</p>",
+   "lines": [
+    711,
+    711
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>If prototype retrieval is used in conversation, the system can first ask about missing facts that might affect the match, then retrieve again based on the answers.</p>",
+   "lines": [
+    713,
+    713
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Going from cases to prototypes adds a layer of retrievable statistical representation to the knowledge base. The source text provides evidence, the fields support computation, and the prototypes summarize what similar samples have in common; only if the correspondence among the three is preserved can extraction errors or sample bias be traced and corrected when they are found.</p>",
+   "lines": [
+    717,
+    717
+   ]
+  }
+ ]
+}

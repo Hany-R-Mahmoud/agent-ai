@@ -38,6 +38,18 @@ test('generate is deterministic, solvable and named by seed and tag', () => {
   }
 });
 
+test('authored whole-shop retry and review keep the chapter case pool', () => {
+  const pool = readJson('data/ch3/cases/pet-shop.json').cases;
+  for (const variant of ['retry', 'review']) {
+    for (const seed of [1, 2]) {
+      const draw = generate(seed, pool[0].tag, variant, pool);
+      assert.ok(pool.includes(draw));
+      assert.equal(kind(draw), 'count');
+      assert.deepEqual(actionTags(draw, solve(draw)), [`${draw.rules[0]}:follow`]);
+    }
+  }
+});
+
 test('generated questions match the parser shapes (cages A-B, odd or even numbered, optional colour)', () => {
   const shapes = [/^How many( white| black)? cats live in (odd|even)-numbered cages\?$/, /^How many( white| black)? cats are in cages \d+-\d+\?$/];
   let seen = 0;

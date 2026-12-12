@@ -1,0 +1,157 @@
+{
+ "id": "structured",
+ "heading": "Structured Indexing: Building Hierarchies and Connections",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When reading a long report, the answer to &quot;Which field do I fill in on the repair request?&quot; can usually be found in one passage, while &quot;Why do certain kinds of faults keep recurring?&quot; spans several sections. To serve both kinds of query, you can generate summaries, build hierarchies, or extract entities and relationships when building the index. RAPTOR, described next, forms a hierarchy through recursive summarization; GraphRAG organizes material through entity relationships and community summaries.</p>",
+   "lines": [
+    507,
+    507
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>RAPTOR</strong> (Recursive Abstractive Processing for Tree-Organized Retrieval) starts from text chunks: it encodes each chunk as a vector, clusters the chunks into groups by similarity, and generates a summary for each group. Treating the summaries as a new batch of text chunks and repeating these steps yields the tree in Figure 3-10. Follow the arrows up from text chunks 3, 4, and 5: together they produce summary B; further up, the summaries of groups A, B, and C combine into a global summary.<sup class=\"fn\" data-fn=\"ch3-raptor\"></sup></p>",
+   "lines": [
+    509,
+    509
+   ],
+   "notes": [
+    "ch3-raptor"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-10.svg\" width=\"900\" height=\"596\" alt=\"Figure 3-10: RAPTOR Tree Hierarchical Index\" loading=\"lazy\"><figcaption>Figure 3-10: RAPTOR Tree Hierarchical Index</figcaption></figure>",
+   "lines": [
+    511,
+    511
+   ],
+   "w": 900,
+   "h": 596
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, &quot;SSE2 supports integer SIMD operations in 128-bit XMM registers&quot; and &quot;SSE4.2 adds string comparison instructions&quot; can be folded into a summary titled &quot;Evolution of the x86 SIMD Instruction Sets.&quot; Detail questions can match the lower-level chunks, and overview questions the higher-level summaries. A query can descend through the hierarchy step by step, or nodes from every level can be searched together and the most relevant set selected.</p>",
+   "lines": [
+    513,
+    513
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>GraphRAG</strong> organizes knowledge through entities, relationships, and community summaries. It records each relationship as a &quot;subject—relation—object&quot; triple, such as (China, has capital, Beijing) or (Zhang San, works at, Tencent). Any two records that mention the same entity can be connected in the graph. The two doctors in Figure 3-11 are both named Zhang. When the user asks for &quot;the address of my dentist's hospital,&quot; which relationship should the system follow?</p>",
+   "lines": [
+    517,
+    517
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-11.svg\" width=\"900\" height=\"655\" alt=\"Figure 3-11: GraphRAG Entity-Relationship Knowledge Graph\" loading=\"lazy\"><figcaption>Figure 3-11: GraphRAG Entity-Relationship Knowledge Graph</figcaption></figure>",
+   "lines": [
+    519,
+    519
+   ],
+   "w": 900,
+   "h": 655
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Distinguish entities with the same name when building the graph.</strong> One Dr. Zhang treats the user's teeth at Ren'ai Dental Hospital; the other treats the user's father for heart disease at Huashan Hospital. When the system extracts entities and merges records, it can use these clues to assign the two doctors different identifiers. The <code>person</code> and <code>relationship</code> fields discussed earlier serve a similar purpose. Deciding whether <code>bank</code> in a sentence means a riverbank or a financial institution is word sense disambiguation; deciding which Dr. Zhang a record refers to is entity disambiguation.</li></ol>",
+   "lines": [
+    521,
+    521
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Follow the relationship chain at query time.</strong> Starting from the user and moving step by step along &quot;user → doctor → hospital → address,&quot; the system can link information scattered across several records into a single answer.</li></ol>",
+   "lines": [
+    522,
+    522
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Microsoft's GraphRAG indexing pipeline first extracts entities and relationships from text units, then uses community detection to identify tightly connected groups of entities and generates a community hierarchy with summaries. For a query about a particular entity, local search combines that entity's connected information with the source text; for a query about themes across the whole corpus, global search organizes the answer using the community summaries.<sup class=\"fn\" data-fn=\"ch3-graphrag\"></sup></p>",
+   "lines": [
+    524,
+    524
+   ],
+   "notes": [
+    "ch3-graphrag"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Relational representations also need to accommodate conditions and time. For example, &quot;If it's still raining next week, I'll cancel the beach trip and go to the museum instead&quot; contains a condition, a period of validity, and an alternative action. Extracting only (user, plans, beach trip) and (user, has backup plan, museum trip) loses the condition for switching. The complete sentence can be kept, with the &quot;if it rains next week&quot; constraint represented by a condition node, an event node, or structured fields, and with the relationships pointing back to the original text.</p>",
+   "lines": [
+    528,
+    528
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For user memory, I recommend <strong>layering natural language and structured indexes together</strong>: keep complete statements in natural language, record subjects, times, and sources as metadata, and build graph indexes for content that frequently needs to be linked.</p>",
+   "lines": [
+    530,
+    530
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 3-7 ★★★: Comparing Hierarchical Summaries and Relational Indexes</strong></p>",
+   "lines": [
+    532,
+    532
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment takes 14 pages of the Intel architecture manual dealing with SSE, AVX, and state management and builds two teaching implementations. The hierarchical-summary branch first generates a summary for each page, then clusters them into three groups and generates group summaries and a root summary; the relational-index branch extracts entities and relationships and then generates community summaries. Both use the same material and the same eight questions, comparing conceptual detail and relational reasoning.</p>",
+   "lines": [
+    534,
+    534
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>For the query &quot;Explain the SSE programming environment,&quot; the hierarchical summaries can match both the SSE overview and the register details. This implementation searches nodes from all levels together and selects the five most relevant. The relational branch expands to the neighbors of the relevant entities and builds the context with community summaries. Following a relationship chain such as &quot;SSE → XMM registers → floating-point operations → ADDPS&quot; connects the concept to specific instructions.</p>",
+   "lines": [
+    536,
+    536
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>A harder question is &quot;If the processor reports AVX support, can a program use AVX?&quot; Answering it means connecting processor capability with operating-system state management: check the AVX and OSXSAVE flags in CPUID, then read XCR0 to confirm that both XMM and YMM state are enabled. For this question, the graph retrieval program is given CPUID and YMM as endpoint hints. It finds the shortest path connecting the two, via XSAVE, CR4.OSXSAVE, and XCR0, and then hands the path to the model to answer.</p>",
+   "lines": [
+    538,
+    538
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Across the eight questions, both branches achieved an average source-page coverage of about 95.8%.</p>",
+   "lines": [
+    540,
+    540
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>I recommend getting chunking and hybrid retrieval right first, and building a structured index only when cross-document synthesis and relational queries keep coming up. Locating a particular passage of a refund policy can usually be handled with chunking and hybrid retrieval; comparing SSE with AVX, or tracing from the overall architecture down to specific instructions, calls more for cross-passage summaries and relational indexes.</p>",
+   "lines": [
+    542,
+    542
+   ]
+  }
+ ]
+}

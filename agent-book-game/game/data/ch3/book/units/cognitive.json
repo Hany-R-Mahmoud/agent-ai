@@ -1,0 +1,78 @@
+{
+ "id": "cognitive",
+ "heading": "Cognitive Science Foundations of User Memory",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Cognitive science distinguishes types of memory by what they contain and how they are used. These concepts can also help us organize an Agent's long-term information:</p>",
+   "lines": [
+    205,
+    205
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Episodic memory</strong> stores specific events along with their time, participants, and course. A human example is &quot;dinner with colleagues at the Italian restaurant last Wednesday&quot;; in an Agent, it might correspond to &quot;the user plans to fly ANA to Tokyo next Friday,&quot; together with whether the booking later succeeded or was changed.</li></ul>",
+   "lines": [
+    207,
+    207
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Semantic memory</strong> stores facts and concepts. A human example is &quot;the capital of Italy is Rome&quot;; in an Agent, it might correspond to &quot;the user is vegetarian&quot; or &quot;the user prefers window seats.&quot; Such information can come from the user's explicit statements or be generalized from many experiences; recording the source helps distinguish the two.</li></ul>",
+   "lines": [
+    208,
+    208
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Procedural memory</strong> concerns skills and behavioral routines. A human example is riding a bicycle; in Agent engineering, a reusable procedure is the analogue, for example &quot;search for direct flights → confirm the seat preference → use the frequent flyer number → order a meal.&quot;</li></ul>",
+   "lines": [
+    209,
+    209
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Return to the shopping record from Chapter 1. &quot;Looked at ten items, then bought one of them&quot; supports recording one purchase event, but it says little about what the user will like in the future. She may like that style, or she may simply have wanted something that would arrive the same day. If she then says &quot;From now on, for this kind of item, check first whether it can be delivered the same day,&quot; that adds a long-term preference with a defined scope. The next time similar products are recommended, the system can check delivery times first, and it can also explain to her which piece of feedback this filter came from.</p>",
+   "lines": [
+    211,
+    211
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 3-1 places this classification alongside the memory hierarchy and the storage formats discussed earlier, showing which question each one answers.</p>",
+   "lines": [
+    213,
+    213
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 3-1 Three Aspects of Memory Design</p>",
+   "lines": [
+    215,
+    215
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Design Aspect</th>\n<th>Question Answered</th>\n<th>Specific Categories</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Record hierarchy</td>\n<td>What role does the information play?</td>\n<td>Trajectory, user long-term memory, business state</td>\n</tr>\n<tr>\n<td>Storage format</td>\n<td>What structure represents it?</td>\n<td>Simple Notes, Enhanced Notes, JSON Cards, Advanced JSON Cards</td>\n</tr>\n<tr>\n<td>Memory content</td>\n<td>What kind of information is stored?</td>\n<td>Episodic memory, semantic memory, procedural memory</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    217,
+    221
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, &quot;the user prefers window seats&quot; is semantic memory and can be stored as a Simple Note in long-term memory; a booking procedure is procedural memory and can be stored as a card that records its source and the conditions under which it applies.</p>",
+   "lines": [
+    223,
+    223
+   ]
+  }
+ ]
+}

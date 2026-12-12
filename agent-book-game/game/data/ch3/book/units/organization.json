@@ -1,0 +1,94 @@
+{
+ "id": "organization",
+ "heading": "Knowledge Organization and Retrieval",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>How knowledge is organized determines what each entry contains; the retriever determines what is pulled back from those entries. Paragraphs in technical manuals, legal documents, and papers are tied together by section hierarchy, conceptual dependencies, and cross-document references. Preserving these structures lets a query reach both specific evidence and higher-level generalizations.</p>",
+   "lines": [
+    485,
+    485
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This section discusses several ways of organizing knowledge in turn: RAPTOR and GraphRAG build hierarchical or relational indexes; OpenViking organizes context resources in directories; incremental updates and periodic reorganization keep knowledge current; Agentic RAG lets the Agent keep retrieving based on the results it already has; contextual retrieval adds background to each chunk; and finally, reusable knowledge is extracted from datasets. These techniques act on representation, indexing, updating, and querying respectively, and they can also be combined for user memory.</p>",
+   "lines": [
+    487,
+    487
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Two examples first show the gap between the information a query needs and the raw records.</p>",
+   "lines": [
+    489,
+    489
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Case 1: Counting Black and White Cats.</strong> In the previous chapter, a program counted all 100 cages and found 90 black cats and 10 white cats. This time the retriever is asked to return only the top 20 records. Suppose 18 of them give valid color information, 15 showing black cats and 3 showing white cats. The resulting 83.3% (15/18) is the share of black cats among these valid records; the share of black cats in the whole shop, however, is 90% (90/100). The retriever selects records by relevance; it does not draw a representative sample of the shop.</p>",
+   "lines": [
+    491,
+    491
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If people often ask about the proportion across the whole shop, all the cages can be counted in advance and the numbers of black and white cats saved, labeled with the scope of the count and the time it was last updated. When the cats in a cage change, the corresponding detail record is updated and the totals recomputed. If someone asks what is in cage 37, the system still has to look up that one detail record.</p>",
+   "lines": [
+    493,
+    493
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Case 2: Does a Nurse Get the Discount a Doctor Got?</strong> Take a teaching scenario built around inquiries about Xfinity discounts. In the support tickets, veteran John passed review, doctor Sarah received a discount, and teacher Mike was told the discount did not apply. Each ticket records the outcome of one case. If a nurse asks whether the discount applies to them, retrieving only similar tickets runs into three problems.</p>",
+   "lines": [
+    495,
+    495
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Similar occupations do not necessarily qualify for the same discount.</strong> &quot;Nurse&quot; is semantically close to &quot;doctor,&quot; so Sarah's record may rank near the top; but eligibility depends on whom the promotion's terms allow to apply and what proof they must show.</li></ul>",
+   "lines": [
+    497,
+    497
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Individual tickets cannot list every eligibility condition.</strong> That one person passed review speaks directly only to that person's outcome under the conditions at the time; retrieving more tickets will not necessarily surface categories or exceptions that have never come up.</li></ul>",
+   "lines": [
+    498,
+    498
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>The scope of the material is unclear.</strong> Tickets may come from different promotions or different periods. The system first has to establish which records apply and which policy basis is missing.</li></ul>",
+   "lines": [
+    499,
+    499
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>At indexing time, tickets from the same promotion can be linked together and checked against the corresponding official terms, and the eligible groups, exceptions, effective dates, and the source of each term can be organized into a rule card. For example, if the terms in this teaching scenario explicitly cover active-duty service members and veterans and licensed medical professionals, and exclude teachers, those conditions are saved item by item; whether nurses count as medical professionals is also settled by the terms. The tickets are kept as well, to explain how cases were actually handled and to reveal discrepancies in how the rules were applied.</p>",
+   "lines": [
+    501,
+    501
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The two examples reflect different information needs: counting cats requires tallying every cage in the shop, while deciding who gets the discount requires the complete terms and their exceptions. For queries of this kind, I argue for moving statistics and rule-building forward to indexing time. Merely retrieving more chunks may still leave the model unable to see the full scope of the count or the terms that decide whether this application is approved. By building statistical summaries, rule cards, and source links around the task, retrieval can obtain enough information to support a judgment in one pass and can still trace back to the raw material.</p>",
+   "lines": [
+    503,
+    503
+   ]
+  }
+ ]
+}

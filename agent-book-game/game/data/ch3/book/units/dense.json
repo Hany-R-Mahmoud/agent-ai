@@ -1,0 +1,233 @@
+{
+ "id": "dense",
+ "heading": "Dense Embeddings: Representing Text as Vectors",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>An <strong>embedding</strong> maps a word, sentence, or chunk of text to a numeric vector, such as <code>[0.2, -0.5, 0.8, ...]</code>. Retrieval models are trained so that related queries and documents have high similarity in the vector space. &quot;Dense&quot; means that most dimensions of the vector have non-zero values that together represent the text's information; the sparse representations discussed later have only a few non-zero dimensions.</p>",
+   "lines": [
+    324,
+    324
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>You can picture the vector space as a high-dimensional map: each piece of text corresponds to a location, and retrieval searches it for content close to the query. One common measure is <strong>cosine similarity</strong>:</p>",
+   "lines": [
+    326,
+    326
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>B</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>A</mi><mo>⋅</mo><mi>B</mi></mrow><mrow><mi>‖</mi><mi>A</mi><mi>‖</mi><mspace width=\"0.1667em\"></mspace><mi>‖</mi><mi>B</mi><mi>‖</mi></mrow></mfrac></mrow></math>",
+   "lines": [
+    328,
+    330
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The dot product <math><mrow><mi>A</mi><mo>⋅</mo><mi>B</mi></mrow></math> multiplies corresponding dimensions and sums the results; the norm <math><mrow><mi>‖</mi><mi>A</mi><mi>‖</mi></mrow></math> is the square root of the sum of the squares of each dimension. After dividing by the two norms, the result reflects only the relationship between directions. For non-zero vectors, the cosine ranges over <math><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">[</mo><mo form=\"prefix\" stretchy=\"false\">−</mo><mn>1,1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">]</mo></mrow></math>; the closer it is to 1, the more aligned the directions. Some retrieval models use the dot product or Euclidean distance instead. When both vectors are normalized to unit length, the dot product equals the cosine similarity.</p>",
+   "lines": [
+    332,
+    332
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Working It by Hand: Cosine Similarity of Three Sentences</strong></p>",
+   "lines": [
+    334,
+    334
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Use three illustrative vectors to represent &quot;How to raise a cat&quot; <math><mrow><mi>A</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>0.9,0.5,0.1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math>, &quot;Cat care guide&quot; <math><mrow><mi>B</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>0.8,0.6,0.1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math>, and &quot;Stock investment strategy&quot; <math><mrow><mi>C</mi><mo>=</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>0.1,0.1,0.9</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math>.</p>",
+   "lines": [
+    336,
+    336
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><math><mrow><mi>A</mi><mo>⋅</mo><mi>B</mi><mo>=</mo><mn>0.9</mn><mo>×</mo><mn>0.8</mn><mo>+</mo><mn>0.5</mn><mo>×</mo><mn>0.6</mn><mo>+</mo><mn>0.1</mn><mo>×</mo><mn>0.1</mn><mo>=</mo><mn>1.03</mn></mrow></math>. The two norms are <math><msqrt><mn>1.07</mn></msqrt></math> and <math><msqrt><mn>1.01</mn></msqrt></math>, so the similarity is about <strong>0.991</strong>.</p>",
+   "lines": [
+    338,
+    338
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><math><mrow><mi>A</mi><mo>⋅</mo><mi>C</mi><mo>=</mo><mn>0.9</mn><mo>×</mo><mn>0.1</mn><mo>+</mo><mn>0.5</mn><mo>×</mo><mn>0.1</mn><mo>+</mo><mn>0.1</mn><mo>×</mo><mn>0.9</mn><mo>=</mo><mn>0.23</mn></mrow></math>, and the norm of <math><mi>C</mi></math> is <math><msqrt><mn>0.83</mn></msqrt></math>, so the similarity is about <strong>0.244</strong>. Within this set of vectors, the cat-raising query is much closer to the care guide.</p>",
+   "lines": [
+    340,
+    340
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Real models typically use hundreds to thousands of dimensions.</p>",
+   "lines": [
+    342,
+    342
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>From Word2Vec to Context-Awareness</h4>",
+   "lines": [
+    344,
+    344
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 3-6 starts with fixed word vectors. <strong>Word2Vec</strong> learns a fixed vector for each word from word co-occurrence. Some relationships show up in vector arithmetic, as in the classic &quot;king − man + woman ≈ queen.&quot; The limitation of a fixed representation is just as plain: <code>bank</code> gets the same word vector in <code>river bank</code> and <code>investment bank</code>.</p>",
+   "lines": [
+    346,
+    346
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>GloVe</strong> counts how often words co-occur across the whole corpus and then learns word vectors through a weighted least-squares objective. Word2Vec centers on a prediction task within local windows, while GloVe builds global co-occurrence statistics directly into training; both learn a fixed representation for each word.<sup class=\"fn\" data-fn=\"ch3-glove\"></sup></p>",
+   "lines": [
+    348,
+    348
+   ],
+   "notes": [
+    "ch3-glove"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-6.svg\" width=\"900\" height=\"964\" alt=\"Figure 3-6: Evolution of Dense Embedding Technology\" loading=\"lazy\"><figcaption>Figure 3-6: Evolution of Dense Embedding Technology</figcaption></figure>",
+   "lines": [
+    350,
+    350
+   ],
+   "w": 900,
+   "h": 964
+  },
+  {
+   "kind": "p",
+   "html": "<p>With contextual models such as <strong>BERT</strong>, the representation of the same token changes with the sentence. Through self-attention, the model can use cues such as &quot;releases a new product&quot; and &quot;bought two pounds of&quot; to compute different representations of &quot;apple&quot; in the two sentences. An embedding model used for retrieval must also pool token representations into a query or document vector and be trained so that the two can be compared.</p>",
+   "lines": [
+    352,
+    352
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Sentence-BERT</strong> combines BERT with pooling and a siamese or triplet network structure to train sentence vectors that can be compared directly. Documents can be encoded in advance and stored in an index; when a query arrives, only the query needs to be encoded before vector similarity is computed. Encoding in advance avoids recomputing the representations of all documents for every query.<sup class=\"fn\" data-fn=\"ch3-sbert\"></sup></p>",
+   "lines": [
+    354,
+    354
+   ],
+   "notes": [
+    "ch3-sbert"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>BGE-M3</strong> provides dense, sparse, and multi-vector retrieval representations at once, and supports multiple languages and longer inputs; this section uses its dense representation to illustrate single-vector retrieval.<sup class=\"fn\" data-fn=\"ch3-bge-m3\"></sup> The input length a model accepts affects the chunking scheme: the original BERT typically tops out at 512 tokens, while BGE-M3 supports up to 8192 tokens.</p>",
+   "lines": [
+    356,
+    356
+   ],
+   "notes": [
+    "ch3-bge-m3"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 3-4 ★★: Comparing Two Approximate Nearest Neighbor Indexes</strong></p>",
+   "lines": [
+    360,
+    360
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once document vectors are built, the vectors close to a query must be found quickly. Computing similarity one by one yields the exact nearest neighbors, but as data grows, an <strong>Approximate Nearest Neighbor</strong> (ANN) index trades a controllable loss of recall for query speed. This experiment compares ANNOY and HNSW on the same set of real embeddings and the same queries, using exact search results as the reference. For example, if exact search lists ten nearest neighbors for a query and the approximate index's ten results include eight of them, that query's Recall@10 is 0.8. This number measures how many of the exact neighbors the index preserves.</p>",
+   "lines": [
+    362,
+    362
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>ANNOY narrows the candidate set with a forest of random projection trees; HNSW uses a hierarchical proximity graph, first approaching the target region quickly on sparse upper layers and then searching the denser lower layers. Figure 3-7 shows the layered structure of HNSW.</p>",
+   "lines": [
+    364,
+    364
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-7.svg\" width=\"900\" height=\"682\" alt=\"Figure 3-7: HNSW Index Structure\" loading=\"lazy\"><figcaption>Figure 3-7: HNSW Index Structure</figcaption></figure>",
+   "lines": [
+    366,
+    366
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 682
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 3-2 Implementation Trade-offs of ANNOY and HNSW</p>",
+   "lines": [
+    368,
+    368
+   ],
+   "quote": true
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Aspect</th>\n<th>ANNOY</th>\n<th>HNSW (hnswlib as an example)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Index structure</td>\n<td>A forest of random projection trees</td>\n<td>Hierarchical proximity graph</td>\n</tr>\n<tr>\n<td>Build cost</td>\n<td>Varies with the number of trees, the number of vectors, and dimensionality</td>\n<td>Varies with neighbor-list size, build-time search breadth, and data volume</td>\n</tr>\n<tr>\n<td>Memory and files</td>\n<td>Static index supports memory mapping and sharing across processes</td>\n<td>Stores the vectors and the graph's adjacency; neighbor-list size affects overhead</td>\n</tr>\n<tr>\n<td>Incremental updates</td>\n<td>Adding entries after the index is built requires a rebuild</td>\n<td>Supports insertion, updates, and deletion marks; capacity must be managed</td>\n</tr>\n<tr>\n<td>Recall and speed</td>\n<td>Tuned through the number of trees and the query search budget</td>\n<td>Tuned through build parameters and query search breadth</td>\n</tr>\n<tr>\n<td>Use cases</td>\n<td>Static indexes that are easy to distribute and share</td>\n<td>Dynamic indexes that are written to and queried continuously</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    370,
+    377
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This run first built the index from 240 passages. For the same 20 queries, both indexes found all of the top 10 neighbors returned by exact search. On the initial build, ANNOY took about 13 milliseconds in a Linux container and HNSW about 78 milliseconds in the local environment; the saved indexes were about 1.40 MB and 1.02 MB, respectively. The remaining 60 passages were then added: ANNOY rebuilt its index, while HNSW inserted the new vectors directly. The collection now held 300 passages, and the original neighbors could change as a result. After exact search was rerun on the new collection, both indexes still had an average recall of 100%.</p>",
+   "lines": [
+    379,
+    379
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Choose the index according to how the knowledge is updated.</strong> When the corpus is published in periodic batches and many processes share the same read-only index, I would consider ANNOY first; when new documents arrive continuously and must be inserted online, HNSW is the better first choice. The embedding model determines the semantic representation, and the index determines whether those representations can be served with suitable latency and update cost; together they determine how well the retrieval service performs.</p>",
+   "lines": [
+    383,
+    383
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tuning ANNOY's number of trees and search budget, or HNSW's neighbor-list size and search breadth, shows how recall and latency change.<sup class=\"fn\" data-fn=\"ch3-ann\"></sup> Index recall measures whether the target neighbors were found; whether those neighbors can answer the user's question depends on the embedding representation and on the content of the material.</p>",
+   "lines": [
+    385,
+    385
+   ],
+   "notes": [
+    "ch3-ann"
+   ]
+  }
+ ]
+}

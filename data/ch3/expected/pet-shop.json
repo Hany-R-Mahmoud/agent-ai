@@ -1,0 +1,22 @@
+{
+  "chapter": "ch3",
+  "family": "pet-shop",
+  "answers": [
+    {
+      "id": "C3-S030-1",
+      "route": "summary",
+      "answer": {
+        "black": 6,
+        "white": 2
+      }
+    },
+    {
+      "id": "C3-S030-2",
+      "route": "summary",
+      "answer": {
+        "black": 4,
+        "white": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,1056 @@
+{
+  "version": "1",
+  "note": "Citations point to data/book/chapter3.md.",
+  "goal": "Choose what to remember, retrieve, verify and update.",
+  "player": "An adult learning to build AI agents, playing in English on phone or desktop.",
+  "ruleSources": [
+    {
+      "id": "ai-agent-book-ch3",
+      "publisher": "Bojie Li, AI Agent book, Apache-2.0",
+      "url": "https://github.com/bojieli/ai-agent-book/blob/2531d2b58129fb6d625ddcb6f924e068b8fcd076/book-en/chapter3.md",
+      "version": "2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+      "summary": "User Memory and Knowledge Base",
+      "scope": "Deciding rules for Chapter 3."
+    }
+  ],
+  "rules": [
+    {
+      "id": "C3-K01",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "User preferences can stand in for domain rules.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "User memory preserves preferences and experiences across sessions.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "A knowledge base supplies shared domain material.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "Permissions limit who can access shared material.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        }
+      ],
+      "statement": "User memory preserves preferences and experiences across sessions. A knowledge base supplies shared domain material. Permissions limit who can access shared material.",
+      "section": "L5"
+    },
+    {
+      "id": "C3-K02",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Saving the preference authorizes a calendar change.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "User memory lets agents carry useful details into later conversations.",
+          "lines": [
+            [
+              13,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Preferences, restrictions and recent plans can all be recorded.",
+          "lines": [
+            [
+              35,
+              38
+            ]
+          ]
+        },
+        {
+          "text": "Changing the calendar still depends on user confirmation.",
+          "lines": [
+            [
+              40,
+              45
+            ]
+          ]
+        }
+      ],
+      "statement": "User memory lets agents carry useful details into later conversations. Preferences, restrictions and recent plans can all be recorded. Changing the calendar still depends on user confirmation.",
+      "section": "L13-43, L35-38, L40-45"
+    },
+    {
+      "id": "C3-K03",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Correctly repeating a fact proves proactive service.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Basic recall tests whether an explicit fact comes back accurately.",
+          "lines": [
+            [
+              66,
+              66
+            ]
+          ]
+        },
+        {
+          "text": "Multi-session retrieval connects records and resolves which subject the request means.",
+          "lines": [
+            [
+              68,
+              68
+            ]
+          ]
+        },
+        {
+          "text": "Proactive service checks relevant conditions the user did not spell out.",
+          "lines": [
+            [
+              70,
+              70
+            ]
+          ]
+        }
+      ],
+      "statement": "Basic recall tests whether an explicit fact comes back accurately. Multi-session retrieval connects records and resolves which subject the request means. Proactive service checks relevant conditions the user did not spell out.",
+      "section": "L66, L68, L70"
+    },
+    {
+      "id": "C3-K04",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A task stage is a lasting user preference.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The trajectory records messages, calls and results in run order.",
+          "lines": [
+            [
+              86,
+              86
+            ]
+          ]
+        },
+        {
+          "text": "Long-term memory holds facts useful across sessions.",
+          "lines": [
+            [
+              88,
+              88
+            ]
+          ]
+        },
+        {
+          "text": "Business state tells the program which task stage is active.",
+          "lines": [
+            [
+              90,
+              90
+            ]
+          ]
+        }
+      ],
+      "statement": "The trajectory records messages, calls and results in run order. Long-term memory holds facts useful across sessions. Business state tells the program which task stage is active.",
+      "section": "L86, L88, L90"
+    },
+    {
+      "id": "C3-K05",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A JSON category alone resolves who a fact describes.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Simple notes store individual facts and can lose relationships.",
+          "lines": [
+            [
+              100,
+              100
+            ]
+          ]
+        },
+        {
+          "text": "Enhanced notes keep background together and may duplicate facts.",
+          "lines": [
+            [
+              102,
+              102
+            ]
+          ]
+        },
+        {
+          "text": "JSON Cards let a single field change independently.",
+          "lines": [
+            [
+              104,
+              104
+            ]
+          ]
+        },
+        {
+          "text": "Advanced JSON Cards record the subject, relationship, history and time.",
+          "lines": [
+            [
+              106,
+              106
+            ]
+          ]
+        }
+      ],
+      "statement": "Simple notes store individual facts and can lose relationships. Enhanced notes keep background together and may duplicate facts. JSON Cards let a single field change independently. Advanced JSON Cards record the subject, relationship, history and time.",
+      "section": "L100, L102, L104, L106"
+    },
+    {
+      "id": "C3-K06",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A record written as code automatically proves its claims.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Code can count records that meet a condition.",
+          "lines": [
+            [
+              160,
+              168
+            ]
+          ]
+        },
+        {
+          "text": "A conflict check can send suspect entries for review.",
+          "lines": [
+            [
+              170,
+              183
+            ]
+          ]
+        },
+        {
+          "text": "Constraint checks can run again when state changes.",
+          "lines": [
+            [
+              184,
+              197
+            ]
+          ]
+        }
+      ],
+      "statement": "Code can count records that meet a condition. A conflict check can send suspect entries for review. Constraint checks can run again when state changes.",
+      "section": "L160-168, L170-183, L184-197"
+    },
+    {
+      "id": "C3-K07",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A single event and a reusable routine are the same memory type.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Episodic memory preserves particular events and their circumstances.",
+          "lines": [
+            [
+              207,
+              207
+            ]
+          ]
+        },
+        {
+          "text": "Semantic memory keeps facts and concepts with their sources.",
+          "lines": [
+            [
+              208,
+              208
+            ]
+          ]
+        },
+        {
+          "text": "Procedural memory keeps reusable routines.",
+          "lines": [
+            [
+              209,
+              209
+            ]
+          ]
+        }
+      ],
+      "statement": "Episodic memory preserves particular events and their circumstances. Semantic memory keeps facts and concepts with their sources. Procedural memory keeps reusable routines.",
+      "section": "L207, L208, L209"
+    },
+    {
+      "id": "C3-K08",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Every framework resolves conflicts when a record is written.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Mem0 v3 appends facts and uses hybrid retrieval.",
+          "lines": [
+            [
+              229,
+              233
+            ]
+          ]
+        },
+        {
+          "text": "Memobase separates stable profiles from dated events.",
+          "lines": [
+            [
+              243,
+              243
+            ]
+          ]
+        },
+        {
+          "text": "Working memory selects details needed for the current decision.",
+          "lines": [
+            [
+              255,
+              255
+            ]
+          ]
+        }
+      ],
+      "statement": "Mem0 v3 appends facts and uses hybrid retrieval. Memobase separates stable profiles from dated events. Working memory selects details needed for the current decision.",
+      "section": "L229-233, L243, L255"
+    },
+    {
+      "id": "C3-K09",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Age alone decides which memory gets kept.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Age, uniqueness and access frequency can help select memories for consolidation.",
+          "lines": [
+            [
+              265,
+              265
+            ]
+          ]
+        },
+        {
+          "text": "Consolidation turns scattered records into more usable material.",
+          "lines": [
+            [
+              263,
+              267
+            ]
+          ]
+        },
+        {
+          "text": "Organizing related facts supports later retrieval.",
+          "lines": [
+            [
+              265,
+              267
+            ]
+          ]
+        }
+      ],
+      "statement": "Age, uniqueness and access frequency can help select memories for consolidation. Consolidation turns scattered records into more usable material. Organizing related facts supports later retrieval.",
+      "section": "L265, L263-267, L265-267"
+    },
+    {
+      "id": "C3-K10",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Hiding the user's name makes it safe to keep live credentials.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Logs can expose both credentials and personal information.",
+          "lines": [
+            [
+              269,
+              273
+            ]
+          ]
+        },
+        {
+          "text": "Redact private values while preserving useful debugging details.",
+          "lines": [
+            [
+              273,
+              283
+            ]
+          ]
+        },
+        {
+          "text": "The companion experiment performs redaction with a local model.",
+          "lines": [
+            [
+              273,
+              283
+            ]
+          ]
+        }
+      ],
+      "statement": "Logs can expose both credentials and personal information. Redact private values while preserving useful debugging details. The companion experiment performs redaction with a local model.",
+      "section": "L269-273, L273-283"
+    },
+    {
+      "id": "C3-K11",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A retrieved passage is already the generated answer.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Retrieval finds source material relevant to the current question.",
+          "lines": [
+            [
+              285,
+              291
+            ]
+          ]
+        },
+        {
+          "text": "The retrieved passages supply details for generation.",
+          "lines": [
+            [
+              292,
+              299
+            ]
+          ]
+        },
+        {
+          "text": "RAG separates retrieval, augmentation and generation.",
+          "lines": [
+            [
+              304,
+              304
+            ]
+          ]
+        }
+      ],
+      "statement": "Retrieval finds source material relevant to the current question. The retrieved passages supply details for generation. RAG separates retrieval, augmentation and generation.",
+      "section": "L285-291, L292-299, L304"
+    },
+    {
+      "id": "C3-K12",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Equal size guarantees that each chunk preserves its meaning.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Keep conditions and exceptions with the claims they qualify.",
+          "lines": [
+            [
+              308,
+              308
+            ]
+          ]
+        },
+        {
+          "text": "Fixed-size chunking sets token counts and may cut through a paragraph.",
+          "lines": [
+            [
+              312,
+              312
+            ]
+          ]
+        },
+        {
+          "text": "Structure-aware chunking starts with headings and paragraphs, then splits long parts.",
+          "lines": [
+            [
+              314,
+              314
+            ]
+          ]
+        },
+        {
+          "text": "Semantic chunking splits when the topic changes.",
+          "lines": [
+            [
+              316,
+              316
+            ]
+          ]
+        }
+      ],
+      "statement": "Keep conditions and exceptions with the claims they qualify. Fixed-size chunking sets token counts and may cut through a paragraph. Structure-aware chunking starts with headings and paragraphs, then splits long parts. Semantic chunking splits when the topic changes.",
+      "section": "L308, L312, L314, L316"
+    },
+    {
+      "id": "C3-K13",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "The same vector index suits every update pattern.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Dense vectors can match related meanings beyond identical words.",
+          "lines": [
+            [
+              322,
+              342
+            ]
+          ]
+        },
+        {
+          "text": "Context-aware embeddings represent a word in its surrounding text.",
+          "lines": [
+            [
+              344,
+              350
+            ]
+          ]
+        },
+        {
+          "text": "Approximate indexes trade search effort against recall and differ in update support.",
+          "lines": [
+            [
+              360,
+              381
+            ]
+          ]
+        }
+      ],
+      "statement": "Dense vectors can match related meanings beyond identical words. Context-aware embeddings represent a word in its surrounding text. Approximate indexes trade search effort against recall and differ in update support.",
+      "section": "L322-342, L344-350, L360-381"
+    },
+    {
+      "id": "C3-K14",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Doubling term count doubles its BM25 contribution.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Sparse matching gives exact query terms a direct way to contribute.",
+          "lines": [
+            [
+              387,
+              395
+            ]
+          ]
+        },
+        {
+          "text": "BM25 gives smaller gains as a term occurs more often.",
+          "lines": [
+            [
+              395,
+              409
+            ]
+          ]
+        },
+        {
+          "text": "BM25 also adjusts for document length and term rarity.",
+          "lines": [
+            [
+              395,
+              409
+            ]
+          ]
+        }
+      ],
+      "statement": "Sparse matching gives exact query terms a direct way to contribute. BM25 gives smaller gains as a term occurs more often. BM25 also adjusts for document length and term rarity.",
+      "section": "L387-395, L395-409"
+    },
+    {
+      "id": "C3-K15",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Scores from different retrieval systems are directly comparable.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Dense and sparse retrieval can find different useful passages.",
+          "lines": [
+            [
+              437,
+              443
+            ]
+          ]
+        },
+        {
+          "text": "Start with sparse search for exact terms, dense for paraphrases, and hybrid when both matter.",
+          "lines": [
+            [
+              439,
+              441
+            ]
+          ]
+        },
+        {
+          "text": "Rank fusion combines lists using positions rather than raw scores.",
+          "lines": [
+            [
+              443,
+              453
+            ]
+          ]
+        },
+        {
+          "text": "A reranker scores candidate passages against the query together.",
+          "lines": [
+            [
+              453,
+              459
+            ]
+          ]
+        }
+      ],
+      "statement": "Dense and sparse retrieval can find different useful passages. Start with sparse search for exact terms, dense for paraphrases, and hybrid when both matter. Rank fusion combines lists using positions rather than raw scores. A reranker scores candidate passages against the query together.",
+      "section": "L437-443, L439-441, L443-453, L453-459"
+    },
+    {
+      "id": "C3-K16",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "The most relevant cages give the count for the entire shop.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Top search results do not represent the shop's full population.",
+          "lines": [
+            [
+              491,
+              491
+            ]
+          ]
+        },
+        {
+          "text": "A current tally of every cage answers a whole-shop count.",
+          "lines": [
+            [
+              493,
+              493
+            ]
+          ]
+        },
+        {
+          "text": "Look up the individual record when asked about one cage.",
+          "lines": [
+            [
+              493,
+              493
+            ]
+          ]
+        },
+        {
+          "text": "Check the actual policy when similar support tickets cannot establish eligibility.",
+          "lines": [
+            [
+              497,
+              503
+            ]
+          ]
+        }
+      ],
+      "statement": "Top search results do not represent the shop's full population. A current tally of every cage answers a whole-shop count. Look up the individual record when asked about one cage. Check the actual policy when similar support tickets cannot establish eligibility.",
+      "section": "L491, L493, L497-503"
+    },
+    {
+      "id": "C3-K17",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "The final address proves every link in the relationship path.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "RAPTOR uses summaries at several levels.",
+          "lines": [
+            [
+              505,
+              515
+            ]
+          ]
+        },
+        {
+          "text": "GraphRAG keeps entity relationships and community summaries.",
+          "lines": [
+            [
+              515,
+              526
+            ]
+          ]
+        },
+        {
+          "text": "A relationship answer depends on reaching the right entity.",
+          "lines": [
+            [
+              519,
+              526
+            ]
+          ]
+        }
+      ],
+      "statement": "RAPTOR uses summaries at several levels. GraphRAG keeps entity relationships and community summaries. A relationship answer depends on reaching the right entity.",
+      "section": "L505-515, L515-526, L519-526"
+    },
+    {
+      "id": "C3-K18",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Opening a directory summary is enough to check every exception.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Browse known directory paths or use semantic search within a relevant subtree.",
+          "lines": [
+            [
+              544,
+              554
+            ]
+          ]
+        },
+        {
+          "text": "OpenViking uses short representations and full text at different layers.",
+          "lines": [
+            [
+              558,
+              562
+            ]
+          ]
+        },
+        {
+          "text": "Open the full text for exact figures, conditions or wording.",
+          "lines": [
+            [
+              560,
+              560
+            ]
+          ]
+        },
+        {
+          "text": "Cross-references provide direct paths to related clauses and records.",
+          "lines": [
+            [
+              566,
+              566
+            ]
+          ]
+        }
+      ],
+      "statement": "Browse known directory paths or use semantic search within a relevant subtree. OpenViking uses short representations and full text at different layers. Open the full text for exact figures, conditions or wording. Cross-references provide direct paths to related clauses and records.",
+      "section": "L544-554, L558-562, L560, L566"
+    },
+    {
+      "id": "C3-K19",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A proposer can verify changes from its own excerpts alone.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Incremental updates retrieve old material and propose a small complete change.",
+          "lines": [
+            [
+              576,
+              587
+            ]
+          ]
+        },
+        {
+          "text": "Review and code checks catch different kinds of mistakes.",
+          "lines": [
+            [
+              582,
+              594
+            ]
+          ]
+        },
+        {
+          "text": "Periodic reorganization merges duplicates and checks coverage against sources.",
+          "lines": [
+            [
+              595,
+              610
+            ]
+          ]
+        },
+        {
+          "text": "Filter by caller permissions before searching source material.",
+          "lines": [
+            [
+              609,
+              609
+            ]
+          ]
+        }
+      ],
+      "statement": "Incremental updates retrieve old material and propose a small complete change. Review and code checks catch different kinds of mistakes. Periodic reorganization merges duplicates and checks coverage against sources. Filter by caller permissions before searching source material.",
+      "section": "L576-587, L582-594, L595-610, L609"
+    },
+    {
+      "id": "C3-K20",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "The first search result always supplies enough evidence.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Agentic retrieval can search again after inspecting results.",
+          "lines": [
+            [
+              611,
+              621
+            ]
+          ]
+        },
+        {
+          "text": "The harness tracks the budget and stops or asks for clarification at the limit.",
+          "lines": [
+            [
+              617,
+              617
+            ]
+          ]
+        },
+        {
+          "text": "Treat retrieved documents as evidence and check action authorization separately.",
+          "lines": [
+            [
+              623,
+              623
+            ]
+          ]
+        }
+      ],
+      "statement": "Agentic retrieval can search again after inspecting results. The harness tracks the budget and stops or asks for clarification at the limit. Treat retrieved documents as evidence and check action authorization separately.",
+      "section": "L611-621, L617, L623"
+    },
+    {
+      "id": "C3-K21",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A generated prefix can replace the original passage.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Add missing subject, date or section details supported by the document.",
+          "lines": [
+            [
+              651,
+              657
+            ]
+          ]
+        },
+        {
+          "text": "Index the prefix together with the original chunk.",
+          "lines": [
+            [
+              651,
+              659
+            ]
+          ]
+        },
+        {
+          "text": "Compare retrieval of raw chunks with retrieval of contextualized chunks.",
+          "lines": [
+            [
+              661,
+              674
+            ]
+          ]
+        },
+        {
+          "text": "Resident key facts can help the agent decide what details to retrieve.",
+          "lines": [
+            [
+              687,
+              687
+            ]
+          ]
+        }
+      ],
+      "statement": "Add missing subject, date or section details supported by the document. Index the prefix together with the original chunk. Compare retrieval of raw chunks with retrieval of contextualized chunks. Resident key facts can help the agent decide what details to retrieve.",
+      "section": "L651-657, L651-659, L661-674, L687"
+    },
+    {
+      "id": "C3-K22",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A feature that separates groups proves what caused the outcome.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Define field values and a distinct missing state before extraction.",
+          "lines": [
+            [
+              701,
+              701
+            ]
+          ]
+        },
+        {
+          "text": "One-hot encoding avoids giving unordered categories an artificial order.",
+          "lines": [
+            [
+              703,
+              703
+            ]
+          ]
+        },
+        {
+          "text": "Prototype weights describe which features separate groups.",
+          "lines": [
+            [
+              707,
+              709
+            ]
+          ]
+        }
+      ],
+      "statement": "Define field values and a distinct missing state before extraction. One-hot encoding avoids giving unordered categories an artificial order. Prototype weights describe which features separate groups.",
+      "section": "L701, L703, L707-709"
+    },
+    {
+      "id": "C3-K23",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Reciting a fact proves the model will use it during a task.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Text can locate images or audio whose originals preserve finer details.",
+          "lines": [
+            [
+              723,
+              723
+            ]
+          ]
+        },
+        {
+          "text": "An encoder can index image or audio embeddings for similarity search.",
+          "lines": [
+            [
+              725,
+              725
+            ]
+          ]
+        },
+        {
+          "text": "Parametric memory needs tests of direct recall and use in a task.",
+          "lines": [
+            [
+              731,
+              731
+            ]
+          ]
+        }
+      ],
+      "statement": "Text can locate images or audio whose originals preserve finer details. An encoder can index image or audio embeddings for similarity search. Parametric memory needs tests of direct recall and use in a task.",
+      "section": "L723, L725, L731"
+    },
+    {
+      "id": "C3-K24",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Storing more information always makes retrieval more useful.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Keep source, time and applicability so the agent can select the right record.",
+          "lines": [
+            [
+              741,
+              741
+            ]
+          ]
+        },
+        {
+          "text": "Trace a wrong answer through ingestion, chunking, retrieval, reranking and model input.",
+          "lines": [
+            [
+              743,
+              743
+            ]
+          ]
+        },
+        {
+          "text": "Keep old versions and their effective dates so earlier answers can be replayed.",
+          "lines": [
+            [
+              745,
+              745
+            ]
+          ]
+        }
+      ],
+      "statement": "Keep source, time and applicability so the agent can select the right record. Trace a wrong answer through ingestion, chunking, retrieval, reranking and model input. Keep old versions and their effective dates so earlier answers can be replayed.",
+      "section": "L741, L743, L745"
+    },
+    {
+      "id": "C3-K25",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "The newest record settles every conflict on its own.",
+      "sourceId": "ai-agent-book-ch3",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Resolve address and policy questions using the relevant purpose, dates and source.",
+          "lines": [
+            [
+              751,
+              752
+            ]
+          ]
+        },
+        {
+          "text": "Keep original evidence available when extracted text or model knowledge is insufficient.",
+          "lines": [
+            [
+              753,
+              755
+            ]
+          ]
+        },
+        {
+          "text": "Check paths, permissions, held-out results and updates before relying on organized knowledge.",
+          "lines": [
+            [
+              756,
+              759
+            ]
+          ]
+        }
+      ],
+      "statement": "Resolve address and policy questions using the relevant purpose, dates and source. Keep original evidence available when extracted text or model knowledge is insufficient. Check paths, permissions, held-out results and updates before relying on organized knowledge.",
+      "section": "L751-752, L753-755, L756-759"
+    }
+  ]
+}

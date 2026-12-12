@@ -1,0 +1,510 @@
+{
+ "C3-K01": {
+  "id": "C3-K01",
+  "statement": "User memory preserves preferences and experiences across sessions. A knowledge base supplies shared domain material. Permissions limit who can access shared material.",
+  "section": "L5",
+  "lines": [
+   [
+    5,
+    5
+   ]
+  ],
+  "misconception": "User preferences can stand in for domain rules."
+ },
+ "C3-K02": {
+  "id": "C3-K02",
+  "statement": "User memory lets agents carry useful details into later conversations. Preferences, restrictions and recent plans can all be recorded. Changing the calendar still depends on user confirmation.",
+  "section": "L13-43, L35-38, L40-45",
+  "lines": [
+   [
+    13,
+    43
+   ],
+   [
+    35,
+    38
+   ],
+   [
+    40,
+    45
+   ]
+  ],
+  "misconception": "Saving the preference authorizes a calendar change."
+ },
+ "C3-K03": {
+  "id": "C3-K03",
+  "statement": "Basic recall tests whether an explicit fact comes back accurately. Multi-session retrieval connects records and resolves which subject the request means. Proactive service checks relevant conditions the user did not spell out.",
+  "section": "L66, L68, L70",
+  "lines": [
+   [
+    66,
+    66
+   ],
+   [
+    68,
+    68
+   ],
+   [
+    70,
+    70
+   ]
+  ],
+  "misconception": "Correctly repeating a fact proves proactive service."
+ },
+ "C3-K04": {
+  "id": "C3-K04",
+  "statement": "The trajectory records messages, calls and results in run order. Long-term memory holds facts useful across sessions. Business state tells the program which task stage is active.",
+  "section": "L86, L88, L90",
+  "lines": [
+   [
+    86,
+    86
+   ],
+   [
+    88,
+    88
+   ],
+   [
+    90,
+    90
+   ]
+  ],
+  "misconception": "A task stage is a lasting user preference."
+ },
+ "C3-K05": {
+  "id": "C3-K05",
+  "statement": "Simple notes store individual facts and can lose relationships. Enhanced notes keep background together and may duplicate facts. JSON Cards let a single field change independently. Advanced JSON Cards record the subject, relationship, history and time.",
+  "section": "L100, L102, L104, L106",
+  "lines": [
+   [
+    100,
+    100
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    104,
+    104
+   ],
+   [
+    106,
+    106
+   ]
+  ],
+  "misconception": "A JSON category alone resolves who a fact describes."
+ },
+ "C3-K06": {
+  "id": "C3-K06",
+  "statement": "Code can count records that meet a condition. A conflict check can send suspect entries for review. Constraint checks can run again when state changes.",
+  "section": "L160-168, L170-183, L184-197",
+  "lines": [
+   [
+    160,
+    168
+   ],
+   [
+    170,
+    183
+   ],
+   [
+    184,
+    197
+   ]
+  ],
+  "misconception": "A record written as code automatically proves its claims."
+ },
+ "C3-K07": {
+  "id": "C3-K07",
+  "statement": "Episodic memory preserves particular events and their circumstances. Semantic memory keeps facts and concepts with their sources. Procedural memory keeps reusable routines.",
+  "section": "L207, L208, L209",
+  "lines": [
+   [
+    207,
+    207
+   ],
+   [
+    208,
+    208
+   ],
+   [
+    209,
+    209
+   ]
+  ],
+  "misconception": "A single event and a reusable routine are the same memory type."
+ },
+ "C3-K08": {
+  "id": "C3-K08",
+  "statement": "Mem0 v3 appends facts and uses hybrid retrieval. Memobase separates stable profiles from dated events. Working memory selects details needed for the current decision.",
+  "section": "L229-233, L243, L255",
+  "lines": [
+   [
+    229,
+    233
+   ],
+   [
+    243,
+    243
+   ],
+   [
+    255,
+    255
+   ]
+  ],
+  "misconception": "Every framework resolves conflicts when a record is written."
+ },
+ "C3-K09": {
+  "id": "C3-K09",
+  "statement": "Age, uniqueness and access frequency can help select memories for consolidation. Consolidation turns scattered records into more usable material. Organizing related facts supports later retrieval.",
+  "section": "L265, L263-267, L265-267",
+  "lines": [
+   [
+    265,
+    265
+   ],
+   [
+    263,
+    267
+   ],
+   [
+    265,
+    267
+   ]
+  ],
+  "misconception": "Age alone decides which memory gets kept."
+ },
+ "C3-K10": {
+  "id": "C3-K10",
+  "statement": "Logs can expose both credentials and personal information. Redact private values while preserving useful debugging details. The companion experiment performs redaction with a local model.",
+  "section": "L269-273, L273-283",
+  "lines": [
+   [
+    269,
+    273
+   ],
+   [
+    273,
+    283
+   ]
+  ],
+  "misconception": "Hiding the user's name makes it safe to keep live credentials."
+ },
+ "C3-K11": {
+  "id": "C3-K11",
+  "statement": "Retrieval finds source material relevant to the current question. The retrieved passages supply details for generation. RAG separates retrieval, augmentation and generation.",
+  "section": "L285-291, L292-299, L304",
+  "lines": [
+   [
+    285,
+    291
+   ],
+   [
+    292,
+    299
+   ],
+   [
+    304,
+    304
+   ]
+  ],
+  "misconception": "A retrieved passage is already the generated answer."
+ },
+ "C3-K12": {
+  "id": "C3-K12",
+  "statement": "Keep conditions and exceptions with the claims they qualify. Fixed-size chunking sets token counts and may cut through a paragraph. Structure-aware chunking starts with headings and paragraphs, then splits long parts. Semantic chunking splits when the topic changes.",
+  "section": "L308, L312, L314, L316",
+  "lines": [
+   [
+    308,
+    308
+   ],
+   [
+    312,
+    312
+   ],
+   [
+    314,
+    314
+   ],
+   [
+    316,
+    316
+   ]
+  ],
+  "misconception": "Equal size guarantees that each chunk preserves its meaning."
+ },
+ "C3-K13": {
+  "id": "C3-K13",
+  "statement": "Dense vectors can match related meanings beyond identical words. Context-aware embeddings represent a word in its surrounding text. Approximate indexes trade search effort against recall and differ in update support.",
+  "section": "L322-342, L344-350, L360-381",
+  "lines": [
+   [
+    322,
+    342
+   ],
+   [
+    344,
+    350
+   ],
+   [
+    360,
+    381
+   ]
+  ],
+  "misconception": "The same vector index suits every update pattern."
+ },
+ "C3-K14": {
+  "id": "C3-K14",
+  "statement": "Sparse matching gives exact query terms a direct way to contribute. BM25 gives smaller gains as a term occurs more often. BM25 also adjusts for document length and term rarity.",
+  "section": "L387-395, L395-409",
+  "lines": [
+   [
+    387,
+    395
+   ],
+   [
+    395,
+    409
+   ]
+  ],
+  "misconception": "Doubling term count doubles its BM25 contribution."
+ },
+ "C3-K15": {
+  "id": "C3-K15",
+  "statement": "Dense and sparse retrieval can find different useful passages. Start with sparse search for exact terms, dense for paraphrases, and hybrid when both matter. Rank fusion combines lists using positions rather than raw scores. A reranker scores candidate passages against the query together.",
+  "section": "L437-443, L439-441, L443-453, L453-459",
+  "lines": [
+   [
+    437,
+    443
+   ],
+   [
+    439,
+    441
+   ],
+   [
+    443,
+    453
+   ],
+   [
+    453,
+    459
+   ]
+  ],
+  "misconception": "Scores from different retrieval systems are directly comparable."
+ },
+ "C3-K16": {
+  "id": "C3-K16",
+  "statement": "Top search results do not represent the shop's full population. A current tally of every cage answers a whole-shop count. Look up the individual record when asked about one cage. Check the actual policy when similar support tickets cannot establish eligibility.",
+  "section": "L491, L493, L497-503",
+  "lines": [
+   [
+    491,
+    491
+   ],
+   [
+    493,
+    493
+   ],
+   [
+    497,
+    503
+   ]
+  ],
+  "misconception": "The most relevant cages give the count for the entire shop."
+ },
+ "C3-K17": {
+  "id": "C3-K17",
+  "statement": "RAPTOR uses summaries at several levels. GraphRAG keeps entity relationships and community summaries. A relationship answer depends on reaching the right entity.",
+  "section": "L505-515, L515-526, L519-526",
+  "lines": [
+   [
+    505,
+    515
+   ],
+   [
+    515,
+    526
+   ],
+   [
+    519,
+    526
+   ]
+  ],
+  "misconception": "The final address proves every link in the relationship path."
+ },
+ "C3-K18": {
+  "id": "C3-K18",
+  "statement": "Browse known directory paths or use semantic search within a relevant subtree. OpenViking uses short representations and full text at different layers. Open the full text for exact figures, conditions or wording. Cross-references provide direct paths to related clauses and records.",
+  "section": "L544-554, L558-562, L560, L566",
+  "lines": [
+   [
+    544,
+    554
+   ],
+   [
+    558,
+    562
+   ],
+   [
+    560,
+    560
+   ],
+   [
+    566,
+    566
+   ]
+  ],
+  "misconception": "Opening a directory summary is enough to check every exception."
+ },
+ "C3-K19": {
+  "id": "C3-K19",
+  "statement": "Incremental updates retrieve old material and propose a small complete change. Review and code checks catch different kinds of mistakes. Periodic reorganization merges duplicates and checks coverage against sources. Filter by caller permissions before searching source material.",
+  "section": "L576-587, L582-594, L595-610, L609",
+  "lines": [
+   [
+    576,
+    587
+   ],
+   [
+    582,
+    594
+   ],
+   [
+    595,
+    610
+   ],
+   [
+    609,
+    609
+   ]
+  ],
+  "misconception": "A proposer can verify changes from its own excerpts alone."
+ },
+ "C3-K20": {
+  "id": "C3-K20",
+  "statement": "Agentic retrieval can search again after inspecting results. The harness tracks the budget and stops or asks for clarification at the limit. Treat retrieved documents as evidence and check action authorization separately.",
+  "section": "L611-621, L617, L623",
+  "lines": [
+   [
+    611,
+    621
+   ],
+   [
+    617,
+    617
+   ],
+   [
+    623,
+    623
+   ]
+  ],
+  "misconception": "The first search result always supplies enough evidence."
+ },
+ "C3-K21": {
+  "id": "C3-K21",
+  "statement": "Add missing subject, date or section details supported by the document. Index the prefix together with the original chunk. Compare retrieval of raw chunks with retrieval of contextualized chunks. Resident key facts can help the agent decide what details to retrieve.",
+  "section": "L651-657, L651-659, L661-674, L687",
+  "lines": [
+   [
+    651,
+    657
+   ],
+   [
+    651,
+    659
+   ],
+   [
+    661,
+    674
+   ],
+   [
+    687,
+    687
+   ]
+  ],
+  "misconception": "A generated prefix can replace the original passage."
+ },
+ "C3-K22": {
+  "id": "C3-K22",
+  "statement": "Define field values and a distinct missing state before extraction. One-hot encoding avoids giving unordered categories an artificial order. Prototype weights describe which features separate groups.",
+  "section": "L701, L703, L707-709",
+  "lines": [
+   [
+    701,
+    701
+   ],
+   [
+    703,
+    703
+   ],
+   [
+    707,
+    709
+   ]
+  ],
+  "misconception": "A feature that separates groups proves what caused the outcome."
+ },
+ "C3-K23": {
+  "id": "C3-K23",
+  "statement": "Text can locate images or audio whose originals preserve finer details. An encoder can index image or audio embeddings for similarity search. Parametric memory needs tests of direct recall and use in a task.",
+  "section": "L723, L725, L731",
+  "lines": [
+   [
+    723,
+    723
+   ],
+   [
+    725,
+    725
+   ],
+   [
+    731,
+    731
+   ]
+  ],
+  "misconception": "Reciting a fact proves the model will use it during a task."
+ },
+ "C3-K24": {
+  "id": "C3-K24",
+  "statement": "Keep source, time and applicability so the agent can select the right record. Trace a wrong answer through ingestion, chunking, retrieval, reranking and model input. Keep old versions and their effective dates so earlier answers can be replayed.",
+  "section": "L741, L743, L745",
+  "lines": [
+   [
+    741,
+    741
+   ],
+   [
+    743,
+    743
+   ],
+   [
+    745,
+    745
+   ]
+  ],
+  "misconception": "Storing more information always makes retrieval more useful."
+ },
+ "C3-K25": {
+  "id": "C3-K25",
+  "statement": "Resolve address and policy questions using the relevant purpose, dates and source. Keep original evidence available when extracted text or model knowledge is insufficient. Check paths, permissions, held-out results and updates before relying on organized knowledge.",
+  "section": "L751-752, L753-755, L756-759",
+  "lines": [
+   [
+    751,
+    752
+   ],
+   [
+    753,
+    755
+   ],
+   [
+    756,
+    759
+   ]
+  ],
+  "misconception": "The newest record settles every conflict on its own."
+ }
+}

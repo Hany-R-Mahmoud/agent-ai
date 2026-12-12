@@ -92,3 +92,7 @@ The owner asked to stop repairs and verification and carry forward the current w
 - The worker's final report contains the file list, test commands, log paths and suggested next steps. [Resume harness repairs after Gemini verification](t3-thread://v2/55a3d34f-34d2-4ec3-bf31-c90ca908aa55/thread:delegated-task:command%3Amcp%3A4a4e6681-255d-4fa1-ab2e-2d4677ca0164%3Adelegate-task%3A29a76942-1005-4ce0-9646-7deab24b4bc7)
 
 If work is authorized again, start with the worker's final report and diff against `a7c7fdc`. Use `docs/briefs/gate4-harness-r1.md` to reconcile unresolved checks before taking in the reviewed changes. Follow `docs/runbook-remaining.md` for the final candidate reviews, verification and completion record.
+
+## Chapter 3 stage C
+
+Chapter 3 builds with zero data problems and all 20 Chapter 3 oracle keys match. The Memory Desk completed from the hall at both requested sizes. See [the worker notes](worker-notes/ch3-c1-integrate.md) for command results, screenshots and visual observations.

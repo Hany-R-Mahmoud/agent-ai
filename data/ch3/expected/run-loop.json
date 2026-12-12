@@ -1,0 +1,38 @@
+{
+  "chapter": "ch3",
+  "family": "run-loop",
+  "answers": [
+    {
+      "id": "C3-S038-1",
+      "modelCalls": 3,
+      "toolMessages": 2,
+      "totalMessages": 7,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "C3-S038-2",
+      "modelCalls": 2,
+      "toolMessages": 3,
+      "totalMessages": 7,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "outcome": "round_limit"
+    }
+  ]
+}

@@ -59,13 +59,25 @@ function makeMd() {
     try {
       // Temml adds style="display:block math;" to display math; the CSP forbids style attributes (R17).
       // The math[display="block"] default and Temml-Local.css (math.tml-display) give the same layout.
-      return temml.renderToString(content, { displayMode, throwOnError: true }).replace(' style="display:block math;"', '');
+      return temml.renderToString(content, { displayMode, throwOnError: true })
+        .replace(' style="display:block math;"', '')
+        .replaceAll(' style="margin-left:-0.1667em;"', ' class="math-tight"')
+        .replaceAll(' style="math-depth:2;"', ' scriptlevel="2"');
     } catch (e) {
       env.problems.push(`math "${content.slice(0, 40)}": ${e.message.split('\n')[0]}`);
       return md.utils.escapeHtml(content);
     }
   };
   const rules = md.renderer.rules;
+  rules.th_open = rules.td_open = (tokens, i, options, env, self) => {
+    const token = tokens[i];
+    const style = token.attrIndex('style');
+    if (style >= 0) {
+      const align = /^text-align:(left|center|right)$/.exec(token.attrs[style][1]);
+      if (align) token.attrs[style] = ['class', `book-align-${align[1]}`];
+    }
+    return self.renderToken(tokens, i, options);
+  };
   rules.math_inline = (tokens, i, o, env) => tex(tokens[i].content, false, env);
   rules.math_block = (tokens, i, o, env) => tex(tokens[i].content, true, env);
   rules.fnref = (tokens, i) => `<sup class="fn" data-fn="${md.utils.escapeHtml(tokens[i].meta.id)}"></sup>`;

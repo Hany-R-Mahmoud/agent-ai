@@ -1,0 +1,182 @@
+{
+ "id": "sparse",
+ "heading": "Sparse Representations: From Keywords to Relevance Scores",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A <strong>sparse representation</strong> uses a high-dimensional vector in which only a few dimensions are non-zero. Traditional keyword retrieval uses terms as dimensions and assigns weights according to the words that appear in a document. Its foundation is the <strong>Bag of Words</strong> (BoW) model, which records words and how often they occur while ignoring their order. As a result, &quot;cat chases dog&quot; and &quot;dog chases cat&quot; have the same bag-of-words representation.</p>",
+   "lines": [
+    389,
+    389
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This representation is well suited to matching names, identifiers, and technical terms. We begin with TF-IDF to show how term frequency and document frequency are turned into a ranking score.</p>",
+   "lines": [
+    391,
+    391
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>From TF-IDF to BM25</h4>",
+   "lines": [
+    393,
+    393
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>TF-IDF</strong> (Term Frequency–Inverse Document Frequency) combines two signals: how many times a term appears in the current document and how common it is across the corpus. Suppose 60 of 100 articles contain &quot;model&quot; but only 3 contain &quot;distillation&quot;; for the query &quot;model distillation,&quot; &quot;distillation&quot; does more to distinguish the relevant articles.</p>",
+   "lines": [
+    395,
+    395
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>One basic formulation is:</p>",
+   "lines": [
+    397,
+    397
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>$<math><mrow><mrow><mrow><mi mathvariant=\"normal\">T</mi><mspace></mspace></mrow><mrow><mi mathvariant=\"normal\">F</mi><mspace></mspace></mrow><mrow class=\"math-tight\"></mrow><mtext>-</mtext><mrow class=\"math-tight\"></mrow><mrow><mi mathvariant=\"normal\">I</mi><mspace></mspace></mrow><mrow><mi mathvariant=\"normal\">D</mi><mspace></mspace></mrow><mrow><mi mathvariant=\"normal\">F</mi><mspace></mspace></mrow></mrow><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo separator=\"true\">,</mo><mi>d</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mi>TF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo separator=\"true\">,</mo><mi>d</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>×</mo><mi>IDF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi>IDF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mrow><mi>ln</mi><mo>⁡</mo><mspace width=\"0.1667em\"></mspace></mrow><mfrac><mi>N</mi><mrow><mi>DF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mfrac></mrow></math>$</p>",
+   "lines": [
+    399,
+    399
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><math><mrow><mi>TF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo separator=\"true\">,</mo><mi>d</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math> is the number of times term <math><mi>t</mi></math> appears in document <math><mi>d</mi></math>, <math><mrow><mi>DF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math> is the number of documents containing the term, and <math><mi>N</mi></math> is the total number of documents. Under this formula, a term appearing ten times contributes twice as much as one appearing five times, and a long document may score higher simply because it contains more words. TF-IDF has many normalized variants; BM25, below, handles both effects with term-frequency saturation and length normalization.</p>",
+   "lines": [
+    401,
+    401
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>BM25</strong> sums the contributions of the individual query terms:</p>",
+   "lines": [
+    403,
+    403
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>$<math><mrow><mi>Score</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>Q</mi><mo separator=\"true\">,</mo><mi>D</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><msub><mo movablelimits=\"false\">∑</mo><mi>i</mi></msub><msub><mi>IDF</mi><mpadded lspace=\"0\"><mi>BM2</mi></mpadded></msub><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>⋅</mo><mfrac><mrow><mi>TF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><mi>D</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>k</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow><mrow><mi>TF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><mi>D</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><msub><mi>k</mi><mn>1</mn></msub><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"true\">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo>+</mo><mi>b</mi><mfrac><mrow scriptlevel=\"2\" scriptlevel=\"2\"><mi>|</mi><mi>D</mi><mi>|</mi></mrow><mrow scriptlevel=\"2\" scriptlevel=\"2\"><mi>avgdl</mi><mo>⁡</mo><mspace width=\"0.1667em\"></mspace></mrow></mfrac><mo fence=\"true\" form=\"postfix\" stretchy=\"true\">)</mo></mrow></mrow></mfrac></mrow></math>$</p>",
+   "lines": [
+    405,
+    405
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Here <math><msub><mi>q</mi><mi>i</mi></msub></math> is a query term, <math><mrow><mi>|</mi><mi>D</mi><mi>|</mi></mrow></math> is the document length, and <math><mrow><mi>avgdl</mi><mo>⁡</mo><mspace width=\"0.1667em\"></mspace></mrow></math> is the average document length. <math><msub><mi>k</mi><mn>1</mn></msub></math> controls how quickly term frequency saturates; <math><mi>b</mi></math> controls the strength of length normalization, and setting it to 0 turns that correction off. Figure 3-8 computes these terms separately. First it fixes the document length and lets a query term go from one occurrence to three, showing how much each additional occurrence adds; then it fixes the term frequency and only doubles the document length. The bottom row compares how common two terms are in the document collection.</p>",
+   "lines": [
+    407,
+    407
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-8.svg\" width=\"900\" height=\"540\" alt=\"Figure 3-8: BM25 Scoring Mechanism\" loading=\"lazy\"><figcaption>Figure 3-8: BM25 Scoring Mechanism</figcaption></figure>",
+   "lines": [
+    409,
+    409
+   ],
+   "w": 900,
+   "h": 540
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the first row of the figure, the second occurrence raises the term-frequency factor by about 0.43, while the third adds only about 0.24: this is term-frequency saturation. In the second row, the same term occurs only once in each document, but it stands out less in the longer one, so the length correction lowers its term-frequency factor. Multiplying by the IDF then gives the term's contribution to the total score.</p>",
+   "lines": [
+    411,
+    411
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>One part of the formula remains to be settled: when two terms each occur three times, why is the rare term usually more useful than the common one? This section weights terms with the following inverse document frequency:</p>",
+   "lines": [
+    413,
+    413
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>$<math><mrow><msub><mi>IDF</mi><mpadded lspace=\"0\"><mi>BM2</mi></mpadded></msub><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mrow><mi>ln</mi><mo>⁡</mo><mspace width=\"0.1667em\"></mspace></mrow><mfrac><mrow><mi>N</mi><mo>−</mo><mi>DF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><mn>0.5</mn></mrow><mrow><mi>DF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>t</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><mn>0.5</mn></mrow></mfrac></mrow></math>$</p>",
+   "lines": [
+    415,
+    415
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The numerator is the number of documents that do not contain the term and the denominator is the number that do; adding 0.5 to each smooths the result so that it can still be computed when the document frequency is 0 or <math><mi>N</mi></math>. Rare terms receive higher weights; when more than half of the documents contain the term, this formula yields a negative number. The companion implementation sets a floor of <math><msup><mn>10</mn><mrow><mo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−</mo><mn>6</mn></mrow></msup></math> on the weight actually used for scoring, while keeping the raw value for inspection.</p>",
+   "lines": [
+    417,
+    417
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 3-5 ★★: Implementing a BM25 Search Engine from Scratch</strong></p>",
+   "lines": [
+    419,
+    419
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment carries out tokenization, stop-word handling, inverted indexing, and scoring in turn. Stop-word handling can filter out high-frequency Chinese words such as &quot;的&quot; and &quot;了&quot; (function words as common as &quot;the&quot; or &quot;of&quot; in English). An <strong>inverted index</strong> records which documents each word appears in, along with its frequency there; it resembles the term index at the back of a book: look up &quot;TCP&quot; and you find pages 45, 112, and 203, then read the content at those locations.</p>",
+   "lines": [
+    421,
+    421
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Work through one query, &quot;model distillation,&quot; by hand. Suppose the corpus has 10 documents with an average length of 250 words, and <math><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mn>1.5</mn></mrow></math>, <math><mrow><mi>b</mi><mo>=</mo><mn>0.75</mn></mrow></math>. &quot;Model&quot; appears in 3 documents, with an IDF of about 0.762; &quot;distillation&quot; appears in 2, with an IDF of about 1.224. The table below lists, term by term, the matching documents, the term frequencies, and the document lengths. Substituting these values into the formula gives each term's contribution to each document's score.</p>",
+   "lines": [
+    423,
+    423
+   ],
+   "quote": true
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Query Term</th>\n<th>Document</th>\n<th class=\"book-align-right\">Term Frequency TF</th>\n<th class=\"book-align-right\">Document Length</th>\n<th class=\"book-align-right\">BM25 Contribution</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>model</td>\n<td>doc_1</td>\n<td class=\"book-align-right\">5</td>\n<td class=\"book-align-right\">200</td>\n<td class=\"book-align-right\">1.52</td>\n</tr>\n<tr>\n<td>model</td>\n<td>doc_3</td>\n<td class=\"book-align-right\">2</td>\n<td class=\"book-align-right\">500</td>\n<td class=\"book-align-right\">0.82</td>\n</tr>\n<tr>\n<td>model</td>\n<td>doc_7</td>\n<td class=\"book-align-right\">8</td>\n<td class=\"book-align-right\">150</td>\n<td class=\"book-align-right\">1.68</td>\n</tr>\n<tr>\n<td>distillation</td>\n<td>doc_1</td>\n<td class=\"book-align-right\">3</td>\n<td class=\"book-align-right\">200</td>\n<td class=\"book-align-right\">2.15</td>\n</tr>\n<tr>\n<td>distillation</td>\n<td>doc_5</td>\n<td class=\"book-align-right\">1</td>\n<td class=\"book-align-right\">250</td>\n<td class=\"book-align-right\">1.22</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    425,
+    431
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The two terms' contributions to doc_1 add up to about 3.67, giving the ranking <strong>doc_1 (3.67) &gt; doc_7 (1.68) &gt; doc_5 (1.22) &gt; doc_3 (0.82)</strong>. In doc_1, &quot;distillation&quot; has a lower term frequency than &quot;model,&quot; but it is rarer, so its final contribution is larger; matching both terms raises the total further.</p>",
+   "lines": [
+    433,
+    433
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Now query the companion experiment's English corpus with <code>cat</code>. The two short texts labeled relevant use <code>kitten</code> and <code>feline</code>, respectively, and <code>cat</code> does not appear in the inverted index at all, so the candidate list is empty. No matter how high the term-frequency weights above are pushed, there is not a single document to score. Query again with the words those two texts actually use, and each of them enters the candidate list.</p>",
+   "lines": [
+    435,
+    435
+   ],
+   "quote": true
+  }
+ ]
+}

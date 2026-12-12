@@ -1,0 +1,113 @@
+{
+ "id": "executable",
+ "heading": "Advanced Knowledge Representation: Executable Code",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Once facts are saved, they still need to be aggregated, checked for conflicts, and evaluated against business rules to decide the next step. In <strong>User as Code</strong> (UaC), I experiment with organizing user information as typed Python objects and writing these operations as functions.<sup class=\"fn\" data-fn=\"uac\"></sup> The model extracts facts from the conversation, and the program performs well-defined computations.</p>",
+   "lines": [
+    122,
+    122
+   ],
+   "notes": [
+    "uac"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For date comparisons, totals of amounts, and explicit business constraints, I prefer to write the computation as a function, so that the same set of facts yields reproducible, testable results. This lets the model concentrate on understanding meaning, relieving it of repeated mental arithmetic and rule-checking over long conversations; the way memory is represented and the way it is used can also be checked within the same body of code.</p>",
+   "lines": [
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>UaC uses a two-stage process: extracted facts are first appended to a log, and checkpoints are then generated periodically, rebuilding the typed state from the log. The log preserves where each fact came from and how it changed; the state object provides the fields that can be queried right now.</p>",
+   "lines": [
+    126,
+    126
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Taking a passport and trips as an example, the state can be defined like this:</p>",
+   "lines": [
+    128,
+    128
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">from dataclasses import dataclass\nfrom datetime import date\n\n@dataclass\nclass PassportInfo:\n    number: str\n    country: str\n    expiry_date: date\n\n@dataclass\nclass Trip:\n    destination: str\n    departure_date: date\n    is_international: bool\n\n@dataclass\nclass UserState:\n    passport: PassportInfo\n    trips: list[Trip]\n\nstate = UserState(\n    passport=PassportInfo(&quot;AB1234567&quot;, &quot;US&quot;, date(2025, 2, 18)),\n    trips=[\n        Trip(&quot;Tokyo&quot;, date(2025, 1, 15), True),\n        Trip(&quot;Paris&quot;, date(2025, 6, 10), True),\n    ],\n)</code></pre>",
+   "lines": [
+    130,
+    158
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Aggregation</strong> simply iterates over the records. For example, counting the international trips registered for 2025:</p>",
+   "lines": [
+    160,
+    160
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">count = sum(\n    1 for trip in state.trips\n    if trip.is_international and trip.departure_date.year == 2025\n)\n# count == 2</code></pre>",
+   "lines": [
+    162,
+    168
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Conflict checking</strong> compares two sets of fields according to predefined rules. The following example matches drug classes to show how entries that need further review can be sent to a processing queue:</p>",
+   "lines": [
+    170,
+    170
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">def find_allergy_matches(profile):\n    matches = []\n    for medication in profile.current_medications:\n        for allergy in profile.allergies:\n            if medication.drug_class == allergy.drug_class:\n                matches.append((medication, allergy))\n    return matches</code></pre>",
+   "lines": [
+    172,
+    180
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Each match retains the corresponding medication record and allergy record, so that later steps can review them and then, according to domain rules, decide whether to issue a reminder, escalate for review, or ask for more information.</p>",
+   "lines": [
+    182,
+    182
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Constraint checking</strong> can run automatically whenever the state is updated. For example, if a travel rule requires the passport to be valid for at least 180 more days at departure, the number of days can be passed in as a parameter:</p>",
+   "lines": [
+    184,
+    184
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">def passport_alerts(state, required_days):\n    alerts = []\n    for trip in state.trips:\n        if trip.is_international:\n            days = (state.passport.expiry_date - trip.departure_date).days\n            if days &lt; required_days:\n                alerts.append((trip.destination, days))\n    return alerts\n\nalerts = passport_alerts(state, required_days=180)</code></pre>",
+   "lines": [
+    186,
+    197
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>With the 180 days in the example, the passport has only 34 days of validity left when the user leaves for Tokyo, and it has already expired by the departure date for Paris. Once the user renews the passport, the program can recompute both trips with the new date.</p>",
+   "lines": [
+    199,
+    199
+   ]
+  }
+ ]
+}

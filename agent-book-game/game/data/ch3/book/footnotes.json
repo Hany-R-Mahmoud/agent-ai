@@ -1,0 +1,21 @@
+{
+ "ch3-today": "In &quot;What Is Today,&quot; the Today team uses half-marathon training to show how memory and same-day information work together. In &quot;Meet Today,&quot; the founder explains the confirmation step required before the calendar is changed.",
+ "ch3-locomo": "Section 4.1 of the LoCoMo paper by Maharana et al. (arXiv:2402.17753) defines the five question categories. The authors' project page provides the data and sample dialogues.",
+ "uac": "Li, Bojie. <em>User as Code: Executable Memory for Personalized Agents</em>. 2026.",
+ "ch3-mem0-paper": "Chhikara et al. <em>Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</em>. 2025.",
+ "ch3-mem0-migration": "Mem0. &quot;Open Source: Migrating to the New Memory Algorithm.&quot;",
+ "ch3-memobase": "Memobase, official project documentation, covering profile fields, event memory, the buffer, and the synchronous update interface.",
+ "ch3-bge-m3": "The M3-Embedding paper by Chen et al. (arXiv:2402.03216) describes how the three retrieval representations are trained jointly. See also BAAI's BGE-M3 model card, which covers the representations, dimensions, input length, and usage.",
+ "ch3-ann": "The Annoy project documentation from Spotify explains how to build a read-only index, load it with memory mapping, and use <code>search_k</code> to adjust how many nodes are examined at query time. The Python interface section of the hnswlib project documentation describes the <code>add_items</code> method for appending vectors and the <code>set_ef</code> method for adjusting query breadth.",
+ "ch3-reranker": "BAAI, BGE Reranker v2 M3 model card, describing the query–document input and relevance scoring.",
+ "ch3-raptor": "Sarthi et al. <em>RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval</em>. 2024.",
+ "ch3-graphrag": "Microsoft GraphRAG, overview of indexing and querying, local search, and global search.",
+ "ch3-openviking-uri": "OpenViking, Viking URI and system architecture.",
+ "ch3-openviking-layers": "OpenViking, Context Layers (L0/L1/L2). L0 and L1 are representations generated at the directory level; L2 may be the original file or the parsed body text.",
+ "ch3-1": "Anthropic, &quot;Introducing Contextual Retrieval,&quot; September 2024.",
+ "ch3-cail": "CAIL2018, official dataset project. The companion experiment samples from the public material and uses an internal split of the samples for modeling and evaluation.",
+ "ch3-perceptmem": "Li, Bojie, and Noah Shi. <em>Parametric Multimodal User Memory</em>. The companion project <code>19PINE-AI/multimodal-user-memory</code> contains the implementation and the PerceptMem experiments. The group-photo question is a teaching example.",
+ "engram": "Li, Bojie. <em>User as Engram: Internalizing Per-User Memory as Local Parametric Edits</em>. 2026.",
+ "ch3-glove": "Pennington et al. <em>GloVe: Global Vectors for Word Representation</em>. 2014.",
+ "ch3-sbert": "Reimers and Gurevych. <em>Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</em>. 2019."
+}

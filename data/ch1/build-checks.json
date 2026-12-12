@@ -6,6 +6,6 @@
   "steps": 40,
   "required": 35,
   "challenges": 9,
-  "minPoints": 1,
+  "minPoints": 3,
   "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)"
 }

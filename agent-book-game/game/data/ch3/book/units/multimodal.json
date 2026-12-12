@@ -1,0 +1,68 @@
+{
+ "id": "multimodal",
+ "heading": "Frontier Exploration: Multimodal and Parametric Memory",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Imagine the user pointing to a photo they uploaded earlier and saying &quot;I want exactly this color.&quot; If the system kept only the two words &quot;blue jacket,&quot; next time it may be unable to tell two shades of blue apart. The timbre of a voice and the spatial relationships in a chart also lose detail when transcribed. To give future queries a chance of recovering such information, one can save the raw material, save representations the model can use, or go further and study persistent memory inside the model.</p>",
+   "lines": [
+    721,
+    721
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Approach 1: Combine raw material with a text index.</strong> For example, in a photo-organizing task the user has authorized, regions such as people's faces can be cropped and saved, with the images referenced from Markdown entries and the shooting time, scene, and user-provided name tags recorded alongside. At retrieval time, the system first uses the descriptions to find a few possibly relevant photos, then reads the original images or cropped regions to compare details of appearance. Audio clips can likewise be linked to their time, source, and transcript, and the original audio replayed when needed. The text provides the entry point, while the raw material preserves details that are hard to summarize in words.</p>",
+   "lines": [
+    723,
+    723
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Approach 2: Store embeddings and load them on demand.</strong> A visual or audio encoder can turn material into vectors that are stored in an index for similarity search. For example, cropped image regions or audio clips can be encoded and each linked to its memory entry. If the model supports a trained projection layer and memory interface, a set of slots can also be reserved in the context to hold these continuous vectors, letting the model access them through attention. The problem to solve here is aligning the encoder's representations with the language model's internal representations.</p>",
+   "lines": [
+    725,
+    725
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A preliminary study by Noah Shi and me breaks this problem into two steps. A group photo shows two people, and the user asks &quot;Is the person standing by the window the one we met last time?&quot; The system must first use &quot;by the window&quot; to find the person the user means, then compare that person's image with previously saved samples. If the first step picks the wrong person, then however accurate the second step is, the answer addresses a different question. The paper also keeps facts that can be transcribed exactly, such as names, in text memory, so that each kind of information has a suitable way of being retrieved.<sup class=\"fn\" data-fn=\"ch3-perceptmem\"></sup></p>",
+   "lines": [
+    727,
+    727
+   ],
+   "notes": [
+    "ch3-perceptmem"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Approach 3: Persistent memory inside the model.</strong> Training a LoRA for each user is one way to write personalized facts into a model. Asking directly &quot;Where does the user live?&quot; and planning a trip based on that address make different demands on memory: the former reads a fact, while the latter must also use the fact in subsequent reasoning. If training centers only on reciting facts, the model may remember the answer yet fail to use it unprompted in a complex task. Training samples therefore need to include both direct questions and tasks that depend on those facts.</p>",
+   "lines": [
+    731,
+    731
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>My <strong>User as Engram</strong> research writes text facts into the local memory table of an Engram model, with a shared adapter learning how to reason with those facts.<sup class=\"fn\" data-fn=\"engram\"></sup> Hash-keyed N-gram lookup locates table entries, and a gating mechanism feeds the retrieved content into the model; each user keeps their own local table entries, while the reasoning component can be shared. In its experiments on text facts, the paper compares direct recall with indirect reasoning, showing how each user's memory content and the shared reasoning capability can be managed separately.</p>",
+   "lines": [
+    733,
+    733
+   ],
+   "notes": [
+    "engram"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Extending this approach to multimodal data will also require designing mechanisms for addressing, writing, and reading image or audio representations.</p>",
+   "lines": [
+    737,
+    737
+   ]
+  }
+ ]
+}

@@ -19,6 +19,13 @@ test('matches all ten oracle answers', () => {
   }
 });
 
+test('Chapter 3 sorting matches all sixteen oracle keys', () => {
+  const { cases: memoryCases } = json('../data/ch3/cases/sort-bins.json');
+  const { answers: memoryAnswers } = json('../data/ch3/expected/sort-bins.json');
+  assert.equal(memoryCases.length, 16);
+  assert.deepEqual(memoryCases.map((c) => ({ id: c.id, ...solve(c) })), memoryAnswers);
+});
+
 test('a wrong placement explains the right bin, governing rule, and misconception', () => {
   setStrings(json('../agent-book-game/game/i18n/en.json'));
   const c = cases[0];

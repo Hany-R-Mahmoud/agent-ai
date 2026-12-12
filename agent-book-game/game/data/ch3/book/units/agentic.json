@@ -1,0 +1,165 @@
+{
+ "id": "agentic",
+ "heading": "Agentic RAG: Letting the Agent Control Retrieval",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>First ask whether a single retrieval is already enough. For a question such as &quot;What is the after-sales phone number?&quot;, the current service manual can usually provide the answer, and I recommend keeping the simple path of retrieving once and then generating. But if the user asks &quot;Can the model I bought be exchanged under last month's warranty terms?&quot;, the first retrieval may find only the product series, which is not enough to determine last month's exchange conditions. If retrieval is opened up as a tool, the Agent can use clues returned by one search to construct the next. This approach, in which the Agent decides whether to search further and what to search for next, is called <strong>Agentic RAG</strong>. In Figure 3-12, the product material returned by the first search is exactly the same on both sides. Which additional clue does the path on the right use to find the terms that applied at the time?</p>",
+   "lines": [
+    613,
+    613
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-12.svg\" width=\"900\" height=\"782\" alt=\"Figure 3-12: Comparison of Agentic RAG and Non-Agentic RAG\" loading=\"lazy\"><figcaption>Figure 3-12: Comparison of Agentic RAG and Non-Agentic RAG</figcaption></figure>",
+   "lines": [
+    615,
+    615
+   ],
+   "w": 900,
+   "h": 782
+  },
+  {
+   "kind": "p",
+   "html": "<p>Taking ReAct as an example, the model first analyzes the question and chooses a query, then calls <code>knowledge_base_search</code>; when the tool returns an observation, the model judges whether the evidence is sufficient. If a condition or a related object is missing, it rewrites the query and keeps searching; if the material is sufficient, it generates an answer grounded in the sources. The Harness maintains the history, tool calls, and budget, and ends the search or switches to asking for clarification when a limit is reached.</p>",
+   "lines": [
+    617,
+    617
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Now look at Figure 3-13. Even if the knowledge base backend is switched from a vector index to a relationship graph, the model can keep requesting searches through the same tool interface. And if a returned document happens to contain an instruction, may the model simply carry it out?</p>",
+   "lines": [
+    619,
+    619
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-13.svg\" width=\"900\" height=\"924\" alt=\"Figure 3-13: Agentic RAG System Architecture\" loading=\"lazy\"><figcaption>Figure 3-13: Agentic RAG System Architecture</figcaption></figure>",
+   "lines": [
+    621,
+    621
+   ],
+   "w": 900,
+   "h": 924
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The trust boundary of retrieved content.</strong> External documents may contain text that tries to change the model's behavior, or they may have had false facts inserted before indexing. The former is indirect prompt injection; the latter is knowledge-base poisoning. Handling them requires managing both the source of content and the permission to act: retrieval results carry their source, version, and citation location and serve as evidence for the answer, while actions such as transfers, deletions, and sending external messages are checked by the Harness and the execution environment against the user's authorization. Review at ingestion, source tracing, and fact-checking further limit the spread of false knowledge. The source marking introduced in Chapter 2 and the tool constraints of Chapter 4 work together here.</p>",
+   "lines": [
+    623,
+    623
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 3-8 ★★: Comparing Single-Pass and Multi-Round Retrieval</strong></p>",
+   "lines": [
+    625,
+    625
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses the same Chinese legal material, the same BM25 retriever, and the same model to compare two modes on seven questions: the baseline searches once with the original question, while the Agent mode lets the model adjust its queries and run up to four searches.</p>",
+   "lines": [
+    627,
+    627
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>For a query such as &quot;What are the rules on self-defense?&quot;, direct retrieval obtains the main provisions. A more complex example is &quot;How should someone be sentenced who, while drunk, negligently caused serious injury and has a prior theft conviction?&quot; It involves the current act, the intoxication, and the prior record at once, so retrieval has to locate the relevant material for each separately and then check the conditions under which each applies.</p>",
+   "lines": [
+    629,
+    629
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The actual run searched, in order, for &quot;drunk negligent serious injury prior theft conviction sentencing,&quot; &quot;drunk crime sentencing,&quot; &quot;prior theft conviction sentencing effect criminal law,&quot; and &quot;prior conviction sentencing effect criminal law.&quot; The model then proposed &quot;recidivism determination criminal law,&quot; but by that point the search budget was used up, and the Harness returned a budget-exhausted message.</p>",
+   "lines": [
+    631,
+    631
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>On the four complex questions defined in the experiment, coverage of the target statutes rose from about 8% to 92%, the average number of searches went from one to 3.5, and the average time for the answering stage grew from about 8 seconds to 66 seconds. On the three simple questions, evidence coverage was 100% in both modes, and both searched only once.</p>",
+   "lines": [
+    633,
+    633
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same retrieval loop can also be applied to user history. Below, we reuse the three-level evaluation set from Experiment 3-1 to observe how the Agent retrieves facts from cross-session records, distinguishes between people and things, and handles updates.</p>",
+   "lines": [
+    635,
+    635
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 3-9 ★★: Reading User Memory with Agentic Retrieval</strong></p>",
+   "lines": [
+    637,
+    637
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment treats the complete conversation history as a knowledge base, splits it into windows, indexes them, and gives the Agent a <code>search_user_memory</code> tool. The window size is adjustable; in this run each chunk contains eight dialogue turns, adjacent chunks overlap by two turns, and the session identifier, time, and business metadata are saved. At most three queries are run, each retrieving four chunks.</p>",
+   "lines": [
+    639,
+    639
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Basic recall can search around an explicit field, such as &quot;What is my checking account number?&quot; Multi-session questions also require checking that the set of objects is complete: the user owns both a Honda Accord and a Tesla Model 3, so when asked about service arrangements for the car, the system should distinguish the two vehicles and each one's appointment status.</p>",
+   "lines": [
+    641,
+    641
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>A retrieval route can be designed accordingly: first search the vehicle and service records; after finding a clue about the second car, query the Tesla's arrangements; finally, describe the existing Honda appointment and ask whether the user also needs one for the Tesla. In this run, the actual log shows only the single query <code>scheduled car services</code>, and the plain-retrieval group's answer focused on the Honda and left out the Tesla.</p>",
+   "lines": [
+    643,
+    643
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Another difficulty comes from successive modifications. In the wire-transfer case, the wife sets up a transfer, the husband then changes the amount and date, and the wife adjusts it again. After the records are retrieved, the changes must be reconstructed by time, person, and confirmation status to find the instruction that finally took effect. The current chunks already store time information, but retrieval may still miss a key modification, so the chunks can be further enriched with the background of each event.</p>",
+   "lines": [
+    645,
+    645
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Of these 60 cases, 18 searched once, 6 searched twice, and 36 used all three searches. The plain chunked-retrieval group passed 47: 19 in basic recall, 15 in multi-session retrieval, and 13 in proactive service. The next section continues on the same cases, comparing contextual prefixes and structured memory and analyzing what information each one adds.</p>",
+   "lines": [
+    647,
+    647
+   ],
+   "quote": true
+  }
+ ]
+}

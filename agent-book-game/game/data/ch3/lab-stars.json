@@ -1,0 +1,58 @@
+{
+ "user-memory": {
+  "stars": 1,
+  "line": 72
+ },
+ "user-memory-evaluation": {
+  "stars": 1,
+  "line": 72
+ },
+ "mem0": {
+  "stars": 2,
+  "line": 110
+ },
+ "memobase": {
+  "stars": 2,
+  "line": 110
+ },
+ "log-sanitization": {
+  "stars": 2,
+  "line": 273
+ },
+ "dense-embedding": {
+  "stars": 2,
+  "line": 360
+ },
+ "sparse-embedding": {
+  "stars": 2,
+  "line": 419
+ },
+ "retrieval-pipeline": {
+  "stars": 2,
+  "line": 473
+ },
+ "structured-index": {
+  "stars": 3,
+  "line": 532
+ },
+ "agentic-rag": {
+  "stars": 2,
+  "line": 625
+ },
+ "agentic-rag-for-user-memory": {
+  "stars": 2,
+  "line": 637
+ },
+ "contextual-retrieval": {
+  "stars": 2,
+  "line": 661
+ },
+ "contextual-retrieval-for-user-memory": {
+  "stars": 3,
+  "line": 675
+ },
+ "structured-knowledge-extraction": {
+  "stars": 3,
+  "line": 697
+ }
+}

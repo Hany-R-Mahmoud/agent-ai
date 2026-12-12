@@ -1,0 +1,78 @@
+{
+  "ch3-today": {
+    "line": 45,
+    "text": "In \"What Is Today,\" the Today team uses half-marathon training to show how memory and same-day information work together. In \"Meet Today,\" the founder explains the confirmation step required before the calendar is changed."
+  },
+  "ch3-locomo": {
+    "line": 51,
+    "text": "Section 4.1 of the LoCoMo paper by Maharana et al. (arXiv:2402.17753) defines the five question categories. The authors' project page provides the data and sample dialogues."
+  },
+  "uac": {
+    "line": 201,
+    "text": "Li, Bojie. *User as Code: Executable Memory for Personalized Agents*. 2026."
+  },
+  "ch3-mem0-paper": {
+    "line": 239,
+    "text": "Chhikara et al. *Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory*. 2025."
+  },
+  "ch3-mem0-migration": {
+    "line": 241,
+    "text": "Mem0. \"Open Source: Migrating to the New Memory Algorithm.\""
+  },
+  "ch3-memobase": {
+    "line": 247,
+    "text": "Memobase, official project documentation, covering profile fields, event memory, the buffer, and the synchronous update interface."
+  },
+  "ch3-bge-m3": {
+    "line": 358,
+    "text": "The M3-Embedding paper by Chen et al. (arXiv:2402.03216) describes how the three retrieval representations are trained jointly. See also BAAI's BGE-M3 model card, which covers the representations, dimensions, input length, and usage."
+  },
+  "ch3-ann": {
+    "line": 381,
+    "text": "The Annoy project documentation from Spotify explains how to build a read-only index, load it with memory mapping, and use `search_k` to adjust how many nodes are examined at query time. The Python interface section of the hnswlib project documentation describes the `add_items` method for appending vectors and the `set_ef` method for adjusting query breadth."
+  },
+  "ch3-reranker": {
+    "line": 459,
+    "text": "BAAI, BGE Reranker v2 M3 model card, describing the query–document input and relevance scoring."
+  },
+  "ch3-raptor": {
+    "line": 515,
+    "text": "Sarthi et al. *RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval*. 2024."
+  },
+  "ch3-graphrag": {
+    "line": 526,
+    "text": "Microsoft GraphRAG, overview of indexing and querying, local search, and global search."
+  },
+  "ch3-openviking-uri": {
+    "line": 556,
+    "text": "OpenViking, Viking URI and system architecture."
+  },
+  "ch3-openviking-layers": {
+    "line": 562,
+    "text": "OpenViking, Context Layers (L0/L1/L2). L0 and L1 are representations generated at the directory level; L2 may be the original file or the parsed body text."
+  },
+  "ch3-1": {
+    "line": 659,
+    "text": "Anthropic, \"Introducing Contextual Retrieval,\" September 2024."
+  },
+  "ch3-cail": {
+    "line": 715,
+    "text": "CAIL2018, official dataset project. The companion experiment samples from the public material and uses an internal split of the samples for modeling and evaluation."
+  },
+  "ch3-perceptmem": {
+    "line": 729,
+    "text": "Li, Bojie, and Noah Shi. *Parametric Multimodal User Memory*. The companion project `19PINE-AI/multimodal-user-memory` contains the implementation and the PerceptMem experiments. The group-photo question is a teaching example."
+  },
+  "engram": {
+    "line": 735,
+    "text": "Li, Bojie. *User as Engram: Internalizing Per-User Memory as Local Parametric Edits*. 2026."
+  },
+  "ch3-glove": {
+    "line": 761,
+    "text": "Pennington et al. *GloVe: Global Vectors for Word Representation*. 2014."
+  },
+  "ch3-sbert": {
+    "line": 763,
+    "text": "Reimers and Gurevych. *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks*. 2019."
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "source": "chapter3/README.en.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+  "labs": [
+    {
+      "id": "user-memory",
+      "title": "User Memory",
+      "unit": "evaluation",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/user-memory",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 72,
+      "stars": 1,
+      "sourceExperiments": [
+        "3-1",
+        "3-2"
+      ],
+      "description": "Keep useful preferences across sessions."
+    },
+    {
+      "id": "user-memory-evaluation",
+      "title": "Memory Evaluation",
+      "unit": "evaluation",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/user-memory-evaluation",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 72,
+      "stars": 1,
+      "sourceExperiments": [
+        "3-1"
+      ],
+      "description": "Test recall, cross-session retrieval and proactive service."
+    },
+    {
+      "id": "mem0",
+      "title": "Mem0 Memory",
+      "unit": "formats",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/mem0",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 110,
+      "stars": 2,
+      "sourceExperiments": [
+        "3-2"
+      ],
+      "description": "Compare memory formats with Mem0."
+    },
+    {
+      "id": "memobase",
+      "title": "Memobase Memory",
+      "unit": "formats",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/memobase",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 110,
+      "stars": 2,
+      "sourceExperiments": [
+        "3-2"
+      ],
+      "description": "Compare memory formats with Memobase."
+    },
+    {
+      "id": "log-sanitization",
+      "title": "Log Sanitization",
+      "unit": "sanitization",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/log-sanitization",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 273,
+      "stars": 2,
+      "sourceExperiments": [
+        "3-3"
+      ],
+      "description": "Redact sensitive values while keeping debugging details."
+    },
+    {
+      "id": "dense-embedding",
+      "title": "Dense Embeddings",
+      "unit": "dense",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/dense-embedding",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 360,
+      "stars": 2,
+      "sourceExperiments": [
+        "3-4"
+      ],
+      "description": "Compare two indexes for finding similar vectors."
+    },
+    {
+      "id": "sparse-embedding",
+      "title": "BM25 Search",
+      "unit": "sparse",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/sparse-embedding",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 419,
+      "stars": 2,
+      "sourceExperiments": [
+        "3-5"
+      ],
+      "description": "See how exact terms contribute to search scores."
+    },
+    {
+      "id": "retrieval-pipeline",
+      "title": "Hybrid Retrieval",
+      "unit": "hybrid",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/retrieval-pipeline",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 473,
+      "stars": 2,
+      "sourceExperiments": [
+        "3-6"
+      ],
+      "description": "Compare dense search, sparse search, fusion and reranking."
+    },
+    {
+      "id": "structured-index",
+      "title": "Structured Indexes",
+      "unit": "structured",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/structured-index",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 532,
+      "stars": 3,
+      "sourceExperiments": [
+        "3-7"
+      ],
+      "description": "Compare hierarchical summaries and entity relationships."
+    },
+    {
+      "id": "agentic-rag",
+      "title": "Multi-Round Retrieval",
+      "unit": "agentic",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/agentic-rag",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 625,
+      "stars": 2,
+      "sourceExperiments": [
+        "3-8"
+      ],
+      "description": "Compare one search with a search that can repeat."
+    },
+    {
+      "id": "agentic-rag-for-user-memory",
+      "title": "Agentic Memory Retrieval",
+      "unit": "agentic",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/agentic-rag-for-user-memory",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 637,
+      "stars": 2,
+      "sourceExperiments": [
+        "3-9"
+      ],
+      "description": "Search for relevant details across sessions."
+    },
+    {
+      "id": "contextual-retrieval",
+      "title": "Contextual Retrieval",
+      "unit": "contextual",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/contextual-retrieval",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 661,
+      "stars": 2,
+      "sourceExperiments": [
+        "3-10"
+      ],
+      "description": "Compare raw chunks with chunks that include background."
+    },
+    {
+      "id": "contextual-retrieval-for-user-memory",
+      "title": "Contextual Memory",
+      "unit": "contextual",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/contextual-retrieval-for-user-memory",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 675,
+      "stars": 3,
+      "sourceExperiments": [
+        "3-11"
+      ],
+      "description": "Combine contextual search with structured memory cards."
+    },
+    {
+      "id": "structured-knowledge-extraction",
+      "title": "Knowledge Extraction",
+      "unit": "extraction",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/structured-knowledge-extraction",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 697,
+      "stars": 3,
+      "sourceExperiments": [
+        "3-12"
+      ],
+      "description": "Extract shared fields and group similar records."
+    }
+  ]
+}

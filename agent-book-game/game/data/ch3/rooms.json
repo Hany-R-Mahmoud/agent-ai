@@ -1,0 +1,57 @@
+[
+ {
+  "id": "C3-room-memory",
+  "nameKey": "room.C3-room-memory",
+  "title": "Memory Desk",
+  "steps": [
+   "C3-S001",
+   "C3-S015"
+  ],
+  "art": "ch3-memory.webp",
+  "placeholder": true
+ },
+ {
+  "id": "C3-room-privacy",
+  "nameKey": "room.C3-room-privacy",
+  "title": "Log Workshop",
+  "steps": [
+   "C3-S016",
+   "C3-S018"
+  ],
+  "art": "ch3-privacy.webp",
+  "placeholder": true
+ },
+ {
+  "id": "C3-room-retrieval",
+  "nameKey": "room.C3-room-retrieval",
+  "title": "Retrieval Room",
+  "steps": [
+   "C3-S019",
+   "C3-S028"
+  ],
+  "art": "ch3-retrieval.webp",
+  "placeholder": true
+ },
+ {
+  "id": "C3-room-library",
+  "nameKey": "room.C3-room-library",
+  "title": "Index Library",
+  "steps": [
+   "C3-S029",
+   "C3-S036"
+  ],
+  "art": "ch3-library.webp",
+  "placeholder": true
+ },
+ {
+  "id": "C3-room-evidence",
+  "nameKey": "room.C3-room-evidence",
+  "title": "Evidence Desk",
+  "steps": [
+   "C3-S037",
+   "C3-S058"
+  ],
+  "art": "ch3-evidence.webp",
+  "placeholder": true
+ }
+]

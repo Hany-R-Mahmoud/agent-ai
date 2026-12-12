@@ -1,0 +1,1964 @@
+{
+  "units": [
+    {
+      "id": "opening",
+      "step": "C3-S001",
+      "lines": [
+        1,
+        10
+      ],
+      "points": [
+        {
+          "text": "User memory preserves preferences and experiences across sessions.",
+          "lines": [
+            5,
+            5
+          ]
+        },
+        {
+          "text": "A knowledge base supplies shared domain material.",
+          "lines": [
+            5,
+            5
+          ]
+        },
+        {
+          "text": "Permissions limit who can access shared material.",
+          "lines": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-memory",
+      "step": "C3-S002",
+      "lines": [
+        11,
+        46
+      ],
+      "points": [
+        {
+          "text": "User memory lets agents carry useful details into later conversations.",
+          "lines": [
+            13,
+            43
+          ]
+        },
+        {
+          "text": "Preferences, restrictions and recent plans can all be recorded.",
+          "lines": [
+            35,
+            38
+          ]
+        },
+        {
+          "text": "Changing the calendar still depends on user confirmation.",
+          "lines": [
+            40,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "step": "C3-S003",
+      "lines": [
+        47,
+        81
+      ],
+      "points": [
+        {
+          "text": "Basic recall tests whether an explicit fact comes back accurately.",
+          "lines": [
+            66,
+            66
+          ]
+        },
+        {
+          "text": "Multi-session retrieval connects records and resolves which subject the request means.",
+          "lines": [
+            68,
+            68
+          ]
+        },
+        {
+          "text": "Proactive service checks relevant conditions the user did not spell out.",
+          "lines": [
+            70,
+            70
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hierarchy",
+      "step": "C3-S007",
+      "lines": [
+        82,
+        93
+      ],
+      "points": [
+        {
+          "text": "The trajectory records messages, calls and results in run order.",
+          "lines": [
+            86,
+            86
+          ]
+        },
+        {
+          "text": "Long-term memory holds facts useful across sessions.",
+          "lines": [
+            88,
+            88
+          ]
+        },
+        {
+          "text": "Business state tells the program which task stage is active.",
+          "lines": [
+            90,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "step": "C3-S008",
+      "lines": [
+        94,
+        119
+      ],
+      "points": [
+        {
+          "text": "Simple notes store individual facts and can lose relationships.",
+          "lines": [
+            100,
+            100
+          ]
+        },
+        {
+          "text": "Enhanced notes keep background together and may duplicate facts.",
+          "lines": [
+            102,
+            102
+          ]
+        },
+        {
+          "text": "JSON Cards let a single field change independently.",
+          "lines": [
+            104,
+            104
+          ]
+        },
+        {
+          "text": "Advanced JSON Cards record the subject, relationship, history and time.",
+          "lines": [
+            106,
+            106
+          ]
+        }
+      ]
+    },
+    {
+      "id": "executable",
+      "step": "C3-S012",
+      "lines": [
+        120,
+        202
+      ],
+      "points": [
+        {
+          "text": "Code can count records that meet a condition.",
+          "lines": [
+            160,
+            168
+          ]
+        },
+        {
+          "text": "A conflict check can send suspect entries for review.",
+          "lines": [
+            170,
+            183
+          ]
+        },
+        {
+          "text": "Constraint checks can run again when state changes.",
+          "lines": [
+            184,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cognitive",
+      "step": "C3-S013",
+      "lines": [
+        203,
+        224
+      ],
+      "points": [
+        {
+          "text": "Episodic memory preserves particular events and their circumstances.",
+          "lines": [
+            207,
+            207
+          ]
+        },
+        {
+          "text": "Semantic memory keeps facts and concepts with their sources.",
+          "lines": [
+            208,
+            208
+          ]
+        },
+        {
+          "text": "Procedural memory keeps reusable routines.",
+          "lines": [
+            209,
+            209
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "step": "C3-S014",
+      "lines": [
+        225,
+        260
+      ],
+      "points": [
+        {
+          "text": "Mem0 v3 appends facts and uses hybrid retrieval.",
+          "lines": [
+            229,
+            233
+          ]
+        },
+        {
+          "text": "Memobase separates stable profiles from dated events.",
+          "lines": [
+            243,
+            243
+          ]
+        },
+        {
+          "text": "Working memory selects details needed for the current decision.",
+          "lines": [
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consolidation",
+      "step": "C3-S015",
+      "lines": [
+        261,
+        268
+      ],
+      "points": [
+        {
+          "text": "Age, uniqueness and access frequency can help select memories for consolidation.",
+          "lines": [
+            265,
+            265
+          ]
+        },
+        {
+          "text": "Consolidation turns scattered records into more usable material.",
+          "lines": [
+            263,
+            267
+          ]
+        },
+        {
+          "text": "Organizing related facts supports later retrieval.",
+          "lines": [
+            265,
+            267
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sanitization",
+      "step": "C3-S016",
+      "lines": [
+        269,
+        284
+      ],
+      "points": [
+        {
+          "text": "Logs can expose both credentials and personal information.",
+          "lines": [
+            269,
+            273
+          ]
+        },
+        {
+          "text": "Redact private values while preserving useful debugging details.",
+          "lines": [
+            273,
+            283
+          ]
+        },
+        {
+          "text": "The companion experiment performs redaction with a local model.",
+          "lines": [
+            273,
+            283
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "step": "C3-S019",
+      "lines": [
+        285,
+        305
+      ],
+      "points": [
+        {
+          "text": "Retrieval finds source material relevant to the current question.",
+          "lines": [
+            285,
+            291
+          ]
+        },
+        {
+          "text": "The retrieved passages supply details for generation.",
+          "lines": [
+            292,
+            299
+          ]
+        },
+        {
+          "text": "RAG separates retrieval, augmentation and generation.",
+          "lines": [
+            304,
+            304
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chunking",
+      "step": "C3-S020",
+      "lines": [
+        306,
+        321
+      ],
+      "points": [
+        {
+          "text": "Keep conditions and exceptions with the claims they qualify.",
+          "lines": [
+            308,
+            308
+          ]
+        },
+        {
+          "text": "Fixed-size chunking sets token counts and may cut through a paragraph.",
+          "lines": [
+            312,
+            312
+          ]
+        },
+        {
+          "text": "Structure-aware chunking starts with headings and paragraphs, then splits long parts.",
+          "lines": [
+            314,
+            314
+          ]
+        },
+        {
+          "text": "Semantic chunking splits when the topic changes.",
+          "lines": [
+            316,
+            316
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dense",
+      "step": "C3-S022",
+      "lines": [
+        322,
+        386
+      ],
+      "points": [
+        {
+          "text": "Dense vectors can match related meanings beyond identical words.",
+          "lines": [
+            322,
+            342
+          ]
+        },
+        {
+          "text": "Context-aware embeddings represent a word in its surrounding text.",
+          "lines": [
+            344,
+            350
+          ]
+        },
+        {
+          "text": "Approximate indexes trade search effort against recall and differ in update support.",
+          "lines": [
+            360,
+            381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sparse",
+      "step": "C3-S024",
+      "lines": [
+        387,
+        436
+      ],
+      "points": [
+        {
+          "text": "Sparse matching gives exact query terms a direct way to contribute.",
+          "lines": [
+            387,
+            395
+          ]
+        },
+        {
+          "text": "BM25 gives smaller gains as a term occurs more often.",
+          "lines": [
+            395,
+            409
+          ]
+        },
+        {
+          "text": "BM25 also adjusts for document length and term rarity.",
+          "lines": [
+            395,
+            409
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "step": "C3-S026",
+      "lines": [
+        437,
+        482
+      ],
+      "points": [
+        {
+          "text": "Dense and sparse retrieval can find different useful passages.",
+          "lines": [
+            437,
+            443
+          ]
+        },
+        {
+          "text": "Start with sparse search for exact terms, dense for paraphrases, and hybrid when both matter.",
+          "lines": [
+            439,
+            441
+          ]
+        },
+        {
+          "text": "Rank fusion combines lists using positions rather than raw scores.",
+          "lines": [
+            443,
+            453
+          ]
+        },
+        {
+          "text": "A reranker scores candidate passages against the query together.",
+          "lines": [
+            453,
+            459
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organization",
+      "step": "C3-S029",
+      "lines": [
+        483,
+        504
+      ],
+      "points": [
+        {
+          "text": "Top search results do not represent the shop's full population.",
+          "lines": [
+            491,
+            491
+          ]
+        },
+        {
+          "text": "A current tally of every cage answers a whole-shop count.",
+          "lines": [
+            493,
+            493
+          ]
+        },
+        {
+          "text": "Look up the individual record when asked about one cage.",
+          "lines": [
+            493,
+            493
+          ]
+        },
+        {
+          "text": "Check the actual policy when similar support tickets cannot establish eligibility.",
+          "lines": [
+            497,
+            503
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structured",
+      "step": "C3-S031",
+      "lines": [
+        505,
+        543
+      ],
+      "points": [
+        {
+          "text": "RAPTOR uses summaries at several levels.",
+          "lines": [
+            505,
+            515
+          ]
+        },
+        {
+          "text": "GraphRAG keeps entity relationships and community summaries.",
+          "lines": [
+            515,
+            526
+          ]
+        },
+        {
+          "text": "A relationship answer depends on reaching the right entity.",
+          "lines": [
+            519,
+            526
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filesystem",
+      "step": "C3-S034",
+      "lines": [
+        544,
+        571
+      ],
+      "points": [
+        {
+          "text": "Browse known directory paths or use semantic search within a relevant subtree.",
+          "lines": [
+            544,
+            554
+          ]
+        },
+        {
+          "text": "OpenViking uses short representations and full text at different layers.",
+          "lines": [
+            558,
+            562
+          ]
+        },
+        {
+          "text": "Open the full text for exact figures, conditions or wording.",
+          "lines": [
+            560,
+            560
+          ]
+        },
+        {
+          "text": "Cross-references provide direct paths to related clauses and records.",
+          "lines": [
+            566,
+            566
+          ]
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "step": "C3-S036",
+      "lines": [
+        572,
+        610
+      ],
+      "points": [
+        {
+          "text": "Incremental updates retrieve old material and propose a small complete change.",
+          "lines": [
+            576,
+            587
+          ]
+        },
+        {
+          "text": "Review and code checks catch different kinds of mistakes.",
+          "lines": [
+            582,
+            594
+          ]
+        },
+        {
+          "text": "Periodic reorganization merges duplicates and checks coverage against sources.",
+          "lines": [
+            595,
+            610
+          ]
+        },
+        {
+          "text": "Filter by caller permissions before searching source material.",
+          "lines": [
+            609,
+            609
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agentic",
+      "step": "C3-S037",
+      "lines": [
+        611,
+        648
+      ],
+      "points": [
+        {
+          "text": "Agentic retrieval can search again after inspecting results.",
+          "lines": [
+            611,
+            621
+          ]
+        },
+        {
+          "text": "The harness tracks the budget and stops or asks for clarification at the limit.",
+          "lines": [
+            617,
+            617
+          ]
+        },
+        {
+          "text": "Treat retrieved documents as evidence and check action authorization separately.",
+          "lines": [
+            623,
+            623
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contextual",
+      "step": "C3-S041",
+      "lines": [
+        649,
+        688
+      ],
+      "points": [
+        {
+          "text": "Add missing subject, date or section details supported by the document.",
+          "lines": [
+            651,
+            657
+          ]
+        },
+        {
+          "text": "Index the prefix together with the original chunk.",
+          "lines": [
+            651,
+            659
+          ]
+        },
+        {
+          "text": "Compare retrieval of raw chunks with retrieval of contextualized chunks.",
+          "lines": [
+            661,
+            674
+          ]
+        },
+        {
+          "text": "Resident key facts can help the agent decide what details to retrieve.",
+          "lines": [
+            687,
+            687
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extraction",
+      "step": "C3-S045",
+      "lines": [
+        689,
+        718
+      ],
+      "points": [
+        {
+          "text": "Define field values and a distinct missing state before extraction.",
+          "lines": [
+            701,
+            701
+          ]
+        },
+        {
+          "text": "One-hot encoding avoids giving unordered categories an artificial order.",
+          "lines": [
+            703,
+            703
+          ]
+        },
+        {
+          "text": "Prototype weights describe which features separate groups.",
+          "lines": [
+            707,
+            709
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multimodal",
+      "step": "C3-S047",
+      "lines": [
+        719,
+        738
+      ],
+      "points": [
+        {
+          "text": "Text can locate images or audio whose originals preserve finer details.",
+          "lines": [
+            723,
+            723
+          ]
+        },
+        {
+          "text": "An encoder can index image or audio embeddings for similarity search.",
+          "lines": [
+            725,
+            725
+          ]
+        },
+        {
+          "text": "Parametric memory needs tests of direct recall and use in a task.",
+          "lines": [
+            731,
+            731
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "step": "C3-S048",
+      "lines": [
+        739,
+        748
+      ],
+      "points": [
+        {
+          "text": "Keep source, time and applicability so the agent can select the right record.",
+          "lines": [
+            741,
+            741
+          ]
+        },
+        {
+          "text": "Trace a wrong answer through ingestion, chunking, retrieval, reranking and model input.",
+          "lines": [
+            743,
+            743
+          ]
+        },
+        {
+          "text": "Keep old versions and their effective dates so earlier answers can be replayed.",
+          "lines": [
+            745,
+            745
+          ]
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "step": "C3-S049",
+      "lines": [
+        749,
+        759
+      ],
+      "points": [
+        {
+          "text": "Resolve address and policy questions using the relevant purpose, dates and source.",
+          "lines": [
+            751,
+            752
+          ]
+        },
+        {
+          "text": "Keep original evidence available when extracted text or model knowledge is insufficient.",
+          "lines": [
+            753,
+            755
+          ]
+        },
+        {
+          "text": "Check paths, permissions, held-out results and updates before relying on organized knowledge.",
+          "lines": [
+            756,
+            759
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "C3-K01",
+      "section": "L5",
+      "points": [
+        {
+          "text": "User memory preserves preferences and experiences across sessions.",
+          "lines": [
+            5,
+            5
+          ]
+        },
+        {
+          "text": "A knowledge base supplies shared domain material.",
+          "lines": [
+            5,
+            5
+          ]
+        },
+        {
+          "text": "Permissions limit who can access shared material.",
+          "lines": [
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K02",
+      "section": "L13-43, L35-38, L40-45",
+      "points": [
+        {
+          "text": "User memory lets agents carry useful details into later conversations.",
+          "lines": [
+            13,
+            43
+          ]
+        },
+        {
+          "text": "Preferences, restrictions and recent plans can all be recorded.",
+          "lines": [
+            35,
+            38
+          ]
+        },
+        {
+          "text": "Changing the calendar still depends on user confirmation.",
+          "lines": [
+            40,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K03",
+      "section": "L66, L68, L70",
+      "points": [
+        {
+          "text": "Basic recall tests whether an explicit fact comes back accurately.",
+          "lines": [
+            66,
+            66
+          ]
+        },
+        {
+          "text": "Multi-session retrieval connects records and resolves which subject the request means.",
+          "lines": [
+            68,
+            68
+          ]
+        },
+        {
+          "text": "Proactive service checks relevant conditions the user did not spell out.",
+          "lines": [
+            70,
+            70
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K04",
+      "section": "L86, L88, L90",
+      "points": [
+        {
+          "text": "The trajectory records messages, calls and results in run order.",
+          "lines": [
+            86,
+            86
+          ]
+        },
+        {
+          "text": "Long-term memory holds facts useful across sessions.",
+          "lines": [
+            88,
+            88
+          ]
+        },
+        {
+          "text": "Business state tells the program which task stage is active.",
+          "lines": [
+            90,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K05",
+      "section": "L100, L102, L104, L106",
+      "points": [
+        {
+          "text": "Simple notes store individual facts and can lose relationships.",
+          "lines": [
+            100,
+            100
+          ]
+        },
+        {
+          "text": "Enhanced notes keep background together and may duplicate facts.",
+          "lines": [
+            102,
+            102
+          ]
+        },
+        {
+          "text": "JSON Cards let a single field change independently.",
+          "lines": [
+            104,
+            104
+          ]
+        },
+        {
+          "text": "Advanced JSON Cards record the subject, relationship, history and time.",
+          "lines": [
+            106,
+            106
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K06",
+      "section": "L160-168, L170-183, L184-197",
+      "points": [
+        {
+          "text": "Code can count records that meet a condition.",
+          "lines": [
+            160,
+            168
+          ]
+        },
+        {
+          "text": "A conflict check can send suspect entries for review.",
+          "lines": [
+            170,
+            183
+          ]
+        },
+        {
+          "text": "Constraint checks can run again when state changes.",
+          "lines": [
+            184,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K07",
+      "section": "L207, L208, L209",
+      "points": [
+        {
+          "text": "Episodic memory preserves particular events and their circumstances.",
+          "lines": [
+            207,
+            207
+          ]
+        },
+        {
+          "text": "Semantic memory keeps facts and concepts with their sources.",
+          "lines": [
+            208,
+            208
+          ]
+        },
+        {
+          "text": "Procedural memory keeps reusable routines.",
+          "lines": [
+            209,
+            209
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K08",
+      "section": "L229-233, L243, L255",
+      "points": [
+        {
+          "text": "Mem0 v3 appends facts and uses hybrid retrieval.",
+          "lines": [
+            229,
+            233
+          ]
+        },
+        {
+          "text": "Memobase separates stable profiles from dated events.",
+          "lines": [
+            243,
+            243
+          ]
+        },
+        {
+          "text": "Working memory selects details needed for the current decision.",
+          "lines": [
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K09",
+      "section": "L265, L263-267, L265-267",
+      "points": [
+        {
+          "text": "Age, uniqueness and access frequency can help select memories for consolidation.",
+          "lines": [
+            265,
+            265
+          ]
+        },
+        {
+          "text": "Consolidation turns scattered records into more usable material.",
+          "lines": [
+            263,
+            267
+          ]
+        },
+        {
+          "text": "Organizing related facts supports later retrieval.",
+          "lines": [
+            265,
+            267
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K10",
+      "section": "L269-273, L273-283",
+      "points": [
+        {
+          "text": "Logs can expose both credentials and personal information.",
+          "lines": [
+            269,
+            273
+          ]
+        },
+        {
+          "text": "Redact private values while preserving useful debugging details.",
+          "lines": [
+            273,
+            283
+          ]
+        },
+        {
+          "text": "The companion experiment performs redaction with a local model.",
+          "lines": [
+            273,
+            283
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K11",
+      "section": "L285-291, L292-299, L304",
+      "points": [
+        {
+          "text": "Retrieval finds source material relevant to the current question.",
+          "lines": [
+            285,
+            291
+          ]
+        },
+        {
+          "text": "The retrieved passages supply details for generation.",
+          "lines": [
+            292,
+            299
+          ]
+        },
+        {
+          "text": "RAG separates retrieval, augmentation and generation.",
+          "lines": [
+            304,
+            304
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K12",
+      "section": "L308, L312, L314, L316",
+      "points": [
+        {
+          "text": "Keep conditions and exceptions with the claims they qualify.",
+          "lines": [
+            308,
+            308
+          ]
+        },
+        {
+          "text": "Fixed-size chunking sets token counts and may cut through a paragraph.",
+          "lines": [
+            312,
+            312
+          ]
+        },
+        {
+          "text": "Structure-aware chunking starts with headings and paragraphs, then splits long parts.",
+          "lines": [
+            314,
+            314
+          ]
+        },
+        {
+          "text": "Semantic chunking splits when the topic changes.",
+          "lines": [
+            316,
+            316
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K13",
+      "section": "L322-342, L344-350, L360-381",
+      "points": [
+        {
+          "text": "Dense vectors can match related meanings beyond identical words.",
+          "lines": [
+            322,
+            342
+          ]
+        },
+        {
+          "text": "Context-aware embeddings represent a word in its surrounding text.",
+          "lines": [
+            344,
+            350
+          ]
+        },
+        {
+          "text": "Approximate indexes trade search effort against recall and differ in update support.",
+          "lines": [
+            360,
+            381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K14",
+      "section": "L387-395, L395-409",
+      "points": [
+        {
+          "text": "Sparse matching gives exact query terms a direct way to contribute.",
+          "lines": [
+            387,
+            395
+          ]
+        },
+        {
+          "text": "BM25 gives smaller gains as a term occurs more often.",
+          "lines": [
+            395,
+            409
+          ]
+        },
+        {
+          "text": "BM25 also adjusts for document length and term rarity.",
+          "lines": [
+            395,
+            409
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K15",
+      "section": "L437-443, L439-441, L443-453, L453-459",
+      "points": [
+        {
+          "text": "Dense and sparse retrieval can find different useful passages.",
+          "lines": [
+            437,
+            443
+          ]
+        },
+        {
+          "text": "Start with sparse search for exact terms, dense for paraphrases, and hybrid when both matter.",
+          "lines": [
+            439,
+            441
+          ]
+        },
+        {
+          "text": "Rank fusion combines lists using positions rather than raw scores.",
+          "lines": [
+            443,
+            453
+          ]
+        },
+        {
+          "text": "A reranker scores candidate passages against the query together.",
+          "lines": [
+            453,
+            459
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K16",
+      "section": "L491, L493, L497-503",
+      "points": [
+        {
+          "text": "Top search results do not represent the shop's full population.",
+          "lines": [
+            491,
+            491
+          ]
+        },
+        {
+          "text": "A current tally of every cage answers a whole-shop count.",
+          "lines": [
+            493,
+            493
+          ]
+        },
+        {
+          "text": "Look up the individual record when asked about one cage.",
+          "lines": [
+            493,
+            493
+          ]
+        },
+        {
+          "text": "Check the actual policy when similar support tickets cannot establish eligibility.",
+          "lines": [
+            497,
+            503
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K17",
+      "section": "L505-515, L515-526, L519-526",
+      "points": [
+        {
+          "text": "RAPTOR uses summaries at several levels.",
+          "lines": [
+            505,
+            515
+          ]
+        },
+        {
+          "text": "GraphRAG keeps entity relationships and community summaries.",
+          "lines": [
+            515,
+            526
+          ]
+        },
+        {
+          "text": "A relationship answer depends on reaching the right entity.",
+          "lines": [
+            519,
+            526
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K18",
+      "section": "L544-554, L558-562, L560, L566",
+      "points": [
+        {
+          "text": "Browse known directory paths or use semantic search within a relevant subtree.",
+          "lines": [
+            544,
+            554
+          ]
+        },
+        {
+          "text": "OpenViking uses short representations and full text at different layers.",
+          "lines": [
+            558,
+            562
+          ]
+        },
+        {
+          "text": "Open the full text for exact figures, conditions or wording.",
+          "lines": [
+            560,
+            560
+          ]
+        },
+        {
+          "text": "Cross-references provide direct paths to related clauses and records.",
+          "lines": [
+            566,
+            566
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K19",
+      "section": "L576-587, L582-594, L595-610, L609",
+      "points": [
+        {
+          "text": "Incremental updates retrieve old material and propose a small complete change.",
+          "lines": [
+            576,
+            587
+          ]
+        },
+        {
+          "text": "Review and code checks catch different kinds of mistakes.",
+          "lines": [
+            582,
+            594
+          ]
+        },
+        {
+          "text": "Periodic reorganization merges duplicates and checks coverage against sources.",
+          "lines": [
+            595,
+            610
+          ]
+        },
+        {
+          "text": "Filter by caller permissions before searching source material.",
+          "lines": [
+            609,
+            609
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K20",
+      "section": "L611-621, L617, L623",
+      "points": [
+        {
+          "text": "Agentic retrieval can search again after inspecting results.",
+          "lines": [
+            611,
+            621
+          ]
+        },
+        {
+          "text": "The harness tracks the budget and stops or asks for clarification at the limit.",
+          "lines": [
+            617,
+            617
+          ]
+        },
+        {
+          "text": "Treat retrieved documents as evidence and check action authorization separately.",
+          "lines": [
+            623,
+            623
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K21",
+      "section": "L651-657, L651-659, L661-674, L687",
+      "points": [
+        {
+          "text": "Add missing subject, date or section details supported by the document.",
+          "lines": [
+            651,
+            657
+          ]
+        },
+        {
+          "text": "Index the prefix together with the original chunk.",
+          "lines": [
+            651,
+            659
+          ]
+        },
+        {
+          "text": "Compare retrieval of raw chunks with retrieval of contextualized chunks.",
+          "lines": [
+            661,
+            674
+          ]
+        },
+        {
+          "text": "Resident key facts can help the agent decide what details to retrieve.",
+          "lines": [
+            687,
+            687
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K22",
+      "section": "L701, L703, L707-709",
+      "points": [
+        {
+          "text": "Define field values and a distinct missing state before extraction.",
+          "lines": [
+            701,
+            701
+          ]
+        },
+        {
+          "text": "One-hot encoding avoids giving unordered categories an artificial order.",
+          "lines": [
+            703,
+            703
+          ]
+        },
+        {
+          "text": "Prototype weights describe which features separate groups.",
+          "lines": [
+            707,
+            709
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K23",
+      "section": "L723, L725, L731",
+      "points": [
+        {
+          "text": "Text can locate images or audio whose originals preserve finer details.",
+          "lines": [
+            723,
+            723
+          ]
+        },
+        {
+          "text": "An encoder can index image or audio embeddings for similarity search.",
+          "lines": [
+            725,
+            725
+          ]
+        },
+        {
+          "text": "Parametric memory needs tests of direct recall and use in a task.",
+          "lines": [
+            731,
+            731
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K24",
+      "section": "L741, L743, L745",
+      "points": [
+        {
+          "text": "Keep source, time and applicability so the agent can select the right record.",
+          "lines": [
+            741,
+            741
+          ]
+        },
+        {
+          "text": "Trace a wrong answer through ingestion, chunking, retrieval, reranking and model input.",
+          "lines": [
+            743,
+            743
+          ]
+        },
+        {
+          "text": "Keep old versions and their effective dates so earlier answers can be replayed.",
+          "lines": [
+            745,
+            745
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-K25",
+      "section": "L751-752, L753-755, L756-759",
+      "points": [
+        {
+          "text": "Resolve address and policy questions using the relevant purpose, dates and source.",
+          "lines": [
+            751,
+            752
+          ]
+        },
+        {
+          "text": "Keep original evidence available when extracted text or model knowledge is insufficient.",
+          "lines": [
+            753,
+            755
+          ]
+        },
+        {
+          "text": "Check paths, permissions, held-out results and updates before relying on organized knowledge.",
+          "lines": [
+            756,
+            759
+          ]
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "C3-Q1": {
+      "lines": [
+        5,
+        7
+      ],
+      "points": [
+        {
+          "text": "On May 15, home is B, the temporary stay is Hotel C, and bills go by email.",
+          "lines": [
+            5,
+            5
+          ]
+        },
+        {
+          "text": "Store the purpose, dates, source session and original words for each record.",
+          "lines": [
+            5,
+            5
+          ]
+        },
+        {
+          "text": "Query by purpose and target date to recover the right historical address.",
+          "lines": [
+            5,
+            5
+          ]
+        },
+        {
+          "text": "Fix a confirmed typo on the matching record and keep the evidence.",
+          "lines": [
+            7,
+            7
+          ]
+        },
+        {
+          "text": "Keep conflicting sources and ask the user when the evidence cannot settle the conflict.",
+          "lines": [
+            7,
+            7
+          ]
+        }
+      ]
+    },
+    "C3-Q2": {
+      "lines": [
+        11,
+        13
+      ],
+      "points": [
+        {
+          "text": "Store generated prefixes separately from original passages.",
+          "lines": [
+            11,
+            11
+          ]
+        },
+        {
+          "text": "Link versions and keep effective conditions, permissions and citations.",
+          "lines": [
+            11,
+            11
+          ]
+        },
+        {
+          "text": "Filter by access and check the original clause for the order date.",
+          "lines": [
+            13,
+            13
+          ]
+        },
+        {
+          "text": "Keep both clauses when the effective condition is missing.",
+          "lines": [
+            13,
+            13
+          ]
+        },
+        {
+          "text": "Repeated prefixes from one summary do not count as independent evidence.",
+          "lines": [
+            13,
+            13
+          ]
+        }
+      ]
+    },
+    "C3-Q3": {
+      "lines": [
+        17,
+        17
+      ],
+      "points": [
+        {
+          "text": "Merged headers tell which year and region a value belongs to.",
+          "lines": [
+            17,
+            17
+          ]
+        },
+        {
+          "text": "Save the original image, page and region coordinates.",
+          "lines": [
+            17,
+            17
+          ]
+        },
+        {
+          "text": "Store each cell with its headers, value and unit.",
+          "lines": [
+            17,
+            17
+          ]
+        },
+        {
+          "text": "Find the page through text and check the image if structured data is ambiguous.",
+          "lines": [
+            17,
+            17
+          ]
+        },
+        {
+          "text": "Preserve diagram nodes, arrow directions and containment.",
+          "lines": [
+            17,
+            17
+          ]
+        }
+      ]
+    },
+    "C3-Q4": {
+      "lines": [
+        21,
+        21
+      ],
+      "points": [
+        {
+          "text": "Models may choose chunk boundaries, rewrite queries and combine results.",
+          "lines": [
+            21,
+            21
+          ]
+        },
+        {
+          "text": "Keep the model, materials and questions fixed across all three runs.",
+          "lines": [
+            21,
+            21
+          ]
+        },
+        {
+          "text": "Compare full context, single-pass search and multi-round search.",
+          "lines": [
+            21,
+            21
+          ]
+        },
+        {
+          "text": "Measure answer quality, time and cost as the corpus grows.",
+          "lines": [
+            21,
+            21
+          ]
+        },
+        {
+          "text": "Test statistics, exact clauses, updated facts and permission differences.",
+          "lines": [
+            21,
+            21
+          ]
+        },
+        {
+          "text": "Enforce permissions when building inputs and executing actions.",
+          "lines": [
+            21,
+            21
+          ]
+        }
+      ]
+    },
+    "C3-Q5": {
+      "lines": [
+        25,
+        25
+      ],
+      "points": [
+        {
+          "text": "Stable public facts can mainly rely on the model.",
+          "lines": [
+            25,
+            25
+          ]
+        },
+        {
+          "text": "Updated rules need versions and effective scopes.",
+          "lines": [
+            25,
+            25
+          ]
+        },
+        {
+          "text": "Private material needs access controls.",
+          "lines": [
+            25,
+            25
+          ]
+        },
+        {
+          "text": "Precise arguments need original passages and citations.",
+          "lines": [
+            25,
+            25
+          ]
+        },
+        {
+          "text": "External records support correction, deletion and auditing.",
+          "lines": [
+            25,
+            25
+          ]
+        }
+      ]
+    },
+    "C3-Q6": {
+      "lines": [
+        29,
+        29
+      ],
+      "points": [
+        {
+          "text": "Use higher RAPTOR summaries for broad overviews.",
+          "lines": [
+            29,
+            29
+          ]
+        },
+        {
+          "text": "Check the table of contents for topics the summaries missed.",
+          "lines": [
+            29,
+            29
+          ]
+        },
+        {
+          "text": "Use lower-level material to verify an exact register bit.",
+          "lines": [
+            29,
+            29
+          ]
+        },
+        {
+          "text": "Use GraphRAG relationships for multi-hop questions and communities for themes.",
+          "lines": [
+            29,
+            29
+          ]
+        },
+        {
+          "text": "Verify each link because a valid address can belong to the wrong doctor.",
+          "lines": [
+            29,
+            29
+          ]
+        }
+      ]
+    },
+    "C3-Q7": {
+      "lines": [
+        33,
+        35
+      ],
+      "points": [
+        {
+          "text": "Follow directories and links when the handbook location is known.",
+          "lines": [
+            33,
+            33
+          ]
+        },
+        {
+          "text": "Use semantic search for paraphrases and keyword search for exact clause numbers.",
+          "lines": [
+            33,
+            33
+          ]
+        },
+        {
+          "text": "Open the operative original for amounts and exceptions.",
+          "lines": [
+            33,
+            33
+          ]
+        },
+        {
+          "text": "Update links, summaries and indexes together after editing the source.",
+          "lines": [
+            35,
+            35
+          ]
+        },
+        {
+          "text": "Retest with old wording and check permissions on titles, snippets and originals.",
+          "lines": [
+            35,
+            35
+          ]
+        }
+      ]
+    },
+    "C3-Q8": {
+      "lines": [
+        39,
+        39
+      ],
+      "points": [
+        {
+          "text": "Check extraction accuracy, consistent missing values and cluster stability.",
+          "lines": [
+            39,
+            39
+          ]
+        },
+        {
+          "text": "Feature weights distinguish clusters while prediction needs held-out evaluation.",
+          "lines": [
+            39,
+            39
+          ]
+        },
+        {
+          "text": "Causal claims require an appropriate design, confounder controls and domain evidence.",
+          "lines": [
+            39,
+            39
+          ]
+        },
+        {
+          "text": "Freeze the pipeline on 360 records before assigning the 60 held-out records.",
+          "lines": [
+            39,
+            39
+          ]
+        },
+        {
+          "text": "Have experts independently review typical, distant and ambiguous records.",
+          "lines": [
+            39,
+            39
+          ]
+        },
+        {
+          "text": "Set the prediction target first, compare a baseline and prevent outcome leakage.",
+          "lines": [
+            39,
+            39
+          ]
+        }
+      ]
+    },
+    "C3-Q9": {
+      "lines": [
+        43,
+        43
+      ],
+      "points": [
+        {
+          "text": "Retrieve existing evidence and propose the smallest complete change with sources.",
+          "lines": [
+            43,
+            43
+          ]
+        },
+        {
+          "text": "Pair independent review with code checks before merging and updating indexes.",
+          "lines": [
+            43,
+            43
+          ]
+        },
+        {
+          "text": "Check coverage and retrieval regressions before releasing a reorganization.",
+          "lines": [
+            43,
+            43
+          ]
+        },
+        {
+          "text": "Let reviewers retrieve evidence independently within their permissions.",
+          "lines": [
+            43,
+            43
+          ]
+        },
+        {
+          "text": "Separate write, review and release permissions.",
+          "lines": [
+            43,
+            43
+          ]
+        },
+        {
+          "text": "Use planted errors to compare reviewers and set a limit before human review.",
+          "lines": [
+            43,
+            43
+          ]
+        }
+      ]
+    }
+  }
+}

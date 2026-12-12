@@ -55,7 +55,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   let actorAction = null;
   let actorPose = 'work';
   let poseHoldUntil = -1e6;
-  const stopAct = game.onAct((id, was) => {
+  const stopAct = game.onAct((id, was, fromStep) => {
     const now = performance.now();
     actorRev += 1;
     actorAction = id;
@@ -63,14 +63,14 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     else if (was === 'bench') actorPose = actorPose === 'work' && now < poseHoldUntil ? 'react' : 'work';
     else actorPose = actorPose === 'react' && now < poseHoldUntil ? 'work' : 'react';
     poseHoldUntil = now + 240;
-    const fromStep = prevStep;
     const next = game.state;
     prevStep = next.step;
-    if (id === 'continue' && onHall && !next.solo && !next.epSteps && fromStep && fromStep !== next.step) {
+    const leftStep = (id === 'continue' && (was === 'lab' || was === 'ruling')) || (id === 'done' && was === 'read');
+    if (leftStep && onHall && !next.solo && !next.epSteps && fromStep && fromStep !== next.step) {
       const fromRoom = chapter.rooms.find((r) => r.steps?.[1] === fromStep);
       const toRoom = chapter.rooms.find((r) => r.steps?.[0] === next.step);
       if (fromRoom && toRoom && fromRoom !== toRoom && fromRoom !== chapter.rooms.at(-1)
-          && Boolean(fromRoom.title) && (was === 'lab' || was === 'ruling')
+          && Boolean(fromRoom.title)
           && !next.done.includes(next.step) && !(next.seenRooms ?? []).includes(toRoom.id)
           && game.roomLit(fromRoom.id)) {
         completedRoom = fromRoom;

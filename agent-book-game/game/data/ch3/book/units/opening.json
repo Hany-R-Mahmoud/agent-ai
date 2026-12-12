@@ -1,0 +1,40 @@
+{
+ "id": "opening",
+ "heading": "User Memory and Knowledge Base",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose a user told an assistant last week that they prefer window seats, and today says only &quot;Book me another ticket to Tokyo.&quot; Where does this request recover that earlier preference from? And if the airline changed its baggage rules yesterday, where should the assistant look up the new terms? The previous chapter discussed how to organize the context of a single task. This chapter asks where to recover what a user has said, where to find an airline's new rules, and when each of these two kinds of material should be updated.</p>",
+   "lines": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>User memory</strong> organizes information around a particular user, recording their preferences, habits, needs, and experiences so that the Agent can keep serving them according to their circumstances in later sessions. A <strong>knowledge base</strong> is shared by many users within a defined scope of permissions; examples include industry regulations, corporate operating procedures, and technical documentation. The former helps the Agent understand whom it is serving; the latter supplies the domain knowledge needed to complete tasks.</p>",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Both must solve the same problems: how to store information and how to find it when it is needed. Both also run into conflicting facts, stale content, and missed retrievals. Vector retrieval, structured indexing, and knowledge compression apply to both kinds of system. Figure 3-1 shows how this chapter is organized: we first discuss how user memory is represented and managed, then introduce retrieval-augmented generation (RAG), and finally apply retrieval methods to cross-session memory and to more complex forms of knowledge organization.</p>",
+   "lines": [
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-1.svg\" width=\"900\" height=\"660\" alt=\"Figure 3-1: Chapter Knowledge Map\" loading=\"lazy\"><figcaption>Figure 3-1: Chapter Knowledge Map</figcaption></figure>",
+   "lines": [
+    9,
+    9
+   ],
+   "w": 900,
+   "h": 660
+  }
+ ]
+}

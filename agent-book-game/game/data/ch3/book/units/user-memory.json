@@ -1,0 +1,81 @@
+{
+ "id": "user-memory",
+ "heading": "User Memory System",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Take the sentence &quot;I'm abroad next week, so please email me any bank documents&quot; and break it down. The user has stated a trip with a time limit and, within that trip, specified how they want to receive documents. When the bank proposes mailing paperwork, the assistant can use this to ask for electronic delivery; once the trip is over and the question of mail comes up again, it has to look at the conditions as they stand then. If the system stores only &quot;the user dislikes paper mail,&quot; it may well retrieve that memory later and still apply it to the wrong situation.</p>",
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Now consider flights. If the user says &quot;That 1,250 ticket last time was more expensive than I expected,&quot; the system can save at least the quote, the budget at the time, the travel context, and this piece of feedback. The next time a similar situation arises, the model can treat over-budget quotes more carefully. If the user separately says &quot;From now on, always check with me first for family trips,&quot; that sets an explicit condition for asking before any future family trip. This lets us distinguish three kinds of information: what the user actually said, the conditions under which they said it, and what the model inferred from the experience.</p>",
+   "lines": [
+    15,
+    15
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>At the end of a session, an LLM can be asked to organize these records and write the facts with lasting value into persistent storage. When a new task begins, only the records that are relevant and still applicable are brought into the context.</p>",
+   "lines": [
+    17,
+    17
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, a user provides the following information while booking a flight:</p>",
+   "lines": [
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">User: Help me book a flight to Tokyo next Friday. I prefer window seats\n      and I'm vegetarian, so I'll need a special meal.\nAgent: I'll search for flights to Tokyo for next Friday...\n       [calls flight_search tool, returns 3 options]\nAgent: Here are your options. Based on your preference, I've filtered for\n       window seat availability. Shall I book the ANA direct flight?\nUser: Yes, and use my United MileagePlus number 12345678.</code></pre>",
+   "lines": [
+    21,
+    29
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After the session ends, a memory extractor can distill four records:</p>",
+   "lines": [
+    31,
+    31
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">Extracted memories:\n- User prefers window seats (preference)\n- User is vegetarian, needs special meals on flights (dietary restriction)\n- User's United MileagePlus number: 12345678 (loyalty program)\n- User has travel plans to Tokyo (recent activity)</code></pre>",
+   "lines": [
+    33,
+    39
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The example involves three kinds of processing. <strong>Selective extraction</strong> keeps the seat preference, the dietary requirement, and the membership number, and filters out transient details such as &quot;the search returned three options.&quot; <strong>Abstraction</strong> turns the window-seat preference the user stated explicitly into a rule that future bookings can use. <strong>Structuring</strong> labels each fact with a category so that it is easy to retrieve and update. The Tokyo trip should also record its departure date and current status: &quot;next Friday&quot; has to be resolved against the session date, and the status should be updated once the trip is over or canceled. In this way, long-term preferences and recent activities can each be maintained according to how long they remain valid.</p>",
+   "lines": [
+    41,
+    41
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The product description of the personal assistant Today gives an example. A user says they train every Tuesday and Thursday and are preparing for a half marathon. Six weeks later, sleep data the user has authorized the assistant to access shows that they slept very little the night before. The assistant puts these two pieces of information together and suggests moving that day's high-intensity interval session. How long should each fact be remembered? The training plan stays useful for the whole build-up to the race, while last night's sleep record should carry its date. Even if the user accepts this one change, next Thursday's session stays on the original schedule unless the user says the change should be permanent. Today also separates making a suggestion from changing the calendar into two steps, and the second step requires the user's confirmation.<sup class=\"fn\" data-fn=\"ch3-today\"></sup></p>",
+   "lines": [
+    43,
+    43
+   ],
+   "notes": [
+    "ch3-today"
+   ]
+  }
+ ]
+}

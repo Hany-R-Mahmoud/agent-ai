@@ -8,15 +8,15 @@ const catalog = readJson(join(root, 'agent-book-game/game/data/chapters.json'));
 test('catalog lists all ten chapters in order and rejects invalid paths and duplicate IDs', () => {
   assert.equal(validateCatalog(catalog), catalog);
   assert.deepEqual(catalog.chapters.map((e) => e.id), Array.from({ length: 10 }, (_, i) => `ch${i + 1}`));
-  assert.deepEqual(chapterInputs().map(({ entry }) => entry.id), ['ch1', 'ch2']);
-  assert.throws(() => chapterInputs('ch3'), /unbuilt chapter/);
+  assert.deepEqual(chapterInputs().map(({ entry }) => entry.id), ['ch1', 'ch2', 'ch3']);
+  assert.throws(() => chapterInputs('ch4'), /unbuilt chapter/);
   for (const [index, change] of [
     [1, { id: 'ch1' }],
     [1, { number: 3 }],
     [0, { dataFolder: 'data/../ch1/' }],
     [0, { openingArt: 'art/../../local.webp' }],
     [0, { openingArt: 'art/%2e%2e/local.webp' }],
-    [2, { openingArt: 'art/unbuilt.webp' }],
+    [3, { openingArt: 'art/unbuilt.webp' }],
   ]) {
     const invalid = structuredClone(catalog);
     Object.assign(invalid.chapters[index], change);
@@ -24,8 +24,8 @@ test('catalog lists all ten chapters in order and rejects invalid paths and dupl
   }
 });
 
-test('summaries list the required steps of both chapters in order', () => {
-  const totals = { ch1: [40, 35], ch2: [83, 73] };
+test('summaries list the required steps of built chapters in order', () => {
+  const totals = { ch1: [40, 35], ch2: [83, 73], ch3: [58, 44] };
   for (const { entry, outDir } of chapterInputs()) {
     const steps = readJson(join(outDir, 'steps.json'));
     const { requiredSteps } = readJson(join(outDir, 'summary.json'));
@@ -33,6 +33,17 @@ test('summaries list the required steps of both chapters in order', () => {
     assert.deepEqual(requiredSteps, steps.filter((s) => s.required).map((s) => s.step));
     assert.equal(new Set(requiredSteps).size, requiredSteps.length);
   }
+});
+
+test('Chapter 3 ships five placeholder rooms and the authored challenge sequence', () => {
+  const [{ entry, outDir, dataRoot }] = chapterInputs('ch3');
+  const output = (file) => readJson(join(outDir, file));
+  const { rooms, steps } = readJson(join(dataRoot, 'coverage-map.json'));
+  assert.equal(entry.openingArt, 'art/area-ch3.webp');
+  assert.equal(output('book/index.json').length, 25);
+  assert.equal(output('rooms.json').length, 5);
+  assert.deepEqual(output('rooms.json'), rooms.map((room) => ({ ...room, placeholder: true })));
+  assert.deepEqual(output('first-pass.json'), Object.fromEntries(steps.filter((s) => s.type === 'challenge').map((s) => [s.step, s.firstPass])));
 });
 
 test('Chapter 1 generated counts and challenge lists match the accepted package', () => {

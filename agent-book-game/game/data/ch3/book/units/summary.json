@@ -1,0 +1,38 @@
+{
+ "id": "summary",
+ "heading": "Chapter Summary",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Return to the booking request at the start of the chapter. &quot;I prefer window seats&quot; comes from this user; &quot;How many bags can I bring?&quot; requires looking up the airline's terms in force on the travel date. Storing both as a single sentence makes it easy to lose the most important distinction: whom the first applies to, and from when the second takes effect. Only if the source, time, and conditions of applicability are kept at write time is there a basis, at read time, for deciding whether a record can be used this time. A single fact is well suited to a short note; when relationships between people or the full background must be kept, cards or original passages can be used; dates and quantities can also be stored as typed fields and handed to a program for computation.</p>",
+   "lines": [
+    741,
+    741
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the assistant gets the baggage allowance wrong, first check whether the current terms were ingested at all, then which chunk the terms were cut into, whether the retriever found it, and what rank it held after reranking, and finally what material the model actually received. When there is a great deal of source text, a structured overview can stay in the context while details are retrieved on demand. Section summaries help find topics and relational indexes help trace connections; if a chunk has lost its references, background about its origin can be added; and when a single retrieval still lacks evidence, the Agent can try a different query and keep looking.</p>",
+   "lines": [
+    743,
+    743
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After the airline publishes new rules, a small-scope update can be made first, keeping the effective dates and sources of both the old and the new terms; accumulated duplicate entries, conflicts, and structural changes are then handled by periodic reorganization. The Proposer submits the change, the Reviewer checks the evidence, and once approved the serving index is rebuilt. With version records, questions that were previously answered wrongly can be replayed, and it is possible to determine which material an old answer was based on at the time. How to accumulate experience from execution results is the subject of Chapter 9.</p>",
+   "lines": [
+    745,
+    745
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Finding that two checked bags are allowed answers only &quot;Do the rules allow it?&quot; To actually add the bags to the user's booking, the assistant also needs to know which tool it can call, what parameters it requires, and what confirmation counts as success. That is where the next chapter begins.</p>",
+   "lines": [
+    747,
+    747
+   ]
+  }
+ ]
+}

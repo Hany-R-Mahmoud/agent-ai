@@ -1,0 +1,551 @@
+{
+  "source": "book/reference-answers-ch3.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076 (questions at chapter3.md lines 751-759)",
+  "rule": "Save your own answer to reveal the reference answer.",
+  "questions": [
+    {
+      "id": "C3-Q1",
+      "stars": 2,
+      "question": "The user says: \"On May 1, I'm moving from A to B. From May 10 to 20, I'll be staying at Hotel C, so email my bills during that time.\" On May 15, how should the assistant answer questions about the home address, the temporary residence, and how bills are delivered? Design the recording and query rules, and explain how to handle typo corrections or addresses that conflict with one another.",
+      "referenceAnswer": "On May 15, the home address is B, the temporary residence is Hotel C, and bills should go by email. Keep each record's purpose, validity period, source session, and the user's original words. The move makes the home-address record for A valid until May 1 and the one for B effective from that day; the hotel and the email instruction apply only from May 10 to 20. Queries match both the purpose and the target date, so asking today for the home address as of April 30 should still return A.\n\nWhen the user explicitly corrects a typo, revise the corresponding record and keep the basis for the correction. If two records give different addresses for the same purpose and the same period, and there is not enough evidence to explain the difference, keep both sources and confirm with the user.",
+      "bookLine": 751,
+      "relatedUnits": [
+        "user-memory",
+        "formats"
+      ],
+      "keyPoints": [
+        {
+          "text": "On May 15, home is B, the temporary stay is Hotel C, and bills go by email.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "Store the purpose, dates, source session and original words for each record.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "Query by purpose and target date to recover the right historical address.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "Fix a confirmed typo on the matching record and keep the evidence.",
+          "lines": [
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "text": "Keep conflicting sources and ask the user when the evidence cannot settle the conflict.",
+          "lines": [
+            [
+              7,
+              7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-Q2",
+      "stars": 2,
+      "question": "When a source document contains contradictory information, a contextual prefix may write the error into the index along with everything else. How would you store sources, versions, and uncertain items, and how would you use this information during retrieval and generation?",
+      "referenceAnswer": "Suppose the old handbook says \"returns accepted within 7 days of delivery,\" and the new edition changes this to 14 days, noting \"applies to orders placed on or after June 1.\" If every chunk of the new edition gets the prefix \"the return window is 14 days,\" a search about an order from May may return top results that all say 14 days, all derived from the same summary sentence that dropped the condition. When building the index, store the generated prefix separately from the original text, and record the document version, publication date, conditions of effect, access permissions, and the cited passage. Link the two versions of the clause to each other, so it is easy to establish which one applies to a given order.\n\nTwo orders make a good acceptance test: one placed May 31 and delivered June 2, the other placed and delivered June 1. First restrict the search to handbooks the user is allowed to read, then find the applicable version by order date, check the original text, and answer 7 days and 14 days respectively, citing the clause. If the new edition gives only a publication date and does not say from which orders it takes effect, keep both sources and point out which provision is missing. This also tests whether the system mistakes a prefix repeated across many chunks for multiple independent pieces of evidence.",
+      "bookLine": 752,
+      "relatedUnits": [
+        "contextual",
+        "updates"
+      ],
+      "keyPoints": [
+        {
+          "text": "Store generated prefixes separately from original passages.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "Link versions and keep effective conditions, permissions and citations.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "Filter by access and check the original clause for the order date.",
+          "lines": [
+            [
+              13,
+              13
+            ]
+          ]
+        },
+        {
+          "text": "Keep both clauses when the effective condition is missing.",
+          "lines": [
+            [
+              13,
+              13
+            ]
+          ]
+        },
+        {
+          "text": "Repeated prefixes from one summary do not count as independent evidence.",
+          "lines": [
+            [
+              13,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-Q3",
+      "stars": 2,
+      "question": "Which spatial relationships are easily lost when a chart is converted into text? Give examples using a table, an architecture diagram, or a line chart, and design a scheme in which the original image, a structured representation, and a text index are retrieved together.",
+      "referenceAnswer": "For example, merged headers in a table determine which year and region a value belongs to. Saving only \"revenue 100\" loses that relationship. Store the original image, the page number, and region coordinates alongside structured cells that include the row header, column header, value, and unit. The text index is used for locating; answers read the structured records and fall back to the original image when there is ambiguity. Architecture diagrams should also preserve nodes, connection directions, and containment.",
+      "bookLine": 753,
+      "relatedUnits": [
+        "multimodal"
+      ],
+      "keyPoints": [
+        {
+          "text": "Merged headers tell which year and region a value belongs to.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        },
+        {
+          "text": "Save the original image, page and region coordinates.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        },
+        {
+          "text": "Store each cell with its headers, value and unit.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        },
+        {
+          "text": "Find the page through text and check the image if structured data is ambiguous.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        },
+        {
+          "text": "Preserve diagram nodes, arrow directions and containment.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-Q4",
+      "stars": 3,
+      "question": "As models and long-context capabilities improve, which parts of the chunking, indexing, and retrieval pipeline might be handed over to the model? Analyze this in light of the discussion of search and learning in Rich Sutton's \"The Bitter Lesson,\" and design an experiment that compares feeding in everything with retrieving on demand, examining task quality, computational cost, and permission constraints.",
+      "referenceAnswer": "The model may take over choosing chunk boundaries, rewriting queries, and integrating results, and some manual configuration will become simpler as capabilities improve. Retrieval and model-driven distillation are themselves applications of search and learning. For the comparison, fix the materials, questions, and model, run full-context input, single-pass retrieval, and multi-round retrieval, and measure quality, latency, and cost as the corpus grows. Add tasks involving cross-document statistics, exact clauses, updated facts, and permission differences to see under which conditions each method still works. Statistics can be delegated to verifiable aggregate computation, while permissions are enforced through input construction and the execution layer.",
+      "bookLine": 754,
+      "relatedUnits": [
+        "chunking",
+        "agentic"
+      ],
+      "keyPoints": [
+        {
+          "text": "Models may choose chunk boundaries, rewrite queries and combine results.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "Keep the model, materials and questions fixed across all three runs.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "Compare full context, single-pass search and multi-round search.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "Measure answer quality, time and cost as the corpus grows.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "Test statistics, exact clauses, updated facts and permission differences.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "Enforce permissions when building inputs and executing actions.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-Q5",
+      "stars": 3,
+      "question": "If a model already has extensive domain knowledge, what should an external knowledge base still store? Discuss public common knowledge, continually updated rules, private material, and evidence that must be precisely traceable.",
+      "referenceAnswer": "Stable public knowledge can rely mainly on the model, but the latest rules need versions and scopes of effect, private materials need access control, and precise argumentation needs sources and original text. An external knowledge base also supports correction, deletion, and auditing.",
+      "bookLine": 755,
+      "relatedUnits": [
+        "opening",
+        "organization"
+      ],
+      "keyPoints": [
+        {
+          "text": "Stable public facts can mainly rely on the model.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        {
+          "text": "Updated rules need versions and effective scopes.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        {
+          "text": "Private material needs access controls.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        {
+          "text": "Precise arguments need original passages and citations.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        {
+          "text": "External records support correction, deletion and auditing.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-Q6",
+      "stars": 1,
+      "question": "Which queries do RAPTOR's multi-level summaries and GraphRAG's entity relationships and community summaries each support? Give one example each for a high-level overview, a local detail, and a multi-hop connection, and explain what evidence needs to be checked.",
+      "referenceAnswer": "RAPTOR's high-level summaries suit global overviews, its lower-level material supports details, and retrieval can combine content from different levels. GraphRAG's local entity relationships support association queries such as \"user → doctor → hospital → address,\" and its community summaries support thematic overviews. For example, to get an overview of which instruction extensions a processor manual covers, list the topics from the summaries first, then check against the table of contents for a whole category that was missed. If the question is only what a particular bit of XCR0 means, go to the register description and verify the bit number and definition. Figure 3-11 asks for \"the address of the hospital where my dentist works.\" Starting from the user, follow the dental-visit relationship to Dr. Zhang A, then look up the address of Ren'ai Dental Hospital. Starting from the user's father instead leads to Dr. Zhang B in cardiology. Even if the hospital address found at the end is completely correct, the answer is still wrong because the earlier step identified the wrong person.",
+      "bookLine": 756,
+      "relatedUnits": [
+        "structured"
+      ],
+      "keyPoints": [
+        {
+          "text": "Use higher RAPTOR summaries for broad overviews.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "text": "Check the table of contents for topics the summaries missed.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "text": "Use lower-level material to verify an exact register bit.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "text": "Use GraphRAG relationships for multi-hop questions and communities for themes.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "text": "Verify each link because a valid address can belong to the wrong doctor.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-Q7",
+      "stars": 2,
+      "question": "How can directories, links, and vector indexes work together to organize knowledge? Design a knowledge base that people and Agents maintain together, and explain where navigation, semantic search, version updates, and permission filtering each fit.",
+      "referenceAnswer": "Take a company travel handbook as an example. An employee who knows to look for \"changing a ticket\" can follow the table of contents to \"Travel → Air Tickets → Changes,\" then follow the links in that entry to the reimbursement rules. If the employee only remembers \"can I claim the extra cost of switching flights at the last minute,\" vector retrieval can find the same rule; if the clause number is at hand, a keyword search is more direct. The summary on the landing page is enough to point the way, but when amounts and exceptions are involved, the original text of the version in effect must be opened.\n\nPeople and Agents edit the same set of readable, version-controlled files. After finance staff revise the ticket-change rule, they must update the landing-page summary, the related links, and the affected search indexes at the same time. Search again with a sentence from the old rule to see whether the new version comes back. If negotiated fares are visible only to procurement staff, also query the table of contents, search, and the original text as an ordinary employee, to confirm that titles, summaries, and search snippets obey the same permissions as the original text.",
+      "bookLine": 757,
+      "relatedUnits": [
+        "filesystem",
+        "updates"
+      ],
+      "keyPoints": [
+        {
+          "text": "Follow directories and links when the handbook location is known.",
+          "lines": [
+            [
+              33,
+              33
+            ]
+          ]
+        },
+        {
+          "text": "Use semantic search for paraphrases and keyword search for exact clause numbers.",
+          "lines": [
+            [
+              33,
+              33
+            ]
+          ]
+        },
+        {
+          "text": "Open the operative original for amounts and exceptions.",
+          "lines": [
+            [
+              33,
+              33
+            ]
+          ]
+        },
+        {
+          "text": "Update links, summaries and indexes together after editing the source.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Retest with old wording and check permissions on titles, snippets and originals.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-Q8",
+      "stars": 3,
+      "question": "After fields have been extracted from cases and clustered, how do you judge whether the prototypes are useful? Distinguish the importance of clustering features, the ability to predict outcomes, and causal explanation, and design a held-out evaluation and an expert review process.",
+      "referenceAnswer": "First check whether field extraction is accurate and missing values are handled consistently, then examine the shared features within clusters, the differences between clusters, and stability under repeated sampling. The features that separate the clusters, and their weights, describe the grouping structure; predictive power must be evaluated on held-out samples; causal explanation further requires controlling for confounders, an appropriate study design, and domain evidence. Taking Experiment 3-12 as an example, determine the fields, missing-value handling, and cluster centers on the 360 modeling records, then freeze that pipeline and assign prototypes to the 60 held-out records. Have experts first read the originals independently, then check the reasons for each assignment; sample typical members as well as cases farthest from the center and those hard to classify. If you also claim that the prototypes predict some outcome, specify the prediction target in advance, compare against a simple baseline on the held-out records, and make sure the extracted fields do not leak that outcome.",
+      "bookLine": 758,
+      "relatedUnits": [
+        "extraction"
+      ],
+      "keyPoints": [
+        {
+          "text": "Check extraction accuracy, consistent missing values and cluster stability.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Feature weights distinguish clusters while prediction needs held-out evaluation.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Causal claims require an appropriate design, confounder controls and domain evidence.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Freeze the pipeline on 360 records before assigning the 60 held-out records.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Have experts independently review typical, distant and ambiguous records.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Set the prediction target first, compare a baseline and prevent outcome leakage.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-Q9",
+      "stars": 3,
+      "question": "Design incremental-update and periodic-reorganization workflows for a Markdown user-memory library. If the Reviewer and the Proposer use the same model, and the Reviewer can see only the fragments the Proposer selected, which errors are likely to slip through? Propose improvements in terms of evidence coverage, tool permissions, and review evaluation.",
+      "referenceAnswer": "For incremental updates, the proposer retrieves existing knowledge, submits changes that are as small as possible yet complete, along with their sources, and maintains links, indexes, and time information. The reviewer checks independently, and code checks format, links, metadata, and permission labels; once the change passes, it is merged and the affected indexes are updated. Periodic consolidation deduplicates, merges, reorganizes the table of contents, and verifies against the original material according to a coverage checklist; reorganizations go through the same review process, and candidates are released only after passing retrieval regression tasks, after which actual retrieval performance continues to be monitored. Looking only at selected excerpts makes it easy to miss negative conditions, changes over time, and conflicts across files; the same model may also repeat similar misreadings. Give the reviewer full evidence retrieval and inspection tools within its authorized scope, and separate the permissions for branch writes, review, and release. Evaluate the detection rate with deliberately planted faulty changes, compare different model pairings and evidence scopes, and set an iteration budget and an entry point for human handling.",
+      "bookLine": 759,
+      "relatedUnits": [
+        "updates"
+      ],
+      "keyPoints": [
+        {
+          "text": "Retrieve existing evidence and propose the smallest complete change with sources.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Pair independent review with code checks before merging and updating indexes.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Check coverage and retrieval regressions before releasing a reorganization.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Let reviewers retrieve evidence independently within their permissions.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Separate write, review and release permissions.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Use planted errors to compare reviewers and set a limit before human review.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

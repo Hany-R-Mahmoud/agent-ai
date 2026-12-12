@@ -1,0 +1,174 @@
+{
+ "id": "updates",
+ "heading": "How Knowledge Should Be Updated",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A policy changes today, and tomorrow a user may ask &quot;What should I do now?&quot; or &quot;Why was my order last month handled the way it was?&quot; If the new terms simply overwrite the old ones, the second question loses the basis that applied at the time. <strong>Incremental updates</strong> write new evidence promptly, and <strong>periodic reorganization</strong> then looks across a wider scope for duplication, conflicts, and structural changes. Both paths must keep versions and evidence references and must be checked before publication, so that the applicable period can be chosen according to the question.</p>",
+   "lines": [
+    574,
+    574
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Incremental Updates for User Memory and Knowledge Bases</h4>",
+   "lines": [
+    576,
+    576
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>My recommendation is: <strong>treat the knowledge base like a codebase and every knowledge change like a Pull Request (PR).</strong> Each update should have a clear scope and come with the evidence supporting the change, for the reviewer to check. Markdown documents, rule files, and the executable state of User as Code can all go through this process. Version history helps maintainers see what changed, trace why, and recover after a faulty release.</p>",
+   "lines": [
+    578,
+    578
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Following the <strong>Proposer–Reviewer</strong> pattern from Chapter 1, an update can proceed as follows:</p>",
+   "lines": [
+    580,
+    580
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>The Proposer generates the change.</strong> The Proposer Agent reads the new evidence, searches the existing knowledge, identifies entries to add, correct, or retire, and proposes a clearly scoped change on a working branch, maintaining the related links, directory indexes, time information, and evidence references along the way.</li></ol>",
+   "lines": [
+    582,
+    582
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>The Reviewer checks independently.</strong> The Reviewer Agent compares the content before and after the change with the raw evidence, checking whether each new claim has a source, whether its conditions of applicability are complete, whether statements in different files agree, and whether the deleted passages still contain useful information. When it finds a problem, it identifies the specific entry and the evidence, and states what should be added, restored, or corrected.</li></ol>",
+   "lines": [
+    583,
+    583
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Iterate and decide.</strong> The Proposer revises in response, and the Reviewer checks again. Once the review passes, the change enters the merge process; if disagreement remains when the round or cost limit is reached, the change stays on the working branch and is sent to a person for review.</li></ol>",
+   "lines": [
+    584,
+    584
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Check and publish.</strong> Automated checks cover formatting, links, metadata, and permission labels; executable knowledge must also pass type checks and the relevant tests. After the merge, the affected chunks, summaries, and vector indexes are rebuilt from a definite knowledge version, and then the service version is published.</li></ol>",
+   "lines": [
+    585,
+    585
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This process corresponds to three layers of data. The <strong>raw-evidence layer</strong> stores conversations, execution trajectories, business documents, and tool results; the <strong>knowledge layer</strong> stores distilled, revisable text or code; and the <strong>serving layer</strong> stores indexes generated from a specific knowledge version. Change records link evidence identifiers, the knowledge version, review comments, and the final decision, so that maintainers can trace why a piece of knowledge was written and when it took effect. Raw evidence is archived according to the retention policy, while indexes can be regenerated from a knowledge version. The append-only memory described earlier is well suited to keeping old and new facts together with their sources; the review process here is responsible for turning that evidence into a usable knowledge version. When a query runs into a conflict that is still unresolved, the system can still go back to the evidence and judge it in light of the task's conditions.</p>",
+   "lines": [
+    587,
+    587
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this design, <strong>both the Proposer and the Reviewer should be Agents that can call tools and keep querying.</strong> The Proposer may need to search many records to find the affected entries; the Reviewer may need to follow references, compare versions, or run checks. File search, evidence retrieval, diff viewing, and testing tools let them carry out these follow-up steps, and a Coding Agent with the corresponding capabilities can take on this work.</p>",
+   "lines": [
+    589,
+    589
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The retrieval scope of both should cover the knowledge and raw evidence involved in the current change, constrained by user, tenant, and task permissions. Review trajectories, the tool results they cite, and the feedback are archived together, so it can later be checked what the Reviewer actually verified.</p>",
+   "lines": [
+    591,
+    591
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For model selection, I recommend preferring pairs of similar capability from different families, such as Claude and GPT, or DeepSeek and Kimi. Different training data and reasoning habits can lead to different judgments. The Reviewer should retrieve evidence independently and check the claims and conditions in the change. Permissions should be enforced by the runtime system: the Proposer writes to a working branch, the Reviewer reads evidence and submits its conclusion, and the merge-and-publish service holds the right to update the main library and the online index.</p>",
+   "lines": [
+    593,
+    593
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Periodic Reorganization of User Memory and Knowledge Bases</h4>",
+   "lines": [
+    595,
+    595
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After many local updates, the same fact may be scattered across several files, and old and new statements may coexist. Periodic reorganization examines these accumulated problems by directory, time, or topic. It works in the same way as the periodic review discussed in Chapter 9: new evidence accumulates in the foreground, while consolidation happens in the background, producing records that later tasks can use.</p>",
+   "lines": [
+    597,
+    597
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Reorganization involves three tasks.</p>",
+   "lines": [
+    599,
+    599
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Deduplicate, merge, and restructure.</strong> Find duplicate, outdated, or overly fragmented entries, merge related content, split oversized files, and update links, entry pages, and index pages. When an old statement is removed from the serving layer, record what replaces it and the original basis.</li></ol>",
+   "lines": [
+    601,
+    601
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Go back to the raw material.</strong> If each round of reorganization only rewrites the previous round's summaries, early omissions and misunderstandings are passed down round after round. Summaries should therefore be compared against conversations, execution trajectories, business documents, and tool outputs, checking whether key facts were omitted, whether negations, times, or conditions were lost, and whether speculation was written as established fact. A large knowledge base can be processed in batches by directory, time, or topic, with a coverage checklist recording what has been checked, what remains, and what is disputed, until the whole library has been verified.</li></ol>",
+   "lines": [
+    602,
+    602
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Resolve conflicts and scope of application.</strong> Compare the sources of contradictory records, along with their time, subject, region, task, and preconditions. If the two pieces of information apply to different situations, fill in the scope of each; if new evidence clearly supersedes an old rule, record the version relationship; if the evidence is insufficient, record the open item and the evidence still needed.</li></ol>",
+   "lines": [
+    603,
+    603
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The results of reorganization are likewise submitted for review as changes. A large restructuring can be split into several PRs by directory or topic, sharing one reorganization plan and coverage checklist. Once the related changes pass, the derived indexes are rebuilt and a set of typical retrieval and question-answering cases is replayed to check that knowledge that used to be findable is still reachable. Reorganization can run on a schedule, such as weekly or monthly, or be triggered by thresholds on the number of new entries, the number of conflicts, or changes in retrieval quality.</p>",
+   "lines": [
+    605,
+    605
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Retiring obsolete content.</strong> Chunks and summaries should keep their version, effective date, and expiration date. Once an old policy has been superseded, current business queries filter out the expired version, while historical queries read the rules in force at the target time. This way the system can use the latest knowledge and still explain how past cases were handled.</p>",
+   "lines": [
+    607,
+    607
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Permissions and tenant isolation.</strong> Permission filtering should happen in the retrieval layer: the retrieval service first delimits the documents the caller is allowed to query, based on the caller's identity, and only then searches within them for relevant material. Once another user's private material has been sent into the context, the model may leak it in an answer or a tool call. Source text, summaries, relationship edges, and cached results all need to inherit an appropriate access scope, so that derived content does not carry out information belonging to other users or tenants. A service can use separate indexes or a shared index with enforced filtering; what matters is that every query enforces the permission constraints.</p>",
+   "lines": [
+    609,
+    609
+   ]
+  }
+ ]
+}

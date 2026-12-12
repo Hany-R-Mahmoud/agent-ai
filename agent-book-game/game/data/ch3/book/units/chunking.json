@@ -1,0 +1,62 @@
+{
+ "id": "chunking",
+ "heading": "Document Chunking",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose an after-sales manual first states &quot;returns accepted within seven days&quot; and then, in the next paragraph, lists the excepted products. Retrieve only the first sentence, and the system may promise refunds on excepted products too; treat the whole manual as one retrieval unit, and it drags along installation, configuration, and troubleshooting, making it hard for the vector to bring out the refund topic. <strong>Chunking</strong> has to choose a size between these two extremes, so that a piece of text is enough to explain its own conditions and is also easy for a specific question to find. Chunk length must also fit the embedding model's input budget and leave context space for the generation that follows.</p>",
+   "lines": [
+    308,
+    308
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>There are three common approaches.</p>",
+   "lines": [
+    310,
+    310
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Fixed-size chunking</strong> splits by token count, for example 512 tokens per chunk, with 50–100 tokens of overlap between adjacent chunks. The overlap gives content near a boundary the chance to appear whole in the neighboring chunk. This approach makes chunk length easy to control, but a cut may fall in the middle of a paragraph, a piece of code, or a table.</p>",
+   "lines": [
+    312,
+    312
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Recursive or structure-aware chunking</strong> splits along natural boundaries such as sections and paragraphs first, and splits overly long parts further by smaller units such as sentences. Markdown headings and HTML elements provide structural cues. Code blocks, tables, and the text attached to a heading can also be given dedicated handling rules. For well-structured technical documents, I recommend starting with this approach: use the existing sections and paragraphs first, then subdivide the parts that are too long. This usually preserves complete meaning better than truncating directly.</p>",
+   "lines": [
+    314,
+    314
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Semantic chunking</strong> computes the embedding similarity of adjacent sentences or groups of sentences and splits where the topic changes noticeably. It adds embedding computation but has a chance of keeping a single topic within one chunk.</p>",
+   "lines": [
+    316,
+    316
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose the retriever returns just one sentence: &quot;The company's revenue grew by 3%.&quot; Which company? Which quarter? The number is right, but the basis for answering the question is in the previous paragraph. If the entire financial report is packed into one chunk, the quarter and the company name survive, but a query about revenue also pulls in the paragraphs on hiring and equipment purchases. All this content must share a single vector, so the revenue topic may no longer stand out in it. When choosing a chunk size in practice, you can start experimenting at 256–1024 tokens per chunk with 10%–20% overlap between adjacent chunks.</p>",
+   "lines": [
+    318,
+    318
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Metadata such as titles, sources, and dates can be stored along with each chunk. The contextual retrieval technique discussed later goes further, adding to each chunk its background in the original document so that references and scope can be resolved when the chunk is retrieved on its own.</p>",
+   "lines": [
+    320,
+    320
+   ]
+  }
+ ]
+}

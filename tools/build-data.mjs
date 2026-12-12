@@ -20,12 +20,12 @@ function prepare(inputs) {
   const labStars = legacy ? readJson(join(contentRoot, 'lab-stars.json')) :
     Object.fromEntries(labs.filter((lab) => lab.stars != null).map(({ id, stars, bookLine }) => [id, { stars, line: bookLine }]));
   const bookText = readFileSync(bookFile, 'utf8').split('\n');
-  for (const { id, bookLine } of labs) {
+  for (const { id, bookLine, sourceExperiments = [id] } of labs) {
     const e = labStars[id];
     const line = e?.line ?? bookLine;
     const m = /^> \*\*Experiment (\S+) (★+):/.exec(bookText[line - 1] ?? '');
     if (!legacy && !e && !m) continue;
-    if (!e || m?.[1] !== id) problems.push(bookFile + ': lab-stars: invalid source line ' + line + ' for ' + id);
+    if (!e || !sourceExperiments.includes(m?.[1])) problems.push(bookFile + ': lab-stars: invalid source line ' + line + ' for ' + id);
     else if (m[2].length !== e.stars) problems.push(bookFile + ': lab-stars: incorrect star count for ' + id + ' at line ' + line);
   }
   for (const p of problems) console.log(entry.id + ': ' + p);

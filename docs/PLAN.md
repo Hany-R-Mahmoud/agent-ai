@@ -131,6 +131,10 @@ Data comes from `data/` as is (see `data/README.md`): 42 units, 83 steps (41 rea
 - Tests: `tests/<area>.test.mjs` (node:test), `tests/e2e/j<n>-<name>.spec.mjs` (Playwright), `tools/check-pages.mjs` and `tools/page-report.mjs` write `docs/verify/pages.md`.
 - Install and offline are verified on localhost Chromium only (build-only run, R34).
 
+## Chapter 3 room completion
+
+The Memory Desk ends with a reading step. Show the room completion card when Done advances to the next room, just as Continue does after a lab or ruling. Pass the prior step with the action so the view can identify its room even if saving progress has already refreshed it.
+
 ## Chapter 1 and the book world
 
 The [Chapter 1 world plan](ch1-world-plan.md) puts all ten chapters in one Book Hall. Every built chapter opens when its data loads, with an optional order notice if the selected chapter and an earlier built chapter are unfinished (R34). Enter through each chapter's area opening, then start or resume its saved step. Chapters share reading, save and transfer flows. Future chapters add catalog and chapter data. Chapter 1 has five rooms with grey art placeholders until the owner supplies the images.

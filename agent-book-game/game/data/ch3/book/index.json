@@ -1,0 +1,344 @@
+[
+ {
+  "id": "opening",
+  "heading": "User Memory and Knowledge Base",
+  "lines": [
+   1,
+   10
+  ],
+  "blocks": 4,
+  "figures": [
+   "ch3/fig3-1.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "user-memory",
+  "heading": "User Memory System",
+  "lines": [
+   11,
+   46
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch3-today"
+  ]
+ },
+ {
+  "id": "evaluation",
+  "heading": "Evaluating Memory Capabilities: A Three-Level Framework",
+  "lines": [
+   47,
+   81
+  ],
+  "blocks": 19,
+  "figures": [],
+  "notes": [
+   "ch3-locomo"
+  ]
+ },
+ {
+  "id": "hierarchy",
+  "heading": "The Hierarchical Structure of Memory",
+  "lines": [
+   82,
+   93
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "formats",
+  "heading": "Four Storage Formats for User Memory",
+  "lines": [
+   94,
+   119
+  ],
+  "blocks": 12,
+  "figures": [
+   "ch3/fig3-2.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "executable",
+  "heading": "Advanced Knowledge Representation: Executable Code",
+  "lines": [
+   120,
+   202
+  ],
+  "blocks": 13,
+  "figures": [],
+  "notes": [
+   "uac"
+  ]
+ },
+ {
+  "id": "cognitive",
+  "heading": "Cognitive Science Foundations of User Memory",
+  "lines": [
+   203,
+   224
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "frameworks",
+  "heading": "Memory Framework Case Studies",
+  "lines": [
+   225,
+   260
+  ],
+  "blocks": 14,
+  "figures": [
+   "ch3/fig3-3.svg",
+   "ch3/fig3-4.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch3-mem0-paper",
+   "ch3-mem0-migration",
+   "ch3-memobase"
+  ]
+ },
+ {
+  "id": "consolidation",
+  "heading": "Memory Compression and Organization Mechanisms",
+  "lines": [
+   261,
+   268
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sanitization",
+  "heading": "Privacy Protection: Log Sanitization",
+  "lines": [
+   269,
+   284
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "rag",
+  "heading": "RAG Basics: Building an Agent's Knowledge Acquisition Pipeline",
+  "lines": [
+   285,
+   305
+  ],
+  "blocks": 5,
+  "figures": [
+   "ch3/fig3-5.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "chunking",
+  "heading": "Document Chunking",
+  "lines": [
+   306,
+   321
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "dense",
+  "heading": "Dense Embeddings: Representing Text as Vectors",
+  "lines": [
+   322,
+   386
+  ],
+  "blocks": 25,
+  "figures": [
+   "ch3/fig3-6.svg",
+   "ch3/fig3-7.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch3-glove",
+   "ch3-sbert",
+   "ch3-bge-m3",
+   "ch3-ann"
+  ]
+ },
+ {
+  "id": "sparse",
+  "heading": "Sparse Representations: From Keywords to Relevance Scores",
+  "lines": [
+   387,
+   436
+  ],
+  "blocks": 21,
+  "figures": [
+   "ch3/fig3-8.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "hybrid",
+  "heading": "Hybrid Retrieval: Merging Two Result Lists, Then Reranking",
+  "lines": [
+   437,
+   482
+  ],
+  "blocks": 19,
+  "figures": [
+   "ch3/fig3-9.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch3-reranker"
+  ]
+ },
+ {
+  "id": "organization",
+  "heading": "Knowledge Organization and Retrieval",
+  "lines": [
+   483,
+   504
+  ],
+  "blocks": 11,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "structured",
+  "heading": "Structured Indexing: Building Hierarchies and Connections",
+  "lines": [
+   505,
+   543
+  ],
+  "blocks": 17,
+  "figures": [
+   "ch3/fig3-10.svg",
+   "ch3/fig3-11.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch3-raptor",
+   "ch3-graphrag"
+  ]
+ },
+ {
+  "id": "filesystem",
+  "heading": "The Filesystem Paradigm: Organizing Knowledge with Directory Structures",
+  "lines": [
+   544,
+   571
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch3-openviking-uri",
+   "ch3-openviking-layers"
+  ]
+ },
+ {
+  "id": "updates",
+  "heading": "How Knowledge Should Be Updated",
+  "lines": [
+   572,
+   610
+  ],
+  "blocks": 21,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "agentic",
+  "heading": "Agentic RAG: Letting the Agent Control Retrieval",
+  "lines": [
+   611,
+   648
+  ],
+  "blocks": 18,
+  "figures": [
+   "ch3/fig3-12.svg",
+   "ch3/fig3-13.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "contextual",
+  "heading": "Contextual Retrieval: Adding Background to Chunks",
+  "lines": [
+   649,
+   688
+  ],
+  "blocks": 18,
+  "figures": [
+   "ch3/fig3-14.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch3-1"
+  ]
+ },
+ {
+  "id": "extraction",
+  "heading": "Extracting Knowledge from Datasets: From Cases to Structured Representations",
+  "lines": [
+   689,
+   718
+  ],
+  "blocks": 13,
+  "figures": [
+   "ch3/fig3-15.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch3-cail"
+  ]
+ },
+ {
+  "id": "multimodal",
+  "heading": "Frontier Exploration: Multimodal and Parametric Memory",
+  "lines": [
+   719,
+   738
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch3-perceptmem",
+   "engram"
+  ]
+ },
+ {
+  "id": "summary",
+  "heading": "Chapter Summary",
+  "lines": [
+   739,
+   748
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "questions",
+  "heading": "Thought Questions",
+  "lines": [
+   749,
+   759
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": []
+ }
+]

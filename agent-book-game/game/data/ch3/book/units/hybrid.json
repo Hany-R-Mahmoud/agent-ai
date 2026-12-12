@@ -1,0 +1,168 @@
+{
+ "id": "hybrid",
+ "heading": "Hybrid Retrieval: Merging Two Result Lists, Then Reranking",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>For some questions, it is hard to list every synonym in advance. One question in Experiment 3-6 asks how to reclaim unused heap space automatically, yet the target passage says that &quot;automatic memory management frees developers from having to release objects by hand.&quot; The English query and the passage share no terms; keyword retrieval returned none of the relevant documents, while vector retrieval ranked the target first. Switch to a query for the model number XR-7003, and keyword retrieval finds the matching model directly, while vector retrieval also lists several similar model numbers.</p>",
+   "lines": [
+    439,
+    439
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Hybrid retrieval</strong> first searches for relevant passages separately with keywords and with vectors, then decides which passages are worth handing to the model. When a knowledge base contains both exact identifiers and natural-language descriptions, I recommend starting here. Follow XR-7003 through Figure 3-9: both paths rank it first, so it receives two rank contributions during fusion. Reranking replaces the second-place result, but the model number the user sees first is still the correct one.</p>",
+   "lines": [
+    441,
+    441
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-9.svg\" width=\"900\" height=\"750\" alt=\"Figure 3-9: Hybrid Retrieval and Reranking Pipeline\" loading=\"lazy\"><figcaption>Figure 3-9: Hybrid Retrieval and Reranking Pipeline</figcaption></figure>",
+   "lines": [
+    443,
+    443
+   ],
+   "w": 900,
+   "h": 750
+  },
+  {
+   "kind": "p",
+   "html": "<p>The first stage is <strong>parallel retrieval</strong>: the query is sent to the dense and the sparse engine, and each retrieves a batch of possibly relevant documents. The two paths can use the same raw text, or each can preprocess it as its model requires.</p>",
+   "lines": [
+    445,
+    445
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The second stage is <strong>result fusion</strong>: the same document appearing in both result lists is merged, and everything is ranked together. Cosine similarity and BM25 have different numeric scales, so adding them directly tends to let the path with larger numbers dominate. One approach is to calibrate or normalize the scores first and then combine them with weights; another is <strong>Reciprocal Rank Fusion</strong> (RRF), which works from each path's ranks:</p>",
+   "lines": [
+    447,
+    447
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>$<math><mrow><mi>RRF</mi><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>d</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><msub><mo movablelimits=\"false\">∑</mo><mrow><mi>j</mi><mo lspace=\"0.2222em\" rspace=\"0.2222em\">:</mo><mspace width=\"0.1667em\"></mspace><mi>d</mi><mo>∈</mo><msub><mi>R</mi><mi>j</mi></msub></mrow></msub><mfrac><mn>1</mn><mrow><mi>k</mi><mo>+</mo><msub><mi>rank</mi><mi>j</mi></msub><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>d</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mfrac></mrow></math>$</p>",
+   "lines": [
+    449,
+    449
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><math><msub><mi>R</mi><mi>j</mi></msub></math> is the result list from path <math><mi>j</mi></math>, ranks start at 1, and a path in which the document does not appear contributes zero. The smoothing constant <math><mi>k</mi></math> is often set to 60; the larger it is, the smaller the score gaps between the top few ranks. RRF makes it easy to combine different scoring methods, but it keeps only ranks; the differences in strength carried by the original scores have to be exploited by other means.</p>",
+   "lines": [
+    451,
+    451
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Try a two-path example. The user asks &quot;How long until my refund arrives?&quot; Document A ranks first in keyword retrieval and does not appear near the top of vector retrieval; document B ranks second in both. With <math><mrow><mi>k</mi><mo>=</mo><mn>60</mn></mrow></math>, A scores <math><mrow><mn>1</mn><mi>/</mi><mn>61</mn></mrow></math>, about 0.0164, and B scores <math><mrow><mn>1</mn><mi>/</mi><mn>62</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>62</mn></mrow></math>, about 0.0323. After fusion, B ranks ahead of A. This result only says that both retrieval paths found B. To decide whether B actually answers when the money arrives, you still have to check whether it covers &quot;how to request a refund&quot; or &quot;when the refund arrives.&quot;</p>",
+   "lines": [
+    453,
+    453
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The third stage can add <strong>neural reranking</strong>. The system takes the top-ranked documents after fusion, say the top 50, and has a reranking model score how relevant each one is to the query. Reranking can change the order of those 50. If the truly useful document never made the cut, the fix has to go upstream into retrieval.</p>",
+   "lines": [
+    455,
+    455
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The model commonly used here is a <strong>cross-encoder</strong>: the query and a candidate document are fed in together, the two interact inside the model, and the model outputs a relevance score. The <strong>bi-encoder</strong> used at the retrieval stage encodes the query and the document separately; document vectors can be computed in advance, and a query requires only a vector search. The former suits fine-grained ranking of a few documents; the latter suits first-pass screening over a large collection. Think of résumé screening and interviews: first narrow the field using features already on paper, then compare candidates in depth against the specific requirements. BGE Reranker v2 M3 is one model that can serve in this role.<sup class=\"fn\" data-fn=\"ch3-reranker\"></sup></p>",
+   "lines": [
+    457,
+    457
+   ],
+   "notes": [
+    "ch3-reranker"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When relevant material is already in the candidate pool but often ranks behind irrelevant material, I would evaluate cross-encoder reranking first. Because it reads the question and the document together, it can directly check whether the conditions, qualifiers, and details in the document meet the question's requirements. Table 3-3 lists three commonly used metrics.</p>",
+   "lines": [
+    461,
+    461
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 3-3 Three Metrics for Retrieval Quality</p>",
+   "lines": [
+    463,
+    463
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Computation and Meaning</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>recall@k</td>\n<td>The number of relevant documents in the top k results divided by the total number of relevant documents for the query, measuring how much of the relevant content was found; a test set usually averages this across queries</td>\n</tr>\n<tr>\n<td>MRR (Mean Reciprocal Rank)</td>\n<td>For each query, take the reciprocal of the rank of the first relevant document, then average; rank 1 scores 1, rank 10 scores 0.1, and not found scores 0</td>\n</tr>\n<tr>\n<td>nDCG@k (normalized Discounted Cumulative Gain)</td>\n<td>Assign each result a score by its degree of relevance, discount lower ranks, and divide by the score of the ideal ordering, measuring the overall ranking quality of the top k results</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    465,
+    469
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>You can also record the <strong>hit rate</strong>: how many queries retrieve at least one relevant document in the top k results? Suppose a question needs three documents and the top twenty results contain only two of them. This query is a hit, so it does not count as a failure under &quot;complete miss,&quot; but its recall@20 is only <math><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow></math>, with <math><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></math> of the material still not found. If every question has only one target document, a question that finds it scores 1 and one that misses it scores 0. Averaged over the same set of retrieval results, the hit rate then equals the mean recall.</p>",
+   "lines": [
+    471,
+    471
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 3-6 ★★: Comparing Sparse, Dense, Fusion, and Reranking</strong></p>",
+   "lines": [
+    473,
+    473
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment compares five configurations on the same 12 annotated queries: sparse retrieval, dense retrieval, RRF fusion, weighted fusion, and reranking after fusion. The queries cover semantic similarity, exact names, multilingual queries, and technical code; two of them ask, in English and in Chinese respectively, how plants turn sunlight into food. The dense model is Qwen3-Embedding-0.6B and the reranker is an MS MARCO MiniLM cross-encoder; each path retrieves at most 10 documents, and the reranker processes at most the top 10 documents from RRF. Recall and nDCG look only at the top 3 of the final ranking, while MRR searches down the returned list for the first relevant document.</p>",
+   "lines": [
+    475,
+    475
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>First open the per-query rankings in the run log for Experiment 3-6 and compare the results for the two photosynthesis questions. For the English question, the target document still ranks first. For the Chinese question, the first results are about programming languages and volcanoes, and only the third is about photosynthesis. Each question has just one document labeled relevant, and both questions found it in the top three, so recall@3 is 1 for both. But the Chinese question's first relevant document ranks third, giving a reciprocal rank of only <math><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></math>. Under this experiment's scoring, the gain at rank three is <math><mrow><mn>1</mn><mi>/</mi><mspace width=\"0.1667em\"></mspace><msub><mi>log</mi><mn>2</mn></msub><mo>⁡</mo><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mn>0.5</mn></mrow></math> and the gain at rank one is 1, so the Chinese question's nDCG@3 is 0.5.</p>",
+   "lines": [
+    477,
+    477
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Now look at all 12 questions. After reranking, besides the Chinese photosynthesis question, one more question, about reclaiming heap memory, saw its target document drop from first to second. The other ten questions kept their targets in first place, so the MRR after reranking is <math><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>10</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mi>/</mi><mn>12</mn><mo>≈</mo><mn>0.903</mn></mrow></math>. For comparison, dense retrieval and RRF both have an MRR of 1. Both also have an nDCG@3 of 1, which falls to about 0.928 after reranking. Average recall alone hides these rank changes: sparse retrieval's recall@3 is 0.833, and the other four configurations all score 1.</p>",
+   "lines": [
+    479,
+    479
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose you now have to pick a configuration for this set of questions: what did the time spent on reranking buy? On this CPU, RRF takes about 194 milliseconds per question on average from the start of retrieval to producing a ranking; with reranking added, it takes about 237 milliseconds. The extra 43 milliseconds or so did not find any additional target documents, and it pushed the correct answers to two questions further down.</p>",
+   "lines": [
+    481,
+    481
+   ],
+   "quote": true
+  }
+ ]
+}

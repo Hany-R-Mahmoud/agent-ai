@@ -1,0 +1,84 @@
+{
+ "id": "filesystem",
+ "heading": "The Filesystem Paradigm: Organizing Knowledge with Directory Structures",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>OpenViking</strong> organizes memories, resources, and skills in a virtual filesystem. Each entry is referenced by a <code>viking://</code> URI, and the Agent can browse directories, read overviews, and then access the content it needs.<sup class=\"fn\" data-fn=\"ch3-openviking-uri\"></sup> By purpose, the directories can be understood as three groups: external resources, user information, and the skills and experience the Agent uses. User and Agent identifiers further delimit their respective namespaces.</p>",
+   "lines": [
+    546,
+    546
+   ],
+   "notes": [
+    "ch3-openviking-uri"
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Content</th>\n<th>Typical Use</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Resources</td>\n<td>External material such as technical documents, codebases, and web pages</td>\n</tr>\n<tr>\n<td>User memories</td>\n<td>A particular user's preferences, habits, and experiences</td>\n</tr>\n<tr>\n<td>Skills and Agent memories</td>\n<td>Reusable procedures, task records, and experience still awaiting validation</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    548,
+    552
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The URI provides a uniform way of locating content, while physical storage and indexing are managed by the service. The directory interface lets the Agent browse level by level by topic and also restrict semantic search to a relevant subtree. Filesystem-style access, content storage, and vector indexing can together make up the service.</p>",
+   "lines": [
+    554,
+    554
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>OpenViking divides content into three layers, <strong>L0, L1, and L2</strong>: L0 is a short abstract for quickly judging whether a directory is relevant; L1 is a directory overview describing the main content and entry points for navigation; L2 is the full text to be read in detail. The directory-level abstract and overview are stored in <code>.abstract.md</code> and <code>.overview.md</code>, respectively, with generation budgets of 256 and 4,000 characters.<sup class=\"fn\" data-fn=\"ch3-openviking-layers\"></sup></p>",
+   "lines": [
+    558,
+    558
+   ],
+   "notes": [
+    "ch3-openviking-layers"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A query can first read abstracts to locate content, then read overviews to choose files, and finally load the original text. This parallels the progressive disclosure of Skills in Chapter 2: a lightweight directory supports discovery, and the full content is loaded as the task requires. When exact figures, conditions, or original wording are needed, the corresponding full text should be retrieved as well.</p>",
+   "lines": [
+    560,
+    560
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For knowledge that people and Agents maintain together, I lean toward managing it as <strong>Markdown plain text under version control</strong>. People can read, edit, and correct the knowledge directly, and the Agent can use the same file interface to propose updates on a working branch and publish them after review. Version control keeps the diff of every change and allows a faulty update to be reverted. At the end of a session, user preferences go into that user's memory and the course of operations goes into task records. After outcome evaluation, generalization across trajectories, and subsequent validation, task records can go on to become the experience discussed in Chapter 9.</p>",
+   "lines": [
+    564,
+    564
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Organizing knowledge as a filesystem requires <strong>building links and indexes among related entries</strong> at the same time. A collection of files that never reference one another can rediscover their connections only through full-text scanning or semantic retrieval; the more files there are, the harder it becomes for the Agent to follow up from content it has already found. Links provide explicit lookup paths: a refund policy points to its exception clauses, a contract summary to its signing record, a person's entry to related events. Entry pages describe the main topics, index pages provide navigation, and cross-references between entries support lateral lookup. This resembles the way encyclopedia articles are organized and preserves some of the relationships in a lightweight way.</p>",
+   "lines": [
+    566,
+    566
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When building the knowledge base, you can also mark which entries can be used together and which playbooks are mutually exclusive within a single case. For example, when customer service handles a request to cancel an order, the reply to the customer must comply with both the wording guidelines and the privacy guidelines, so both can be placed in the context together. If the warehouse has prepared two playbooks for canceling a shipment, the index should spell out the conditions under which each applies. For the same parcel, the outbound order is revoked if it has not yet left the warehouse, and an interception is requested if it has already been handed to the carrier. When a ticket says only &quot;Please cancel my order,&quot; the Agent must first check the parcel's status and then load the applicable playbook.</p>",
+   "lines": [
+    568,
+    568
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Link maintenance should be part of the update process: before adding an entry, search the existing records to decide whether to merge or create a new one; after writing, add the relevant references and update the index of the directory it belongs to. A link can lead the reader to a clause, but whether that clause applies to the order at hand still depends on when it took effect.</p>",
+   "lines": [
+    570,
+    570
+   ]
+  }
+ ]
+}

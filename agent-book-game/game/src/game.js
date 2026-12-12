@@ -368,7 +368,7 @@ export function createGame({ chapter, cases, labs = [], store = saves, sandboxed
     else if (kind === 'continue') { if (opening.due(s)) opening.done(); else if (s.phase === 'lab') leaveLab(); else if (s.phase === 'question') afterQuestion(st); else next(); }
     else { const moved = plug().act(ctx(), key); if (moved && moved !== 'same') s.probe = null; } // only a changed arrangement wipes the probe slip
     syncPressure();
-    actors.forEach((f) => f(key, was));
+    actors.forEach((f) => f(key, was, st?.step));
     emit();
     return true;
   }

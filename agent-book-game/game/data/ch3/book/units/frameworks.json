@@ -1,0 +1,131 @@
+{
+ "id": "frameworks",
+ "heading": "Memory Framework Case Studies",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The user says &quot;I've switched to aisle seats lately,&quot; yet the old record says &quot;likes window seats.&quot; The system can update the seat preference at write time, or it can keep both statements and decide which one applies at the next booking. We first look at where in the pipeline Mem0 handles this kind of conflict, and then at how Memobase records user profiles and specific events separately.</p>",
+   "lines": [
+    227,
+    227
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Mem0: Moving Where Conflicts Are Handled.</strong> The pipeline described in the 2025 paper and used in v2 compared new and old facts at write time; the later v3 switched to appending facts and using hybrid retrieval. Figure 3-3 contrasts the two arrangements.</p>",
+   "lines": [
+    229,
+    229
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-3.svg\" width=\"900\" height=\"882\" alt=\"Figure 3-3: Mem0 Memory Management Architecture\" loading=\"lazy\"><figcaption>Figure 3-3: Mem0 Memory Management Architecture</figcaption></figure>",
+   "lines": [
+    231,
+    231
+   ],
+   "w": 900,
+   "h": 882
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the earlier pipeline, an LLM first extracts candidate facts from the conversation, then retrieves similar existing memories and decides whether to perform <strong>ADD</strong>, <strong>UPDATE</strong>, <strong>DELETE</strong>, or <strong>NOOP</strong>. If the user first says &quot;I live in Beijing&quot; and later &quot;I moved to Shanghai,&quot; the system can update the current place of residence to Shanghai. Queries then easily retrieve a consolidated fact; maintenance, however, must correctly recognize corrections, changes over time, and different subjects, and must keep the basis for each update so that errors can be traced once they are found. The paper also proposed a graph-memory variant, <strong>Mem0-g</strong>, which expresses connected knowledge through entities and relationships.<sup class=\"fn\" data-fn=\"ch3-mem0-paper\"></sup></p>",
+   "lines": [
+    233,
+    233
+   ],
+   "notes": [
+    "ch3-mem0-paper"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>v3 reduces automatic extraction to a single LLM call that only appends <strong>ADD</strong> records. The Beijing and Shanghai statements can both be kept, together with their timing, and the current residence is determined from context at query time. Retrieval combines semantic similarity, BM25 keywords, and entity matching; actions already confirmed as completed can also be extracted as facts. The migration guide reports that the LoCoMo score rose from 71.4 to 91.6 and LongMemEval from 67.8 to 93.4. This open-source version uses entity links for internal retrieval and removes the external graph-store interface and the <code>relations</code> return value; graph memory is offered by the hosted platform.<sup class=\"fn\" data-fn=\"ch3-mem0-migration\"></sup></p>",
+   "lines": [
+    235,
+    235
+   ],
+   "notes": [
+    "ch3-mem0-migration"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This evolution shows that a memory system can move conflict resolution from the write stage to the read stage. If, at write time, the experiences of two people are mistakenly merged, or an addition is mistaken for a correction, later answers may keep relying on a wrong current state. Append-only storage lets both old and new evidence take part in the judgment, and it also cuts the model calls needed to decide each entry at write time. For user memory that changes often and whose conflicts are hard to judge at the moment, I lean toward first saving facts with their time and source, and then working out the valid state when a specific question has to be answered.</p>",
+   "lines": [
+    237,
+    237
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Memobase: User Profiles and Event Memory.</strong> Memobase organizes long-term information into two parts. The <strong>user profile</strong> stores relatively stable attributes by topic and subtopic, such as the name under <code>basic_info</code>, interests under <code>interest</code>, and the job title under <code>work</code>. Developers can configure which slots are extracted, controlling the scope and granularity of the profile. <strong>Event memory</strong> records the user's experiences and when they happened, so the system can answer questions such as &quot;When did we last discuss the budget?&quot;</p>",
+   "lines": [
+    243,
+    243
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Memobase first places new conversations in a buffer and processes them in batches once the buffer reaches a specified size or the session has been idle for a set time; processing can also be triggered explicitly at the end of a session. Many messages thus share one consolidation pass, while queries read the profiles and events already generated. Asynchronous updates reduce how long the current interaction waits for memory extraction; when the newest facts are needed immediately, the caller can wait for the current pass to finish.<sup class=\"fn\" data-fn=\"ch3-memobase\"></sup></p>",
+   "lines": [
+    245,
+    245
+   ],
+   "notes": [
+    "ch3-memobase"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the assistant must remember how the last booking went while also knowing the user's seat preference and the procedure for requesting a refund, it can store events, facts, and procedures separately, as in Figure 3-4. For each task it receives, it then loads the parts it needs into working memory.</p>",
+   "lines": [
+    249,
+    249
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch3/fig3-4.svg\" width=\"900\" height=\"630\" alt=\"Figure 3-4: Reference Architecture Combining Different Memory Types\" loading=\"lazy\"><figcaption>Figure 3-4: Reference Architecture Combining Different Memory Types</figcaption></figure>",
+   "lines": [
+    251,
+    251
+   ],
+   "w": 900,
+   "h": 630
+  },
+  {
+   "kind": "p",
+   "html": "<p>Episodic memory keeps event sequences along with metadata such as timestamps, emotional markers, and task identifiers, so time and topic can be combined in retrieval. For example, &quot;the last time we discussed the budget&quot; needs both topic matching and ordering by time. Semantic memory stores the facts and preferences extracted from events, and procedural memory stores procedures that are used repeatedly.</p>",
+   "lines": [
+    253,
+    253
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Working memory</strong> organizes the current goal, the task state, and the relevant information already retrieved. The Harness selects content from the trajectory and from long-term storage and loads it into the current context; new facts produced by the task are consolidated and then written to long-term memory. The trajectory records how things happened, while working memory concentrates the information needed for the next decision; the two are linked by event identifiers and sources.</p>",
+   "lines": [
+    255,
+    255
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When RAG is used to read user memory, the system first finds a batch of possibly relevant memories for the current request and then decides which ones belong in working memory. Suppose the assistant is helping the user choose a seat today, and retrieval finds two statements at once: &quot;On business trips I like window seats&quot; and &quot;I hurt my knee last time, so get me an aisle seat for the return flight.&quot; Both are highly relevant to seat selection, but the second made a request only for that particular return flight. Reranking by relevance, even if it puts the second one first, still does not say whether it applies today.</p>",
+   "lines": [
+    257,
+    257
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this situation, I favor using a judgment model such as Jev to screen the candidate memories. Give it this trip, the user's current request, and each memory's original wording, date, and conditions of applicability, and have it judge each one as &quot;applies this time,&quot; &quot;for reference only,&quot; or &quot;insufficient basis.&quot; If today is also a business trip, the first memory can guide the seat choice; if the user has just said their knee has not healed, the second is worth bringing back as a question.</p>",
+   "lines": [
+    259,
+    259
+   ]
+  }
+ ]
+}

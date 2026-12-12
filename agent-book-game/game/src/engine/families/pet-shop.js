@@ -3,6 +3,7 @@
 // Build, query cases (S065 route): {route: 'record_index'|'summary'|'raw_records', answer}; answer = colour, {black, white} or a count.
 // Build, events cases (tally beads): {totals: {black, white}, summaryUpdates}; summaryUpdates = events applied to the ledger one by one (0 = recounted).
 import { mulberry32, pickInt } from '../rng.js';
+import { authoredRules } from '../authored.js';
 
 const wallRows = (c, ctx) => ('cages' in c ? c.cages : ctx.load(c.cagesFile).cages);
 
@@ -100,7 +101,10 @@ export function actionTags(c, build = {}, ctx) {
   const tags = [];
   if (kind(c) === 'events') {
     if (Number.isInteger(build.summaryUpdates)) tags.push(build.summaryUpdates === c.events.length ? 'K40:follow' : 'K40:violate');
-  } else if (ROUTES.includes(build.route)) tags.push(build.route === solve(c, ctx).route ? 'K39:follow' : 'K39:violate');
+  } else if (ROUTES.includes(build.route)) {
+    const id = authoredRules(c) ? c.rules[0] : 'K39';
+    tags.push(`${id}:${build.route === solve(c, ctx).route ? 'follow' : 'violate'}`);
+  }
   return tags;
 }
 
@@ -183,10 +187,12 @@ function cancelling(r, cages) {
 // Same seed, same case. Varies what the family's `replay` names: which cages hold the ten white cats (100 cages kept), the query and the events.
 // Odd seed = counter-case: a totals question (the summary answers it, the wall is the tempting source) or events that cancel out
 // (the totals do not move but every event is still one update). Even seed = a plain draw of any shape.
-export function generate(seed, tag, variant) {
+export function generate(seed, tag, variant, pool = []) {
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
+  const authored = pool.filter(authoredRules);
+  if (authored.length) return authored[pickInt(r, authored.length)];
   const white = new Set(shuffled(r, WALL).slice(0, WHITE));
   const rows = Array.from({ length: WALL }, (_, i) => ({ cage: i + 1, cat: white.has(i + 1) ? 'white' : 'black' }));
   const cages = new Map(rows.map((x) => [x.cage, x.cat]));
