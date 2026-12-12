@@ -25,6 +25,9 @@ export const pointsOf = (game, save) => points(game.chapter.steps, { ...save, do
 // The star run for a family: three marks, filled up to `best`.
 export const starRun = (n) => h('span.starrun', { role: 'img', 'aria-label': t('index.stars', { n }) }, ...[1, 2, 3].map((i) => h(`i${i <= n ? '.on' : ''}`)));
 
+let openRooms = null;
+let lastEl = null; // resets default room expansion when the index closes and reopens
+
 // onPick(id) opens a step; onClose() closes the index.
 export function indexView(game, { onPick, onClose }) {
   const { steps, rooms } = game.chapter;
@@ -33,18 +36,27 @@ export function indexView(game, { onPick, onClose }) {
   const required = steps.filter((x) => x.required);
   const doneN = required.filter((x) => s.done.includes(x.step)).length;
   const complete = chapterComplete(steps, s.done);
+  if (!lastEl?.isConnected || !openRooms) {
+    const curRoom = steps.find((x) => x.step === s.step)?.room;
+    openRooms = new Set(rooms.filter((r) => {
+      const own = steps.filter((x) => x.room === r.id);
+      return r.id === curRoom || own.some((x) => stepState(game, x, save) === 'open');
+    }).map((r) => r.id));
+    if (!openRooms.size && rooms.length) openRooms.add(curRoom ?? rooms.at(-1).id);
+  }
 
-  const row = (x) => {
+  const row = (x, i) => {
     const st = stepState(game, x, save);
     const tap = st === 'done' || st === 'open';
     const here = x.step === s.step;
     const reviews = x.type === 'challenge' ? save.reviews[x.step] ?? 0 : x.type === 'read' ? Math.max(0, (save.reads[x.unit] ?? 0) - 1) : 0;
     const best = x.family ? save.best[x.family] ?? 0 : 0;
     const body = [
-      h('b.sid', null, x.step),
+      h('b.sid', null, i + 1),
       h('span.ititle', null, x.heading),
       h('span.imeta', null,
         h('span.kind', null, t(`index.kind.${KIND[x.type]}`)),
+        x.family ? h('span.ifam', null, familyName(x.family)) : null,
         h(`span.state.${st}`, null, t(`index.state.${st}`)),
         x.family && st !== 'soon' ? starRun(best) : null,
         reviews ? h('span.revn', null, t('index.reviews', { n: reviews })) : null),
@@ -58,15 +70,32 @@ export function indexView(game, { onPick, onClose }) {
   const group = (r) => {
     const own = steps.filter((x) => x.room === r.id);
     const need = own.filter((x) => x.required);
+    const doneCount = need.filter((x) => s.done.includes(x.step)).length;
     const lit = game.roomLit(r.id);
+    const hasOpen = own.some((x) => stepState(game, x, save) === 'open');
+    const rState = lit ? 'done' : (hasOpen || own.some((x) => x.step === s.step)) ? 'open' : 'locked';
     const sealed = sealsOfRoom(steps, save, r.id);
-    return h('section.iroom', { 'aria-labelledby': `ir-${r.id}` },
-      h('header', null,
-        h(`div.lamp${lit ? '' : '.dark'}${sealed ? '.sealed' : ''}`, { role: 'img', 'aria-label': t(lit ? 'index.lampLit' : 'index.lampDark') }),
-        h('h3', { id: `ir-${r.id}` }, t(r.nameKey)),
-        h('span.rcount', null, t('index.roomDone', { done: need.filter((x) => s.done.includes(x.step)).length, total: need.length })),
-        sealed ? h('span.sealchip', null, h('i.seal'), t('index.seals', { n: sealed })) : null),
-      h('ol.irows', null, ...own.map(row)));
+    const expanded = openRooms.has(r.id);
+    const listId = `ir-list-${r.id}`;
+    const list = h('ol.irows', { id: listId, hidden: !expanded }, ...own.map(row));
+    const head = h('button.iroom-head', {
+      type: 'button',
+      'aria-expanded': String(expanded),
+      'aria-controls': listId,
+      onclick: () => {
+        const show = list.hidden;
+        list.hidden = !show;
+        head.setAttribute('aria-expanded', String(show));
+        if (show) openRooms.add(r.id); else openRooms.delete(r.id);
+      },
+    },
+      h(`span.lamp${lit ? '' : '.dark'}${sealed ? '.sealed' : ''}`, { role: 'img', 'aria-label': t(lit ? 'index.lampLit' : 'index.lampDark') }),
+      h('span.iroom-name', { id: `ir-${r.id}` }, t(r.nameKey)),
+      h('span.iroom-meta', null,
+        h(`span.rstate.${rState}`, null, t(`index.roomState.${rState}`)),
+        h('span.rcount', null, t('index.roomDone', { done: doneCount, total: need.length })),
+        sealed ? h('span.sealchip', null, h('i.seal'), t('index.seals', { n: sealed })) : null));
+    return h(`section.iroom.${rState}`, { 'aria-labelledby': `ir-${r.id}` }, head, list);
   };
 
   const back = h('button.pill.iback', { type: 'button', onclick: onClose }, t('index.back'));
@@ -77,7 +106,8 @@ export function indexView(game, { onPick, onClose }) {
       h('span', null, t('points.of', { n: pointsOf(game, save), total: maxPoints(steps) })),
       complete ? h('b.icomplete', { role: 'status' }, t('index.complete', { n: required.length })) : null),
     h('div.ibody', null, ...rooms.map(group)));
+  lastEl = el;
   const prog = progressUi(game, el); // Export and Import (Spec 7a): two buttons in the summary row, and the page they open over this sheet
   el.querySelector('.isum').append(prog.actions);
-  return { el, focus: () => prog.focus() || (el.querySelector('button.irow.here') ?? back).focus({ preventScroll: true }), reveal: () => el.querySelector('.irow.here')?.scrollIntoView({ block: 'center' }) };
+  return { el, focus: () => prog.focus() || (el.querySelector('.irows:not([hidden]) button.irow.here') ?? el.querySelector('button.iroom-head') ?? back).focus({ preventScroll: true }), reveal: () => el.querySelector('.irows:not([hidden]) .irow.here')?.scrollIntoView({ block: 'center' }) };
 }

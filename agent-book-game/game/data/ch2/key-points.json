@@ -15,28 +15,28 @@
      ]
     },
     {
-     "text": "Every judgment the model makes rests on the information it receives at that moment.",
+     "text": "Every choice the model makes rests on what it knows at that moment.",
      "lines": [
       3,
       3
      ]
     },
     {
-     "text": "Context engineering is the work of selecting, organizing, and updating that information.",
+     "text": "Context engineering means choosing, ordering and updating that information.",
      "lines": [
       3,
       3
      ]
     },
     {
-     "text": "That information includes system instructions, tool definitions, user requests, message history, and task state.",
+     "text": "It covers system rules, tool lists, user requests, past messages and task state.",
      "lines": [
       3,
       3
      ]
     },
     {
-     "text": "Before each model call, the Harness assembles the task background and latest progress into an input.",
+     "text": "Before each model call, the Harness packs the task background and latest progress into one input.",
      "lines": [
       3,
       3
