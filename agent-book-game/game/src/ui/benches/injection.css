@@ -2,7 +2,7 @@
 .capsule.ij { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; overflow: auto; overscroll-behavior: contain; }
 .ij-ask { background: var(--white); border: var(--bw) solid var(--fg); border-left: 8px solid var(--amber); border-radius: var(--r-sm); padding: 3px 10px; font-size: var(--fs-base); line-height: 1.3; }
 .ij-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-.ij-col { display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 6px 10px; min-width: 0; padding: 6px 10px 10px; border: var(--bw) solid var(--fg); border-radius: var(--r-md); background: var(--violet-tint); }
+.ij-col { display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 8px 10px; min-width: 0; padding: 6px 10px 10px; border: var(--bw) solid var(--fg); border-radius: var(--r-md); background: var(--violet-tint); }
 .ij-col.route { background: var(--pink-tint); }
 .ij-cap { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font: 800 var(--fs-base)/1.1 var(--font-head); color: var(--fg); }
 .ij-num { width: 24px; height: 24px; display: grid; place-items: center; border-radius: var(--r-full); background: var(--fg); color: var(--white); font: 800 var(--fs-xs)/1 var(--font-head); }
@@ -21,7 +21,7 @@
 .ij-stow::before { content: "\2726  "; }
 
 /* drop targets: four envelopes (one per outside source, and the open tray), then the gate, the confirm desk and the shredder */
-.ij-targets { display: grid; gap: 6px; min-width: 0; }
+.ij-targets { display: grid; gap: 8px; min-width: 0; }
 .ij-targets.env { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ij-targets.gates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ij-target { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 84px; min-width: var(--tap); padding: 6px 2px; text-align: center; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: inherit; cursor: default; }
@@ -50,8 +50,13 @@
 @keyframes ij-glow { from { box-shadow: 0 0 2px 0 var(--amber); } to { box-shadow: 0 0 9px 3px var(--amber); } }
 
 /* phone 390 x 844: one column, the capsule scrolls; wrap first, then route, then the probe */
+@media (max-width: 900px) {
+  .ij-cols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ij-col { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .ij-targets.env { grid-template-columns: repeat(2, minmax(var(--tap), 1fr)); }
+}
 @media (max-width: 600px) {
-  .capsule.ij { gap: 6px; padding: 8px; }
+  .capsule.ij { gap: 8px; padding: 8px; }
   .ij-ask { font-size: var(--fs-sm); }
   .ij-cols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .ij-col { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 5px 8px 8px; }

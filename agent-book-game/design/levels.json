@@ -1,5 +1,15 @@
 {
   "version": 1,
+  "turnPressure": {
+    "turnPath": ["turn"],
+    "pressurePath": ["pressure"],
+    "checkpoints": [
+      { "turn": 0, "intendedDifficulty": 1 },
+      { "turn": 8, "intendedDifficulty": 2 },
+      { "turn": 16, "intendedDifficulty": 3 },
+      { "turn": 24, "intendedDifficulty": 4 }
+    ]
+  },
   "beats": [
     {
       "id": "opening",
@@ -9,43 +19,86 @@
         "A request is a list of messages with four roles; the system slip comes first and the Clerk forgets everything between calls."
       ],
       "rules": [
-        "K2"
+        "K1",
+        "K2",
+        "K10",
+        "K11",
+        "K31",
+        "K35",
+        "K42"
       ],
       "goal": "Read the first leaflet and open the hatch."
     },
     {
       "id": "bench",
       "kind": "practise",
-      "intendedDifficulty": 1,
+      "intendedDifficulty": 2,
       "newConcepts": [
         "Results find their call by id, every call needs its result, bad arguments get an error result."
       ],
       "rules": [
+        "K3",
         "K4",
         "K5",
         "K6",
-        "K7"
+        "K7",
+        "K9",
+        "K12",
+        "K16",
+        "K18",
+        "K21",
+        "K22",
+        "K24",
+        "K25",
+        "K26",
+        "K27",
+        "K29",
+        "K32",
+        "K33",
+        "K34",
+        "K36",
+        "K37",
+        "K39",
+        "K43"
       ],
       "goal": "Connect each ribbon to its hook, pin what is faulty and send a capsule the Clerk can read."
     },
     {
       "id": "ruling",
       "kind": "practise",
-      "intendedDifficulty": 1,
+      "intendedDifficulty": 3,
       "newConcepts": [],
       "rules": [
-        "K4",
-        "K7"
+        "K8",
+        "K13",
+        "K14",
+        "K15",
+        "K17",
+        "K19",
+        "K20",
+        "K23",
+        "K28",
+        "K30",
+        "K38",
+        "K40",
+        "K41",
+        "K44",
+        "K45",
+        "K46",
+        "K47"
       ],
       "goal": "Read which rule decided the send and the book lines behind it."
     },
     {
       "id": "closing",
       "kind": "climax",
-      "intendedDifficulty": 2,
+      "intendedDifficulty": 4,
       "newConcepts": [],
       "rules": [
-        "K5"
+        "K5",
+        "K20",
+        "K38",
+        "K46"
       ],
       "goal": "Send all three capsules right and light the next step."
     }

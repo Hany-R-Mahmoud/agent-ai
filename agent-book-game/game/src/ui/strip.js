@@ -6,6 +6,6 @@ export function strip({ items, seam = -1, tail = [] }) {
   const slips = items.map((it, i) =>
     h(`div.slip.${it.tone}${it.pinned ? '.pinned' : ''}${i === seam ? '.seam' : ''}`, { 'data-pos': i, ...(it.attrs ?? {}) },
       h('div.slip-head', null, ...(it.head ?? [])),
-      h('div.slip-body', null, ...(it.body ?? []))));
+      h('div.slip-body', it.bodyAttrs ?? null, ...(it.body ?? []))));
   return h('div.capsule', null, h('div.slips', null, ...slips, ...tail));
 }

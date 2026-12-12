@@ -239,7 +239,8 @@ function desk(game) {
     body.unshift(h('small.slipno', { 'aria-hidden': 'true' }, t('bench.slip', { n: pos + 1 })));
     return {
       tone: TONE[m.role], pinned: pinned.has(orig), head, body,
-      attrs: { 'data-drop': `slip:${pos}`, ...(bump === orig ? { 'data-bump': '1' } : {}), ...(drop ? { 'data-msg': `slip:${orig}`, 'data-ga-action': drop, 'data-live': '1', role: 'button', tabindex: 0 } : {}), ...(held?.kind === 'slip' && held.pos === pos ? { 'data-held': '1' } : {}) },
+      attrs: { 'data-drop': `slip:${pos}`, ...(bump === orig ? { 'data-bump': '1' } : {}), ...(held?.kind === 'slip' && held.pos === pos ? { 'data-held': '1' } : {}) },
+      bodyAttrs: drop ? { 'data-msg': `slip:${orig}`, 'data-ga-action': drop, 'data-live': '1', role: 'button', tabindex: 0 } : null,
     };
   });
 

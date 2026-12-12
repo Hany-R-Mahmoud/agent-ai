@@ -1,9 +1,8 @@
 // Room openings: the first time a room's first step opens, its owner art, its name and one Continue. Never again once that step is done.
-// No Save field: "first time" is derived from `done`; `seen` only keeps a room from showing twice in one visit (reload on an unfinished first step shows it again).
+// `s.seenRooms` keeps a room from showing twice in one visit or episode (not written to Save, so reload on an unfinished first step shows it again).
 import { h } from './dom.js';
 import { t } from '../i18n.js';
 
-const seen = new Set();
 // File sizes as delivered: the area image is 1600x1200, every part image 1200x900. CSS only fits them (object-fit), the files are never cropped.
 const SIZE = { 'area-ch2.webp': [1600, 1200] };
 
@@ -11,11 +10,11 @@ const SIZE = { 'area-ch2.webp': [1600, 1200] };
 export function openingFor(chapter, s) {
   if (!s.step || s.solo || s.block > 0 || s.done.includes(s.step)) return null;
   const room = chapter.rooms.find((r) => r.steps?.[0] === s.step);
-  return room && !seen.has(room.id) ? room : null;
+  return room && !(s.seenRooms ?? []).includes(room.id) ? room : null;
 }
 
 export function roomOpening(chapter, room, onContinue) {
-  const go = () => { seen.add(room.id); onContinue(); };
+  const go = (e) => { e?.stopPropagation?.(); onContinue(room.id); };
   const n = chapter.steps.filter((x) => x.room === room.id).length;
   const [width, height] = SIZE[room.art] ?? [1200, 900];
   const btn = h('button.openleaf', { type: 'button', 'data-primary': '', onclick: go }, t('roomOpen.continue'));

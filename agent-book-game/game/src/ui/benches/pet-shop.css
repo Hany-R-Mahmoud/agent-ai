@@ -42,7 +42,7 @@
 .ps-dials { display: flex; flex-wrap: wrap; gap: 8px; }
 .ps-dial { flex: 1 1 220px; background: var(--amber-scrim); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 8px 5px; }
 .ps-dlabel { display: inline-block; width: fit-content; padding: 0 8px; margin-bottom: 2px; background: var(--amber); border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
-.ps-dialrow { display: flex; align-items: center; gap: 4px; }
+.ps-dialrow { display: flex; align-items: center; gap: 8px; }
 .ps-step { width: var(--tap); height: var(--tap); flex: none; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-sm)/1 var(--font-head); color: var(--fg); }
 .ps-step:hover { background: var(--amber-tint); }
 .ps-read { flex: 1; min-width: 48px; height: var(--tap); display: grid; place-items: center; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 800 var(--fs-lg)/1 var(--font-mono); color: var(--fg); }
@@ -74,24 +74,27 @@
 
 /* phone 390 x 844: one column, the capsule scrolls; the question, the sources and the answer first, then the wall as 10 shelves of 44 px */
 @media (max-width: 600px) {
-  .capsule.ps { display: flex; flex-direction: column; gap: 6px; padding: 6px 8px; }
-  .ps-question { padding: 4px 8px; }
+  .capsule.ps { display: flex; flex-direction: column; gap: 6px; padding: 6px; }
+  .ps-question { padding: 3px 6px; font-size: 11px; line-height: 1.15; }
+  .ps-cap { display: none; }
   .ps-lead { display: contents; }
   .ps-question { order: 1; }
-  .ps-work { order: 2; }
-  .ps-wall { order: 3; }
+  .ps-work { order: 2; gap: 6px; }
+  .ps-wall { order: 3; max-height: 156px; overflow-y: auto; padding: 4px 6px; }
   .ps-grid { display: none; }
-  .ps-shelves { display: flex; flex-direction: column; gap: 4px; }
-  .ps-shelf { min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 700 var(--fs-xs)/1 var(--font-body); }
+  .ps-shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ps-shelf { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 6px; background: var(--white); color: var(--fg); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 700 11px/1 var(--font-body); }
   .ps-shelf[aria-expanded="true"] { background: var(--amber); }
-  .ps-dots { display: flex; gap: 3px; }
-  .ps-dots i { width: 9px; height: 9px; border: 1px solid var(--fg); border-radius: 50%; background: var(--white); }
-  .ps-mag { display: grid; grid-template-columns: repeat(5, 56px); gap: 4px; justify-content: center; padding: 6px; background: var(--amber-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); }
+  .ps-dots { display: flex; gap: 2px; }
+  .ps-dots i { width: 7px; height: 7px; border: 1px solid var(--fg); border-radius: 50%; background: var(--white); }
+  .ps-mag { display: grid; grid-template-columns: repeat(5, 56px); gap: 8px; justify-content: center; padding: 6px; background: var(--amber-tint); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); }
   .ps-mag[hidden] { display: none; }
   .ps-mag .ps-cage { width: 56px; height: 56px; gap: 4px; }
   .ps-mag .ps-cage i { width: 20px; height: 20px; }
-  .ps-srcs { grid-template-columns: 1fr; }
-  .ps-src { min-height: var(--tap); flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .ps-srcs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ps-src { min-height: var(--tap); padding: 3px 5px; gap: 2px; }
+  .ps-src small { font-size: 10px; line-height: 1.05; }
+  .ps-answer, .ps-ledger, .ps-events, .ps-tally { padding: 4px 6px; }
   .ps-hint { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
   .ps-hint .putdown { margin: 0; }
 }

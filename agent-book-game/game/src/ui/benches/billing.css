@@ -27,7 +27,7 @@
 .bl-dials { display: flex; flex-wrap: wrap; gap: 8px; }
 .bl-dial { flex: 1 1 260px; background: var(--amber-scrim); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 8px 6px; }
 .bl-dlabel { display: inline-block; width: fit-content; padding: 0 8px; margin-bottom: 3px; background: var(--amber); border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
-.bl-dialrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.bl-dialrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .bl-read { flex: 0 0 auto; min-width: 84px; padding: 0 12px; height: var(--tap); display: grid; place-items: center; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 800 var(--fs-lg)/1 var(--font-mono); color: var(--fg); }
 .bl-step { width: var(--tap); height: var(--tap); flex: none; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); font: 800 var(--fs-sm)/1 var(--font-head); color: var(--fg); }
 .bl-step:hover { background: var(--amber-tint); }
@@ -43,7 +43,7 @@
 
 /* threshold gauge: three zones as wide as the ranges they cover (0-30, 30-60, 60-100), the needle at the ticket's likelihood */
 .bl-gauge { padding-top: 26px; }
-.bl-zones { position: relative; grid-template-columns: 30fr 30fr 40fr; gap: 2px; }
+.bl-zones { position: relative; grid-template-columns: 30fr 30fr 40fr; gap: 8px; }
 .bl-zone { min-height: var(--tap); padding: 6px 4px; }
 .bl-zone.decline { background: var(--pink-tint); }
 .bl-zone.undefined_needs_rule { background: var(--violet-tint); }
@@ -54,7 +54,7 @@
 /* the needle is a pin above the zones, ending on their top edge: a full-height line cut through the zone icon, label and "Here" tag */
 .bl-needle { position: absolute; top: -8px; height: 8px; width: 0; border-left: 4px solid var(--fg); pointer-events: none; z-index: 2; }
 .bl-needle b { position: absolute; top: -21px; left: 0; transform: translateX(-50%); background: var(--fg); color: var(--on-accent); border-radius: var(--r-sm); padding: 0 6px; font: 800 var(--fs-sm)/1.5 var(--font-mono); }
-.bl-ticks { display: grid; grid-template-columns: 30fr 30fr 40fr; gap: 2px; margin-top: 4px; font: 700 var(--fs-xs)/1.2 var(--font-mono); color: var(--fg-soft); }
+.bl-ticks { display: grid; grid-template-columns: 30fr 30fr 40fr; gap: 8px; margin-top: 4px; font: 700 var(--fs-xs)/1.2 var(--font-mono); color: var(--fg-soft); }
 .bl-ticks span:last-child { display: flex; justify-content: space-between; }
 .bl-ticks i { font-style: normal; }
 

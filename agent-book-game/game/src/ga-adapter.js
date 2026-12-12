@@ -3,36 +3,41 @@ const BEAT = { title: 'opening', read: 'opening', bench: 'bench', ruling: 'rulin
 
 export function installGA(game) {
   const params = new URLSearchParams(location.search);
-  const jsonState = () => JSON.parse(JSON.stringify(game.state));
+  const jsonState = () => game.snapshot();
   const idOf = (a) => (typeof a === 'string' ? a : a?.id);
+  const wonNow = () => game.state.finished || (game.state.done.includes(game.state.step) && !game.state.review);
+  const syncFlow = () => {
+    const el = document.documentElement;
+    el.dataset.gaFlow = 'off';
+    el.dataset.gaState = wonNow() ? 'ended' : game.state.phase === 'title' ? 'ready' : game.paused ? 'paused' : 'playing';
+  };
   const api = {
     version: 1,
     withoutNotifications: (run) => game.withoutNotifications(run),
     // ?step=<id> starts on that step (any step, open or not) and the run ends when it is done
     reset(seed) {
       const want = Number.isInteger(seed) ? seed : Number(params.get('seed')) || 1;
-      // no ?step= and no builder ?hook=1: one bench picked by seed, so an agent episode ends and replays the same every time
-      game.reset(want, params.get('step') || (params.get('hook') === '1' ? null : game.episodeStep(want)));
+      // no ?step= and no builder ?hook=1: harness episodes use a blank in-memory save; seed=1 starts cleanly at the title screen
+      game.reset(want, params.get('step'), { scratch: true, episode: params.get('hook') !== '1' });
+      syncFlow();
     },
     state: jsonState,
     // won when the current step is done in this run: a `?step=` run stops there; a full run walks on to the next step.
     // A finished step reopened for review is still being played, so `done` alone does not count.
-    status: () => (game.state.finished || (game.state.done.includes(game.state.step) && !game.state.review) ? 'won' : 'playing'),
+    status: () => (wonNow() ? 'won' : 'playing'),
     legalActions: () => game.legal().map((a) => ({ id: a.id, label: a.label ?? a.id, type: a.id.split(':')[0], ...(a.idle ? { idle: true } : {}) })),
     step: (a) => game.act(idOf(a)),
-    progress: () => {
-      const s = game.state;
-      return s.phase === 'title' ? 0 : s.finished ? 1 : Math.min(0.95, (game.chapter.steps.findIndex((x) => x.step === s.step) + (s.phase === 'ruling' ? 0.6 : 0.2)) / game.chapter.steps.length);
-    },
+    progress: () => game.progressValue(),
     snapshot: () => game.snapshot(),
-    restore: (snap) => game.restore(snap),
+    restore: (snap) => { game.restore(snap); syncFlow(); },
     actionTags: (a) => game.tags(idOf(a)),
     phase: () => BEAT[game.state.phase],
   };
   window.__GA__ = api;
-  // a plain load keeps the game createGame() resumed from the save. A `?fast=1` load is a scripted run (game-api.md): it starts where reset(seed) puts it, so a replay that never calls reset() sees the same first state as the recorded episode
-  // seed 1 (the onboarding check's load) stays at the title: the very start offers the player's 2 choices, not a bench (fix-onboard)
-  if (params.get('step') || (params.get('fast') === '1' && Number(params.get('seed')) > 1)) api.reset();
+  game.subscribe(syncFlow);
+  syncFlow();
+  // a plain load keeps the game createGame() resumed from the save. A `?fast=1` load starts where reset(seed) puts it (including seed=1) so initial load matches __GA__.reset(seed)
+  if (params.get('step') || params.get('fast') === '1') api.reset();
   // Builder-only test hook (?hook=1): jump to any step, finish all 83 in order, read the state. Both work on an in-memory copy of the save.
   if (params.get('hook') === '1') {
     window.__abg = { jump: (step) => game.jump(step), finishAll: () => game.finishAll(), state: jsonState };

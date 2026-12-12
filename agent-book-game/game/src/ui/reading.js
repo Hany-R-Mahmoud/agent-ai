@@ -235,8 +235,9 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpTo = n
   }
 
   // ---- painting ----
-  const title = () => h('h2', null, unit.heading);
+  const title = () => h('h2', game.state.step === 'S001' && (game.state.seenRooms ?? []).includes('entry') && !game.state.done.includes('S001') ? { 'data-ga-confirmed': 'continue' } : null, unit.heading);
   function paintPoints() {
+    const s = game.state;
     page.replaceChildren(
       title(),
       h('span.kplabel', null, t('kp.label')),
@@ -244,7 +245,7 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpTo = n
       h('ol.points', null, ...points.map((p) => h('li', null, h('button.pt', { type: 'button', 'data-ga-action': 'full', 'data-line': p.lines[0], 'data-line-to': p.lines[1], 'data-text': p.text }, p.text)))));
     controls.replaceChildren(
       h('button.tab.back', { type: 'button', 'data-ga-action': 'full', 'aria-label': t('kp.full') }, t('kp.book')),
-      h('button.tab.next', { type: 'button', 'data-ga-action': 'done' }, t('read.done')));
+      h('button.tab.next', { type: 'button', 'data-ga-action': 'done', 'data-ga-prompt': s.step === 'S001' && !s.done.includes('S001') ? 'done' : null }, t('read.done')));
   }
 
   function paint() {
@@ -331,6 +332,7 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpTo = n
     if (!sheet.isConnected) return document.removeEventListener('keydown', onKey); // the app rebuilds the sheet: the old listener retires itself
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || sheet.querySelector('dialog[open]')) return;
     if (e.key === 'Escape') {
+      e.preventDefault();
       if (pop) closeNote();
       else onClose?.();
     } else if (isFull && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
