@@ -165,7 +165,7 @@ function desk(game) {
       h('output.rl-read', { 'aria-label': b[f] === null ? t('loop.unset') : null }, b[f] === null ? '–' : String(b[f])),
       stepBtn(f, 1), stepBtn(f, 5)),
     f === 'totalMessages' ? h('small.rl-start', null, t('loop.start', { n: OPENING })) : null);
-  const lamp = (o) => h(`button.rl-lamp.${o}`, { type: 'button', 'data-rl': `flag-${o}`, 'data-ga-action': `flag:${o}`, 'aria-pressed': String(b.outcome === o), 'aria-label': t(`loop.flag.${o}`), title: t(`loop.flag.${o}`) }, h('span.rl-glyph'));
+  const lamp = (o) => h(`button.rl-lamp.${o}`, { type: 'button', 'data-rl': `flag-${o}`, 'data-ga-action': `flag:${o}`, 'aria-pressed': String(b.outcome === o), 'aria-label': t(`loop.flag.${o}`), title: t(`loop.flag.${o}`) }, h('span.rl-glyph'), h('span.rl-lw', null, t(`loop.word.${o}`)));
   const dials = h('div.rl-dials', null, ...DIALS.map(dial),
     h('div.rl-flag', { role: 'group', 'aria-label': t('loop.f.outcome') }, h('span.rl-dlabel', null, t('loop.f.outcome')), lamp('answered'), lamp('round_limit')));
 

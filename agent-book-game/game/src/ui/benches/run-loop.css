@@ -47,7 +47,7 @@
 .rl-read { flex: 1; min-width: 56px; height: var(--tap); display: grid; place-items: center; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); font: 800 var(--fs-lg)/1 var(--font-mono); color: var(--fg); }
 .rl-flag { display: flex; align-items: center; gap: 10px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); padding: 4px 8px; }
 .rl-flag .rl-dlabel { flex: 1; }
-.rl-lamp { width: var(--tap); height: var(--tap); flex: none; display: grid; place-items: center; border-radius: 50%; border: var(--bw) dashed var(--fg); background: var(--muted); }
+.rl-lamp { min-width: var(--tap); height: var(--tap); flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px 0 10px; border-radius: var(--r-full); border: var(--bw) dashed var(--fg); background: var(--muted); color: var(--fg); font: 700 var(--fs-xs)/1 var(--font-body); } /* fix-play-b: the word beside the icon says what the flag means */
 .rl-lamp[aria-pressed="true"] { border-style: solid; box-shadow: var(--shadow-sm); }
 .rl-lamp.answered[aria-pressed="true"] { background: var(--mint); }
 .rl-lamp.round_limit[aria-pressed="true"] { background: var(--amber); }
@@ -67,11 +67,11 @@
   .capsule.rl { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
   .rl-lanes { display: contents; }
   .rl-lane.roll { order: 1; }
-  .rl-dials { order: 2; }
-  .rl-lane.copy { order: 3; }
+  .rl-dials { order: 3; }
+  .rl-lane.copy { order: 2; } /* fix-play-b: the test lane follows the roll (the order it has in the page), so it is on the first screen */
   .rl-lane { grid-template-columns: minmax(0, 1fr); flex: none; }
   .rl-side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-  .rl-lane.copy .rl-side { flex-direction: column; align-items: flex-start; }
+  .rl-lane.copy .rl-side { flex-direction: row; align-items: center; }
   .rl-tools { grid-template-columns: repeat(5, auto); }
   .rl-go { grid-column: auto; min-width: 88px; }
   .rl-slip { width: 124px; }
