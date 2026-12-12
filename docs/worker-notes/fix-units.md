@@ -27,4 +27,25 @@ Use the log `BF/.logs/verify-1-unit.log` (search for the test name) for the erro
 
 ## For fix-play
 
-Nothing yet (`messages.js` and `run-loop.js` not examined).
+Nothing yet from fix-units. `run-loop.js` was read by fix-units-b: no change needed (see below).
+
+## fix-units-b
+
+Status: DONE. The 10 remaining files pass (logs `BF/.logs/fix-units-b-<file>.log`, all `fail 0`); `node tools/check.mjs` 75 files, 0 failed. Only test files changed: no `game/` or engine file, so the engine and oracle checks were not needed. G3 had no single cause: the reasoning test is stale, the other three fail for three different reasons.
+
+| File:line | Decision | Why |
+| --- | --- | --- |
+| `tests/reasoning.test.mjs:156` | stale test | `d90f27a` (E-04): `refusal()` compares `solve(copy)` with `solve(c)`. `trim-drop-middle` is allowed:false (key: a gap in the middle), and removing T3,T4 is also a gap, so it is refused `same` (the `engine-fix-b` test line 30 asserts the same for T3 vs T2). Test now asserts refusal `same` and `{refused:'same'}`, and keeps the useful partners: T1,T2,T3 (allowed true) and T1 (allowed true). |
+| `tests/cache-share.test.mjs:125` | stale test | `79402bd` (E-03): `refusal()` refuses a copy whose Cache% and Hit% read the same within a tenth. `{requests: 2}` (a blank receipt removed) moves neither gauge. Test asserts `{refused:'same'}` for it and shows the blank-receipt removal beside a moved total (`cachedTokens: 3000, requests: 2` gives 39.6 / 100 / 0). |
+| `tests/engine-fix-a.test.mjs:84` | test wrong from the start (never run, R43) | `attention.refusal` keeps the one-row `near` refusal from `142ac31` (`NEAR = 1`; `engine-fix-a.md`: "the old 'near' stays"). The test's matrix copy changed one first-column row and expected null. Test now asserts `near` for that copy and null for a copy two rows apart with another average. No game change. |
+| `tests/reasoning-bench.test.mjs:106` | stale test | `de8abcd`: `game.act` answers true for every handled tap, and a plugin 'same' result only keeps the probe slip. Test now checks the slip survives a pin tapped where it already sits, and checks the plugin's own `'same'` through a plugin context. (A second probe is not legal: `maxProbes` and the last-lamp rule, so the slip is kept from the first one.) |
+| `tests/cache-cost.test.mjs:64` | stale test | `79402bd` (E-12): the probe no longer lists the faulty stamps, `check().built.misses` keeps them for the ruling (`engine-fix-a` test E-12). Test asserts `misses` is absent from `consequence` and `[2]` on `check(...).built.misses`. The prompt's "domain-fix `18bea36` first-write line" is a different change; it does not affect this test. |
+| `tests/prompt-rules.test.mjs:71` | stale test | `18bea36` made an untouched tray lose (the line above it already asserts that); the old line "an unset tray is an empty tray" contradicted it and failed. Replaced by: an untouched tray earns no `follow` tag. Engine `check` has no `touched` field (that flag lives in the bench), `check(file, {})` is false. |
+| `tests/billing.test.mjs:62` | test wrong from the start (never run, R43) | The expected list was `['avoided','boundary','between','phone']`, but the test sorts the kinds with `.sort()`, which is alphabetical. All four kinds appear. Expected order fixed; engine and key untouched. |
+| `tests/prefix-cache-bench.test.mjs:53` | stale test | `d90f27a` (E-07): a block added at 0 still changes the strip at token 0, like the real strip (`cache-time-in-system`, the time stamp), so the probe is refused `same`, no lamp. Test asserts that, then uses the `undo` tool from `48f4251` (time stamp back to 10:00): `firstChangeAtToken` 6510, one lamp burnt, slip kept by a seam, wiped by a lane edit. |
+| `tests/prompt-rules-bench.test.mjs:29` | stale test | `d90f27a` (E-05): rule-scope copies with the real count are refused. The case is a file read (count 1); `copy:kind:modify` also counts 1, so it is refused `same`. Test asserts that, then uses `copy:kind:retry` (file retry applies no card): `{count: 0}`. Rest of the test unchanged. |
+| `tests/run-loop-bench.test.mjs:43` | test wrong from the start (never run, R43) | `loop-vancouver` reply 1 has two tags. `less` removes one, and when none is left writes the reply as `'final'` (`run-loop.js` `edit`, unchanged since `9d11104`). The test tapped `less:0` twice and expected one tag left. Test now taps once (one tag), again (`'final'`), and checks the stamped copy behind it keeps two tags. Nothing for fix-play. |
+
+For fix-play: nothing. `run-loop.js` and `messages.js` were not changed.
+
+Observation for the lead: the oracle and answer key never covered refusals (they are game rules), so none of these decisions touched `data/`. Several test files still carry the header "Written, not run (R43)"; the stale-vs-wrong split above is how the first real run exposed them.

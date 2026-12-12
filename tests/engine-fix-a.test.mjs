@@ -87,7 +87,9 @@ test('E-06 attention: a copy whose gauge equals the case gauge is refused', () =
   assert.equal(attention.refusal(w, { copy: { weights: [0.1, 0.1, null, 0.2, 0.1], bead: 0.3 } }), null);
   const m = { matrix: [[0.5, 0.5, 0], [0.3, 0.3, 0.4], [0.7, 0.2, 0.1]] };
   assert.equal(attention.refusal(m, { copy: { matrix: [[0.3, 0.3, 0.4], [0.7, 0.2, 0.1], [0.5, 0.5, 0]] } }), 'same'); // first column permuted
-  assert.equal(attention.refusal(m, { copy: { matrix: [[0.9, 0.1, 0], [0.3, 0.3, 0.4], [0.7, 0.2, 0.1]] } }), null);
+  // one first-column row apart stays 'near' (142ac31, kept by 79402bd); two rows apart with another average is shown
+  assert.equal(attention.refusal(m, { copy: { matrix: [[0.9, 0.1, 0], [0.3, 0.3, 0.4], [0.7, 0.2, 0.1]] } }), 'near');
+  assert.equal(attention.refusal(m, { copy: { matrix: [[0.9, 0.1, 0], [0.3, 0.3, 0.4], [0.1, 0.2, 0.7]] } }), null);
 });
 
 test('E-08 layout: another field set with the same product is refused', () => {

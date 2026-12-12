@@ -126,7 +126,9 @@ test('the what-if reads both gauges on the copy: the total moves Cache% only, a 
   const c = byId('share-kimi-baseline');
   assert.deepEqual(consequence(c, { copy: { cachedTokens: 3000 } }), { cachePercent: 39.6, hitPercent: 100, requestsWithoutVerdict: 1 });
   assert.deepEqual(consequence(c, { copy: { requestsWithHit: 1, requestsWithMiss: 1 } }), { cachePercent: 10.1, hitPercent: 50, requestsWithoutVerdict: 1 });
-  assert.deepEqual(consequence(c, { copy: { requests: 2 } }), { cachePercent: 10.1, hitPercent: 100, requestsWithoutVerdict: 0 }); // a blank receipt removed
+  // 79402bd (E-03): a copy that leaves both gauges where they are is refused, so a lone blank receipt removed shows nothing.
+  assert.deepEqual(consequence(c, { copy: { requests: 2 } }), { refused: 'same' });
+  assert.deepEqual(consequence(c, { copy: { cachedTokens: 3000, requests: 2 } }), { cachePercent: 39.6, hitPercent: 100, requestsWithoutVerdict: 0 }); // a blank receipt removed beside a moved total
   const none = byId('share-sliding-window'); // no receipts: only the total can be slid
   assert.deepEqual(consequence(none, { copy: { cachedTokens: 2000 } }), { cachePercent: 89.9 });
   assert.deepEqual(consequence(none, { copy: { requests: 2 } }), { refused: 'invalid' });

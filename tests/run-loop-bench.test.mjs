@@ -47,9 +47,12 @@ test('lane tools stay in hand, edit the copy only, and give no K tag', () => {
   assert.equal(g.state.held.tool, 'stamp');
   assert.equal(g.state.build.copy.length, 4);
   assert.deepEqual(g.tags('stamp:0'), []);
-  tap(g, 'pick:less', 'less:0', 'less:0');
-  assert.equal(g.state.build.copy[0].tool_calls?.length, 1);
-  assert.equal(g.state.build.copy[1] === 'final' || g.state.build.copy[1].tool_calls.length < 2, true);
+  // the real reply 1 has two tags: one `less` leaves one, a second leaves none, which the lane writes as the final reply (run-loop.js `edit`, 9d11104; the test counted one tag after two taps)
+  tap(g, 'pick:less', 'less:0');
+  assert.equal(g.state.build.copy[0].tool_calls.length, 1);
+  tap(g, 'less:0');
+  assert.equal(g.state.build.copy[0], 'final');
+  assert.equal(g.state.build.copy[1].tool_calls.length, 2); // the stamped copies behind it are untouched
   assert.equal(JSON.stringify(g.state.case.modelReplies), real);
   tap(g, 'cancel');
   assert.equal(g.state.held, null);

@@ -81,7 +81,8 @@ test('check is true for the key build, false for the trap builds, with the tags'
   assert.deepEqual(actionTags(file, { applies: ['N3'] }), ['K24:violate']);
   assert.equal(check(file, { applies: [] }).ok, true); // no rule applies
   assert.equal(check(file, {}).ok, false); // an untouched tray (no answer given) never wins a "no rule" draw
-  assert.equal(check(file, {}).ok, true); // an unset tray is an empty tray
+  // 18bea36: the old "an unset tray is an empty tray" line contradicted the one above; an untouched tray also earns no follow tag.
+  assert.deepEqual(actionTags(file, {}), []);
   const get = byId('scope-get-timed-out');
   assert.deepEqual(check(get, { applies: ['N1', 'N2', 'N3'] }).extra, ['N3']);
   assert.equal(check(get, { applies: ['N2', 'N1'] }).ok, true); // order does not matter

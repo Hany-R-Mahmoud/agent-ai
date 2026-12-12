@@ -111,9 +111,14 @@ test('S026 edit: an untouched copy is refused with no lamp; a moved pin burns on
   tap(g, 'pin:m3', 'probe');
   assert.deepEqual(g.state.probe.consequence, { change: 'm3', invalidated: ['T3', 'T4', 'T5'], result: 'error_400' });
   assert.equal(g.state.lamps, 2);
+  // de8abcd: the game's act answers true for every handled tap; a move that changes nothing ('same' from the plugin) keeps the probe slip.
+  assert.equal(g.act('pin:m3'), true);
+  assert.equal(g.state.probe.consequence.change, 'm3');
   assert.equal(g.act('pin:append'), true); // a changed copy wipes the probe slip
   assert.equal(g.state.probe, null);
-  assert.equal(g.act('pin:append'), 'same');
+  const m = ctxOf('bind-edit-system');
+  assert.equal(plugin.act(m, 'pin:append'), true);
+  assert.equal(plugin.act(m, 'pin:append'), 'same');
 });
 
 test('S026 edit: only the pinned block cracked is the K23 trap; the key build follows', () => {

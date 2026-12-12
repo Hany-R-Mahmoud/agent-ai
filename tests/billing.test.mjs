@@ -77,7 +77,7 @@ test('odd seeds are counter-cases of four kinds: a 0.30 or 0.60 boundary, a like
       assert.deepEqual(c.rules, ['K27']);
     }
   }
-  assert.deepEqual([...kinds].sort(), ['avoided', 'boundary', 'between', 'phone']);
+  assert.deepEqual([...kinds].sort(), ['avoided', 'between', 'boundary', 'phone']); // `.sort()` is alphabetical
 });
 
 test('even seeds draw every kind and the phone minutes stay in 1 to 180', () => {

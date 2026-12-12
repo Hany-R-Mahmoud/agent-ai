@@ -52,9 +52,13 @@ test('a seam after the first change is wrong and tagged violate; the retry is a 
 
 test('placing the scissors keeps the probe slip; a lane edit wipes it', () => {
   const g = bench();
+  // d90f27a (E-07): a block added at 0 still changes the strip at token 0, like the real strip, so that probe is refused; undo (48f4251) moves it.
   tap(g, 'pick:add', 'add:0', 'probe');
+  assert.equal(g.state.probe.refused, 'same');
+  assert.equal(g.state.lamps, 3);
+  tap(g, 'pick:drop', 'drop:0', 'pick:undo', 'undo:0', 'probe'); // the added block goes, the time stamp goes back to the old strip's
   assert.equal(g.state.lamps, 2);
-  assert.equal(g.state.probe.consequence.firstChangeAtToken, 0);
+  assert.equal(g.state.probe.consequence.firstChangeAtToken, 6510);
   tap(g, 'cancel', 'seam:1');
   assert.ok(g.state.probe);
   tap(g, 'pick:drop', 'drop:0');
