@@ -135,3 +135,4 @@
   .sc-tape { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sc-dials { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 340px) { .sc-steps { gap: 0; } } /* fix-phone-b: six 44 px targets need the whole row at 320 */

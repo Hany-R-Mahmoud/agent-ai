@@ -84,7 +84,7 @@ button.ly-field:disabled { background: var(--muted); border-style: dashed; box-s
   .ly-dial { order: 2; }
   .ly-lane.copy { order: 3; }
   .ly-note { order: 4; }
-  .ly-strip { flex-direction: column; overflow-x: hidden; padding: 6px; gap: 6px; }
+  .ly-strip { flex: none; flex-direction: column; overflow-x: hidden; padding: 6px; gap: 6px; } /* flex: none, so the capsule scrolls to the last slip instead of the strip clipping it (fix-phone-b) */
   .ly-strip > li { flex: none; max-width: none; min-width: 0; }
   .ly-slip { grid-template-columns: 28px 1fr auto; grid-template-rows: auto; align-items: center; min-height: var(--tap); padding: 2px 6px 2px 8px; }
   .ly-name { grid-column: auto; }

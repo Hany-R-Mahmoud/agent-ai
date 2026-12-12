@@ -182,17 +182,17 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
 /* phone 390 x 844 */
 @media (max-width: 600px) {
   .pipe, .hallmap, .skipnote, .hatch::before, .hatch::after, .title::before, .title::after { display: none; }
-  .hatch { height: var(--hatch-h); }
-  .window { left: 16px; top: 12px; width: 170px; height: 258px; }
-  .sill { left: 8px; top: 268px; width: 186px; height: 14px; }
-  .pile { left: 126px; top: -13px; width: 44px; }
-  .ticket { left: 204px; top: 12px; width: 172px; height: 108px; font-size: var(--fs-base); padding: 6px 10px; line-height: 1.2; overflow: hidden; }
+  /* every phone hatch (bench, lab, bare): the Clerk's window is one column (--col, 84 to 134 px by width) and the note and hall map flow beside it, so the band fits any width from 320 up */
+  .hatch { --col: clamp(84px, calc(71vw - 143px), 134px); height: auto; min-height: calc(var(--col) * 1.28 + 22px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 4px 8px; padding: 8px 8px 8px calc(var(--col) + 16px); }
+  .window { left: 8px; top: 8px; width: var(--col); height: calc(var(--col) * 1.28); }
+  .hatch .window .clerk { width: calc(var(--col) - 22px); height: calc((var(--col) - 22px) * 4 / 3); }
+  .sill { left: 2px; top: calc(var(--col) * 1.28 + 4px); width: calc(var(--col) + 12px); height: 12px; }
+  .pile { left: calc(var(--col) - 36px); top: -11px; width: 36px; }
+  .hatch .ticket, .hatch .hallmap { position: static; }
+  .hatch .hallmap { margin-top: 4px; }
+  .hatch .ticket { grid-column: 1 / -1; width: auto; height: auto; max-height: none; padding: 4px 10px 6px; font-size: var(--fs-sm); line-height: 1.2; overflow: visible; }
   .ticket .eg { display: block; margin: 2px 0 0; width: max-content; }
-  .tube { left: 204px; top: 130px; width: 172px; }
-  .lampcap.l1 { left: 204px; top: 172px; } .lampcap.l2 { left: 204px; top: 196px; }
-  .lamps { left: 204px; top: 216px; gap: 10px; }
   .lamp { width: 36px; height: 36px; }
-  .coldmark { left: 204px; top: 262px; }
   .desk { padding: 8px; grid-template-columns: 1fr auto 76px; grid-template-rows: 1fr auto; gap: 6px 8px; }
   .capsule { grid-column: 1 / -1; padding: 8px 8px 6px 12px; border-radius: var(--r-md); overflow: auto; }
   .slips { flex-direction: column; gap: 6px; height: auto; padding-right: 56px; }
@@ -378,7 +378,7 @@ button.irow:hover { background: var(--violet-tint); }
 .probeslip li + li { margin-top: 2px; }
 @media (max-width: 600px) {
   .leaf .lfw { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .hallmap { display: flex; left: 204px; top: 268px; gap: 9px; }
+  .hallmap { display: flex; gap: 9px; }
   .hallmap > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hallmap .lamp { width: 14px; height: 14px; box-shadow: none; }
   .hallmap .lamp::after { display: none; }
@@ -422,16 +422,11 @@ button.irow:hover { background: var(--violet-tint); }
   .tol code.txt { display: block; }
   .tol .rid { display: block; }
   .tol .rid::before { content: none; }
-  /* the working hatch on a phone: the Clerk's window is one column (--col, 100 to 134 px by width) and everything else flows beside it, so the band fits any width from 320 up */
-  .hatch.work { --col: clamp(84px, calc(71vw - 143px), 134px); height: auto; min-height: calc(var(--col) * 1.28 + 22px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: center; gap: 4px 8px; padding: 8px 8px 8px calc(var(--col) + 16px); }
-  .hatch.work .window { left: 8px; top: 8px; width: var(--col); height: calc(var(--col) * 1.28); }
-  .hatch.work .window .clerk { width: calc(var(--col) - 22px); height: calc((var(--col) - 22px) * 4 / 3); }
-  .hatch.work .sill { left: 2px; top: calc(var(--col) * 1.28 + 4px); width: calc(var(--col) + 12px); height: 12px; }
-  .hatch.work .pile { left: calc(var(--col) - 36px); top: -11px; width: 36px; }
-  .hatch.work .ticket, .hatch.work .pnote, .hatch.work .tube, .hatch.work .lamps, .hatch.work .lampcap, .hatch.work .hallmap { position: static; }
-  .hatch.work .ticket { grid-column: 1 / -1; width: auto; height: auto; max-height: none; padding: 4px 10px 6px; font-size: var(--fs-sm); line-height: 1.2; overflow: visible; }
+  /* the working hatch: the ticket, note, tube and lamps flow in the grid set up for every hatch above */
+  .hatch.work { align-content: start; }
+  .hatch.work .pnote, .hatch.work .tube, .hatch.work .lamps, .hatch.work .lampcap { position: static; }
   .hatch.work .ticket small { font-size: var(--fs-xs); letter-spacing: .02em; margin-bottom: 1px; }
-  .hatch.work .pnote, .hatch.work .lampcap.l2, .hatch.work .hallmap { grid-column: 1 / -1; }
+  .hatch.work .pnote, .hatch.work .lampcap.l2, .hatch .hallmap { grid-column: 1 / -1; }
   .hatch.work .pnote { width: auto; }
   .hatch.work .tube { order: 1; width: auto; min-width: 56px; height: 34px; }
   .hatch.work .lamps { order: 2; grid-column: 2; }
@@ -484,7 +479,7 @@ svg.over .rb-dot { stroke-width: 3; } svg.over .rb-dot.c0 { fill: var(--pink); }
   .tol .rid::before { content: none; }
   .hatch.note .ticket .cs { display: none; }
   .hatch.work.note .hallmap { display: none; } /* the rail and the index already show where the player is; its row pays for the progress note */
-  .rail { mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 14px), transparent); scroll-snap-type: x mandatory; scroll-padding-left: 12px; }
+  .rail { mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 30px), transparent); scroll-snap-type: x mandatory; scroll-padding-left: 12px; }
   .rail > .tag { scroll-snap-align: start; }
   .rail::after { content: ""; flex: none; width: calc(100% - 66px); } /* room to scroll the last chip to the left edge, so a chip is never cut there */ /* the strip scrolls sideways: the faded edges show it */
 }
@@ -510,9 +505,6 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
 .endspot.hole { width: 148px; padding: 6px; gap: 4px; justify-content: flex-start; }
 .endspot.hole .waits { width: 100%; }
 .endspot.hole .waits .idt { max-width: 100%; }
-.endspot .cuetxt { padding: 2px 8px; font-size: var(--fs-xs); font-weight: 700; line-height: 1.2; text-align: center; color: var(--fg); background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-sm); }
-.endspot[data-cue] .pinicon { outline: 3px solid var(--violet-deep); outline-offset: 3px; }
-@media (prefers-reduced-motion: no-preference) { .endspot[data-cue] .pinicon { animation: target-pulse 1s ease-in-out infinite; } }
 /* first capsule: tags pointing at the parts */
 .capsule.intro { padding-top: 40px; padding-bottom: 76px; }
 .capsule.intro .slips { height: 200px; }
