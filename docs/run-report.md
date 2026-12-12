@@ -4,7 +4,7 @@ Runner: Codex, GPT-6.2 Sol, medium.
 
 Written by the runner, read by the dispatcher. Plan: `docs/runbook-remaining.md`. A step is DONE only with evidence. The dispatcher re-checks each acceptance line itself (git log, files, processes).
 
-Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
+Statuses: TODO, DOING, DONE, BLOCKED, PAUSED. Runner: update after every step.
 
 ## Stage A: until OWNER GATE 4 is open
 | ID | Step | Status | Evidence (command, output tail, paths, commit) | Acceptance (what the dispatcher checks) |
@@ -19,7 +19,7 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 | ID | Step | Status | Evidence | Acceptance |
 |---|---|---|---|---|
 | B1 | Record the owner's verdict | DONE | `npx ga build-id agent-book-game` matched the Gate 4 digest. A text comparison confirmed the wording in `docs/gate4-feedback.md` matches `agent-book-game/requirements.json` verbatim. `npx ga spec-check agent-book-game --lint` returned “contract is well formed.” `kill -TERM 41030` stopped the review server and command session 40015 exited 143. | owner's exact words stored; build ID recorded; nothing invented |
-| B2 | Fixes the owner asked for | BLOCKED | Reading, backgrounds, bench UI, modal and the latest engine fixes are integrated. The harness retry on the only enabled Gemini provider returned “Verify your Google account, then retry this turn.” Its worktree at `ba98f80` is clean. | each feedback item mapped to a commit or a stated reason; check 75+/0 after merges |
+| B2 | Fixes the owner asked for | PAUSED | The owner stopped repairs for handover. Reading, backgrounds, bench UI, modal and engine fixes are integrated. The latest harness changes are still in the worker checkout. See the handover below. | each feedback item mapped to a commit or a stated reason; check 75+/0 after merges |
 | B3 | Re-run stale reviews, then `ga verify` | TODO | | `qa/review.json`, `qa/art-review.json`, a blind result dated after the last code commit; `ga verify` log in `.logs/` |
 | B4 | P5 Finish | TODO | | sweep, speed pass, `DESIGN.md`, fresh-eyes result, `AGENTS.md` `## This build`; committed |
 | B5 | Finish check | TODO | | `owf.py status`: database none, 0 uncommitted, `Done with deferred blockers: N`; last commit `FINISHED` |
@@ -79,3 +79,16 @@ Use the Gate 4 report as the baseline. Record a commit and direct check for each
 - Stage B starts from the verified Gate 4 baseline. Findings stay open until a check confirms the fix.
 - Room-round `ga verify --only assets,world,art,i18n` passed i18n after fixing K26 phone ruling and desktop billing hint clipping. World fill passed on desktop, while phone median was 44% against 50% and world actions were 20/50 against 60%. A9 had 28 failures, 25 in billing and prefix-cache panels. Bench round owns the residual layout and hit-area findings. Raw worker results are saved in `.logs/gate4-rooms-r1-art-world.json` and `.logs/gate4-rooms-r1-motion.json`.
 - Reading round could not collect harness stills. `ga.mjs shots agent-book-game` stayed at 0% CPU for 120 seconds and produced no `qa/shots`. Browser assertions independently passed the listed reading scenarios. The harness round owns the shots diagnosis.
+
+## Gate 4 handover
+
+The owner asked to stop repairs and verification and carry forward the current work. Stage A and B1 are complete. B2 is paused. B3–B5 remain open. `REPORT.md` is the baseline findings report. Its first line is from the report-drafting round and does not close Gate 4.
+
+- Main checkout was at `a7c7fdc` on `main` at handover. Its only local change at inspection was this report. `e014989` integrated the bench and modal fixes. A Chromium review found opaque ruling content and an 82% dim layer on desktop and phone. `c1fd231` carries the subsequent canvas, attention and case-loading fixes. The last recorded package check was 77 files checked with zero failures, before the worker changes.
+- Worker checkout is `/Users/hanyramadan/.t3/worktrees/agent-book-game/t3-9eef6765-c15cad1d833003fe`, branch `t3/gate4-harness-r1`, based on `a7c7fdc`. Changes cover episode definitions, adapter controls and state, room-opening and reading controls, six opening and twelve billing animation cases, bench layouts and the generated service worker. The new test is `tests/gate4-harness.test.mjs`. The QA subset and `node_modules` are also untracked. The worker reported stopping its remaining verification job and finding no active test or browser processes. Its changes remain uncommitted and unmerged. Preserve the checkout until the receiving agent has collected its changes.
+- On its final checkout the worker reported package check 77/77 (`.logs/check-final.txt`), unit tests 428/428 (`.logs/unit-final.txt`), serial journeys 58/58 (`.logs/e2e-final.txt`), contract lint passed (`.logs/spec-check-final.txt`), and 51 responsive UX samples with no U7, U8 or U28 findings (`.logs/ux-final.txt`). The UX probe was a separate diagnostic. The full harness UX suite remains pending.
+- The last `ga verify` command passed launch, restart, onboarding, controls, input, render, readability and feel (16.4 ms p95), then was stopped during `difficulty`, before `outcome` and `anim` (`.logs/ga-final.txt`). Before the last CSS fix, `difficulty` passed and `outcome` failed with `no agent ever lost` (`.logs/ga-diff.txt`). The isolated animation run passed 18 cases (`.logs/ga-anim2.txt`). An earlier combined run had an intermittent `opening-continue` failure (`.logs/ga-all-pass.txt`).
+- The worker identified possible issues in the installed Game-Anything package. Its report points to loss handling in `ux.mjs:344,929,996` and `suites.mjs:460`, the dominance run size and random fallback in `suites.mjs:985-1009`, and the ground-truth coverage threshold in `suites.mjs:538`. These are worker findings for the receiving agent. Full UX, ground truth, dominance, shots, and fresh spec, art and blind reviews remain open.
+- The worker's final report contains the file list, test commands, log paths and suggested next steps. [Resume harness repairs after Gemini verification](t3-thread://v2/55a3d34f-34d2-4ec3-bf31-c90ca908aa55/thread:delegated-task:command%3Amcp%3A4a4e6681-255d-4fa1-ab2e-2d4677ca0164%3Adelegate-task%3A29a76942-1005-4ce0-9646-7deab24b4bc7)
+
+If work is authorized again, start with the worker's final report and diff against `a7c7fdc`. Use `docs/briefs/gate4-harness-r1.md` to reconcile unresolved checks before taking in the reviewed changes. Follow `docs/runbook-remaining.md` for the final candidate reviews, verification and completion record.
