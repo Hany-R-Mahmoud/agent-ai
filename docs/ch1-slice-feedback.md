@@ -23,3 +23,12 @@ Date: 2026-12-12. Build: `sha256:f52b70bb57eefe0101127d331b5862b76046cfeda188035
 ## Round 2
 
 Build `sha256:8fddc8d4f98ce30d3a79499d3ab5424faf8c603234f4861c861789614e928359`. Verdict: approve. Owner's exact words: "approved, build the remaining 4 rooms".
+
+## Round 3 (screenshots after the owner art, 2026-12-12)
+
+Owner's exact words:
+
+- U33: طيب هو في ملاحظة من الـ screenshots اللي أنت عرضتها للـ different pages والـ screens، بعد ما حطيت الـ visual assets. هي ما زالت نفس الملاحظة تقريبًا وهي الـ opacity: الـ layer اللي فوق بده يبقى دائمًا مختلط بالـ layer اللي تحت وبيبقى صعب إن أنت تفرق ما بينهم. والـ text content بيتداخل مع الأشكال اللي موجودة في الخلفية.
+- U34: كمان أنت بتفقد إحساسك بالأجزاء الخاصة باللعبة نفسها والـ pointers أو المحاولات أو زرار الـ send، يعني الـ layer اللي فوق. كلها بتختلط مع الـ background الورق فممكن ندور على حل ليها.
+
+Reading (lead): the play layer (text, panels, lamps, attempts, Send, pointers) is not separated from the backdrop and the paper background. Fix: two clear layers in both chapters. Backdrop pushed back (dimmed and softened under a scrim); every piece of the play layer on a solid, opaque surface with a firm border and shadow; no text directly on art; decorative background dots kept out of play areas.

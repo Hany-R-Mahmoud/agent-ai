@@ -26,3 +26,14 @@ Read `docs/briefs/ch1-d-common.md` (and the `ch1-common.md` it points to), then 
 ## Reply
 
 12 lines or fewer: each of the six items (done / not, file), unit totals, J11 result, screenshot folder, anything left.
+
+## Added by the lead: item 7, layer separation (owner words U33, U34 in `docs/ch1-slice-feedback.md`, round 3)
+
+The owner says the top layer blends into the layer under it: text runs over shapes in the backdrop, and the game parts (lamps/attempts, pointers, Send, slips, cards) get lost against the paper background and the art. Fix it in both chapters, with CSS and layout only (`*.css`, and `app.js`/`stage.js` only if a wrapper element is needed):
+
+1. Backdrop layer: put the room art and the paper pattern behind a scrim so it reads as background: dim and soften it (for example a slate or cream overlay at 55-70% plus a small blur or reduced saturation on the art). It stays recognisable but quiet.
+2. Play layer: every panel, slip, card, bin, lamp row, stars/points pill, hint line, ruling and the Send control sits on a solid, fully opaque surface (no transparency on surfaces or text), with the existing 2px slate border and hard offset shadow, so its edge is clear against any art.
+3. No text directly on art or on the dotted paper: any line of text that sits on the background gets its own opaque surface.
+4. Decorative background dots/circles: none inside or behind play areas; keep them only in empty margins, still (U28).
+5. Contrast: text on its surface meets WCAG AA (4.5:1 body, 3:1 large and UI edges); measure a few with a script and report.
+6. Before and after screenshots at 1280×800 and 390×844: hall, Chapter 1 opening, one reading page and one bench in each Chapter 1 room, Chapter 2 S007 and one Chapter 2 reading page. Look at each and say in your notes whether every control is easy to tell apart from the background.
