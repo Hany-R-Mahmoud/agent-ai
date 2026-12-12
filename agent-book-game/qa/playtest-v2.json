@@ -1,96 +1,94 @@
 {
   "session": {
-    "id": "46042c9b-a7ec-49f3-a962-7ac3eeec506e",
-    "buildDigest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062"
+    "id": "314b329d-e313-4d8f-b29e-5244a6fde456",
+    "buildDigest": "sha256:a43fc9a2db051572565f3277b5ca18f44c851811ae65ce9cc7b7e56d4607ec02"
   },
-  "packId": "dec7cc07-cbb4-4ee1-a31f-b1de7d8a42f8",
-  "player": "blind-agent-2",
+  "packId": "fc9dc5b3-1043-4d5c-9f72-28ca514d623c",
+  "player": "blind-agent-round-3",
   "source": "agent",
   "reachedEnding": false,
   "firstPlay": {
-    "goal": "The title said: read the leaflets at the hatch, then check the capsules that come down the tube. I took it as a reading-then-checking job at a clerk's counter and pressed the big Open the hatch button, the only obvious control.",
-    "firstAction": "Pressed Open the hatch, then Continue on the room card, then read leaflet 1 and pressed Done.",
-    "result": "Four leaflets in a row (two at the hatch, four in the Tube Room) before the first bench. First bench (capsule 1 of 3) is a message list with a missing tool result; I pinned the empty End slot by guessing and got 3 stars with a plain ruling. Later benches (swap two ribbons, run-loop dials, attention weights) all gave 3 stars after the Clerk's rulings explained each one. I got through the Hatch, the Tube Room and the first bench of the Warm Shelf, then the step cap stopped me. I did not reach the chapter end.",
-    "startShot": "qa/blind/play-9b4fdz/1.png",
-    "resultShot": "qa/blind/play-9b4fdz/2.png"
+    "goal": "At the title I understood I was about to work a clerk's hatch: read leaflets, then check capsules that come down a tube. I was unsure what 'check' would mean. I tried the big purple 'Open the hatch' button first.",
+    "firstAction": "Tapped 'Open the hatch'; a room card (Entry, 2 steps) appeared, then Continue opened a leaflet with tappable key points.",
+    "result": "Did not reach the chapter end (step cap). At 1280x800 I played the Entry and Tube Room rooms in full (Messages bench and Run Loop bench, 3 capsules each, 3 stars each, one Lab card skipped) and, in the Warm Shelf room, the Attention bench (3 stars each) and capsule 1 of the Reasoning bench (step 5 of 17 in that room). Warm Shelf is the 3rd of 8 rooms on the hall map, so roughly a third of the chapter was played. The loop of read a leaflet, fix or read a slip, pull Send, read a short ruling felt clear and kept a steady pace.",
+    "startShot": "qa/blind/play-Y7x1s4/1.png",
+    "resultShot": "qa/blind/play-Y7x1s4/2.png"
   },
   "issues": [
     {
       "severity": "P2",
-      "repro": "Tube Room bench 5 capsule 1: the text 'Every call needs a result of its own. Look for what is wrong, then fix it. A pin marks a fault you cannot fix' never says that the dashed End slot is where the missing weather result sits or that you should pin it. I only found it by tapping the dashed End box.",
-      "consequence": "The first real move of the game is a guess; the right move (pin the missing result) cannot be worked out from the words on screen.",
-      "evidence": "qa/blind/play-9b4fdz/3.png"
+      "repro": "Attention bench, capsule 2 (1280x800): the question asks what the query at 'position 1 ('s)' can read, but the blocks are numbered 1 to 4 and 's is block 2; the ruling then says 'Block 2, 's'.",
+      "consequence": "Position numbering is off by one between the question and the labels, so a new player can shutter the wrong blocks.",
+      "evidence": "qa/blind/play-Y7x1s4/3.png"
     },
     {
       "severity": "P2",
-      "repro": "Warm Shelf bench 3 (attention): two dials are on screen, HIDDEN WEIGHT on the top row and BEAD ON THE TEST ROW on the test lane, and the prompt says 'Slide the bead into the gap so the row sums to 1'. The ruling only graded the hidden weight (0.15); the bead dial was not judged.",
-      "consequence": "Player cannot tell which dial counts; the prompt words point at the one that is not graded.",
-      "evidence": "qa/blind/play-9b4fdz/4.png"
+      "repro": "Run Loop bench, capsules 1 to 3: 'Set the three dials and the flag from the roll'. Dials start blank; Total messages needs 2 start slips plus replies plus tool messages, only explained by a small caption under the dial. 18 needs about 6 taps; capsule 3 (9 replies, 8 searches then a final) has a trap that is only explained by the leaflet cap rule.",
+      "consequence": "Feels like filling in a quiz form rather than a move; a new player has to infer the arithmetic and the cap. Solved by trial.",
+      "evidence": "qa/blind/play-Y7x1s4/4.png"
     },
     {
       "severity": "P2",
-      "repro": "Tube Room capsule 2: after the first ribbon is moved the hint changes to 'Slip 4 and Slip 5 both hang on get_weather' and (at 1280x800) the hooks and ribbon ends shift position, so a second tap pair aimed at the old positions hits nothing.",
-      "consequence": "Player taps empty space; only the hint line says anything. The hint itself is good, the moving targets are not.",
-      "evidence": "qa/blind/play-9b4fdz/5.png"
+      "repro": "Reasoning bench capsule 1 (1280x800): all six doors on the Service wall (Gate, 400 stamp, Bin, Broken seal, Question slip, Tool bell) are disabled until the capsule is picked up; then the player taps one. The door names are jargon (Broken seal, Tool bell) with a one-line hint each.",
+      "consequence": "Reads as a menu of six answers rather than a move; the right door is only guessable from the leaflet. Still recoverable.",
+      "evidence": "qa/blind/play-Y7x1s4/5.png"
     },
     {
       "severity": "P2",
-      "repro": "Tube Room capsule 3 had nothing wrong (the list was already correct) but the prompt still says 'Look for what is wrong, then fix it'.",
-      "consequence": "A player who hunts for a fault may pin or move something and lose a lamp; the answer 'send it as it is' is only revealed after the ruling.",
-      "evidence": "qa/blind/play-9b4fdz/6.png"
-    },
-    {
-      "severity": "P2",
-      "repro": "Lots of reading before play: 2 leaflets at the hatch, then 4 leaflets in the Tube Room ('leaflet 1 of 6 before the first capsule'), each with 4 to 6 key points. The Warm Shelf then opens with 17 steps in one room, and the step dock runs off the right edge at 1280 wide (the Index button sits past the edge).",
-      "consequence": "First bench arrives after about 6 screens of text; the 17-step room dock cannot be seen whole.",
-      "evidence": "qa/blind/play-9b4fdz/7.png"
+      "repro": "Reasoning bench at 390x844: the Service wall (doors) and the Probe button sit below the fold of the scrolling play pane; the on-screen text says 'tap the door where it ends' but only the capsule and the test lane are visible first.",
+      "consequence": "A phone player has to know to scroll the play area to find the doors; nothing points at it. After pick-up the doors scroll into view in my run, so it is recoverable.",
+      "evidence": "qa/blind/play-Y7x1s4/6.png"
     },
     {
       "severity": "P3",
-      "repro": "Tube Room bench 7 (run loop) ending flag: two round icon buttons, a tick and a square, with no visible words. The meaning shows only as a tooltip. The roll on the capsule 2 board is cut off at the right edge with no scroll cue.",
-      "consequence": "Player has to guess what tick and square mean; replies 5 to 8 can be missed.",
-      "evidence": "qa/blind/play-9b4fdz/8.png"
+      "repro": "Messages bench, capsule 1: instruction says 'A pin marks a fault you cannot fix', and the first move is to pin the dashed End slot. 'Pin' is an unusual verb for 'flag as faulty'.",
+      "consequence": "Short hesitation, solved by the text next to the slot. Not blocking.",
+      "evidence": "qa/blind/play-Y7x1s4/7.png"
     },
     {
       "severity": "P3",
-      "repro": "Reload the page mid-bench: ribbons and pins reset, and after a wrong Send the lamps show 3 lit again (the ruling had said 2 of 3 lit and 'later benches start with one lamp less').",
-      "consequence": "A refresh quietly erases the lamp penalty the game just announced.",
-      "evidence": "qa/blind/play-9b4fdz/9.png"
+      "repro": "Ruling card after the last capsule of a bench reads 'Stars for this capsule: 3 This bench is filed: +1 point.' with no separator between the two sentences.",
+      "consequence": "Looks like a missing full stop or line break.",
+      "evidence": "qa/blind/play-Y7x1s4/8.png"
     },
     {
       "severity": "P3",
-      "repro": "Rulings say 'Slip 4' and 'Slip 5' but the cards on the board carry no slip number.",
-      "consequence": "Player cannot map the Clerk's wording to a card without guessing.",
-      "evidence": "qa/blind/play-9b4fdz/10.png"
+      "repro": "Ruling card primary button reads 'On to leaflet S008' (and 'S010'), an internal slip id, while the leaflet itself is titled with its topic.",
+      "consequence": "Code-like label where a topic name would read better.",
+      "evidence": "qa/blind/play-Y7x1s4/9.png"
     },
     {
       "severity": "P3",
-      "repro": "At 390x844 the run-loop bench (bench 7) fills the board with the roll, three dials and the ending flag, so the Test lane replies sit below the fold and only their top edge shows. The Hall map is not shown at this size.",
-      "consequence": "Player on a phone does not see the test lane until they scroll the board; the board can look cut off.",
-      "evidence": "qa/blind/play-9b4fdz/11.png"
+      "repro": "Leaflet key-point lists are taller than the card; the last point is cut off at the bottom with a fade and no 'more below' hint (rulings do have one). At 390x844 point 5 is already cut off.",
+      "consequence": "A player may not know a sixth point exists or that the list scrolls.",
+      "evidence": "qa/blind/play-Y7x1s4/10.png"
     },
     {
       "severity": "P3",
-      "repro": "Rulings after each capsule show the result, then 5 to 6 bullets of book rule text with a 'More below' pill.",
-      "consequence": "The ruling is easy to read at the top but the rule text under it is long and mostly unread.",
-      "evidence": "qa/blind/play-9b4fdz/12.png"
+      "repro": "Attention bench capsule 1 at 1280x800: a stray small '1' glyph shows under the test-lane frame at the bottom edge (about x=813, y=712).",
+      "consequence": "Looks like a leftover label; cosmetic only.",
+      "evidence": "qa/blind/play-Y7x1s4/11.png"
+    },
+    {
+      "severity": "P3",
+      "repro": "Lab card (Tube Room, step 9): large empty space around a small card with 'Open lab', 'I ran it', 'Next'; 'BOOK RATING ★☆☆' has no explanation, and the speech bubble says it gives no points although the header reads 10 points.",
+      "consequence": "Minor: unclear what the star rating means; the lab is optional and skipping it with Next is easy.",
+      "evidence": "qa/blind/play-Y7x1s4/12.png"
     }
   ],
   "pending": [
-    "chapter end not reached at 1280x800; stopped at Warm Shelf bench 3 capsule 1 (room 3 of 8) at the step cap",
-    "Warm Shelf benches 5 and later, all rooms after it, at both sizes",
-    "390x844: reached Tube Room bench 7 (run loop) after playing the title, hatch and bench 5 there; later rooms and chapter end not reached",
-    "scissors, stamp and call-tag tools on the run-loop bench were never needed in capsules 1 to 3 and were not tried",
-    "Open lab / I ran it never used"
+    "chapter end not reached at 1280x800 (played rooms 1 and 2 fully and room 3 up to the Reasoning bench, capsule 1 of 3 done; 14 steps of Warm Shelf and rooms 4 to 8 not seen)",
+    "390x844: title, first room card, first leaflet and a Warm Shelf bench (Reasoning, capsule 2) seen; no bench of the Tube Room was replayed at 390 and the chapter end was not reached",
+    "first-60-seconds timing not measured; no timer was run"
   ],
-  "observations": "Title: clear and friendly, one obvious button. Room cards, the progress dock at the bottom and the Hall map made it clear where I was. Leaflets: key points are readable; tapping a point opens the book page. Benches: each bench told me nothing at first, but the Clerk's ruling after each Send named exactly what was right or wrong, so I learned the move on capsule 1 and applied it on capsules 2 and 3. Capsule 1 of bench 5 felt like a menu of answers more than a move. Bench 7 (dials) was readable once I saw 'Start mark 2'. A wrong Send on capsule 2 (made by a mis-tap after a reload) cost a lamp and a warning that the room turns cold, which felt harsh for a first mistake. Points go up for each leaflet and bench. Retry: a wrong Send moved on to a 'new capsule' (button 'Try a new capsule') rather than a retry of the same one. At 1280x800 I reached Warm Shelf bench 3 (11 points); at 390x844 I reached Tube Room bench 7 (8 points). No crashes or console errors were seen. Fresh profile each size. Stopped by the step cap.",
+  "observations": "Played as a fresh agent with no prior exposure. Title text 'Read the leaflets at the hatch, then check the capsules' was enough to know to press the big button. First tries: Open the hatch, then Continue, then tapped a key point (it opens the book text with the point highlighted; Done marks the leaflet read and gives 1 point). Messages bench: the first capsule is explained by its own sentence and the dashed End slot; the second shows a crossed pair and gives a live hint after the first move ('Slip 4 and Slip 5 both hang on get_weather. Move the Slip 5 ribbon...'), which helped; the third is already correct and 'Send' with no pin was right, which is a nice twist. No lamp was lost anywhere; I did not make a wrong Send, so the wrong-answer feedback was not seen. Rulings explain the book rule after each capsule, are scannable, with a 'More below' hint. Resume works: reloading skips the title and returns to the current capsule or room card. Mobile (390x844) layout: title, room card and leaflet bottom sheet fit and Done/Continue stay reachable; the bench play area scrolls inside a fixed frame with the Send lever pinned at the bottom right. No console or page errors were printed during any run. Retry: none needed; a retry control was not exercised.",
   "isolated": true,
   "pack": {
     "game": "agent-book-game",
     "version": "0.1.0",
     "entry": "game/index.html",
-    "digest": "sha256:3aef075373836613284aa0d4dd83e9bd2503fa07bb903c3d727b897d5ae79062",
-    "packId": "dec7cc07-cbb4-4ee1-a31f-b1de7d8a42f8",
+    "digest": "sha256:a43fc9a2db051572565f3277b5ca18f44c851811ae65ce9cc7b7e56d4607ec02",
+    "packId": "fc9dc5b3-1043-4d5c-9f72-28ca514d623c",
     "pipelineVersion": 2
   },
   "shotPathsRelativeTo": "game package root"
