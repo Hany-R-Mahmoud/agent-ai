@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5464;
 const BASE = `http://127.0.0.1:${PORT}/`;
-import { BOOK_SAVE as SAVE, CH2, seedLegacy } from './fixtures/book-hall.mjs';
+import { BOOK_SAVE as SAVE, CH2, seedLegacy, readToEnd } from './fixtures/book-hall.mjs';
 const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 };
 let server;
 let browser;
@@ -66,7 +66,7 @@ test('J1 phone 390x844: book hall to the S007 ruling and a retry', { timeout: 12
   const doneIds = [];
   for (let i = 0; i < 40 && !(await page.locator('.lever').count()); i++) {
     const op = page.locator('.opening .openleaf');
-    const done = page.locator('.sheet [data-ga-action="done"]');
+    const done = page.locator('.sheet [data-ga-action="done"], .sheet.kp [data-ga-action="full"]');
     if (await op.count()) {
       await assertFits(page, `room opening #${i}`);
       await tap(op);
@@ -75,7 +75,8 @@ test('J1 phone 390x844: book hall to the S007 ruling and a retry', { timeout: 12
       const id = /S\d{3}/.exec(await page.locator('.sheet > header .leaf').textContent())[0];
       assert.ok((await page.locator('.sheet .pt').count()) >= 3, `${id}: key points shown`);
       await assertFits(page, `leaflet ${id}`);
-      await tap(done);
+      await readToEnd(page, tap);
+      await tap(page.locator('.sheet [data-ga-action="done"]'));
       await page.waitForFunction(([k, s]) => JSON.parse(localStorage.getItem(k) ?? '{}').chapters?.ch2?.done.includes(s), [SAVE, id]);
       doneIds.push(id);
       await page.waitForFunction((s) => !document.querySelector('.sheet > header .leaf')?.textContent.includes(s), id);

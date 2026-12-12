@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5464;
 const BASE = `http://127.0.0.1:${PORT}/`;
-import { BOOK_SAVE, enterCh2, seedLegacy } from './fixtures/book-hall.mjs';
+import { BOOK_SAVE, enterCh2, seedLegacy, readToEnd } from './fixtures/book-hall.mjs';
 const SIZES = { phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }, desktop: { viewport: { width: 1280, height: 800 } } };
 const steps = JSON.parse(readFileSync(path.join(WT, 'agent-book-game/game/data/ch2/steps.json'), 'utf8'));
 const before75 = steps.slice(0, steps.findIndex((x) => x.step === 'S075')).map((x) => x.step);
@@ -37,12 +37,13 @@ for (const size of ['phone', 'desktop']) {
     await enterCh2(page, tap);
     const qa = page.locator('#qa');
     // S075 opens on the thought-questions unit (its key points), Done leads to Q1
-    await page.locator('.opening .openleaf, .sheet [data-ga-action="done"]').first().waitFor();
+    await page.locator('.opening .openleaf, .sheet [data-ga-action="done"], .sheet.kp [data-ga-action="full"]').first().waitFor();
     const op = page.locator('.opening .openleaf');
     if (await op.count()) {
       await tap(op);
       await page.locator('.opening').waitFor({ state: 'detached' });
     }
+    await readToEnd(page, tap);
     await tap(page.locator('.sheet [data-ga-action="done"]'));
     await qa.waitFor();
     const save = page.locator('.qsave');

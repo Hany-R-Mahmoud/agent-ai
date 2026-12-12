@@ -245,7 +245,10 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpTo = n
       h('ol.points', null, ...points.map((p) => h('li', null, h('button.pt', { type: 'button', 'data-ga-action': 'full', 'data-line': p.lines[0], 'data-line-to': p.lines[1], 'data-text': p.text }, p.text)))));
     controls.replaceChildren(
       h('button.tab.back', { type: 'button', 'data-ga-action': 'full', 'aria-label': t('kp.full') }, t('kp.book')),
-      h('button.tab.next', { type: 'button', 'data-ga-action': 'done', 'data-ga-prompt': s.step === 'S001' && !s.done.includes('S001') ? 'done' : null }, t('read.done')));
+      // R4: Done is offered once the full text's last page was reached; before that the same slot opens the book
+      game.legal().some((x) => x.id === 'done')
+        ? h('button.tab.next', { type: 'button', 'data-ga-action': 'done', 'data-ga-prompt': s.step === 'S001' && !s.done.includes('S001') ? 'done' : null }, t('read.done'))
+        : h('button.tab.next', { type: 'button', onclick: () => game.act('full') }, t('read.next'))); // no data-ga-action: the Book tab owns `full`
   }
 
   function paint() {
@@ -269,6 +272,7 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpTo = n
         h('span', null, t('read.page', { n: idx + 1, total: pages.length }))),
       h('button.tab.next', { type: 'button', 'data-ga-action': last ? 'done' : 'next' }, t(last ? 'read.done' : 'read.next')));
     if (!laidOut) return; // the unmeasured first paint is not a page the reader saw
+    if (last) game.markEnd?.(true); // R4: the last page was on screen, so Done on the sheet may count
     cur = pg.first;
     seen.set(game, { id: unit.id, block: pg.first, key: lastKey });
     game.atBlock?.(pg.first);

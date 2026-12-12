@@ -1,6 +1,7 @@
 // Step machine fixes (src/game.js, save.js, ga-adapter.js): storage merge, chapter-end opens, probe wipe, lamps kept per step,
 // bad first case, scratch save for test runs, lab walk. Needs `node tools/build-data.mjs` run first. Written, not run (R43).
 import test from 'node:test';
+import { readDone } from './read-helper.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
@@ -38,20 +39,20 @@ test('after the last step every open:<id> of the room stays legal; a ?step= run 
   assert.ok(g.legal().some((a) => a.id.startsWith('open:')));
   assert.equal(idles(g), 1);
   g.reset(1, 'S001');
-  g.act('done');
+  readDone(g);
   assert.deepEqual(g.legal().map((a) => a.id), ['idle']);
 });
 
 test('hook helpers and ?step= runs never touch localStorage', () => {
   const g = make();
   g.act('start');
-  g.act('done');
+  readDone(g);
   const before = store.get(BOOK_KEY);
   g.finishAll();
   g.jump('S002');
   assert.equal(store.get(BOOK_KEY), before);
   g.reset(1, 'S001');
-  g.act('done');
+  readDone(g);
   assert.equal(store.get(BOOK_KEY), before);
 });
 
@@ -76,7 +77,7 @@ test('act() returning "same" keeps the probe slip; true wipes it', () => {
 test('leaving a bench step and coming back keeps the lamps, the case and the retry', () => {
   const g = make();
   g.act('start');
-  for (let i = 0; i < 6; i++) g.act('done');
+  for (let i = 0; i < 6; i++) readDone(g);
   assert.equal(g.state.step, 'S007');
   g.act('send'); // nothing pinned
   if (g.state.result.ok) return; // this seed's first capsule is clean: nothing to refund
@@ -102,7 +103,7 @@ test('a bench with an empty or missing first-pass case falls back to soon', () =
 test('lab cards walk in book order, never block, and Continue goes to the next required step', () => {
   const g = make();
   g.jump('S010');
-  g.act('done');
+  readDone(g);
   assert.equal(g.state.step, 'S011');
   assert.equal(g.state.phase, 'lab');
   assert.ok(g.legal().some((a) => a.id === 'continue'));
@@ -111,7 +112,7 @@ test('lab cards walk in book order, never block, and Continue goes to the next r
   g.act('continue');
   assert.equal(g.state.step, 'S001'); // the first required step still open
   g.jump('S050');
-  g.act('done');
+  readDone(g);
   assert.equal(g.state.step, 'S051'); // labs in a row: S051, then S052
   g.act('continue');
   assert.equal(g.state.step, 'S052');

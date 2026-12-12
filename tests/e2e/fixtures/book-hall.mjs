@@ -33,3 +33,20 @@ export async function playFirstBench(page, tap) {
     await ruling.waitFor({ state: 'detached' });
   }
 }
+
+// R4: Done on the key-points sheet counts only after the full text's last page was reached. Opens the book if needed and pages to the end.
+export const SHEET_DONE = '.sheet [data-ga-action="done"]';
+export const SHEET_READY = `${SHEET_DONE}, .sheet.kp [data-ga-action="full"]`;
+export async function readToEnd(page, tap = (loc) => loc.click()) {
+  const full = page.locator('.sheet.kp .tab.back[data-ga-action="full"]');
+  if (await full.count()) await tap(full);
+  const next = page.locator('.sheet [data-ga-action="next"]');
+  const done = page.locator(SHEET_DONE);
+  await done.or(next).first().waitFor();
+  for (let i = 0; i < 80 && (await next.count()); i++) {
+    const label = await page.locator('.sheet .count').textContent();
+    await tap(next);
+    await page.waitForFunction((c) => document.querySelector('.sheet .count')?.textContent !== c, label);
+  }
+  await done.waitFor();
+}

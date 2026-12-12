@@ -50,3 +50,4 @@
 @media (prefers-reduced-motion: no-preference) {
   .endcard { animation: pop var(--dur-slow) var(--ease-bounce) both; }
 }
+.crfigs { margin: 0; padding-left: 1.2em; }

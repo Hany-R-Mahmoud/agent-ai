@@ -63,6 +63,8 @@
   "credits.licenceFail": "The licence text could not be loaded. Open the file instead.",
   "credits.fonts": "Fonts: Outfit and Plus Jakarta Sans, under the SIL Open Font License 1.1.",
   "credits.ofl": "{name} licence",
+  "credits.figuresHead": "Figures",
+  "credits.figuresLine": "Chapter {n}: {count} figures. {credit}",
   "credits.engine": "Made with Game-Anything (MIT License).",
   "chapter.title": "Chapter {n} complete",
   "chapter.lead": "All {n} required steps are done.",

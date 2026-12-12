@@ -8,12 +8,26 @@ export const REPO = `https://github.com/bojieli/ai-agent-book/tree/${COMMIT}`;
 const out = { target: '_blank', rel: 'noopener noreferrer' };
 let licenceText = null; // fetched once; the page may be drawn again (a resize) while it is open
 
+async function loadFigureCredits() {
+  const get = (path) => fetch(path, { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(path))));
+  const { chapters } = await get('data/chapters.json');
+  const rows = await Promise.all(chapters.filter((c) => c.built && c.dataFolder).map(async (c) => {
+    const index = await get(`${c.dataFolder}book/index.json`);
+    const figures = new Set(index.flatMap((u) => u.figures ?? []));
+    return { n: c.number, count: figures.size, credit: index.find((u) => u.figureCredit)?.figureCredit ?? `Bojie Li, AI Agent book, Apache-2.0 (${COMMIT})` };
+  }));
+  return rows.filter((r) => r.count);
+}
+
 export function creditsView({ onClose, chapterId }) {
   const changesKey = chapterId ? `credits.changes.${chapterId}` : 'credits.changes';
   const changes = t(changesKey) !== changesKey ? t(changesKey) : t('credits.changes');
   const back = h('button.pill.crback', { type: 'button', onclick: onClose }, t('index.back'));
   const licence = h('pre.crlic', { tabindex: '0', role: 'region', 'aria-label': t('credits.licenceAria') });
   const fail = () => licence.replaceWith(h('p.crfail', { role: 'status' }, t('credits.licenceFail')));
+  // Figures: each built chapter's figure count and credit, read from its book index (the credit comes from build-checks `figureCredit`; a chapter without one gets the book credit).
+  const figs = h('ul.crfigs', { 'aria-live': 'polite' });
+  loadFigureCredits().then((rows) => figs.replaceChildren(...rows.map((r) => h('li', null, t('credits.figuresLine', r))))).catch(() => {});
   if (licenceText) licence.textContent = licenceText;
   else {
     fetch('LICENSE-book.txt', { signal: AbortSignal.timeout(8000) })
@@ -32,6 +46,7 @@ export function creditsView({ onClose, chapterId }) {
           h('a.pill', { href: REPO, ...out }, t('credits.repo')),
           h('p.crcommit', null, t('credits.commit', { id: COMMIT }))),
         h('p.crlicensed', null, t('credits.licensed')),
+        h('section', null, h('h3', null, t('credits.figuresHead')), figs),
         h('section', null, h('h3', null, t('credits.changesHead')), h('p.crchanges', null, changes)),
         h('section', null,
           h('h3', null, t('credits.licenceHead')), licence,

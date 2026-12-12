@@ -13,6 +13,13 @@ This workspace is currently prepared for **private review/staging** (`scope: pri
   - `agent-book-game/game/assets/book/fig2-7.webp` (1 file): converted and resized (`1600×2636`) from the upstream Chapter 2 figure (see `docs/worker-notes/book-build.md`).
   - Per Gate 4 owner authorization (`agent-book-game/requirements.json` R19 and `docs/gate4-feedback.md`), `agent-book-game/game/assets/manifest.json` tracks all 17 files under `LicenseRef-Owner-Authorized` (`holder: "Project owner"`, `scope: "private"`) while preserving upstream Apache-2.0 attribution and source pointers here and in `credits.js`.
 
+### Chapter 1 and Chapter 3 figures (`Apache-2.0`)
+
+- **Work**: *AI Agent Book* by Bojie Li, same source, pinned commit and Apache License 2.0 as above. Figure credit line shown in the reading pages and the playable Credits (from each chapter's `data/chN/build-checks.json` `figureCredit`): `Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)`.
+- **Chapter 1 (7 figures)**: `agent-book-game/game/assets/book/ch1/fig1-1.svg` .. `fig1-6.svg` and `n8n-workflow-grayscale.svg`, taken from the upstream Chapter 1 figures.
+- **Chapter 3 (15 figures)**: `agent-book-game/game/assets/book/ch3/fig3-1.svg` .. `fig3-15.svg`, taken from the upstream Chapter 3 figures.
+- **Text**: `agent-book-game/game/data/ch1/book/` and `data/ch3/book/` hold the chapter Markdown split into paged reading units, as for Chapter 2.
+
 ## 2. Owner-Delivered Game Artwork (`LicenseRef-Owner-Authorized`)
 
 - **Files**: All 15 files in `agent-book-game/game/art/` (`area-ch2.webp`, `cast-clerk.webp`, `chapter-end.webp`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `key-art.webp`, `key-art-tall.webp`, `part-api.webp`, `part-cache.webp`, `part-compression.webp`, `part-prompts.webp`, `part-skills.webp`, `part-status.webp`, `social.png`).

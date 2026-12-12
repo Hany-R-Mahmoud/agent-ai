@@ -1,5 +1,6 @@
 // Step machine over the 83 steps (src/game.js) with the messages plugin. Needs `node tools/build-data.mjs` run first. Written, not run (R43).
 import test from 'node:test';
+import { readDone } from './read-helper.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
@@ -26,7 +27,7 @@ test('fresh profile: title, then S001 .. S006 read in order, then the S007 bench
   for (const id of ['S001', 'S002', 'S003', 'S004', 'S005', 'S006']) {
     assert.equal(g.state.step, id);
     assert.equal(g.state.phase, 'read');
-    assert.ok(g.act('done'));
+    assert.ok(readDone(g));
   }
   assert.equal(g.state.step, 'S007');
   assert.equal(g.state.phase, 'bench');
@@ -52,7 +53,7 @@ test('S007 key builds on all three cases finish the step, save best and walk on 
   const g = make();
   g.reset(1);
   g.act('start');
-  for (let i = 0; i < 6; i++) g.act('done');
+  for (let i = 0; i < 6; i++) readDone(g);
   for (let n = 0; n < 40 && g.state.step === 'S007'; n++) {
     if (g.state.phase === 'ruling') g.act('continue');
     else { key(g).forEach((id) => g.act(id)); g.act('send'); }
@@ -67,7 +68,7 @@ test('a reload mid-bench resumes at the next capsule; on the last ruling it keep
   const g = make();
   g.reset(1);
   g.act('start');
-  for (let i = 0; i < 6; i++) g.act('done');
+  for (let i = 0; i < 6; i++) readDone(g);
   const again = () => createGame({ chapter, cases: { messages: json('cases/messages.json') }, labs: [] });
   const win = () => { key(g).forEach((id) => g.act(id)); g.act('send'); };
   win(); g.act('continue'); // capsule 1 won
@@ -119,10 +120,25 @@ test('a reload resumes the saved step and block', () => {
   const g = make();
   g.reset(1);
   g.act('start');
-  g.act('done');
+  readDone(g);
   g.atBlock(3);
   const again = createGame({ chapter, cases: { messages: json('cases/messages.json') }, labs: [] });
   assert.equal(again.state.step, 'S002');
   assert.equal(again.state.block, 3);
   assert.equal(again.state.view, 'full');
+});
+
+test('R4: Done on the key-points sheet is not legal until the full text last page was reached', () => {
+  const g = make();
+  g.act('start');
+  assert.equal(g.state.view, 'points');
+  assert.equal(g.act('done'), false);
+  assert.ok(!g.state.done.includes('S001'));
+  g.act('full');
+  assert.equal(g.act('done'), false);
+  g.act('next');
+  g.act('points');
+  assert.ok(g.legal().some((a) => a.id === 'done'));
+  assert.ok(g.act('done'));
+  assert.ok(g.state.done.includes('S001'));
 });

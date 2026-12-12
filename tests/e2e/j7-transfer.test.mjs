@@ -9,7 +9,7 @@ import zlib from 'node:zlib';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { BOOK_SAVE, enterCh2, playFirstBench, seedLegacy } from './fixtures/book-hall.mjs';
+import { BOOK_SAVE, enterCh2, playFirstBench, seedLegacy, readToEnd } from './fixtures/book-hall.mjs';
 
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5465;
@@ -66,14 +66,15 @@ async function profile(size, legacy = false) {
 
 async function startGame(p) {
   await enterCh2(p.page, p.tap);
-  await p.page.locator('.sheet.opening .openleaf, .sheet [data-ga-action="done"]').first().waitFor();
+  await p.page.locator('.sheet.opening .openleaf, .sheet [data-ga-action="done"], .sheet.kp [data-ga-action="full"]').first().waitFor();
   await p.opening();
 }
 
 async function readDone(p, n) {
   for (let i = 0; i < n; i++) {
-    await p.page.locator('.sheet.opening .openleaf, .sheet [data-ga-action="done"]').first().waitFor();
+    await p.page.locator('.sheet.opening .openleaf, .sheet [data-ga-action="done"], .sheet.kp [data-ga-action="full"]').first().waitFor();
     await p.opening();
+    await readToEnd(p.page, p.tap);
     await p.tap(p.page.locator('.sheet [data-ga-action="done"]'));
     await p.page.waitForTimeout(900); // the filed stamp takes 700 ms
   }

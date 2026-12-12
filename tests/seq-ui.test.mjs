@@ -1,5 +1,6 @@
 // Spec 2c: review mode, seals, openStep, room openings, index states. Needs `node tools/build-data.mjs` run first. Written, not run (R43).
 import test from 'node:test';
+import { readDone } from './read-helper.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
@@ -47,7 +48,7 @@ test('openStep: opens a done or open step, refuses a locked one', () => {
   g.act('start');
   assert.equal(g.openStep('S005'), false);
   assert.equal(g.openStep('S001'), true);
-  g.act('done');
+  readDone(g);
   assert.equal(g.openStep('S001'), true);
   assert.equal(g.state.review, true); // a finished leaflet reopens as a review
 });

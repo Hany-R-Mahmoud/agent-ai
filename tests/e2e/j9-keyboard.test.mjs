@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5464;
 const BASE = `http://127.0.0.1:${PORT}/`;
-import { BOOK_SAVE as SAVE, CH2, seedLegacy } from './fixtures/book-hall.mjs';
+import { BOOK_SAVE as SAVE, CH2, seedLegacy, readToEnd } from './fixtures/book-hall.mjs';
 let server;
 let browser;
 before(async () => {
@@ -67,9 +67,10 @@ test('J9 desktop 1280x800: keyboard only, one reading step and one challenge', {
       await assertFocus('room opening');
       await key('Enter');
       await page.locator('.opening').waitFor({ state: 'detached' });
-    } else if (await page.locator('.sheet [data-ga-action="done"]').count()) {
+    } else if (await page.locator('.sheet [data-ga-action="done"], .sheet.kp [data-ga-action="full"]').count()) {
       const id = /S\d{3}/.exec(await page.locator('.sheet > header .leaf').textContent())[0];
       await assertFocus(`leaflet ${id} opens with focus`);
+      await readToEnd(page, (loc) => loc.click());
       await tabTo('.sheet [data-ga-action="done"]');
       await key('Enter');
       await page.waitForFunction(([k, s]) => JSON.parse(localStorage.getItem(k) ?? '{}').chapters?.ch2?.done.includes(s), [SAVE, id]);

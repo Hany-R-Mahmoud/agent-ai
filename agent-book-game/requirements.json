@@ -302,7 +302,7 @@
     },
     {
       "id": "R34",
-      "text": "Every built chapter opens when its data loads. If an earlier built chapter is unfinished, entering an unfinished chapter shows an in-page order notice with Go anyway and Back. Escape closes the notice. Unbuilt chapters show Coming later. Progress stays in localStorage for each browser.",
+      "text": "Every built chapter opens when its data loads. If an earlier built chapter is unfinished, entering an unfinished chapter for the first time shows an in-page order notice with Go anyway and Back. Escape closes the notice. Unbuilt chapters show Coming later. Progress stays in localStorage for each browser.",
       "source": "user",
       "quote": "كمان كان في ملخص كنت عايز أقولها، بمعنى: أنا بدأنا نضيف sections جديدة في الـgame وهي إن ممكن أنت تدخل من أي مرحلة لو أنت خلصتها قبل كده. وده طبعًا هيعتمد على الـmemory اللي موجودة داخلين.\n\nخلينا نقول إن هي تبقى مفتوحة أصلاً من غير lock لو أنت حابب إن أنت تدخل، وهيجي لك بس تنبيه: إن أنت الأفضل إن أنت تخلص المراحل اللي قبل. عشان أنا مثلاً لو أنا داخل على section 3 أو section 5 مباشرة، أقدر أتعامل معهم مباشرة ويظهر لي التنبيه بس إنه هو الأفضل إن أنا أبدأ بالترتيب.\n\nوالـ local أو الـ indexed DB بيحطس بالـ progress بتاعك في كل متصفح عشان يبقى معروف إن أنت خلصت حاجة معينة أو هكذا.",
       "check": {

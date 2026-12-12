@@ -8,7 +8,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { BOOK_SAVE, CH2, enterCh2, playFirstBench, seedLegacy } from './fixtures/book-hall.mjs';
+import { BOOK_SAVE, CH2, enterCh2, playFirstBench, seedLegacy, readToEnd } from './fixtures/book-hall.mjs';
 
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5470;
@@ -69,8 +69,9 @@ for (const size of SIZES) {
       // play: start, six reading steps, then the S007 bench with the answer-key build
       await enterCh2(page, tap);
       for (let i = 0; i < 6; i++) {
-        await page.locator('.sheet.opening .openleaf, .sheet [data-ga-action="done"]').first().waitFor();
+        await page.locator('.sheet.opening .openleaf, .sheet [data-ga-action="done"], .sheet.kp [data-ga-action="full"]').first().waitFor();
         await opening();
+        await readToEnd(page, tap);
         await tap(page.locator('.sheet [data-ga-action="done"]'));
         await page.waitForTimeout(900); // the filed stamp takes 700 ms
       }

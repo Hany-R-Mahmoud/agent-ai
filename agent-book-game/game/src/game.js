@@ -126,7 +126,7 @@ export function createGame({ chapter, cases, labs = [], store = saves, sandboxed
     if (!st) return false;
     if (s.step && s.step !== id && !s.review && (s.phase === 'bench' || s.phase === 'ruling')) s.mem[s.step] = cloneSnap(Object.fromEntries(BENCH.map((k) => [k, s[k]])));
     if (s.cold && s.cold !== st.room) s.cold = null; // the mark goes out at the next room's door
-    Object.assign(s, { step: id, finished: false, view: resume > 0 ? 'full' : 'points', page: 0, block: resume, result: null, case: null, build: null, held: null, probe: null, family: null, review: s.done.includes(id), ret, intro: false, revealed: false, full: false });
+    Object.assign(s, { step: id, finished: false, view: resume > 0 ? 'full' : 'points', page: 0, block: resume, result: null, case: null, build: null, held: null, probe: null, family: null, review: s.done.includes(id), endSeen: false, ret, intro: false, revealed: false, full: false });
     if (st.type === 'read') s.phase = 'read';
     else if (st.type === 'lab') s.phase = 'lab';
     else if (st.type === 'question') {
@@ -340,6 +340,8 @@ export function createGame({ chapter, cases, labs = [], store = saves, sandboxed
     s.saved = isSaved();
   }
 
+  function markEnd(force = false) { if (s.phase === 'read' && (force || (s.view === 'full' && s.page >= s.pages - 1))) s.endSeen = true; }
+
   function act(id) {
     if (paused) return false;
     const key = String(id?.id ?? id);
@@ -367,6 +369,7 @@ export function createGame({ chapter, cases, labs = [], store = saves, sandboxed
     else if (kind === 'send') send();
     else if (kind === 'continue') { if (opening.due(s)) opening.done(); else if (s.phase === 'lab') leaveLab(); else if (s.phase === 'question') afterQuestion(st); else next(); }
     else { const moved = plug().act(ctx(), key); if (moved && moved !== 'same') s.probe = null; } // only a changed arrangement wipes the probe slip
+    markEnd();
     syncPressure();
     actors.forEach((f) => f(key, was, st?.step));
     emit();
@@ -381,8 +384,8 @@ export function createGame({ chapter, cases, labs = [], store = saves, sandboxed
     const r = room();
     const opens = s.solo || s.epSteps ? [] : steps.filter((x) => x.room === r && x.step !== s.step && openable(x.step)).map((x) => ({ id: `open:${x.step}` }));
     if (s.phase === 'read') {
-      // key points: Done counts the leaflet as read; the pager is one tap away and Back on its first page returns here
-      if (s.view === 'points') return [{ id: 'full' }, { id: 'done' }, ...opens, idle];
+      // key points: Done counts the leaflet as read only once the full text's last page was reached (or on a replay); a unit without points opens on its pager and sets endSeen there
+      if (s.view === 'points') return [{ id: 'full' }, ...(s.endSeen || s.review || s.epSteps ||s.done.includes(s.step) ? [{ id: 'done' }] : []), ...opens, idle];
       return [...(s.page > 0 ? [{ id: 'back' }] : []), { id: 'points' }, ...(s.page < s.pages - 1 ? [{ id: 'next' }] : [{ id: 'done' }]), ...opens, idle];
     }
     if (s.phase === 'question') {
@@ -506,7 +509,8 @@ export function createGame({ chapter, cases, labs = [], store = saves, sandboxed
     roomLit: (r) => roomLit(steps, s.done, r),
     // the engine build of the capsule as sent (messages ribbons need it)
     sent: () => plug().engineBuild(ctx()),
-    setPages: (k, at = s.page) => { s.pages = Math.max(1, k); s.page = Math.min(at, s.pages - 1); },
+    setPages: (k, at = s.page) => { s.pages = Math.max(1, k); s.page = Math.min(at, s.pages - 1); markEnd(); },
+    markEnd,
     // reading.js calls this on every page turn with the first block on the page; saved as `at.block`
     atBlock: (i) => { s.block = i; persist(); },
     // questions: the typed text per question id (no redraw, the textarea keeps focus); the UI hands over data/ch2/questions.json
