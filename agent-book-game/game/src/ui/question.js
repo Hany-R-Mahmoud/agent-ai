@@ -16,7 +16,7 @@ export function questionSheet(game, q, { room, points, onClose }) {
   const s = game.state;
   const text = game.draftOf(q.id);
   const revealed = s.revealed;
-  const n = Number(q.id.slice(1));
+  const n = Number(q.id.slice(q.id.lastIndexOf('Q') + 1));
   const justSaved = revealed && lastKey === `${s.step}:false`;
   lastKey = `${s.step}:${revealed}`;
 

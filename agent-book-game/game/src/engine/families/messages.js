@@ -1,6 +1,7 @@
 // messages: K4 (match by id), K5 (every call answered, no stray result), K6 (bad JSON args), K7 (id swap), K2 (system first).
 // Pure, no DOM. `solve` is a line-by-line port of oracle/families/messages.py (via `scan`, which also keeps the call for each defect).
 import { mulberry32, pickInt } from '../rng.js';
+import { authoredRules } from '../authored.js';
 
 const validJson = (s) => {
   try {
@@ -88,7 +89,7 @@ const RULE_OF = {
 
 // `rules` maps K id -> {statement, ranges: [[from, to]...]} (greybox: game/data/greybox.json).
 export function ruling(c, answer, rules) {
-  let ids = [...new Set(answer.defects.flatMap((d) => RULE_OF[d.defect]))];
+  let ids = authoredRules(c) ? c.rules : [...new Set(answer.defects.flatMap((d) => RULE_OF[d.defect]))];
   if (!ids.length) {
     const badArgs = c.messages.some((m) => (m.tool_calls ?? []).some((t) => !validJson(t.arguments)));
     ids = badArgs ? ['K6'] : ['K4', 'K5'];
@@ -115,13 +116,15 @@ const ASK = 'Is this message list ready to send for the next model call? Name ea
 // Same seed, same case. Varies what the family's `replay` names: the planted defect (or none), tool names, call ids, result order.
 // Odd seeds are the concept's counter-case (the fix that won the first pass is the wrong move): a capsule that looks faulty and is ready
 // (results out of order, arguments not valid JSON but the error already reported). Even seeds are a plain draw.
-export function generate(seed, tag, variant) {
+export function generate(seed, tag, variant, pool = []) {
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const r = mulberry32(seed);
+  const authored = pool.filter(authoredRules);
+  if (authored.length) return authored[pickInt(r, authored.length)];
   const counter = seed % 2 === 1 && variant !== 'retry';
-  const pool = [...TOOLS];
-  const [a] = pool.splice(pickInt(r, pool.length), 1);
-  const [b] = pool.splice(pickInt(r, pool.length), 1);
+  const toolsPool = [...TOOLS];
+  const [a] = toolsPool.splice(pickInt(r, toolsPool.length), 1);
+  const [b] = toolsPool.splice(pickInt(r, toolsPool.length), 1);
   const letters = () => Array.from({ length: 3 }, () => String.fromCharCode(97 + pickInt(r, 26))).join('');
   const ids = [`call_${letters()}${100 + pickInt(r, 900)}`, `call_${letters()}${100 + pickInt(r, 900)}`];
   const drawn = PLANTS[pickInt(r, PLANTS.length)];
