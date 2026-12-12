@@ -8,7 +8,7 @@
    "C1-S008"
   ],
   "art": "ch1-intake.webp",
-  "placeholder": true
+  "placeholder": false
  },
  {
   "id": "C1-room-loop",
@@ -19,7 +19,7 @@
    "C1-S015"
   ],
   "art": "ch1-loop.webp",
-  "placeholder": true
+  "placeholder": false
  },
  {
   "id": "C1-room-routes",
@@ -30,7 +30,7 @@
    "C1-S022"
   ],
   "art": "ch1-routes.webp",
-  "placeholder": true
+  "placeholder": false
  },
  {
   "id": "C1-room-safety",
@@ -41,7 +41,7 @@
    "C1-S027"
   ],
   "art": "ch1-safety.webp",
-  "placeholder": true
+  "placeholder": false
  },
  {
   "id": "C1-room-review",
@@ -52,6 +52,6 @@
    "C1-S040"
   ],
   "art": "ch1-review.webp",
-  "placeholder": true
+  "placeholder": false
  }
 ]

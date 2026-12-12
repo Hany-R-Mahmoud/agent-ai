@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "hallArt": null,
+  "hallArt": "art/world-map.webp",
   "chapters": [
     {"id": "ch1", "number": 1, "title": "Getting Started with AI Agents", "built": true, "dataFolder": "data/ch1/", "openingArt": "art/area-ch1.webp"},
     {"id": "ch2", "number": 2, "title": "Context Engineering", "built": true, "dataFolder": "data/ch2/", "openingArt": "art/area-ch2.webp"},
