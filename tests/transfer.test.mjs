@@ -4,15 +4,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { encode, decode, merge } from '../agent-book-game/game/src/seq/transfer.js';
+import { encode, decode, merge, encodeBook, decodeBook, mergeBook } from '../agent-book-game/game/src/seq/transfer.js';
 
 const key = JSON.parse(fs.readFileSync(new URL('../data/expected/transfer-code.json', import.meta.url), 'utf8'));
 const plain = (x) => JSON.parse(JSON.stringify(x)); // decode returns objects with no prototype; deepStrictEqual wants ordinary ones
 const empty = { v: 1, done: [], best: {}, answers: {} };
 // a code built outside transfer.js, so a bad shape can be encoded
-const raw = (o) => {
+const raw = (o, prefix = 'AB1') => {
   const b = Buffer.from(JSON.stringify(o));
-  return `AB1-${b.toString('base64url')}-${zlib.crc32(b).toString(16).padStart(8, '0')}`;
+  return `${prefix}-${b.toString('base64url')}-${zlib.crc32(b).toString(16).padStart(8, '0')}`;
 };
 
 test('every sample encodes to its code and decodes back', () => {
@@ -79,4 +79,47 @@ test('a __proto__ key is plain data, never the prototype', () => {
   assert.equal(Object.getPrototypeOf(r.data.best), null);
   assert.equal(Object.keys(r.data.best)[0], '__proto__');
   assert.equal(({}).polluted, undefined);
+});
+
+test('the AB1 fixture maps to Chapter 2 and the plan AB2 example round trips', () => {
+  const { v, ...legacy } = key.samples[0].progress;
+  const { v: emptyVersion, ...emptyProgress } = empty;
+  assert.deepEqual(plain(decodeBook(key.samples[0].code).data), { v: 2, chapters: { ch2: legacy } });
+  const book = { v: 2, chapters: { ch2: key.samples[0].progress, ch1: { ...empty, labs: ['local'] } } };
+  const code = 'AB2-eyJjaGFwdGVycyI6eyJjaDEiOnsiYW5zd2VycyI6e30sImJlc3QiOnt9LCJkb25lIjpbXX0sImNoMiI6eyJhbnN3ZXJzIjp7IlExIjoiS2VlcCB0b29sIHBhaXJzLiJ9LCJiZXN0Ijp7Im1lc3NhZ2VzIjozfSwiZG9uZSI6WyJTMDAxIiwiUzAwMiIsIlMwMDMiXX19LCJ2IjoyfQ-c04cb27f';
+  assert.equal(encodeBook(book), code);
+  assert.deepEqual(plain(decodeBook(code).data), { v: 2, chapters: { ch1: emptyProgress, ch2: legacy } });
+});
+
+test('merging an empty AB1 grants Chapter 2 access', () => {
+  const merged = mergeBook({ v: 2, chapters: {} }, decodeBook(encode(empty)).data);
+  assert.deepEqual(plain(merged.chapters.ch2), {
+    ...empty, at: { step: null, block: 0 }, reads: {}, reviews: {}, labs: [], seals: {},
+  });
+});
+
+test('book merge applies progress per chapter and keeps device fields', () => {
+  const device = { at: { step: 'S002', block: 3 }, reads: { intro: 1 }, reviews: { S002: 1 }, labs: ['S002'], seals: { messages: 1 } };
+  const local = { v: 2, chapters: { ch2: { ...empty, ...device, done: ['S002'], best: { messages: 3 }, answers: { Q1: 'ab' } }, ch9: empty } };
+  const incoming = { v: 2, chapters: {
+    ch1: { done: ['S001'], best: {}, answers: {} },
+    ch2: { done: ['S001', 'S002'], best: { messages: 1, 'run-loop': 2 }, answers: { Q1: '😀', Q2: '' } },
+  } };
+  const merged = mergeBook(local, decodeBook(encodeBook(incoming)).data);
+  assert.deepEqual(plain(merged.chapters.ch2), { ...empty, ...device, done: ['S001', 'S002'], best: { messages: 3, 'run-loop': 2 }, answers: { Q1: 'ab', Q2: '' } });
+  assert.deepEqual(merged.chapters.ch1.done, ['S001']);
+  assert.deepEqual(merged.chapters.ch9, empty);
+});
+
+test('book import rejects invalid chapters and keeps __proto__ answer keys as data', () => {
+  const progress = { done: [], best: {}, answers: JSON.parse('{"__proto__":"answer"}') };
+  const payload = { v: 2, chapters: { ch9: progress } };
+  assert.deepEqual(decodeBook(raw({ ...payload, chapters: { ['__proto__']: progress } }, 'AB2')), { ok: false, error: 'shape' });
+  assert.deepEqual(decodeBook(raw({ ...payload, chapters: { ch1: { ...progress, done: [4] } } }, 'AB2')), { ok: false, error: 'shape' });
+  const decoded = decodeBook(encodeBook(payload)).data;
+  assert.equal(Object.getPrototypeOf(decoded.chapters), null);
+  assert.equal(Object.getPrototypeOf(decoded.chapters.ch9.answers), null);
+  const merged = mergeBook({ v: 2, chapters: {} }, decoded);
+  assert.equal(merged.chapters.ch9.answers.__proto__, 'answer');
+  assert.equal(Object.getPrototypeOf(merged.chapters.ch9.answers), null);
 });

@@ -1,6 +1,9 @@
 // Transfer code (D11, PLAN section 4): AB1-<base64url(canonical JSON, no padding)>-<crc32 hex8>. Pure: no DOM, no storage.
 // Only `v`, `done`, `best` and `answers` travel; seals, reads, reviews, labs and the resume point stay on the device (data/expected/transfer-code.json).
+import { blankChapterSave, isChapterId } from '../save.js';
+
 const PREFIX = 'AB1-';
+const BOOK_PREFIX = 'AB2-';
 const TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;
   for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
@@ -28,24 +31,30 @@ const toB64u = (bytes) => {
 };
 const fromB64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0));
 
+const progress = ({ done, best, answers }) => ({ done, best, answers });
+function encodePayload(prefix, payload) {
+  const bytes = new TextEncoder().encode(canon(payload));
+  return `${prefix}${toB64u(bytes)}-${crc32(bytes)}`;
+}
+
 export function encode(save) {
-  const bytes = new TextEncoder().encode(canon({ v: 1, done: save.done, best: save.best, answers: save.answers }));
-  return `${PREFIX}${toB64u(bytes)}-${crc32(bytes)}`;
+  return encodePayload(PREFIX, { v: 1, ...progress(save) });
 }
 
 const strings = (a) => Array.isArray(a) && a.every((x) => typeof x === 'string');
 const mapOf = (m, ok) => m && typeof m === 'object' && !Array.isArray(m) && Object.values(m).every(ok);
 // Only the shape: never A3 (the 20-code-point rule) or whether the steps follow each other (R29, R30).
-const shaped = (p) => p && typeof p === 'object' && !Array.isArray(p) && p.v === 1 && strings(p.done) && mapOf(p.best, Number.isInteger) && mapOf(p.answers, (x) => typeof x === 'string');
+const chapterShaped = (p) => p && typeof p === 'object' && !Array.isArray(p) && strings(p.done) && mapOf(p.best, Number.isInteger) && mapOf(p.answers, (x) => typeof x === 'string');
+const shaped = (p) => p?.v === 1 && chapterShaped(p);
+const bookShaped = (p) => p?.v === 2 && mapOf(p.chapters, chapterShaped) && Object.keys(p.chapters).every(isChapterId);
 
 // Objects come out with no prototype, so a `__proto__` key in a pasted code is plain data.
 const bare = (_, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.assign(Object.create(null), v) : v);
 
 // {ok: true, data} or {ok: false, error: 'prefix' | 'encoding' | 'checksum' | 'shape'}
-export function decode(code) {
-  const text = String(code ?? '').trim();
-  if (!text.startsWith(PREFIX)) return { ok: false, error: 'prefix' };
-  const rest = text.slice(PREFIX.length);
+function decodePayload(text, prefix, validate) {
+  if (!text.startsWith(prefix)) return { ok: false, error: 'prefix' };
+  const rest = text.slice(prefix.length);
   const cut = rest.lastIndexOf('-'); // base64url may hold "-", so the checksum is what follows the last one
   const body = rest.slice(0, cut);
   const crc = rest.slice(cut + 1);
@@ -63,7 +72,24 @@ export function decode(code) {
   } catch {
     return { ok: false, error: 'encoding' };
   }
-  return shaped(data) ? { ok: true, data } : { ok: false, error: 'shape' };
+  return validate(data) ? { ok: true, data } : { ok: false, error: 'shape' };
+}
+
+export function decode(code) {
+  return decodePayload(String(code ?? '').trim(), PREFIX, shaped);
+}
+
+export function encodeBook(book) {
+  const chapters = Object.fromEntries(Object.entries(book.chapters).map(([id, save]) => [id, progress(save)]));
+  return encodePayload(BOOK_PREFIX, { v: 2, chapters });
+}
+
+export function decodeBook(code) {
+  const text = String(code ?? '').trim();
+  if (!text.startsWith(PREFIX)) return decodePayload(text, BOOK_PREFIX, bookShaped);
+  const result = decode(text);
+  if (!result.ok) return result;
+  return { ok: true, data: { v: 2, chapters: bare('', { ch2: progress(result.data) }) } };
 }
 
 const len = (s) => [...s].length; // code points, not UTF-16 units
@@ -75,4 +101,18 @@ export function merge(local, incoming) {
   const answers = Object.assign(Object.create(null), local.answers);
   for (const [q, text] of Object.entries(incoming.answers)) if (len(text) > len(answers[q] ?? '')) answers[q] = text;
   return { v: 1, done: [...new Set([...local.done, ...incoming.done])].sort(), best, answers };
+}
+
+export function mergeBook(local, payload) {
+  if (!bookShaped(payload)) throw new TypeError('Invalid book transfer payload');
+  const chapters = { ...local.chapters };
+  for (const [id, incoming] of Object.entries(payload.chapters)) {
+    const current = Object.hasOwn(chapters, id) ? chapters[id] : blankChapterSave();
+    const merged = merge(current, incoming);
+    for (const [q, answer] of Object.entries(incoming.answers)) {
+      if (!Object.hasOwn(merged.answers, q)) merged.answers[q] = answer;
+    }
+    chapters[id] = { ...current, ...merged };
+  }
+  return { v: 2, chapters };
 }

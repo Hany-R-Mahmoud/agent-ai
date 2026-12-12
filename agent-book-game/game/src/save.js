@@ -1,8 +1,11 @@
-// Progress on this device: localStorage["agent-book-game:v1"], PLAN section 4 shape plus `seals` (I-15, local only).
+// Progress on this device: a book of chapter saves, including `seals` (I-15, local only).
 // Every storage call is wrapped; a failure never throws. `isSaved()` feeds the visible "not saved" note.
 // Points and badges are derived from `done`, `answers` and `labs` (seq/sequence.js), never stored (R31).
 export const KEY = 'agent-book-game:v1';
-const blank = () => ({ v: 1, done: [], best: {}, answers: {}, at: { step: null, block: 0 }, reads: {}, reviews: {}, labs: [], seals: {} });
+export const BOOK_KEY = 'agent-book-game:v2';
+export const isChapterId = (id) => /^ch[1-9]\d*$/.test(id);
+export const blankChapterSave = () => ({ v: 1, done: [], best: {}, answers: {}, at: { step: null, block: 0 }, reads: {}, reviews: {}, labs: [], seals: {} });
+const record = (x) => x && typeof x === 'object' && !Array.isArray(x);
 
 const strings = (x) => (Array.isArray(x) ? x.filter((s) => typeof s === 'string') : []);
 const map = (x, ok) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).filter(([, v]) => ok(v))) : {});
@@ -11,7 +14,7 @@ const text = (x) => map(x, (v) => typeof v === 'string');
 
 // Keeps what has the right type, drops the rest, so one bad field never costs the whole save.
 function normalize(j) {
-  if (!j || typeof j !== 'object' || j.v !== 1) return blank();
+  if (!record(j) || j.v !== 1) return blankChapterSave();
   const at = j.at && typeof j.at === 'object' ? j.at : {};
   return {
     v: 1,
@@ -22,7 +25,7 @@ function normalize(j) {
     at: {
       step: typeof at.step === 'string' ? at.step : null,
       block: Number.isInteger(at.block) && at.block >= 0 ? at.block : 0,
-      ...(Array.isArray(at.stars) && at.stars.length && at.stars.every((n) => Number.isInteger(n) && n >= 1 && n <= 3) ? { stars: at.stars } : {}),
+      ...(Array.isArray(at.stars) && at.stars.length && at.stars.every((n) => Number.isInteger(n) && n >= 1 && n <= 3) ? { stars: [...at.stars] } : {}),
       ...(Number.isInteger(at.lamps) && at.lamps >= 0 && at.lamps <= 3 ? { lamps: at.lamps } : {}),
       ...(at.stake === 0 || at.stake === 1 ? { stake: at.stake } : {}),
       ...(Number.isSafeInteger(at.retries) && at.retries > 0 ? { retries: at.retries } : {}),
@@ -37,38 +40,58 @@ function normalize(j) {
 }
 
 let ok = true; // false after a storage call failed, true again after a write went through
-export const isSaved = () => ok;
 
-// Test runs (`?step=`, `?hook=1`) keep their save in memory: reads and writes never reach localStorage.
-let mem = null;
-export const isScratch = () => mem !== null;
-export const scratch = (on, from = null) => { mem = on ? normalize(from ?? blank()) : null; };
-
-export function readSave() {
-  if (mem) return normalize(mem);
-  let raw = null;
+let issue = null;
+export const bookSaveIssue = () => issue; // 'corrupt' or 'future', after reading the book
+const blankBook = () => ({ v: 2, chapters: {} });
+const parse = (raw) => {
   try {
-    raw = localStorage.getItem(KEY);
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+};
+const normalizeBook = (book) => ({
+  v: 2,
+  chapters: Object.fromEntries(Object.entries(book.chapters)
+    .filter(([id, save]) => isChapterId(id) && record(save) && save.v === 1)
+    .map(([id, save]) => [id, normalize(save)])),
+});
+
+function loadBook(storage) {
+  issue = null;
+  const raw = storage.getItem(BOOK_KEY);
+  if (raw != null) {
+    const book = parse(raw);
+    if (Number.isInteger(book?.v) && book.v > 2) {
+      issue = 'future';
+      ok = false;
+      return blankBook();
+    }
+    if (book?.v === 2 && record(book.chapters)) return normalizeBook(book);
+    issue = 'corrupt';
+  }
+  const legacy = parse(storage.getItem(KEY));
+  return legacy?.v === 1 ? { v: 2, chapters: { ch2: normalize(legacy) } } : blankBook();
+}
+
+export function readBookSave() {
+  try {
+    return loadBook(globalThis.localStorage);
   } catch {
     ok = false;
-    return blank();
-  }
-  try {
-    return normalize(JSON.parse(raw));
-  } catch {
-    return blank(); // corrupt JSON: start blank, the next write replaces it
+    return blankBook();
   }
 }
 
-// `update(save)` returns the new save; the save is re-read first so another tab's progress is not lost.
-// Returns true when stored, false when not (private mode, quota, blocked storage).
-export function writeSave(update) {
-  if (mem) {
-    mem = normalize(update(readSave()));
-    return (ok = true);
-  }
+// Re-read before updating to include progress from another tab. An explicit recovery may replace corrupt data.
+export function writeBookSave(update, { replaceCorrupt = false } = {}) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(normalize(update(readSave()))));
+    const storage = globalThis.localStorage;
+    const current = loadBook(storage);
+    if (issue === 'future' || (issue === 'corrupt' && !replaceCorrupt)) return (ok = false);
+    storage.setItem(BOOK_KEY, JSON.stringify(normalizeBook(update(current))));
+    issue = null;
     ok = true;
   } catch {
     ok = false;
@@ -77,13 +100,41 @@ export function writeSave(update) {
 }
 
 // Calls `fn(save)` with the fresh save when another tab changes or clears it. Returns a stop function.
-export function onSaveChange(fn) {
+function onStorageChange(fn) {
   if (typeof window === 'undefined') return () => {};
+  const target = window;
   const h = (e) => {
-    if (e.key === KEY || e.key === null) fn(readSave());
+    if (e.key === BOOK_KEY || e.key === KEY || e.key === null) fn();
   };
-  window.addEventListener('storage', h);
-  return () => window.removeEventListener('storage', h);
+  target.addEventListener('storage', h);
+  return () => target.removeEventListener('storage', h);
 }
 
+export const onBookSaveChange = (fn) => onStorageChange(() => fn(readBookSave()));
+
+// Test runs (`?step=`, `?hook=1`) keep their save in memory: reads and writes never reach localStorage.
+export function chapterStore(chapterId) {
+  if (!isChapterId(chapterId)) throw new RangeError('Invalid chapter ID');
+  let mem = null;
+  const chapter = (book) => book.chapters[chapterId] ?? blankChapterSave();
+  return {
+    isSaved: () => mem !== null || ok,
+    isScratch: () => mem !== null,
+    scratch: (on, from = null) => { mem = on ? normalize(from) : null; },
+    readSave: () => mem ? normalize(mem) : chapter(readBookSave()),
+    writeSave(update) {
+      if (mem) {
+        mem = normalize(update(normalize(mem)));
+        return true;
+      }
+      return writeBookSave((book) => ({
+        ...book,
+        chapters: { ...book.chapters, [chapterId]: normalize(update(chapter(book))) },
+      }));
+    },
+    onSaveChange: (fn) => onStorageChange(() => { if (!mem) fn(chapter(readBookSave())); }),
+  };
+}
+
+export const { readSave, writeSave, onSaveChange, scratch, isScratch, isSaved } = chapterStore('ch2');
 export const union = (a, b) => [...new Set([...a, ...b])].sort();
