@@ -99,6 +99,82 @@
       "query": {
         "type": "count"
       }
+    },
+    {
+      "id": "C3-S032-1",
+      "tag": "pet-shop",
+      "rules": [
+        "C3-K17"
+      ],
+      "ask": "Pick a source and count the matching cats.",
+      "cages": [
+        {
+          "cage": 1,
+          "cat": "black"
+        },
+        {
+          "cage": 2,
+          "cat": "white"
+        },
+        {
+          "cage": 3,
+          "cat": "white"
+        },
+        {
+          "cage": 4,
+          "cat": "black"
+        },
+        {
+          "cage": 5,
+          "cat": "black"
+        },
+        {
+          "cage": 6,
+          "cat": "black"
+        }
+      ],
+      "query": {
+        "type": "new_dimension",
+        "question": "How many white cats are in cages 2-4?"
+      }
+    },
+    {
+      "id": "C3-S032-2",
+      "tag": "pet-shop",
+      "rules": [
+        "C3-K17"
+      ],
+      "ask": "Pick a source and count the matching cats.",
+      "cages": [
+        {
+          "cage": 1,
+          "cat": "white"
+        },
+        {
+          "cage": 2,
+          "cat": "black"
+        },
+        {
+          "cage": 3,
+          "cat": "white"
+        },
+        {
+          "cage": 4,
+          "cat": "black"
+        },
+        {
+          "cage": 5,
+          "cat": "black"
+        },
+        {
+          "cage": 6,
+          "cat": "white"
+        }
+      ],
+      "query": {
+        "type": "new_dimension",
+        "question": "How many black cats are in odd-numbered cages?"
+      }
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "chapter": "ch3",
+  "family": "prompt-rules",
+  "answers": [
+    {
+      "id": "C3-S035-1",
+      "steps": [
+        "propose",
+        "review"
+      ],
+      "outcome": "human_review"
+    },
+    {
+      "id": "C3-S035-2",
+      "steps": [
+        "propose",
+        "review",
+        "check",
+        "merge",
+        "rebuild",
+        "publish"
+      ],
+      "outcome": "publish"
+    }
+  ]
+}

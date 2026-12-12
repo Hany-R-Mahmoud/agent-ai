@@ -42,5 +42,25 @@ def _sop(case):
     }
 
 
+def _authored(case):
+    review = case["review"]
+    keys = ("independentCheck", "evidencePasses", "limitReached", "automatedChecksPass")
+    if any(type(review[key]) is not bool for key in keys):
+        raise ValueError("Review facts must be boolean")
+    steps = ["propose", "review"]
+    if not (review["independentCheck"] and review["evidencePasses"]):
+        outcome = "human_review" if review["limitReached"] else "revise"
+    else:
+        steps.append("check")
+        if review["automatedChecksPass"]:
+            steps.extend(["merge", "rebuild", "publish"])
+            outcome = "publish"
+        else:
+            outcome = "fix_checks"
+    return {"steps": steps, "outcome": outcome}
+
+
 def solve(case, ctx):
+    if case.get("mode") == "knowledge-review":
+        return _authored(case)
     return _sop(case) if "file" in case else _scope(case)

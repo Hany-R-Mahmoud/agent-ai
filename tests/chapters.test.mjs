@@ -35,14 +35,19 @@ test('summaries list the required steps of built chapters in order', () => {
   }
 });
 
-test('Chapter 3 ships five placeholder rooms and the authored challenge sequence', () => {
+test('Chapter 3 ships five rooms and the authored challenge sequence across six families', () => {
   const [{ entry, outDir, dataRoot }] = chapterInputs('ch3');
   const output = (file) => readJson(join(outDir, file));
   const { rooms, steps } = readJson(join(dataRoot, 'coverage-map.json'));
   assert.equal(entry.openingArt, 'art/area-ch3.webp');
   assert.equal(output('book/index.json').length, 25);
   assert.equal(output('rooms.json').length, 5);
-  assert.deepEqual(output('rooms.json'), rooms.map((room) => ({ ...room, placeholder: true })));
+  assert.deepEqual(output('rooms.json'), rooms.map((room) => ({ ...room, placeholder: false })));
+  const counts = {};
+  for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) {
+    counts[step.family] = (counts[step.family] ?? 0) + 1;
+  }
+  assert.deepEqual(counts, { 'sort-bins': 3, compression: 2, 'rank-list': 1, 'pet-shop': 2, 'prompt-rules': 1, 'run-loop': 1 });
   assert.deepEqual(output('first-pass.json'), Object.fromEntries(steps.filter((s) => s.type === 'challenge').map((s) => [s.step, s.firstPass])));
 });
 

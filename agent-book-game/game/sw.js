@@ -1,7 +1,7 @@
 // Offline cache. The VERSION and FILES between the markers are written by tools/build-sw.mjs: re-run it after any change to a listed file.
 // Cache-first for listed files of this origin only; lab links, other origins and unlisted URLs go to the network untouched. Never reads localStorage.
 /* build-sw:start */
-const VERSION = '10afaeab1a58';
+const VERSION = '9b00d100e5d4';
 const FILES = [
   'LICENSE-book.txt',
   'art.css',
@@ -201,7 +201,10 @@ const FILES = [
   'data/ch3/book/units/summary.json',
   'data/ch3/book/units/updates.json',
   'data/ch3/book/units/user-memory.json',
+  'data/ch3/cases/compression.json',
   'data/ch3/cases/pet-shop.json',
+  'data/ch3/cases/prompt-rules.json',
+  'data/ch3/cases/rank-list.json',
   'data/ch3/cases/run-loop.json',
   'data/ch3/cases/sort-bins.json',
   'data/ch3/first-pass.json',
@@ -249,6 +252,7 @@ const FILES = [
   'src/engine/families/pet-shop.js',
   'src/engine/families/prefix-cache.js',
   'src/engine/families/prompt-rules.js',
+  'src/engine/families/rank-list.js',
   'src/engine/families/reasoning.js',
   'src/engine/families/run-loop.js',
   'src/engine/families/skills.js',
@@ -296,6 +300,8 @@ const FILES = [
   'src/ui/benches/prompt-rules-sop.js',
   'src/ui/benches/prompt-rules.css',
   'src/ui/benches/prompt-rules.js',
+  'src/ui/benches/rank-list.css',
+  'src/ui/benches/rank-list.js',
   'src/ui/benches/reasoning-binding.js',
   'src/ui/benches/reasoning.css',
   'src/ui/benches/reasoning.js',

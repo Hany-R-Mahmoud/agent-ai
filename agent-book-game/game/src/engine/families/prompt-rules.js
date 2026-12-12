@@ -2,6 +2,21 @@
 // Pure, no DOM. `solve` is a line-by-line port of oracle/families/prompt_rules.py (`_scope`, `_sop`). No value is rounded here (R20 does not apply).
 // rule-scope build: {applies: ruleId[], copy?: {scope, kind, externalSideEffects}}; sop build: {endsAt: gate, actions: token[], copy?: {exists, isConfig, sizeMB}}.
 import { mulberry32, pickInt } from '../rng.js';
+import { authoredDraw } from '../authored.js';
+
+export const REVIEW_STEPS = ['propose', 'review', 'check', 'merge', 'rebuild', 'publish'];
+export const REVIEW_FACTS = ['independentCheck', 'evidencePasses', 'limitReached', 'automatedChecksPass'];
+export const isKnowledgeReview = (c) => c.mode === 'knowledge-review';
+
+function knowledgeReview({ review }) {
+  if (REVIEW_FACTS.some((key) => typeof review[key] !== 'boolean')) throw new Error('Review facts must be boolean');
+  if (!review.independentCheck || !review.evidencePasses) {
+    return { steps: REVIEW_STEPS.slice(0, 2), outcome: review.limitReached ? 'human_review' : 'revise' };
+  }
+  return review.automatedChecksPass
+    ? { steps: [...REVIEW_STEPS], outcome: 'publish' }
+    : { steps: REVIEW_STEPS.slice(0, 3), outcome: 'fix_checks' };
+}
 
 const GATES = ['check', 'classify', 'preprocess', 'execute', 'verify']; // the five-step procedure, in order
 const KINDS = ['read', 'modify', 'retry'];
@@ -39,6 +54,7 @@ function sop(c) {
 }
 
 export function solve(c) {
+  if (isKnowledgeReview(c)) return knowledgeReview(c);
   return isSop(c) ? sop(c) : scope(c);
 }
 
@@ -79,6 +95,7 @@ export function applyBuild(c, build = {}) {
 // A copy with another consequence always exists: sop has a missing file against an existing one and the config / size steps in between;
 // rule-scope counts run 0 (file retry), 1 (a read, a modify, a network read), 2 and 3 (network retry), so a partner exists for every case.
 export function refusal(c, build = {}) {
+  if (isKnowledgeReview(c)) return 'invalid';
   const copy = applyBuild(c, build);
   if (!copy) return 'invalid';
   if (isSop(c)) return JSON.stringify(solve(copy)) === JSON.stringify(solve(c)) ? 'same' : null;
@@ -87,6 +104,7 @@ export function refusal(c, build = {}) {
 
 // What a build says in the answer's own shape (null: sop build without a gate). rule-scope: the tray; sop: the gates walked and the tokens on the parcel.
 export function buildAnswer(c, build = {}) {
+  if (isKnowledgeReview(c)) return { steps: build.steps, outcome: build.outcome };
   if (!isSop(c)) return { applies: tray(c, build) };
   const i = GATES.indexOf(build.endsAt);
   if (i < 0) return null;
@@ -101,6 +119,11 @@ export function buildAnswer(c, build = {}) {
 export function check(c, build = {}) {
   const answer = solve(c);
   const got = buildAnswer(c, build);
+  if (isKnowledgeReview(c)) {
+    const steps = JSON.stringify(got.steps) === JSON.stringify(answer.steps);
+    const outcome = got.outcome === answer.outcome;
+    return { ok: steps && outcome, answer, fields: { steps, outcome } };
+  }
   if (!isSop(c)) {
     if (!Array.isArray(build.applies)) return { ok: false, answer, extra: [], missing: answer.applies }; // an untouched tray (no answer given) never wins a "no rule" draw
     const extra = got.applies.filter((id) => !answer.applies.includes(id));
@@ -121,6 +144,7 @@ export function check(c, build = {}) {
 // What the world does with the what-if copy: rule-scope shows how many cards apply to it (never which); sop walks the copy down the five gates.
 // Never the real state's answer. null when the build has no copy; {refused} when the lane refuses it.
 export function consequence(c, build = {}) {
+  if (isKnowledgeReview(c)) return null;
   if (build.copy === undefined) return null;
   const refused = refusal(c, build);
   if (refused) return { refused };
@@ -131,6 +155,7 @@ export function consequence(c, build = {}) {
 // Harness tags for the build as placed. violate = did what the rule forbids (a card outside the action's own rules in the tray; an extra token
 // the procedure does not give; running a missing file past the check exit). follow = the key. A build that only leaves something out carries no tag.
 export function actionTags(c, build = {}) {
+  if (isKnowledgeReview(c)) return c.rules.map((id) => `${id}:${check(c, build).ok ? 'follow' : 'violate'}`);
   const id = isSop(c) ? 'K25' : 'K24';
   const r = check(c, build);
   const tags = new Set();
@@ -204,10 +229,12 @@ function genSop(r, odd) {
 
 // Same seed, same case. Varies what the family's `replay` names: the action scope, kind and side effects (tag `rule-scope`), or the file's
 // existence, type and size (tag `sop`). Odd seed = counter-case, even seed = plain draw (see above). Default tag `rule-scope`.
-export function generate(seed, tag, variant) {
+export function generate(seed, tag, variant, pool = [], previous) {
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
+  const authored = authoredDraw(pool, previous, r);
+  if (authored) return authored;
   const t = tag === 'sop' ? 'sop' : 'rule-scope';
   return {
     id: `prompt-rules-s${seed}${sfx ? `-${sfx}` : ''}`,

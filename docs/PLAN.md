@@ -141,6 +141,8 @@ The [Chapter 1 world plan](ch1-world-plan.md) puts all ten chapters in one Book 
 
 `sort-bins` is the only new family. The existing `skills` and `pet-shop` benches use rules for their own domains. `delegate` chooses between the main agent and a sub-agent, and `prompt-rules` checks file existence, type and size. These checks cannot classify the Chapter 1 examples across the bins each case declares. One sorting family handles all five sorting challenges. The widening scope of engineering remains a reading key point.
 
+Chapter 3 uses `sort-bins` for recall, storage and privacy, `compression` for chunk boundaries and source context, `pet-shop` for counting, `prompt-rules` for knowledge review and `run-loop` for repeated search. The retrieval challenge adds `rank-list` (R38) because reciprocal rank fusion requires an ordered list of result IDs. Sorting bins checks which group holds each item. The cache-share dial and billing bench check numeric or category answers.
+
 | Step | Family | Challenge |
 |---|---|---|
 | C1-S003 | `sort-bins` | Classify model, context, tools and environment |

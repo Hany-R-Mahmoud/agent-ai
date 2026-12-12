@@ -163,3 +163,9 @@
 }
 .sop-parcel .pr-slot { flex-direction: row; flex-wrap: wrap; }
 .sop-parcel .pr-drop { flex: 1; }
+.pr-review-capsule.capsule { display: grid; gap: 0.5rem; align-content: start; }
+.pr-review-capsule :is(p, ul, fieldset) { margin: 0; }
+.pr-review-capsule fieldset { display: flex; flex-wrap: wrap; gap: 0.35rem; min-width: 0; }
+.pr-review-option { min-height: 44px; }
+.pr-review-option[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; font-weight: 700; }
+.pr-review-option:focus-visible { outline: 3px solid currentColor; outline-offset: 1px; }

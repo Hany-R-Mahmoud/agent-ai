@@ -7,7 +7,7 @@
 // Interface: ui/benches/index.js.
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
-import { check, kind as kindOf } from '../../engine/families/compression.js';
+import { check, chunks, kind as kindOf } from '../../engine/families/compression.js';
 import * as bench from './compression-keep.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -19,6 +19,10 @@ const FIELD_ORDER = ['compress', 'cumulative', 'cumulativeTriggers', 'latestTrig
 
 const fmt = (n) => Number(n).toLocaleString('en-US');
 const isTrigger = (c) => TRIGGER.includes(kindOf(c));
+const chunkField = (c) => ({ 'chunk-overlap': 'wholeIn', 'chunk-prefix': 'prefixFields' })[kindOf(c)];
+const chunkOptions = (c) => c.mode === 'chunk-overlap'
+  ? chunks(c).map(({ id, left, right }) => ({ id, text: `Chunk ${id} · tokens ${left}–${right}` }))
+  : c.fields;
 const lineOf = (c) => Math.round(c.budget * c.thresholdShare);
 const totalOf = (c, b) => (b.tiles.length ? b.tiles.reduce((a, i) => a + c.requestInputs[i], 0) : null);
 const handles = (w) => ['pull', 'hold'].map((p) => ({ id: `handle:${w}:${p}` }));
@@ -29,11 +33,14 @@ const init = (c) => (bench.isKeep(c) ? bench.init(c) : {
   usage: { tiles: [], cumulativeTriggers: null, latestTriggers: null },
   tagged: { summarizeTogether: [] }, // shortcut: [] is the key only when every jar is tagged (never on a first-pass case); upgrade if the lead wants an explicit "press nothing" stop
   ratio: { ratioPercent: null },
+  'chunk-overlap': { wholeIn: [] },
+  'chunk-prefix': { prefixFields: [] },
 }[kindOf(c)] ?? {});
 
 const placed = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null));
 function engineBuild(ctx) {
   const { case: c, build: b } = ctx;
+  if (chunkField(c)) return b;
   if (bench.isKeep(c)) return bench.engineBuild(ctx);
   switch (kindOf(c)) {
     case 'threshold': return placed({ compress: b.compress });
@@ -46,6 +53,7 @@ function engineBuild(ctx) {
 
 function legal(ctx) {
   const c = ctx.case;
+  if (chunkField(c)) return chunkOptions(c).map(({ id }) => ({ id: `chunk:${id}` }));
   if (bench.isKeep(c)) return bench.legal(ctx);
   switch (kindOf(c)) {
     case 'threshold': return handles('press');
@@ -58,6 +66,15 @@ function legal(ctx) {
 
 const toggle = (list, x) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
 function act(ctx, id) {
+  const field = chunkField(ctx.case);
+  if (field) {
+    const options = chunkOptions(ctx.case);
+    const option = options.find((item) => id === `chunk:${item.id}`);
+    if (!option) return false;
+    const selected = toggle(ctx.build[field], option.id);
+    ctx.build[field] = options.map((item) => item.id).filter((key) => selected.includes(key));
+    return true;
+  }
   if (bench.isKeep(ctx.case)) return bench.act(ctx, id);
   const { build: b } = ctx;
   const [kind, a, p] = id.split(':');
@@ -113,6 +130,13 @@ const showField = (f, v) => {
 
 // Ruling (`left` is an array): each field right or wrong against the key with its K rule, nothing more. Probe slip (`left` null): the consequence lines.
 export function effects({ case: c, build }, consequence, left = null) {
+  const field = chunkField(c);
+  if (field) {
+    if (left === null) return [];
+    const { answer } = check(c, build);
+    const expected = chunkOptions(c).filter(({ id }) => answer[field].includes(id)).map(({ text }) => text);
+    return [`Correct selection: ${expected.join(', ') || 'none'}.`];
+  }
   if (bench.isKeep(c)) return bench.effects({ case: c, build }, consequence, left);
   if (!isTrigger(c)) return [];
   if (left === null) return consequence ? probeLines(c, consequence) : [];
@@ -128,7 +152,7 @@ export default {
   tags,
   engineBuild,
   desk: (game) => desk(game),
-  maxProbes: ({ case: c }) => (bench.isKeep(c) ? 3 : 1), // compress-keep is a build bench (three probes), compress-trigger a route bench (one)
+  maxProbes: ({ case: c }) => (chunkField(c) ? 0 : bench.isKeep(c) ? 3 : 1), // compress-keep is a build bench (three probes), compress-trigger a route bench (one)
   effects,
   after: (root, game) => after(root, game),
 };
@@ -147,6 +171,22 @@ function desk(game) {
   const c = s.case;
   const b = s.build;
   const k = kindOf(c);
+  const field = chunkField(c);
+  if (field) {
+    const facts = c.mode === 'chunk-overlap'
+      ? [`Document: ${c.documentTokens} tokens. Chunk size: ${c.chunkLength}. Overlap: ${c.overlap} tokens.`]
+      : [`Source: ${c.source}`, `Original chunk: ${c.chunk}`];
+    return h('section.desk.chunk-desk', { 'aria-label': 'Chunk selection' },
+      h('div.capsule.cp.chunk-capsule', null,
+        ...facts.map((line) => h('p', null, line)),
+        ...chunkOptions(c).map(({ id, text }) => h('button.chunk-option', {
+          type: 'button', 'data-ga-action': `chunk:${id}`, 'data-cp': `chunk:${id}`,
+          'aria-pressed': String(b[field].includes(id)),
+        }, text))),
+      h('button.lever', { type: 'button', 'data-ga-action': 'send' },
+        h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
+        h('span.lbl', null, t('bench.send'))));
+  }
   const canProbe = game.legal().some((a) => a.id === 'probe');
 
   // the window gauge: the fill is the request's input, the painted line is the threshold

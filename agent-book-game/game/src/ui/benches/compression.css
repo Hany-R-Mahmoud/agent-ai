@@ -186,3 +186,8 @@
   .ck .ck-bay { padding: 3px 5px; gap: 2px; }
   .cp-go { min-height: 36px; }
 }
+.chunk-capsule.capsule { display: grid; gap: 0.5rem; align-content: start; }
+.chunk-capsule p { margin: 0; }
+.chunk-option { min-height: 44px; text-align: start; }
+.chunk-option[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; font-weight: 700; }
+.chunk-option:focus-visible { outline: 3px solid currentColor; outline-offset: 1px; }

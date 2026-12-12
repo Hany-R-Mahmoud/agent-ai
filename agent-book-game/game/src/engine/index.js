@@ -16,9 +16,11 @@ import * as reasoning from './families/reasoning.js';
 import * as compression from './families/compression.js';
 import * as promptRules from './families/prompt-rules.js';
 import * as sortBins from './families/sort-bins.js';
+import * as rankList from './families/rank-list.js';
 
 export const families = {
   'sort-bins': sortBins,
+  'rank-list': rankList,
   messages,
   'run-loop': runLoop,
   attention,

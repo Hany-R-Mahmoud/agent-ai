@@ -38,13 +38,15 @@ test('generate is deterministic, solvable and named by seed and tag', () => {
   }
 });
 
-test('authored whole-shop retry and review keep the chapter case pool', () => {
-  const pool = readJson('data/ch3/cases/pet-shop.json').cases;
-  for (const variant of ['retry', 'review']) {
-    for (const seed of [1, 2]) {
-      const draw = generate(seed, pool[0].tag, variant, pool);
-      assert.ok(pool.includes(draw));
-      assert.equal(kind(draw), 'count');
+test('authored pet-shop retry and review keep the cases for each step', () => {
+  const cases = readJson('data/ch3/cases/pet-shop.json').cases;
+  for (const [step, mode] of [['C3-S030', 'count'], ['C3-S032', 'new_dimension']]) {
+    const pool = cases.filter(({ id }) => id.startsWith(`${step}-`));
+    assert.equal(pool.length, 2);
+    for (const variant of ['retry', 'review']) {
+      const draw = generate(1, pool[0].tag, variant, pool, pool[0]);
+      assert.equal(draw, pool[1]);
+      assert.equal(kind(draw), mode);
       assert.deepEqual(actionTags(draw, solve(draw)), [`${draw.rules[0]}:follow`]);
     }
   }

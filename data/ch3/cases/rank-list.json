@@ -1,0 +1,102 @@
+{
+  "chapter": "ch3",
+  "family": "rank-list",
+  "cases": [
+    {
+      "id": "C3-S027-1",
+      "tag": "rank-list",
+      "rules": [
+        "C3-K15"
+      ],
+      "ask": "Find out when refund money arrives. Rank the four results.",
+      "rule": "Add 1 / (2 + rank) for each list that contains the item. Missing ranks add zero. Highest score first. Break ties by letter.",
+      "k": 2,
+      "lists": [
+        "Keyword",
+        "Vector"
+      ],
+      "items": [
+        {
+          "id": "A",
+          "text": "Refund request form",
+          "ranks": [
+            1,
+            null
+          ]
+        },
+        {
+          "id": "B",
+          "text": "Bank refund timelines",
+          "ranks": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "C",
+          "text": "Card payment delays",
+          "ranks": [
+            null,
+            1
+          ]
+        },
+        {
+          "id": "D",
+          "text": "Refund status help",
+          "ranks": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3-S027-2",
+      "tag": "rank-list",
+      "rules": [
+        "C3-K15"
+      ],
+      "ask": "Find recycling rules for swollen batteries. Rank the four results.",
+      "rule": "Add 1 / (2 + rank) for each list that contains the item. Missing ranks add zero. Highest score first. Break ties by letter.",
+      "k": 2,
+      "lists": [
+        "Keyword",
+        "Vector"
+      ],
+      "items": [
+        {
+          "id": "A",
+          "text": "Battery warranty",
+          "ranks": [
+            2,
+            null
+          ]
+        },
+        {
+          "id": "B",
+          "text": "Electronics drop-off hours",
+          "ranks": [
+            null,
+            2
+          ]
+        },
+        {
+          "id": "C",
+          "text": "Damaged battery handling",
+          "ranks": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "D",
+          "text": "Battery recycling guide",
+          "ranks": [
+            1,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

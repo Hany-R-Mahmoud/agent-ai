@@ -11,6 +11,23 @@ const bf = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cases = JSON.parse(readFileSync(join(bf, 'data/cases/prompt-rules.json'), 'utf8')).cases;
 const answers = JSON.parse(readFileSync(join(bf, 'data/expected/prompt-rules.json'), 'utf8')).answers;
 const byId = (id) => cases.find((c) => c.id === id);
+
+test('knowledge review keys, failed gates and replay stay on the authored procedure', () => {
+  const authored = JSON.parse(readFileSync(join(bf, 'data/ch3/cases/prompt-rules.json'), 'utf8')).cases;
+  const keys = JSON.parse(readFileSync(join(bf, 'data/ch3/expected/prompt-rules.json'), 'utf8')).answers;
+  for (const c of authored) {
+    const { id, ...answer } = keys.find((key) => key.id === c.id);
+    assert.deepEqual(solve(c), answer, id);
+    assert.equal(check(c, answer).ok, true);
+    assert.equal(check(c, { ...answer, steps: [] }).ok, false);
+    assert.equal(check(c, { ...answer, outcome: null }).ok, false);
+    assert.equal(generate(1, c.tag, 'retry', authored, c), authored.find((row) => row !== c));
+  }
+  const [unsupported, verified] = authored;
+  assert.equal(solve({ ...unsupported, review: { ...unsupported.review, limitReached: false } }).outcome, 'revise');
+  assert.deepEqual(solve({ ...verified, review: { ...verified.review, automatedChecksPass: false } }),
+    { steps: ['propose', 'review', 'check'], outcome: 'fix_checks' });
+});
 const keyBuild = (c) => {
   const a = solve(c);
   return 'file' in c ? { endsAt: a.endsAt, actions: a.actions.filter((t) => t !== 'log_error_and_stop') } : { applies: a.applies };

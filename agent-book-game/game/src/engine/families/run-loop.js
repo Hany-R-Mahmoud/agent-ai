@@ -3,7 +3,7 @@
 // Build (what the bench sends): {modelCalls, toolMessages, totalMessages, outcome: 'answered'|'round_limit', copy?: reply[]}.
 // The four counters are the placed dials and the flag lamp; `copy` is the what-if roll (a reply is "final" or {tool_calls: [name...]}).
 import { mulberry32, pickInt } from '../rng.js';
-import { authoredRules } from '../authored.js';
+import { authoredDraw } from '../authored.js';
 
 const isCall = (reply) => reply !== null && typeof reply === 'object' && !Array.isArray(reply); // python: isinstance(reply, dict)
 
@@ -100,12 +100,12 @@ const MAX_ROUNDS = 8;
 
 // Same seed, same case. Varies what the family's `replay` names: tool rounds before the final reply (0 to 12), tool calls per round (1 to 4).
 // Odd seed = counter-case: the final reply comes on call nine or later, so K8 stops the loop first. Even seed = a plain draw.
-export function generate(seed, tag, variant, pool = []) {
+export function generate(seed, tag, variant, pool = [], previous) {
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const odd = seed % 2 === 1 && variant !== 'retry'; // counter-case: an odd seed, never on a retry draw
   const r = mulberry32(seed);
-  const authored = pool.filter(authoredRules);
-  if (authored.length) return authored[pickInt(r, authored.length)];
+  const authored = authoredDraw(pool, previous, r);
+  if (authored) return authored;
   const rounds = odd ? MAX_ROUNDS + pickInt(r, 5) : pickInt(r, 13);
   const modelReplies = Array.from({ length: rounds }, () => ({
     tool_calls: Array.from({ length: 1 + pickInt(r, 4) }, () => TOOLS[pickInt(r, TOOLS.length)]),

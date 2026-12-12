@@ -7,6 +7,7 @@
 //   fact {missing: part[]}  (the tiles joined onto the fragment; [] when the fact is whole)
 // No what-if lane (route and build benches probe through `consequence`), so there is no `refusal`.
 import { mulberry32, pickInt } from '../rng.js';
+import { authoredDraw } from '../authored.js';
 
 export const ACTIONS = { // K43, K44
   system_instruction: 'keep_stable',
@@ -51,6 +52,7 @@ const thrValue = ({ num, den }) => (num % den === 0n ? Number(num / den) : Numbe
 
 // Which of the seven shapes the case is (same order as the oracle's dispatch).
 export function kind(c) {
+  if (c.mode === 'chunk-overlap' || c.mode === 'chunk-prefix') return c.mode;
   if ('thresholdShare' in c) return 'latestRequestInput' in c ? 'threshold' : 'usage';
   if ('toolResults' in c) return 'tagged';
   if ('processedChars' in c) return 'ratio';
@@ -60,6 +62,13 @@ export function kind(c) {
 }
 
 export function solve(c) {
+  if (c.mode === 'chunk-overlap') {
+    const [start, end] = c.conditionTokens;
+    return { wholeIn: chunks(c).filter(({ left, right }) => left <= start && end <= right).map(({ id }) => id) };
+  }
+  if (c.mode === 'chunk-prefix') {
+    return { prefixFields: c.fields.filter(({ location, resolvesScope }) => location === 'document' && resolvesScope).map(({ id }) => id) };
+  }
   if ('thresholdShare' in c) {
     const thr = threshold(c);
     if ('latestRequestInput' in c) return { threshold: thrValue(thr), compress: over(c.latestRequestInput, thr) }; // K41: strictly over
@@ -79,6 +88,17 @@ export function solve(c) {
   return { missing: FACT_PARTS.filter((p) => !(p in c.fact)) };
 }
 
+export function chunks({ documentTokens, chunkLength, overlap, conditionTokens: [start, end] }) {
+  if (!(0 <= overlap && overlap < chunkLength && 1 <= start && start <= end && end <= documentTokens)) {
+    throw new Error('Invalid chunk or condition bounds');
+  }
+  const ranges = [];
+  for (let left = 1; left <= Math.max(1, documentTokens - overlap); left += chunkLength - overlap) {
+    ranges.push({ id: ranges.length + 1, left, right: Math.min(documentTokens, left + chunkLength - 1) });
+  }
+  return ranges;
+}
+
 // The tiles the build puts on a tagged-jar press or a fact fragment, read against the case; null when unset or not from the case.
 const pressed = (c, b) => {
   const known = c.toolResults.map((r) => r.id);
@@ -91,6 +111,10 @@ const needle = (v) => (typeof v === 'number' && Number.isFinite(v) ? roundHalfUp
 
 function fieldsOf(c, a, b) {
   switch (kind(c)) {
+    case 'chunk-overlap':
+      return { wholeIn: sameList(b.wholeIn, a.wholeIn) };
+    case 'chunk-prefix':
+      return { prefixFields: sameList(b.prefixFields, a.prefixFields) };
     case 'threshold': // the painted line shows the threshold, so only a threshold the bench sends is compared
       return { compress: b.compress === a.compress, ...(b.threshold === undefined ? {} : { threshold: b.threshold === a.threshold }) };
     case 'usage':
@@ -129,6 +153,9 @@ const pct = (x, of) => roundHalfUp((x / of) * 100, 1);
 // What the world does with the build as placed: observable quantities only, never the key (no verdict, no per-item or per-part right/wrong).
 export function consequence(c, build = {}) {
   switch (kind(c)) {
+    case 'chunk-overlap':
+    case 'chunk-prefix':
+      return null;
     case 'threshold':
       return {
         latestRequestInput: c.latestRequestInput,
@@ -170,6 +197,9 @@ export function actionTags(c, build = {}) {
   const tags = new Set();
   const mark = (rule, good) => tags.add(`${rule}:${good ? 'follow' : 'violate'}`);
   const k = kind(c);
+  if (k === 'chunk-overlap' || k === 'chunk-prefix') {
+    return c.rules.map((id) => `${id}:${check(c, build).ok ? 'follow' : 'violate'}`);
+  }
   if (k === 'threshold' && typeof build.compress === 'boolean') mark('K41', build.compress === key.compress);
   if (k === 'tagged') {
     const ids = pressed(c, build);
@@ -281,9 +311,11 @@ function generateKeep(r, counter) {
 // Same seed, same case. Varies what the family's `replay` names: budgets (32,000 to 1,000,000), request inputs, tagged results, item kinds, situations, fact fields.
 // Odd seed = counter-case: a window just under the 80% line or results already tagged (compress-trigger); keep items whose tempting move is the bin,
 // a situation whose answer is not whole-session compression, a fact that is only a fragment (compress-keep). Even seed = a plain draw.
-export function generate(seed, tag, variant) {
+export function generate(seed, tag, variant, pool = [], previous) {
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const r = mulberry32(seed);
+  const authored = authoredDraw(pool, previous, r);
+  if (authored) return authored;
   const counter = seed % 2 === 1 && variant !== 'retry';
   const body = tag === 'compress-keep' ? generateKeep(r, counter) : generateTrigger(r, counter);
   return { id: `compression-s${seed}${sfx ? `-${sfx}` : ''}`, tag: tag ?? 'compress-trigger', synthetic: true, ...body };

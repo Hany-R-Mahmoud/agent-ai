@@ -395,16 +395,16 @@
       "unit": "chunking",
       "lines": [
         308,
-        316
+        312
       ],
       "required": true,
       "room": "C3-room-retrieval",
       "rules": [
         "C3-K12"
       ],
-      "family": "sort-bins",
-      "challenge": "chunk-boundaries",
-      "tag": "sort-bins",
+      "family": "compression",
+      "challenge": "chunk-overlap",
+      "tag": "compression",
       "firstPass": [
         "C3-S021-1",
         "C3-S021-2"
@@ -495,17 +495,17 @@
       "type": "challenge",
       "unit": "hybrid",
       "lines": [
-        439,
-        441
+        445,
+        453
       ],
       "required": true,
       "room": "C3-room-retrieval",
       "rules": [
         "C3-K15"
       ],
-      "family": "sort-bins",
-      "challenge": "retrieval-routing",
-      "tag": "sort-bins",
+      "family": "rank-list",
+      "challenge": "rank-fusion",
+      "tag": "rank-list",
       "firstPass": [
         "C3-S027-1",
         "C3-S027-2"
@@ -589,17 +589,17 @@
       "type": "challenge",
       "unit": "structured",
       "lines": [
-        505,
-        526
+        507,
+        513
       ],
       "required": true,
       "room": "C3-room-library",
       "rules": [
         "C3-K17"
       ],
-      "family": "sort-bins",
-      "challenge": "index-routing",
-      "tag": "sort-bins",
+      "family": "pet-shop",
+      "challenge": "index-detail",
+      "tag": "pet-shop",
       "firstPass": [
         "C3-S032-1",
         "C3-S032-2"
@@ -644,17 +644,18 @@
       "type": "challenge",
       "unit": "filesystem",
       "lines": [
-        544,
-        566
+        564,
+        564
       ],
       "required": true,
       "room": "C3-room-library",
       "rules": [
-        "C3-K18"
+        "C3-K18",
+        "C3-K19"
       ],
-      "family": "sort-bins",
-      "challenge": "filesystem-routing",
-      "tag": "sort-bins",
+      "family": "prompt-rules",
+      "challenge": "knowledge-review",
+      "tag": "prompt-rules",
       "firstPass": [
         "C3-S035-1",
         "C3-S035-2"
@@ -777,9 +778,9 @@
       "rules": [
         "C3-K21"
       ],
-      "family": "sort-bins",
+      "family": "compression",
       "challenge": "chunk-prefix",
-      "tag": "sort-bins",
+      "tag": "compression",
       "firstPass": [
         "C3-S042-1",
         "C3-S042-2"

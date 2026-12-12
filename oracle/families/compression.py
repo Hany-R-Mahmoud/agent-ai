@@ -36,7 +36,30 @@ def _num(x):
     return int(x) if x.denominator == 1 else float(x)
 
 
+def _authored(case):
+    if case["mode"] == "chunk-overlap":
+        length = case["chunkLength"]
+        overlap = case["overlap"]
+        start, end = case["conditionTokens"]
+        if not 0 <= overlap < length or not 1 <= start <= end <= case["documentTokens"]:
+            raise ValueError("Invalid chunk or condition bounds")
+        starts = range(1, max(1, case["documentTokens"] - overlap) + 1, length - overlap)
+        return {"wholeIn": [i for i, left in enumerate(starts, 1) if left <= start <= end < left + length]}
+    if case["mode"] == "chunk-prefix":
+        fields = []
+        for item in case["fields"]:
+            location = item["location"]
+            if location not in {"chunk", "document", "unsupported"} or type(item["resolvesScope"]) is not bool:
+                raise ValueError("Unknown prefix evidence")
+            if location == "document" and item["resolvesScope"]:
+                fields.append(item["id"])
+        return {"prefixFields": fields}
+    raise ValueError("Unknown compression mode")
+
+
 def solve(case, ctx):
+    if case.get("mode") in {"chunk-overlap", "chunk-prefix"}:
+        return _authored(case)
     if "thresholdShare" in case:
         thr = Fraction(str(case["thresholdShare"])) * case["budget"]
         if "latestRequestInput" in case:

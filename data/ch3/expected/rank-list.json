@@ -1,0 +1,24 @@
+{
+  "chapter": "ch3",
+  "family": "rank-list",
+  "answers": [
+    {
+      "id": "C3-S027-1",
+      "order": [
+        "B",
+        "D",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "C3-S027-2",
+      "order": [
+        "C",
+        "D",
+        "A",
+        "B"
+      ]
+    }
+  ]
+}

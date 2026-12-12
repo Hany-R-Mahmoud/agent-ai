@@ -17,6 +17,16 @@
         "black": 4,
         "white": 6
       }
+    },
+    {
+      "id": "C3-S032-1",
+      "route": "raw_records",
+      "answer": 2
+    },
+    {
+      "id": "C3-S032-2",
+      "route": "raw_records",
+      "answer": 1
     }
   ]
 }

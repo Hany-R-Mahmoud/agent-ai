@@ -1,0 +1,32 @@
+{
+  "chapter": "ch3",
+  "family": "compression",
+  "answers": [
+    {
+      "id": "C3-S021-1",
+      "wholeIn": [
+        2
+      ]
+    },
+    {
+      "id": "C3-S021-2",
+      "wholeIn": [
+        3
+      ]
+    },
+    {
+      "id": "C3-S042-1",
+      "prefixFields": [
+        "company",
+        "period"
+      ]
+    },
+    {
+      "id": "C3-S042-2",
+      "prefixFields": [
+        "site",
+        "entrance"
+      ]
+    }
+  ]
+}

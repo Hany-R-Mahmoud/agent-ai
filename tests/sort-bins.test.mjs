@@ -19,10 +19,10 @@ test('matches all ten oracle answers', () => {
   }
 });
 
-test('Chapter 3 sorting matches all sixteen oracle keys', () => {
+test('Chapter 3 sorting matches all six oracle keys', () => {
   const { cases: memoryCases } = json('../data/ch3/cases/sort-bins.json');
   const { answers: memoryAnswers } = json('../data/ch3/expected/sort-bins.json');
-  assert.equal(memoryCases.length, 16);
+  assert.equal(memoryCases.length, 6);
   assert.deepEqual(memoryCases.map((c) => ({ id: c.id, ...solve(c) })), memoryAnswers);
 });
 

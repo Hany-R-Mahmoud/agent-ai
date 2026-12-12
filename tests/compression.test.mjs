@@ -14,6 +14,21 @@ const answers = JSON.parse(readFileSync(join(bf, 'data/expected/compression.json
 const byId = (id) => cases.find((c) => c.id === id);
 const TAGS = ['compress-trigger', 'compress-keep'];
 
+test('authored compression cases match the key and retry within their own mode', () => {
+  const authored = JSON.parse(readFileSync(join(bf, 'data/ch3/cases/compression.json'), 'utf8')).cases;
+  const keys = JSON.parse(readFileSync(join(bf, 'data/ch3/expected/compression.json'), 'utf8')).answers;
+  for (const c of authored) {
+    const { id, ...answer } = keys.find((key) => key.id === c.id);
+    assert.deepEqual(solve(c), answer, id);
+    assert.equal(check(c, {}).ok, false);
+    assert.equal(check(c, answer).ok, true);
+    const pool = authored.filter(({ mode }) => mode === c.mode);
+    assert.equal(generate(1, c.tag, 'retry', pool, c), pool.find((row) => row !== c));
+  }
+  assert.deepEqual(engine.chunks(authored[0]).at(-1), { id: 3, left: 13, right: 20 });
+  assert.deepEqual(engine.chunks({ ...authored[0], documentTokens: 21 }).at(-1), { id: 4, left: 19, right: 21 });
+});
+
 // The build a player who read the case right would send, per case shape.
 const keyBuild = (c) => {
   const a = solve(c);

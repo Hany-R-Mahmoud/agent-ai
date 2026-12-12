@@ -4,10 +4,23 @@
 // Every control carries data-ga-action: pick:<card>, drop:tray, drop:wall, cancel, none:apply, copy:scope:<tag>, copy:kind:<kind>, copy:side.
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
-import { cards, check } from '../../engine/families/prompt-rules.js';
+import { cards, check, isKnowledgeReview, REVIEW_FACTS, REVIEW_STEPS } from '../../engine/families/prompt-rules.js';
 import sop, { icon } from './prompt-rules-sop.js';
 
 const KINDS = ['read', 'modify', 'retry'];
+const REVIEW_LABELS = {
+  propose: 'Propose a change on a branch',
+  review: 'Review against raw evidence',
+  check: 'Run automated checks',
+  merge: 'Merge the branch',
+  rebuild: 'Rebuild derived files',
+  publish: 'Publish',
+  human_review: 'Hand off to a human',
+  revise: 'Send back for revision',
+  fix_checks: 'Fix failed checks',
+};
+const REVIEW_OUTCOMES = ['human_review', 'revise', 'fix_checks', 'publish'];
+const FACT_LABELS = ['Independent reviewer', 'Raw evidence supports the change', 'Review limit reached', 'Automated checks pass'];
 
 const isSop = (c) => 'file' in c; // part b's kind
 const scopeName = (scope) => t(`prules.scope.${scope}`);
@@ -16,13 +29,17 @@ const scopeName = (scope) => t(`prules.scope.${scope}`);
 // `applies: undefined`, so an untouched tray never wins a "no rule" draw; a move or the none:apply tap sets it), the copy starts as the real token
 // (an untouched copy is refused by the engine as `same`, so a probe on it burns no lamp). `held` = {card} while a rule card is in hand.
 // sop build = {endsAt, actions, copy} (see prompt-rules-sop.js).
-const init = (c) => (isSop(c)
+const init = (c) => (isKnowledgeReview(c) ? { steps: [], outcome: null } : isSop(c)
   ? sop.init(c)
   : { applies: [], touched: false, copy: { scope: c.action.scope, kind: c.action.kind, externalSideEffects: Boolean(c.action.externalSideEffects) } });
-const engineBuild = ({ build }) => ('applies' in build ? { applies: build.touched ? [...build.applies] : undefined, copy: { ...build.copy } } : sop.engineBuild({ build }));
+const engineBuild = ({ build }) => ('steps' in build ? build : 'applies' in build ? { applies: build.touched ? [...build.applies] : undefined, copy: { ...build.copy } } : sop.engineBuild({ build }));
 
 function legal(ctx) {
   const { case: c, held } = ctx;
+  if (isKnowledgeReview(c)) return [
+    ...REVIEW_STEPS.map((id) => ({ id: `review-step:${id}` })),
+    ...REVIEW_OUTCOMES.map((id) => ({ id: `review-outcome:${id}` })),
+  ];
   if (isSop(c)) return sop.legal(ctx);
   const out = cards(c).filter((k) => k.id !== held?.card).map((k) => ({ id: `pick:${k.id}` }));
   if (held) out.push({ id: 'drop:tray' }, { id: 'drop:wall' }, { id: 'cancel' });
@@ -32,6 +49,17 @@ function legal(ctx) {
 }
 
 function act(ctx, id) {
+  if (isKnowledgeReview(ctx.case)) {
+    const [kind, value] = id.split(':');
+    const { build } = ctx;
+    if (kind === 'review-step' && REVIEW_STEPS.includes(value)) {
+      build.steps = REVIEW_STEPS.filter((step) => build.steps.includes(step) !== (step === value));
+    } else if (kind === 'review-outcome' && REVIEW_OUTCOMES.includes(value)) {
+      if (build.outcome === value) return 'same';
+      build.outcome = value;
+    } else return false;
+    return true;
+  }
   if (isSop(ctx.case)) return sop.act(ctx, id);
   const [kind, a, b] = id.split(':');
   const { build } = ctx;
@@ -74,6 +102,14 @@ const probeLines = (k) => (k.refused ? [t(`prules.refused.${k.refused}`)] : [t('
 
 // Ruling (`left` is an array): the tray's extra and missing cards, each named with K24; probe slip (`left` null): the lines above.
 export function effects({ case: c, build }, consequence, left = null) {
+  if (isKnowledgeReview(c)) {
+    if (left === null) return [];
+    const { answer } = check(c, build);
+    return [
+      `Procedure: ${answer.steps.map((step) => REVIEW_LABELS[step]).join(' · ')}.`,
+      `Outcome: ${REVIEW_LABELS[answer.outcome]}.`,
+    ];
+  }
   if (isSop(c)) return sop.effects({ case: c, build }, consequence, left);
   if (left === null) return consequence ? probeLines(consequence) : [];
   const { ok, answer, extra, missing } = check(c, engineBuild({ build }));
@@ -92,7 +128,7 @@ export default {
   tags,
   engineBuild,
   desk: (game) => desk(game),
-  maxProbes: 1, // one what-if per case (concept): a copy of the action token, never the real one
+  maxProbes: ({ case: c }) => isKnowledgeReview(c) ? 0 : 1, // one what-if per case (concept): a copy of the action token, never the real one
   effects,
   after: (root, game) => after(root, game),
 };
@@ -111,6 +147,23 @@ function desk(game) {
   const c = s.case;
   const b = s.build;
   const held = s.held;
+  if (isKnowledgeReview(c)) {
+    const button = (kind, id, selected) => h('button.pr-review-option', {
+      type: 'button', 'data-ga-action': `review-${kind}:${id}`, 'data-pr': `review-${kind}:${id}`,
+      'aria-pressed': String(selected),
+    }, REVIEW_LABELS[id]);
+    return h('section.desk.pr-review-desk', { 'aria-label': 'Knowledge review' },
+      h('div.capsule.pr.pr-review-capsule', null,
+        h('p', null, c.change),
+        h('ul', null, ...REVIEW_FACTS.map((key, index) => h('li', null, `${FACT_LABELS[index]}: ${c.review[key] ? 'Yes' : 'No'}`))),
+        h('fieldset', null, h('legend', null, 'Procedure steps'),
+          ...REVIEW_STEPS.map((id) => button('step', id, b.steps.includes(id)))),
+        h('fieldset', null, h('legend', null, 'Stopping outcome'),
+          ...REVIEW_OUTCOMES.map((id) => button('outcome', id, b.outcome === id)))),
+      h('button.lever', { type: 'button', 'data-ga-action': 'send', disabled: !b.outcome },
+        h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
+        h('span.lbl', null, t('bench.send'))));
+  }
   if (isSop(c)) return sop.desk(game);
 
   const canProbe = game.legal().some((a) => a.id === 'probe');
