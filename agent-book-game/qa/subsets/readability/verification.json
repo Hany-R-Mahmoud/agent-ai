@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T09:10:26.478Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "readability": {
+      "status": "PASS",
+      "summary": "33 text elements readable (canvas text not checked)",
+      "details": {
+        "small": [],
+        "lowContrast": [],
+        "offscreen": [],
+        "skippedOverImages": 2,
+        "occlusions": {
+          "opening": [],
+          "afterActions": []
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:a43fc9a2db051572565f3277b5ca18f44c851811ae65ce9cc7b7e56d4607ec02",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:a43fc9a2db051572565f3277b5ca18f44c851811ae65ce9cc7b7e56d4607ec02"
+  },
+  "reportFile": "qa/subsets/readability/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T09:10:23.663Z",
+  "scope": "subset",
+  "status": "NOT_RUN",
+  "suites": {
+    "onboarding": {
+      "status": "PASS",
+      "summary": "shipped locales show the goal and first prompt, then confirm the action and show the next prompt",
+      "details": {
+        "n": 2,
+        "busy": 1,
+        "firstMinute": [
+          {
+            "lang": "en",
+            "goals": [
+              {
+                "key": "",
+                "text": "Read the leaflets at the hatch, then check the capsules that come down the tube."
+              }
+            ],
+            "prompts": [
+              {
+                "key": "start",
+                "text": "Open the hatch",
+                "nearAction": true
+              }
+            ],
+            "confirmed": {
+              "key": "start",
+              "text": "The hatch is open.",
+              "ms": 100
+            },
+            "next": {
+              "key": "continue",
+              "text": "Continue",
+              "nearAction": true,
+              "ms": 100
+            }
+          }
+        ],
+        "problems": [],
+        "unavailable": []
+      }
+    },
+    "controls": {
+      "status": "NOT_RUN",
+      "summary": "No data-ga-state on <html>; see ux-contract.md \"Start, pause and reset\".",
+      "details": {
+        "state": null
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:a43fc9a2db051572565f3277b5ca18f44c851811ae65ce9cc7b7e56d4607ec02",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:a43fc9a2db051572565f3277b5ca18f44c851811ae65ce9cc7b7e56d4607ec02"
+  },
+  "reportFile": "qa/subsets/onboarding-controls/verification.json",
+  "savedFullReport": "qa/verification.json"
+}
