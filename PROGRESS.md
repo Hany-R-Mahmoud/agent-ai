@@ -35,6 +35,7 @@ Database: none
 Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 - Chapter 1 run (2026-12-12, owner decision in chat): orchestrator-workflow loaded via Skill tool. Lead: Claude Opus 5.5, effort high (this session). Executor for every worker: Codex `gpt-6.2-sol`, reasoningEffort `low`, through T3 `delegate_task` with a saved brief in `docs/briefs/ch1-*.md`, in place of `owf-worker` Sonnet xhigh. The owner chose the two models; "one provider per run" read as: the executor stays on this model for the whole run. Lead reviews every worker result; fix rounds per the test budget.
 - Executor switch (2026-12-12, owner's words: "continue with gemini for now"): Codex ran out of credits during Stage D; from `ch1-d3-integrate` on, workers run on Antigravity `gemini-4-hydrogen` (default thought level) through `delegate_task`, same briefs.
+- Executor back to Codex (2026-12-12, owner's words: "u can use sol 6.2 again now, usage resetted"): `ch1-d3-integrate` finishes on Gemini (stopping it mid-edit would leave half-changed shared files); every worker after it runs on `gpt-6.2-sol` low again.
 - Sign-in: none — no guest entry, banner, role switcher, `GUEST_MODE`, demo pack or `demo:reset` (owner decision; skipped brief items needing a database or sign-in).
 - Executor is Claude Code (prompt does not name Codex). `/impeccable` = installed `agent-impeccable` skill.
 - Build-only: no GitHub repo, push, Vercel deploy or publish. Local commits in this folder only (own repo, `git init -b main`).
