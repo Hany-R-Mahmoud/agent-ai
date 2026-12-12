@@ -58,7 +58,7 @@ test('index states and points total', () => {
   const st = (id) => stepState(g, chapter.steps.find((x) => x.step === id), sv);
   assert.equal(st('S001'), 'open');
   assert.equal(st('S003'), 'locked');
-  assert.equal(st('S075'), 'soon'); // question steps are not built yet
+  assert.equal(st('S075'), 'locked'); // a question step follows the same open/locked rule as the others
   assert.equal(maxPoints(chapter.steps), 73);
   assert.equal(sealsOfRoom(chapter.steps, { seals: { messages: 2 } }, 'api'), 2);
   assert.equal(sealsOfRoom(chapter.steps, { seals: { messages: 2 } }, 'cache'), 0);

@@ -103,10 +103,10 @@ export function mount(root, game) {
     return h('main.screen.title', { 'data-ga-world': '', 'data-ga-art-stage': '' },
       h('picture', null, h('source', { media: '(max-width: 600px)', srcset: 'art/key-art-tall.webp', width: 1080, height: 1920 }), art('key-art.webp', 1600, 1200, 'key')),
       h('section.plate', null,
-        h('span.area', null, t('title.area')), h('span.eyebrow', null, t('title.eyebrow')), h('h1', null, t('title.name')), h('span.src', null, t('title.source')),
+        h('span.area', null, t('title.area')), h('span.eyebrow', { 'data-ga-copy': 'subtitle' }, t('subtitle')), h('h1', { 'data-ga-copy': 'title' }, t('title')), h('span.src', null, t('title.source')),
         h('div.lampline', { 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div.lamp'))),
-        h('p.how', null, t('title.how')),
-        h('button.go', { type: 'button', 'data-primary': '', 'data-ga-action': 'start' }, t('title.go'))),
+        h('p.how', { 'data-ga-goal': '' }, t('title.how')),
+        h('button.go', { type: 'button', 'data-primary': '', 'data-ga-action': 'start', 'data-ga-prompt': 'start' }, t('title.go'))),
       h('button.pill.credbtn', { type: 'button', 'data-credits': '', onclick: () => showCredits(true) }, t('credits.title')));
   }
 
@@ -213,6 +213,10 @@ export function mount(root, game) {
     const due = openingFor(chapter, s);
     if (due) {
       openUi = roomOpening(chapter, due, render);
+      // Continue is the one live action while the opening is up (game.legal says so); the first room's opening also answers the title's Open the hatch
+      const go = openUi.el.querySelector('.openleaf');
+      go.dataset.gaAction = go.dataset.gaPrompt = 'continue';
+      if (due === chapter.rooms[0]) openUi.el.querySelector('.opentext').prepend(h('p.opened', { 'data-ga-confirmed': 'start' }, t('title.opened')));
       overlay = openUi.el;
     } else if (indexOpen) {
       indexUi = indexView(game, { onClose: () => showIndex(false), onPick: (id) => { indexOpen = false; game.openStep(id); render(); } });
@@ -352,6 +356,8 @@ export function mount(root, game) {
   initDrag({ root, game, drags, onDrag: () => { swallow = Date.now() + 60; } });
   addEventListener('resize', () => game.state.phase !== 'title' && document.activeElement?.tagName !== 'TEXTAREA' && render()); // a phone keyboard resizes the window: keep the typing
 
+  // a room opening freezes the room under it: the game lists its Continue (and nothing else) while it is up
+  game.setOpening({ due: (s) => Boolean(openingFor(chapter, s)), done: () => openUi?.go() });
   game.subscribe(render);
   render();
 }

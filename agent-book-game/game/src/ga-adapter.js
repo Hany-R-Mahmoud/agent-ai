@@ -44,10 +44,4 @@ export function installGA(game) {
   Object.assign(idle.style, { position: 'fixed', left: '0', bottom: '0', width: '1px', height: '1px', padding: '0', border: '0', opacity: '0', zIndex: '1' });
   idle.addEventListener('click', () => game.act('idle'));
   document.body.append(idle);
-  // The title screen otherwise holds still (ga verify render wants motion within 1.5 s): its button takes the halo pulse the bench "target" knob already uses (box-shadow only, so the click target never moves). shortcut: inline style, move to style.css (app.js owner) when it can.
-  const app = document.getElementById('app');
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const pulse = () => { const go = app.querySelector('.title .go'); if (go && motion.matches) go.style.animation = 'target-pulse 1s ease-in-out infinite'; };
-  new MutationObserver(pulse).observe(app, { childList: true });
-  pulse();
 }
