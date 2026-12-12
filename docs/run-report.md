@@ -19,7 +19,7 @@ Statuses: TODO, DOING, DONE, BLOCKED. Runner: update after every step.
 | ID | Step | Status | Evidence | Acceptance |
 |---|---|---|---|---|
 | B1 | Record the owner's verdict | DONE | `npx ga build-id agent-book-game` matched the Gate 4 digest. A text comparison confirmed the wording in `docs/gate4-feedback.md` matches `agent-book-game/requirements.json` verbatim. `npx ga spec-check agent-book-game --lint` returned “contract is well formed.” `kill -TERM 41030` stopped the review server and command session 40015 exited 143. | owner's exact words stored; build ID recorded; nothing invented |
-| B2 | Fixes the owner asked for | DOING | Reading, backgrounds, bench UI and the modal are integrated. The engine and harness batches continue. | each feedback item mapped to a commit or a stated reason; check 75+/0 after merges |
+| B2 | Fixes the owner asked for | BLOCKED | Reading, backgrounds, bench UI, modal and the latest engine fixes are integrated through `c1fd231`. The selected Antigravity 8 worker reached its individual quota during the harness brief. Its worktree is clean. | each feedback item mapped to a commit or a stated reason; check 75+/0 after merges |
 | B3 | Re-run stale reviews, then `ga verify` | TODO | | `qa/review.json`, `qa/art-review.json`, a blind result dated after the last code commit; `ga verify` log in `.logs/` |
 | B4 | P5 Finish | TODO | | sweep, speed pass, `DESIGN.md`, fresh-eyes result, `AGENTS.md` `## This build`; committed |
 | B5 | Finish check | TODO | | `owf.py status`: database none, 0 uncommitted, `Done with deferred blockers: N`; last commit `FINISHED` |
@@ -62,6 +62,7 @@ Use the Gate 4 report as the baseline. Record a commit and direct check for each
 - Save follow-up: the current capsule keeps spent lamps, probe count and deterministic retry on local reload. AB1 transfer keeps its existing scope. `node --test tests/run-loop-bench.test.mjs tests/save.test.mjs tests/transfer.test.mjs` passed 25/25, including the new reload regression.
 - Integrated bench and modal changes in `e014989`. The worker reported 422/422 unit tests and 58/58 journeys on its worktree. The lead confirmed the modal at 1280×800 and 390×844. After correcting canvas resolution and room-opening text size, `npx ga verify agent-book-game --only art,a11y --details` passed with 14 art frames and 6 accessibility screens. Evidence: `.logs/gate4-bench-art-a11y.json`. The engine changes that followed require final-candidate coverage.
 - Engine follow-up: shared three identical rounding implementations, added an odd-seed compression usage case and an extra row in the attention copy, and moved pet-shop wall loading to the chapter loader. Compression answer keys 17/17 and oracle seeds 400/400 had zero mismatches. Attention tests passed 18/18 and pet-shop bench tests 5/5. Package check: 77 files, 0 failed.
+- 2026-12-12 15:17 EET — The Antigravity 8 harness worker returned “You have reached your Antigravity quota for this period.” Its message reported 4h6m55s until reset. `git status --short --untracked-files=normal` and `git diff --stat` in the harness worktree were empty. The lead saved design and build notes ahead of B4. No final sign-off.
 
 ## Defaults taken without asking the owner
 (each with its reason)
