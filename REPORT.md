@@ -389,3 +389,35 @@ Same list as Chapter 6: `ux`, `dominance`, `groundTruth` (hang); `anim`, `art`, 
 - `copy` fails on the Chapter 2 book sentence (D-29). Log: `.logs/ch8-e1-verify.log`.
 - Open from the Chapter 8 play (`docs/worker-notes/ch8-build.md`): the room-end screen at 390 wide is blank above the card while the art is a placeholder (same as Chapter 7).
 - Chapter 8 room art still uses placeholders for all five rooms.
+
+## Chapter 9
+
+Chapter 9 adds five rooms, 65 steps (54 required), 12 challenges on existing bench families (sort-bins with three new rule keys, prefix-cache, skills, and others; no new modes), 7 thought questions, 11 labs, and 5 figures. A generic fix made the skills bench show `sk.intent.<id>` labels from the case, with 18 Chapter 9 labels added to `en.json`.
+
+Results: zero data problems, checks 109/109, oracle 362/362, unit tests 483/483, journeys 65/65, spec lint pass, nine of ten suites pass with `copy` failing. No fix round. Build ID is `sha256:2f67515bb077ab68874f271953adcfcf85f83d8e092df80787fbc1df429bad9e` (one run with Chapter 10). See [the Chapter 9 verification record](docs/verify/2026-12-13-ch9.md).
+
+### Not run: known result
+
+Same list as Chapter 8: `ux`, `dominance`, `groundTruth` (hang); `anim`, `art`, `world`, `render`, `feel`, `outcome` (fail by design); `spec` (needs a full-game review, owner request only).
+
+### Known problems
+
+- `copy` fails on a Chapter 1/2 book sentence (D-29). Log: `.logs/ch910-e1-verify.log`.
+- Open from the Chapter 9 play (`docs/worker-notes/ch9-build.md`): prefix-cache capsule overflow flag at 390 on S035 (inner scroll, controls reachable); room-end screen at 390 blank above the card while the art is a placeholder.
+- Chapter 9 room art still uses placeholders for all five rooms (D-37).
+
+## Chapter 10
+
+All ten chapters are now built. Chapter 10 adds six rooms, 81 steps (75 required), 14 challenges on existing families (sort-bins, prefix-cache, delegate, run-loop including act-verify, prompt-rules knowledge-review and reward-check, retry-ledger, injection; no new modes), 11 thought questions, 6 labs, and 11 figures. It also changed two shared pieces: the prefix-cache phone cells went from 54px to 66px (the label "system writing" was clipped), and the chapter end hides "More chapters come later." on the last chapter.
+
+Results: zero data problems, checks 109/109, oracle 362/362, unit tests 483/483, journeys 65/65, spec lint pass, nine of ten suites pass with `copy` failing. No fix round. Build ID is `sha256:2f67515bb077ab68874f271953adcfcf85f83d8e092df80787fbc1df429bad9e`. See [the Chapter 10 verification record](docs/verify/2026-12-13-ch10.md).
+
+### Not run: known result
+
+Same list as Chapter 9.
+
+### Known problems
+
+- `copy` fails on a Chapter 1/2 book sentence (D-29). Log: `.logs/ch910-e1-verify.log`.
+- Open from the Chapter 10 play (`docs/worker-notes/ch10-build.md`): the room-end screen at 390 is blank above the card while the art is a placeholder; the Fault Desk (last room) goes straight to the chapter end with no room-end card.
+- Chapter 10 room art still uses placeholders for all six rooms (D-38).
