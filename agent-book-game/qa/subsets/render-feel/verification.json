@@ -1,0 +1,1473 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-13T12:38:28.423Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "render": {
+      "status": "PASS",
+      "summary": "drawn and alive on supported platforms",
+      "details": {
+        "platform": "desktop",
+        "width": 1280,
+        "height": 800,
+        "start": {
+          "variance": 4650.393329316425,
+          "colors": 194,
+          "hash": "1700648d"
+        },
+        "later": {
+          "variance": 4648.572617358464,
+          "colors": 193,
+          "hash": "76462391"
+        },
+        "profiles": {
+          "desktop": {
+            "status": "PASS",
+            "summary": "drawn (194 colours) and alive",
+            "details": {
+              "platform": "desktop",
+              "width": 1280,
+              "height": 800,
+              "start": {
+                "variance": 4650.393329316425,
+                "colors": 194,
+                "hash": "1700648d"
+              },
+              "later": {
+                "variance": 4648.572617358464,
+                "colors": 193,
+                "hash": "76462391"
+              }
+            }
+          },
+          "phone": {
+            "status": "PASS",
+            "summary": "drawn (277 colours) and alive",
+            "details": {
+              "platform": "phone",
+              "width": 390,
+              "height": 844,
+              "start": {
+                "variance": 6552.028877446803,
+                "colors": 277,
+                "hash": "133d6240"
+              },
+              "later": {
+                "variance": 6547.4665418352415,
+                "colors": 278,
+                "hash": "825ca91b"
+              }
+            }
+          }
+        }
+      }
+    },
+    "feel": {
+      "status": "PASS",
+      "summary": "desktop: U18 p95 click acknowledgement 16.6 ms across 81 trials",
+      "details": {
+        "checks": {
+          "U18": {
+            "status": "PASS",
+            "summary": "desktop: U18 p95 click acknowledgement 16.6 ms across 81 trials",
+            "details": {
+              "sampled": 81,
+              "failures": 0,
+              "problems": [],
+              "budgetMs": 100,
+              "timeoutMs": 350,
+              "p95Ms": 16.599999994039536,
+              "p95TimedOut": false,
+              "perRoundP95": [
+                16.399999976158142,
+                16.599999994039536,
+                16.80000001192093
+              ],
+              "kinds": [
+                "pick",
+                "probe",
+                "put",
+                "cancel",
+                "continue",
+                "route",
+                "dial",
+                "apply",
+                "recount"
+              ],
+              "rounds": [
+                [
+                  {
+                    "id": "pick:write",
+                    "kind": "pick",
+                    "ms": 16.19999998807907
+                  },
+                  {
+                    "id": "pick:write",
+                    "kind": "pick",
+                    "ms": 16.30000001192093
+                  },
+                  {
+                    "id": "pick:write",
+                    "kind": "pick",
+                    "ms": 15.900000005960464
+                  },
+                  {
+                    "id": "probe",
+                    "kind": "probe",
+                    "ms": 17.19999998807907
+                  },
+                  {
+                    "id": "probe",
+                    "kind": "probe",
+                    "ms": 15.799999982118607
+                  },
+                  {
+                    "id": "probe",
+                    "kind": "probe",
+                    "ms": 15.199999988079071
+                  },
+                  {
+                    "id": "put:0",
+                    "kind": "put",
+                    "ms": 15.700000017881393
+                  },
+                  {
+                    "id": "put:0",
+                    "kind": "put",
+                    "ms": 15.599999994039536
+                  },
+                  {
+                    "id": "put:0",
+                    "kind": "put",
+                    "ms": 15.799999982118607
+                  },
+                  {
+                    "id": "cancel",
+                    "kind": "cancel",
+                    "ms": 15.200000017881393
+                  },
+                  {
+                    "id": "cancel",
+                    "kind": "cancel",
+                    "ms": 15.300000011920929
+                  },
+                  {
+                    "id": "cancel",
+                    "kind": "cancel",
+                    "ms": 15.399999976158142
+                  },
+                  {
+                    "id": "continue",
+                    "kind": "continue",
+                    "ms": 15.699999988079071
+                  },
+                  {
+                    "id": "continue",
+                    "kind": "continue",
+                    "ms": 16.299999982118607
+                  },
+                  {
+                    "id": "continue",
+                    "kind": "continue",
+                    "ms": 16.100000023841858
+                  },
+                  {
+                    "id": "route:record_index",
+                    "kind": "route",
+                    "ms": 16.399999976158142
+                  },
+                  {
+                    "id": "route:record_index",
+                    "kind": "route",
+                    "ms": 16.399999976158142
+                  },
+                  {
+                    "id": "route:record_index",
+                    "kind": "route",
+                    "ms": 15.600000023841858
+                  },
+                  {
+                    "id": "dial:count:-5",
+                    "kind": "dial",
+                    "ms": 16
+                  },
+                  {
+                    "id": "dial:count:-5",
+                    "kind": "dial",
+                    "ms": 16.30000001192093
+                  },
+                  {
+                    "id": "dial:count:-5",
+                    "kind": "dial",
+                    "ms": 15.799999982118607
+                  },
+                  {
+                    "id": "apply:0",
+                    "kind": "apply",
+                    "ms": 14.900000005960464
+                  },
+                  {
+                    "id": "apply:0",
+                    "kind": "apply",
+                    "ms": 16.399999976158142
+                  },
+                  {
+                    "id": "apply:0",
+                    "kind": "apply",
+                    "ms": 15.400000005960464
+                  },
+                  {
+                    "id": "recount",
+                    "kind": "recount",
+                    "ms": 15.300000011920929
+                  },
+                  {
+                    "id": "recount",
+                    "kind": "recount",
+                    "ms": 15.200000017881393
+                  },
+                  {
+                    "id": "recount",
+                    "kind": "recount",
+                    "ms": 15.900000005960464
+                  }
+                ],
+                [
+                  {
+                    "id": "pick:write",
+                    "kind": "pick",
+                    "ms": 16.5
+                  },
+                  {
+                    "id": "pick:write",
+                    "kind": "pick",
+                    "ms": 16
+                  },
+                  {
+                    "id": "pick:write",
+                    "kind": "pick",
+                    "ms": 15.300000011920929
+                  },
+                  {
+                    "id": "probe",
+                    "kind": "probe",
+                    "ms": 16.400000005960464
+                  },
+                  {
+                    "id": "probe",
+                    "kind": "probe",
+                    "ms": 14.800000011920929
+                  },
+                  {
+                    "id": "probe",
+                    "kind": "probe",
+                    "ms": 16.400000005960464
+                  },
+                  {
+                    "id": "put:0",
+                    "kind": "put",
+                    "ms": 15.200000017881393
+                  },
+                  {
+                    "id": "put:0",
+                    "kind": "put",
+                    "ms": 15
+                  },
+                  {
+                    "id": "put:0",
+                    "kind": "put",
+                    "ms": 15.699999988079071
+                  },
+                  {
+                    "id": "cancel",
+                    "kind": "cancel",
+                    "ms": 15.799999982118607
+                  },
+                  {
+                    "id": "cancel",
+                    "kind": "cancel",
+                    "ms": 15.200000017881393
+                  },
+                  {
+                    "id": "cancel",
+                    "kind": "cancel",
+                    "ms": 15.199999988079071
+                  },
+                  {
+                    "id": "continue",
+                    "kind": "continue",
+                    "ms": 14.5
+                  },
+                  {
+                    "id": "continue",
+                    "kind": "continue",
+                    "ms": 15.599999994039536
+                  },
+                  {
+                    "id": "continue",
+                    "kind": "continue",
+                    "ms": 15.099999994039536
+                  },
+                  {
+                    "id": "route:record_index",
+                    "kind": "route",
+                    "ms": 16.19999998807907
+                  },
+                  {
+                    "id": "route:record_index",
+                    "kind": "route",
+                    "ms": 15.800000011920929
+                  },
+                  {
+                    "id": "route:record_index",
+                    "kind": "route",
+                    "ms": 15.899999976158142
+                  },
+                  {
+                    "id": "dial:count:-5",
+                    "kind": "dial",
+                    "ms": 16.900000005960464
+                  },
+                  {
+                    "id": "dial:count:-5",
+                    "kind": "dial",
+                    "ms": 16.19999998807907
+                  },
+                  {
+                    "id": "dial:count:-5",
+                    "kind": "dial",
+                    "ms": 16.599999994039536
+                  },
+                  {
+                    "id": "apply:0",
+                    "kind": "apply",
+                    "ms": 15.600000023841858
+                  },
+                  {
+                    "id": "apply:0",
+                    "kind": "apply",
+                    "ms": 16
+                  },
+                  {
+                    "id": "apply:0",
+                    "kind": "apply",
+                    "ms": 15.799999982118607
+                  },
+                  {
+                    "id": "recount",
+                    "kind": "recount",
+                    "ms": 16
+                  },
+                  {
+                    "id": "recount",
+                    "kind": "recount",
+                    "ms": 15.099999994039536
+                  },
+                  {
+                    "id": "recount",
+                    "kind": "recount",
+                    "ms": 15.099999994039536
+                  }
+                ],
+                [
+                  {
+                    "id": "pick:write",
+                    "kind": "pick",
+                    "ms": 16.200000017881393
+                  },
+                  {
+                    "id": "pick:write",
+                    "kind": "pick",
+                    "ms": 16.19999998807907
+                  },
+                  {
+                    "id": "pick:write",
+                    "kind": "pick",
+                    "ms": 16.399999976158142
+                  },
+                  {
+                    "id": "probe",
+                    "kind": "probe",
+                    "ms": 16.700000017881393
+                  },
+                  {
+                    "id": "probe",
+                    "kind": "probe",
+                    "ms": 16
+                  },
+                  {
+                    "id": "probe",
+                    "kind": "probe",
+                    "ms": 15.900000005960464
+                  },
+                  {
+                    "id": "put:0",
+                    "kind": "put",
+                    "ms": 15.5
+                  },
+                  {
+                    "id": "put:0",
+                    "kind": "put",
+                    "ms": 15.400000005960464
+                  },
+                  {
+                    "id": "put:0",
+                    "kind": "put",
+                    "ms": 15.5
+                  },
+                  {
+                    "id": "cancel",
+                    "kind": "cancel",
+                    "ms": 16
+                  },
+                  {
+                    "id": "cancel",
+                    "kind": "cancel",
+                    "ms": 16.099999994039536
+                  },
+                  {
+                    "id": "cancel",
+                    "kind": "cancel",
+                    "ms": 16.299999982118607
+                  },
+                  {
+                    "id": "continue",
+                    "kind": "continue",
+                    "ms": 16.19999998807907
+                  },
+                  {
+                    "id": "continue",
+                    "kind": "continue",
+                    "ms": 15.400000005960464
+                  },
+                  {
+                    "id": "continue",
+                    "kind": "continue",
+                    "ms": 15.5
+                  },
+                  {
+                    "id": "route:record_index",
+                    "kind": "route",
+                    "ms": 15.200000017881393
+                  },
+                  {
+                    "id": "route:record_index",
+                    "kind": "route",
+                    "ms": 15.699999988079071
+                  },
+                  {
+                    "id": "route:record_index",
+                    "kind": "route",
+                    "ms": 14.900000005960464
+                  },
+                  {
+                    "id": "dial:count:-5",
+                    "kind": "dial",
+                    "ms": 17.19999998807907
+                  },
+                  {
+                    "id": "dial:count:-5",
+                    "kind": "dial",
+                    "ms": 16.200000017881393
+                  },
+                  {
+                    "id": "dial:count:-5",
+                    "kind": "dial",
+                    "ms": 16.69999998807907
+                  },
+                  {
+                    "id": "apply:0",
+                    "kind": "apply",
+                    "ms": 16.80000001192093
+                  },
+                  {
+                    "id": "apply:0",
+                    "kind": "apply",
+                    "ms": 16.400000005960464
+                  },
+                  {
+                    "id": "apply:0",
+                    "kind": "apply",
+                    "ms": 15.900000005960464
+                  },
+                  {
+                    "id": "recount",
+                    "kind": "recount",
+                    "ms": 16.099999994039536
+                  },
+                  {
+                    "id": "recount",
+                    "kind": "recount",
+                    "ms": 16.099999994039536
+                  },
+                  {
+                    "id": "recount",
+                    "kind": "recount",
+                    "ms": 15.400000005960464
+                  }
+                ]
+              ],
+              "profiles": [
+                {
+                  "platform": "desktop",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 800,
+                    "dpr": 1
+                  },
+                  "status": "PASS",
+                  "summary": "U18 p95 click acknowledgement 16.6 ms across 81 trials",
+                  "details": {
+                    "sampled": 81,
+                    "failures": 0,
+                    "problems": [],
+                    "budgetMs": 100,
+                    "timeoutMs": 350,
+                    "p95Ms": 16.599999994039536,
+                    "p95TimedOut": false,
+                    "perRoundP95": [
+                      16.399999976158142,
+                      16.599999994039536,
+                      16.80000001192093
+                    ],
+                    "kinds": [
+                      "pick",
+                      "probe",
+                      "put",
+                      "cancel",
+                      "continue",
+                      "route",
+                      "dial",
+                      "apply",
+                      "recount"
+                    ],
+                    "rounds": [
+                      [
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 16.19999998807907
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 16.30000001192093
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 15.900000005960464
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 17.19999998807907
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 15.799999982118607
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 15.199999988079071
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 15.700000017881393
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 15.599999994039536
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 15.799999982118607
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 15.200000017881393
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 15.300000011920929
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 15.399999976158142
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 15.699999988079071
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 16.299999982118607
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 16.100000023841858
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 16.399999976158142
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 16.399999976158142
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 15.600000023841858
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 16
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 16.30000001192093
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 15.799999982118607
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 14.900000005960464
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 16.399999976158142
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 15.400000005960464
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 15.300000011920929
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 15.200000017881393
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 15.900000005960464
+                        }
+                      ],
+                      [
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 16.5
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 16
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 15.300000011920929
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 16.400000005960464
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 14.800000011920929
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 16.400000005960464
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 15.200000017881393
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 15
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 15.699999988079071
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 15.799999982118607
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 15.200000017881393
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 15.199999988079071
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 14.5
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 15.599999994039536
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 15.099999994039536
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 16.19999998807907
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 15.800000011920929
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 15.899999976158142
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 16.900000005960464
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 16.19999998807907
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 16.599999994039536
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 15.600000023841858
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 16
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 15.799999982118607
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 16
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 15.099999994039536
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 15.099999994039536
+                        }
+                      ],
+                      [
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 16.200000017881393
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 16.19999998807907
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 16.399999976158142
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 16.700000017881393
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 16
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 15.900000005960464
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 15.5
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 15.400000005960464
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 15.5
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 16
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 16.099999994039536
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 16.299999982118607
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 16.19999998807907
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 15.400000005960464
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 15.5
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 15.200000017881393
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 15.699999988079071
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 14.900000005960464
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 17.19999998807907
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 16.200000017881393
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 16.69999998807907
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 16.80000001192093
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 16.400000005960464
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 15.900000005960464
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 16.099999994039536
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 16.099999994039536
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 15.400000005960464
+                        }
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "platform": "phone",
+                  "viewport": {
+                    "width": 390,
+                    "height": 844,
+                    "dpr": 3,
+                    "phone": true
+                  },
+                  "status": "PASS",
+                  "summary": "U18 p95 tap acknowledgement 66.2 ms across 90 trials",
+                  "details": {
+                    "sampled": 90,
+                    "failures": 0,
+                    "problems": [],
+                    "budgetMs": 100,
+                    "timeoutMs": 350,
+                    "p95Ms": 66.2000000178814,
+                    "p95TimedOut": false,
+                    "perRoundP95": [
+                      66.80000001192093,
+                      66.10000002384186,
+                      66.2000000178814
+                    ],
+                    "kinds": [
+                      "pick",
+                      "probe",
+                      "put",
+                      "cancel",
+                      "continue",
+                      "send",
+                      "route",
+                      "dial",
+                      "apply",
+                      "recount"
+                    ],
+                    "rounds": [
+                      [
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 81.5
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 65.59999999403954
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 65.09999999403954
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 65.30000001192093
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 63.19999998807907
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 64.5
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 66.80000001192093
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 66.59999999403954
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 66.59999999403954
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 62.900000005960464
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 65
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 64
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 65.40000000596046
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 65.80000001192093
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 65.80000001192093
+                        },
+                        {
+                          "id": "send",
+                          "kind": "send",
+                          "ms": 65.80000001192093
+                        },
+                        {
+                          "id": "send",
+                          "kind": "send",
+                          "ms": 65.2000000178814
+                        },
+                        {
+                          "id": "send",
+                          "kind": "send",
+                          "ms": 65.60000002384186
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 65.90000000596046
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 66.09999999403954
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 65.19999998807907
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 66.2000000178814
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 66
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 66.09999999403954
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 66
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 65.69999998807907
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 64.40000000596046
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 65.90000000596046
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 65.09999999403954
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 65.90000000596046
+                        }
+                      ],
+                      [
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 65.59999999403954
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 64
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 65.69999998807907
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 65.80000001192093
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 64.59999999403954
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 64.5
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 65.7999999821186
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 65.69999998807907
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 66
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 64.59999999403954
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 65.19999998807907
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 64.09999999403954
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 63.69999998807907
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 66.19999998807907
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 65.39999997615814
+                        },
+                        {
+                          "id": "send",
+                          "kind": "send",
+                          "ms": 66.10000002384186
+                        },
+                        {
+                          "id": "send",
+                          "kind": "send",
+                          "ms": 65
+                        },
+                        {
+                          "id": "send",
+                          "kind": "send",
+                          "ms": 65
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 65.7000000178814
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 65.7000000178814
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 65.2999999821186
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 65.60000002384186
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 65.69999998807907
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 66
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 65.19999998807907
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 64.90000000596046
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 65.90000000596046
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 65.60000002384186
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 65
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 65.59999999403954
+                        }
+                      ],
+                      [
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 65.7999999821186
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 64.40000000596046
+                        },
+                        {
+                          "id": "pick:write",
+                          "kind": "pick",
+                          "ms": 64.80000001192093
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 63.79999998211861
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 61.5
+                        },
+                        {
+                          "id": "probe",
+                          "kind": "probe",
+                          "ms": 64.80000001192093
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 65.90000000596046
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 65.09999999403954
+                        },
+                        {
+                          "id": "put:0",
+                          "kind": "put",
+                          "ms": 65.7999999821186
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 66.10000002384186
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 62.19999998807907
+                        },
+                        {
+                          "id": "cancel",
+                          "kind": "cancel",
+                          "ms": 65
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 64.59999999403954
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 66.80000001192093
+                        },
+                        {
+                          "id": "continue",
+                          "kind": "continue",
+                          "ms": 66.2000000178814
+                        },
+                        {
+                          "id": "send",
+                          "kind": "send",
+                          "ms": 65.90000000596046
+                        },
+                        {
+                          "id": "send",
+                          "kind": "send",
+                          "ms": 66.10000002384186
+                        },
+                        {
+                          "id": "send",
+                          "kind": "send",
+                          "ms": 64.89999997615814
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 65.59999999403954
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 65.7999999821186
+                        },
+                        {
+                          "id": "route:record_index",
+                          "kind": "route",
+                          "ms": 66.09999999403954
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 66
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 65.39999997615814
+                        },
+                        {
+                          "id": "dial:count:-5",
+                          "kind": "dial",
+                          "ms": 65.09999999403954
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 66.09999999403954
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 65
+                        },
+                        {
+                          "id": "apply:0",
+                          "kind": "apply",
+                          "ms": 65.69999998807907
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 64.80000001192093
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 65.5
+                        },
+                        {
+                          "id": "recount",
+                          "kind": "recount",
+                          "ms": 65.69999998807907
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:13d05279637db71012f69d5ed911b114cd62de2541f82788c445dcc5680344f1",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:13d05279637db71012f69d5ed911b114cd62de2541f82788c445dcc5680344f1"
+  },
+  "reportFile": "qa/subsets/render-feel/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

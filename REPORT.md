@@ -421,3 +421,21 @@ Same list as Chapter 9.
 - `copy` fails on a Chapter 1/2 book sentence (D-29). Log: `.logs/ch910-e1-verify.log`.
 - Open from the Chapter 10 play (`docs/worker-notes/ch10-build.md`): the room-end screen at 390 is blank above the card while the art is a placeholder; the Fault Desk (last room) goes straight to the chapter end with no room-end card.
 - Chapter 10 room art still uses placeholders for all six rooms (D-38).
+
+## Closing round, 2026-12-13
+
+Owner asked to close every remaining issue. Owner decisions: book text stays verbatim (`copy` D-3, D-29 by design); no loss state (`outcome` D-11 by design); review suites stay owner-only (D-4, D-5, D-15, D-16, D-17, D-27 not run); add gentle motion (D-7, D-8, D-9, D-20).
+
+Fixed (merge 22c6ef4, notes `docs/worker-notes/close-bugs.md`, `docs/worker-notes/close-motion.md`):
+- Title screen with `?chapter=`: the Book hall button no longer covers Credits (`end.css`).
+- Done on a reading page: a re-render that dropped the stamp no longer blocks the next press for 700 ms (`app.js`). `feel` PASS, U18 p95 16.6 ms over 81 trials (was 198.2 ms).
+- Play tool: rank-list jumps (`rank:E:2`) and the Chapter 2 KV dials (S019) now solve (`tools/play-chapter.mjs`).
+- Gentle motion: a soft lamp glow on room art (6 s breath, about 15 frames a second, backdrop cached so only the glow redraws), panels fade in over 0.3 s, lighter room scrim; all still under reduced motion (`stage.js`, `art.css`). `render` PASS.
+
+Checks: check 109/0, units 483/483, journeys 65/65, `render` PASS, `feel` PASS.
+
+Still failing, owner decision:
+- `anim` 18/18 FAIL: the probe turns CSS animation off and wants large pixel jumps within 32-408 ms; only fast JS motion gives that, which U28 rules out.
+- `art` A8 (idle motion in 3+ regions), A9 (empty-panel share), A17 (Clerk pose within 300 ms of input; U29 keeps the Clerk still).
+- `world` 22% desktop, 13% phone: reading sheets and ruling cards cover the screen; bench screens alone are about 40-55% and 15-31%.
+- Test-tool hangs recorded, no game change: `ux`, `dominance`, `groundTruth`.

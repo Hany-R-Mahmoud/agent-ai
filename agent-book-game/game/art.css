@@ -40,7 +40,7 @@
 }
 
 /* gentle motion: a panel eases in over .3 s; nothing loops (the lamp glow is in stage.js) */
-@keyframes sheetrise { from { opacity: 0; translate: 0 8px; } }
+@keyframes sheetrise { from { opacity: 0; } } /* fade only: a slide would push bottom-pinned sheets past the viewport */
 @media (prefers-reduced-motion: no-preference) {
   .sheet:not(.ruling) { animation: sheetrise .3s ease both; }
 }
