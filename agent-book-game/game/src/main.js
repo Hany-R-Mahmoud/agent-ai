@@ -156,7 +156,7 @@ async function enterChapter(id) {
       const game = createGame(data);
       if (sameOpening) game.markRoomOpened(firstRoom.id);
       game.startChapter();
-      const unmount = mount(root, game, { ...data, onHall: returnToHall });
+      const unmount = mount(root, game, { ...data, onHall: returnToHall, lastChapter: entry === catalog.chapters.at(-1) });
       if (params.get('ga') === '1') installGA(game, params); // builder play tools: the harness API on a hall-entered chapter, real save kept (tools/play-chapter.mjs)
       disposeChapter = () => {
         unmount();
@@ -195,7 +195,7 @@ try {
     const data = await loadGame(entry);
     const game = createGame({ ...data, sandboxed: true });
     activeChapter = entry.id;
-    const unmount = mount(root, game, { ...data, onHall: returnToHall });
+    const unmount = mount(root, game, { ...data, onHall: returnToHall, lastChapter: entry === catalog.chapters.at(-1) });
     installGA(game, params);
     disposeChapter = () => {
       unmount();

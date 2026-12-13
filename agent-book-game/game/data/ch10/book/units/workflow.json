@@ -1,0 +1,33 @@
+{
+ "id": "workflow",
+ "heading": "The Manager Generates the Workflow",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>The Manager generates the workflow.</strong> Besides delegating step by step, the Manager can first write the task dependencies and aggregation rules as a program and then hand it to the runtime for scheduling. The model designs the process, and the program launches members, passes results, and waits on dependencies as specified. When dependencies are already clear and the same kind of process needs to run repeatedly, I prefer this approach. It avoids the cost of calling the Manager for every dispatch and reduces the scheduling records that accumulate in the management context.</p>",
+   "lines": [
+    447,
+    447
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Claude Code's dynamic Workflow tool provides such an implementation. <code>agent()</code> creates a sub-agent with its own context and can use a schema to specify structured output; <code>parallel()</code> runs a group of tasks concurrently and waits for all of them to finish; <code>pipeline()</code> passes each input through several stages, so that while one item moves on to the next stage, others can still be processed in the previous stage. Intermediate results are kept in program variables, and filtering and merging are done with ordinary code.<sup class=\"fn\" data-fn=\"dynamic-workflows\"></sup></p>",
+   "lines": [
+    449,
+    449
+   ],
+   "notes": [
+    "dynamic-workflows"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, to verify seven groups of facts in a technical manuscript, research Agents can first be launched by direction, and each group's conclusions then handed separately to verification Agents to check in parallel. Each returned conclusion keeps its source and the basis for its verdict; once all branches are done, a summarizing Agent organizes the final report. In this way, both the division of labor—&quot;research, verify item by item, summarize together&quot;—and the dependencies between stages are written into the workflow.</p>",
+   "lines": [
+    451,
+    451
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "multi-role-transfer": {
+  "stars": 2,
+  "line": 101
+ },
+ "book-translation": {
+  "stars": 2,
+  "line": 356
+ },
+ "autonomous-phone-registration": {
+  "stars": 3,
+  "line": 397
+ },
+ "parallel-web-research": {
+  "stars": 3,
+  "line": 417
+ },
+ "generative-agents": {
+  "stars": 1,
+  "line": 642
+ },
+ "voice-werewolf": {
+  "stars": 3,
+  "line": 712
+ }
+}

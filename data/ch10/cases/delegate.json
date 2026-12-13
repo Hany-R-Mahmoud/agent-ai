@@ -1,0 +1,82 @@
+{
+  "chapter": "ch10",
+  "family": "delegate",
+  "cases": [
+    {
+      "id": "C10-S013-1",
+      "tag": "delegate",
+      "rules": [
+        "C10-K09"
+      ],
+      "ask": "Hand this to a sub-agent with its own context, or keep it in the main agent?",
+      "story": "A translator will try many renderings of one hard sentence and return only the chosen line.",
+      "clearDeliverable": true,
+      "muchIntermediateMaterial": true
+    },
+    {
+      "id": "C10-S013-2",
+      "tag": "delegate",
+      "rules": [
+        "C10-K09"
+      ],
+      "ask": "Hand this to a sub-agent with its own context, or keep it in the main agent?",
+      "story": "A one-line fix to a figure caption in the file already open in the main session.",
+      "clearDeliverable": true,
+      "muchIntermediateMaterial": false
+    },
+    {
+      "id": "C10-S028-1",
+      "tag": "delegate",
+      "rules": [
+        "C10-K20"
+      ],
+      "ask": "Which parts are missing from this brief?",
+      "story": "A Manager sends a chapter to a translator with a goal, the scope of paragraphs and a required output format.",
+      "briefHas": [
+        "goal",
+        "scope",
+        "returnFormat"
+      ]
+    },
+    {
+      "id": "C10-S028-2",
+      "tag": "delegate",
+      "rules": [
+        "C10-K20"
+      ],
+      "ask": "Which parts are missing from this brief?",
+      "story": "Another brief names a goal, the paragraphs, the limits and what to do when a term is unclear, but not the output form.",
+      "briefHas": [
+        "goal",
+        "scope",
+        "constraints",
+        "ambiguityHandling"
+      ]
+    },
+    {
+      "id": "C10-S051-1",
+      "tag": "delegate",
+      "rules": [
+        "C10-K36"
+      ],
+      "ask": "Which parts are missing from this handoff reply?",
+      "story": "Agent B passes a call summary to Agent C with its conclusion and the transcript location, but does not say what is still unconfirmed.",
+      "replyHas": [
+        "conclusions",
+        "evidenceLocations"
+      ]
+    },
+    {
+      "id": "C10-S051-2",
+      "tag": "delegate",
+      "rules": [
+        "C10-K36"
+      ],
+      "ask": "Which parts are missing from this handoff reply?",
+      "story": "Another handoff note says only what the representative promised.",
+      "replyHas": [
+        "conclusions"
+      ]
+    }
+  ]
+}

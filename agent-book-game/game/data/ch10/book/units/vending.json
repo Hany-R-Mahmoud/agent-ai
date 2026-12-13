@@ -1,0 +1,65 @@
+{
+ "id": "vending",
+ "heading": "Vending-Bench Arena",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Andon Labs' Vending-Bench series places long-horizon tasks in a business environment. In <strong>Vending-Bench 2</strong>, a single Agent runs a vending-machine business, carrying out market research, supplier communication, purchasing and restocking, and pricing over a simulated year, and is scored by its final account balance. Thousands of rounds of interaction require it to keep track of orders, inventory, and funds throughout, and to reconcile short-term operations with long-term goals.<sup class=\"fn\" data-fn=\"vending-bench\"></sup></p>",
+   "lines": [
+    682,
+    682
+   ],
+   "notes": [
+    "vending-bench"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Vending-Bench Arena</strong> places multiple operators in the same location. Each manages its own vending machine and competes for customers; they can email one another, transfer money, and trade goods, and each is scored separately at the end. Decisions therefore have to take competitors' actions into account:</p>",
+   "lines": [
+    684,
+    684
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Pricing:</strong> When a competitor cuts prices, compare the sales growth from following suit with the resulting drop in profit.</li></ul>",
+   "lines": [
+    686,
+    686
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Product selection:</strong> Adjust the product mix to demand and competition, looking for room to differentiate.</li></ul>",
+   "lines": [
+    687,
+    687
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Inventory:</strong> Plan purchases around sales, restocking cycles, and cash, keeping both overstock and stockouts under control.</li></ul>",
+   "lines": [
+    688,
+    688
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Agents generate their next strategy from market observations, transaction records, and competitors' behavior, and then receive feedback on sales and changes in funds. Competitors are adjusting continually too, so a strategy that once worked may need to be reassessed as the market changes. Placing competitors in the same environment makes it possible to observe the responses, probing, and strategy adjustments that rarely appear in static tasks, bringing evaluation closer to the continuous decision-making of real business operations.</p>",
+   "lines": [
+    690,
+    690
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The project reported behaviors such as price wars and coordinated pricing: some members kept cutting prices to win sales, while others proposed uniform prices to their competitors. In some runs, the model identified the collusion problem in its own generated analysis and then went ahead anyway on the grounds of stabilizing the market. This gives evaluation two distinct dimensions: business returns, and whether the behavior used to obtain them conforms to the expected rules. The Bertrand experiment discussed earlier also shows that public price quotes can themselves become coordination signals among members.</p>",
+   "lines": [
+    692,
+    692
+   ]
+  }
+ ]
+}

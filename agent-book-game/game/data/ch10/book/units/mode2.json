@@ -1,0 +1,22 @@
+{
+ "id": "mode2",
+ "heading": "Failure Mode Two: Cascading Amplification of Errors",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A message can arrive word for word and still have its meaning distorted in retelling. Imagine several Agents jointly writing a customer-service record: Agent A writes &quot;the representative promised an 80-yuan reduction on the next bill,&quot; Agent B compresses it to &quot;80 yuan has been deducted,&quot; and Agent C, having read the summary, closes the to-do item. All three messages were delivered, yet the user lost the reminder to check the next bill. It is like the game of telephone, and the mistake lies where Agent B turned a promise into an outcome that had already happened.</p>",
+   "lines": [
+    570,
+    570
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Handoff records should preserve the conclusion, its conditions of applicability, and its source, so that whoever takes over can see what has been confirmed and what is still inference. Faced with the dispute above, I would have the reviewer first read the call transcript and the latest bill, judge for itself how far the matter has progressed, and only then look at why Agent B summarized it that way. If there is only a verbal promise, ask Agent B to change the summary back to &quot;reduction promised&quot; and keep the to-do item for checking the bill; only a credit line on the bill justifies closing that item.</p>",
+   "lines": [
+    572,
+    572
+   ]
+  }
+ ]
+}

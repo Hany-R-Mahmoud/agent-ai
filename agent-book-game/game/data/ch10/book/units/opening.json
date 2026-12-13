@@ -1,0 +1,49 @@
+{
+ "id": "opening",
+ "heading": "Chapter opening",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The first nine chapters covered how to build and improve a single Agent: organizing its context, connecting it to knowledge, tools, and interaction channels, and then raising its capabilities through evaluation, post-training, and continual evolution. Translating an entire book into another language requires that the same term be rendered consistently across all ten chapters. Ten team members, each translating one chapter, can produce ten first drafts quickly; but if someone changes a term halfway through Chapter 4, who knows that Chapter 1 has to change too? This chapter starts from tasks like this, which require handoffs, and discusses how to divide the work, exchange information, and check one another's output.</p>",
+   "lines": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>OpenAI once described the development of AI capabilities in five levels: Chatbots, Reasoners, Agents, Innovators, and Organizations. &quot;Organizations&quot; describes the ability of AI to do the work of an entire organization. Multi-agent systems offer one way to get there: assign responsibilities around a shared goal and let several execution units collaborate to complete the task.</p>",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In my view, multi-agent systems also matter as a way to explore <strong>collective intelligence</strong>. Through division of labor, collaboration, debate, and the accumulation of knowledge, humans have built societies and organizations whose capabilities exceed those of any individual. Agent groups may develop along similar lines: each member takes on part of the task, and through communication and cross-checking the group solves harder problems together. Google DeepMind's <em>From AGI to ASI</em> lists large-scale multi-agent collectives as one path toward superintelligence, discussing how multiple systems with general capabilities can combine into a whole with greater cognitive capability.<sup class=\"fn\" data-fn=\"agi-asi\"></sup> Along this path, even if each Agent only reaches the level of a human expert, a well-organized group might develop capabilities beyond those of human experts as a whole. This raises a question that multi-agent engineering will need to study for a long time: what kinds of division of labor and communication let a group consistently produce results that exceed what any individual can achieve?</p>",
+   "lines": [
+    7,
+    7
+   ],
+   "notes": [
+    "agi-asi"
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h2>A Classification Framework for Multi-Agent Collaboration</h2>",
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When a translator hands a draft to a reviewer, the two need to agree on two things. First, what can the reviewer see: only the draft and the glossary, or the entire conversation that took place during translation? Second, when a mistranslation is found, who has the authority to send the work back? The first question determines how context is shared; the second determines who hands work to whom. The two can be chosen independently.</p>",
+   "lines": [
+    13,
+    13
+   ]
+  }
+ ]
+}

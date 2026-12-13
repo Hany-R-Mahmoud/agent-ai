@@ -11,6 +11,6 @@
     {"id": "ch7", "number": 7, "title": "Evaluating Agents", "built": true, "dataFolder": "data/ch7/", "openingArt": "art/area-ch7.webp"},
     {"id": "ch8", "number": 8, "title": "Model Post-Training", "built": true, "dataFolder": "data/ch8/", "openingArt": "art/area-ch8.webp"},
     {"id": "ch9", "number": 9, "title": "Continual Evolution of Agents", "built": true, "dataFolder": "data/ch9/", "openingArt": "art/area-ch9.webp"},
-    {"id": "ch10", "number": 10, "title": "Multi-Agent Collaboration", "built": false, "dataFolder": null, "openingArt": null}
+    {"id": "ch10", "number": 10, "title": "Multi-Agent Collaboration", "built": true, "dataFolder": "data/ch10/", "openingArt": "art/area-ch10.webp"}
   ]
 }

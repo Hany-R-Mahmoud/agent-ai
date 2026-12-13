@@ -1,0 +1,54 @@
+{
+ "id": "first-result",
+ "heading": "Recording the First Verified Result",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Parallel tasks also need a clear way to wrap up. If the goal is to find one result that meets the criteria, then after verification passes, atomically record the first verified result, cancel the remaining branches, wait for cancellation acknowledgments or a timeout, and finally aggregate and deliver. The recording operation must be both atomic and idempotent: when two results arrive at the same time, only one state transition takes place; when the same event is delivered twice, the existing outcome is reused. Locks, transactions, or compare-and-swap can all protect this step.</p>",
+   "lines": [
+    327,
+    327
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Python's built-in SQLite is enough to examine one such handoff concretely. Suppose two members, 甲 and 乙 (the Chinese equivalents of &quot;A&quot; and &quot;B&quot;), check material in parallel, and the results each submits have both passed verification. The Manager needs only one qualifying result and uses a single task row to record who submitted first. In the example below, 甲 submits first, 乙 submits next, and 甲 then retries once.</p>",
+   "lines": [
+    329,
+    329
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">import sqlite3\n\ndb = sqlite3.connect(&quot;:memory:&quot;)\ndb.execute(&quot;CREATE TABLE task (id INTEGER PRIMARY KEY, winner TEXT)&quot;)\ndb.execute(&quot;INSERT INTO task VALUES (1, NULL)&quot;)\nfor worker in [&quot;甲&quot;, &quot;乙&quot;, &quot;甲&quot;]:\n    with db:\n        claimed = db.execute(\n            &quot;UPDATE task SET winner = ? WHERE id = ? AND winner IS NULL&quot;,\n            (worker, 1),\n        ).rowcount\n    print(worker, &quot;登记成功&quot; if claimed else &quot;沿用已登记结果&quot;)</code></pre>",
+   "lines": [
+    331,
+    344
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The output, in order, is &quot;甲 登记成功&quot; (甲 claimed the result), &quot;乙 沿用已登记结果&quot; (乙 reuses the recorded result), and &quot;甲 沿用已登记结果&quot; (甲 reuses the recorded result). Had 乙 arrived first, the table would have recorded 乙. A single update statement both checks that &quot;no one has claimed it yet&quot; and writes the submitter's name; split the check and the write apart, and both executors might read an empty value.</p>",
+   "lines": [
+    346,
+    346
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The example builds the table in memory, so the record disappears when the process exits. With a persistent database there is another handoff problem: the Manager has recorded 甲 but exits before it can notify 乙. After a restart, who knows that this notification was never sent? The chosen result and the pending notifications can be written in the same transaction. Each notification records the receiving branch, the action to take, and a unique ID. After restarting, the Manager resends any notifications that have not been acknowledged. Even if 乙 has already finished cleaning up and only its acknowledgment was lost, it can recognize the resent notification by its original ID and simply return the result of the previous handling. Delivery events can be recorded the same way.</p>",
+   "lines": [
+    348,
+    348
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the task requires collecting all results, wait until every required branch has finished, and record successes, failures, and incomplete items separately. The wrap-up condition comes from the task goal and also determines when other members can be canceled.</p>",
+   "lines": [
+    350,
+    350
+   ]
+  }
+ ]
+}

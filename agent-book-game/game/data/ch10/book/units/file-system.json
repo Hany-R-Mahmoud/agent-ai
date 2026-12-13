@@ -1,0 +1,80 @@
+{
+ "id": "file-system",
+ "heading": "The Agent's Virtual File System",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A common design is to give the Agent a <strong>virtual file system</strong> that mounts resources from different sources under a single directory tree. The model accesses them through interfaces such as <code>read_file</code>, <code>write_file</code>, and <code>list_dir</code>, while the underlying layers can connect to a local temporary disk, persistent object storage, a third-party cloud-drive API, or a system resource package.</p>",
+   "lines": [
+    148,
+    148
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I first draw clear boundaries between storage areas and only then plug them into the collaboration workflow. If temporary drafts, formal deliverables, and the user's external files are mixed together, accidental overwrites and unauthorized reads become likely. A unified interface is convenient to use, while the visibility, lifecycle, and permissions of each area are determined by the mount and access-control configuration. The directory tree can be divided into four types of area.</p>",
+   "lines": [
+    150,
+    150
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>I. Agent-Specific Workspace (Scratchpad).</strong> Each instance uses its own workspace to store drafts, temporary files, debug logs, and intermediate artifacts. By default, access is limited to the owning Agent, and the workspace is cleaned up or archived according to the task's policy. This keeps temporary files from overwriting one another. When a sub-agent finishes its work, it places the results to be delivered in the shared space and hands them, together with a structured summary, to the main Agent. The trial-and-error records stay in the original workspace for later diagnosis. This carries context isolation down to the storage layer: the main Agent receives the deliverables and the necessary evidence, and in day-to-day coordination it is spared the cost of reading the entire trial-and-error process.</p>",
+   "lines": [
+    152,
+    152
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>II. Multi-Agent Shared Workspace.</strong> Collaborating members exchange artifacts here, and the user can also upload material and download deliverables through an authorized entry point. For example, the Glossary Agent writes the glossary, the Translation Agent reads it and translates, and a reviewer then checks the translation. The shared space is usually kept for the duration of the task and has to handle concurrent writes, version updates, and access scope. In Chapter 6, the Agent and the virtual computer exchanged CSV files and charts through shared storage, an instance of exactly this kind of artifact handoff. Methods such as optimistic locking and working-copy isolation are introduced later in this chapter.</p>",
+   "lines": [
+    154,
+    154
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>III. Mounted External Resources.</strong> Resources such as Google Drive, Notion, Dropbox, and enterprise wikis can be mapped onto the unified interface through adapters. When an Agent reads a document, the adapter calls the source system's API. Three kinds of difference must be managed here: the access scope depends on external authorization; network access brings latency, timeouts, and cache-refresh issues; and write-back operations must follow the source system's permission and versioning rules. The exact consistency semantics are determined by the service interface; version numbers, conditional writes, or re-reads can be used to detect concurrent modifications. On-demand read-only mounts suit information retrieval, and write permission can be granted when editing is actually needed.</p>",
+   "lines": [
+    156,
+    156
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>IV. Built-in System Resources.</strong> Reference manuals, templates, tool definitions, and preinstalled Skills can be provided as read-only resource packages shared by multiple Agents. Skills are loaded through progressive disclosure: first a catalog is provided, and then procedures and scripts are read as the task requires. Pinned-version resource packages are easy to read concurrently, and upgrades are carried out by switching versions so that running tasks stay consistent.</p>",
+   "lines": [
+    158,
+    158
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 10-2, a translator can revise drafts repeatedly in their own directory and, when ready to hand off for review, place the corresponding version in the shared area. The original manuscript in the user's cloud drive is read through an external adapter, and access to it also depends on the permissions the user has granted.</p>",
+   "lines": [
+    160,
+    160
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-2.svg\" width=\"900\" height=\"885\" alt=\"Figure 10-2: Mounting Structure of the Four Area Types in an Agent's Virtual File System\" loading=\"lazy\"><figcaption>Figure 10-2: Mounting Structure of the Four Area Types in an Agent's Virtual File System</figcaption></figure>",
+   "lines": [
+    162,
+    162
+   ],
+   "w": 900,
+   "h": 885
+  },
+  {
+   "kind": "p",
+   "html": "<p>After the translator exits, the temporary files in its workspace may be released along with it. Drafts placed in the shared area can be retained, and the reviewer, holding read permission, can pick them up (Table 10-3).</p>",
+   "lines": [
+    164,
+    164
+   ]
+  }
+ ]
+}

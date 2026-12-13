@@ -1,0 +1,58 @@
+{
+ "id": "info-gain",
+ "heading": "When Is Multi-Agent Better Than a Single Agent?",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose a first draft mistranslates a technical term. Give two reviewers the same draft, and you may get the same approval twice. Give one of them the source text, the glossary, and the code that uses the term as well, and there is one more way to catch the error. When choosing a form of collaboration, first ask: what does the additional Agent bring to the task? It may obtain new evidence, cover another search path, provide a different professional judgment, or shorten waiting time through parallel execution.</p>",
+   "lines": [
+    47,
+    47
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I first check the <strong>information gain of the feedback</strong>, and then look at how much parallelism and context isolation can contribute. After reading test results, page screenshots, or external material, a reviewer can propose changes based on evidence that was not available at generation time. Table 10-1 uses several common scenarios to show how to check for this kind of gain.</p>",
+   "lines": [
+    49,
+    49
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 10-1 Information and Feedback in Multi-Agent Collaboration</p>",
+   "lines": [
+    51,
+    51
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Collaboration Mode</th>\n<th>Main Source of Information</th>\n<th>What to Evaluate</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>The same model re-reviews its own output</td>\n<td>The original material plus one new round of checking</td>\n<td>Whether omissions are found and whether revisions improve the result</td>\n</tr>\n<tr>\n<td>Multiple Agents debate the same question</td>\n<td>Each Agent's solution path, assumptions, and arguments</td>\n<td>Whether the views actually differ, and how to verify them and choose an answer</td>\n</tr>\n<tr>\n<td>A reviewer runs tests and inspects the code</td>\n<td>Compilation, test, and runtime feedback</td>\n<td>Whether the changes pass the tests and preserve existing functionality</td>\n</tr>\n<tr>\n<td>A reviewer examines the rendered frontend or PPT</td>\n<td>Screenshots and interaction feedback</td>\n<td>Whether layout, content, and operations meet the requirements</td>\n</tr>\n<tr>\n<td>A reviewer uses external tools to verify facts</td>\n<td>Search results and business-system records</td>\n<td>Whether the sources are reliable and the conclusions are consistent with the evidence</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    53,
+    59
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>RLEF uses reinforcement learning to train a model to make use of code-execution feedback, learning multi-step revision on competitive programming tasks. Compilation errors, test failures, and runtime exceptions give concrete grounds for the next revision, and the model in the paper achieves better results with fewer samples.<sup class=\"fn\" data-fn=\"rlef-2025\"></sup> WebGen-Agent feeds webpage screenshots, a vision model's descriptions and suggestions, and evaluations of GUI operations into the generation process; it can roll back to the previous step and redo it, or pick the best of several generated results. On WebGen-Bench, Claude 3.5 Sonnet's accuracy rose from 26.4% to 51.9%.<sup class=\"fn\" data-fn=\"webgen-agent-2025\"></sup></p>",
+   "lines": [
+    61,
+    61
+   ],
+   "notes": [
+    "rlef-2025",
+    "webgen-agent-2025"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I first have the system obtain concrete evidence such as test results, screenshots, or tool output, and only then decide how to allocate the responsibilities of generation, execution, and review. A feedback loop can be run by one Agent or split among several roles; adding a role should improve how evidence is obtained and used.</p>",
+   "lines": [
+    66,
+    66
+   ]
+  }
+ ]
+}

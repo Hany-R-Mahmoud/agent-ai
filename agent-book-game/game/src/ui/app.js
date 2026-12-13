@@ -22,7 +22,7 @@ const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, 
 export const loadNotes = (base) => fetchJson(`${base}book/footnotes.json`);
 const LETTER = { read: 'r', challenge: 'b', lab: 'l', question: 'q' };
 
-export function mount(root, game, { notes = {}, questions = [], labStars = {}, onHall } = {}) {
+export function mount(root, game, { notes = {}, questions = [], labStars = {}, onHall, lastChapter = false } = {}) {
   const { chapter, readSave } = game;
   game.setQuestions(questions); // the thought questions (Spec 6a); the machine takes their related units from it
   const controller = new AbortController();
@@ -199,7 +199,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     }
     // Credits and the chapter-complete scene (all required steps done; the index opens over the room) are whole pages
     if (creditsOpen || (s.phase === 'soon' && chapterComplete(steps, s.done) && !indexOpen)) {
-      const page = creditsOpen ? creditsView({ onClose: () => showCredits(false), chapterId }) : chapterEnd(game, { chapterId, onIndex: () => showIndex(true), onCredits: () => showCredits(true), onHall });
+      const page = creditsOpen ? creditsView({ onClose: () => showCredits(false), chapterId }) : chapterEnd(game, { chapterId, lastChapter, onIndex: () => showIndex(true), onCredits: () => showCredits(true), onHall });
       if (creditsOpen && onHall) page.el.querySelector('header')?.append(hallButton());
       root.replaceChildren(page.el);
       page.focus();

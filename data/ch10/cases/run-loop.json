@@ -1,0 +1,330 @@
+{
+  "chapter": "ch10",
+  "family": "run-loop",
+  "cases": [
+    {
+      "id": "C10-S019-1",
+      "tag": "run-loop",
+      "rules": [
+        "C10-K13"
+      ],
+      "mode": "act-verify",
+      "ask": "Run the plan. How many calls are made, does the task finish, what stops it, and where does each object end?",
+      "rule": "Each errand is submitted, then confirmed. A submission can fail. Open loop runs every step once and never looks. Verify-each looks after every call, repeats what did not work, and ends with one check.",
+      "story": "An assistant has six errands on a task list. The merchant's form rejects the address change once.",
+      "verbs": [
+        "submit",
+        "confirm"
+      ],
+      "objects": [
+        {
+          "id": "refund",
+          "text": "refund"
+        },
+        {
+          "id": "address",
+          "text": "address"
+        },
+        {
+          "id": "plan",
+          "text": "plan"
+        },
+        {
+          "id": "invoice",
+          "text": "invoice"
+        },
+        {
+          "id": "email",
+          "text": "email"
+        },
+        {
+          "id": "receipt",
+          "text": "receipt"
+        }
+      ],
+      "strategy": "open_loop",
+      "faults": [
+        {
+          "object": "address",
+          "attempt": 1
+        }
+      ],
+      "signals": []
+    },
+    {
+      "id": "C10-S019-2",
+      "tag": "run-loop",
+      "rules": [
+        "C10-K13"
+      ],
+      "mode": "act-verify",
+      "ask": "Run the plan. How many calls are made, does the task finish, what stops it, and where does each object end?",
+      "rule": "Each errand is submitted, then confirmed. A submission can fail. Open loop runs every step once and never looks. Verify-each looks after every call, repeats what did not work, and ends with one check.",
+      "story": "Six travel errands. The seat step fails once and the meal step fails twice.",
+      "verbs": [
+        "submit",
+        "confirm"
+      ],
+      "objects": [
+        {
+          "id": "ticket",
+          "text": "ticket"
+        },
+        {
+          "id": "upgrade",
+          "text": "upgrade"
+        },
+        {
+          "id": "seat",
+          "text": "seat"
+        },
+        {
+          "id": "meal",
+          "text": "meal"
+        },
+        {
+          "id": "bag",
+          "text": "bag"
+        },
+        {
+          "id": "badge",
+          "text": "badge"
+        }
+      ],
+      "strategy": "verify_each",
+      "faults": [
+        {
+          "object": "seat",
+          "attempt": 1
+        },
+        {
+          "object": "meal",
+          "attempt": 1
+        },
+        {
+          "object": "meal",
+          "attempt": 2
+        }
+      ],
+      "signals": []
+    },
+    {
+      "id": "C10-S043-1",
+      "tag": "run-loop",
+      "rules": [
+        "C10-K30"
+      ],
+      "ask": "Run the loop. How many model calls are made, how many tool messages, how many messages in all, and how does it end?",
+      "rule": "Each round the assistant may hand the draft on and read what comes back. The loop ends when the assistant answers, or when the round limit is reached. The end reason is recorded.",
+      "story": "A draft goes to the reviewer and comes back with the same complaint each time. The limit is three rounds.",
+      "maxRounds": 3,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            {
+              "id": "h1",
+              "name": "handoff_to_reviewer",
+              "arguments": "{}"
+            }
+          ]
+        },
+        {
+          "tool_calls": [
+            {
+              "id": "i1",
+              "name": "handoff_to_reviewer",
+              "arguments": "{}"
+            }
+          ]
+        },
+        {
+          "tool_calls": [
+            {
+              "id": "j1",
+              "name": "handoff_to_reviewer",
+              "arguments": "{}"
+            }
+          ]
+        },
+        "final"
+      ]
+    },
+    {
+      "id": "C10-S043-2",
+      "tag": "run-loop",
+      "rules": [
+        "C10-K30"
+      ],
+      "ask": "Run the loop. How many model calls are made, how many tool messages, how many messages in all, and how does it end?",
+      "rule": "Each round the assistant may hand the draft on and read what comes back. The loop ends when the assistant answers, or when the round limit is reached. The end reason is recorded.",
+      "story": "Each hand-back fixes something new, and the limit is five rounds. Round one sends the draft and the notes together.",
+      "maxRounds": 5,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            {
+              "id": "k1",
+              "name": "handoff_to_reviewer",
+              "arguments": "{}"
+            },
+            {
+              "id": "k2",
+              "name": "handoff_to_reviewer",
+              "arguments": "{}"
+            }
+          ]
+        },
+        {
+          "tool_calls": [
+            {
+              "id": "l1",
+              "name": "handoff_to_reviewer",
+              "arguments": "{}"
+            }
+          ]
+        },
+        "final",
+        {
+          "tool_calls": [
+            {
+              "id": "m1",
+              "name": "handoff_to_reviewer",
+              "arguments": "{}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-S055-1",
+      "tag": "run-loop",
+      "rules": [
+        "C10-K39"
+      ],
+      "ask": "Run the loop. How many model calls are made, how many tool messages, how many messages in all, and how does it end?",
+      "rule": "Each round the model may start new sub-agents. The loop ends when the model answers, or when the round limit is reached. Every start is a tool message in the ledger.",
+      "story": "Each sub-agent starts more sub-agents. The parent allows four rounds.",
+      "maxRounds": 4,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            {
+              "id": "s1",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            },
+            {
+              "id": "s2",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            }
+          ]
+        },
+        {
+          "tool_calls": [
+            {
+              "id": "t1",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            },
+            {
+              "id": "t2",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            },
+            {
+              "id": "t3",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            }
+          ]
+        },
+        {
+          "tool_calls": [
+            {
+              "id": "u1",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            },
+            {
+              "id": "u2",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            }
+          ]
+        },
+        {
+          "tool_calls": [
+            {
+              "id": "v1",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            },
+            {
+              "id": "v2",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            },
+            {
+              "id": "v3",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            },
+            {
+              "id": "v4",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            }
+          ]
+        },
+        "final"
+      ]
+    },
+    {
+      "id": "C10-S055-2",
+      "tag": "run-loop",
+      "rules": [
+        "C10-K39"
+      ],
+      "ask": "Run the loop. How many model calls are made, how many tool messages, how many messages in all, and how does it end?",
+      "rule": "Each round the model may start new sub-agents. The loop ends when the model answers, or when the round limit is reached. Every start is a tool message in the ledger.",
+      "story": "A search fans out to two members, then one more, then answers. The parent allows six rounds.",
+      "maxRounds": 6,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            {
+              "id": "w1",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            },
+            {
+              "id": "w2",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            }
+          ]
+        },
+        {
+          "tool_calls": [
+            {
+              "id": "x1",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            }
+          ]
+        },
+        "final",
+        {
+          "tool_calls": [
+            {
+              "id": "y1",
+              "name": "spawn_subagent",
+              "arguments": "{}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

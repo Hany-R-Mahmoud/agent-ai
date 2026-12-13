@@ -1,0 +1,46 @@
+{
+ "id": "termination",
+ "heading": "Termination and Budgets",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>III. Execution Termination.</strong> When several members search in parallel for the same target and one of them completes the task, the other branches can stop, freeing up budget and tool resources. Cancellation comes in two strengths, similar in effect to SIGTERM and SIGKILL in Unix.</p>",
+   "lines": [
+    199,
+    199
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I prefer <strong>graceful termination</strong>: the runtime delivers a cancellation request, and the sub-agent stops starting new operations at a safe point, saves the necessary progress, closes browser sessions, releases locks, and then returns an acknowledgment (ack). <strong>Forced termination</strong> is used for executions that still have not responded after the cancellation deadline: the runtime ends the process and then checks for leftover resources and incomplete writes. For operations already committed to external systems, the outcome must also be queried, and a compensation procedure run if necessary.</p>",
+   "lines": [
+    201,
+    201
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Lifecycles also need to be managed along the creation relationship. Borrowing from Go's context, the parent task's cancellation signal can be propagated down through the entire tree of subtasks, with the run loop checking for the cancellation signal at safe points—the same purpose <code>ctx.Done()</code> serves. That way, when a parent task ends, the branches it started also enter cleanup, preventing unmanaged Agents from continuing to call tools and consume budget. Background tasks that genuinely need to run independently for a long time get their own lifecycle context, similar to using <code>context.Background()</code>, together with a designated manager responsible for monitoring, budget, and cleanup.</p>",
+   "lines": [
+    203,
+    203
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>IV. Resources and Scheduling.</strong> An Agent system has to allocate tokens, steps, concurrency quotas, tool connections, and compute. When starting a subtask, set its budget and what happens when the budget is exceeded; choose the model according to task difficulty; and limit concurrent calls so that service quotas are not exhausted all at once. When a more urgent task arrives, lower-priority tasks can be paused or canceled at a safe point, their progress saved, and then rescheduled.</p>",
+   "lines": [
+    205,
+    205
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose three branches each investigate one possible approach, and one of them has already found a key lead and needs only one final verification. The Manager can give it a few more steps while ending the two branches that are making no progress. The quota is deducted by the runtime; even if a branch wants to try again, it has to stop once its budget is exhausted.</p>",
+   "lines": [
+    207,
+    207
+   ]
+  }
+ ]
+}

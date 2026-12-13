@@ -24,7 +24,8 @@ This workspace is currently prepared for **private review/staging** (`scope: pri
 - **Chapter 7 (10 figures)**: `agent-book-game/game/assets/book/ch7/fig7-1.svg` .. `fig7-10.svg`, taken from the upstream Chapter 7 figures.
 - **Chapter 8 (18 figures)**: `agent-book-game/game/assets/book/ch8/fig8-1.svg` .. `fig8-18.svg`, taken from the upstream Chapter 8 figures.
 - **Chapter 9 (5 figures)**: `agent-book-game/game/assets/book/ch9/fig9-1.svg` .. `fig9-5.svg`, taken from the upstream Chapter 9 figures.
-- **Text**: `agent-book-game/game/data/ch1/book/`, `data/ch3/book/`, `data/ch4/book/`, `data/ch5/book/`, `data/ch6/book/`, `data/ch7/book/`, `data/ch8/book/` and `data/ch9/book/` hold the chapter Markdown split into paged reading units, as for Chapter 2.
+- **Chapter 10 (11 figures)**: `agent-book-game/game/assets/book/ch10/fig10-1.svg` .. `fig10-11.svg`, taken from the upstream Chapter 10 figures.
+- **Text**: `agent-book-game/game/data/ch1/book/`, `data/ch3/book/`, `data/ch4/book/`, `data/ch5/book/`, `data/ch6/book/`, `data/ch7/book/`, `data/ch8/book/`, `data/ch9/book/` and `data/ch10/book/` hold the chapter Markdown split into paged reading units, as for Chapter 2.
 
 ## 2. Owner-Delivered Game Artwork (`LicenseRef-Owner-Authorized`)
 

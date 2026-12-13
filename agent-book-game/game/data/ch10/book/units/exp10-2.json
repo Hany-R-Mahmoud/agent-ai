@@ -1,0 +1,170 @@
+{
+ "id": "exp10-2",
+ "heading": "Experiment 10-2: Book Translation Agent",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 10-2 ★★: Book Translation Agent</strong></p>",
+   "lines": [
+    356,
+    356
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Translating a technical book requires handling terminology, context, and prose all at once. For example, the English word &quot;agent&quot; has several possible Chinese renderings; if the translation adopts &quot;智能体&quot; (&quot;intelligent entity,&quot; the standard Chinese term), later chapters should keep using the same rendering. The glossary, the source chapters, the translations, and the proofreading records all need a clear organization. A long book, together with intermediate drafts, tool results, and proofreading history, keeps crowding the context: by Chapter 9 the model may have forgotten the rendering it used in Chapter 2, or it may check the same passage over and over. Splitting the task by responsibility and by chapter lets each instance concentrate on the material its current responsibility requires.</p>",
+   "lines": [
+    358,
+    358
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The work can be divided among four types of Agent:</p>",
+   "lines": [
+    360,
+    360
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Glossary Agent: compiling terms.</strong> Reads the whole book in batches, identifies recurring technical terms, consults specialist dictionaries and translation guidelines, and produces a JSON or CSV glossary listing each English term with its Chinese rendering, part of speech, and usage context. The glossary is saved to the shared space, and the instance is released when its task ends.</li></ul>",
+   "lines": [
+    362,
+    362
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Translation Agent: translating chapters.</strong> Reads the current chapter, the relevant terms, and the translation guidelines, and produces a translation suited to the target readers and language style. For newly encountered terms, it proposes candidate renderings and marks them for review. Each instance maintains its own context and saves its translation to the shared space; different chapters can be processed sequentially or in parallel, depending on their dependencies.</li></ul>",
+   "lines": [
+    363,
+    363
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Proofreading Agent: reviewing the full text.</strong> Checks renderings, consistency of expression, and readability against the glossary and each chapter's translation. It completes the full-text check by reading chapter by chapter and using a cross-chapter index, and writes the location of each problem, its basis, and the required change into a proofreading report.</li></ul>",
+   "lines": [
+    364,
+    364
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Manager Agent: assigning and collecting tasks.</strong> Maintains the goal, plan, task status, call summaries, and artifact index; based on the proofreading report, it sends chapters that need changes back to the translator and then organizes a recheck.</li></ul>",
+   "lines": [
+    365,
+    365
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 10-5, the proofreader reads each chapter's translation and the glossary, and the Manager uses the report to decide which chapters need revision. A translator who receives a revision task can pull up the chapter's source text to check what the flagged word means in that sentence.</p>",
+   "lines": [
+    367,
+    367
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-5.svg\" width=\"900\" height=\"896\" alt=\"Figure 10-5: Book Translation Agent Architecture\" loading=\"lazy\"><figcaption>Figure 10-5: Book Translation Agent Architecture</figcaption></figure>",
+   "lines": [
+    369,
+    369
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 896
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once drafts are written to files, which calls still need to read long text? The accompanying experiment split the first two chapters of the English edition into 26 translation units. The single Agent carried all the earlier source text and translations along the way, and its largest request had 94,355 input tokens. With the work divided, a translator's largest input was only 2,857 tokens, and the Manager used 2,153 when making revision decisions. In the manager group, the largest input actually belonged to the glossary compiler: it read two chapters at once and used 49,807 tokens.</p>",
+   "lines": [
+    371,
+    371
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>To translate these two chapters, the four roles used 203,277 tokens in total, while the single Agent used 1,317,808. Which group delivered first? The four-role group took about 271 seconds, about 17 seconds longer than the single Agent.</p>",
+   "lines": [
+    373,
+    373
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>At delivery, two checks gave different results for the same translation. The glossary specified &quot;嵌入向量&quot; (&quot;embedding vector&quot;) as the rendering of the noun <code>embedding</code>. The proofreading report listed no chapters for revision, yet the terminology-checking program scored this term 0/2: both chapter translations contained &quot;嵌入&quot; (&quot;embed&quot;) but neither contained &quot;嵌入向量.&quot; Should both chapters be sent back?</p>",
+   "lines": [
+    375,
+    375
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In a paragraph of Chapter 1 about a refund policy, the source text reads <code>embedding the refund policy in the context</code>, and the translation reads &quot;将退款政策嵌入上下文中&quot; (&quot;embed the refund policy in the context&quot;). Here the sentence means placing the policy into the context; changing it to &quot;嵌入向量&quot; would introduce an error. A program that searches each chapter for strings can give the proofreader leads for rechecking, but to decide which occurrence should change, the proofreader also needs the source paragraph. When the glossary is updated, the affected paragraphs can likewise be located first, and then the source text, the translation, and the new entry handed to the translator together.</p>",
+   "lines": [
+    377,
+    377
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment Requirements:</strong></p>",
+   "lines": [
+    379,
+    379
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li>Choose a technical book that contains figures, tables, and code.</li></ol>",
+   "lines": [
+    380,
+    380
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>Implement four types of Agent: Manager, Glossary, Translation, and Proofreading.</li></ol>",
+   "lines": [
+    381,
+    381
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>Record each member's context usage, handoff material, and artifact versions.</li></ol>",
+   "lines": [
+    382,
+    382
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>Compare translation quality, completion time, and resource consumption with a single-Agent approach, and analyze the effects of task decomposition and context organization.</li></ol>",
+   "lines": [
+    383,
+    383
+   ],
+   "quote": true
+  }
+ ]
+}

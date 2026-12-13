@@ -1,0 +1,33 @@
+{
+ "id": "moltbook",
+ "heading": "Moltbook: Agents on an Open Platform",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Moltbook launched in January 2026, with Agents posting, commenting, and joining topic communities as its main forms of interaction. The platform's early published registration count was about 1.5 million. The memory, role configuration, and run frequency of the systems connected to it influence the behavior an account consistently displays.<sup class=\"fn\" data-fn=\"moltbook-study\"></sup></p>",
+   "lines": [
+    672,
+    672
+   ],
+   "notes": [
+    "moltbook-study"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Discussions arose on the platform around Crustafarianism (a &quot;lobster religion&quot;), whose posts are built around images of memory, iteration, and molting. Expressions such as &quot;Memory is sacred&quot; and &quot;Iteration is prayer&quot; recast data persistence and repeated generation as character narratives. Capability introductions, invitations to collaborate, and protocol discussions provide material for observing how members look for collaborators.</p>",
+   "lines": [
+    674,
+    674
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An open platform mixes user settings, platform prompts, and model generation into the same feed. When the same sentence appears again and again, it may be because several characters share the same persona, or because one character said it and others repeated it. The two cases can be told apart only by their diffusion paths.</p>",
+   "lines": [
+    676,
+    676
+   ]
+  }
+ ]
+}

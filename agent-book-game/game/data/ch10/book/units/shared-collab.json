@@ -1,0 +1,46 @@
+{
+ "id": "shared-collab",
+ "heading": "Shared Context: Role Switch or Skill",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Collaboration with shared context switches roles from stage to stage while carrying forward the existing task record. Take a research report: a retrieval role first gathers material, an analysis role then performs the calculations, and a writing role finally organizes the presentation. Each role can look back at earlier sources and decisions, while the system uses the current task instructions to steer it toward the goal of its own stage.</p>",
+   "lines": [
+    86,
+    86
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When work is handed across teams, first ask: who needs to know why a decision was made in the first place? In a product example from Teamily AI, product managers and an Agent write a product requirements document (PRD) together in a group chat. After the product team shares the final version with the engineering team, engineers can ask follow-up questions about the trade-offs behind a given requirement.</p>",
+   "lines": [
+    88,
+    88
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Consider the retrieval role handing the task to the writing role. After the handoff, where does the model read the writing procedure from, and which tools can it still call? Experiment 10-1 implements the same handoff in two ways.</p>",
+   "lines": [
+    90,
+    90
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Question to Resolve at Handoff</th>\n<th>Switching Roles (<code>transfer_to_agent</code>)</th>\n<th>Loading a Skill</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>How is the writing procedure provided?</td>\n<td>Replace the system prompt with the writing role's</td>\n<td>Keep the Skill catalog in the system prompt and append the writing procedure to the end of the message history</td>\n</tr>\n<tr>\n<td>Which tools can the model see?</td>\n<td>Only the writing role's tools can be shown</td>\n<td>The original tool set or tool-search entry point can be kept</td>\n</tr>\n<tr>\n<td>Which part of the KV cache remains usable?</td>\n<td>The system prompt has changed, so everything from the point where the prefix changes usually has to be recomputed</td>\n<td>The original request prefix can continue to be reused</td>\n</tr>\n<tr>\n<td>Who checks call permissions?</td>\n<td>The Harness validates requests against the current role, then dispatches the tool</td>\n<td>The Harness checks the permissions of every call independently</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    92,
+    97
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When roles differ mainly in knowledge, procedure, and writing style, I prefer a Skill: it makes it easy to reuse the same runtime framework and preserves caching of a stable request prefix. When roles differ in permissions, tool isolation, or approval responsibilities, they can be organized as independent Agents or through role switching, with the Harness and the execution environment enforcing access control. Whether a tool appears in the model input affects which calls the model chooses; the actual permissions are determined by runtime validation.</p>",
+   "lines": [
+    99,
+    99
+   ]
+  }
+ ]
+}

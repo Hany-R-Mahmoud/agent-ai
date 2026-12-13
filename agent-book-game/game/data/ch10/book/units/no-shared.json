@@ -1,0 +1,73 @@
+{
+ "id": "no-shared",
+ "heading": "Independent Contexts",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In an architecture with independent contexts, each Agent maintains its own input history, task state, and run loop, and exchanges the information it needs through tool parameters, shared files, and messages. For example, the material a translator hands over should note the source paragraphs and the glossary version. Even if the translator leaves, the reviewer can still find the source text, and when revisions are needed, the person responsible can be located by chapter.</p>",
+   "lines": [
+    117,
+    117
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 10-2 compares how an operating system manages processes with how a runtime manages Agents.</p>",
+   "lines": [
+    119,
+    119
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 10-2 Design Analogy Between Multi-Agent Systems and Operating Systems</p>",
+   "lines": [
+    121,
+    121
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Operating System</th>\n<th>Similar Responsibility in a Multi-Agent System</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Program and configuration</td>\n<td>System prompt, tool definitions, and role configuration</td>\n</tr>\n<tr>\n<td>Process memory</td>\n<td>Current context, task state, and history</td>\n</tr>\n<tr>\n<td>CPU performs computation</td>\n<td>The LLM generates decisions; the runtime and tools carry out the corresponding operations</td>\n</tr>\n<tr>\n<td>Kernel manages execution</td>\n<td>The Agent runtime manages state, scheduling, and resources</td>\n</tr>\n<tr>\n<td>System call</td>\n<td>Requesting an external operation through a tool interface</td>\n</tr>\n<tr>\n<td>fork: create a child process</td>\n<td><code>spawn_subagent</code>: create a sub-agent</td>\n</tr>\n<tr>\n<td>kill: send a signal</td>\n<td><code>cancel_subagent</code>: request cancellation</td>\n</tr>\n<tr>\n<td>ps: list processes</td>\n<td><code>list_agents</code>: list members and their run status</td>\n</tr>\n<tr>\n<td>Exit status and wait</td>\n<td>Completion notification, task status, and structured result</td>\n</tr>\n<tr>\n<td>Shared memory and message passing</td>\n<td>Shared files, tool parameters, and messages</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    123,
+    134
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Private state, asynchronous messages, and dynamic creation of members also appear in the Actor model proposed in the 1970s.<sup class=\"fn\" data-fn=\"actor-model\"></sup></p>",
+   "lines": [
+    136,
+    136
+   ],
+   "notes": [
+    "actor-model"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When there are many independent subtasks, I tend to give each member its own context so that it handles only material relevant to its responsibilities. This makes it easier to test roles separately, reduces interference from a previous stage's lengthy history with the current judgment, and lets multiple tasks proceed concurrently. How well the isolation works also depends on other shared resources: several Agents may still modify a file at the same time, draw on the same API quota, or receive the same erroneous message.</p>",
+   "lines": [
+    140,
+    140
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Collaboration interfaces must also handle lost messages, duplicate delivery, and stale state. When troubleshooting, a task ID can be used to correlate each member's requests, tool events, and results, reconstructing how a handoff unfolded.</p>",
+   "lines": [
+    142,
+    142
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose an Agent has finished an analysis and needs to pass the results to a peer that writes the report. If there are only a few numbers, they can be sent with the message; if the artifact is a large table, the table is usually stored in the shared file system and a reference is attached to the message. This gives two separate responsibilities. <strong>Artifact storage</strong> saves and exchanges documents, code, and data; <strong>communication and control</strong> delivers messages, queries task status, cancels execution, and schedules resources.</p>",
+   "lines": [
+    144,
+    144
+   ]
+  }
+ ]
+}

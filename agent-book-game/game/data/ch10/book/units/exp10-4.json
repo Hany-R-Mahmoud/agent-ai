@@ -1,0 +1,170 @@
+{
+ "id": "exp10-4",
+ "heading": "Experiment 10-4: Parallel Website Search",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 10-4 ★★★: Agent Collecting Information from Multiple Websites Simultaneously</strong></p>",
+   "lines": [
+    417,
+    417
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses multiple homogeneous Agents searching in parallel to practice the event-driven and interrupt mechanisms from Chapter 6. The task is to find a specified faculty member, such as &quot;Zhang Wei,&quot; across the websites of several colleges within a university, and return the person's college, position, research area, and source page. Before searching, agree on identification criteria—such as name, discipline, and personal homepage information—so that people with the same name can be told apart.</p>",
+   "lines": [
+    419,
+    419
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>1. Parallel launch.</strong> The Manager creates 10 Computer Use Agents, each responsible for one college website. Each instance maintains its own context and browser session and can be scheduled as an asynchronous task, a thread, or a process. The input includes the website URL, the target name, the matching criteria, and a task ID for routing.</p>",
+   "lines": [
+    421,
+    421
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>2. Progress aggregation.</strong> Members periodically send statuses such as &quot;Loading website,&quot; &quot;Reading faculty directory,&quot; &quot;Checked, no match,&quot; and &quot;Found a faculty member with the same name.&quot; Through the message bus, the Manager maintains a task table that records running, completed, blocked, and failed tasks separately, and retains sources and error causes.</p>",
+   "lines": [
+    423,
+    423
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>3. Canceling other branches after verification.</strong> Suppose <code>agent_3</code>, responsible for the School of Physics, finds a faculty member with the same name and sends <code>target_found</code>, with a payload containing the faculty member's information and source. If the task requires returning a verified profile, the Manager should first check the matching criteria and evidence; once it confirms that the target person has been found, it atomically records the result and then sends <code>terminate</code> to the other running members, noting that the adopted profile came from <code>agent_3</code>. Members stop at a safe point, clean up resources, and return an acknowledgment; the Manager completes the aggregation after receiving the acknowledgments or timing out. If the task requires listing everyone with the same name, the search continues until the required scope has been fully checked.</p>",
+   "lines": [
+    425,
+    425
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Race conditions.</strong> Agents A and B may return valid results almost simultaneously. If the two events each trigger aggregation, the result is duplicate delivery or conflicting state. A lock or transaction can protect the state transition &quot;searching → result recorded,&quot; so that the later event reads the result already recorded. Message retries must also be deduplicated by event ID, so that state stays consistent even when cancellation and aggregation are triggered more than once.</p>",
+   "lines": [
+    427,
+    427
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>4. Exceptions and coverage.</strong> Network outages, page-structure changes, and parsing errors are recorded separately. A timeout budget, such as two minutes, can be set for each task; after a timeout, execution is canceled and diagnostic information collected while the other members keep working. The final report distinguishes &quot;checked and not found&quot; from &quot;access failed, check not completed,&quot; and states which colleges have been covered.</p>",
+   "lines": [
+    429,
+    429
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 10-8 strings these messages together on an illustrative timeline. Suppose member 3 reports a Professor Zhang Wei in the School of Physics who works on quantum computing. The Manager must first check whether the source webpage confirms the name, department, position, and research area. Receiving the lead about a faculty member with the same name, confirming that this is the target person, and collecting all the cancellation receipts are three different moments.</p>",
+   "lines": [
+    431,
+    431
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-8.svg\" width=\"900\" height=\"907\" alt=\"Figure 10-8: Message Timeline of Parallel Search\" loading=\"lazy\"><figcaption>Figure 10-8: Message Timeline of Parallel Search</figcaption></figure>",
+   "lines": [
+    433,
+    433
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 907
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the actual run, the search target was Andrew Ng. Members first check whether the name appears in the page text and only call the model to extract the profile after a hit. The Stanford HAI page was selected, and the short quotation returned can be used to verify the name and his position as an adjunct professor. Verifying the research area requires reading the later paragraphs of the page about deep learning. Even if several members send back <code>target_found</code> at the same time, only the member that acquires the lock first can record the result.</p>",
+   "lines": [
+    435,
+    435
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this run, the serial search did not get a hit until the last of the ten URLs and took 44.971 seconds; the parallel search over the same pages took 24.022 seconds, and in both cases all ten browser contexts were closed. Dividing the two gives 1.872. If the HAI page were placed first, the serial search would stop at the hit, and the timing would have to be measured again. Another run designed specifically to test cancellation launched four branches: one branch recorded the result first, the other three acknowledged the cancellation request, and in the end all four browser contexts were closed.</p>",
+   "lines": [
+    437,
+    437
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment Requirements:</strong></p>",
+   "lines": [
+    439,
+    439
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li>Implement a Manager that dynamically creates parallel members.</li></ol>",
+   "lines": [
+    440,
+    440
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>Build browser execution capabilities using projects such as browser-use.</li></ol>",
+   "lines": [
+    441,
+    441
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>Implement bidirectional communication and state maintenance through a message bus.</li></ol>",
+   "lines": [
+    442,
+    442
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>Verify search results, record the result atomically, and collect acknowledgments after canceling the remaining branches.</li></ol>",
+   "lines": [
+    443,
+    443
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>Handle situations such as access failures, parsing errors, timeouts, and no match.</li></ol>",
+   "lines": [
+    444,
+    444
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li>Compare parallel and serial execution in terms of completion time, coverage, and resource consumption.</li></ol>",
+   "lines": [
+    445,
+    445
+   ],
+   "quote": true
+  }
+ ]
+}

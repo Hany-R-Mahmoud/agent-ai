@@ -1,0 +1,57 @@
+{
+ "id": "a2a",
+ "heading": "Cross-Organization Collaboration: A2A",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When collaboration crosses service or organizational boundaries, the parties need to agree on capability discovery, authentication, request formats, and how progress and results are delivered. The <strong>A2A</strong> (Agent2Agent) protocol released by Google in 2025 provides such an interoperability interface and was later handed over to the Linux Foundation for stewardship. It can be understood in terms of three aspects.<sup class=\"fn\" data-fn=\"a2a-concepts\"></sup></p>",
+   "lines": [
+    511,
+    511
+   ],
+   "notes": [
+    "a2a-concepts"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Capability discovery.</strong> An Agent Card is a metadata document describing an Agent's identity, service endpoint, skills, input/output modalities, and authentication requirements. The caller uses it to judge whether the other party can handle the task and how to establish a connection.</li></ul>",
+   "lines": [
+    513,
+    513
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Tasks and messages.</strong> A Task represents a unit of work with an identifier and a lifecycle; the caller can track states such as submitted, working, input required, completed, or failed. A Message carries task requirements, supplementary information, and replies, while an Artifact delivers documents, images, or structured results. The Parts within messages and artifacts can contain text, file references, or data.</li></ul>",
+   "lines": [
+    514,
+    514
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Interface-based collaboration.</strong> The caller communicates with the remote side through these public objects, while the remote side manages its internal prompts, memory, and tools independently. Each side enforces its own authentication, authorization, and data-access scope.</li></ul>",
+   "lines": [
+    515,
+    515
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For a long task, status can be obtained by polling, streaming updates can be received through SSE, or push notifications can be used where supported. After the user supplies additional information, the client continues the same task and retrieves the final artifact according to the task status.</p>",
+   "lines": [
+    517,
+    517
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>MCP, from Chapter 4, focuses on providing tool, resource, and prompt interfaces to model applications; A2A focuses on task collaboration between Agent services. The two can be combined: an Agent uses tools through MCP while delegating remote tasks through A2A. When a single team already has stable internal interfaces, I stick with tool calls, shared files, and the message bus. A2A comes in when independently maintained Agent services need to be connected, with unified capability discovery and task lifecycles; across organizations, identity, permissions, and data-governance rules are configured as well.</p>",
+   "lines": [
+    519,
+    519
+   ]
+  }
+ ]
+}

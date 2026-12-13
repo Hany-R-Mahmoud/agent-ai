@@ -102,14 +102,14 @@
   .pc-lane.old .pc-cell { flex: 1 1 56px; min-width: 56px; }
   .pc-lane.old .pc-block { min-height: 32px; padding: 2px 4px; }
   .pc-lane.new .pc-strip { flex-wrap: wrap; gap: 8px 50px; padding: 4px 4px 4px 50px; min-width: 0; }
-  .pc-lane.new .pc-cell { flex: 0 0 54px; min-width: 54px; }
+  .pc-lane.new .pc-cell { flex: 0 0 66px; min-width: 66px; }
   .pc-lane.new .pc-block { min-height: 44px; padding: 2px 4px; }
   .pc-cut { top: 0; bottom: 0; }
   .pc-cut.lead { left: -47px; }
   .pc-cut.edge { right: -47px; }
   .pc-lane.copy { gap: 8px; }
   .pc-lane.copy .pc-strip { flex-wrap: wrap; gap: 8px; padding: 3px 2px; min-width: 0; overflow-x: visible; }
-  .pc-lane.copy .pc-cell { flex: 0 0 54px; min-width: 54px; }
+  .pc-lane.copy .pc-cell { flex: 0 0 66px; min-width: 66px; }
   .pc-lane.copy .pc-cell.slot { flex: none; min-width: 44px; width: 44px; }
   .pc-lane.copy .pc-block, .pc-add { min-height: 44px; }
   .pc-read, .pc-note { font-size: 11px; line-height: 1.1; padding: 2px 6px; }

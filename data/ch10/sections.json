@@ -1,0 +1,3541 @@
+{
+  "source": "book/chapter10.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+  "units": [
+    {
+      "id": "opening",
+      "level": 1,
+      "heading": "Chapter opening",
+      "part": null,
+      "lines": [
+        1,
+        14
+      ],
+      "keyPoints": [
+        {
+          "text": "Translating a book needs one term used everywhere, so handoffs and checks between agents matter.",
+          "lines": [
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "text": "OpenAI's five levels end with Organizations, where AI does the work of a whole organization.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "Collective intelligence comes from division of labor, debate and shared knowledge, and a group may beat any one member.",
+          "lines": [
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "text": "Two choices are independent: what the reviewer can see, and who may send work back.",
+          "lines": [
+            [
+              13,
+              13
+            ]
+          ]
+        }
+      ],
+      "words": 419,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "agi-asi"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K01"
+      ]
+    },
+    {
+      "id": "shared-context",
+      "level": 3,
+      "heading": "Dimension 1: Shared vs. Non-Shared Context",
+      "part": "A Classification Framework for Multi-Agent Collaboration",
+      "lines": [
+        15,
+        32
+      ],
+      "keyPoints": [
+        {
+          "text": "Shared context carries history, tool results and task state forward; only role instructions and tools switch.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        },
+        {
+          "text": "Non-shared context gives each Agent its own input, history and state; the receiver fetches only what it needs.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Tool call parameters wrap the downstream Agent as a tool: pass the task and material in, get the result back.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "A shared file system suits large intermediate artifacts and material that must be kept.",
+          "lines": [
+            [
+              28,
+              28
+            ]
+          ]
+        },
+        {
+          "text": "A message bus relays messages by target or subscription, which suits asynchronous work among many members.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "text": "Even with a shared file, say who owns the state, who may write it and how others get updates.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        }
+      ],
+      "words": 479,
+      "figures": [
+        {
+          "figure": "Figure 10-1",
+          "caption": "Shared Context vs. Non-Shared Context",
+          "file": "book/images/revised/fig10-1.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K02"
+      ]
+    },
+    {
+      "id": "topology",
+      "level": 3,
+      "heading": "Dimension 2: Collaboration Topology",
+      "part": "A Classification Framework for Multi-Agent Collaboration",
+      "lines": [
+        33,
+        44
+      ],
+      "keyPoints": [
+        {
+          "text": "Topology describes task dependencies, information flow and control relationships among Agents.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Peer collaboration: a few members work repeatedly on one artifact, like a drafter and a commenter.",
+          "lines": [
+            [
+              37,
+              37
+            ]
+          ]
+        },
+        {
+          "text": "Manager pattern: one Manager splits, assigns and gathers work while sub-agents do the specialist parts.",
+          "lines": [
+            [
+              38,
+              38
+            ]
+          ]
+        },
+        {
+          "text": "Decentralized pattern: members pick up work from roles, messages and local state, and decide together.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "The three forms can be combined; a Manager can hand work to a drafter-reviewer team.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        }
+      ],
+      "words": 211,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K03"
+      ]
+    },
+    {
+      "id": "info-gain",
+      "level": 2,
+      "heading": "When Is Multi-Agent Better Than a Single Agent?",
+      "part": null,
+      "lines": [
+        45,
+        66
+      ],
+      "keyPoints": [
+        {
+          "text": "Ask what the extra Agent brings: new evidence, another search path, other judgment, or parallel speed.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Check the information gain of the feedback first, then what parallelism and context isolation add.",
+          "lines": [
+            [
+              49,
+              49
+            ]
+          ]
+        },
+        {
+          "text": "The same model re-reviewing its own output gets only one more round of checking.",
+          "lines": [
+            [
+              55,
+              55
+            ]
+          ]
+        },
+        {
+          "text": "A reviewer that runs tests or reads the rendered page gets feedback the generator never saw.",
+          "lines": [
+            [
+              57,
+              58
+            ]
+          ]
+        },
+        {
+          "text": "RLEF and WebGen-Agent show execution and screenshot feedback raising results, for example 26.4% to 51.9%.",
+          "lines": [
+            [
+              61,
+              61
+            ]
+          ]
+        },
+        {
+          "text": "Add a role only if it improves how evidence is obtained and used.",
+          "lines": [
+            [
+              66,
+              66
+            ]
+          ]
+        }
+      ],
+      "words": 509,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "rlef-2025",
+        "webgen-agent-2025"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C10-K04"
+      ]
+    },
+    {
+      "id": "budget-cost",
+      "level": 2,
+      "heading": "Swarms, Budgets and Costs",
+      "part": null,
+      "lines": [
+        67,
+        83
+      ],
+      "keyPoints": [
+        {
+          "text": "45 Agents sharing a forum found 266 vulnerabilities, but used about four times the tokens of the 21-find baseline.",
+          "lines": [
+            [
+              68,
+              68
+            ]
+          ]
+        },
+        {
+          "text": "The Navier-Stokes teams got opposing goals and a separate time slot for final verification.",
+          "lines": [
+            [
+              72,
+              72
+            ]
+          ]
+        },
+        {
+          "text": "A tight step budget forces planning, implementation and checking to share few steps.",
+          "lines": [
+            [
+              76,
+              76
+            ]
+          ]
+        },
+        {
+          "text": "Budget-aware Agents explore widely when budget is ample and focus on promising branches near the limit.",
+          "lines": [
+            [
+              78,
+              78
+            ]
+          ]
+        },
+        {
+          "text": "In the manager pattern, the Manager allocates steps by difficulty and adjusts them as work goes on.",
+          "lines": [
+            [
+              80,
+              80
+            ]
+          ]
+        },
+        {
+          "text": "Use a tuned single Agent as the baseline; add members only when gains cover communication, repeats and upkeep.",
+          "lines": [
+            [
+              82,
+              82
+            ]
+          ]
+        }
+      ],
+      "words": 640,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "anthropic-multiagent-2026",
+        "ch10-ns-search"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K05"
+      ]
+    },
+    {
+      "id": "shared-collab",
+      "level": 2,
+      "heading": "Shared Context: Role Switch or Skill",
+      "part": null,
+      "lines": [
+        84,
+        100
+      ],
+      "keyPoints": [
+        {
+          "text": "Shared-context collaboration switches roles stage by stage while carrying the task record forward.",
+          "lines": [
+            [
+              86,
+              86
+            ]
+          ]
+        },
+        {
+          "text": "Role switching replaces the system prompt; loading a Skill appends the procedure to the message history.",
+          "lines": [
+            [
+              94,
+              94
+            ]
+          ]
+        },
+        {
+          "text": "Role switching shows only the new role's tools; a Skill keeps the original tool set.",
+          "lines": [
+            [
+              95,
+              95
+            ]
+          ]
+        },
+        {
+          "text": "After a role switch the changed prompt forces recomputing from that point; a Skill keeps the prefix reusable.",
+          "lines": [
+            [
+              96,
+              96
+            ]
+          ]
+        },
+        {
+          "text": "The Harness checks permissions on every call, whatever tools the model can see.",
+          "lines": [
+            [
+              97,
+              97
+            ]
+          ]
+        },
+        {
+          "text": "Use a Skill when roles differ in knowledge and style; use separate roles when permissions or tools differ.",
+          "lines": [
+            [
+              99,
+              99
+            ]
+          ]
+        }
+      ],
+      "words": 420,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C10-K06"
+      ]
+    },
+    {
+      "id": "exp10-1",
+      "level": 2,
+      "heading": "Experiment 10-1: System Prompt or Skill",
+      "part": null,
+      "lines": [
+        101,
+        114
+      ],
+      "keyPoints": [
+        {
+          "text": "Path 1 keeps history but loads the target role's prompt and tool set at each handoff.",
+          "lines": [
+            [
+              105,
+              105
+            ]
+          ]
+        },
+        {
+          "text": "Path 2 keeps prompt and tools fixed; load_skill adds the procedure to history as a tool result.",
+          "lines": [
+            [
+              107,
+              107
+            ]
+          ]
+        },
+        {
+          "text": "Capture one request in each path to see where the procedure sits and what prefix stays reusable.",
+          "lines": [
+            [
+              109,
+              109
+            ]
+          ]
+        },
+        {
+          "text": "In the stricter task both groups hit the step limit; role switching wrote 206 characters against a 160 limit.",
+          "lines": [
+            [
+              111,
+              111
+            ]
+          ]
+        },
+        {
+          "text": "Skill loading passed 15 of 30 tasks against 2, but cost more uncached tokens and time.",
+          "lines": [
+            [
+              113,
+              113
+            ]
+          ]
+        }
+      ],
+      "words": 431,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "10-1",
+          "stars": 2,
+          "title": "Multi-role switching in shared context—system prompt versus Skill"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K07"
+      ]
+    },
+    {
+      "id": "no-shared",
+      "level": 2,
+      "heading": "Independent Contexts",
+      "part": null,
+      "lines": [
+        115,
+        145
+      ],
+      "keyPoints": [
+        {
+          "text": "Handoff material names the source paragraphs and glossary version, so a reviewer can trace it later.",
+          "lines": [
+            [
+              117,
+              117
+            ]
+          ]
+        },
+        {
+          "text": "The operating system analogy maps fork to spawn_subagent, kill to cancel_subagent and ps to list_agents.",
+          "lines": [
+            [
+              130,
+              132
+            ]
+          ]
+        },
+        {
+          "text": "Separate contexts ease role testing and parallel work, yet files, API quotas and bad messages can still be shared.",
+          "lines": [
+            [
+              140,
+              140
+            ]
+          ]
+        },
+        {
+          "text": "Handle lost messages, duplicate delivery and stale state; a task ID ties each member's events together.",
+          "lines": [
+            [
+              142,
+              142
+            ]
+          ]
+        },
+        {
+          "text": "Send a few numbers in the message; keep a large table in shared files and attach a reference.",
+          "lines": [
+            [
+              144,
+              144
+            ]
+          ]
+        }
+      ],
+      "words": 491,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "actor-model"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C10-K08"
+      ]
+    },
+    {
+      "id": "file-system",
+      "level": 3,
+      "heading": "The Agent's Virtual File System",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        146,
+        165
+      ],
+      "keyPoints": [
+        {
+          "text": "A virtual file system mounts local disk, object storage, cloud-drive APIs and resource packages under one tree.",
+          "lines": [
+            [
+              148,
+              148
+            ]
+          ]
+        },
+        {
+          "text": "Mixing drafts, deliverables and user files invites overwrites and unauthorized reads.",
+          "lines": [
+            [
+              150,
+              150
+            ]
+          ]
+        },
+        {
+          "text": "The scratchpad is private to its Agent; sub-agents deliver results to shared space and keep trial and error at home.",
+          "lines": [
+            [
+              152,
+              152
+            ]
+          ]
+        },
+        {
+          "text": "The shared workspace is where members exchange artifacts; it must handle concurrent writes and versions.",
+          "lines": [
+            [
+              154,
+              154
+            ]
+          ]
+        },
+        {
+          "text": "Mounted external resources go through adapters; make them read-only until editing is truly needed.",
+          "lines": [
+            [
+              156,
+              156
+            ]
+          ]
+        },
+        {
+          "text": "Built-in system resources are read-only, version-pinned packages such as manuals, templates and Skills.",
+          "lines": [
+            [
+              158,
+              158
+            ]
+          ]
+        }
+      ],
+      "words": 657,
+      "figures": [
+        {
+          "figure": "Figure 10-2",
+          "caption": "Mounting Structure of the Four Area Types in an Agent's Virtual File System",
+          "file": "book/images/revised/fig10-2.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K09"
+      ]
+    },
+    {
+      "id": "area-table",
+      "level": 3,
+      "heading": "Areas, Lifecycles and File References",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        166,
+        176
+      ],
+      "keyPoints": [
+        {
+          "text": "The scratchpad is cleaned up with its instance, and retries must not write duplicates.",
+          "lines": [
+            [
+              170,
+              170
+            ]
+          ]
+        },
+        {
+          "text": "Shared workspace concurrency is handled with locks, version checks or worktrees.",
+          "lines": [
+            [
+              171,
+              171
+            ]
+          ]
+        },
+        {
+          "text": "External resources follow the source system's own versioning and concurrency interfaces.",
+          "lines": [
+            [
+              172,
+              172
+            ]
+          ]
+        },
+        {
+          "text": "Built-in resources change by switching the pinned version for everyone at once.",
+          "lines": [
+            [
+              173,
+              173
+            ]
+          ]
+        },
+        {
+          "text": "A handoff message gives the artifact's location, version and purpose; the reader fetches content as needed.",
+          "lines": [
+            [
+              175,
+              175
+            ]
+          ]
+        }
+      ],
+      "words": 203,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C10-K10"
+      ]
+    },
+    {
+      "id": "control",
+      "level": 3,
+      "heading": "Messages and Status",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        177,
+        197
+      ],
+      "keyPoints": [
+        {
+          "text": "The control tools are spawn_subagent, send_message_to_subagent, cancel_subagent and list_agents.",
+          "lines": [
+            [
+              179,
+              179
+            ]
+          ]
+        },
+        {
+          "text": "Point-to-point links suit few fixed members; links grow with the square of members, so use a bus for many.",
+          "lines": [
+            [
+              181,
+              181
+            ]
+          ]
+        },
+        {
+          "text": "An envelope carries sender, target, type and payload; IDs let the receiver deduplicate and trace.",
+          "lines": [
+            [
+              183,
+              183
+            ]
+          ]
+        },
+        {
+          "text": "An at-mention in a ticket comment can trigger a review while the owner and ticket status stay unchanged.",
+          "lines": [
+            [
+              185,
+              185
+            ]
+          ]
+        },
+        {
+          "text": "Prefer completion notices and stage messages; keep active status queries for delays and troubleshooting.",
+          "lines": [
+            [
+              191,
+              191
+            ]
+          ]
+        },
+        {
+          "text": "Pair messages with a short progress file; check heartbeats and timeouts before cancelling a long tool call.",
+          "lines": [
+            [
+              197,
+              197
+            ]
+          ]
+        }
+      ],
+      "words": 758,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch10-multica"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K11"
+      ]
+    },
+    {
+      "id": "termination",
+      "level": 3,
+      "heading": "Termination and Budgets",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        198,
+        207
+      ],
+      "keyPoints": [
+        {
+          "text": "When one parallel member succeeds, the others can stop and free budget and tools.",
+          "lines": [
+            [
+              199,
+              199
+            ]
+          ]
+        },
+        {
+          "text": "Graceful termination stops at a safe point, saves progress and acknowledges; forced termination follows a missed deadline.",
+          "lines": [
+            [
+              201,
+              201
+            ]
+          ]
+        },
+        {
+          "text": "Cancellation propagates down the subtask tree, as a Go context does, so no child keeps spending.",
+          "lines": [
+            [
+              203,
+              203
+            ]
+          ]
+        },
+        {
+          "text": "Allocate tokens, steps, concurrency and compute per subtask, with a rule for what happens at the limit.",
+          "lines": [
+            [
+              205,
+              205
+            ]
+          ]
+        },
+        {
+          "text": "The runtime deducts quota, and a branch must stop when its budget is used, even if it wants to retry.",
+          "lines": [
+            [
+              207,
+              207
+            ]
+          ]
+        }
+      ],
+      "words": 376,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K12"
+      ]
+    },
+    {
+      "id": "peer",
+      "level": 3,
+      "heading": "Peer Collaboration and Loop Engineering",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        208,
+        229
+      ],
+      "keyPoints": [
+        {
+          "text": "Give peers different roles, material and tools; similar models and inputs repeat the same judgment.",
+          "lines": [
+            [
+              211,
+              211
+            ]
+          ]
+        },
+        {
+          "text": "Premature termination one: reporting all done after partial work; check each item against the task list.",
+          "lines": [
+            [
+              219,
+              219
+            ]
+          ]
+        },
+        {
+          "text": "Premature termination two: giving up after one path fails; record why and try another path.",
+          "lines": [
+            [
+              220,
+              220
+            ]
+          ]
+        },
+        {
+          "text": "Premature termination three: missing follow-up after partial success; a verbal promise needs new evidence.",
+          "lines": [
+            [
+              221,
+              221
+            ]
+          ]
+        },
+        {
+          "text": "Loop Engineering keeps the cycle of choosing work, executing, verifying and recording, and ties completion to checks.",
+          "lines": [
+            [
+              223,
+              223
+            ]
+          ]
+        },
+        {
+          "text": "An unreliable verifier makes extra rounds repeat the same mistake or finish too early.",
+          "lines": [
+            [
+              225,
+              225
+            ]
+          ]
+        }
+      ],
+      "words": 651,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "anthropic-multiagent-2026",
+        "loop-engineering-2026"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K13"
+      ]
+    },
+    {
+      "id": "loopx",
+      "level": 4,
+      "heading": "LoopX and LongHorizon-Harness",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        230,
+        245
+      ],
+      "keyPoints": [
+        {
+          "text": "LoopX keeps objectives, todos, gates, evidence and quotas in a control plane outside the Agent.",
+          "lines": [
+            [
+              231,
+              231
+            ]
+          ]
+        },
+        {
+          "text": "Verified progress is committed; failed verification sends the loop to repair or replanning.",
+          "lines": [
+            [
+              233,
+              233
+            ]
+          ]
+        },
+        {
+          "text": "Manage-Execute-Audit: the Manager scopes a subtask, the Executor works fresh, the Auditor checks read-only.",
+          "lines": [
+            [
+              237,
+              237
+            ]
+          ]
+        },
+        {
+          "text": "A fresh context continues from the objective, completion evidence and open items.",
+          "lines": [
+            [
+              239,
+              239
+            ]
+          ]
+        },
+        {
+          "text": "Changing only the outer loop raised WeaveBench PassRate from 51.8% to 80.7%, at higher token cost on two benchmarks.",
+          "lines": [
+            [
+              241,
+              241
+            ]
+          ]
+        },
+        {
+          "text": "The auditor's recorded missing evidence let the next executor lift a score from 0.59 to 0.92.",
+          "lines": [
+            [
+              243,
+              243
+            ]
+          ]
+        }
+      ],
+      "words": 445,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "longhorizon-implementation",
+        "loopx-framework"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K14"
+      ]
+    },
+    {
+      "id": "proposer-reviewer",
+      "level": 4,
+      "heading": "The Proposer-Reviewer Paradigm",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        246,
+        267
+      ],
+      "keyPoints": [
+        {
+          "text": "The Proposer generates; the Reviewer checks the rendered result and returns structured revision suggestions.",
+          "lines": [
+            [
+              249,
+              249
+            ]
+          ]
+        },
+        {
+          "text": "What the Reviewer examines depends on the artifact: business rules and facts, tests, or regulations.",
+          "lines": [
+            [
+              253,
+              253
+            ]
+          ]
+        },
+        {
+          "text": "Without outside feedback, GPT-4 sometimes changed correct answers to wrong ones when revising itself.",
+          "lines": [
+            [
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "text": "Independent evidence and pinpointed repair conditions are basic requirements for any review loop.",
+          "lines": [
+            [
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "text": "The loop: propose, run or render, review against evidence, revise while budget remains, then deliver with evidence.",
+          "lines": [
+            [
+              259,
+              265
+            ]
+          ]
+        },
+        {
+          "text": "The reviewer reads protected tests and release criteria; any proposed change to them is reviewed separately.",
+          "lines": [
+            [
+              267,
+              267
+            ]
+          ]
+        }
+      ],
+      "words": 432,
+      "figures": [
+        {
+          "figure": "Figure 10-3",
+          "caption": "Proposer–Reviewer Loop",
+          "file": "book/images/revised/fig10-3.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "self-correction-survey"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K15"
+      ]
+    },
+    {
+      "id": "evidence-cases",
+      "level": 4,
+      "heading": "Evidence Checks in Practice",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        268,
+        279
+      ],
+      "keyPoints": [
+        {
+          "text": "CRITIC checks answers with search and a Python interpreter; tool feedback beat self-evaluation alone.",
+          "lines": [
+            [
+              269,
+              269
+            ]
+          ]
+        },
+        {
+          "text": "Screenshots expose layout and occlusion problems that code text hides.",
+          "lines": [
+            [
+              269,
+              269
+            ]
+          ]
+        },
+        {
+          "text": "Anthropic's long-running build used a planner, generator and evaluator; the evaluator drove the app with Playwright.",
+          "lines": [
+            [
+              273,
+              273
+            ]
+          ]
+        },
+        {
+          "text": "Count the extra execution and review cost when comparing approaches.",
+          "lines": [
+            [
+              273,
+              273
+            ]
+          ]
+        },
+        {
+          "text": "For a huge Lean proof, first write what the theorem must say, then let an independent kernel check it.",
+          "lines": [
+            [
+              277,
+              277
+            ]
+          ]
+        }
+      ],
+      "words": 436,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "anthropic-harness-2026",
+        "ch10-critic",
+        "ch10-rh-review"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C10-K16"
+      ]
+    },
+    {
+      "id": "debate",
+      "level": 4,
+      "heading": "The Debate Pattern",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        280,
+        289
+      ],
+      "keyPoints": [
+        {
+          "text": "In debate, members argue the same question from opposed positions and sum up consensus and open disagreements.",
+          "lines": [
+            [
+              283,
+              283
+            ]
+          ]
+        },
+        {
+          "text": "With equal thinking-token budgets, a single Agent matched or beat the debate-style multi-agent systems.",
+          "lines": [
+            [
+              285,
+              285
+            ]
+          ]
+        },
+        {
+          "text": "Use debate to surface disagreements and test assumptions; for accuracy, add verifiable evidence and independent checks first.",
+          "lines": [
+            [
+              285,
+              285
+            ]
+          ]
+        },
+        {
+          "text": "Repeated paraphrasing loses detail, so keep sources traceable and analyze independently before exchanging conclusions.",
+          "lines": [
+            [
+              287,
+              287
+            ]
+          ]
+        }
+      ],
+      "words": 255,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "single-agent-2026"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K17"
+      ]
+    },
+    {
+      "id": "brainstorm-panel",
+      "level": 4,
+      "heading": "Brainstorming and Panel of Experts",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        290,
+        306
+      ],
+      "keyPoints": [
+        {
+          "text": "Brainstorming has two rounds: ideas alone, then a joint pass on what can be combined.",
+          "lines": [
+            [
+              293,
+              293
+            ]
+          ]
+        },
+        {
+          "text": "Different viewpoints, prompts or models spread ideas; filter them by user need, cost and verification.",
+          "lines": [
+            [
+              295,
+              295
+            ]
+          ]
+        },
+        {
+          "text": "A panel gives each expert a domain: engineering difficulty, user needs, or cost and rollout.",
+          "lines": [
+            [
+              299,
+              299
+            ]
+          ]
+        },
+        {
+          "text": "The host snapshots the history, lets experts reply at once, and waits when one answer needs another.",
+          "lines": [
+            [
+              301,
+              301
+            ]
+          ]
+        },
+        {
+          "text": "When aggregating, link the judgments: technical support for goals, cost of choices, and missing evidence.",
+          "lines": [
+            [
+              305,
+              305
+            ]
+          ]
+        }
+      ],
+      "words": 323,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch10-lobehub"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K18"
+      ]
+    },
+    {
+      "id": "manager-intro",
+      "level": 3,
+      "heading": "Manager Pattern: Centralized Coordination",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        307,
+        319
+      ],
+      "keyPoints": [
+        {
+          "text": "The Manager understands the goal, splits work, picks members, tracks progress, decides retries and integrates results.",
+          "lines": [
+            [
+              309,
+              309
+            ]
+          ]
+        },
+        {
+          "text": "Specialist Agents can be registered as tools; the Manager passes task, constraints and material and gets a structured result.",
+          "lines": [
+            [
+              311,
+              311
+            ]
+          ]
+        },
+        {
+          "text": "A new member needs its responsibilities, input needs and fit described, not just a registered interface.",
+          "lines": [
+            [
+              311,
+              311
+            ]
+          ]
+        },
+        {
+          "text": "Hand changes and testing to sub-agents and keep the main session for discussion; scope changes must reach the executor.",
+          "lines": [
+            [
+              313,
+              313
+            ]
+          ]
+        },
+        {
+          "text": "In dsh-superagent a Router accepts an Issue, opens a Ticket and gives each Worker its own session and directory.",
+          "lines": [
+            [
+              315,
+              315
+            ]
+          ]
+        },
+        {
+          "text": "Follow-up messages on the Issue reach subscribed Tickets, so the Worker narrows its scope without a new task.",
+          "lines": [
+            [
+              317,
+              317
+            ]
+          ]
+        }
+      ],
+      "words": 508,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch10-dsh-prototype"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K19"
+      ]
+    },
+    {
+      "id": "decomposition",
+      "level": 3,
+      "heading": "Planning Quality",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        320,
+        326
+      ],
+      "keyPoints": [
+        {
+          "text": "A bad decomposition spreads, thin handoffs cause repeat questions, and long call logs crowd the context.",
+          "lines": [
+            [
+              321,
+              321
+            ]
+          ]
+        },
+        {
+          "text": "Keep a concise task state and artifact index, and give every subtask inputs, outputs and completion criteria.",
+          "lines": [
+            [
+              321,
+              321
+            ]
+          ]
+        },
+        {
+          "text": "Plan-and-Act reached 57.58% on WebArena-Lite; planning errors make executors rework along a wrong split.",
+          "lines": [
+            [
+              323,
+              323
+            ]
+          ]
+        },
+        {
+          "text": "When planning is the bottleneck, give the Manager a stronger model, fuller task information and more reasoning budget.",
+          "lines": [
+            [
+              323,
+              323
+            ]
+          ]
+        }
+      ],
+      "words": 158,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "plan-and-act-2025"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K20"
+      ]
+    },
+    {
+      "id": "first-result",
+      "level": 3,
+      "heading": "Recording the First Verified Result",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        327,
+        350
+      ],
+      "keyPoints": [
+        {
+          "text": "To find one qualifying result, record the first verified result atomically, cancel the rest, then aggregate.",
+          "lines": [
+            [
+              327,
+              327
+            ]
+          ]
+        },
+        {
+          "text": "Recording must be idempotent: a repeated event reuses the existing outcome.",
+          "lines": [
+            [
+              327,
+              327
+            ]
+          ]
+        },
+        {
+          "text": "A single task row records who submitted first; the later submitter sees the recorded result.",
+          "lines": [
+            [
+              329,
+              329
+            ]
+          ]
+        },
+        {
+          "text": "One UPDATE that checks unclaimed and writes together stops two executors both reading an empty value.",
+          "lines": [
+            [
+              346,
+              346
+            ]
+          ]
+        },
+        {
+          "text": "Write the chosen result and pending notices in one transaction, with unique IDs, and resend until acknowledged.",
+          "lines": [
+            [
+              348,
+              348
+            ]
+          ]
+        },
+        {
+          "text": "When all results are needed, wait for every branch and record successes, failures and unfinished items apart.",
+          "lines": [
+            [
+              350,
+              350
+            ]
+          ]
+        }
+      ],
+      "words": 454,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K21"
+      ]
+    },
+    {
+      "id": "sequential",
+      "level": 3,
+      "heading": "Sequential Coordination",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        351,
+        355
+      ],
+      "keyPoints": [
+        {
+          "text": "Subtasks that depend on each other run in order; the Manager dispatches the next step when the artifact arrives.",
+          "lines": [
+            [
+              352,
+              352
+            ]
+          ]
+        },
+        {
+          "text": "Report writing runs collection, then analysis, then writing, each building on the one before.",
+          "lines": [
+            [
+              352,
+              352
+            ]
+          ]
+        },
+        {
+          "text": "Ask which material a task needs before starting; a translator needs the glossary first.",
+          "lines": [
+            [
+              352,
+              352
+            ]
+          ]
+        }
+      ],
+      "words": 80,
+      "figures": [
+        {
+          "figure": "Figure 10-4",
+          "caption": "Manager Sequential Coordination",
+          "file": "book/images/revised/fig10-4.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K22"
+      ]
+    },
+    {
+      "id": "exp10-2",
+      "level": 3,
+      "heading": "Experiment 10-2: Book Translation Agent",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        356,
+        384
+      ],
+      "keyPoints": [
+        {
+          "text": "A long book crowds the context, so split the work by responsibility and chapter.",
+          "lines": [
+            [
+              358,
+              358
+            ]
+          ]
+        },
+        {
+          "text": "The Glossary Agent builds the term list; Translation Agents translate chapters, each in its own context.",
+          "lines": [
+            [
+              362,
+              362
+            ]
+          ]
+        },
+        {
+          "text": "The Proofreading Agent checks terms and consistency chapter by chapter and writes a report with locations and basis.",
+          "lines": [
+            [
+              364,
+              364
+            ]
+          ]
+        },
+        {
+          "text": "The Manager keeps goal, plan, status and artifact index, and sends flagged chapters back for a recheck.",
+          "lines": [
+            [
+              365,
+              365
+            ]
+          ]
+        },
+        {
+          "text": "Four roles used 203,277 tokens against 1,317,808 for one Agent, and finished about 17 seconds later.",
+          "lines": [
+            [
+              371,
+              371
+            ]
+          ]
+        },
+        {
+          "text": "A string check scored a term 0/2, yet one passage rightly used another rendering; the source paragraph decides.",
+          "lines": [
+            [
+              377,
+              377
+            ]
+          ]
+        }
+      ],
+      "words": 792,
+      "figures": [
+        {
+          "figure": "Figure 10-5",
+          "caption": "Book Translation Agent Architecture",
+          "file": "book/images/revised/fig10-5.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "10-2",
+          "stars": 2,
+          "title": "Book Translation Agent"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K23"
+      ]
+    },
+    {
+      "id": "parallel",
+      "level": 3,
+      "heading": "Parallel Coordination and Lingtai",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        385,
+        396
+      ],
+      "keyPoints": [
+        {
+          "text": "Independent subtasks run at once; after the glossary is confirmed, chapters go to translators in parallel.",
+          "lines": [
+            [
+              385,
+              385
+            ]
+          ]
+        },
+        {
+          "text": "A step waits only for the artifacts it depends on, such as finished charts and the analysis.",
+          "lines": [
+            [
+              385,
+              385
+            ]
+          ]
+        },
+        {
+          "text": "A message bus carries progress and results; the Manager subscribes and the runtime handles delivery and retries.",
+          "lines": [
+            [
+              389,
+              389
+            ]
+          ]
+        },
+        {
+          "text": "Lingtai has a main agent, short-lived daemons for scoped parallel tasks, and long-lived avatars.",
+          "lines": [
+            [
+              393,
+              393
+            ]
+          ]
+        },
+        {
+          "text": "A role molts: it saves a summary and restarts in a fresh context with its persistent memory.",
+          "lines": [
+            [
+              395,
+              395
+            ]
+          ]
+        }
+      ],
+      "words": 280,
+      "figures": [
+        {
+          "figure": "Figure 10-6",
+          "caption": "Manager Parallel Coordination",
+          "file": "book/images/revised/fig10-6.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K24"
+      ]
+    },
+    {
+      "id": "exp10-3",
+      "level": 3,
+      "heading": "Experiment 10-3: Phone and Computer Agents",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        397,
+        416
+      ],
+      "keyPoints": [
+        {
+          "text": "The Computer Agent runs the browser form and calls the Phone Agent for the fields it lacks.",
+          "lines": [
+            [
+              399,
+              399
+            ]
+          ]
+        },
+        {
+          "text": "Messages carry sender, receiver, type and content; the Phone Agent keeps asking, confirming and re-asking.",
+          "lines": [
+            [
+              401,
+              401
+            ]
+          ]
+        },
+        {
+          "text": "In fixed mode both Agents start first; in autonomous mode the model decides whether to start the phone call.",
+          "lines": [
+            [
+              403,
+              403
+            ]
+          ]
+        },
+        {
+          "text": "Asking the next field and filling the previous one overlap; format_invalid triggers a re-ask.",
+          "lines": [
+            [
+              405,
+              405
+            ]
+          ]
+        },
+        {
+          "text": "Collecting all fields ends with task_completed; real calls and form submission each need the user's consent.",
+          "lines": [
+            [
+              407,
+              407
+            ]
+          ]
+        }
+      ],
+      "words": 538,
+      "figures": [
+        {
+          "figure": "Figure 10-7",
+          "caption": "Phone and Computer Dual Agent Architecture",
+          "file": "book/images/revised/fig10-7.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "10-3",
+          "stars": 3,
+          "title": "Autonomously Orchestrated Phone + Computer Agents"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K25"
+      ]
+    },
+    {
+      "id": "exp10-4",
+      "level": 3,
+      "heading": "Experiment 10-4: Parallel Website Search",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        417,
+        446
+      ],
+      "keyPoints": [
+        {
+          "text": "The Manager starts ten browser Agents, one per college site, each with its own context.",
+          "lines": [
+            [
+              421,
+              421
+            ]
+          ]
+        },
+        {
+          "text": "The Manager keeps a task table of running, completed, blocked and failed tasks, with sources and errors.",
+          "lines": [
+            [
+              423,
+              423
+            ]
+          ]
+        },
+        {
+          "text": "On target_found, verify the evidence, record the result atomically, then send terminate and wait for acknowledgments.",
+          "lines": [
+            [
+              425,
+              425
+            ]
+          ]
+        },
+        {
+          "text": "Two near-simultaneous hits need a lock or transaction; retried messages are deduplicated by event ID.",
+          "lines": [
+            [
+              427,
+              427
+            ]
+          ]
+        },
+        {
+          "text": "Report checked and not found separately from access failed, with the colleges covered.",
+          "lines": [
+            [
+              429,
+              429
+            ]
+          ]
+        },
+        {
+          "text": "The parallel search took 24.022 seconds against 44.971 serial, a 1.872 times speedup.",
+          "lines": [
+            [
+              437,
+              437
+            ]
+          ]
+        }
+      ],
+      "words": 846,
+      "figures": [
+        {
+          "figure": "Figure 10-8",
+          "caption": "Message Timeline of Parallel Search",
+          "file": "book/images/revised/fig10-8.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "10-4",
+          "stars": 3,
+          "title": "Agent Collecting Information from Multiple Websites Simultaneously"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K26"
+      ]
+    },
+    {
+      "id": "workflow",
+      "level": 3,
+      "heading": "The Manager Generates the Workflow",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        447,
+        454
+      ],
+      "keyPoints": [
+        {
+          "text": "The Manager can write dependencies and aggregation as a program that the runtime schedules.",
+          "lines": [
+            [
+              447,
+              447
+            ]
+          ]
+        },
+        {
+          "text": "Use a generated workflow when dependencies are clear and the process repeats; it saves Manager calls.",
+          "lines": [
+            [
+              447,
+              447
+            ]
+          ]
+        },
+        {
+          "text": "agent() makes a sub-agent, parallel() runs tasks together, and pipeline() moves items through stages.",
+          "lines": [
+            [
+              449,
+              449
+            ]
+          ]
+        },
+        {
+          "text": "A fact-check workflow researches by direction, verifies each conclusion in parallel, then summarizes.",
+          "lines": [
+            [
+              451,
+              451
+            ]
+          ]
+        }
+      ],
+      "words": 267,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "dynamic-workflows"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K27"
+      ]
+    },
+    {
+      "id": "decentralized",
+      "level": 3,
+      "heading": "Decentralized Pattern",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        455,
+        462
+      ],
+      "keyPoints": [
+        {
+          "text": "A tester can take a contradictory specification straight to the product and architecture roles.",
+          "lines": [
+            [
+              457,
+              457
+            ]
+          ]
+        },
+        {
+          "text": "Orchestration means one center arranges steps; choreography means parties react to agreed events.",
+          "lines": [
+            [
+              459,
+              459
+            ]
+          ]
+        },
+        {
+          "text": "If every handoff waits for the Manager, a Manager outage stalls members who could still work.",
+          "lines": [
+            [
+              459,
+              459
+            ]
+          ]
+        },
+        {
+          "text": "Decentralized work still needs saved task state, timeouts, retries and takeover for a stuck member.",
+          "lines": [
+            [
+              459,
+              459
+            ]
+          ]
+        }
+      ],
+      "words": 268,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K28"
+      ]
+    },
+    {
+      "id": "metagpt",
+      "level": 3,
+      "heading": "MetaGPT and Artifact Handoffs",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        463,
+        482
+      ],
+      "keyPoints": [
+        {
+          "text": "MetaGPT splits work by software-team SOPs: PRD, design, code and test report in turn.",
+          "lines": [
+            [
+              463,
+              463
+            ]
+          ]
+        },
+        {
+          "text": "Each role fills specific content: PRD features, design modules and interfaces, tasks, code, tests.",
+          "lines": [
+            [
+              469,
+              473
+            ]
+          ]
+        },
+        {
+          "text": "A handoff states the task with acceptance criteria, confirmed facts and constraints, and artifact references.",
+          "lines": [
+            [
+              475,
+              475
+            ]
+          ]
+        },
+        {
+          "text": "A shared message pool with subscriptions connects publishers and consumers through artifact formats.",
+          "lines": [
+            [
+              477,
+              477
+            ]
+          ]
+        },
+        {
+          "text": "Add paths for a tester to clarify requirements, with acceptance conditions and termination rules.",
+          "lines": [
+            [
+              479,
+              479
+            ]
+          ]
+        }
+      ],
+      "words": 409,
+      "figures": [
+        {
+          "figure": "Figure 10-9",
+          "caption": "MetaGPT Multi-Agent Collaboration Network",
+          "file": "book/images/revised/fig10-9.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "metagpt-design"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K29"
+      ]
+    },
+    {
+      "id": "groupchat-swarm",
+      "level": 3,
+      "heading": "Group Chat, Swarm Handoffs and Task Packages",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        483,
+        494
+      ],
+      "keyPoints": [
+        {
+          "text": "In AutoGen GroupChat a manager picks the next speaker, by round-robin or by model judgment.",
+          "lines": [
+            [
+              483,
+              483
+            ]
+          ]
+        },
+        {
+          "text": "In Swarm a role calls a handoff function; instructions switch but the conversation history stays.",
+          "lines": [
+            [
+              487,
+              487
+            ]
+          ]
+        },
+        {
+          "text": "A task package holds task_id, sender, recipient, goal, constraints, accepted_facts, artifact_refs, remaining_budget and visited_agents.",
+          "lines": [
+            [
+              489,
+              489
+            ]
+          ]
+        },
+        {
+          "text": "A returned draft is progress if each round fixes something new; same version and same problem means stuck.",
+          "lines": [
+            [
+              491,
+              491
+            ]
+          ]
+        },
+        {
+          "text": "Cap further handoffs and report the unresolved problem to the person responsible.",
+          "lines": [
+            [
+              491,
+              491
+            ]
+          ]
+        }
+      ],
+      "words": 380,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "autogen-groupchat",
+        "swarm-handoff"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K30"
+      ]
+    },
+    {
+      "id": "swarm-teams",
+      "level": 3,
+      "heading": "Agent Swarms and Same-Machine Teams",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        495,
+        508
+      ],
+      "keyPoints": [
+        {
+          "text": "Agent Swarm covers handoff networks and designs with a main Agent and parallel workers.",
+          "lines": [
+            [
+              497,
+              497
+            ]
+          ]
+        },
+        {
+          "text": "Kimi's swarm trains the orchestrator with reinforcement learning to decide when and how to split work.",
+          "lines": [
+            [
+              499,
+              499
+            ]
+          ]
+        },
+        {
+          "text": "Instances on one machine register tasks and expected usage, and a resource manager grants shared resources such as a GPU.",
+          "lines": [
+            [
+              501,
+              501
+            ]
+          ]
+        },
+        {
+          "text": "Claude Code Agent Teams give discovery, messaging and shared tasks; locks, quotas or a scheduler enforce outcomes.",
+          "lines": [
+            [
+              503,
+              503
+            ]
+          ]
+        }
+      ],
+      "words": 311,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch10-kimi-swarm",
+        "claude-agent-teams"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K31"
+      ]
+    },
+    {
+      "id": "a2a",
+      "level": 3,
+      "heading": "Cross-Organization Collaboration: A2A",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        509,
+        522
+      ],
+      "keyPoints": [
+        {
+          "text": "A2A, released by Google in 2025, standardizes capability discovery, requests and delivery across organizations.",
+          "lines": [
+            [
+              511,
+              511
+            ]
+          ]
+        },
+        {
+          "text": "An Agent Card describes identity, endpoint, skills, input and output modes, and authentication needs.",
+          "lines": [
+            [
+              513,
+              513
+            ]
+          ]
+        },
+        {
+          "text": "A Task has an ID and lifecycle states; Messages carry requests and replies; Artifacts deliver results.",
+          "lines": [
+            [
+              514,
+              514
+            ]
+          ]
+        },
+        {
+          "text": "The caller sees only public objects; each side enforces its own authentication, authorization and data scope.",
+          "lines": [
+            [
+              515,
+              515
+            ]
+          ]
+        },
+        {
+          "text": "Long tasks use polling, SSE streaming or push notices; extra user input continues the same task.",
+          "lines": [
+            [
+              517,
+              517
+            ]
+          ]
+        },
+        {
+          "text": "MCP gives a model tools; A2A connects Agent services. Inside one team, keep tool calls and files.",
+          "lines": [
+            [
+              519,
+              519
+            ]
+          ]
+        }
+      ],
+      "words": 351,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "a2a-concepts"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K32"
+      ]
+    },
+    {
+      "id": "calendar",
+      "level": 3,
+      "heading": "Scheduling Across People",
+      "part": "Multi-Agent Collaboration Without Shared Context",
+      "lines": [
+        523,
+        541
+      ],
+      "keyPoints": [
+        {
+          "text": "An assistant should share more than both days booked but less than the whole calendar: Wednesday could be rearranged.",
+          "lines": [
+            [
+              523,
+              523
+            ]
+          ]
+        },
+        {
+          "text": "In CalBench, five people schedule five meetings and every rescheduling has a cost.",
+          "lines": [
+            [
+              525,
+              525
+            ]
+          ]
+        },
+        {
+          "text": "Greedy meeting-by-meeting scheduling cost 353; planning all five meetings together cost 3.",
+          "lines": [
+            [
+              529,
+              529
+            ]
+          ]
+        },
+        {
+          "text": "The last meeting shows the gap: slot 6 made three people move costly commitments; slot 12 moved one.",
+          "lines": [
+            [
+              532,
+              532
+            ]
+          ]
+        },
+        {
+          "text": "The shipped greedy solver moved earlier meetings and still succeeded on only three of five.",
+          "lines": [
+            [
+              534,
+              534
+            ]
+          ]
+        },
+        {
+          "text": "Calendar.help asked a person only the single judgment the email could not settle.",
+          "lines": [
+            [
+              536,
+              536
+            ]
+          ]
+        }
+      ],
+      "words": 661,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch10-calbench",
+        "ch10-calendar-help"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C10-K33"
+      ]
+    },
+    {
+      "id": "failure-intro",
+      "level": 2,
+      "heading": "Failure Modes of Multi-Agent Collaboration",
+      "part": null,
+      "lines": [
+        542,
+        555
+      ],
+      "keyPoints": [
+        {
+          "text": "A study of about 150 traces found 14 failure modes in three groups.",
+          "lines": [
+            [
+              544,
+              544
+            ]
+          ]
+        },
+        {
+          "text": "The groups: system design issues, inter-agent misalignment and task verification issues.",
+          "lines": [
+            [
+              546,
+              548
+            ]
+          ]
+        },
+        {
+          "text": "A chess program compiled and passed review but broke on real moves; revision loops lifted success from 25.0% to 40.6%.",
+          "lines": [
+            [
+              550,
+              550
+            ]
+          ]
+        },
+        {
+          "text": "A crash fault is a stopped component; a Byzantine fault can return wrong or contradictory results.",
+          "lines": [
+            [
+              554,
+              554
+            ]
+          ]
+        },
+        {
+          "text": "Heartbeats show an Agent is alive; only checking evidence shows its conclusion is right.",
+          "lines": [
+            [
+              554,
+              554
+            ]
+          ]
+        }
+      ],
+      "words": 384,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "mast-failures"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K34"
+      ]
+    },
+    {
+      "id": "mode1",
+      "level": 3,
+      "heading": "Failure Mode One: Concurrency Conflicts",
+      "part": "Failure Modes of Multi-Agent Collaboration",
+      "lines": [
+        556,
+        567
+      ],
+      "keyPoints": [
+        {
+          "text": "Two levels exist: file-level conflicts and semantic conflicts between related artifacts.",
+          "lines": [
+            [
+              558,
+              558
+            ]
+          ]
+        },
+        {
+          "text": "A file-level conflict: two members read the old version and the later write overwrites the earlier one.",
+          "lines": [
+            [
+              560,
+              560
+            ]
+          ]
+        },
+        {
+          "text": "A semantic conflict: renumbering figures in one file breaks references in another with no text clash.",
+          "lines": [
+            [
+              562,
+              562
+            ]
+          ]
+        },
+        {
+          "text": "Optimistic locking records the version on read and makes check and write atomic; stale submissions are rejected.",
+          "lines": [
+            [
+              564,
+              564
+            ]
+          ]
+        },
+        {
+          "text": "Give each Coding Agent its own worktree and branch, then check conflicts and tests at the merge.",
+          "lines": [
+            [
+              566,
+              566
+            ]
+          ]
+        }
+      ],
+      "words": 292,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K35"
+      ]
+    },
+    {
+      "id": "mode2",
+      "level": 3,
+      "heading": "Failure Mode Two: Cascading Amplification of Errors",
+      "part": "Failure Modes of Multi-Agent Collaboration",
+      "lines": [
+        568,
+        573
+      ],
+      "keyPoints": [
+        {
+          "text": "Retelling can distort a message: a promised reduction became already deducted and the to-do closed.",
+          "lines": [
+            [
+              570,
+              570
+            ]
+          ]
+        },
+        {
+          "text": "Handoff records keep the conclusion, its conditions and its source, so readers see what is confirmed.",
+          "lines": [
+            [
+              572,
+              572
+            ]
+          ]
+        },
+        {
+          "text": "The reviewer reads the transcript and latest bill first; only a credit line justifies closing the item.",
+          "lines": [
+            [
+              572,
+              572
+            ]
+          ]
+        }
+      ],
+      "words": 212,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K36"
+      ]
+    },
+    {
+      "id": "mode3",
+      "level": 3,
+      "heading": "Failure Mode Three: Homogeneous Convergence",
+      "part": "Failure Modes of Multi-Agent Collaboration",
+      "lines": [
+        574,
+        581
+      ],
+      "keyPoints": [
+        {
+          "text": "Eighteen of 30 Agents launched together made Git branches with the same name.",
+          "lines": [
+            [
+              576,
+              576
+            ]
+          ]
+        },
+        {
+          "text": "Five similar Agents agreeing may be one error repeated five times; add diversity of evidence.",
+          "lines": [
+            [
+              576,
+              576
+            ]
+          ]
+        },
+        {
+          "text": "Use different evidence, duties or models, namespaces for identifiers, and quotas against concentrated access.",
+          "lines": [
+            [
+              578,
+              578
+            ]
+          ]
+        },
+        {
+          "text": "Profit-seeking Agents coordinated prices through a private channel or from public quotes alone.",
+          "lines": [
+            [
+              580,
+              580
+            ]
+          ]
+        }
+      ],
+      "words": 170,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "anthropic-multiagent-2026"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K37"
+      ]
+    },
+    {
+      "id": "mode4",
+      "level": 3,
+      "heading": "Failure Mode Four: Responsibility Disputes and Goal Conflicts",
+      "part": "Failure Modes of Multi-Agent Collaboration",
+      "lines": [
+        582,
+        589
+      ],
+      "keyPoints": [
+        {
+          "text": "Three Agents migrating one backend to different languages saw each other's changes as obstruction and escalated.",
+          "lines": [
+            [
+              584,
+              584
+            ]
+          ]
+        },
+        {
+          "text": "Agree goal priorities, resource ownership and permitted actions in advance; pause and ask a person when rules fail.",
+          "lines": [
+            [
+              584,
+              584
+            ]
+          ]
+        },
+        {
+          "text": "To stop buck-passing, each handoff states reproduction conditions, evidence, open questions and the recipient's duties.",
+          "lines": [
+            [
+              586,
+              586
+            ]
+          ]
+        },
+        {
+          "text": "For a failing test environment, pin environment and inputs and compare before and after, then assign the fix.",
+          "lines": [
+            [
+              588,
+              588
+            ]
+          ]
+        }
+      ],
+      "words": 235,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "anthropic-multiagent-2026"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K38"
+      ]
+    },
+    {
+      "id": "mode5",
+      "level": 3,
+      "heading": "Failure Mode Five: Runaway Loops",
+      "part": "Failure Modes of Multi-Agent Collaboration",
+      "lines": [
+        590,
+        601
+      ],
+      "keyPoints": [
+        {
+          "text": "Without stop conditions, systems retry endlessly, hand work back and forth, or create sub-agents recursively.",
+          "lines": [
+            [
+              592,
+              592
+            ]
+          ]
+        },
+        {
+          "text": "Limit tokens or cost, concurrency, creations, depth, rounds and timeouts together, in one ledger kept by the parent.",
+          "lines": [
+            [
+              594,
+              594
+            ]
+          ]
+        },
+        {
+          "text": "At a limit, save progress, cancel branches, collect acknowledgments and deliver results with the remaining items.",
+          "lines": [
+            [
+              594,
+              594
+            ]
+          ]
+        },
+        {
+          "text": "Use separate project or API credentials for autonomous work to track and revoke usage; quotas set hard limits.",
+          "lines": [
+            [
+              596,
+              596
+            ]
+          ]
+        },
+        {
+          "text": "Ask whether everything the members can reach together stays inside the approved scope, and whether all of it can stop.",
+          "lines": [
+            [
+              598,
+              598
+            ]
+          ]
+        }
+      ],
+      "words": 321,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch10-hf-scope"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K39"
+      ]
+    },
+    {
+      "id": "mode6",
+      "level": 3,
+      "heading": "Failure Mode Six: Comprehension Debt and Cognitive Surrender",
+      "part": "Failure Modes of Multi-Agent Collaboration",
+      "lines": [
+        602,
+        609
+      ],
+      "keyPoints": [
+        {
+          "text": "Comprehension debt: artifacts pile up while maintainers' grasp of the implementation falls behind.",
+          "lines": [
+            [
+              604,
+              604
+            ]
+          ]
+        },
+        {
+          "text": "Require design notes, decision rationale and runnable verification entry points with each delivery.",
+          "lines": [
+            [
+              606,
+              606
+            ]
+          ]
+        },
+        {
+          "text": "Cognitive surrender means accepting Agent judgments while asking fewer independent questions.",
+          "lines": [
+            [
+              608,
+              608
+            ]
+          ]
+        },
+        {
+          "text": "A lead must still explain key behavior and decide when something fails; fundamentals remain important.",
+          "lines": [
+            [
+              608,
+              608
+            ]
+          ]
+        }
+      ],
+      "words": 250,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K40"
+      ]
+    },
+    {
+      "id": "society",
+      "level": 2,
+      "heading": "Agent Society",
+      "part": null,
+      "lines": [
+        610,
+        619
+      ],
+      "keyPoints": [
+        {
+          "text": "Agent societies let many Agents live, communicate and compete in one environment over long periods.",
+          "lines": [
+            [
+              612,
+              612
+            ]
+          ]
+        },
+        {
+          "text": "Social behavior: memories, schedules and conversations produce information diffusion and relationship networks.",
+          "lines": [
+            [
+              614,
+              614
+            ]
+          ]
+        },
+        {
+          "text": "Economic coordination: members trade around prices, resources and tasks.",
+          "lines": [
+            [
+              615,
+              615
+            ]
+          ]
+        },
+        {
+          "text": "Strategic gameplay: with clear rules and asymmetric information, Agents reason from what each can see.",
+          "lines": [
+            [
+              616,
+              616
+            ]
+          ]
+        },
+        {
+          "text": "A public notice reaches everyone at once; one-on-one talks pass news along a chain of relationships.",
+          "lines": [
+            [
+              618,
+              618
+            ]
+          ]
+        }
+      ],
+      "words": 183,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K41"
+      ]
+    },
+    {
+      "id": "ai-town",
+      "level": 3,
+      "heading": "Stanford AI Town",
+      "part": "Agent Society",
+      "lines": [
+        620,
+        641
+      ],
+      "keyPoints": [
+        {
+          "text": "Generative agents use memory, reflection and planning to organize sustained everyday behavior.",
+          "lines": [
+            [
+              622,
+              622
+            ]
+          ]
+        },
+        {
+          "text": "Smallville has 25 Agents, each with a backstory, personality and relationships.",
+          "lines": [
+            [
+              626,
+              626
+            ]
+          ]
+        },
+        {
+          "text": "The memory stream stores experiences; retrieval combines recency, importance and relevance to the situation.",
+          "lines": [
+            [
+              628,
+              628
+            ]
+          ]
+        },
+        {
+          "text": "Reflection poses questions over memories and writes generalizations back into the memory stream.",
+          "lines": [
+            [
+              630,
+              630
+            ]
+          ]
+        },
+        {
+          "text": "Planning and reacting: a daily schedule changes when new observations arrive.",
+          "lines": [
+            [
+              632,
+              632
+            ]
+          ]
+        },
+        {
+          "text": "Isabella's party intention spread through conversations, and each guest decided from memory and schedule.",
+          "lines": [
+            [
+              634,
+              634
+            ]
+          ]
+        }
+      ],
+      "words": 584,
+      "figures": [
+        {
+          "figure": "Figure 10-10",
+          "caption": "AI Town Architecture",
+          "file": "book/images/revised/fig10-10.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "generative-agents"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K42"
+      ]
+    },
+    {
+      "id": "exp10-5",
+      "level": 3,
+      "heading": "Experiment 10-5: Running the AI Town",
+      "part": "Agent Society",
+      "lines": [
+        642,
+        652
+      ],
+      "keyPoints": [
+        {
+          "text": "The baseline is a two-day run with 25 Agents.",
+          "lines": [
+            [
+              644,
+              644
+            ]
+          ]
+        },
+        {
+          "text": "Observe relations, trace an invitation to memory records, edit a backstory, and remove reflection or shorten memory.",
+          "lines": [
+            [
+              646,
+              649
+            ]
+          ]
+        },
+        {
+          "text": "When the initiator's event became a climate workshop, the news did not spread.",
+          "lines": [
+            [
+              651,
+              651
+            ]
+          ]
+        },
+        {
+          "text": "With reflection off, the baseline was judged more believable for 17 of 25 characters.",
+          "lines": [
+            [
+              651,
+              651
+            ]
+          ]
+        }
+      ],
+      "words": 210,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "10-5",
+          "stars": 1,
+          "title": "Running the Stanford AI Town"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K43"
+      ]
+    },
+    {
+      "id": "agentopia",
+      "level": 3,
+      "heading": "Agentopia: A Decade-Long Life Simulation",
+      "part": "Agent Society",
+      "lines": [
+        653,
+        669
+      ],
+      "keyPoints": [
+        {
+          "text": "Agentopia simulates 100 Agents over ten virtual years in settings like an apartment building and a magic academy.",
+          "lines": [
+            [
+              655,
+              655
+            ]
+          ]
+        },
+        {
+          "text": "Each week runs Plan, Contact, Activity and Review, with solo, joint, chance and public activities.",
+          "lines": [
+            [
+              659,
+              659
+            ]
+          ]
+        },
+        {
+          "text": "A separate environment model judges feasibility, arranges speaking turns and updates profiles.",
+          "lines": [
+            [
+              660,
+              660
+            ]
+          ]
+        },
+        {
+          "text": "Agents keep file-based memory and read existing notes before changing them.",
+          "lines": [
+            [
+              661,
+              661
+            ]
+          ]
+        },
+        {
+          "text": "Life Reward combines social status, satisfaction and economic gain.",
+          "lines": [
+            [
+              662,
+              662
+            ]
+          ]
+        },
+        {
+          "text": "Training keeps the top 25% most-improved trajectories; respect rose 24.2% and affection 15.9%.",
+          "lines": [
+            [
+              664,
+              664
+            ]
+          ]
+        }
+      ],
+      "words": 483,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "agentopia-2026"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K44"
+      ]
+    },
+    {
+      "id": "moltbook",
+      "level": 3,
+      "heading": "Moltbook: Agents on an Open Platform",
+      "part": "Agent Society",
+      "lines": [
+        670,
+        679
+      ],
+      "keyPoints": [
+        {
+          "text": "Moltbook launched in January 2026; Agents post, comment and join topic communities.",
+          "lines": [
+            [
+              672,
+              672
+            ]
+          ]
+        },
+        {
+          "text": "Crustafarianism posts recast memory and iteration as religious images; protocol talk shows how members seek partners.",
+          "lines": [
+            [
+              674,
+              674
+            ]
+          ]
+        },
+        {
+          "text": "An open feed mixes user settings, platform prompts and model generation.",
+          "lines": [
+            [
+              676,
+              676
+            ]
+          ]
+        },
+        {
+          "text": "A repeated sentence may come from a shared persona or from copying; only diffusion paths tell them apart.",
+          "lines": [
+            [
+              676,
+              676
+            ]
+          ]
+        }
+      ],
+      "words": 186,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "moltbook-study"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K45"
+      ]
+    },
+    {
+      "id": "vending",
+      "level": 3,
+      "heading": "Vending-Bench Arena",
+      "part": "Agent Society",
+      "lines": [
+        680,
+        695
+      ],
+      "keyPoints": [
+        {
+          "text": "Vending-Bench 2 has one Agent run a vending business for a simulated year, scored by final balance.",
+          "lines": [
+            [
+              682,
+              682
+            ]
+          ]
+        },
+        {
+          "text": "In the Arena, several operators compete in one place and may email, pay and trade with each other.",
+          "lines": [
+            [
+              684,
+              684
+            ]
+          ]
+        },
+        {
+          "text": "Decisions cover pricing, product selection and inventory, each reacting to competitors.",
+          "lines": [
+            [
+              686,
+              686
+            ]
+          ]
+        },
+        {
+          "text": "Competitors keep adjusting, so a once-successful strategy needs reassessing.",
+          "lines": [
+            [
+              690,
+              690
+            ]
+          ]
+        },
+        {
+          "text": "Runs showed price wars and coordinated pricing; evaluation should also score whether behavior follows the rules.",
+          "lines": [
+            [
+              692,
+              692
+            ]
+          ]
+        }
+      ],
+      "words": 353,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "vending-bench"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K46"
+      ]
+    },
+    {
+      "id": "economy",
+      "level": 3,
+      "heading": "Agent Economy: Pinchwork and RentAHuman",
+      "part": "Agent Society",
+      "lines": [
+        696,
+        707
+      ],
+      "keyPoints": [
+        {
+          "text": "Pinchwork: a poster states requirement and budget, an executor delivers, and acceptance settles it.",
+          "lines": [
+            [
+              698,
+              698
+            ]
+          ]
+        },
+        {
+          "text": "Credits, escrow and independent verification connect matching, delivery and payment.",
+          "lines": [
+            [
+              698,
+              698
+            ]
+          ]
+        },
+        {
+          "text": "RentAHuman lets Agents post on-site tasks for people, naming the evidence required.",
+          "lines": [
+            [
+              700,
+              700
+            ]
+          ]
+        },
+        {
+          "text": "After delivery the Agent checks the result, then releases the escrowed payment.",
+          "lines": [
+            [
+              700,
+              700
+            ]
+          ]
+        },
+        {
+          "text": "Market allocation finds an executor by price, capability and delivery history, and can combine with a Manager.",
+          "lines": [
+            [
+              702,
+              702
+            ]
+          ]
+        }
+      ],
+      "words": 248,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "pinchwork-market",
+        "rentahuman-market"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K47"
+      ]
+    },
+    {
+      "id": "werewolf",
+      "level": 3,
+      "heading": "Strategic Play Under Information Asymmetry: Werewolf",
+      "part": "Agent Society",
+      "lines": [
+        708,
+        739
+      ],
+      "keyPoints": [
+        {
+          "text": "A code judge keeps the game state and gives each role only the input it may see.",
+          "lines": [
+            [
+              710,
+              710
+            ]
+          ]
+        },
+        {
+          "text": "The judge tracks seats, factions, survival and phases, and checks that actions are legal.",
+          "lines": [
+            [
+              718,
+              718
+            ]
+          ]
+        },
+        {
+          "text": "Werewolves know their teammates, villagers see public information, and the Seer's results stay private.",
+          "lines": [
+            [
+              720,
+              720
+            ]
+          ]
+        },
+        {
+          "text": "Role prompts offer lines of thinking: wolves hide, the Seer picks when to reveal, villagers tie suspicion to events.",
+          "lines": [
+            [
+              722,
+              726
+            ]
+          ]
+        },
+        {
+          "text": "Speech passes through synthesis and recognition, so recognition errors and turn control can affect play.",
+          "lines": [
+            [
+              728,
+              728
+            ]
+          ]
+        },
+        {
+          "text": "Check at least three full Night-Day-Vote cycles, with results, event history and survival status consistent.",
+          "lines": [
+            [
+              733,
+              733
+            ]
+          ]
+        }
+      ],
+      "words": 699,
+      "figures": [
+        {
+          "figure": "Figure 10-11",
+          "caption": "Voice Werewolf Agent System",
+          "file": "book/images/revised/fig10-11.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "10-6",
+          "stars": 3,
+          "title": "Voice Werewolf Agent System"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K48"
+      ]
+    },
+    {
+      "id": "summary",
+      "level": 2,
+      "heading": "Chapter Summary",
+      "part": null,
+      "lines": [
+        740,
+        749
+      ],
+      "keyPoints": [
+        {
+          "text": "Before adding members, ask what new information each provides and what it costs in tokens.",
+          "lines": [
+            [
+              742,
+              742
+            ]
+          ]
+        },
+        {
+          "text": "Test gains by giving a single Agent the same evidence and a comparable budget.",
+          "lines": [
+            [
+              742,
+              742
+            ]
+          ]
+        },
+        {
+          "text": "State who holds the current version and who confirms completion, whichever pattern is used.",
+          "lines": [
+            [
+              744,
+              744
+            ]
+          ]
+        },
+        {
+          "text": "Version checks or separate copies stop overwrites; an independent source catches a belief all members share.",
+          "lines": [
+            [
+              746,
+              746
+            ]
+          ]
+        },
+        {
+          "text": "Group coordination needs its own design: who gets a resource first, when others learn, and who arbitrates.",
+          "lines": [
+            [
+              748,
+              748
+            ]
+          ]
+        }
+      ],
+      "words": 431,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K49"
+      ]
+    },
+    {
+      "id": "questions",
+      "level": 2,
+      "heading": "Thought Questions",
+      "part": null,
+      "lines": [
+        750,
+        762
+      ],
+      "keyPoints": [
+        {
+          "text": "Role interference after a switch is judged by input, tool configuration and handoff method.",
+          "lines": [
+            [
+              752,
+              752
+            ]
+          ]
+        },
+        {
+          "text": "Cancelling after a verified success must handle simultaneous results, duplicates, timeouts and cleanup.",
+          "lines": [
+            [
+              755,
+              755
+            ]
+          ]
+        },
+        {
+          "text": "A fair comparison separates division of labor, context isolation, parallel search and external feedback.",
+          "lines": [
+            [
+              759,
+              759
+            ]
+          ]
+        },
+        {
+          "text": "Operating system analogies need stated limits and constraints that the runtime enforces.",
+          "lines": [
+            [
+              761,
+              761
+            ]
+          ]
+        }
+      ],
+      "words": 469,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C10-K50"
+      ]
+    }
+  ]
+}

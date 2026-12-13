@@ -1,0 +1,44 @@
+{
+ "id": "groupchat-swarm",
+ "heading": "Group Chat, Swarm Handoffs and Task Packages",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>AutoGen group chat: Scheduling speakers in a shared conversation.</strong> In the classic GroupChat design, multiple Agents take part in the same conversation; a GroupChatManager selects the next speaker and broadcasts messages to the members. The selection strategy can be round-robin, or the model can judge based on the current content. Members keep their own role configurations and communicate through the shared conversation, while speaker scheduling is centralized in the manager. This is an example of combining a particular context organization with a particular control structure.<sup class=\"fn\" data-fn=\"autogen-groupchat\"></sup></p>",
+   "lines": [
+    483,
+    483
+   ],
+   "notes": [
+    "autogen-groupchat"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>OpenAI Swarm: Passing control along handoffs.</strong> Swarm configures instructions and tools for each role; when a role calls one of its configured handoff functions, the runtime switches to the target Agent. Routing decisions can be made by each role and then executed by a single run loop. On handoff, the current system instructions change with the role, while the conversation history is kept. It demonstrates the combination of &quot;a role chooses who takes over next&quot; with &quot;the conversation history carries forward.&quot;<sup class=\"fn\" data-fn=\"swarm-handoff\"></sup></p>",
+   "lines": [
+    487,
+    487
+   ],
+   "notes": [
+    "swarm-handoff"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For a handoff with independent contexts, a separate task package can be defined: <code>task_id</code> identifies the task, <code>sender</code> and <code>recipient</code> specify the two parties, <code>goal</code> and <code>constraints</code> state the objective and constraints, <code>accepted_facts</code> holds confirmed facts, <code>artifact_refs</code> provides artifact references, <code>remaining_budget</code> records the budget, and <code>visited_agents</code> keeps the visit chain. The recipient reads material according to its authorization, and the runtime maintains the budget and the handoff record.</p>",
+   "lines": [
+    489,
+    489
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A handoff chain has to deal with repeat visits. For example, a developer hands code to a reviewer, and the reviewer requests changes and hands it back to the developer: this is a normal revision loop. Task status, artifact versions, unresolved issues, and the repeat count can be combined to judge whether progress is being made. For example, if the same draft is sent back twice in a row, and the first time the citations were added while the second time a term was corrected, the revision is still making progress; if both times the same version was sent back with the same problem pointed out, the revision is stuck. At that point, the number of further handoffs can be capped and the unresolved problem reported to the person responsible.</p>",
+   "lines": [
+    491,
+    491
+   ]
+  }
+ ]
+}

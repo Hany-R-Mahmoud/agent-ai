@@ -1,0 +1,69 @@
+{
+ "id": "exp10-5",
+ "heading": "Experiment 10-5: Running the AI Town",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 10-5 ★: Running the Stanford AI Town</strong></p>",
+   "lines": [
+    642,
+    642
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Using the project and environment configuration in the accompanying README, run the two-day baseline scenario with 25 Agents.</p>",
+   "lines": [
+    644,
+    644
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li>Observe the members' daily activities, encounters, and conversations, and record the new relationships that form.</li></ol>",
+   "lines": [
+    646,
+    646
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>Compare the memory stream, reflection records, and actions to analyze the basis for a particular invitation or schedule change.</li></ol>",
+   "lines": [
+    647,
+    647
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>Modify a character's backstory or initial goal, and compare the changes in information diffusion and activity scheduling.</li></ol>",
+   "lines": [
+    648,
+    648
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>Separately remove the reflection mechanism or shorten the available memory, and compare behavioral coherence, relational memory, and attendance.</li></ol>",
+   "lines": [
+    649,
+    649
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The original paper used the example of a Valentine's Day party. If the event is changed, will the news still spread? The accompanying experiment kept the same 25 residents, ran the simulation for two virtual days, and changed the initiator's event to a community climate workshop. In the end, only the initiator left any records related to the workshop. No spread of the news was observed this time. Another group turned off only the reflection mechanism: in a blind comparison of the same character under the two settings, the baseline behavior was judged more believable for 17 of the 25 characters.</p>",
+   "lines": [
+    651,
+    651
+   ],
+   "quote": true
+  }
+ ]
+}

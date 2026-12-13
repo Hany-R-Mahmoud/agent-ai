@@ -1,0 +1,39 @@
+{
+ "id": "evidence-cases",
+ "heading": "Evidence Checks in Practice",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In the CRITIC experiments, the model first gives an answer and then checks it with tools.<sup class=\"fn\" data-fn=\"ch10-critic\"></sup> For example, it uses a search engine to verify the facts in its answer, and a Python interpreter to run the math programs it wrote. On three types of task—open-domain question answering, mathematical program generation, and reducing harmful content—the model improved after revising based on tool feedback. When the model relied only on its own evaluation of the original answer, the corrections were weaker. This design has much in common with the PPT case in Chapter 5: rendered screenshots expose layout and occlusion problems that are hard to judge directly from the code text, and test execution reveals actual runtime errors.</p>",
+   "lines": [
+    269,
+    269
+   ],
+   "notes": [
+    "ch10-critic"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Anthropic's 2026 case study of long-running application development used three Agents: a planner, a generator, and an evaluator. The planner expanded the requirements into a product specification; the generator and evaluator first agreed on the completion criteria for each round, then implemented and checked the work respectively. The evaluator used Playwright to operate the application and filed defect reports, and the roles handed off state through files. The case shows how a product specification, real operation, and defect feedback can be connected, and the added cost of execution and review also has to be factored into comparisons between approaches.<sup class=\"fn\" data-fn=\"anthropic-harness-2026\"></sup></p>",
+   "lines": [
+    273,
+    273
+   ],
+   "notes": [
+    "anthropic-harness-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>On November 20, 2026, the mathematician Levent Alpöge published a formal proof obtained in collaboration with Claude, concerning the Riemann Hypothesis and its generalization to Dirichlet <math><mi>L</mi></math>-functions. Faced with a large batch of Lean files, a reviewer must first ask two questions: is the final theorem a statement of the original conjecture? Can every step of the derivation be rechecked by a proof kernel? MIT mathematician Andrew Sutherland first compared the submitted theorem with the definition of the Riemann Hypothesis in Lean's mathematics library, then listed the axioms the proof depends on. In the record he published that day, he also reported that the independent proof kernel nanoda had checked the exported proof successfully. This offers a concrete way to divide review work: have someone familiar with the problem first write down the acceptance statement, and then have an independent tool check whether the submitted artifact proves that statement. If mathematicians later want to understand how the authors arrived at this route, they will also need an argument written for human readers.<sup class=\"fn\" data-fn=\"ch10-rh-review\"></sup></p>",
+   "lines": [
+    277,
+    277
+   ],
+   "notes": [
+    "ch10-rh-review"
+   ]
+  }
+ ]
+}

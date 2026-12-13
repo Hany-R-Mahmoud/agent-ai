@@ -1,0 +1,30 @@
+{
+ "id": "area-table",
+ "heading": "Areas, Lifecycles and File References",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Table 10-3 Four Area Types of the Agent Virtual File System</p>",
+   "lines": [
+    166,
+    166
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Area</th>\n<th>Visibility</th>\n<th>Lifecycle</th>\n<th>Read/Write</th>\n<th>Concurrency Management</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Agent-Specific Workspace</td>\n<td>The owning Agent by default</td>\n<td>Cleaned up with the instance, archived as needed</td>\n<td>Read/write by the owning Agent</td>\n<td>Prevent duplicate writes from retries or background operations</td>\n</tr>\n<tr>\n<td>Multi-Agent Shared Workspace</td>\n<td>Authorized members and the user</td>\n<td>Persists for the duration of the task</td>\n<td>Authorized by role</td>\n<td>Locks, version checks, or worktrees</td>\n</tr>\n<tr>\n<td>Mounted External Resources</td>\n<td>Restricted jointly by external authorization and the adapter</td>\n<td>Determined by the source system and the caching policy</td>\n<td>On-demand read-only, or authorized writes</td>\n<td>Follow the source system's versioning and concurrency interfaces</td>\n</tr>\n<tr>\n<td>Built-in System Resources</td>\n<td>Authorized Agents</td>\n<td>Pinned versions reused across sessions</td>\n<td>Read-only</td>\n<td>Switch resource versions uniformly</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    168,
+    173
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>File references keep handoff messages short: the upstream side provides the artifact's location, version, and purpose, and the downstream side reads the content as needed. Members in the same runtime environment can use shared paths; cross-organization collaboration needs artifact identifiers, access interfaces, and authorization that both parties can resolve before the same handoff can take place.</p>",
+   "lines": [
+    175,
+    175
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "swarm-teams",
+ "heading": "Agent Swarms and Same-Machine Teams",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Agent Swarm in Products</strong></p>",
+   "lines": [
+    495,
+    495
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>&quot;Agent Swarm&quot; can refer to different forms of organization. One kind passes control along a handoff network, as in OpenAI Swarm, LangGraph's swarm library, and the handoff orchestration in Microsoft Agent Framework; the other uses a main Agent with parallel workers, as in Kimi Agent Swarm, Anthropic's multi-agent research system, and Manus Wide Research.</p>",
+   "lines": [
+    497,
+    497
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Agent Swarm introduced with Kimi K2.5 trains the orchestrator through parallel-Agent reinforcement learning, learning when to split a task and how to distribute the work, and supports up to 100 sub-agents. Later versions expanded the scale to 300, and K3 Swarm continues to be used for large-scale search and batch processing. AgentENV provides a scalable environment for Kimi K3's Agent reinforcement learning, supporting snapshots and forks for organizing parallel execution.<sup class=\"fn\" data-fn=\"ch10-kimi-swarm\"></sup></p>",
+   "lines": [
+    499,
+    499
+   ],
+   "quote": true,
+   "notes": [
+    "ch10-kimi-swarm"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Multiple Agent instances on the same machine.</strong> Multiple instances may also each take on a different task while sharing files, tool services, or a GPU. In this case, communication can be used to describe the scope of changes, announce that a resource has been released, or negotiate execution order. For example, when two instances both need the one GPU, they can first register their tasks and expected usage, and a resource manager then grants the right to use it.</p>",
+   "lines": [
+    501,
+    501
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Claude Code's Agent Teams provide member discovery, messaging, and shared task management for teams. Members obtain information about one another within an established team, and the runtime organizes communication.<sup class=\"fn\" data-fn=\"claude-agent-teams\"></sup> When building same-machine collaboration yourself, interfaces such as <code>list_agents</code> from Chapter 4 can also be used, with explicit rules for discovery scope, access permissions, and resource ownership. The outcomes negotiated in messages are then enforced by locks, quotas, or a scheduler.</p>",
+   "lines": [
+    503,
+    503
+   ],
+   "notes": [
+    "claude-agent-teams"
+   ]
+  }
+ ]
+}

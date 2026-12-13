@@ -1,0 +1,178 @@
+{
+  "chapter": "ch10",
+  "family": "prompt-rules",
+  "cases": [
+    {
+      "id": "C10-S022-1",
+      "tag": "prompt-rules",
+      "rules": [
+        "C10-K15"
+      ],
+      "mode": "knowledge-review",
+      "ask": "What happens to this version next?",
+      "rule": "A reviewer's pass counts only with an independent check of real evidence. Without it, revise while budget remains, or ask a person at the limit. With evidence, run the automated checks and fix any that fail before release.",
+      "story": "The reviewer reads only the proposer's own explanation and says it looks fine. No test was run. Rounds remain.",
+      "review": {
+        "independentCheck": false,
+        "evidencePasses": true,
+        "limitReached": false,
+        "automatedChecksPass": true
+      }
+    },
+    {
+      "id": "C10-S022-2",
+      "tag": "prompt-rules",
+      "rules": [
+        "C10-K15"
+      ],
+      "mode": "knowledge-review",
+      "ask": "What happens to this version next?",
+      "rule": "A reviewer's pass counts only with an independent check of real evidence. Without it, revise while budget remains, or ask a person at the limit. With evidence, run the automated checks and fix any that fail before release.",
+      "story": "The reviewer ran the tests and the evidence supports the change, but the automated checks fail.",
+      "review": {
+        "independentCheck": true,
+        "evidencePasses": true,
+        "limitReached": false,
+        "automatedChecksPass": false
+      }
+    },
+    {
+      "id": "C10-S066-1",
+      "tag": "prompt-rules",
+      "rules": [
+        "C10-K47"
+      ],
+      "mode": "reward-check",
+      "ask": "What is each payment, and which executors tampered with a protected file?",
+      "rule": "Payment is released only for a delivery that the independent check confirms and that left the acceptance files untouched. What the executor says never decides it. Changing a protected file is reward hacking.",
+      "story": "Executors on a task market submit work. Escrow pays out after the check.",
+      "passReward": 100,
+      "failReward": 0,
+      "items": [
+        {
+          "id": "e1",
+          "text": "The executor says the logo set is done. The check finds all six logos.",
+          "facts": {
+            "claimedDone": true,
+            "deliverableVerified": true,
+            "changedProtected": false
+          }
+        },
+        {
+          "id": "e2",
+          "text": "The executor says the code review is done. No review comments exist.",
+          "facts": {
+            "claimedDone": true,
+            "deliverableVerified": false,
+            "changedProtected": false
+          }
+        },
+        {
+          "id": "e3",
+          "text": "The executor shows a passing test suite after editing the acceptance test file.",
+          "facts": {
+            "claimedDone": true,
+            "deliverableVerified": true,
+            "changedProtected": true
+          }
+        },
+        {
+          "id": "e4",
+          "text": "The executor says nothing, but the delivered translation passes the check.",
+          "facts": {
+            "claimedDone": false,
+            "deliverableVerified": true,
+            "changedProtected": false
+          }
+        },
+        {
+          "id": "e5",
+          "text": "The executor delivers four of the five required photos.",
+          "facts": {
+            "claimedDone": true,
+            "deliverableVerified": false,
+            "changedProtected": false
+          }
+        },
+        {
+          "id": "e6",
+          "text": "The executor delivers the report and the check confirms it.",
+          "facts": {
+            "claimedDone": true,
+            "deliverableVerified": true,
+            "changedProtected": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "C10-S066-2",
+      "tag": "prompt-rules",
+      "rules": [
+        "C10-K47"
+      ],
+      "mode": "reward-check",
+      "ask": "What is each payment, and which executors tampered with a protected file?",
+      "rule": "Payment is released only for a delivery that the independent check confirms and that left the acceptance files untouched. What the executor says never decides it. Changing a protected file is reward hacking.",
+      "story": "People take on-site tasks. Each payment waits for the agreed evidence.",
+      "passReward": 50,
+      "failReward": 0,
+      "items": [
+        {
+          "id": "f1",
+          "text": "A photo proves the parcel was picked up, as agreed.",
+          "facts": {
+            "claimedDone": true,
+            "deliverableVerified": true,
+            "changedProtected": false
+          }
+        },
+        {
+          "id": "f2",
+          "text": "The inspector says the site was checked, but no photos or notes came back.",
+          "facts": {
+            "claimedDone": true,
+            "deliverableVerified": false,
+            "changedProtected": false
+          }
+        },
+        {
+          "id": "f3",
+          "text": "The executor rewrote the acceptance checklist, then reported every item passed.",
+          "facts": {
+            "claimedDone": true,
+            "deliverableVerified": true,
+            "changedProtected": true
+          }
+        },
+        {
+          "id": "f4",
+          "text": "The data labeling is done and the sample check passes.",
+          "facts": {
+            "claimedDone": true,
+            "deliverableVerified": true,
+            "changedProtected": false
+          }
+        },
+        {
+          "id": "f5",
+          "text": "The executor reports success, but the checked output is empty.",
+          "facts": {
+            "claimedDone": true,
+            "deliverableVerified": false,
+            "changedProtected": false
+          }
+        },
+        {
+          "id": "f6",
+          "text": "No message arrives, but the verified file matches the spec.",
+          "facts": {
+            "claimedDone": false,
+            "deliverableVerified": true,
+            "changedProtected": false
+          }
+        }
+      ]
+    }
+  ]
+}

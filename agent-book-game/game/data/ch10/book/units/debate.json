@@ -1,0 +1,41 @@
+{
+ "id": "debate",
+ "heading": "The Debate Pattern",
+ "blocks": [
+  {
+   "kind": "h",
+   "html": "<h4>Debate Pattern</h4>",
+   "lines": [
+    281,
+    281
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The debate pattern has members examine the same question from different positions. For example, when evaluating a technical proposal, one Agent explains the benefits and suitable scenarios, while another examines the constraints, failure conditions, and alternatives. Each round adds evidence or offers rebuttals on specific points, and at the end the issues on which consensus has been reached are summarized together with the disagreements that still need verification.</p>",
+   "lines": [
+    283,
+    283
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This arrangement helps lay out the arguments for and against clearly, but its effectiveness depends on the quality of the arguments, on independent judgment, and on how the final choice is made. Tran and Kiela compared five architectures—sequential, debate, ensemble, parallel roles, and subtask-parallel—on multi-hop reasoning tasks; with the thinking-token budget held constant, a single Agent performed on par with or better than the multi-agent systems.<sup class=\"fn\" data-fn=\"single-agent-2026\"></sup> Accordingly, I use debate mainly to draw out disagreements, test assumptions, and fill in counterarguments. When the goal is factual or computational accuracy, adding verifiable evidence and independent checks comes first.</p>",
+   "lines": [
+    285,
+    285
+   ],
+   "notes": [
+    "single-agent-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The paper uses the data processing inequality to discuss the limits of passing intermediate information along: repeated paraphrasing and compression can lose original detail. In engineering terms, keep sources traceable and have members analyze independently before exchanging conclusions, which reduces unexamined consensus. Aggregating multiple independent samples, and arranging dedicated review that exploits tasks where &quot;generation is hard but verification is easy,&quot; can also be combined with debate.</p>",
+   "lines": [
+    287,
+    287
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "calendar",
+ "heading": "Scheduling Across People",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Scheduling time for different people.</strong> Three family members each have their own scheduling assistant and want to arrange a dinner. One assistant can read its owner's full calendar—how should it answer the other two? &quot;Tuesday doesn't work, but Wednesday could be rearranged&quot; already conveys a useful distinction. Forwarding the calendar directly would reveal more about Tuesday's private matters; answering only &quot;both days are booked&quot; would leave the others no way of knowing that Wednesday has room for negotiation. Even if a dinner gets arranged every time, if it is always the same person who reschedules, the arrangement may not be a good deal for that person.</p>",
+   "lines": [
+    523,
+    523
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A public problem from CalBench asks five people to schedule five meetings, each attended by three of them. Some people cannot move a particular time slot at all, some private commitments can be rescheduled, and the problem assigns a cost to each rescheduling. First try a simple method: handle the five meetings one at a time, starting each search from the earliest slot, booking the first slot that all three attendees can free up, and keeping meetings already arranged. Then try another method: consider all five meetings together and solve using the full calendars. The slot numbers below follow the problem's numbering, counting from 0.<sup class=\"fn\" data-fn=\"ch10-calbench\"></sup></p>",
+   "lines": [
+    525,
+    525
+   ],
+   "notes": [
+    "ch10-calbench"
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Scheduling Method</th>\n<th>Slots for Meetings 1 Through 5</th>\n<th>Rescheduling Cost Paid per Meeting Booked</th>\n<th class=\"book-align-right\">Total Cost</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Pick the earliest slot that can be freed for each meeting in turn, keeping meetings already arranged</td>\n<td>0, 2, 1, 3, 6</td>\n<td>1, 20, 20, 12, 300</td>\n<td class=\"book-align-right\">353</td>\n</tr>\n<tr>\n<td>Reference solver plans all five meetings together</td>\n<td>13, 3, 10, 9, 12</td>\n<td>0, 1, 0, 1, 1</td>\n<td class=\"book-align-right\">3</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    527,
+    530
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Both schedules line up meeting by meeting on the final calendars of the three attendees. The biggest difference is in the last meeting: under the first method, slot 6 can be freed, but each of the three attendees has to move a commitment that costs 100. Placing it in slot 12 requires only one person to move one commitment costing 1. The global result gives the evaluator a basis for comparison; the assistants actually taking part in the negotiation can each see only their own owner's calendar.</p>",
+   "lines": [
+    532,
+    532
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The greedy solver shipped with this version reports a cost of 146 and returns a slot for all five meetings. But when scheduling later meetings, it allows earlier meetings to be moved off individual participants' calendars. The first meeting ended up in slots 7, 0, and 11 on the three participants' calendars respectively. Judged by the criterion that &quot;the three people's final calendars show the same meeting in the same slot,&quot; only the third, fourth, and fifth meetings succeeded.</p>",
+   "lines": [
+    534,
+    534
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A real scheduling service also encounters information that scheduling problems do not provide. Microsoft's Calendar.help once coordinated thousands of meetings by email over the course of a year. Is an email arranging a new meeting, or changing the last one? When automatic classification was unsure, a human saw the incoming email first and handled only that one judgment. If the question could not be answered from the incoming email alone, the task could be passed to a scheduler who could see the email thread, the information already collected, and an anonymized calendar. This design links &quot;whom to ask for a judgment&quot; with &quot;how much that person needs to see.&quot;<sup class=\"fn\" data-fn=\"ch10-calendar-help\"></sup></p>",
+   "lines": [
+    536,
+    536
+   ],
+   "notes": [
+    "ch10-calendar-help"
+   ]
+  }
+ ]
+}

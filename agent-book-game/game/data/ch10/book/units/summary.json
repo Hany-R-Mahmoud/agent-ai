@@ -1,0 +1,38 @@
+{
+ "id": "summary",
+ "heading": "Chapter Summary",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Before choosing to use multiple Agents, I first ask: what information that was not available before does an additional member provide, and how many more tokens does it cost? For example, a reviewer can open a rendered image the proposer never looked at and point out which label is obscured. To determine whether a gain really comes from division of labor, external feedback, or extra computation, give the single Agent access to the same evidence and a comparable budget, and then compare quality and completion time.</p>",
+   "lines": [
+    742,
+    742
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Return to the task of translating this book. If all history is shared, the reviewer can see why the translator chose a particular word, but must also read through a large volume of trial revisions. Translating chapters independently allows parallelism and makes permissions easy to divide, but whenever the glossary changes, the affected paragraphs and the new version must be handed to the corresponding translators. Handoffs can use tool parameters, shared files, or messages; across organizations, the parties must also agree on artifact identifiers and authorization methods that both can read. Whether members review one another as peers, a manager dispatches work centrally, or members pick up work on their own in response to events, the design must state who holds the current version and who confirms completion. Programs can take on the steps that follow deterministic rules.</p>",
+   "lines": [
+    744,
+    744
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A single change to a term may affect several translators and paragraphs scattered across chapters. If two translators modify the same file at the same time, version checks or separate working copies prevent them from overwriting each other; if both believe the same wrong definition, an extra round of mutual review may still miss it, and the only remedy is to check against an independent source. Long tasks must also specify when to stop, how to cancel, and where to resume. Maintainers themselves should be able to explain a delivery by following these records; otherwise, the finer the division of labor, the harder it becomes to understand the system as a whole.</p>",
+   "lines": [
+    746,
+    746
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>In my view, group coordination must be designed in its own right.</strong> How town residents learn of an invitation depends on their memories and the reach of their communication; how members of a market compete for resources also depends on the rules for rewards and allocation. Even when every member makes a choice that is reasonable for itself, conflicts can still arise. Who obtains the right to use a resource first, when the other party learns the outcome, and who arbitrates when opinions differ must all be settled within the collaborative system.</p>",
+   "lines": [
+    748,
+    748
+   ]
+  }
+ ]
+}

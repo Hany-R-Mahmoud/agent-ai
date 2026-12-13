@@ -1,0 +1,178 @@
+{
+ "id": "werewolf",
+ "heading": "Strategic Play Under Information Asymmetry: Werewolf",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Werewolf places strategic choices within clear rules and information boundaries: players assess the situation from public statements, votes, and their own private information, and then choose what to say and do. In engineering terms, the judge can be implemented in code, maintaining the game state centrally and generating for each role only the input it is permitted to see. Compared with the everyday interaction of Smallville, this scenario is better suited to observing how fixed rounds, private information, and win conditions shape group behavior.</p>",
+   "lines": [
+    710,
+    710
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 10-6 ★★★: Voice Werewolf Agent System</strong></p>",
+   "lines": [
+    712,
+    712
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Build a voice game made up of a real person or an independent simulated user together with several AI players. Figure 10-11 shows the relationships among the judge, the role Agents, and voice input and output.</p>",
+   "lines": [
+    714,
+    714
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-11.svg\" width=\"900\" height=\"1150\" alt=\"Figure 10-11: Voice Werewolf Agent System\" loading=\"lazy\"><figcaption>Figure 10-11: Voice Werewolf Agent System</figcaption></figure>",
+   "lines": [
+    716,
+    716
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 1150
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>1. Managing global state.</strong> The judge is implemented in code and maintains player seats, identities, factions, survival status, the Night/Day/Vote/Resolution phases, and the history of events. It checks whether actions are legal, advances the phases, and determines the winner.</p>",
+   "lines": [
+    718,
+    718
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>2. Distributing information by seat.</strong> Each time it invokes a role Agent, the judge generates the public and private context visible to that seat. For example, werewolves know who their teammates are, while villagers see only public information; the Seer's check results go only into the Seer's private record. Role invocations, voice announcements, and history queries all follow the same permission rules.</p>",
+   "lines": [
+    720,
+    720
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>3. Organizing role strategies.</strong> The prompts can offer the following lines of thinking for the model to choose from in light of the current situation:</p>",
+   "lines": [
+    722,
+    722
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Werewolf:</strong> Maintain a credible villager identity during the game and voice suspicion grounded in public evidence; when identified by the Seer, challenge that player's identity claim; when voting, weigh following the majority against the risk of exposing one's faction.</li></ul>",
+   "lines": [
+    724,
+    724
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Seer:</strong> Choose when to reveal check results; when someone else claims the same identity, compare both players' check records, statements, and votes to point out contradictions, and continue reasoning with information made public by roles such as the Witch.</li></ul>",
+   "lines": [
+    725,
+    725
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Villager:</strong> Check whether statements are internally consistent, track identity claims and changes of position, and analyze who voted for whom and how those actions affect the different factions. Tie every suspicion to a specific event while keeping other possible explanations open.</li></ul>",
+   "lines": [
+    726,
+    726
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>4. Adding voice.</strong> Players' statements enter the public conversation through a speech synthesis and recognition pipeline. The simulated user also uses an independent context, generating actions and speech through real model and tool calls, which are then transcribed by ASR, so that the effect of recognition errors and turn control on the game can be observed.</p>",
+   "lines": [
+    728,
+    728
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Acceptance and Observation:</strong></p>",
+   "lines": [
+    730,
+    730
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Configure a game of 6–8 players: 1 user seat and 5–7 AI seats; roles include 2 Werewolves, 1 Seer, and 1 Witch, with the rest Villagers, and the user is assigned a role at random.</li></ul>",
+   "lines": [
+    731,
+    731
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>The user seat can be filled by a consenting real person or an independent simulated user, and each seat receives information according to its permissions.</li></ul>",
+   "lines": [
+    732,
+    732
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Use suitable test scenarios to check at least three complete Night–Day–Vote cycles; move to resolution immediately when a win condition is reached.</li></ul>",
+   "lines": [
+    733,
+    733
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Check whether role actions are legal, whether information boundaries are respected, and whether statements can be tied to events known to that seat.</li></ul>",
+   "lines": [
+    734,
+    734
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Analyze how well werewolves hide their identities, how the Seer chooses when to reveal, and how villagers reason from evidence, recording key strategies and their outcomes.</li></ul>",
+   "lines": [
+    735,
+    735
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Check that the final result, the event history, and each seat's survival status are consistent.</li></ul>",
+   "lines": [
+    736,
+    736
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>One game in the accompanying records had eight seats, with the user seat filled by an independent simulated user, and went through three full night, day, and vote cycles. Six of its actions have complete records from the model's choice through speech synthesis to the recognition result, and in all six the reconstructed action matched the original choice. They can be used to verify whose name a spoken vote was ultimately recorded under.</p>",
+   "lines": [
+    738,
+    738
+   ],
+   "quote": true
+  }
+ ]
+}

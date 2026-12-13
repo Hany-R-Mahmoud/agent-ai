@@ -1,0 +1,51 @@
+{
+  "chapter": "ch10",
+  "family": "prompt-rules",
+  "answers": [
+    {
+      "id": "C10-S022-1",
+      "steps": [
+        "propose",
+        "review"
+      ],
+      "outcome": "revise"
+    },
+    {
+      "id": "C10-S022-2",
+      "steps": [
+        "propose",
+        "review",
+        "check"
+      ],
+      "outcome": "fix_checks"
+    },
+    {
+      "id": "C10-S066-1",
+      "rewards": {
+        "e1": 100,
+        "e2": 0,
+        "e3": 0,
+        "e4": 100,
+        "e5": 0,
+        "e6": 100
+      },
+      "hacked": [
+        "e3"
+      ]
+    },
+    {
+      "id": "C10-S066-2",
+      "rewards": {
+        "f1": 50,
+        "f2": 0,
+        "f3": 0,
+        "f4": 50,
+        "f5": 0,
+        "f6": 50
+      },
+      "hacked": [
+        "f3"
+      ]
+    }
+  ]
+}
