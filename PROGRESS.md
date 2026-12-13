@@ -119,8 +119,8 @@ Chapter 3 run (owner: "execute", 2026-12-12; execution prompt `prompts/library/c
 
 Chapters 4 to 10 queue (owner, 2026-12-13: "ابدأ تنفذ في الsections اللي بعد كده بالترتيب in queue من 4 لغاية 10"; placeholders for art; lead Opus 5.5 high; executor Sonnet 5.5 through the Agent tool from Chapter 4; Sol or Antigravity only when needed or for a second opinion). Packages `prompts/library/collections/ai-agent-book-games/0N-agent-book-chN/`. Generic briefs: `docs/briefs/book-stage-a.md`, `book-stage-cd.md`, `book-stage-e.md`. Per chapter: A (package), C+D (build and play every room), E (checks once), commit `Chapter N closed`.
 - [x] Chapter 4 closed 2026-12-13: A (9 challenges, 6 families, new retry-ledger), C+D (every room played at both sizes), E (check 90/90, oracle 208/208, units 466/467 then fixed, journeys 63/65 then J11 7/7 after the fix, lint pass, verify 8/10: `onboarding` and `copy` fail with 'no new labelled prompt after Continue', D-29, likely from the R4 reading change; fix next). Build sha256:e49eff81d303360d5da0f0001e9821aa56de44ba33c231c62615cc55371e5a68.
-- [ ] Chapter 5: A done (6 rooms, 85 steps, 13 challenges in 9 families, new prompt-rules mode cancel-policy; check 26/26).
-- [ ] Chapter 6
+- [ ] Chapter 5: A done (6 rooms, 85 steps, 13 challenges in 9 families, new prompt-rules mode cancel-policy; check 26/26). C built (3cb739e); play running with a new reusable `tools/play-chapter.mjs`.
+- [ ] Chapter 6: A done (5 rooms, 94 steps, 13 challenges in 6 families; new modes cache-cost `latency`, run-loop `act-verify`; check 26/26).
 - [ ] Chapter 7
 - [ ] Chapter 8
 - [ ] Chapter 9
