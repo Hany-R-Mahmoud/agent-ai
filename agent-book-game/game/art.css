@@ -38,3 +38,9 @@
   .hatch.lab .tube { display: none; }
   .hatch.lab .ticket.say { height: auto; max-height: 220px; font-size: var(--fs-sm); }
 }
+
+/* gentle motion: a panel eases in over .3 s; nothing loops (the lamp glow is in stage.js) */
+@keyframes sheetrise { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sheet:not(.ruling) { animation: sheetrise .3s ease both; }
+}

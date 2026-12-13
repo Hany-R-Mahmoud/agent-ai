@@ -56,54 +56,83 @@ export function createStage() {
     return { w: targetW, h: targetH };
   }
 
-  function drawFrame() {
-    if (!canvas.isConnected) return;
-    const { w, h } = sizeToHost();
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  // One soft lamp glow, a 6 s breath at about 15 frames a second; still under reduced motion.
+  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  let raf = 0;
+  let last = 0;
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    if (now - last < 66 || document.hidden || !canvas.isConnected || still?.matches || !cache.get(scene.file)?.ready) return;
+    last = now;
+    drawFrame(now);
+  }
+  if (!still?.matches) raf = requestAnimationFrame(tick);
+  still?.addEventListener?.('change', () => { if (!still.matches && !raf) raf = requestAnimationFrame(tick); drawFrame(); });
 
+  // The art, scrim and dots are painted once per size and scene into `base`; each glow frame only copies it and adds the glow.
+  let base = null;
+  let baseKey = '';
+  function paintBase(w, h, entry) {
+    base ??= document.createElement('canvas');
+    base.width = w;
+    base.height = h;
+    const ctx = base.getContext('2d');
     ctx.fillStyle = '#FFFDF5';
     ctx.fillRect(0, 0, w, h);
-
-    const entry = loadImage(scene.file);
     if (entry?.ready && entry.img.naturalWidth > 0) {
       const img = entry.img;
       const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
       const dw = img.naturalWidth * scale;
       const dh = img.naturalHeight * scale;
-      const dx = (w - dw) * 0.5;
-      const dy = (h - dh) * scene.focalTop;
       ctx.save();
-      if (scene.roomId !== 'title') ctx.filter = 'blur(2px) saturate(0.7)';
-      ctx.drawImage(img, dx, dy, dw, dh);
+      if (scene.roomId !== 'title') ctx.filter = 'saturate(0.8)';
+      ctx.drawImage(img, (w - dw) * 0.5, (h - dh) * scene.focalTop, dw, dh);
       ctx.restore();
-      canvas.dataset.loaded = '1';
     } else {
-      canvas.dataset.loaded = '0';
       const wash = ctx.createLinearGradient(0, 0, 0, h);
       wash.addColorStop(0, '#EDE9FE');
       wash.addColorStop(1, '#FFFDF5');
       ctx.fillStyle = wash;
       ctx.fillRect(0, 0, w, h);
     }
-
     // Cream scrim pushes room art back so the opaque play layer stands apart cleanly.
-    ctx.fillStyle = scene.roomId === 'title' ? 'rgba(255, 253, 245, 0.24)' : 'rgba(255, 253, 245, 0.64)';
+    ctx.fillStyle = scene.roomId === 'title' ? 'rgba(255, 253, 245, 0.24)' : 'rgba(255, 253, 245, 0.5)';
     ctx.fillRect(0, 0, w, h);
-
     // Keep decorative dots still and strictly in empty wide outer margins, never behind play areas.
     const dpr = Math.max(1, window.devicePixelRatio || 1);
     if (scene.roomId !== 'title' && w / dpr >= 1200) {
       const radius = 6 * dpr;
       const inset = 14 * dpr;
       for (const m of MARGIN_MOTES) {
-        const cx = m.side === 'left' ? inset : w - inset;
-        const cy = m.y * h;
         ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.arc(m.side === 'left' ? inset : w - inset, m.y * h, radius, 0, Math.PI * 2);
         ctx.fillStyle = m.color;
         ctx.fill();
       }
+    }
+  }
+
+  function drawFrame(time) {
+    const now = typeof time === 'number' ? time : 0; // ResizeObserver passes entries
+    if (!canvas.isConnected) return;
+    const { w, h } = sizeToHost();
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const entry = loadImage(scene.file);
+    const ready = Boolean(entry?.ready && entry.img.naturalWidth > 0);
+    canvas.dataset.loaded = ready ? '1' : '0';
+    const key = `${w}x${h}|${scene.file}|${scene.roomId}|${scene.focalTop}|${ready}`;
+    if (key !== baseKey) { paintBase(w, h, entry); baseKey = key; }
+    ctx.drawImage(base, 0, 0);
+
+    // Lamp glow: warm, wide, top of the room; the breath never moves anything, it only brightens.
+    if (ready) {
+      const breath = still?.matches ? 0.5 : 0.5 + 0.5 * Math.sin((now / 6000) * Math.PI * 2);
+      const g = ctx.createRadialGradient(w * 0.5, h * 0.12, 0, w * 0.5, h * 0.12, Math.max(w, h) * 0.55);
+      g.addColorStop(0, `rgba(251, 191, 36, ${0.1 + 0.3 * breath})`);
+      g.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
     }
   }
 
@@ -113,6 +142,8 @@ export function createStage() {
   return {
     canvas,
     destroy() {
+      cancelAnimationFrame(raf);
+      raf = 0;
       observer?.disconnect();
     },
     setScene({ file, roomId, focalTop = 0.38 }) {
