@@ -351,7 +351,8 @@ export function drawParts(desk) {
   const first = (sel) => cap.querySelector(sel);
   const plan = [
     ['slip', '.slip .grab', 'above'],
-    ['pin', phone ? '.slip .pinicon' : '.slip:nth-child(2) .pinicon', 'above'],
+    // wider screens: an assistant slip's ring sits beside its role chip; in the narrow slips it sits under the chip, so a tag above it would hide the chip
+    ['pin', phone ? '.slip .pinicon' : first('.slip.ast .pinicon') ? '.slip.ast .pinicon' : '.slip:nth-child(2) .pinicon', 'above'],
     ['hook', 'button.hook .knob', phone ? 'above' : 'left'],
     ['ribbon', 'button.ribbon .knob', phone ? 'below' : 'right'],
     ['gap', '.slips .endspot', phone ? 'below' : 'above'],

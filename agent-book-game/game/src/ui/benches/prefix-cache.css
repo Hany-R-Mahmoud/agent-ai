@@ -87,6 +87,14 @@
   .pc-lane.new .pc-strip { gap: 40px; padding: 6px 42px; }
   .pc-cell { min-width: 52px; }
   .pc-block { min-height: 48px; padding: 3px 5px; }
+  /* layout-fix: long strips wrap inside their lane instead of sliding under the test lane (the phone rules, with the desktop 48 px blocks) */
+  .pc-real { overflow-x: visible; }
+  .pc-lane.old, .pc-lane.new { min-width: 0; }
+  .pc-strip { flex-wrap: wrap; min-width: 0; }
+  .pc-lane.new .pc-strip { gap: 8px 48px; padding: 6px 50px; }
+  .pc-lane.new .pc-cell, .pc-lane.copy .pc-cell { flex: 0 0 66px; min-width: 66px; }
+  .pc-lane.copy .pc-strip { overflow-x: visible; }
+  .pc-lane.copy .pc-cell.slot { flex: none; min-width: 44px; width: 44px; }
   .kv-stack { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; }
   .capsule.kv .pc-lanes { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   .kv-step { width: 38px; height: 38px; }
