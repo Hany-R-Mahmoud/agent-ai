@@ -509,7 +509,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   }
 
   function fileIt(btn) {
-    if (stamping) return;
+    if (stamping && root.querySelector('.stamp')) return; // a render that dropped the stamp (restore, jump) frees the next press at once
     stamping = true;
     const step = game.state.step;
     const turn = game.state.turn;

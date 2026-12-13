@@ -72,11 +72,13 @@ async function searchInPage({ family, wrong }) {
   for (let i = 0; i < 60 && !cur.ok; i++) {
     const base = G.snapshot();
     let found = null;
+    let best = -1;
     for (const a of ids()) {
       reset(base);
       G.step(a);
       const l = look();
-      if (l.ok || l.n > cur.n) { found = [a]; break; }
+      if (l.ok) { found = [a]; break; }
+      if (l.n > cur.n && l.n > best) { best = l.n; found = [a]; } // the best single move, so a dial with +1, +10, +100 steps takes the big step first
     }
     if (!found) {
       reset(base);
@@ -163,7 +165,19 @@ try {
     };
     const act = async (id, rec) => {
       const loc = page.locator(`[data-ga-action="${id}"]:not([disabled])`).first();
-      if (!(await loc.count())) { rec.noElement.push(id); await page.evaluate((x) => window.__GA__.step(x), id); return; }
+      if (!(await loc.count())) {
+        // rank-list jumps (rank:<item>:<position>) are drag moves with no button of their own: click the item's up or down arrow until it gets there
+        const jump = id.match(/^rank:([^:]+):(\d+)$/);
+        if (jump) {
+          const row = page.locator(`.rank-row[data-rank-item="${jump[1]}"]`);
+          for (let i = 0; i < 20; i++) {
+            const at = await row.evaluate((el) => [...el.parentNode.children].indexOf(el));
+            if (at === Number(jump[2])) return;
+            await row.locator(`.rank-move[data-rank-direction="${at < Number(jump[2]) ? 1 : -1}"]`).click({ timeout: 4000 });
+          }
+        }
+        rec.noElement.push(id); await page.evaluate((x) => window.__GA__.step(x), id); return;
+      }
       await loc.scrollIntoViewIfNeeded().catch(() => {});
       await loc.click({ timeout: 4000 }).catch(async () => { rec.clickFail.push(id); await page.evaluate((x) => window.__GA__.step(x), id); });
     };
