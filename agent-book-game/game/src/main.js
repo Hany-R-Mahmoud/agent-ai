@@ -157,9 +157,12 @@ async function enterChapter(id) {
       if (sameOpening) game.markRoomOpened(firstRoom.id);
       game.startChapter();
       const unmount = mount(root, game, { ...data, onHall: returnToHall });
+      if (params.get('ga') === '1') installGA(game, params); // builder play tools: the harness API on a hall-entered chapter, real save kept (tools/play-chapter.mjs)
       disposeChapter = () => {
         unmount();
         game.destroy();
+        delete window.__GA__;
+        document.querySelector('body > [data-ga-action="idle"]')?.remove();
       };
     }, { focusHeading: true });
     if (!direct) {

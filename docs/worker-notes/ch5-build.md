@@ -13,3 +13,7 @@ Built from the Stage A package, like Chapter 4.
 ## Remaining
 
 Stage C and D play of every room (hall, opening, reading to last page, all 13 benches with one wrong Send then right and a replay, questions, labs, chapter end, credits lists Chapter 5, back to the hall) at 390x844 and 1280x800. The ch4 play script was not kept; it needs a per-family answer-to-action table for nine families. Replay of one Chapter 2 and one Chapter 3 bench is only needed if shared UI changes (none changed; only `sort-bins.js` lookup and `prompt-rules.js` dispatch).
+
+## Play (second pass)
+
+`tools/play-chapter.mjs ch5` (new, reusable): all 13 benches ok at 390x844 and 1280x800 (wrong Send ruled wrong, right Send accepted, replay ok), all five room ends and the Chapter 5 complete scene, Credits (lists Chapter 5) and the hall. Found and fixed: the injection bench had no stamp for sources `email`, `mcp_server`, `tool_output` (Chapter 5 cases could not be solved); `injection.js` now adds the case's own source, with i18n names. `main.js` takes `?ga=1` to install `window.__GA__` on a hall-entered chapter (real save kept) for the room-end walk. Open: prefix-cache capsule overflows 390 wide (Chapter 2 layout), messages pin ring covered by a slip tag at 1280 (Chapter 2 bench), rank-list actions `rank:E:2` have no clickable element.

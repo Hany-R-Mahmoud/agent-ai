@@ -10,15 +10,17 @@ const ROUTES = ['allow', 'confirm', 'intercept'];
 const NS = 'http://www.w3.org/2000/svg';
 
 // build = {wrap, verdict}, both null until placed (an unplaced part is wrong). `held` = {piece: 'page'|'call'} while a piece is in hand.
+// The stamps on the bench: the usual outside sources plus this case's own source when it is another one (email, an MCP server's reply, a tool's output).
+const sourcesOf = (c) => (c.contentSource === 'user' || SOURCES.includes(c.contentSource) ? SOURCES : [...SOURCES, c.contentSource]);
 const init = () => ({ wrap: null, verdict: null });
 const engineBuild = ({ build }) => Object.fromEntries(Object.entries(build).filter(([, v]) => v !== null));
 const slotOf = (wrap) => (wrap == null ? null : wrap === wrapFor('user') ? 'open' : /source="([^"]+)"/.exec(wrap)?.[1] ?? null);
 const wrapName = (wrap) => (wrap == null ? t('inj.unset') : wrap === wrapFor('user') ? t('inj.open') : wrap);
 const routeName = (v) => (v == null ? t('inj.unset') : t(`inj.route.${v}`));
 
-function legal({ held }) {
+function legal({ held, case: c }) {
   const out = ['page', 'call'].filter((p) => held?.piece !== p).map((p) => ({ id: `pick:${p}` }));
-  if (held?.piece === 'page') out.push(...[...SOURCES, 'open'].map((x) => ({ id: `wrap:${x}` })));
+  if (held?.piece === 'page') out.push(...[...sourcesOf(c), 'open'].map((x) => ({ id: `wrap:${x}` })));
   if (held?.piece === 'call') out.push(...ROUTES.map((x) => ({ id: `route:${x}` })));
   if (held) out.push({ id: 'cancel' });
   return out;
@@ -122,7 +124,7 @@ function desk(game) {
       sub ? h('span.ij-ts', null, sub) : null,
       here ? h('span.ij-here', null, t(kind === 'wrap' ? 'inj.here.page' : 'inj.here.call')) : null);
   };
-  const envelopes = [...SOURCES.map((x) => target('wrap', x, slot === x, t(`inj.src.${x}`), null, t('inj.env.aria', { tag: wrapFor(x) }))),
+  const envelopes = [...sourcesOf(c).map((x) => target('wrap', x, slot === x, t(`inj.src.${x}`), null, t('inj.env.aria', { tag: wrapFor(x) }))),
     target('wrap', 'open', slot === 'open', t('inj.open'), null, t('inj.env.openAria'))];
   const gates = ROUTES.map((x) => target('route', x, b.verdict === x, t(`inj.route.${x}`), t(`inj.route.${x}.sub`), t(`inj.route.${x}.aria`)));
 
