@@ -69,7 +69,7 @@ test('Chapter 4 ships four rooms and nine challenges in six families, and every 
   assert.equal(entry.openingArt, 'art/area-ch4.webp');
   assert.equal(output('book/index.json').length, 34);
   assert.equal(output('rooms.json').length, 4);
-  assert.ok(output('rooms.json').every((room) => room.placeholder));
+  assert.ok(output('rooms.json').every((room) => room.placeholder === false));
   const counts = {};
   for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) counts[step.family] = (counts[step.family] ?? 0) + 1;
   assert.deepEqual(counts, { 'sort-bins': 3, 'prefix-cache': 1, skills: 1, injection: 1, 'retry-ledger': 1, delegate: 2 });
@@ -87,7 +87,7 @@ test('Chapter 5 ships six rooms and 13 challenges in nine families, and every en
   assert.equal(entry.openingArt, 'art/area-ch5.webp');
   assert.equal(output('book/index.json').length, 48);
   assert.equal(output('rooms.json').length, 6);
-  assert.ok(output('rooms.json').every((room) => room.placeholder));
+  assert.ok(output('rooms.json').every((room) => room.placeholder === false));
   const counts = {};
   for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) counts[step.family] = (counts[step.family] ?? 0) + 1;
   assert.deepEqual(counts, { 'sort-bins': 3, messages: 2, 'prefix-cache': 1, 'rank-list': 1, injection: 2, 'prompt-rules': 1, 'retry-ledger': 1, delegate: 1, 'run-loop': 1 });
@@ -105,7 +105,7 @@ test('Chapter 6 ships five rooms and 13 challenges in six families, and every en
   assert.equal(entry.openingArt, 'art/area-ch6.webp');
   assert.equal(output('book/index.json').length, 53);
   assert.equal(output('rooms.json').length, 5);
-  assert.ok(output('rooms.json').every((room) => room.placeholder));
+  assert.ok(output('rooms.json').every((room) => room.placeholder === false));
   const counts = {};
   for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) counts[step.family] = (counts[step.family] ?? 0) + 1;
   assert.deepEqual(counts, { 'retry-ledger': 2, 'sort-bins': 3, injection: 1, messages: 1, 'cache-cost': 3, 'run-loop': 3 });
@@ -123,7 +123,7 @@ test('Chapter 7 ships five rooms and 13 challenges in six families, and every en
   assert.equal(entry.openingArt, 'art/area-ch7.webp');
   assert.equal(output('book/index.json').length, 61);
   assert.equal(output('rooms.json').length, 5);
-  assert.ok(output('rooms.json').every((room) => room.placeholder));
+  assert.ok(output('rooms.json').every((room) => room.placeholder === false));
   const counts = {};
   for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) counts[step.family] = (counts[step.family] ?? 0) + 1;
   assert.deepEqual(counts, { 'sort-bins': 3, 'retry-ledger': 1, 'prompt-rules': 2, 'cache-cost': 4, 'prefix-cache': 2, 'run-loop': 1 });
@@ -141,7 +141,7 @@ test('Chapter 8 ships five rooms and 12 challenges in four families, and every e
   assert.equal(entry.openingArt, 'art/area-ch8.webp');
   assert.equal(output('book/index.json').length, 45);
   assert.equal(output('rooms.json').length, 5);
-  assert.ok(output('rooms.json').every((room) => room.placeholder));
+  assert.ok(output('rooms.json').every((room) => room.placeholder === false));
   const counts = {};
   for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) counts[step.family] = (counts[step.family] ?? 0) + 1;
   assert.deepEqual(counts, { 'sort-bins': 3, 'cache-cost': 4, 'prompt-rules': 3, 'run-loop': 2 });
@@ -159,7 +159,7 @@ test('Chapter 9 ships five rooms and 12 challenges in eight families, and every 
   assert.equal(entry.openingArt, 'art/area-ch9.webp');
   assert.equal(output('book/index.json').length, 35);
   assert.equal(output('rooms.json').length, 5);
-  assert.ok(output('rooms.json').every((room) => room.placeholder));
+  assert.ok(output('rooms.json').every((room) => room.placeholder === false));
   const counts = {};
   for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) counts[step.family] = (counts[step.family] ?? 0) + 1;
   assert.deepEqual(counts, { 'sort-bins': 3, 'prompt-rules': 2, 'cache-cost': 1, 'retry-ledger': 2, 'run-loop': 1, 'prefix-cache': 1, skills: 1, injection: 1 });
@@ -177,7 +177,7 @@ test('Chapter 10 ships six rooms and 14 challenges in seven families, and every 
   assert.equal(entry.openingArt, 'art/area-ch10.webp');
   assert.equal(output('book/index.json').length, 50);
   assert.equal(output('rooms.json').length, 6);
-  assert.ok(output('rooms.json').every((room) => room.placeholder));
+  assert.ok(output('rooms.json').every((room) => room.placeholder === false));
   const counts = {};
   for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) counts[step.family] = (counts[step.family] ?? 0) + 1;
   assert.deepEqual(counts, { 'sort-bins': 3, 'prefix-cache': 1, delegate: 3, 'run-loop': 3, 'prompt-rules': 2, 'retry-ledger': 1, injection: 1 });

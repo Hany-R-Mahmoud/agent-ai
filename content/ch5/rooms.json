@@ -8,7 +8,7 @@
       "C5-S016"
     ],
     "art": "ch5-workbench.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C5-room-toolbench",
@@ -19,7 +19,7 @@
       "C5-S029"
     ],
     "art": "ch5-toolbench.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C5-room-vault",
@@ -30,7 +30,7 @@
       "C5-S035"
     ],
     "art": "ch5-vault.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C5-room-calculator",
@@ -41,7 +41,7 @@
       "C5-S044"
     ],
     "art": "ch5-calculator.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C5-room-studio",
@@ -52,7 +52,7 @@
       "C5-S059"
     ],
     "art": "ch5-studio.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C5-room-atelier",
@@ -63,6 +63,6 @@
       "C5-S085"
     ],
     "art": "ch5-atelier.webp",
-    "placeholder": true
+    "placeholder": false
   }
 ]

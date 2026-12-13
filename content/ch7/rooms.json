@@ -8,7 +8,7 @@
       "C7-S022"
     ],
     "art": "ch7-taskbench.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C7-room-judgebench",
@@ -19,7 +19,7 @@
       "C7-S035"
     ],
     "art": "ch7-judgebench.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C7-room-faultdesk",
@@ -30,7 +30,7 @@
       "C7-S049"
     ],
     "art": "ch7-faultdesk.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C7-room-selectdesk",
@@ -41,7 +41,7 @@
       "C7-S068"
     ],
     "art": "ch7-selectdesk.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C7-room-loopyard",
@@ -52,6 +52,6 @@
       "C7-S097"
     ],
     "art": "ch7-loopyard.webp",
-    "placeholder": true
+    "placeholder": false
   }
 ]

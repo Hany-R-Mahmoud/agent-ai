@@ -8,7 +8,7 @@
       "C9-S011"
     ],
     "art": "ch9-signaldesk.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C9-room-rulesdesk",
@@ -19,7 +19,7 @@
       "C9-S022"
     ],
     "art": "ch9-rulesdesk.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C9-room-workshop",
@@ -30,7 +30,7 @@
       "C9-S041"
     ],
     "art": "ch9-workshop.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C9-room-loopyard",
@@ -41,7 +41,7 @@
       "C9-S049"
     ],
     "art": "ch9-loopyard.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C9-room-gateroom",
@@ -52,6 +52,6 @@
       "C9-S065"
     ],
     "art": "ch9-gateroom.webp",
-    "placeholder": true
+    "placeholder": false
   }
 ]

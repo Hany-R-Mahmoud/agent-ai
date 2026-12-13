@@ -8,7 +8,7 @@
       "C6-S020"
     ],
     "art": "ch6-mailroom.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C6-room-asyncdesk",
@@ -19,7 +19,7 @@
       "C6-S031"
     ],
     "art": "ch6-asyncdesk.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C6-room-voicebooth",
@@ -30,7 +30,7 @@
       "C6-S052"
     ],
     "art": "ch6-voicebooth.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C6-room-screenlab",
@@ -41,7 +41,7 @@
       "C6-S064"
     ],
     "art": "ch6-screenlab.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C6-room-robotbay",
@@ -52,6 +52,6 @@
       "C6-S094"
     ],
     "art": "ch6-robotbay.webp",
-    "placeholder": true
+    "placeholder": false
   }
 ]

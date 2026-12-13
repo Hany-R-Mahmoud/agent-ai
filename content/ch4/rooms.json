@@ -8,7 +8,7 @@
       "C4-S007"
     ],
     "art": "ch4-shelf.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C4-room-catalog",
@@ -19,7 +19,7 @@
       "C4-S022"
     ],
     "art": "ch4-catalog.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C4-room-workshop",
@@ -30,7 +30,7 @@
       "C4-S039"
     ],
     "art": "ch4-workshop.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C4-room-team",
@@ -41,6 +41,6 @@
       "C4-S053"
     ],
     "art": "ch4-team.webp",
-    "placeholder": true
+    "placeholder": false
   }
 ]

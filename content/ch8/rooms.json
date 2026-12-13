@@ -8,7 +8,7 @@
       "C8-S030"
     ],
     "art": "ch8-stagedesk.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C8-room-policylab",
@@ -19,7 +19,7 @@
       "C8-S040"
     ],
     "art": "ch8-policylab.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C8-room-envyard",
@@ -30,7 +30,7 @@
       "C8-S051"
     ],
     "art": "ch8-envyard.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C8-room-rewardoffice",
@@ -41,7 +41,7 @@
       "C8-S058"
     ],
     "art": "ch8-rewardoffice.webp",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "C8-room-teachers",
@@ -52,6 +52,6 @@
       "C8-S088"
     ],
     "art": "ch8-teachers.webp",
-    "placeholder": true
+    "placeholder": false
   }
 ]
