@@ -1,0 +1,66 @@
+{
+ "id": "tts",
+ "heading": "More Human-Like Speech Synthesis",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Pauses, speaking rate, and stress help listeners understand sentence structure and the speaker's intent. For example, a phone number should be read out in appropriate groups, complex terms can be explained more slowly, and while waiting for a lookup the system can first say what it is working on. In my view, well-placed pauses and changes in rhythm make speech sound more natural and also let users hear how the task is progressing. Voice control can be designed around these concrete uses.</p>",
+   "lines": [
+    571,
+    571
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The main LLM can insert control markers into its text, such as <code>[THINKING]</code>, <code>[EMO:happy]</code>, and <code>[SPEED:0.8x]</code>. The execution layer parses the markers, splits the text into speech and pause segments, and maps them to the emotions, styles, or reference clips the synthesis interface supports. The meaning of each marker is defined by the application: <code>0.8x</code> can map to a slow setting; pauses can be inserted by the player; and laughter or sighs are expressed through supported sound markers or generation capabilities.</p>",
+   "lines": [
+    573,
+    573
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A reference-clip approach organizes the different ways a single speaker expresses themselves into a library. Each segment of text selects a matching emotion, speaking rate, and style, and the synthesized segments are then concatenated in order. Control state needs a defined scope: for example, an emotion persists until the next change, while a pause takes effect only at its position.</p>",
+   "lines": [
+    575,
+    575
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-8 ★★: Control-Marker-Driven TTS with Fish Audio</strong></p>",
+   "lines": [
+    577,
+    577
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses Fish Audio S1 to build a voice library of 24 reference clips: four emotions, three speaking rates, and two styles in combination. A parser converts a marked-up reply into speech segments and silence segments, and the execution layer selects a reference clip for each segment and performs the synthesis.</p>",
+   "lines": [
+    579,
+    579
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Compare three configurations: no control markers, a single reference clip, and multiple reference clips. Keep the reply content identical, check whether the markers are routed to the expected configuration, and then listen for changes in pausing, emotion, and timbre.</p>",
+   "lines": [
+    581,
+    581
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The saved listening test used an audio understanding model, presenting the three configurations in rotating order and rating naturalness, emotional fit, thinking pauses, timbre consistency, and how much it sounded like a customer-service agent. The multiple-reference group scored highest overall, and the single-reference group scored below the no-marker group.</p>",
+   "lines": [
+    583,
+    583
+   ],
+   "quote": true
+  }
+ ]
+}

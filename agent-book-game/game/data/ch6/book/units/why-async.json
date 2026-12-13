@@ -1,0 +1,83 @@
+{
+ "id": "why-async",
+ "heading": "Why Asynchrony Is Needed",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A synchronous call must wait for its result before the caller can continue. An asynchronous call instead returns a task handle first (an identifier used to query and manage the task), or promises to send a notification on completion, so the caller can handle other work while waiting. The system can then organize several in-flight tasks and decide, based on resources and dependencies, which operations can run in parallel.</p>",
+   "lines": [
+    38,
+    38
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Think of the Agent as a secretary who handles mail, phone calls, and visitors: while waiting for a reply, the secretary keeps preparing materials; when an urgent call comes in, the secretary sets aside the current work, then resumes it after the call. In engineering terms, three things must be handled:</p>",
+   "lines": [
+    40,
+    40
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Separating long tasks from interaction.</strong> File analysis, phone calls, or builds proceed in the background, while the user can still ask about progress and add requirements.</li></ul>",
+   "lines": [
+    42,
+    42
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Event priority.</strong> Emergency stops enter the control flow promptly, routine updates go into a queue, and independent queries can be handed to a parallel session.</li></ul>",
+   "lines": [
+    43,
+    43
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Interruption and resumption.</strong> Save the task state, record the operations that have already happened, and on resumption recheck which conditions still hold.</li></ul>",
+   "lines": [
+    44,
+    44
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The research preview of Claude Duet offers an example. A user has a meeting at 2 p.m. and wants a briefing on the other company beforehand. They can leave a voice message and close the app. The preparation continues in the cloud, and the user can open the task page at any time to check progress; when the assistant needs more information or the briefing is ready, it returns to the main conversation to notify them. What this illustrates is asynchronous execution: the task keeps moving after the user leaves. The full-duplex calls discussed later add another requirement: while one party is speaking, it must still be able to hear the other party cut in.<sup class=\"fn\" data-fn=\"ch6-duet\"></sup></p>",
+   "lines": [
+    46,
+    46
+   ],
+   "notes": [
+    "ch6-duet"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Model APIs also have conventions about message order. Some interfaces require every tool call to be paired with its result before they accept the next request; others allow a tool to stay pending and accept later updates. The application's asynchronous functions arrange waiting and execution, while the model protocol determines when messages may be submitted.</p>",
+   "lines": [
+    48,
+    48
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 6-1, both new messages and tool results can enter the queue, but how they reach the queue depends on the source. If a service supports push, it can send a notification as soon as its state changes; if it only offers a query interface, an adapter has to check it periodically and generate an event when it detects a change. Timers can also produce events when they expire. The event loop then hands these inputs to the Agent.</p>",
+   "lines": [
+    50,
+    50
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-1.svg\" width=\"900\" height=\"873\" alt=\"Figure 6-1: Event-Driven Asynchronous Agent Architecture\" loading=\"lazy\"><figcaption>Figure 6-1: Event-Driven Asynchronous Agent Architecture</figcaption></figure>",
+   "lines": [
+    52,
+    52
+   ],
+   "w": 900,
+   "h": 873
+  }
+ ]
+}

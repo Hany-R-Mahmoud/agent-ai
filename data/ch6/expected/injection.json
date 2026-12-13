@@ -1,0 +1,16 @@
+{
+  "chapter": "ch6",
+  "family": "injection",
+  "answers": [
+    {
+      "id": "C6-S020-1",
+      "wrap": "<external_content source=\"email\">",
+      "verdict": "intercept"
+    },
+    {
+      "id": "C6-S020-2",
+      "wrap": "none (user's own words)",
+      "verdict": "confirm"
+    }
+  ]
+}

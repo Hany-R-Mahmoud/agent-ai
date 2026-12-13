@@ -1,0 +1,12 @@
+# Chapter 6 build and play (ch6-build)
+
+Built from the Stage A package, like Chapter 5.
+
+- Data: `data/ch6/` (package data plus `build-checks.json`: 53 units, 31 notes, 15 figures, 14 questions, 14 labs, 94 steps, 80 required, 13 challenges). `content/ch6/` (key points from the package's cited points, five placeholder rooms, first-pass). Catalog `ch6` built, `art/area-ch6.webp` (file not present, not requested). 15 SVGs in `game/assets/book/ch6/`, manifest, notices, credits line, requirement R41.
+- sort-bins: `sort-bins-ch6.js` and `sort_bins_ch6.py` (three rule tuples).
+- New mode `latency` (cache-cost): engine `cache-cost-latency.js` (kinds serial, queue, handoff; `choices()` builds the answer options from the misreadings), oracle `cache_cost_latency.py`, bench `ui/benches/cache-cost-latency.js` and `.css` (`lt-`). Tap one number per row from offered options (no typing, so the test hooks can enumerate it). `cache-cost.js` generate now uses `authoredDraw` (Chapter 2 unchanged: its pool has no authored cases).
+- New mode `act-verify` (run-loop): engine `run-loop-act-verify.js`, oracle `run_loop_act_verify.py`, bench `run-loop-act-verify.js` and `.css` (`av-`). Generic: objects, verbs, strategy, faults and signals come from the case; nothing names a chapter. Chapters 8 and 10 can reuse it.
+- Shared: `ui/benches/keep-desk.js` (keeps capsule scroll and focus), `tools/build-data.mjs` skips the star check for a lab with no experiment of its own (phone-agent). Probes are off for both new modes.
+- Tests: `tests/latency-act-verify.test.mjs` (new), `chapters.test.mjs` has Chapter 6, `j11` expects Chapter 6 open and tile 7 "Coming later". Unit 474/474, j11 7/7, oracle 0 of 260 mismatches, check 99 files 0 failed, spec-check passes, build-data 0 problems every chapter. Chapters 1 to 5 generated output unchanged.
+- Play (`tools/play-chapter.mjs ch6`): all 13 benches at 390x844 and 1280x800, wrong Send ruled wrong, right Send accepted, replay ok; five room ends and Chapter 6 complete; Credits lists Chapter 6; hall. Own walk (scratchpad) read every unit to its last page, opened every lab card, answered every question and saw the book answer, with no console errors and no missing files. Screenshots in `/private/tmp/codex-debug-screenshots/ch6-build/`.
+- Open: messages bench (C6-S025) at 1280 reports 2 covered controls (Chapter 2 bench, not changed). Room art is placeholder until the owner generates it.

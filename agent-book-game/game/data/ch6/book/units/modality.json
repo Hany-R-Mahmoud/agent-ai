@@ -1,0 +1,62 @@
+{
+ "id": "modality",
+ "heading": "Expanding Modality and Timing",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Modality</strong> describes the form that information and action take. An Agent can read text, listen to sound, look at a screen, and receive torque signals; it can also output text, synthesize speech, click on an interface, or drive joints.</p>",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Timing</strong> concerns when information arrives, when an action starts, and when the system responds. Information can be fetched by the Agent or pushed by an external service; a tool can return its result immediately, or start a task first and report completion later. When a new event arrives, the system must also decide whether to interrupt the current work and how to resume an interrupted task.</p>",
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Dimension</th>\n<th>Information and observation interfaces</th>\n<th>Action and execution interfaces</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Content organization (Chapters 2–5)</td>\n<td>Context, memory, and knowledge bases organize the information for decisions</td>\n<td>Tools and code express executable operations</td>\n</tr>\n<tr>\n<td>Modality (this chapter)</td>\n<td>Voice, screen, physical sensors</td>\n<td>Speaking, clicking, joint motion</td>\n</tr>\n<tr>\n<td>Timing (this chapter)</td>\n<td>Active queries, pushed events, continuous input</td>\n<td>Cross-turn execution, cancellation, preemption, and resumption</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    13,
+    17
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Context carries the information needed for a particular decision, whereas the observation space describes the full range of information the system can receive. Likewise, tools provide concrete interfaces, whereas the action space describes the full range of actions the system is allowed to take. When interfaces are expanded, these ranges are still constrained by device capabilities, parameters, permissions, and the runtime environment.</p>",
+   "lines": [
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Many tool-calling interfaces organize messages in rounds: the model proposes a call, the system supplies the tool result, and the next round of reasoning begins. An event-driven system has to manage external changes on top of this protocol. When the interface supports native asynchrony, it can accept new requirements while a tool is pending and continue once the result returns; with a synchronous interface, the Harness organizes the interaction using queues, task handles, and scheduling. Later sections discuss the two implementation routes in turn.</p>",
+   "lines": [
+    21,
+    21
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Feedback rhythms differ greatly across scenarios. The table below lists common timescales.</p>",
+   "lines": [
+    23,
+    23
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Typical scale</th>\n<th>Scenario</th>\n<th>Change on the observation side</th>\n<th>Handling on the action side</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Seconds to days</td>\n<td>Async and event-driven</td>\n<td>External events wake the Agent</td>\n<td>Start a task first; later events report progress and completion</td>\n</tr>\n<tr>\n<td>Tens of milliseconds to seconds</td>\n<td>Voice</td>\n<td>Audio arrives continuously</td>\n<td>Stream output; handle barge-in and stop playback</td>\n</tr>\n<tr>\n<td>Sub-second to seconds</td>\n<td>Computer Use</td>\n<td>The screen keeps changing</td>\n<td>Re-acquire the interface state after each operation</td>\n</tr>\n<tr>\n<td>Millisecond control cycles</td>\n<td>Low-level robot control</td>\n<td>Sensors stream back continuously</td>\n<td>Execute short action segments; respond to control and stop signals</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    25,
+    30
+   ]
+  }
+ ]
+}

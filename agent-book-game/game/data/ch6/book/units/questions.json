@@ -1,0 +1,118 @@
+{
+ "id": "questions",
+ "heading": "Thought Questions",
+ "blocks": [
+  {
+   "kind": "li",
+   "html": "<ol><li>★★ When an asynchronous Agent receives a new event, it must judge how the event ranks against the current task. If this judgment involves semantic understanding—for example, recognizing whether the user is adding a condition or demanding an immediate stop—how should responsibilities be divided between a rules engine and an LLM? Compare response time, cost, and the consequences of misjudgment.</li></ol>",
+   "lines": [
+    903,
+    903
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>★★ The event queue has a backlog of 20 events: 10 tool results, 5 user messages, and 5 system reminders. How would you organize their order, format, and processing status so that the model can track task dependencies and respond to important changes?</li></ol>",
+   "lines": [
+    904,
+    904
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>★★★ An Agent can use a dedicated email address and phone number, or it can operate the user's personal accounts after being authorized. Considering background operation, the other party's identity-verification requirements, the scope of permissions, and auditing, discuss the scenarios each identity approach suits.</li></ol>",
+   "lines": [
+    905,
+    905
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>★★ An end-to-end voice model processes audio directly, so errors in its intermediate stages are hard to locate from the outside. How would you design observations and controlled experiments to distinguish perception errors, reasoning errors, and expression errors?</li></ol>",
+   "lines": [
+    906,
+    906
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>★ Step-Audio R1.1's MPS lets formulation and expression advance together. How should the system use pauses, progress updates, and segmented expression? When later reasoning changes a conclusion that has already been spoken, how should it be handled?</li></ol>",
+   "lines": [
+    907,
+    907
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li>★★ Both SoM's visual region annotation and DOM element indexing let the model point to where it wants to act with a single number. When facing nonstandard controls, occlusion, or dynamic changes, how would you combine re-annotation, coordinate prediction, and post-action checks?</li></ol>",
+   "lines": [
+    908,
+    908
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"7\"><li>★★ The quality of teleoperation data depends on the operator's skill. How do jitter, detours, pauses, and failed grasps affect VLA training? How can data be filtered while keeping valuable failure-recovery sequences?</li></ol>",
+   "lines": [
+    909,
+    909
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"8\"><li>★★★ Voice, Computer Use, and robotics can all use unified models, modular cascades, or a division of labor between foreground interaction and background reasoning. Looking ahead five years, how would you combine these routes? Explain your judgment in terms of latency, observability, upgrade cost, and task risk.</li></ol>",
+   "lines": [
+    910,
+    910
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"9\"><li>★★ Standard web pages can provide DOM or accessibility information, whereas Canvas, WebGL, and custom-drawn controls often rely on visual grounding. What costs does maintaining both structured and visual paths add, and what benefits does it bring?</li></ol>",
+   "lines": [
+    911,
+    911
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"10\"><li>★★ Action chunking lets a VLA generate a segment of future actions at once. If an object is moved during execution, how would you coordinate chunk length, re-observation, background reasoning, and action interruption to balance execution efficiency with responsiveness?</li></ol>",
+   "lines": [
+    912,
+    912
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"11\"><li>★★★ Fast interaction requires acting promptly. Using a voice reply, a web form submission, and a robotic grasp as examples, design action tiers, state confirmation, and stop mechanisms so that response speed matches the consequences of the task.</li></ol>",
+   "lines": [
+    913,
+    913
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"12\"><li>★★★ Choose one primitive—wake-up, safe point, cancellation, preemption, or fast/slow division of labor—and compare its implementation in event-driven tasks and in robot action chunking. How do the speed of environmental change, the reversibility of actions, and the cost of observation affect the design?</li></ol>",
+   "lines": [
+    914,
+    914
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"13\"><li>★★ Should a customer's chat, the approval discussion, and the payment callback for the same order be placed in the same thread? Compare merging threads with subscribing by correlated object in terms of processing order, parallelism, partition-key migration, and permission isolation.</li></ol>",
+   "lines": [
+    915,
+    915
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"14\"><li>★★ A voice travel assistant needs to check the weather, read user memory, search the web, look up flights, and book tickets. How should the foreground, background, and runtime divide the work? If the user says a fellow traveler's name aloud, and then asks about the weather while waiting for flight results, how do you avoid booking the wrong ticket or failing to report the results?</li></ol>",
+   "lines": [
+    916,
+    916
+   ]
+  }
+ ]
+}

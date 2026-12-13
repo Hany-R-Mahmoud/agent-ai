@@ -1,0 +1,683 @@
+[
+ {
+  "id": "opening",
+  "heading": "Chapter opening",
+  "lines": [
+   1,
+   6
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "modality",
+  "heading": "Expanding Modality and Timing",
+  "lines": [
+   7,
+   31
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "async-intro",
+  "heading": "Async and Event-Driven: When the World Comes Looking for You",
+  "lines": [
+   32,
+   35
+  ],
+  "blocks": 1,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "why-async",
+  "heading": "Why Asynchrony Is Needed",
+  "lines": [
+   36,
+   53
+  ],
+  "blocks": 9,
+  "figures": [
+   "ch6/fig6-1.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch6-duet"
+  ]
+ },
+ {
+  "id": "openclaw",
+  "heading": "Implementing Event-Driven Mechanisms in OpenClaw",
+  "lines": [
+   54,
+   74
+  ],
+  "blocks": 12,
+  "figures": [],
+  "notes": [
+   "ch6-automation"
+  ]
+ },
+ {
+  "id": "event-tools",
+  "heading": "Event-Triggered Tools",
+  "lines": [
+   75,
+   90
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "comm-tools",
+  "heading": "User Communication Tools",
+  "lines": [
+   91,
+   108
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "identity",
+  "heading": "Virtual Identity and Isolated Execution Environment",
+  "lines": [
+   109,
+   132
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "ch6-cue"
+  ]
+ },
+ {
+  "id": "ingress-sources",
+  "heading": "The Ingress Layer: Many Sources, One Event",
+  "lines": [
+   133,
+   149
+  ],
+  "blocks": 4,
+  "figures": [
+   "ch6/fig6-2.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch6-ingress-mq",
+   "ch6-ingress-callback"
+  ]
+ },
+ {
+  "id": "envelope",
+  "heading": "The unified envelope",
+  "lines": [
+   150,
+   177
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "threads",
+  "heading": "Threads and correlation",
+  "lines": [
+   178,
+   183
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "ack",
+  "heading": "Separating acknowledgment timing from progress",
+  "lines": [
+   184,
+   199
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "backlog",
+  "heading": "Expiry, coalescing, and backpressure",
+  "lines": [
+   200,
+   207
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "refund-flow",
+  "heading": "One refund across four sources",
+  "lines": [
+   208,
+   220
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "event-loop",
+  "heading": "Event Handling Mechanism",
+  "lines": [
+   221,
+   232
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": [
+   "ch6-dsh-threads",
+   "ch6-dsh-sessions"
+  ]
+ },
+ {
+  "id": "strategies",
+  "heading": "Three processing strategies",
+  "lines": [
+   233,
+   244
+  ],
+  "blocks": 6,
+  "figures": [
+   "ch6/fig6-3.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "routing",
+  "heading": "Urgency and routing",
+  "lines": [
+   245,
+   258
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch6-jev"
+  ]
+ },
+ {
+  "id": "email-loop",
+  "heading": "Building a Basic Loop from Email Events",
+  "lines": [
+   259,
+   287
+  ],
+  "blocks": 14,
+  "figures": [
+   "ch6/fig6-4.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "sync-compat",
+  "heading": "Compatibility When Native Asynchrony Is Unavailable",
+  "lines": [
+   288,
+   305
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "task-handles",
+  "heading": "Designing asynchronous tools around task handles",
+  "lines": [
+   306,
+   311
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "batched",
+  "heading": "Handling batched events one by one",
+  "lines": [
+   312,
+   340
+  ],
+  "blocks": 13,
+  "figures": [
+   "ch6/fig6-5.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "astra",
+  "heading": "Model-Native Asynchrony: GPT-6 Astra",
+  "lines": [
+   341,
+   354
+  ],
+  "blocks": 6,
+  "figures": [
+   "ch6/fig6-6.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch6-22",
+   "ch6-23"
+  ]
+ },
+ {
+  "id": "reliable",
+  "heading": "Handling Asynchronous Tasks Reliably",
+  "lines": [
+   355,
+   384
+  ],
+  "blocks": 13,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "voice-intro",
+  "heading": "Voice: The Most Natural Human-Machine Interface",
+  "lines": [
+   385,
+   390
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "timing",
+  "heading": "Interaction Timing: From Cascaded to Full-Duplex",
+  "lines": [
+   391,
+   404
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "ch6-12"
+  ]
+ },
+ {
+  "id": "cascaded",
+  "heading": "Paradigm 1 · Cascaded Pipeline",
+  "lines": [
+   405,
+   435
+  ],
+  "blocks": 12,
+  "figures": [
+   "ch6/fig6-7.svg",
+   "ch6/fig6-8.svg",
+   "ch6/fig6-9.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "streaming-perception",
+  "heading": "From Serial to Streaming Perception",
+  "lines": [
+   436,
+   458
+  ],
+  "blocks": 11,
+  "figures": [],
+  "notes": [
+   "ch6-whisper"
+  ]
+ },
+ {
+  "id": "omni",
+  "heading": "Paradigm 2 · End-to-End Omnimodal Models (Omni)",
+  "lines": [
+   459,
+   474
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch6-audio-architectures"
+  ]
+ },
+ {
+  "id": "full-duplex",
+  "heading": "Paradigm 3 · Full-Duplex Interactive Models",
+  "lines": [
+   475,
+   489
+  ],
+  "blocks": 5,
+  "figures": [
+   "ch6/fig6-10.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch6-moshi",
+   "ch6-14"
+  ]
+ },
+ {
+  "id": "cognitive",
+  "heading": "Cognitive Timing: Real-Time Interaction and Deep Thinking",
+  "lines": [
+   490,
+   518
+  ],
+  "blocks": 15,
+  "figures": [
+   "ch6/fig6-11.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch6-voice-tools"
+  ]
+ },
+ {
+  "id": "approach1",
+  "heading": "Approach 1: Fast Thinking Responds, Slow Thinking Answers",
+  "lines": [
+   519,
+   524
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "approach2",
+  "heading": "Approach 2: Fast Thinking Interacts, Slow Thinking Advises",
+  "lines": [
+   525,
+   545
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "approach3",
+  "heading": "Approach 3: Formulation and Expression Advance Together",
+  "lines": [
+   546,
+   556
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "ch6-mgrd",
+   "ch6-mps"
+  ]
+ },
+ {
+  "id": "division",
+  "heading": "Division of Labor and Upgrade Path",
+  "lines": [
+   557,
+   568
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "ch6-17"
+  ]
+ },
+ {
+  "id": "tts",
+  "heading": "More Human-Like Speech Synthesis",
+  "lines": [
+   569,
+   584
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "computer-use",
+  "heading": "Computer Use: GUI Automation Agents",
+  "lines": [
+   585,
+   594
+  ],
+  "blocks": 4,
+  "figures": [
+   "ch6/fig6-12.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "action-space",
+  "heading": "Action Space Design",
+  "lines": [
+   595,
+   614
+  ],
+  "blocks": 9,
+  "figures": [
+   "ch6/fig6-13.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch6-computer-tools"
+  ]
+ },
+ {
+  "id": "grounding-som",
+  "heading": "Visual Grounding",
+  "lines": [
+   615,
+   622
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "ch6-som"
+  ]
+ },
+ {
+  "id": "element-index",
+  "heading": "Structured element indexing",
+  "lines": [
+   623,
+   643
+  ],
+  "blocks": 7,
+  "figures": [
+   "ch6/fig6-14.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "coordinates",
+  "heading": "Direct coordinate prediction",
+  "lines": [
+   644,
+   673
+  ],
+  "blocks": 12,
+  "figures": [
+   "ch6/fig6-15.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch6-computer-tools"
+  ]
+ },
+ {
+  "id": "aoi",
+  "heading": "A Computer Use Agent That Can Watch Animations and Hear Sound",
+  "lines": [
+   674,
+   689
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch6-9"
+  ]
+ },
+ {
+  "id": "world-cu",
+  "heading": "World Models for Computer Use",
+  "lines": [
+   690,
+   713
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "ch6-osworld-human",
+   "ch6-20"
+  ]
+ },
+ {
+  "id": "mobile",
+  "heading": "Mobile: Technical Interfaces and Ecosystem Cooperation",
+  "lines": [
+   714,
+   725
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "ch6-android"
+  ]
+ },
+ {
+  "id": "robot-intro",
+  "heading": "Robot Manipulation: Tidying a Desk with XLeRobot",
+  "lines": [
+   726,
+   733
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "hw-algo",
+  "heading": "The Division of Labor Between Hardware and Algorithms",
+  "lines": [
+   734,
+   753
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch6-1"
+  ]
+ },
+ {
+  "id": "control-layers",
+  "heading": "The Basic Structure of Robot Control",
+  "lines": [
+   754,
+   769
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "planning",
+  "heading": "Long-Horizon Planning and Task Decomposition",
+  "lines": [
+   770,
+   797
+  ],
+  "blocks": 11,
+  "figures": [],
+  "notes": [
+   "ch6-2"
+  ]
+ },
+ {
+  "id": "vla",
+  "heading": "VLA Control",
+  "lines": [
+   798,
+   813
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch6-15"
+  ]
+ },
+ {
+  "id": "vla-data",
+  "heading": "Data and Deployment Conditions for VLAs",
+  "lines": [
+   814,
+   824
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "world-models",
+  "heading": "World Models",
+  "lines": [
+   825,
+   855
+  ],
+  "blocks": 12,
+  "figures": [],
+  "notes": [
+   "ch6-16",
+   "ch6-21"
+  ]
+ },
+ {
+  "id": "sim2real",
+  "heading": "From Simulation to a Real Robot",
+  "lines": [
+   856,
+   869
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch6-6"
+  ]
+ },
+ {
+  "id": "summary",
+  "heading": "Chapter Summary",
+  "lines": [
+   870,
+   900
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "questions",
+  "heading": "Thought Questions",
+  "lines": [
+   901,
+   916
+  ],
+  "blocks": 14,
+  "figures": [],
+  "notes": []
+ }
+]

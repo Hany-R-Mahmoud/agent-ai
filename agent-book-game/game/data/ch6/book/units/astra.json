@@ -1,0 +1,66 @@
+{
+ "id": "astra",
+ "heading": "Model-Native Asynchrony: GPT-6 Astra",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In the approach above, the Harness adapts to a synchronous message format. A native asynchronous interface instead lets the model keep working on independent tasks while a tool has not yet returned, and receive the result later. As of September 2026, GPT-6 Astra offers Async tool calling and Mid-turn steering, which handle tool waits and user updates respectively. Figure 6-6 contrasts the message flows of synchronous-interface adaptation and native asynchrony.<sup class=\"fn\" data-fn=\"ch6-22\"></sup><sup class=\"fn\" data-fn=\"ch6-23\"></sup></p>",
+   "lines": [
+    343,
+    343
+   ],
+   "notes": [
+    "ch6-22",
+    "ch6-23"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-6.svg\" width=\"900\" height=\"897\" alt=\"Figure 6-6: Synchronous-Interface Compatibility and Model-Native Asynchrony\" loading=\"lazy\"><figcaption>Figure 6-6: Synchronous-Interface Compatibility and Model-Native Asynchrony</figcaption></figure>",
+   "lines": [
+    345,
+    345
+   ],
+   "w": 900,
+   "h": 897
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Keep working independently while waiting for a tool.</strong> For example, after starting a query for meeting venues, the Agent can first prepare the agenda and checklist; when the query returns, it compares prices and capacities. The <code>async: true</code> declaration in the tool definition marks the tool as asynchronous; the application starts execution once it receives the complete call item and saves the call identifier <code>call_id</code>. When the result arrives, the application returns it under the original identifier and continues from the latest response state. The model plans the follow-up work, while the Harness manages call correlation and the task lifecycle.<sup class=\"fn\" data-fn=\"ch6-22\"></sup></p>",
+   "lines": [
+    347,
+    347
+   ],
+   "notes": [
+    "ch6-22"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Accept new requirements while the task is underway.</strong> While the model is thinking or composing its answer, the user can add &quot;the budget is now 1000&quot; or &quot;attendance is now 10.&quot; The application sends a steering event over the same connection; once the server acknowledges receipt, it continues from the current response state. After a dropped connection, the application can restore the task from the saved events and response state.<sup class=\"fn\" data-fn=\"ch6-23\"></sup></p>",
+   "lines": [
+    349,
+    349
+   ],
+   "notes": [
+    "ch6-23"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The two capabilities can be combined: the venue query keeps running, the user's new requirements feed into later decisions, and the choice is made once the query returns. Meanwhile the executor maintains the real state of background tasks. When a query must be stopped or a booking cancelled, the Harness calls the corresponding interface and checks the receipt; business operations that have already completed go through an undo or compensation process.</p>",
+   "lines": [
+    351,
+    351
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When the model and interface already support native asynchrony, I prefer the native protocol, letting pending tools, user updates, and response continuation flow as the interface specifies. The synchronous compatibility layer mainly serves existing models and legacy interfaces; after a model upgrade, the logic that exists only to complete message pairings can be removed gradually, concentrating engineering effort on task state, cancellation, and resumption.</p>",
+   "lines": [
+    353,
+    353
+   ]
+  }
+ ]
+}

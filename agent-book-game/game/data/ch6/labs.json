@@ -1,0 +1,201 @@
+{
+ "source": "chapter6/README.en.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+ "labs": [
+  {
+   "id": "agent-with-event-trigger",
+   "title": "Event-Driven Email Agent",
+   "unit": "email-loop",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/agent-with-event-trigger",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 263,
+   "stars": 3,
+   "sourceExperiments": [
+    "6-1"
+   ],
+   "description": "Turn new emails into events, handle three kinds of mail and inject delivery faults."
+  },
+  {
+   "id": "async-agent",
+   "title": "Async Agent Runtime",
+   "unit": "batched",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/async-agent",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 329,
+   "stars": 3,
+   "sourceExperiments": [
+    "6-2"
+   ],
+   "description": "Run background tasks with queuing, cancellation and parallel progress checks."
+  },
+  {
+   "id": "astra-async-steering",
+   "title": "Native Async and Steering",
+   "unit": "reliable",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/astra-async-steering",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 363,
+   "stars": 3,
+   "sourceExperiments": [
+    "6-3"
+   ],
+   "description": "Compare synchronous tools, native async tools and mid-turn steering on a venue choice."
+  },
+  {
+   "id": "live-audio",
+   "title": "Live Voice Agent",
+   "unit": "cascaded",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/live-audio",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 428,
+   "stars": 1,
+   "sourceExperiments": [
+    "6-4"
+   ],
+   "description": "Build a serial voice agent from speech detection, recognition, a language model and speech synthesis."
+  },
+  {
+   "id": "phone-agent",
+   "title": "Phone Agent",
+   "unit": "cascaded",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/phone-agent",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 428,
+   "stars": 0,
+   "sourceExperiments": [],
+   "description": "Run a voice agent over a local call path with real recognition and synthesis."
+  },
+  {
+   "id": "streaming-speech",
+   "title": "Streaming Speech Perception",
+   "unit": "streaming-perception",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/streaming-speech",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 451,
+   "stars": 1,
+   "sourceExperiments": [
+    "6-5"
+   ],
+   "description": "Feed growing audio prefixes to a recognizer and watch the partial text settle."
+  },
+  {
+   "id": "end-to-end-speech",
+   "title": "End-to-End Speech",
+   "unit": "omni",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/end-to-end-speech",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 467,
+   "stars": 2,
+   "sourceExperiments": [
+    "6-6"
+   ],
+   "description": "Compare direct audio answers with transcribe-then-answer on one local model."
+  },
+  {
+   "id": "voice-tool-routing",
+   "title": "Voice Tool Routing",
+   "unit": "cognitive",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/voice-tool-routing",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 502,
+   "stars": 2,
+   "sourceExperiments": [
+    "6-7"
+   ],
+   "description": "Compare four divisions of tool calls between a foreground voice model and a background model."
+  },
+  {
+   "id": "controllable-tts",
+   "title": "Controllable Speech Synthesis",
+   "unit": "tts",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/controllable-tts",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 577,
+   "stars": 2,
+   "sourceExperiments": [
+    "6-8"
+   ],
+   "description": "Drive a reference voice library with control markers and compare three setups."
+  },
+  {
+   "id": "claude-computer-use-native",
+   "title": "Computer Use Reference Run",
+   "unit": "action-space",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/claude-computer-use-native",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 607,
+   "stars": 1,
+   "sourceExperiments": [
+    "6-9"
+   ],
+   "description": "Read a saved run of the Anthropic Computer Use reference implementation."
+  },
+  {
+   "id": "computer-use-open-model",
+   "title": "Open-Model Browser Agent",
+   "unit": "coordinates",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/computer-use-open-model",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 663,
+   "stars": 1,
+   "sourceExperiments": [
+    "6-10"
+   ],
+   "description": "Drive a browser with an open vision model and element indexing."
+  },
+  {
+   "id": "xlerobot-teleoperation",
+   "title": "Robot Teleoperation Baseline",
+   "unit": "hw-algo",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/xlerobot-teleoperation",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 740,
+   "stars": 1,
+   "sourceExperiments": [
+    "6-11",
+    "6-12"
+   ],
+   "description": "Teleoperate a desk-tidying task and run an ideal-control simulation baseline."
+  },
+  {
+   "id": "gemini-xlerobot-navigation",
+   "title": "Robot Planner Loops",
+   "unit": "planning",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/gemini-xlerobot-navigation",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 788,
+   "stars": 2,
+   "sourceExperiments": [
+    "6-13",
+    "6-14"
+   ],
+   "description": "Plan desk tidying with an embodied model and compare three simulated loops."
+  },
+  {
+   "id": "rgb-sim2real-grasping",
+   "title": "Cross-Environment Grasping",
+   "unit": "sim2real",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter6/rgb-sim2real-grasping",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 862,
+   "stars": 3,
+   "sourceExperiments": [
+    "6-15"
+   ],
+   "description": "Train visual policies under different variations and test them on new conditions."
+  }
+ ]
+}

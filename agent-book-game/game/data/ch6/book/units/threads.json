@@ -1,0 +1,30 @@
+{
+ "id": "threads",
+ "heading": "Threads and correlation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Threads and correlation.</strong></p>",
+   "lines": [
+    178,
+    178
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A customer first says &quot;refund,&quot; then immediately adds &quot;never mind, I'll exchange it instead.&quot; The order of these two messages must not be reversed; a different customer's messages are unrelated and can be processed in parallel. <strong>The ingress layer promises ordering only within a thread.</strong> The adapter maps the source's own unit of ordering to <code>thread</code>: a conversation in the app, an SQS FIFO message group (<code>MessageGroupId</code>), a Kafka partition key, or the Issue or PR number in a GitHub callback. When a source does not guarantee ordering, the runtime uses <code>occurred_at</code> or a version number provided by the source to recognize stale states that arrive late—for example, &quot;refund in progress&quot; arriving after &quot;refund succeeded.&quot;</p>",
+   "lines": [
+    180,
+    180
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The four messages for this refund belong to four threads. Merging them into one comes at a real cost: an unrelated discussion in the after-sales group would have to queue behind the customer's messages, and because thread identifiers often double as partition keys, changing them afterward requires migrating data. <strong>Correlation is expressed in a separate field rather than by rewriting threads.</strong> <code>correlation</code> lists the business objects an event concerns, and tasks subscribe to the relevant threads by correlated object.</p>",
+   "lines": [
+    182,
+    182
+   ]
+  }
+ ]
+}

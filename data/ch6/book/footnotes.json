@@ -1,0 +1,126 @@
+{
+  "ch6-dsh-threads": {
+    "line": 127,
+    "text": "DeepSeek, the domain model and the authorization and subscription rules of the dsh-superagent prototype."
+  },
+  "ch6-dsh-sessions": {
+    "line": 128,
+    "text": "DeepSeek, dsh-superagent prototype, version `8c32a9d`. The responsibilities of the two kinds of sessions are described in `docs/004-prompts.md`, executor sessions and working directories in `docs/003-execution.md`, and the format of messages sent to the main session in `docs/007-architecture.md`."
+  },
+  "ch6-duet": {
+    "line": 129,
+    "text": "Anthropic, *Get started with Claude Duet*, which describes pre-meeting briefings, the task page, and notifications in the main conversation."
+  },
+  "ch6-cue": {
+    "line": 130,
+    "text": "Manus, *Introducing Manus 2.0*, which describes Cue's dedicated phone number, call answering, and call summaries."
+  },
+  "ch6-automation": {
+    "line": 131,
+    "text": "OpenClaw, Automation, which describes automation entry points such as internal Hooks, scheduled jobs, Heartbeat, and external Webhooks."
+  },
+  "ch6-ingress-mq": {
+    "line": 218,
+    "text": "Amazon Web Services, \"Amazon SQS standard queues\"; \"Amazon SQS visibility timeout\"; \"Using the message deduplication ID in Amazon SQS\"; \"Using the message group ID with Amazon SQS FIFO Queues.\" Apache Kafka 4.4 documentation, \"Consumer Position\" and \"Message Delivery Semantics\" in \"Design.\" Checked 2026-11-24."
+  },
+  "ch6-ingress-callback": {
+    "line": 219,
+    "text": "Feishu Open Platform, \"Event overview\"; \"Obtain chat history messages.\" WeCom Developer Center, \"Overview\" under \"Receiving messages and events.\" GitHub Docs, \"Best practices for using webhooks\"; \"Handling failed webhook deliveries.\" Checked 2026-11-24."
+  },
+  "ch6-jev": {
+    "line": 257,
+    "text": "In its release notes for Jev, TypeSafe describes predefined outputs, probabilities returned in parallel, and RLCD, a training method that targets decision calibration."
+  },
+  "ch6-12": {
+    "line": 403,
+    "text": "OpenAI, *Introducing GPT-Live*, 2026-07-08, which describes cascaded systems, turn-based audio models, and full-duplex interaction."
+  },
+  "ch6-whisper": {
+    "line": 457,
+    "text": "OpenAI, Whisper, which describes windowed audio transcription and the model implementation."
+  },
+  "ch6-moshi": {
+    "line": 487,
+    "text": "Kyutai, *Moshi: a speech-text foundation model for real-time dialogue*, 2024, which describes parallel audio streams for the user and the model."
+  },
+  "ch6-14": {
+    "line": 488,
+    "text": "Thinking Machines Lab, *Interaction Models: A Scalable Approach to Human-AI Collaboration*, which describes micro-turns, multistream interaction, and delegation of background tasks."
+  },
+  "ch6-mgrd": {
+    "line": 554,
+    "text": "StepFun, *Step-Audio-R1 Technical Report*, which describes Modality-Grounded Reasoning Distillation."
+  },
+  "ch6-mps": {
+    "line": 555,
+    "text": "StepFun, *Mind-Paced Speaking: A Dual-Brain Approach to Real-Time Reasoning in Spoken Language Models*, and the Step-Audio-R1.1 model card, which describe the formulation and articulation modules and their use in a real-time system."
+  },
+  "ch6-17": {
+    "line": 567,
+    "text": "Pine AI, *The Most Natural Human-Computer Interface Is Your Voice*, which describes the fast/slow thinking architecture and the voice-task evaluation results it reports. The report refers to the leaderboard as τ²-bench voice."
+  },
+  "ch6-computer-tools": {
+    "line": 671,
+    "text": "Anthropic, Computer Use tool documentation and reference implementation, which describe the versioned action interface, the execution layer, and screenshot handling."
+  },
+  "ch6-som": {
+    "line": 672,
+    "text": "Microsoft, *Set-of-Mark Prompting*, 2023; browser-use's DOM service implementation provides an example of structured element handling."
+  },
+  "ch6-9": {
+    "line": 688,
+    "text": "Bojie Li and Noah Shi, *Agent-Computer Observation Interfaces Enable Dynamic Computer Use*, 2026, which introduces AOI and ablates its components."
+  },
+  "ch6-osworld-human": {
+    "line": 710,
+    "text": "Reyna Abhyankar et al., *OSWorld-Human: Benchmarking the Efficiency of Computer-Use Agents*, which analyzes task trajectories and time costs."
+  },
+  "ch6-20": {
+    "line": 711,
+    "text": "David Li and Jonathan Li, *Scaling Video Pretraining with Imagination Models*, Induction Labs, 2026-07-23, which describes Photon-1's pretraining, action learning, and state simulation."
+  },
+  "ch6-21": {
+    "line": 712,
+    "text": "Google DeepMind, *Genie 3: A new frontier for world models*, 2025-08-05; Zachary Lin et al., *Cosmos World Foundation Model Platform for Physical AI*, 2025."
+  },
+  "ch6-android": {
+    "line": 724,
+    "text": "Android Developers, AccessibilityService, which describes interface access, actions, and gesture capabilities."
+  },
+  "ch6-1": {
+    "line": 890,
+    "text": "XLeRobot, Teleop documentation."
+  },
+  "ch6-2": {
+    "line": 891,
+    "text": "Google DeepMind, *Gemini Robotics-ER 1.5*. XLeRobot, LLM Agent control. The upstream XLeRobot example shows how the model and tool calls are orchestrated; this section keeps the same orchestration principle but restricts the action tools to calibrated desktop grasp, place, check, and stop primitives."
+  },
+  "ch6-6": {
+    "line": 892,
+    "text": "LeRobot, Sim2Real tutorial."
+  },
+  "ch6-15": {
+    "line": 893,
+    "text": "Moo Jin Kim et al., *OpenVLA: An Open-Source Vision-Language-Action Model*, arXiv:2406.09246, 2024. See also the RT-2 project page and Physical Intelligence's *Our First Generalist Policy*."
+  },
+  "ch6-16": {
+    "line": 894,
+    "text": "Meta AI, *Introducing the V-JEPA 2 world model and new benchmarks for physical reasoning*, June 11, 2025. Technical report: arXiv:2506.09985."
+  },
+  "ch6-22": {
+    "line": 895,
+    "text": "OpenAI, \"Async tool calling\"; \"Using GPT-6 Astra,\" checked 2026-09-05."
+  },
+  "ch6-23": {
+    "line": 896,
+    "text": "OpenAI, \"Mid-turn steering,\" checked 2026-09-05."
+  },
+  "ch6-audio-architectures": {
+    "line": 898,
+    "text": "OpenAI, *Voice activity detection*, which describes two ways of determining turn boundaries: by voice activity and by semantic judgment."
+  },
+  "ch6-voice-tools": {
+    "line": 899,
+    "text": "OpenAI's model documentation for GPT-Live-1 and GPT-Realtime describes background delegation and function calling respectively. For how to integrate Doubao Realtime Voice Model 3.0, see Volcano Engine's \"Function Calling.\""
+  }
+}

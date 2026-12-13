@@ -1,0 +1,52 @@
+{
+ "id": "event-loop",
+ "heading": "Event Handling Mechanism",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>User messages, tool results, timers, and collaboration requests may all reach one Agent at the same time. The runtime has to store these events, decide the order in which to process them, and then hand the relevant information to the model. The <strong>event loop</strong> keeps this process moving: it takes events off the queue, updates task state, assembles model requests, schedules tools, and then waits for new input or completion notices. Go programs that organize multiple message streams with goroutines, channels, and <code>select</code> follow a similar idea.</p>",
+   "lines": [
+    223,
+    223
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take the dsh-superagent prototype as an example. Within one GitHub project, the discussion under an Issue and the discussion under a pull request (PR) belong to two separate conversation threads. When the system needs to decide whether to take on new work, it reads in the thread state and has the model evaluate it (an &quot;Eval&quot; in the prototype's terms). Each thread runs at most one Eval at a time, but several tickets can subscribe to it. Suppose two tickets, one fixing a bug and one adding documentation, both subscribe to the same PR. When a reviewer comments on the PR, both tickets receive the comment as context. If someone later adds reproduction steps under the Issue, that message is delivered to the tickets subscribed to the Issue. Who receives a message depends on threads and subscriptions; what each ticket may do after receiving it is still governed by that ticket's existing authorization.<sup class=\"fn\" data-fn=\"ch6-dsh-threads\"></sup></p>",
+   "lines": [
+    225,
+    225
+   ],
+   "notes": [
+    "ch6-dsh-threads"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>dsh-superagent also assigns &quot;dealing with people&quot; and &quot;doing the work&quot; to different sessions. The Main Session only takes requests, replies, and writes authorizations; it does not read code and never stops to wait for results. Each ticket has its own Executor Session, which modifies code and runs tests in a separate working directory. Only when an executor session has finished a fix, gotten stuck, or needs to ask a person does it send a message to the main session, attaching a summary and a location to read from—the &quot;summary plus object ID&quot; from Chapter 2. As a result, the main session is always free to take the next request, and asking people questions, sending notifications, and calling a halt all go through it, so commitments are made from a single point. The fast and slow models in the voice section later are what this division of labor looks like in a real-time call.<sup class=\"fn\" data-fn=\"ch6-dsh-sessions\"></sup></p>",
+   "lines": [
+    227,
+    227
+   ],
+   "notes": [
+    "ch6-dsh-sessions"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A synchronous model interface usually accepts the next batch of messages only after one generation finishes or the tool results have all been supplied. This is where <strong>safe points</strong> can be placed: the runtime first records the completed messages, the calls still running, and the current task progress, and then switches to the new processing step. A native asynchronous interface instead provides a protocol for receiving updates during a run, and the exact moment of continuation is arranged jointly by the interface and the runtime.</p>",
+   "lines": [
+    229,
+    229
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Cancellation likewise requires the executor's cooperation. After the model stops generating, background tools may still be running; the executor must receive the cancellation signal and report the actual state, much as a Go task performs cleanup after checking <code>ctx.Done()</code>. Writes, sends, or payments that have already completed should be undone or compensated through the corresponding business processes.</p>",
+   "lines": [
+    231,
+    231
+   ]
+  }
+ ]
+}

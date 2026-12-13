@@ -1,0 +1,56 @@
+{
+  "chapter": "ch6",
+  "family": "retry-ledger",
+  "answers": [
+    {
+      "id": "C6-S015-1",
+      "outcomes": {
+        "r1": "created",
+        "r2": "replayed",
+        "r3": "created",
+        "r4": "created",
+        "r5": "replayed",
+        "r6": "created"
+      },
+      "orders": 4
+    },
+    {
+      "id": "C6-S015-2",
+      "outcomes": {
+        "q1": "created",
+        "q2": "replayed",
+        "q3": "created",
+        "q4": "replayed",
+        "q5": "created",
+        "q6": "replayed",
+        "q7": "created"
+      },
+      "orders": 4
+    },
+    {
+      "id": "C6-S022-1",
+      "outcomes": {
+        "r1": "created",
+        "r2": "replayed",
+        "r3": "created",
+        "r4": "replayed",
+        "r5": "created",
+        "r6": "created"
+      },
+      "orders": 4
+    },
+    {
+      "id": "C6-S022-2",
+      "outcomes": {
+        "q1": "created",
+        "q2": "replayed",
+        "q3": "created",
+        "q4": "created",
+        "q5": "replayed",
+        "q6": "created",
+        "q7": "replayed"
+      },
+      "orders": 4
+    }
+  ]
+}

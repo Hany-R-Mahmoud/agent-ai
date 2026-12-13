@@ -1,0 +1,3907 @@
+{
+  "source": "book/chapter6.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+  "units": [
+    {
+      "id": "opening",
+      "level": 1,
+      "heading": "Chapter opening",
+      "part": null,
+      "lines": [
+        1,
+        6
+      ],
+      "keyPoints": [
+        {
+          "text": "With the model fixed, reorganizing the observation and action interfaces is often the most effective engineering lever.",
+          "lines": [
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "text": "While the Agent waits for a tool result, the user and the outside world keep changing.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "Two design questions: through which channels can the assistant learn of a change, and when can it react?",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "The chapter covers asynchronous email and tool results, then speech, changing screens and robot feedback.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        }
+      ],
+      "words": 195,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K01"
+      ]
+    },
+    {
+      "id": "modality",
+      "level": 2,
+      "heading": "Expanding Modality and Timing",
+      "part": null,
+      "lines": [
+        7,
+        31
+      ],
+      "keyPoints": [
+        {
+          "text": "Modality is the form information and action take: text, sound, screen, torque in; speech, clicks, joint motion out.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Timing is when information arrives, when an action starts and when the system responds.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "A new event forces two choices: interrupt the current work or not, and how to resume it.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "Context carries what one decision needs; the observation space is everything the system can receive.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Device capabilities, parameters, permissions and the runtime still limit an expanded range.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Voice audio arrives continuously, so output is streamed and barge-in stops playback.",
+          "lines": [
+            [
+              28,
+              28
+            ]
+          ]
+        }
+      ],
+      "words": 452,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C6-K02"
+      ]
+    },
+    {
+      "id": "async-intro",
+      "level": 2,
+      "heading": "Async and Event-Driven: When the World Comes Looking for You",
+      "part": null,
+      "lines": [
+        32,
+        35
+      ],
+      "keyPoints": [
+        {
+          "text": "Event-trigger tools bring environmental changes to the Agent.",
+          "lines": [
+            [
+              34,
+              34
+            ]
+          ]
+        },
+        {
+          "text": "Communication tools let the Agent reach the user as a task progresses.",
+          "lines": [
+            [
+              34,
+              34
+            ]
+          ]
+        },
+        {
+          "text": "The Harness ties these inputs and outputs to running tasks, which forms an event loop.",
+          "lines": [
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      ],
+      "words": 67,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K03"
+      ]
+    },
+    {
+      "id": "why-async",
+      "level": 3,
+      "heading": "Why Asynchrony Is Needed",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        36,
+        53
+      ],
+      "keyPoints": [
+        {
+          "text": "An asynchronous call returns a task handle first, so the caller can do other work while waiting.",
+          "lines": [
+            [
+              38,
+              38
+            ]
+          ]
+        },
+        {
+          "text": "Long tasks run in the background while the user can still ask about progress.",
+          "lines": [
+            [
+              42,
+              42
+            ]
+          ]
+        },
+        {
+          "text": "Emergency stops enter the control flow promptly; routine updates wait in a queue.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Interruption means saving task state, recording what has happened, and rechecking which conditions still hold.",
+          "lines": [
+            [
+              44,
+              44
+            ]
+          ]
+        },
+        {
+          "text": "Some model interfaces need each tool call paired with its result before the next request.",
+          "lines": [
+            [
+              48,
+              48
+            ]
+          ]
+        },
+        {
+          "text": "Push services notify on a state change; query-only services need an adapter that polls and raises an event.",
+          "lines": [
+            [
+              50,
+              50
+            ]
+          ]
+        }
+      ],
+      "words": 457,
+      "figures": [
+        {
+          "figure": "Figure 6-1",
+          "caption": "Event-Driven Asynchronous Agent Architecture",
+          "file": "book/images/revised/fig6-1.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-duet"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K04"
+      ]
+    },
+    {
+      "id": "openclaw",
+      "level": 3,
+      "heading": "Implementing Event-Driven Mechanisms in OpenClaw",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        54,
+        74
+      ],
+      "keyPoints": [
+        {
+          "text": "Hooks react to events inside the framework; Cron runs jobs at set times, such as 9 a.m. every Friday.",
+          "lines": [
+            [
+              58,
+              59
+            ]
+          ]
+        },
+        {
+          "text": "Heartbeat wakes the Agent periodically to check for items that need attention.",
+          "lines": [
+            [
+              60,
+              60
+            ]
+          ]
+        },
+        {
+          "text": "Webhooks receive events from outside services and trigger work after authentication and routing.",
+          "lines": [
+            [
+              61,
+              61
+            ]
+          ]
+        },
+        {
+          "text": "On a phone task, identity checks, three-way calls and decisions need the user quickly.",
+          "lines": [
+            [
+              67,
+              69
+            ]
+          ]
+        },
+        {
+          "text": "The best proactive service has the event source notify the Agent when its state changes.",
+          "lines": [
+            [
+              73,
+              73
+            ]
+          ]
+        },
+        {
+          "text": "The Harness finds the task and checks for duplicate or expired events before the model decides.",
+          "lines": [
+            [
+              73,
+              73
+            ]
+          ]
+        }
+      ],
+      "words": 445,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-automation"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K05"
+      ]
+    },
+    {
+      "id": "event-tools",
+      "level": 3,
+      "heading": "Event-Triggered Tools",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        75,
+        90
+      ],
+      "keyPoints": [
+        {
+          "text": "Hand waiting conditions to the runtime, so the model can end its round of work.",
+          "lines": [
+            [
+              77,
+              77
+            ]
+          ]
+        },
+        {
+          "text": "A timer wakes a task at an agreed time; it stores the time zone, trigger and task ID.",
+          "lines": [
+            [
+              79,
+              79
+            ]
+          ]
+        },
+        {
+          "text": "Background monitoring turns a long command into progress events and reports its exit status at the end.",
+          "lines": [
+            [
+              81,
+              81
+            ]
+          ]
+        },
+        {
+          "text": "Wake the model only on useful progress, an error or a stall, not on every log line.",
+          "lines": [
+            [
+              83,
+              83
+            ]
+          ]
+        },
+        {
+          "text": "An event channel subscribes to email, messages or callbacks; the adapter verifies the source first.",
+          "lines": [
+            [
+              87,
+              87
+            ]
+          ]
+        },
+        {
+          "text": "Every event payload carries an ID, time, source, related task and the content the next step needs.",
+          "lines": [
+            [
+              89,
+              89
+            ]
+          ]
+        }
+      ],
+      "words": 491,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K06"
+      ]
+    },
+    {
+      "id": "comm-tools",
+      "level": 3,
+      "heading": "User Communication Tools",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        91,
+        108
+      ],
+      "keyPoints": [
+        {
+          "text": "Communication tools name the recipient, channel, message and attachments; the Harness checks target and permissions.",
+          "lines": [
+            [
+              95,
+              95
+            ]
+          ]
+        },
+        {
+          "text": "Human-like presence comes from persistent task state and timely messages.",
+          "lines": [
+            [
+              97,
+              97
+            ]
+          ]
+        },
+        {
+          "text": "Message form follows the task: text for progress, files for results, cards for input.",
+          "lines": [
+            [
+              99,
+              99
+            ]
+          ]
+        },
+        {
+          "text": "Delivery status, retries, duplicates and cross-channel sync belong in a delivery record.",
+          "lines": [
+            [
+              99,
+              99
+            ]
+          ]
+        },
+        {
+          "text": "Pick the channel by urgency, user preference, current status and message length.",
+          "lines": [
+            [
+              103,
+              103
+            ]
+          ]
+        },
+        {
+          "text": "Notification rules need deduplication, quiet hours and escalation to another channel.",
+          "lines": [
+            [
+              107,
+              107
+            ]
+          ]
+        }
+      ],
+      "words": 512,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K07"
+      ]
+    },
+    {
+      "id": "identity",
+      "level": 3,
+      "heading": "Virtual Identity and Isolated Execution Environment",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        109,
+        132
+      ],
+      "keyPoints": [
+        {
+          "text": "A dedicated mailbox, number, storage and computer give the assistant its own virtual identity.",
+          "lines": [
+            [
+              111,
+              111
+            ]
+          ]
+        },
+        {
+          "text": "A separate identity makes permissions easier to grant, audit and revoke, and limits damage from mistakes.",
+          "lines": [
+            [
+              111,
+              111
+            ]
+          ]
+        },
+        {
+          "text": "Report only the evidence you hold: a spoken promise is a promise; a waived fee shows on the bill.",
+          "lines": [
+            [
+              115,
+              115
+            ]
+          ]
+        },
+        {
+          "text": "Virtual machines, containers and emulators run continuously; isolation depends on network, mounts, credentials and permissions.",
+          "lines": [
+            [
+              119,
+              119
+            ]
+          ]
+        },
+        {
+          "text": "A local task needs the computer on; a cloud task needs the approved data uploaded first.",
+          "lines": [
+            [
+              121,
+              121
+            ]
+          ]
+        },
+        {
+          "text": "When login needs a graphical interface, the user logs in on a remote desktop while automation pauses.",
+          "lines": [
+            [
+              123,
+              123
+            ]
+          ]
+        }
+      ],
+      "words": 847,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-cue"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C6-K08"
+      ]
+    },
+    {
+      "id": "ingress-sources",
+      "level": 3,
+      "heading": "The Ingress Layer: Many Sources, One Event",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        133,
+        149
+      ],
+      "keyPoints": [
+        {
+          "text": "The ingress layer unifies how events look on entry, while keeping each source's differences in capability.",
+          "lines": [
+            [
+              135,
+              135
+            ]
+          ]
+        },
+        {
+          "text": "There are four kinds of source: conversations, signed callbacks, message buses, and timers or internal events.",
+          "lines": [
+            [
+              139,
+              139
+            ]
+          ]
+        },
+        {
+          "text": "Callbacks usually carry only a notification; GitHub needs redelivery by hand or through its API.",
+          "lines": [
+            [
+              139,
+              139
+            ]
+          ]
+        },
+        {
+          "text": "Ordering holds only in some places: within a conversation, a FIFO message group or a Kafka partition.",
+          "lines": [
+            [
+              144,
+              144
+            ]
+          ]
+        },
+        {
+          "text": "Each source deduplicates by its own key: message ID, delivery ID, or topic, partition and offset.",
+          "lines": [
+            [
+              145,
+              145
+            ]
+          ]
+        },
+        {
+          "text": "Acknowledgment differs: return success in time, delete the message, or commit the offset.",
+          "lines": [
+            [
+              147,
+              147
+            ]
+          ]
+        }
+      ],
+      "words": 463,
+      "figures": [
+        {
+          "figure": "Figure 6-2",
+          "caption": "The Ingress Layer: Adapters, a Unified Envelope, and the Ingress Log",
+          "file": "book/images/revised/fig6-2.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-ingress-callback",
+        "ch6-ingress-mq"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C6-K09"
+      ]
+    },
+    {
+      "id": "envelope",
+      "level": 3,
+      "heading": "The unified envelope",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        150,
+        177
+      ],
+      "keyPoints": [
+        {
+          "text": "The envelope records only facts known on arrival; priority, customer tier and processing status come from elsewhere.",
+          "lines": [
+            [
+              152,
+              152
+            ]
+          ]
+        },
+        {
+          "text": "Verified comes from signatures, tokens or channel accounts, never from a self-introduction in the message body.",
+          "lines": [
+            [
+              172,
+              172
+            ]
+          ]
+        },
+        {
+          "text": "The dedupe key decides what counts as a duplicate: a delivery ID, a message ID or a business key.",
+          "lines": [
+            [
+              173,
+              173
+            ]
+          ]
+        },
+        {
+          "text": "A customer who says refund twice sent two messages, so conversations deduplicate only by client message ID.",
+          "lines": [
+            [
+              173,
+              173
+            ]
+          ]
+        },
+        {
+          "text": "The raw payload is stored verbatim; it is the only thing you can debug a misbehaving adapter from.",
+          "lines": [
+            [
+              174,
+              174
+            ]
+          ]
+        },
+        {
+          "text": "The expiry time is filled in only for events such as price quotes and verification codes.",
+          "lines": [
+            [
+              176,
+              176
+            ]
+          ]
+        }
+      ],
+      "words": 288,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K10"
+      ]
+    },
+    {
+      "id": "threads",
+      "level": 3,
+      "heading": "Threads and correlation",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        178,
+        183
+      ],
+      "keyPoints": [
+        {
+          "text": "The ingress layer promises ordering only within a thread.",
+          "lines": [
+            [
+              180,
+              180
+            ]
+          ]
+        },
+        {
+          "text": "The adapter maps the source's ordering unit to a thread: a conversation, message group, partition key or issue number.",
+          "lines": [
+            [
+              180,
+              180
+            ]
+          ]
+        },
+        {
+          "text": "Without source ordering, the occurrence time or a version number reveals stale states that arrive late.",
+          "lines": [
+            [
+              180,
+              180
+            ]
+          ]
+        },
+        {
+          "text": "Merging threads makes unrelated discussions queue behind each other and makes partition keys hard to migrate.",
+          "lines": [
+            [
+              182,
+              182
+            ]
+          ]
+        },
+        {
+          "text": "Correlation is a separate field; tasks subscribe to threads by correlated object.",
+          "lines": [
+            [
+              182,
+              182
+            ]
+          ]
+        }
+      ],
+      "words": 197,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K11"
+      ]
+    },
+    {
+      "id": "ack",
+      "level": 3,
+      "heading": "Separating acknowledgment timing from progress",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        184,
+        199
+      ],
+      "keyPoints": [
+        {
+          "text": "Acknowledge the source after the event is written to the ingress log, not after the Agent finishes.",
+          "lines": [
+            [
+              186,
+              186
+            ]
+          ]
+        },
+        {
+          "text": "Every event then enters the log at least once, and redelivered copies are blocked by the dedupe key.",
+          "lines": [
+            [
+              186,
+              186
+            ]
+          ]
+        },
+        {
+          "text": "Source progress, dispatch progress and task state are stored separately, by the adapter, router and runtime.",
+          "lines": [
+            [
+              190,
+              196
+            ]
+          ]
+        },
+        {
+          "text": "If offsets stand in for task progress, replay sends replies that were already sent.",
+          "lines": [
+            [
+              198,
+              198
+            ]
+          ]
+        },
+        {
+          "text": "Outbound work records the intent and idempotency key first and marks it done when the receipt arrives.",
+          "lines": [
+            [
+              198,
+              198
+            ]
+          ]
+        }
+      ],
+      "words": 327,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C6-K12"
+      ]
+    },
+    {
+      "id": "backlog",
+      "level": 3,
+      "heading": "Expiry, coalescing, and backpressure",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        200,
+        207
+      ],
+      "keyPoints": [
+        {
+          "text": "Events past their expiry are only recorded in the trajectory and no longer wake the model.",
+          "lines": [
+            [
+              204,
+              204
+            ]
+          ]
+        },
+        {
+          "text": "State events give an object's current value; only the latest in a thread goes to the model.",
+          "lines": [
+            [
+              205,
+              205
+            ]
+          ]
+        },
+        {
+          "text": "Message events are what a person said or did; they may be batched but never dropped.",
+          "lines": [
+            [
+              205,
+              205
+            ]
+          ]
+        },
+        {
+          "text": "Pull sources can be pulled more slowly; push sources keep writing to the log, which absorbs the backlog.",
+          "lines": [
+            [
+              206,
+              206
+            ]
+          ]
+        }
+      ],
+      "words": 206,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K13"
+      ]
+    },
+    {
+      "id": "refund-flow",
+      "level": 3,
+      "heading": "One refund across four sources",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        208,
+        220
+      ],
+      "keyPoints": [
+        {
+          "text": "Chat is deduplicated by client message ID, written to the log, and only then receipted.",
+          "lines": [
+            [
+              210,
+              210
+            ]
+          ]
+        },
+        {
+          "text": "A supervisor's approval click is logged, success is returned, and the card ID fills in the correlated object.",
+          "lines": [
+            [
+              211,
+              211
+            ]
+          ]
+        },
+        {
+          "text": "A payment callback sent twice with one delivery ID is deduplicated at the second copy.",
+          "lines": [
+            [
+              212,
+              212
+            ]
+          ]
+        },
+        {
+          "text": "If the callback and the Kafka event use different dedupe keys, both enter and the runtime judges from task state.",
+          "lines": [
+            [
+              213,
+              213
+            ]
+          ]
+        },
+        {
+          "text": "Neither callback has a reply path, so the runtime replies through the conversation thread.",
+          "lines": [
+            [
+              214,
+              214
+            ]
+          ]
+        },
+        {
+          "text": "Ingress deduplication blocks only what the declared keys can see; the rest is judged from task state.",
+          "lines": [
+            [
+              216,
+              216
+            ]
+          ]
+        }
+      ],
+      "words": 396,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K14"
+      ]
+    },
+    {
+      "id": "event-loop",
+      "level": 3,
+      "heading": "Event Handling Mechanism",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        221,
+        232
+      ],
+      "keyPoints": [
+        {
+          "text": "The event loop takes events off the queue, updates task state, builds requests, schedules tools and waits.",
+          "lines": [
+            [
+              223,
+              223
+            ]
+          ]
+        },
+        {
+          "text": "Who receives a message depends on threads and subscriptions; what a ticket may do follows its own authorization.",
+          "lines": [
+            [
+              225,
+              225
+            ]
+          ]
+        },
+        {
+          "text": "The main session talks to people; executor sessions do the work and report a summary and an object ID.",
+          "lines": [
+            [
+              227,
+              227
+            ]
+          ]
+        },
+        {
+          "text": "At a safe point the runtime records finished messages, running calls and progress, then switches to the new step.",
+          "lines": [
+            [
+              229,
+              229
+            ]
+          ]
+        },
+        {
+          "text": "Cancellation needs the executor's cooperation; background tools may keep running after the model stops.",
+          "lines": [
+            [
+              231,
+              231
+            ]
+          ]
+        },
+        {
+          "text": "Writes, sends or payments already completed are undone or compensated through business processes.",
+          "lines": [
+            [
+              231,
+              231
+            ]
+          ]
+        }
+      ],
+      "words": 539,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-dsh-sessions",
+        "ch6-dsh-threads"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K15"
+      ]
+    },
+    {
+      "id": "strategies",
+      "level": 3,
+      "heading": "Three processing strategies",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        233,
+        244
+      ],
+      "keyPoints": [
+        {
+          "text": "Queuing waits for a safe point; cancelling needs a check of finished work; a separate loop may contend for resources.",
+          "lines": [
+            [
+              235,
+              235
+            ]
+          ]
+        },
+        {
+          "text": "Cancellation suits stop commands: stop dispatching, signal running work, save states and receipts, then decide.",
+          "lines": [
+            [
+              239,
+              239
+            ]
+          ]
+        },
+        {
+          "text": "Queued processing suits routine additions and progress updates, handed over with tool results at the next safe point.",
+          "lines": [
+            [
+              241,
+              241
+            ]
+          ]
+        },
+        {
+          "text": "Parallel processing suits independent requests that need a timely reply, such as weather during a big analysis.",
+          "lines": [
+            [
+              243,
+              243
+            ]
+          ]
+        }
+      ],
+      "words": 277,
+      "figures": [
+        {
+          "figure": "Figure 6-3",
+          "caption": "Three Strategies for Asynchronous Event Processing",
+          "file": "book/images/revised/fig6-3.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K16"
+      ]
+    },
+    {
+      "id": "routing",
+      "level": 3,
+      "heading": "Urgency and routing",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        245,
+        258
+      ],
+      "keyPoints": [
+        {
+          "text": "Interrupts, trusted supervisor instructions and system alerts go to a high-priority lane by event type.",
+          "lines": [
+            [
+              247,
+              247
+            ]
+          ]
+        },
+        {
+          "text": "A sender who writes urgent in the body gains no priority; verified identity and rules decide.",
+          "lines": [
+            [
+              247,
+              247
+            ]
+          ]
+        },
+        {
+          "text": "Use a light classifier for messages that need understanding; explicit stop entry points go straight to the runtime.",
+          "lines": [
+            [
+              249,
+              249
+            ]
+          ]
+        },
+        {
+          "text": "Asking a general model to label every message adds cost per message and delays a truly urgent one.",
+          "lines": [
+            [
+              251,
+              251
+            ]
+          ]
+        },
+        {
+          "text": "A classifier can be overconfident: 100 messages judged 90% likely may be only 60 correct.",
+          "lines": [
+            [
+              255,
+              255
+            ]
+          ]
+        }
+      ],
+      "words": 398,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-jev"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K17"
+      ]
+    },
+    {
+      "id": "email-loop",
+      "level": 3,
+      "heading": "Building a Basic Loop from Email Events",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        259,
+        287
+      ],
+      "keyPoints": [
+        {
+          "text": "Record every write and its receipt under the same email, so a restart can tell what was sent.",
+          "lines": [
+            [
+              261,
+              261
+            ]
+          ]
+        },
+        {
+          "text": "After a restart, a request sent without a receipt is checked against the real mailbox before any resend.",
+          "lines": [
+            [
+              261,
+              261
+            ]
+          ]
+        },
+        {
+          "text": "Acceptance uses three emails: an invitation, a complaint and a marketing email, each handled differently.",
+          "lines": [
+            [
+              271,
+              271
+            ]
+          ]
+        },
+        {
+          "text": "Duplicate delivery with one delivery ID leaves only one event in the log.",
+          "lines": [
+            [
+              277,
+              277
+            ]
+          ]
+        },
+        {
+          "text": "A crash after the log write but before the queue delete still leaves one event after redelivery.",
+          "lines": [
+            [
+              278,
+              278
+            ]
+          ]
+        },
+        {
+          "text": "After a crash before the receipt, skip the resend if an idempotency key or sent folder confirms it.",
+          "lines": [
+            [
+              279,
+              279
+            ]
+          ]
+        }
+      ],
+      "words": 692,
+      "figures": [
+        {
+          "figure": "Figure 6-4",
+          "caption": "Experiment 6-1 Event-Driven Agent Architecture",
+          "file": "book/images/revised/fig6-4.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "6-1",
+          "stars": 3,
+          "title": "Event-Driven Email Processing Agent"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K18"
+      ]
+    },
+    {
+      "id": "sync-compat",
+      "level": 3,
+      "heading": "Compatibility When Native Asynchrony Is Unavailable",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        288,
+        305
+      ],
+      "keyPoints": [
+        {
+          "text": "With a synchronous interface, keep normal calls paired with real results and add status replies only when switching tasks.",
+          "lines": [
+            [
+              294,
+              294
+            ]
+          ]
+        },
+        {
+          "text": "Filling in still running for every call too early clutters the trajectory.",
+          "lines": [
+            [
+              294,
+              294
+            ]
+          ]
+        },
+        {
+          "text": "On a switch, answer the pending call with a status, then add the user event.",
+          "lines": [
+            [
+              298,
+              298
+            ]
+          ]
+        },
+        {
+          "text": "Half-written arguments from an interrupted generation must never be treated as an executable call.",
+          "lines": [
+            [
+              299,
+              299
+            ]
+          ]
+        },
+        {
+          "text": "The later result arrives as an event tagged with source and task ID, and the Agent continues.",
+          "lines": [
+            [
+              302,
+              302
+            ]
+          ]
+        },
+        {
+          "text": "A status response describes only progress; steps that need the data wait for the real result.",
+          "lines": [
+            [
+              304,
+              304
+            ]
+          ]
+        }
+      ],
+      "words": 478,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K19"
+      ]
+    },
+    {
+      "id": "task-handles",
+      "level": 3,
+      "heading": "Designing asynchronous tools around task handles",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        306,
+        311
+      ],
+      "keyPoints": [
+        {
+          "text": "Define start as a complete operation that immediately returns a real task handle.",
+          "lines": [
+            [
+              308,
+              308
+            ]
+          ]
+        },
+        {
+          "text": "The handle lets the model tell started from finished, and ties queries, cancels and result events together.",
+          "lines": [
+            [
+              308,
+              308
+            ]
+          ]
+        },
+        {
+          "text": "The tool description says it starts a task, returns an ID, and reports progress as separate events.",
+          "lines": [
+            [
+              310,
+              310
+            ]
+          ]
+        },
+        {
+          "text": "The system offers query, cancel and resume by task ID.",
+          "lines": [
+            [
+              310,
+              310
+            ]
+          ]
+        }
+      ],
+      "words": 158,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K20"
+      ]
+    },
+    {
+      "id": "batched",
+      "level": 3,
+      "heading": "Handling batched events one by one",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        312,
+        340
+      ],
+      "keyPoints": [
+        {
+          "text": "With several events at once, the model may answer only the last, so keep a processing state for each.",
+          "lines": [
+            [
+              314,
+              314
+            ]
+          ]
+        },
+        {
+          "text": "A status bar lists the unhandled events: a tool result, a user note, a reminder and a question.",
+          "lines": [
+            [
+              316,
+              321
+            ]
+          ]
+        },
+        {
+          "text": "Each item ends as done, waiting or needing clarification; unresolved items carry to the next round.",
+          "lines": [
+            [
+              325,
+              325
+            ]
+          ]
+        },
+        {
+          "text": "The same task number ties together the start, progress and result; check it for a cancellation receipt.",
+          "lines": [
+            [
+              327,
+              327
+            ]
+          ]
+        },
+        {
+          "text": "After an interrupt only T1 was cancelled; T2 was a new task and its result belongs to T2.",
+          "lines": [
+            [
+              335,
+              335
+            ]
+          ]
+        },
+        {
+          "text": "In the parallel run, tasks at or below 50% progress were cancelled and the rest were kept.",
+          "lines": [
+            [
+              336,
+              336
+            ]
+          ]
+        }
+      ],
+      "words": 542,
+      "figures": [
+        {
+          "figure": "Figure 6-5",
+          "caption": "Experiment 6-2 Asynchronous Agent Interruption and Recovery",
+          "file": "book/images/revised/fig6-5.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "6-2",
+          "stars": 3,
+          "title": "Asynchronous Agent with Parallel Execution and Interruption Capabilities"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K21"
+      ]
+    },
+    {
+      "id": "astra",
+      "level": 3,
+      "heading": "Model-Native Asynchrony: GPT-6 Astra",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        341,
+        354
+      ],
+      "keyPoints": [
+        {
+          "text": "GPT-6 Astra offers async tool calling and mid-turn steering, for tool waits and user updates.",
+          "lines": [
+            [
+              343,
+              343
+            ]
+          ]
+        },
+        {
+          "text": "With async declared, the model keeps preparing other work and the result returns under the original call ID.",
+          "lines": [
+            [
+              347,
+              347
+            ]
+          ]
+        },
+        {
+          "text": "A steering event adds requirements over the same connection while the model is still thinking.",
+          "lines": [
+            [
+              349,
+              349
+            ]
+          ]
+        },
+        {
+          "text": "The executor keeps the true state of background tasks; cancellations are checked by receipt and finished work is compensated.",
+          "lines": [
+            [
+              351,
+              351
+            ]
+          ]
+        },
+        {
+          "text": "Prefer the native protocol when the model supports it; remove pairing workarounds as models upgrade.",
+          "lines": [
+            [
+              353,
+              353
+            ]
+          ]
+        }
+      ],
+      "words": 387,
+      "figures": [
+        {
+          "figure": "Figure 6-6",
+          "caption": "Synchronous-Interface Compatibility and Model-Native Asynchrony",
+          "file": "book/images/revised/fig6-6.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-22",
+        "ch6-23"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K22"
+      ]
+    },
+    {
+      "id": "reliable",
+      "level": 3,
+      "heading": "Handling Asynchronous Tasks Reliably",
+      "part": "Async and Event-Driven: When the World Comes Looking for You",
+      "lines": [
+        355,
+        384
+      ],
+      "keyPoints": [
+        {
+          "text": "A delayed result carries the original call ID, and decisions that depend on it wait for the data.",
+          "lines": [
+            [
+              359,
+              359
+            ]
+          ]
+        },
+        {
+          "text": "When requirements change, keep valid work, update the remaining steps and say which tasks run or stopped.",
+          "lines": [
+            [
+              360,
+              360
+            ]
+          ]
+        },
+        {
+          "text": "Budget, attendance, region and deadline each enter task state, and the answer is checked against all of them.",
+          "lines": [
+            [
+              361,
+              361
+            ]
+          ]
+        },
+        {
+          "text": "Picking the right venue does not show the budget was updated, because B fit both budgets.",
+          "lines": [
+            [
+              379,
+              379
+            ]
+          ]
+        },
+        {
+          "text": "Reuse the in-flight result if the tool returns every venue; rerun if the query already filtered one out.",
+          "lines": [
+            [
+              381,
+              381
+            ]
+          ]
+        }
+      ],
+      "words": 624,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "6-3",
+          "stars": 3,
+          "title": "Model-Native Asynchrony and Mid-Turn Steering"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C6-K23"
+      ]
+    },
+    {
+      "id": "voice-intro",
+      "level": 2,
+      "heading": "Voice: The Most Natural Human-Machine Interface",
+      "part": null,
+      "lines": [
+        385,
+        390
+      ],
+      "keyPoints": [
+        {
+          "text": "Voice lets users describe needs and confirm results while their hands and eyes are busy.",
+          "lines": [
+            [
+              387,
+              387
+            ]
+          ]
+        },
+        {
+          "text": "Dictation turns speech into text; a voice Agent also manages the conversation, tool calls and playback.",
+          "lines": [
+            [
+              387,
+              387
+            ]
+          ]
+        },
+        {
+          "text": "Talking to an Agent centers on recognition, response and barge-in.",
+          "lines": [
+            [
+              389,
+              389
+            ]
+          ]
+        },
+        {
+          "text": "Talking for the user adds identity checks, business inquiries and decisions during the call.",
+          "lines": [
+            [
+              389,
+              389
+            ]
+          ]
+        }
+      ],
+      "words": 107,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K24"
+      ]
+    },
+    {
+      "id": "timing",
+      "level": 3,
+      "heading": "Interaction Timing: From Cascaded to Full-Duplex",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        391,
+        404
+      ],
+      "keyPoints": [
+        {
+          "text": "Voice interaction has three kinds: cascaded, turn-based audio models and full-duplex.",
+          "lines": [
+            [
+              393,
+              393
+            ]
+          ]
+        },
+        {
+          "text": "Each step hands more of the choice between speaking and listening to the model.",
+          "lines": [
+            [
+              393,
+              393
+            ]
+          ]
+        },
+        {
+          "text": "Cascaded splits VAD, ASR, LLM and TTS: modules swap easily, but delay builds up and acoustic cues are lost.",
+          "lines": [
+            [
+              397,
+              397
+            ]
+          ]
+        },
+        {
+          "text": "Full-duplex hears while it speaks, so it can handle overlap, backchannels and barge-in.",
+          "lines": [
+            [
+              399,
+              399
+            ]
+          ]
+        },
+        {
+          "text": "Direct audio, streaming, and listening while speaking are separate capabilities.",
+          "lines": [
+            [
+              401,
+              401
+            ]
+          ]
+        }
+      ],
+      "words": 252,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-12"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C6-K25"
+      ]
+    },
+    {
+      "id": "cascaded",
+      "level": 3,
+      "heading": "Paradigm 1 · Cascaded Pipeline",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        405,
+        435
+      ],
+      "keyPoints": [
+        {
+          "text": "VAD finds speech, ASR writes text, the LLM replies and TTS speaks, in sequence.",
+          "lines": [
+            [
+              407,
+              407
+            ]
+          ]
+        },
+        {
+          "text": "Semantic endpointing keeps listening after I'd like to book, and submits after a finished question.",
+          "lines": [
+            [
+              411,
+              411
+            ]
+          ]
+        },
+        {
+          "text": "Serial stages add up: the first sound comes at 1.4 seconds, and the longest wait is the 500 ms endpoint.",
+          "lines": [
+            [
+              420,
+              420
+            ]
+          ]
+        },
+        {
+          "text": "Cutting transcription from 100 to 50 milliseconds saves the user only 50 milliseconds.",
+          "lines": [
+            [
+              420,
+              420
+            ]
+          ]
+        },
+        {
+          "text": "Queuing adds delay: mean time is S over one minus utilization, so 0.5 to 0.8 turns 2 seconds into 5.",
+          "lines": [
+            [
+              424,
+              424
+            ]
+          ]
+        },
+        {
+          "text": "The three serial backend stages in Experiment 6-4 add up to about 6.321 seconds.",
+          "lines": [
+            [
+              432,
+              432
+            ]
+          ]
+        }
+      ],
+      "words": 734,
+      "figures": [
+        {
+          "figure": "Figure 6-7",
+          "caption": "Serial Voice Agent Pipeline",
+          "file": "book/images/revised/fig6-7.svg"
+        },
+        {
+          "figure": "Figure 6-8",
+          "caption": "Latency Waterfall: Serial Accumulation of Total Response Time",
+          "file": "book/images/revised/fig6-8.svg"
+        },
+        {
+          "figure": "Figure 6-9",
+          "caption": "Single-Server Utilization and Mean Total Time (Queuing Plus Service)",
+          "file": "book/images/revised/fig6-9.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "6-4",
+          "stars": 1,
+          "title": "Build a Traditional Voice Agent"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": true,
+      "rules": [
+        "C6-K26"
+      ]
+    },
+    {
+      "id": "streaming-perception",
+      "level": 4,
+      "heading": "From Serial to Streaming Perception",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        436,
+        458
+      ],
+      "keyPoints": [
+        {
+          "text": "Serial voice waits for silence, misses tone and noise, and splits names at pauses.",
+          "lines": [
+            [
+              438,
+              438
+            ]
+          ]
+        },
+        {
+          "text": "Retrofit streaming first: each stage hands over early results and tracks what is confirmed.",
+          "lines": [
+            [
+              438,
+              438
+            ]
+          ]
+        },
+        {
+          "text": "ASR gives provisional text and revises the unstable parts until the endpoint is confirmed.",
+          "lines": [
+            [
+              440,
+              440
+            ]
+          ]
+        },
+        {
+          "text": "The LLM prepares a reply from provisional text; sends and writes wait until the final text is confirmed.",
+          "lines": [
+            [
+              441,
+              441
+            ]
+          ]
+        },
+        {
+          "text": "Each speakable segment goes to TTS as soon as it is complete.",
+          "lines": [
+            [
+              442,
+              442
+            ]
+          ]
+        },
+        {
+          "text": "At a pause after I'd like to book, a real-time system cannot know a date will follow.",
+          "lines": [
+            [
+              447,
+              447
+            ]
+          ]
+        }
+      ],
+      "words": 608,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "6-5",
+          "stars": 1,
+          "title": "Simulating Streaming Voice Perception with Qwen2-Audio"
+        }
+      ],
+      "footnoteRefs": [
+        "ch6-whisper"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K27"
+      ]
+    },
+    {
+      "id": "omni",
+      "level": 3,
+      "heading": "Paradigm 2 · End-to-End Omnimodal Models (Omni)",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        459,
+        474
+      ],
+      "keyPoints": [
+        {
+          "text": "End-to-end audio can use speaking rate, pitch, pauses and ambient sound; transcribing first keeps text easy to inspect.",
+          "lines": [
+            [
+              461,
+              461
+            ]
+          ]
+        },
+        {
+          "text": "The same sentence said hurriedly or slowly leaves a different impression.",
+          "lines": [
+            [
+              463,
+              463
+            ]
+          ]
+        },
+        {
+          "text": "Direct audio can still wait for the user to finish; endpoint detection decides when to respond.",
+          "lines": [
+            [
+              465,
+              465
+            ]
+          ]
+        },
+        {
+          "text": "In the test, direct audio heard twelve boxes as 8, while transcription kept 12.",
+          "lines": [
+            [
+              471,
+              471
+            ]
+          ]
+        },
+        {
+          "text": "Transcription made two speaking rates identical and lost the speed cue.",
+          "lines": [
+            [
+              471,
+              471
+            ]
+          ]
+        }
+      ],
+      "words": 322,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "6-6",
+          "stars": 2,
+          "title": "Run MiniCPM-o 4.5 Locally—End-to-End Versus Self-Cascade"
+        }
+      ],
+      "footnoteRefs": [
+        "ch6-audio-architectures"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K28"
+      ]
+    },
+    {
+      "id": "full-duplex",
+      "level": 3,
+      "heading": "Paradigm 3 · Full-Duplex Interactive Models",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        475,
+        489
+      ],
+      "keyPoints": [
+        {
+          "text": "A full-duplex system listens while it speaks; it stops reading Wednesday when it hears no, Thursday.",
+          "lines": [
+            [
+              477,
+              477
+            ]
+          ]
+        },
+        {
+          "text": "A light acknowledgment lets the speaker know the assistant is listening.",
+          "lines": [
+            [
+              477,
+              477
+            ]
+          ]
+        },
+        {
+          "text": "Moshi models the user's and the model's audio as parallel streams to represent overlap and interruption.",
+          "lines": [
+            [
+              479,
+              479
+            ]
+          ]
+        },
+        {
+          "text": "Thinking Machines cuts input and output into 200 millisecond blocks called micro-turns.",
+          "lines": [
+            [
+              481,
+              481
+            ]
+          ]
+        },
+        {
+          "text": "The 200 milliseconds is block length; the time to stop also includes processing and playback buffering.",
+          "lines": [
+            [
+              485,
+              485
+            ]
+          ]
+        }
+      ],
+      "words": 370,
+      "figures": [
+        {
+          "figure": "Figure 6-10",
+          "caption": "Full-Duplex Voice Input, Output, and 200-Millisecond Micro-Turns",
+          "file": "book/images/revised/fig6-10.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-14",
+        "ch6-moshi"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K29"
+      ]
+    },
+    {
+      "id": "cognitive",
+      "level": 3,
+      "heading": "Cognitive Timing: Real-Time Interaction and Deep Thinking",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        490,
+        518
+      ],
+      "keyPoints": [
+        {
+          "text": "Timing feels right when the other party believes someone on the line is really listening.",
+          "lines": [
+            [
+              492,
+              492
+            ]
+          ]
+        },
+        {
+          "text": "A foreground that can call tools directly needs two model calls; delegation needs four.",
+          "lines": [
+            [
+              494,
+              494
+            ]
+          ]
+        },
+        {
+          "text": "A competing view says the background should call tools, because the foreground may fill parameters wrongly.",
+          "lines": [
+            [
+              494,
+              494
+            ]
+          ]
+        },
+        {
+          "text": "A direct call takes about two foreground calls plus the tool; delegation adds two background calls.",
+          "lines": [
+            [
+              498,
+              498
+            ]
+          ]
+        },
+        {
+          "text": "Memory the runtime puts in context needs one foreground call; looked up earlier, even the tool time is saved.",
+          "lines": [
+            [
+              498,
+              498
+            ]
+          ]
+        },
+        {
+          "text": "Multistep reasoning goes to the background; booking always waits for the user's confirmation.",
+          "lines": [
+            [
+              500,
+              500
+            ]
+          ]
+        }
+      ],
+      "words": 1096,
+      "figures": [
+        {
+          "figure": "Figure 6-11",
+          "caption": "Fast/Slow Thinking Architectures Compared",
+          "file": "book/images/revised/fig6-11.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "6-7",
+          "stars": 2,
+          "title": "Should a Voice Agent's Tools Be Called by the Foreground or the Background?"
+        }
+      ],
+      "footnoteRefs": [
+        "ch6-voice-tools"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C6-K30"
+      ]
+    },
+    {
+      "id": "approach1",
+      "level": 4,
+      "heading": "Approach 1: Fast Thinking Responds, Slow Thinking Answers",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        519,
+        524
+      ],
+      "keyPoints": [
+        {
+          "text": "The fast model acknowledges first; the slow model analyzes in the background and then gives a detailed answer.",
+          "lines": [
+            [
+              521,
+              521
+            ]
+          ]
+        },
+        {
+          "text": "The two answers can conflict, and a spoken recommendation may already have been acted on.",
+          "lines": [
+            [
+              521,
+              521
+            ]
+          ]
+        },
+        {
+          "text": "Acknowledge a task at once, but wait for lookup and analysis before stating a business conclusion.",
+          "lines": [
+            [
+              523,
+              523
+            ]
+          ]
+        },
+        {
+          "text": "When the background returns, compare its result with what was already said before replying.",
+          "lines": [
+            [
+              523,
+              523
+            ]
+          ]
+        }
+      ],
+      "words": 214,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K31"
+      ]
+    },
+    {
+      "id": "approach2",
+      "level": 4,
+      "heading": "Approach 2: Fast Thinking Interacts, Slow Thinking Advises",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        525,
+        545
+      ],
+      "keyPoints": [
+        {
+          "text": "Say the key point aloud and leave the details on screen for the user to check.",
+          "lines": [
+            [
+              527,
+              527
+            ]
+          ]
+        },
+        {
+          "text": "Sensitive information is typed into an input interface the business recognizes.",
+          "lines": [
+            [
+              527,
+              527
+            ]
+          ]
+        },
+        {
+          "text": "When syncing the call log, mark who said what and separate cut-off speech from what was played.",
+          "lines": [
+            [
+              531,
+              531
+            ]
+          ]
+        },
+        {
+          "text": "The foreground writes names, numbers and corrections into the task description, which wins when records disagree.",
+          "lines": [
+            [
+              531,
+              531
+            ]
+          ]
+        },
+        {
+          "text": "The background only supplies information; the foreground talks to the agent and makes commitments.",
+          "lines": [
+            [
+              542,
+              542
+            ]
+          ]
+        },
+        {
+          "text": "Messages carry the flight, the price conditions and a timestamp, so a stale quote can be recognized.",
+          "lines": [
+            [
+              542,
+              542
+            ]
+          ]
+        }
+      ],
+      "words": 982,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K32"
+      ]
+    },
+    {
+      "id": "approach3",
+      "level": 4,
+      "heading": "Approach 3: Formulation and Expression Advance Together",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        546,
+        556
+      ],
+      "keyPoints": [
+        {
+          "text": "Modality-grounded distillation builds audio reasoning data around pitch, rhythm and intonation.",
+          "lines": [
+            [
+              548,
+              548
+            ]
+          ]
+        },
+        {
+          "text": "Step-Audio R1 scores 0.8 for a correct answer and 0.2 for giving a reasoning process.",
+          "lines": [
+            [
+              548,
+              548
+            ]
+          ]
+        },
+        {
+          "text": "Whether reasoning truly uses the sound has to be checked earlier, during sample filtering.",
+          "lines": [
+            [
+              548,
+              548
+            ]
+          ]
+        },
+        {
+          "text": "Mind-Paced Speaking uses a formulation brain and an articulation brain to time reasoning and speech.",
+          "lines": [
+            [
+              550,
+              550
+            ]
+          ]
+        },
+        {
+          "text": "Articulation speaks from content already available while formulation keeps moving forward.",
+          "lines": [
+            [
+              552,
+              552
+            ]
+          ]
+        }
+      ],
+      "words": 227,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-mgrd",
+        "ch6-mps"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K33"
+      ]
+    },
+    {
+      "id": "division",
+      "level": 4,
+      "heading": "Division of Labor and Upgrade Path",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        557,
+        568
+      ],
+      "keyPoints": [
+        {
+          "text": "A fast and slow split lets interaction and reasoning improve separately; swap in a stronger background model.",
+          "lines": [
+            [
+              559,
+              559
+            ]
+          ]
+        },
+        {
+          "text": "Prefer a replaceable split while reasoning models iterate fast; use tighter coupling only with training resources.",
+          "lines": [
+            [
+              561,
+              561
+            ]
+          ]
+        },
+        {
+          "text": "Pine AI's voice Agent pairs a fast foreground with a slow background and reports first place on its voice track.",
+          "lines": [
+            [
+              563,
+              563
+            ]
+          ]
+        },
+        {
+          "text": "Three design dimensions: audio path, listen and speak timing, and the cognitive division of labor.",
+          "lines": [
+            [
+              565,
+              565
+            ]
+          ]
+        },
+        {
+          "text": "A system can process audio directly, be full-duplex and still hand hard tasks to a background model.",
+          "lines": [
+            [
+              565,
+              565
+            ]
+          ]
+        }
+      ],
+      "words": 314,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-17"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K34"
+      ]
+    },
+    {
+      "id": "tts",
+      "level": 3,
+      "heading": "More Human-Like Speech Synthesis",
+      "part": "Voice: The Most Natural Human-Machine Interface",
+      "lines": [
+        569,
+        584
+      ],
+      "keyPoints": [
+        {
+          "text": "Pauses, speed and stress help listeners follow structure; a phone number is read in groups.",
+          "lines": [
+            [
+              571,
+              571
+            ]
+          ]
+        },
+        {
+          "text": "The main model can place control markers such as thinking, emotion and speed in its text.",
+          "lines": [
+            [
+              573,
+              573
+            ]
+          ]
+        },
+        {
+          "text": "The execution layer parses the markers; the application defines what each marker means.",
+          "lines": [
+            [
+              573,
+              573
+            ]
+          ]
+        },
+        {
+          "text": "Control state needs a scope: an emotion lasts until changed, while a pause acts only at its position.",
+          "lines": [
+            [
+              575,
+              575
+            ]
+          ]
+        },
+        {
+          "text": "In the listening test, multiple reference clips scored highest and a single clip scored below no markers.",
+          "lines": [
+            [
+              583,
+              583
+            ]
+          ]
+        }
+      ],
+      "words": 383,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "6-8",
+          "stars": 2,
+          "title": "Control-Marker-Driven TTS with Fish Audio"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K35"
+      ]
+    },
+    {
+      "id": "computer-use",
+      "level": 2,
+      "heading": "Computer Use: GUI Automation Agents",
+      "part": null,
+      "lines": [
+        585,
+        594
+      ],
+      "keyPoints": [
+        {
+          "text": "Computer Use works through screen, mouse and keyboard, so each action must fit the interface in front of it.",
+          "lines": [
+            [
+              587,
+              587
+            ]
+          ]
+        },
+        {
+          "text": "A login dialog can change a click's target even when the button has not moved.",
+          "lines": [
+            [
+              587,
+              587
+            ]
+          ]
+        },
+        {
+          "text": "The model clicks from the screenshot, the Harness checks arguments and permissions, then the layer executes.",
+          "lines": [
+            [
+              589,
+              589
+            ]
+          ]
+        },
+        {
+          "text": "A successful click only means the click was sent; the next screenshot shows where focus landed.",
+          "lines": [
+            [
+              589,
+              589
+            ]
+          ]
+        },
+        {
+          "text": "Screen coordinates and element numbers can both name a target, but they ask different things of the model and tools.",
+          "lines": [
+            [
+              593,
+              593
+            ]
+          ]
+        }
+      ],
+      "words": 227,
+      "figures": [
+        {
+          "figure": "Figure 6-12",
+          "caption": "Computer Use Agent's Perceive-Think-Act Loop",
+          "file": "book/images/revised/fig6-12.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K36"
+      ]
+    },
+    {
+      "id": "action-space",
+      "level": 3,
+      "heading": "Action Space Design",
+      "part": "Computer Use: GUI Automation Agents",
+      "lines": [
+        595,
+        614
+      ],
+      "keyPoints": [
+        {
+          "text": "The reference tools are GUI operation, command execution and file editing; screenshots return as observations.",
+          "lines": [
+            [
+              597,
+              597
+            ]
+          ]
+        },
+        {
+          "text": "GUI tools cover mouse, scroll, keyboard, screenshots and a wait action; arguments are checked per tool version.",
+          "lines": [
+            [
+              601,
+              601
+            ]
+          ]
+        },
+        {
+          "text": "A persistent terminal keeps the working directory; a sentinel string and a timeout detect the end of a command.",
+          "lines": [
+            [
+              603,
+              603
+            ]
+          ]
+        },
+        {
+          "text": "File editing finds text by its original content; check the match count and the diff, and reread if it changed.",
+          "lines": [
+            [
+              605,
+              605
+            ]
+          ]
+        },
+        {
+          "text": "The weather run met a CAPTCHA and switched to public Open-Meteo data after a recovery instruction.",
+          "lines": [
+            [
+              611,
+              611
+            ]
+          ]
+        }
+      ],
+      "words": 461,
+      "figures": [
+        {
+          "figure": "Figure 6-13",
+          "caption": "Computer Use Action Space",
+          "file": "book/images/revised/fig6-13.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "6-9",
+          "stars": 1,
+          "title": "Running the Anthropic Computer Use Reference Implementation"
+        }
+      ],
+      "footnoteRefs": [
+        "ch6-computer-tools"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K37"
+      ]
+    },
+    {
+      "id": "grounding-som",
+      "level": 3,
+      "heading": "Visual Grounding",
+      "part": "Computer Use: GUI Automation Agents",
+      "lines": [
+        615,
+        622
+      ],
+      "keyPoints": [
+        {
+          "text": "There are two ways to pose it: report click coordinates, or pick a number from numbered candidates.",
+          "lines": [
+            [
+              617,
+              617
+            ]
+          ]
+        },
+        {
+          "text": "When a number is chosen, the execution layer maps it back to the real target.",
+          "lines": [
+            [
+              617,
+              617
+            ]
+          ]
+        },
+        {
+          "text": "Set-of-Mark overlays numbers on image regions, found by segmentation such as SAM or SEEM.",
+          "lines": [
+            [
+              621,
+              621
+            ]
+          ]
+        },
+        {
+          "text": "It suits software without a DOM, if the control falls in a numbered region and its number is legible.",
+          "lines": [
+            [
+              621,
+              621
+            ]
+          ]
+        }
+      ],
+      "words": 213,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-som"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K38"
+      ]
+    },
+    {
+      "id": "element-index",
+      "level": 3,
+      "heading": "Structured element indexing",
+      "part": "Computer Use: GUI Automation Agents",
+      "lines": [
+        623,
+        643
+      ],
+      "keyPoints": [
+        {
+          "text": "The DOM, layout and accessibility tree give elements, positions, roles and accessible names.",
+          "lines": [
+            [
+              625,
+              625
+            ]
+          ]
+        },
+        {
+          "text": "A magnifier-icon button with the accessible name Search can be found by role and name.",
+          "lines": [
+            [
+              625,
+              625
+            ]
+          ]
+        },
+        {
+          "text": "Four steps: read page information, keep interactive elements, build a number map, then give descriptions and a marked screenshot.",
+          "lines": [
+            [
+              629,
+              629
+            ]
+          ]
+        },
+        {
+          "text": "After the model picks a number, check the target is still visible and interactive before acting.",
+          "lines": [
+            [
+              642,
+              642
+            ]
+          ]
+        },
+        {
+          "text": "Refreshes, scrolling and inserted elements make old numbers stale, so update the map.",
+          "lines": [
+            [
+              642,
+              642
+            ]
+          ]
+        }
+      ],
+      "words": 336,
+      "figures": [
+        {
+          "figure": "Figure 6-14",
+          "caption": "Set-of-Mark vs. Structured Element Indexing (browser-use Implementation)",
+          "file": "book/images/revised/fig6-14.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K39"
+      ]
+    },
+    {
+      "id": "coordinates",
+      "level": 3,
+      "heading": "Direct coordinate prediction",
+      "part": "Computer Use: GUI Automation Agents",
+      "lines": [
+        644,
+        673
+      ],
+      "keyPoints": [
+        {
+          "text": "Coordinate output maps a target description to a point; SeeClick and Claude Computer Use work this way.",
+          "lines": [
+            [
+              646,
+              646
+            ]
+          ]
+        },
+        {
+          "text": "Both directions need one transformation: model point 683, 384 becomes 1280, 720 on a 2560 by 1440 desktop.",
+          "lines": [
+            [
+              648,
+              648
+            ]
+          ]
+        },
+        {
+          "text": "With letterboxing, subtract the padding offset first, then apply the scaling factor.",
+          "lines": [
+            [
+              655,
+              655
+            ]
+          ]
+        },
+        {
+          "text": "Cropping, display scaling and multimonitor origins change the mapping, so store the real parameters.",
+          "lines": [
+            [
+              655,
+              655
+            ]
+          ]
+        },
+        {
+          "text": "Prefer DOM or accessibility indexing when structure is complete; use Set-of-Mark when it is missing; use trained models for coordinates.",
+          "lines": [
+            [
+              661,
+              661
+            ]
+          ]
+        },
+        {
+          "text": "The Qwen3-VL run took 16 steps and switched to weather.com when Google showed a CAPTCHA.",
+          "lines": [
+            [
+              669,
+              669
+            ]
+          ]
+        }
+      ],
+      "words": 504,
+      "figures": [
+        {
+          "figure": "Figure 6-15",
+          "caption": "Resolution Matching and Bidirectional Coordinate Scaling",
+          "file": "book/images/revised/fig6-15.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "6-10",
+          "stars": 1,
+          "title": "Using browser-use to Implement Automated Browser Operations"
+        }
+      ],
+      "footnoteRefs": [
+        "ch6-computer-tools"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C6-K40"
+      ]
+    },
+    {
+      "id": "aoi",
+      "level": 3,
+      "heading": "A Computer Use Agent That Can Watch Animations and Hear Sound",
+      "part": "Computer Use: GUI Automation Agents",
+      "lines": [
+        674,
+        689
+      ],
+      "keyPoints": [
+        {
+          "text": "Two screenshots can both show the same form and miss a brief Sync failed notice.",
+          "lines": [
+            [
+              676,
+              676
+            ]
+          ]
+        },
+        {
+          "text": "For continuously changing interfaces, improve the observation interface and keep events between actions.",
+          "lines": [
+            [
+              676,
+              676
+            ]
+          ]
+        },
+        {
+          "text": "Keyframes between actions are chosen by pixel difference or a light vision model.",
+          "lines": [
+            [
+              680,
+              680
+            ]
+          ]
+        },
+        {
+          "text": "Volume-gated transcription runs speech recognition only when sound is detected.",
+          "lines": [
+            [
+              681,
+              681
+            ]
+          ]
+        },
+        {
+          "text": "Persistent screen descriptions keep what changed as text after the image leaves the context.",
+          "lines": [
+            [
+              682,
+              682
+            ]
+          ]
+        },
+        {
+          "text": "Persistent text descriptions mattered most in the ablation; some models got worse with too many images.",
+          "lines": [
+            [
+              684,
+              684
+            ]
+          ]
+        }
+      ],
+      "words": 367,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-9"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K41"
+      ]
+    },
+    {
+      "id": "world-cu",
+      "level": 3,
+      "heading": "World Models for Computer Use",
+      "part": "Computer Use: GUI Automation Agents",
+      "lines": [
+        690,
+        713
+      ],
+      "keyPoints": [
+        {
+          "text": "OSWorld-Human compares Agent efficiency with human trajectories and finds redundant steps and model calls.",
+          "lines": [
+            [
+              692,
+              692
+            ]
+          ]
+        },
+        {
+          "text": "A world model predicts the next desktop state from the current state and a candidate action.",
+          "lines": [
+            [
+              694,
+              694
+            ]
+          ]
+        },
+        {
+          "text": "Speculative execution prepares later steps while a page loads, then continues once the real state is confirmed.",
+          "lines": [
+            [
+              702,
+              702
+            ]
+          ]
+        },
+        {
+          "text": "After execution, compare actual changes with the expected ones; on a deviation, relocate and replan.",
+          "lines": [
+            [
+              702,
+              702
+            ]
+          ]
+        },
+        {
+          "text": "Deleting needs its own conditions: right target, allowed, undoable, confirmed, checked by the execution layer.",
+          "lines": [
+            [
+              704,
+              704
+            ]
+          ]
+        },
+        {
+          "text": "Photon-1 predicts in latent tokens and decodes frames only so people can inspect them.",
+          "lines": [
+            [
+              706,
+              706
+            ]
+          ]
+        }
+      ],
+      "words": 541,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-20",
+        "ch6-osworld-human"
+      ],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K42"
+      ]
+    },
+    {
+      "id": "mobile",
+      "level": 3,
+      "heading": "Mobile: Technical Interfaces and Ecosystem Cooperation",
+      "part": "Computer Use: GUI Automation Agents",
+      "lines": [
+        714,
+        725
+      ],
+      "keyPoints": [
+        {
+          "text": "Mobile coordinates can mean a tap, a long press or a swipe start, so gestures need type, duration and path.",
+          "lines": [
+            [
+              716,
+              716
+            ]
+          ]
+        },
+        {
+          "text": "Rotation, the soft keyboard and system pop-ups change the operable area.",
+          "lines": [
+            [
+              716,
+              716
+            ]
+          ]
+        },
+        {
+          "text": "Android's accessibility service reads interface information and acts within the scope it was granted.",
+          "lines": [
+            [
+              718,
+              718
+            ]
+          ]
+        },
+        {
+          "text": "Ecosystem barriers on mobile are often harder than technical ones: delegation, authorization and responsibility.",
+          "lines": [
+            [
+              720,
+              720
+            ]
+          ]
+        },
+        {
+          "text": "Agents that shorten browsing paths touch ad and recommendation revenue, so platforms must rethink access and sharing.",
+          "lines": [
+            [
+              722,
+              722
+            ]
+          ]
+        }
+      ],
+      "words": 292,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-android"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K43"
+      ]
+    },
+    {
+      "id": "robot-intro",
+      "level": 2,
+      "heading": "Robot Manipulation: Tidying a Desk with XLeRobot",
+      "part": null,
+      "lines": [
+        726,
+        733
+      ],
+      "keyPoints": [
+        {
+          "text": "The desk task ties perception, planning and control together; each action changes the next decision.",
+          "lines": [
+            [
+              728,
+              728
+            ]
+          ]
+        },
+        {
+          "text": "If the paper slips on the first try, the system must notice and try again.",
+          "lines": [
+            [
+              728,
+              728
+            ]
+          ]
+        },
+        {
+          "text": "Experiments 6-11 and 6-13 use real hardware; 6-12, 6-14 and 6-15 use local simulation.",
+          "lines": [
+            [
+              730,
+              730
+            ]
+          ]
+        },
+        {
+          "text": "Four questions: what the person wants, which subtask is next, what the skill outputs, and whether the world fits.",
+          "lines": [
+            [
+              732,
+              732
+            ]
+          ]
+        }
+      ],
+      "words": 262,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K44"
+      ]
+    },
+    {
+      "id": "hw-algo",
+      "level": 3,
+      "heading": "The Division of Labor Between Hardware and Algorithms",
+      "part": "Robot Manipulation: Tidying a Desk with XLeRobot",
+      "lines": [
+        734,
+        753
+      ],
+      "keyPoints": [
+        {
+          "text": "If a person succeeds repeatedly while the autonomous system keeps failing, the hardware can do the task.",
+          "lines": [
+            [
+              736,
+              736
+            ]
+          ]
+        },
+        {
+          "text": "Then investigate object localization, skill selection, action timing and failure recovery.",
+          "lines": [
+            [
+              736,
+              736
+            ]
+          ]
+        },
+        {
+          "text": "Operator corrections after slips and missed grasps are worth recording as demonstration data.",
+          "lines": [
+            [
+              738,
+              738
+            ]
+          ]
+        },
+        {
+          "text": "A 2D model describes control by steps to completion and path length across three phases.",
+          "lines": [
+            [
+              746,
+              746
+            ]
+          ]
+        },
+        {
+          "text": "The simulation ran 10,240 episodes; each object must pass the carrying phase and the target arrival.",
+          "lines": [
+            [
+              752,
+              752
+            ]
+          ]
+        }
+      ],
+      "words": 601,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "6-11",
+          "stars": 1,
+          "title": "Teleoperating a Real XLeRobot to Tidy a Desk"
+        },
+        {
+          "id": "6-12",
+          "stars": 1,
+          "title": "Establishing an Ideal Control Baseline for the Same Task in Simulation"
+        }
+      ],
+      "footnoteRefs": [
+        "ch6-1"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K45"
+      ]
+    },
+    {
+      "id": "control-layers",
+      "level": 3,
+      "heading": "The Basic Structure of Robot Control",
+      "part": "Robot Manipulation: Tidying a Desk with XLeRobot",
+      "lines": [
+        754,
+        769
+      ],
+      "keyPoints": [
+        {
+          "text": "Divide work by timescale: planning orders tasks, skills generate motion, a low-level controller tracks it.",
+          "lines": [
+            [
+              756,
+              756
+            ]
+          ]
+        },
+        {
+          "text": "A skill such as picking the red cup is one state change lasting a few seconds.",
+          "lines": [
+            [
+              762,
+              762
+            ]
+          ]
+        },
+        {
+          "text": "Skill policy inference can be configured at 1 to 10 Hz.",
+          "lines": [
+            [
+              763,
+              763
+            ]
+          ]
+        },
+        {
+          "text": "Low-level control and safety run at tens to thousands of Hz, with speed limits and emergency stop.",
+          "lines": [
+            [
+              764,
+              764
+            ]
+          ]
+        },
+        {
+          "text": "Handle task order and the immediate action separately, so each runs at its own rhythm.",
+          "lines": [
+            [
+              766,
+              766
+            ]
+          ]
+        },
+        {
+          "text": "The model gets five tools: observe, pick, place, verify and stop; the Harness checks arguments before the executor moves.",
+          "lines": [
+            [
+              768,
+              768
+            ]
+          ]
+        }
+      ],
+      "words": 360,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C6-K46"
+      ]
+    },
+    {
+      "id": "planning",
+      "level": 3,
+      "heading": "Long-Horizon Planning and Task Decomposition",
+      "part": "Robot Manipulation: Tidying a Desk with XLeRobot",
+      "lines": [
+        770,
+        797
+      ],
+      "keyPoints": [
+        {
+          "text": "The planner finds objects and targets, orders the work, and writes start, completion and limits for each step.",
+          "lines": [
+            [
+              772,
+              772
+            ]
+          ]
+        },
+        {
+          "text": "Handling the red cup splits into pick, place and a state check.",
+          "lines": [
+            [
+              780,
+              780
+            ]
+          ]
+        },
+        {
+          "text": "A finished grasp routine only means the routine ended; check the gripper or a new image before lifting.",
+          "lines": [
+            [
+              786,
+              786
+            ]
+          ]
+        },
+        {
+          "text": "After a missed grasp relocate the cup; if only the tray moved, replan just the placement.",
+          "lines": [
+            [
+              786,
+              786
+            ]
+          ]
+        },
+        {
+          "text": "The runtime stops directly on an emergency stop, out-of-bounds motion or a key state it cannot confirm.",
+          "lines": [
+            [
+              792,
+              792
+            ]
+          ]
+        },
+        {
+          "text": "Open-loop, step-by-step checking and predictive execution are compared in simulation first.",
+          "lines": [
+            [
+              796,
+              796
+            ]
+          ]
+        }
+      ],
+      "words": 477,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "6-13",
+          "stars": 2,
+          "title": "Driving XLeRobot to Tidy a Desk Autonomously with Gemini Robotics-ER 1.5"
+        }
+      ],
+      "footnoteRefs": [
+        "ch6-2"
+      ],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K47"
+      ]
+    },
+    {
+      "id": "vla",
+      "level": 3,
+      "heading": "VLA Control",
+      "part": "Robot Manipulation: Tidying a Desk with XLeRobot",
+      "lines": [
+        798,
+        813
+      ],
+      "keyPoints": [
+        {
+          "text": "A VLA turns the current image, skill instruction and robot state into actions.",
+          "lines": [
+            [
+              800,
+              800
+            ]
+          ]
+        },
+        {
+          "text": "The planner sends a pick command; the skill policy chooses the approach, the closing time and the lift path.",
+          "lines": [
+            [
+              808,
+              808
+            ]
+          ]
+        },
+        {
+          "text": "RT-2 and OpenVLA turn actions into tokens; pi-zero uses flow matching to produce continuous action chunks.",
+          "lines": [
+            [
+              810,
+              810
+            ]
+          ]
+        },
+        {
+          "text": "Action chunking has the model produce a short segment that a faster control thread executes.",
+          "lines": [
+            [
+              812,
+              812
+            ]
+          ]
+        },
+        {
+          "text": "If the cup is bumped mid-chunk, the remaining actions may still point to the old position.",
+          "lines": [
+            [
+              812,
+              812
+            ]
+          ]
+        },
+        {
+          "text": "Shorter chunks, rolling updates and interrupts improve responsiveness but add inference and scheduling cost.",
+          "lines": [
+            [
+              812,
+              812
+            ]
+          ]
+        }
+      ],
+      "words": 317,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch6-15"
+      ],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K48"
+      ]
+    },
+    {
+      "id": "vla-data",
+      "level": 3,
+      "heading": "Data and Deployment Conditions for VLAs",
+      "part": "Robot Manipulation: Tidying a Desk with XLeRobot",
+      "lines": [
+        814,
+        824
+      ],
+      "keyPoints": [
+        {
+          "text": "Demonstrations must cover material, shape, pose and friction; one grasp differs on a ceramic mug and a paper cup.",
+          "lines": [
+            [
+              818,
+              818
+            ]
+          ]
+        },
+        {
+          "text": "Behavior cloning learns what the demonstrator would do, not what each action causes.",
+          "lines": [
+            [
+              819,
+              819
+            ]
+          ]
+        },
+        {
+          "text": "Embodiment differences, such as degrees of freedom, gripper and latency, must match when a policy is transferred.",
+          "lines": [
+            [
+              820,
+              820
+            ]
+          ]
+        },
+        {
+          "text": "Objects move during a chunk, so the system must say when to take fresh observations.",
+          "lines": [
+            [
+              821,
+              821
+            ]
+          ]
+        }
+      ],
+      "words": 266,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K49"
+      ]
+    },
+    {
+      "id": "world-models",
+      "level": 3,
+      "heading": "World Models",
+      "part": "Robot Manipulation: Tidying a Desk with XLeRobot",
+      "lines": [
+        825,
+        855
+      ],
+      "keyPoints": [
+        {
+          "text": "An action-conditioned world model predicts what happens next from the current state and a candidate action.",
+          "lines": [
+            [
+              827,
+              827
+            ]
+          ]
+        },
+        {
+          "text": "Three jobs: represent the state, predict the change an action causes, and let a planner choose on that basis.",
+          "lines": [
+            [
+              838,
+              838
+            ]
+          ]
+        },
+        {
+          "text": "First predict the task-relevant, checkable consequences, such as whether the paper is easier to grip.",
+          "lines": [
+            [
+              842,
+              842
+            ]
+          ]
+        },
+        {
+          "text": "Longer horizons accumulate error: predict short, execute a short segment, then replan.",
+          "lines": [
+            [
+              844,
+              844
+            ]
+          ]
+        },
+        {
+          "text": "With 50% faults, open-loop completed 205 of 384 episodes; both feedback strategies completed all 384.",
+          "lines": [
+            [
+              854,
+              854
+            ]
+          ]
+        },
+        {
+          "text": "Predicting the next state saved no more episodes than simply checking again.",
+          "lines": [
+            [
+              854,
+              854
+            ]
+          ]
+        }
+      ],
+      "words": 752,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "6-14",
+          "stars": 2,
+          "title": "Comparing Three Autonomous Desk-Tidying Loops in Simulation"
+        }
+      ],
+      "footnoteRefs": [
+        "ch6-16",
+        "ch6-21"
+      ],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K50"
+      ]
+    },
+    {
+      "id": "sim2real",
+      "level": 3,
+      "heading": "From Simulation to a Real Robot",
+      "part": "Robot Manipulation: Tidying a Desk with XLeRobot",
+      "lines": [
+        856,
+        869
+      ],
+      "keyPoints": [
+        {
+          "text": "Visual differences are backgrounds, lighting, camera and occlusion; motion differences are friction, noise and latency.",
+          "lines": [
+            [
+              858,
+              858
+            ]
+          ]
+        },
+        {
+          "text": "Domain randomization varies background, appearance, lighting or noise so judgments hold across conditions.",
+          "lines": [
+            [
+              860,
+              860
+            ]
+          ]
+        },
+        {
+          "text": "The grasp label only means the 2D positions meet the approach condition.",
+          "lines": [
+            [
+              864,
+              864
+            ]
+          ]
+        },
+        {
+          "text": "Fixed visual training scored 93.03% at source but 54.82% on the realistic target.",
+          "lines": [
+            [
+              868,
+              868
+            ]
+          ]
+        },
+        {
+          "text": "Combined variation scored 87.50% at source and 76.11% on that target; background-only scored 36.88%.",
+          "lines": [
+            [
+              868,
+              868
+            ]
+          ]
+        }
+      ],
+      "words": 320,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "6-15",
+          "stars": 3,
+          "title": "A Cross-Environment RGB Test on the Same Desk Task"
+        }
+      ],
+      "footnoteRefs": [
+        "ch6-6"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K51"
+      ]
+    },
+    {
+      "id": "summary",
+      "level": 2,
+      "heading": "Chapter Summary",
+      "part": null,
+      "lines": [
+        870,
+        900
+      ],
+      "keyPoints": [
+        {
+          "text": "The flight example is a timing problem: a search result may answer the old question after a new message.",
+          "lines": [
+            [
+              872,
+              872
+            ]
+          ]
+        },
+        {
+          "text": "The event queue keeps source, task ID and order, so the foreground can continue, cancel or rerun.",
+          "lines": [
+            [
+              872,
+              872
+            ]
+          ]
+        },
+        {
+          "text": "Cascaded and end-to-end describe the path of sound; full-duplex describes whether both sides can speak and listen at once.",
+          "lines": [
+            [
+              874,
+              874
+            ]
+          ]
+        },
+        {
+          "text": "On a screen or a robot only the form of observation and action changes; stale coordinates must be relocated.",
+          "lines": [
+            [
+              876,
+              876
+            ]
+          ]
+        },
+        {
+          "text": "A longer action segment is smoother but slower to respond to change.",
+          "lines": [
+            [
+              876,
+              876
+            ]
+          ]
+        },
+        {
+          "text": "If a quote keeps playing after a cut-in, check who wakes the foreground, whether playback preempts, and where cancellation reached.",
+          "lines": [
+            [
+              888,
+              888
+            ]
+          ]
+        }
+      ],
+      "words": 586,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K52"
+      ]
+    },
+    {
+      "id": "questions",
+      "level": 2,
+      "heading": "Thought Questions",
+      "part": null,
+      "lines": [
+        901,
+        916
+      ],
+      "keyPoints": [
+        {
+          "text": "Question 1 asks how to split event ranking between a rules engine and a language model.",
+          "lines": [
+            [
+              903,
+              903
+            ]
+          ]
+        },
+        {
+          "text": "Question 2 asks how to order a mixed backlog of tool results, user messages and reminders.",
+          "lines": [
+            [
+              904,
+              904
+            ]
+          ]
+        },
+        {
+          "text": "Question 11 asks for action tiers, state confirmation and stop mechanisms matched to the consequences.",
+          "lines": [
+            [
+              913,
+              913
+            ]
+          ]
+        },
+        {
+          "text": "Question 13 asks whether chat, approval and payment callback for one order share a thread.",
+          "lines": [
+            [
+              915,
+              915
+            ]
+          ]
+        }
+      ],
+      "words": 624,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C6-K53"
+      ]
+    }
+  ]
+}

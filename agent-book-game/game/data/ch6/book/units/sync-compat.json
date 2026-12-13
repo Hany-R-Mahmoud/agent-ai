@@ -1,0 +1,86 @@
+{
+ "id": "sync-compat",
+ "heading": "Compatibility When Native Asynchrony Is Unavailable",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose the Agent is drafting an email and has already called <code>search_contacts</code> to look up a contact. Before the result comes back, the user says, &quot;Wait, first check tomorrow's weather.&quot; If the current model interface requires every tool call to be matched with its result first, the Harness has to translate the background state into a message sequence the interface will accept.</p>",
+   "lines": [
+    290,
+    290
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Expressing background state in a synchronous message format.</strong></p>",
+   "lines": [
+    292,
+    292
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When staying compatible with a synchronous interface, preserve the pairing of normal calls with their real results as far as possible, and add status responses only when switching tasks midway.</strong> Filling in &quot;still running&quot; for every call too early fills the trajectory with incomplete states and makes it harder for the model to track the real results. Five rules can be followed:</p>",
+   "lines": [
+    294,
+    294
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Record complete calls.</strong> Write the assistant messages and tool-call items that the API has completed into the trajectory, keeping their call identifiers. Preserve server-side reasoning state using the continuation method the provider specifies.</li></ol>",
+   "lines": [
+    296,
+    296
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Record real completion.</strong> When a tool finishes, write the actual result, task identifier, and execution status; while it runs, the task manager keeps storing the incomplete state.</li></ol>",
+   "lines": [
+    297,
+    297
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Report the current state when switching.</strong> For interfaces that allow this kind of result payload, return explicit status information for the pending call—for example, &quot;The task is still running in the background; no result yet&quot;—and then append the user event. The task identifier in the status response links it to the later completion notice.</li></ol>",
+   "lines": [
+    298,
+    298
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Tidy up messages after an interruption.</strong> Without mid-turn continuation, cancel the unfinished generation, keep the messages and tool states confirmed as complete, and submit a new request. Handle unfinished output as the interface specifies, so that half-written arguments are never treated as an executable call.</li></ol>",
+   "lines": [
+    299,
+    299
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li><strong>Receive routine events in batches.</strong> Supplementary information goes into the queue and is submitted together at the end of the current cycle or at a designated safe point, with a record of which events have been processed.</li></ol>",
+   "lines": [
+    300,
+    300
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the contact-lookup example, the complete call is written to the trajectory first; when the user switches tasks, the Harness adds a status response saying the lookup is still running, then submits the weather request. The contact result arrives later and enters the context as a new event tagged with its source and task identifier, after which the Agent continues drafting the email. Because the original call has already received a status response, the later result uses the event form agreed on by the adapter, preserving the call–result pairing.</p>",
+   "lines": [
+    302,
+    302
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A status response describes only current execution progress. Steps that depend on the contact data must wait until the real result arrives. The task manager can store states such as <code>running</code>, <code>completed</code>, <code>cancelled</code>, and <code>failed</code>, and check that dependencies are satisfied before sending a reply or running later tools.</p>",
+   "lines": [
+    304,
+    304
+   ]
+  }
+ ]
+}

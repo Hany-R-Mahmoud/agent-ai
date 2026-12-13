@@ -1,0 +1,87 @@
+{
+ "id": "hw-algo",
+ "heading": "The Division of Labor Between Hardware and Algorithms",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When autonomous desk tidying fails, teleoperation can first be used to check whether the hardware can do the task. Keep the camera, arm, gripper, desk layout, and acceptance conditions fixed, and let an operator take over the perception and control loop. If a person succeeds consistently over many rounds while the autonomous system keeps failing, this hardware can already handle the current task, and the bottleneck lies mainly in the algorithms and feedback of autonomous control. The priority then is to investigate object localization, skill selection, action timing, and failure recovery, so the autonomous system learns the corrections that work under teleoperation.</p>",
+   "lines": [
+    736,
+    736
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>XLeRobot supports teleoperation with a keyboard, an Xbox controller, and Switch Joy-Cons, and VR control can be tried out first in a simulated environment.<sup class=\"fn\" data-fn=\"ch6-1\"></sup> As the gripper nears the cup, the operator slows down; if the cup slips, the grasp point has to be corrected. If the gripper fails to pick up the paper, the operator looks again; when an object is in place, the operator takes a look to confirm. All of these observation-driven corrections are worth recording in the demonstration data. Later, when the robot operates autonomously, it must likewise be able to detect slips and missed grasps.</p>",
+   "lines": [
+    738,
+    738
+   ],
+   "notes": [
+    "ch6-1"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-11 ★: Teleoperating a Real XLeRobot to Tidy a Desk</strong></p>",
+   "lines": [
+    740,
+    740
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In an XLeRobot workspace that has passed calibration, joint-limit, and emergency-stop checks, place a red cup, a tray, yellow scrap paper, and a bin. Using one calibrated teleoperation method, perform the fixed task: &quot;Put the red cup in the tray, put the yellow scrap paper in the bin, and finally confirm the state of the desk.&quot; Repeat for several rounds, recording the camera feed, operator input, arm state, action timing, failed grasps, and retry counts.</p>",
+   "lines": [
+    742,
+    742
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>At the end of each round, confirm that the cup is inside the tray, the paper is inside the bin, and the arm has returned to a safe pose, and review the records of collisions, out-of-bounds motion, and manual intervention throughout. Analyzing at which step failures occurred, how the operator recovered, and the final result together yields a baseline against which autonomous control can be compared.</p>",
+   "lines": [
+    744,
+    744
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Simulation experiments, by contrast, make it easy to vary the number and initial positions of objects repeatedly and to study the control process alone under a known state. A 2D desktop model can represent approaching an object, carrying it to the target, and moving on to the next object as three phases, describing control overhead by the number of steps to completion and path length.</p>",
+   "lines": [
+    746,
+    746
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-12 ★: Establishing an Ideal Control Baseline for the Same Task in Simulation</strong></p>",
+   "lines": [
+    748,
+    748
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>On a 2D desktop, randomly generate object positions and target positions, and let a controller read the coordinates directly, approach each object in turn, move it to its target, and then handle the next object. Vary the initial positions and the number of objects, and compare success rate, steps to completion, and path length.</p>",
+   "lines": [
+    750,
+    750
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>First, follow the complete trajectory of a single object: the controller enters the carrying phase when it reaches the object, and the completed count increments only when it reaches the target. Then increase the number of objects and check that every object passes through both of these arrival conditions. The accompanying 2D simulation places 1, 2, 3, and 4 objects under each of five random seeds and runs 512 episodes for each combination, and all 10,240 episodes are completed. The controller can read coordinates directly, and moving objects does not depend on a real gripper.</p>",
+   "lines": [
+    752,
+    752
+   ],
+   "quote": true
+  }
+ ]
+}

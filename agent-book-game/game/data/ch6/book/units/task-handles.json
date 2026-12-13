@@ -1,0 +1,30 @@
+{
+ "id": "task-handles",
+ "heading": "Designing asynchronous tools around task handles",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Designing asynchronous tools around task handles.</strong></p>",
+   "lines": [
+    306,
+    306
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For newly designed long-running tools, I prefer to define &quot;start&quot; as a complete operation that immediately returns a real task handle. The model can then distinguish &quot;started&quot; from &quot;finished,&quot; and later queries, cancellations, and result events share a common basis for correlation. For example, <code>initiate_phone_call</code> starts a phone task and returns a task identifier with the status &quot;dialing&quot;; <code>phone_call_connected</code> and <code>phone_call_ended</code> report when the call connects and when it ends.</p>",
+   "lines": [
+    308,
+    308
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The tool description should say clearly: &quot;This tool starts a phone-call task and returns a task ID on success. You can continue with other matters; call progress and the final outcome are delivered as separate events.&quot; The tool name signals that this is a start operation, while the return structure and later events show how the task proceeds and ends. The system then provides interfaces for querying, cancelling, and resuming by task ID, so the model knows what it can still do.</p>",
+   "lines": [
+    310,
+    310
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "computer-use",
+ "heading": "Computer Use: GUI Automation Agents",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose you ask an Agent to change the shipping address on a web page. It must first find the address field, type the new address, and then confirm from what the page displays that the change was saved. If a login dialog pops up just before a click, then even though the button in the previous screenshot has not moved, the target of that click has changed. Computer Use operates browsers, spreadsheets, or system settings through the screen, mouse, and keyboard, and its core challenge is making every action keep up with the interface actually in front of it.</p>",
+   "lines": [
+    587,
+    587
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Follow the <strong>Perceive-Think-Act</strong> loop in Figure 6-12 and consider what the model must confirm before typing the new address. It chooses where to click based on the screenshot and task progress; the Harness checks the arguments and permissions, then passes the action to the execution layer. A successful click only means the click was sent. Where the input focus lands in the next screenshot is what determines whether it is safe to type the address next.</p>",
+   "lines": [
+    589,
+    589
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-12.svg\" width=\"900\" height=\"693\" alt=\"Figure 6-12: Computer Use Agent's Perceive-Think-Act Loop\" loading=\"lazy\"><figcaption>Figure 6-12: Computer Use Agent's Perceive-Think-Act Loop</figcaption></figure>",
+   "lines": [
+    591,
+    591
+   ],
+   "w": 900,
+   "h": 693
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once the address is filled in, how should the assistant tell the executor which &quot;Save&quot; button to click? Screen coordinates and element numbers can both identify the target, but they place different demands on the model and the tools.</p>",
+   "lines": [
+    593,
+    593
+   ]
+  }
+ ]
+}

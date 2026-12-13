@@ -1,0 +1,76 @@
+{
+ "id": "world-cu",
+ "heading": "World Models for Computer Use",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Once it has timely observations, the Agent still has to choose an action and wait for it to execute. The OSWorld-Human study compares Agents' operating efficiency with human trajectories and analyzes sources of time cost such as redundant steps and model calls<sup class=\"fn\" data-fn=\"ch6-osworld-human\"></sup>.</p>",
+   "lines": [
+    692,
+    692
+   ],
+   "notes": [
+    "ch6-osworld-human"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A world model gives planning a prediction of an action's consequences. Desktop state can include windows, focus, scroll position, input contents, and loading progress; information such as permissions and network results has to be filled in through the corresponding interfaces. From the currently available state and a candidate action, the model predicts the next state:</p>",
+   "lines": [
+    694,
+    694
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">当前状态 + click / type / scroll / wait → 预测的下一状态</code></pre>",
+   "lines": [
+    696,
+    698
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(That is: current state + click / type / scroll / wait → predicted next state.)</p>",
+   "lines": [
+    700,
+    700
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When people use a computer, they often anticipate the next step before clicking; if the interface behaves as expected they carry on, and only when something unexpected happens do they stop to check. A world model can give an Agent a similar basis for speculative execution: the planner compares candidate actions in advance, prepares later steps while a page is loading, and continues once the real state is confirmed, reducing the wait caused by replanning from scratch after every click. For example, when creating a new Python file in VS Code and writing hello world, the expected changes include a new file appearing in the file tree, the editor containing the code, and the saved status updating. After execution, check these changes: if they match expectations, continue; if they deviate, relocate the target and replan.</p>",
+   "lines": [
+    702,
+    702
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Operations such as deleting files also need independent execution conditions: whether the target is correct, whether deletion is allowed, whether it can be undone, and whether the user must confirm. Prediction helps in understanding the likely outcome, while actual permissions and business conditions are checked by the execution layer.</p>",
+   "lines": [
+    704,
+    704
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Latent-state prediction in Photon-1.</strong> In July 2026, Induction Labs introduced Photon-1, which encodes video frames as discrete latent tokens and learns state changes by predicting subsequent tokens. The company disclosed that its pretraining used about 30,000 H200 GPU hours. State prediction happens in the latent tokens, and an auxiliary image generator turns them back into viewable frames so people can inspect the predictions. Planning and action generation can use the internal representation directly, avoiding the cost of generating a full screenshot at every step.<sup class=\"fn\" data-fn=\"ch6-20\"></sup></p>",
+   "lines": [
+    706,
+    706
+   ],
+   "notes": [
+    "ch6-20"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The approach goes on to learn instruction and action formats through fine-tuning: it first predicts the state it wants to reach, then generates the operations that lead there, and improves task performance through online training in virtual machines. Action-conditioned fine-tuning, in turn, is used to predict how the desktop changes after a given operation. These two uses connect to planning and simulation respectively, showing how state representations can take part in Computer Use.</p>",
+   "lines": [
+    708,
+    708
+   ]
+  }
+ ]
+}

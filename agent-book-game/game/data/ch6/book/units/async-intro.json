@@ -1,0 +1,14 @@
+{
+ "id": "async-intro",
+ "heading": "Async and Event-Driven: When the World Comes Looking for You",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Chapter 4 introduced perception, execution, and collaboration tools; this section continues with event-trigger tools and user-communication tools. Event-trigger tools bring environmental changes to the Agent, while communication tools let the Agent reach the user as a task progresses. The Harness associates these inputs and outputs with the running tasks, forming an event loop that keeps working.</p>",
+   "lines": [
+    34,
+    34
+   ]
+  }
+ ]
+}

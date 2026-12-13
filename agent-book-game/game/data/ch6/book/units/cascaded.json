@@ -1,0 +1,112 @@
+{
+ "id": "cascaded",
+ "heading": "Paradigm 1 · Cascaded Pipeline",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A cascaded system splits a voice conversation into several modules. Voice activity detection (VAD) identifies speech segments in the audio, and endpointing logic decides when to submit a segment; automatic speech recognition (ASR) converts the audio into text; the LLM understands the request and generates a reply; and text-to-speech (TTS) turns the reply into playable audio. Figure 6-7 shows the basic structure, executed in sequence.</p>",
+   "lines": [
+    407,
+    407
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-7.svg\" width=\"900\" height=\"920\" alt=\"Figure 6-7: Serial Voice Agent Pipeline\" loading=\"lazy\"><figcaption>Figure 6-7: Serial Voice Agent Pipeline</figcaption></figure>",
+   "lines": [
+    409,
+    409
+   ],
+   "w": 900,
+   "h": 920
+  },
+  {
+   "kind": "p",
+   "html": "<p>Acoustic VAD finds the stretches where someone is speaking, so later recognition can skip long silences. Yet the same pause means different things after &quot;I'd like to book…&quot; and after &quot;Are there any tickets Thursday morning?&quot; Semantic VAD (semantic endpoint detection) can keep listening in the first case and hand the utterance to the dialogue model only in the second. This is sparsification of voice observation over time: a continuous stream of sound triggers reasoning at only a few moments. Whether to speak is up to the model that hears the utterance; it may also keep listening, or look up flights first.</p>",
+   "lines": [
+    411,
+    411
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Module</th>\n<th>Role</th>\n<th>Common sources of waiting or error</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>VAD and endpointing</td>\n<td>Detect speech; decide when to submit</td>\n<td>Silence thresholds, noise, and pauses mid-utterance</td>\n</tr>\n<tr>\n<td>ASR</td>\n<td>Convert audio to text</td>\n<td>Decoding time; recognizing names and proper nouns</td>\n</tr>\n<tr>\n<td>LLM</td>\n<td>Understand, reason, and generate the reply</td>\n<td>Request queuing; generating the first segment of the reply</td>\n</tr>\n<tr>\n<td>TTS and playback</td>\n<td>Synthesize audio and deliver it to the speaker</td>\n<td>First-packet synthesis, network transfer, and playback buffering</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    413,
+    418
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In a fully serial implementation, after the user finishes speaking they must wait in turn for endpoint confirmation, transcription, reply generation, and the first audio segment. In the example in Figure 6-8, 1.4 seconds have passed by the time the user hears the first sound of the reply, and the longest single stretch is waiting for the system to confirm that the user has finished (500 milliseconds). Even if transcription were cut from 100 milliseconds to 50, the user would wait only 50 milliseconds less.</p>",
+   "lines": [
+    420,
+    420
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-8.svg\" width=\"900\" height=\"610\" alt=\"Figure 6-8: Latency Waterfall: Serial Accumulation of Total Response Time\" loading=\"lazy\"><figcaption>Figure 6-8: Latency Waterfall: Serial Accumulation of Total Response Time</figcaption></figure>",
+   "lines": [
+    422,
+    422
+   ],
+   "w": 900,
+   "h": 610
+  },
+  {
+   "kind": "p",
+   "html": "<p>Service load also adds queuing delay. Figure 6-9 uses the M/M/1 single-server model to illustrate this relationship: with Poisson arrivals, exponentially distributed service times, a mean service time of <math><mi>S</mi></math>, and utilization <math><mrow><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow></math>, the mean total time including service and queuing is <math><mrow><mi>W</mi><mo>=</mo><mi>S</mi><mi>/</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math>. With <math><mrow><mi>S</mi><mo>=</mo><mn>1</mn></mrow></math> second, raising utilization from 0.5 to 0.8 raises the mean total time from 2 seconds to 5. Service itself still averages 1 second; the extra 3 seconds are all spent in the queue. As requests approach capacity, short bursts of traffic build up a backlog.</p>",
+   "lines": [
+    424,
+    424
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-9.svg\" width=\"900\" height=\"640\" alt=\"Figure 6-9: Single-Server Utilization and Mean Total Time (Queuing Plus Service)\" loading=\"lazy\"><figcaption>Figure 6-9: Single-Server Utilization and Mean Total Time (Queuing Plus Service)</figcaption></figure>",
+   "lines": [
+    426,
+    426
+   ],
+   "w": 900,
+   "h": 640
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-4 ★: Build a Traditional Voice Agent</strong></p>",
+   "lines": [
+    428,
+    428
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose the assistant is reading out Thursday's flights and you cut in to correct it: &quot;Wait, I want to book Friday.&quot; The browser sends the microphone audio to the backend over WebSocket. As soon as Silero VAD detects that you have started speaking, the backend emits <code>speech_start</code>, and the browser immediately stops playback and clears the queued old audio. At this point the assistant does not yet know which day you changed to. Only after you finish and the silence exceeds the default 500 milliseconds does the backend emit <code>speech_end</code> and hand the speech to a local Whisper tiny model for transcription.</p>",
+   "lines": [
+    430,
+    430
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once Doubao starts returning text, how long is it before the user hears the answer? In the record of one replayed recording, transcription took 2.710 seconds. Doubao returned its first token 0.749 seconds after the request was sent, and the complete answer only at 0.792 seconds. The replay program waited until all the text had arrived before handing it to Fish S1 for synthesis; another 2.819 seconds passed before the backend received the first batch of audio. Adding up these three serial stages, counted from the endpoint decision, gives about <strong>6.321 seconds</strong>. The archived report says 6.279 seconds because it used the time to the first token in place of the time to generate the whole answer.</p>",
+   "lines": [
+    432,
+    432
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>These 6.321 seconds cover only backend processing. Before them, the user must wait for silence detection to decide the utterance is over; after them, the audio still has to reach the browser and start playing.</p>",
+   "lines": [
+    434,
+    434
+   ],
+   "quote": true
+  }
+ ]
+}

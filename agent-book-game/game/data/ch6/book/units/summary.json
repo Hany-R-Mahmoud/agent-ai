@@ -1,0 +1,54 @@
+{
+ "id": "summary",
+ "heading": "Chapter Summary",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Return to the flight-change call from the start of the chapter. While the background was searching for flights, the user added a baggage requirement. Even if the search result arrives after the user's message, it may answer the old question. The event queue must preserve each message's source, task identifier, and order, so that the foreground can pick up new requirements by priority and decide whether the original search can continue, should be cancelled, or must be rerun with new conditions. This is a problem of <strong>timing</strong>, and simply switching the request to voice does not solve it.</p>",
+   "lines": [
+    872,
+    872
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Voice adds another layer of requirements. While reading out a fare, the assistant must still hear the user cut in, and once the date changes, it should stop the outdated announcement. Cascaded and end-to-end describe how sound passes through recognition, reasoning, and generation; full-duplex describes whether the user and the assistant can listen and speak at the same time.</p>",
+   "lines": [
+    874,
+    874
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Move to a screen or a robotic arm and the same problem remains; only the <strong>form of observation and action</strong> changes. Button coordinates taken from the previous screenshot must be relocated after the page refreshes; a robotic arm can predict a short segment of continuous motion at a time for smoother joint movement, but the longer the segment, the harder it is to respond to changes mid-execution. High-level planning, skills, and low-level control work on different timescales, and whether the cup actually ended up in the tray still requires another look at the desk. Putting these interactions side by side reveals the sequence they share:</p>",
+   "lines": [
+    876,
+    876
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">获取观测\n  → 判断当前状态与执行时机\n  → 选择回复或动作\n  → 执行并取得环境反馈\n  → 继续、修正、重试、停止或重新规划</code></pre>",
+   "lines": [
+    878,
+    884
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(That is: obtain an observation → judge the current state and the timing of execution → choose a reply or an action → execute and obtain feedback from the environment → continue, correct, retry, stop, or replan.)</p>",
+   "lines": [
+    886,
+    886
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This sequence helps locate faults. If the old quote keeps playing after the user cuts in, check who is responsible for waking the foreground, whether playback can be preempted, and which safe point the cancellation signal reached. If playback stops promptly but the old date is still reported, trace the search result along the handoff between foreground and background. Once it is fixed, how do you show that it gets things right across many more calls? From here, the book turns to improving capabilities. Chapter 7 first explains how to design tasks, record failures, and compare changes; post-training, continual evolution, and multi-agent collaboration all rely on this evaluation methodology.</p>",
+   "lines": [
+    888,
+    888
+   ]
+  }
+ ]
+}

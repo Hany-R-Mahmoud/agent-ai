@@ -1,0 +1,22 @@
+{
+ "id": "opening",
+ "heading": "Chapter opening",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>When the underlying model is fixed, reorganizing or expanding the observation and action interfaces is often one of the most effective engineering levers for improving an Agent's task performance.</strong> In the previous chapters, the Agent usually waited for the user to finish speaking, then looked things up, called tools, and replied. While it waited for tool results, however, the user and the outside environment kept changing.</p>",
+   "lines": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose a user asks an assistant to change a flight. While the assistant is checking flights with the airline's agent, the user sends another message: &quot;I have one more bag to check.&quot; The airline agent is still talking, and the fare on the screen may change too. The assistant needs to ask promptly whether the fare includes checked baggage, and it must also watch whether the quote it just heard is still valid. Two design questions arise here: through which channels can the assistant learn about a change, and when can it react? This chapter first discusses emails and tool results that arrive asynchronously, then turns to continuous speech, changing screens, and the feedback a robot gets from its own actions.</p>",
+   "lines": [
+    5,
+    5
+   ]
+  }
+ ]
+}

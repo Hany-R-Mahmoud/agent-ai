@@ -4,7 +4,12 @@ Costs are in normal-input-token units and left unrounded (plain float math, so a
 """
 
 
+from families.cache_cost_latency import solve as solve_latency
+
+
 def solve(case, ctx):
+    if case.get("mode") == "latency":
+        return solve_latency(case, ctx)
     prefix = case["prefixTokens"]
     ttl = case["timeToLiveMinutes"]
     written_at = None

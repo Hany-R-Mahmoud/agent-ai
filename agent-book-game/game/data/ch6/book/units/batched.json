@@ -1,0 +1,119 @@
+{
+ "id": "batched",
+ "heading": "Handling batched events one by one",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Handling batched events one by one.</strong></p>",
+   "lines": [
+    312,
+    312
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When several events enter the context at once, the model may respond only to the last one and overlook requirements raised earlier. The runtime should keep a separate processing state for each, so that conditions not yet addressed stay visible. The prompt can ask the model to check each item, and a status bar lists the information not yet handled:</p>",
+   "lines": [
+    314,
+    314
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">[未处理事件 1/4] database_query 结果：……\n[未处理事件 2/4] 用户补充：只看北京地区的数据\n[未处理事件 3/4] 系统提醒：报告截止时间还有 30 分钟\n[未处理事件 4/4] 用户询问：进度如何？</code></pre>",
+   "lines": [
+    316,
+    321
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(The four lines read: unprocessed event 1/4, the <code>database_query</code> result; 2/4, a user note to look only at data for the Beijing region; 3/4, a system reminder that the report is due in 30 minutes; 4/4, the user asking how it is going.)</p>",
+   "lines": [
+    323,
+    323
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A batch summary can note &quot;1 tool result, 2 user messages, 1 system reminder.&quot; The runtime further links events to task constraints: the region condition updates the query scope, the deadline affects scheduling, and the progress question needs a reply. After processing, it records each item as done, waiting, or needing clarification, and unresolved items carry over to the next round.</p>",
+   "lines": [
+    325,
+    325
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same task number ties together the start, the progress reports, and the final execution result. If someone asks to stop midway, check whether a cancellation receipt exists under that number.</p>",
+   "lines": [
+    327,
+    327
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-2 ★★★: Asynchronous Agent with Parallel Execution and Interruption Capabilities</strong></p>",
+   "lines": [
+    329,
+    329
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment first validates the asynchronous runtime, then connects a model to check its decisions. The accompanying run record completes four scenarios with real operating-system subprocesses, with event scheduling and reporting driven by a deterministic script.</p>",
+   "lines": [
+    331,
+    331
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Background execution with immediate response.</strong> Start an analysis process that runs for several seconds and return a task identifier immediately; answer a question about the current time while waiting, and receive the analysis result when it finishes.</li></ol>",
+   "lines": [
+    333,
+    333
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Queuing and batching.</strong> During a long task, add &quot;reply in Japanese&quot; and then &quot;turn it into a webpage&quot;; when the task finishes, process the result and both requests as one batch. The script produces Japanese HTML.</li></ol>",
+   "lines": [
+    334,
+    334
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Cancellation and resumption.</strong> Demonstrate that receiving &quot;stop the analysis&quot; interrupts the model turn still being generated and requires every running background task to stop. Here the script issues the interruption, and only one analysis process, T1, is running at the time. At 0.803 seconds the interruption event records T1's progress as 18%; only at 0.806 seconds does the system record its exit code, −15. T2, started immediately afterward, is a new task. The result received at 4.436 seconds belongs to T2; T1 never triggers a completion callback.</li></ol>",
+   "lines": [
+    335,
+    335
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Parallel tasks and progress-based decisions.</strong> Start three analysis processes at once, advancing by 3%, 2%, and 1% per logical time step. In this experiment's parallel progress record, when the fastest, T1, finishes, the query receipts show T2 at 68% and T3 at 34%. Following Figure 6-5, tasks at or below 50% progress are cancelled. The script cancels only T3 and ultimately receives the results of T1 and T2. This shows that the same runtime can both honor a stop that applies to the whole batch and keep parallel work that is still useful.</li></ol>",
+   "lines": [
+    336,
+    336
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-5.svg\" width=\"900\" height=\"723\" alt=\"Figure 6-5: Experiment 6-2 Asynchronous Agent Interruption and Recovery\" loading=\"lazy\"><figcaption>Figure 6-5: Experiment 6-2 Asynchronous Agent Interruption and Recovery</figcaption></figure>",
+   "lines": [
+    338,
+    338
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 723
+  }
+ ]
+}

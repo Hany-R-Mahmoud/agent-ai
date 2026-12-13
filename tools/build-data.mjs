@@ -24,7 +24,7 @@ function prepare(inputs) {
     const e = labStars[id];
     const line = e?.line ?? bookLine;
     const m = /^> \*\*Experiment (\S+) (★+):/.exec(bookText[line - 1] ?? '');
-    if (!legacy && !e && !m) continue;
+    if (!legacy && !e && (!m || !sourceExperiments.length)) continue; // a card with no experiment of its own (phone-agent) sits beside another card's star line
     if (!e || !sourceExperiments.includes(m?.[1])) problems.push(bookFile + ': lab-stars: invalid source line ' + line + ' for ' + id);
     else if (m[2].length !== e.stars) problems.push(bookFile + ': lab-stars: incorrect star count for ' + id + ' at line ' + line);
   }

@@ -1,0 +1,22 @@
+{
+ "id": "voice-intro",
+ "heading": "Voice: The Most Natural Human-Machine Interface",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Voice lets users describe what they need, add conditions, and confirm results even while their hands or eyes are busy with other work. Voice input methods convert dictation into text, while a voice Agent goes further and manages the conversation, tool calls, and reply playback; both can support the whisper coding described in the Introduction.</p>",
+   "lines": [
+    387,
+    387
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This section covers two uses: the user talking directly to an Agent, and an Agent communicating with outside parties on the user's behalf. The former centers on recognition, response, and barge-in; the latter must also complete identity confirmation, business inquiries, and decisions during the call.</p>",
+   "lines": [
+    389,
+    389
+   ]
+  }
+ ]
+}

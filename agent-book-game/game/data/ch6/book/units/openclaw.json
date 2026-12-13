@@ -1,0 +1,105 @@
+{
+ "id": "openclaw",
+ "heading": "Implementing Event-Driven Mechanisms in OpenClaw",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>OpenClaw connects messaging channels through its Gateway and routes events to the Agent runtime. Its automation mechanisms include entry points such as internal Hooks, scheduled jobs, Heartbeat, and external Webhooks<sup class=\"fn\" data-fn=\"ch6-automation\"></sup>. They can be understood by what triggers them:</p>",
+   "lines": [
+    56,
+    56
+   ],
+   "notes": [
+    "ch6-automation"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Hooks</strong> respond to events inside the framework, such as session creation, reset, or changes in the run lifecycle.</li></ul>",
+   "lines": [
+    58,
+    58
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Cron (scheduled jobs)</strong> runs work at specified times or intervals. For example, <code>0 9 * * 5</code> fires at 9 a.m. every Friday in the configured time zone.</li></ul>",
+   "lines": [
+    59,
+    59
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Heartbeat</strong> wakes the Agent periodically to check for items that need attention.</li></ul>",
+   "lines": [
+    60,
+    60
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Webhooks (external callbacks)</strong> receive events submitted by external services and trigger processing after authentication and routing.</li></ul>",
+   "lines": [
+    61,
+    61
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A weekly report suits a fixed schedule, ongoing to-dos can be checked periodically, and new emails and service callbacks can use push to shorten the delay before they are noticed.</p>",
+   "lines": [
+    63,
+    63
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Call events in PineClaw.</strong> Pine AI makes phone calls on the user's behalf to negotiate bills, cancel subscriptions, and handle insurance claims. PineClaw brings these phone tasks into OpenClaw. A call usually lasts a while, and the user may need to step in during it:</p>",
+   "lines": [
+    65,
+    65
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Identity verification.</strong> The representative asks the account holder to verify their identity, for example by entering a security code or a one-time password.</li></ul>",
+   "lines": [
+    67,
+    67
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Three-way calls.</strong> The representative asks to speak directly with the account holder, so the user must be notified promptly to join.</li></ul>",
+   "lines": [
+    68,
+    68
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Decision confirmation.</strong> When the representative proposes an alternative, the foreground judges whether it is acceptable based on this particular request and the user's past preferences. When the user needs to decide, it sends them the specific options while continuing to check other terms with the representative.</li></ul>",
+   "lines": [
+    69,
+    69
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose, for example, the representative needs the account holder to join a three-way call. The sooner the notification arrives, the less time both parties spend waiting on the line. The PineClaw case uses a Channel mechanism to connect call events between the Gateway and the Pine API: call connected, user input needed, and call ended each enter the event stream, and the Agent updates the task and notifies the user accordingly.</p>",
+   "lines": [
+    71,
+    71
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>In my view, timely proactive service is best achieved by having the event source notify the Agent when its state changes.</strong> Once a notification arrives through a channel, the Harness finds the corresponding task and checks whether the event is a duplicate or has expired; then the model decides the next step. If the user needs to verify their identity, the interface should open a trusted authentication entry point, and the verification result is sent back to the original task as a new event.</p>",
+   "lines": [
+    73,
+    73
+   ]
+  }
+ ]
+}

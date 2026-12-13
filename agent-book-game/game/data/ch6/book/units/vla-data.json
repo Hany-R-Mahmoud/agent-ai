@@ -1,0 +1,54 @@
+{
+ "id": "vla-data",
+ "heading": "Data and Deployment Conditions for VLAs",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Turning &quot;pick up the cup&quot; into reliable action requires dealing with several kinds of differences at once:</p>",
+   "lines": [
+    816,
+    816
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Coverage of the training data</strong>: robot action demonstrations are far scarcer than internet text and images. Knowing what a &quot;cup&quot; is still leaves the question of how much force to apply, which takes actual grasping experience. Demonstrations need to cover the cup's material, shape, pose, and friction conditions. The same grasp direction can produce different results on a ceramic mug and on a soft paper cup.</li></ul>",
+   "lines": [
+    818,
+    818
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Learning objectives for actions and consequences</strong>: behavior cloning mainly learns what action the demonstrator would take under the current conditions. To compare the consequences of several actions, state prediction or evaluation of action outcomes can be added.</li></ul>",
+   "lines": [
+    819,
+    819
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Robot embodiment and interfaces</strong>: degrees of freedom, coordinate frames, gripper design, and actuator latency determine how actions land on the hardware. Transferring a policy requires matching the action representation, calibration parameters, and control cycle.</li></ul>",
+   "lines": [
+    820,
+    820
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Freshness of observations</strong>: while an action chunk executes, objects may be moved, occluded, or knocked over. The system must specify when to obtain new observations and when to use them to update the remaining actions.</li></ul>",
+   "lines": [
+    821,
+    821
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These conditions link visual recognition, skill control, and environmental change. Liquid in the cup affects how fast it can be carried, a power cord on the edge of the desk changes the feasible paths, and the contact between paper and desk affects how it can be gripped. If the planner can compare these consequences in advance, it has more to go on when choosing a skill.</p>",
+   "lines": [
+    823,
+    823
+   ]
+  }
+ ]
+}

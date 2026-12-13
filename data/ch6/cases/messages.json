@@ -1,0 +1,130 @@
+{
+  "chapter": "ch6",
+  "family": "messages",
+  "cases": [
+    {
+      "id": "C6-S025-1",
+      "tag": "messages",
+      "rules": [
+        "C6-K19",
+        "C6-K20"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You help with email."
+        },
+        {
+          "role": "user",
+          "content": "Draft a note to Lee."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "c1",
+              "name": "search_contacts",
+              "arguments": "{\"name\": \"Lee\"}"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": "Wait, first check tomorrow's weather."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "w1",
+              "name": "get_weather",
+              "arguments": "{\"day\": \"tomorrow\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "w1",
+          "result_of": "get_weather",
+          "content": "{\"forecast\": \"rain\"}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "c1",
+          "result_of": "search_contacts",
+          "content": "{\"email\": \"lee@example.com\"}"
+        },
+        {
+          "role": "assistant",
+          "content": "Rain tomorrow. I have Lee's address."
+        }
+      ]
+    },
+    {
+      "id": "C6-S025-2",
+      "tag": "messages",
+      "rules": [
+        "C6-K19",
+        "C6-K20"
+      ],
+      "ask": "Is this message list ready to send for the next model call? Name each defect and its index.",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You help book hotels."
+        },
+        {
+          "role": "user",
+          "content": "Find a hotel for Friday."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "h1",
+              "name": "search_hotels",
+              "arguments": "{\"night\": \"Friday\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "h1",
+          "result_of": "search_hotels",
+          "content": "{\"status\": \"running\", \"task_id\": \"T1\"}"
+        },
+        {
+          "role": "user",
+          "content": "Also check the weather."
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "w1",
+              "name": "get_weather",
+              "arguments": "{\"day\": \"Friday\"}"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "w1",
+          "result_of": "get_weather",
+          "content": "{\"forecast\": \"sun\"}"
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "h1",
+          "result_of": "search_hotels",
+          "content": "{\"hotels\": 3}"
+        },
+        {
+          "role": "assistant",
+          "content": "Sunny Friday; three hotels found."
+        }
+      ]
+    }
+  ]
+}

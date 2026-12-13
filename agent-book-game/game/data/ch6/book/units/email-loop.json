@@ -1,0 +1,132 @@
+{
+ "id": "email-loop",
+ "heading": "Building a Basic Loop from Email Events",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose the process handling new email suddenly restarts. The email's identifier helps it find the original message, but cannot tell it whether the previous reply was sent. From enqueuing, reading the email, and calling tools to updating the mailbox or notifying the user, it is best to record every write operation and the receipt it returns under the same email. After a restart, if the system finds a request that was sent but has no receipt, it first verifies the actual state of the mailbox, then decides whether to resend.</p>",
+   "lines": [
+    261,
+    261
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-1 ★★★: Event-Driven Email Processing Agent</strong></p>",
+   "lines": [
+    263,
+    263
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses a test mailbox as the entry point to practice event registration, queuing, and task processing. First, turn new emails into structured events and process them in order of arrival; then connect tools for email history, attachment reading, knowledge lookup, and notifications. Follow a meeting invitation through Figure 6-4: in the event loop, find the two steps of calendar-conflict checking and drafting, then look in the persistence layer for this email's processing record.</p>",
+   "lines": [
+    265,
+    265
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-4.svg\" width=\"900\" height=\"1020\" alt=\"Figure 6-4: Experiment 6-1 Event-Driven Agent Architecture\" loading=\"lazy\"><figcaption>Figure 6-4: Experiment 6-1 Event-Driven Agent Architecture</figcaption></figure>",
+   "lines": [
+    267,
+    267
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 1020
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same queue can be extended to many sources: incoming email, IM or SMS messages, GitHub PR and Issue updates, timers, external Webhooks, and internal events such as the user going offline, process timeouts, and resource alerts. Each adapter verifies its source and adds correlation information, and processing results are written back by event identifier.</p>",
+   "lines": [
+    269,
+    269
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Acceptance uses three test emails: a meeting invitation triggers a calendar-conflict check and produces an accept or decline draft; a customer complaint triggers key-information extraction, a high-priority flag, and a user notification; a marketing email is archived by rule.</p>",
+   "lines": [
+    271,
+    271
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The accompanying records so far cover verification against the interface documentation and an authentication probe; connecting the test mailbox still awaits valid credentials.</p>",
+   "lines": [
+    273,
+    273
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Extension (optional): multisource ingress and fault injection.</strong> In addition to the test mailbox, connect a local Webhook endpoint and an SQS queue (a local simulation will do). Each adapter verifies its source, builds an envelope, and acknowledges the source only after writing to the ingress log; the runtime reads events from the log and processes them in thread order. Then inject three kinds of faults:</p>",
+   "lines": [
+    275,
+    275
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Duplicate delivery.</strong> The Webhook endpoint receives two requests with the same delivery ID; only one event appears in the log.</li></ol>",
+   "lines": [
+    277,
+    277
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Crash before acknowledgment.</strong> The adapter is killed after writing to the log but before deleting the SQS message; after the message becomes visible again and is received a second time, the log still contains only one event.</li></ol>",
+   "lines": [
+    278,
+    278
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Crash before the receipt.</strong> The runtime is killed after sending a reply but before recording the receipt, and replays from the log on restart. If the channel supports idempotency keys, or the sent message can be looked up (for example, in the mailbox's sent folder), the same reply is not sent twice; for a channel that offers neither, the reply can only be marked as awaiting human confirmation.</li></ol>",
+   "lines": [
+    279,
+    279
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>All three faults should leave records in the log: which delivery was deduplicated, which message was received again, and which reply was verified and not resent.</p>",
+   "lines": [
+    281,
+    281
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The accompanying code for this extension runs offline and needs no API key. Both the test mailbox and the SQS queue are simulated with local files, separate from the real mailbox above that is awaiting credentials; the simulated queue preserves visibility timeouts, receipt handles, and ordering within a message group. Crashes are produced by the parent process killing the child process at a specified point. Each reply channel demonstrates one approach: email checks the sent folder, app chat uses an idempotency key, and SMS has neither. To reproduce, go to <code>chapter6/agent-with-event-trigger</code> and run <code>python multisource_demo.py</code>; the terminal prints, item by item, the log records left by the three faults. In the accompanying run record, all three fault checks passed.</p>",
+   "lines": [
+    283,
+    283
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The email queue establishes the basis for sequential processing. Next, we add long-running tools and discuss how to accept new requirements, cancel tasks, and resume work while waiting.</p>",
+   "lines": [
+    286,
+    286
+   ]
+  }
+ ]
+}

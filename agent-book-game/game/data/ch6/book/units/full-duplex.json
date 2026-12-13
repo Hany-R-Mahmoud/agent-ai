@@ -1,0 +1,54 @@
+{
+ "id": "full-duplex",
+ "heading": "Paradigm 3 · Full-Duplex Interactive Models",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A full-duplex system listens while it speaks, and the improvement people notice most readily is how alive the conversation feels. Read the sentence &quot;I'd like a ticket for Wednesday… no, Thursday&quot;: the pause in the middle leaves room for the self-correction, and if the assistant has already started reading out Wednesday's flights, it should stop when it hears &quot;no, Thursday.&quot; Another kind of timing: while the other party is still explaining their itinerary, a brief, light acknowledgment lets them know the assistant is listening. Only by receiving audio continuously does a system have the chance to make these choices among speaking, listening, pausing, and calling tools. Simultaneous interpretation likewise requires input and output to overlap.</p>",
+   "lines": [
+    477,
+    477
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Moshi</strong>, released by Kyutai in 2024, models the user's and the model's audio streams separately, using parallel streams to represent overlapping speech and interruption<sup class=\"fn\" data-fn=\"ch6-moshi\"></sup>. By keeping these temporal relationships in its input, the model can learn when to respond and when to keep listening.</p>",
+   "lines": [
+    479,
+    479
+   ],
+   "notes": [
+    "ch6-moshi"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Thinking Machines Lab's interaction model slices continuous input and output into short blocks of equal length, each covering 200 milliseconds, called a micro-turn<sup class=\"fn\" data-fn=\"ch6-14\"></sup>. Look at the second cell on the timeline in Figure 6-10: the assistant is still saying &quot;Thurs-,&quot; and the user's &quot;no,&quot; correcting the date, is already coming in. By the third cell, the assistant has stopped and is still listening as the user finishes saying &quot;Friday.&quot;</p>",
+   "lines": [
+    481,
+    481
+   ],
+   "notes": [
+    "ch6-14"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-10.svg\" width=\"900\" height=\"442\" alt=\"Figure 6-10: Full-Duplex Voice Input, Output, and 200-Millisecond Micro-Turns\" loading=\"lazy\"><figcaption>Figure 6-10: Full-Duplex Voice Input, Output, and 200-Millisecond Micro-Turns</figcaption></figure>",
+   "lines": [
+    483,
+    483
+   ],
+   "w": 900,
+   "h": 442
+  },
+  {
+   "kind": "p",
+   "html": "<p>Now read the lower half of the figure. The two parties on the call hear two streams of sound that can overlap, but the model can process input blocks and generate output blocks alternately along a single sequence. Silence occupies a cell too, so the assistant can listen for a while before speaking. The 200 milliseconds in the figure is this implementation's block length; the time from the user's barge-in until the speaker actually stops also includes processing time and playback buffering.</p>",
+   "lines": [
+    485,
+    485
+   ]
+  }
+ ]
+}

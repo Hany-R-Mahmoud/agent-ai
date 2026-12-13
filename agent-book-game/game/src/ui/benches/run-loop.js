@@ -4,6 +4,11 @@
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { check } from '../../engine/families/run-loop.js';
+import * as av from './run-loop-act-verify.js';
+import { keepDesk } from './keep-desk.js';
+
+const isAv = (c) => c?.mode === 'act-verify'; // run-loop-act-verify.js
+const keepAv = keepDesk('.capsule.av-capsule', 'av');
 
 const DIALS = ['modelCalls', 'toolMessages', 'totalMessages'];
 const FIELDS = [...DIALS, 'outcome'];
@@ -23,8 +28,8 @@ const what = (r) => (isFinal(r) ? t('loop.final') : tagsOf(r).join(', '));
 
 // build = {modelCalls, toolMessages, totalMessages, outcome} (null until the player places it: 0 is a real answer) and
 // copy = the test lane's roll. `held` = {tool} while a lane tool is in hand.
-const init = (c) => ({ modelCalls: null, toolMessages: null, totalMessages: null, outcome: null, copy: structuredClone(c.modelReplies) });
-const engineBuild = ({ build }) => Object.fromEntries(Object.entries(build).filter(([, v]) => v !== null));
+const init = (c) => isAv(c) ? av.init(c) : ({ modelCalls: null, toolMessages: null, totalMessages: null, outcome: null, copy: structuredClone(c.modelReplies) });
+const engineBuild = ({ build }) => (build.av ? av.engineBuild({ build }) : Object.fromEntries(Object.entries(build).filter(([, v]) => v !== null)));
 
 const usable = (tool, reply, copy) => ({
   cut: copy.length > 1,
@@ -33,7 +38,9 @@ const usable = (tool, reply, copy) => ({
   less: tagsOf(reply).length > 0,
 })[tool];
 
-function legal({ build, held }) {
+function legal(ctx) {
+  if (isAv(ctx.case)) return av.legal(ctx);
+  const { build, held } = ctx;
   const out = [...DIALS.flatMap((d) => STEPS.map((n) => ({ id: `dial:${d}:${n}` }))), { id: 'flag:answered' }, { id: 'flag:round_limit' }];
   out.push(...TOOLS.filter((x) => x !== held?.tool).map((x) => ({ id: `pick:${x}` })));
   if (held) {
@@ -53,6 +60,7 @@ function edit(copy, tool, i) {
 }
 
 function act(ctx, id) {
+  if (isAv(ctx.case)) return av.act(ctx, id);
   const [kind, a, b] = id.split(':');
   const { build } = ctx;
   if (kind === 'dial') build[a] = Math.min(MAX_DIAL, Math.max(0, (build[a] ?? 0) + Number(b)));
@@ -66,6 +74,7 @@ function act(ctx, id) {
 
 // K8 tags of a commit, and of a dial or flag as it would sit once placed. Lane edits carry none (the what-if gives no tag).
 function tags(ctx, id) {
+  if (isAv(ctx.case)) return id === 'send' ? ctx.fam.actionTags(ctx.case, engineBuild(ctx)) : [];
   const kind = id.split(':')[0];
   if (kind === 'send') return ctx.fam.actionTags(ctx.case, engineBuild(ctx));
   if (kind !== 'dial' && kind !== 'flag') return [];
@@ -85,6 +94,7 @@ function probeLines(c, k) {
 // Ruling (`left` is an array): each of the four fields right, or wrong with the way it is off (never the key's value), K8.
 // Probe slip (`left` null): where the copy ends.
 export function effects({ case: c, build }, consequence, left = null) {
+  if (isAv(c)) return av.effects({ case: c, build }, consequence, left);
   if (left === null) return consequence ? probeLines(c, consequence) : [];
   const { fields, answer } = check(c, engineBuild({ build }));
   const off = (f) => (f === 'outcome' ? 'loop.wrongOut' : build[f] > answer[f] ? 'loop.high' : 'loop.low');
@@ -98,9 +108,9 @@ export default {
   tags,
   engineBuild,
   desk: (game) => desk(game),
-  maxProbes: 1, // one what-if per case (concept): a copy of the roll, never the real one
+  maxProbes: ({ case: c }) => (isAv(c) ? 0 : 1), // one what-if per case (concept): a copy of the roll, never the real one; act-verify has none
   effects,
-  after: (root, game) => after(root, game),
+  after: (root, game) => (isAv(game.state.case) ? keepAv(root, game) : after(root, game)),
 };
 
 const icon = (markup) => {
@@ -118,6 +128,7 @@ const ICONS = {
 };
 
 function desk(game) {
+  if (isAv(game.state.case)) return av.desk(game);
   const s = game.state;
   const c = s.case;
   const b = s.build;

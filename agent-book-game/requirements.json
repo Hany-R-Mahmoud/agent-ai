@@ -362,6 +362,15 @@
       "check": {
         "kind": "play"
       }
+    },
+    {
+      "id": "R41",
+      "text": "Build Chapter 6, Interaction: Expanding the Observation and Action Spaces, as a book hall area with 53 reading units, 13 challenges, 14 written thought questions and 14 optional labs in book order. Add the latency mode to the cache-cost family and the act-verify mode to the run-loop family. Source: 06-agent-book-ch6/execution-prompt.md, section 1.",
+      "source": "user",
+      "quote": "أنا عايز أغطي محتويات الكتاب كُلّه",
+      "check": {
+        "kind": "play"
+      }
     }
   ],
   "ruleSources": [

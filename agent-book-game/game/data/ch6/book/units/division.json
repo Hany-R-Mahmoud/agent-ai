@@ -1,0 +1,41 @@
+{
+ "id": "division",
+ "heading": "Division of Labor and Upgrade Path",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>I value one engineering advantage of the fast/slow split: interaction capability and reasoning capability can evolve separately.</strong> When a stronger reasoning model is released, the system can swap out the background. The background thus keeps pace with progress in reasoning models, while the foreground can keep improving the experience of listening, responding, and handling barge-in. The foreground needs to understand the task and the user's additions, while the background concentrates on longer reasoning, planning, and execution.</p>",
+   "lines": [
+    559,
+    559
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When reasoning models are iterating quickly and the team needs to keep upgrading business capabilities, I prefer a replaceable fast/slow split.</strong> It spares the team from retraining the entire voice system every time the reasoning model is upgraded. A more tightly coupled design is worth adopting when intermediate reasoning needs to control expression more directly and the corresponding training resources are available.</p>",
+   "lines": [
+    561,
+    561
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Pine AI's voice Agent uses an architecture in which fast thinking in the foreground works with slow thinking in the background. Its public article reports a first-place result on the τ²-bench voice track and describes how it combines continuous calls, business reasoning, and tool operation<sup class=\"fn\" data-fn=\"ch6-17\"></sup>.</p>",
+   "lines": [
+    563,
+    563
+   ],
+   "notes": [
+    "ch6-17"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To make sense of these combinations, it helps to distinguish three design dimensions: the <strong>audio path</strong> determines whether the model processes sound directly or hands off through a transcript; <strong>listen–speak timing</strong> determines whether input and output proceed in turns or in parallel; and the <strong>cognitive division of labor</strong> determines how real-time interaction and deep reasoning share state and exchange results. A system can process audio directly and remain full-duplex while handing complex tasks to a separate background model. Thinking Machines Lab's interaction model and GPT-Live both demonstrate this kind of combination.</p>",
+   "lines": [
+    565,
+    565
+   ]
+  }
+ ]
+}

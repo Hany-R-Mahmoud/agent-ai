@@ -1,0 +1,54 @@
+{
+ "agent-with-event-trigger": {
+  "stars": 3,
+  "line": 263
+ },
+ "async-agent": {
+  "stars": 3,
+  "line": 329
+ },
+ "astra-async-steering": {
+  "stars": 3,
+  "line": 363
+ },
+ "live-audio": {
+  "stars": 1,
+  "line": 428
+ },
+ "streaming-speech": {
+  "stars": 1,
+  "line": 451
+ },
+ "end-to-end-speech": {
+  "stars": 2,
+  "line": 467
+ },
+ "voice-tool-routing": {
+  "stars": 2,
+  "line": 502
+ },
+ "controllable-tts": {
+  "stars": 2,
+  "line": 577
+ },
+ "claude-computer-use-native": {
+  "stars": 1,
+  "line": 607
+ },
+ "computer-use-open-model": {
+  "stars": 1,
+  "line": 663
+ },
+ "xlerobot-teleoperation": {
+  "stars": 1,
+  "line": 740
+ },
+ "gemini-xlerobot-navigation": {
+  "stars": 2,
+  "line": 788
+ },
+ "rgb-sim2real-grasping": {
+  "stars": 3,
+  "line": 862
+ }
+}

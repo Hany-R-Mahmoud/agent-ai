@@ -1,0 +1,33 @@
+{
+ "id": "timing",
+ "heading": "Interaction Timing: From Cascaded to Full-Duplex",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In its introduction to GPT-Live, OpenAI reviewed three kinds of voice interaction: cascaded, turn-based audio models, and full-duplex<sup class=\"fn\" data-fn=\"ch6-12\"></sup>. This progression gradually hands the ongoing judgment of &quot;when to speak and when to keep listening&quot; to the model. A cascaded system relies mainly on endpointing logic to arrange handoffs, while a full-duplex model can draw on continuous sound and conversational state to handle overlap, pauses, and interruptions.</p>",
+   "lines": [
+    393,
+    393
+   ],
+   "notes": [
+    "ch6-12"
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Paradigm</th>\n<th>Core structure</th>\n<th>Capabilities it makes easy</th>\n<th>Main design problems</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Cascaded</td>\n<td>VAD, ASR, LLM, and TTS as separate stages</td>\n<td>Swapping modules independently; inspecting inputs and outputs stage by stage</td>\n<td>Latency between modules; acoustic information lost in transcription</td>\n</tr>\n<tr>\n<td>Turn-based end-to-end audio model</td>\n<td>The model receives and generates audio directly</td>\n<td>Using intonation, emotion, and similar cues to shape the reply</td>\n<td>Detecting the end of an utterance, switching turns, and timing the response</td>\n</tr>\n<tr>\n<td>Full-duplex</td>\n<td>Continuously receives audio while generating output</td>\n<td>Overlapping speech, backchannels, barge-in, and continuous interaction</td>\n<td>Continuous state, output control, and interaction evaluation</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    395,
+    399
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Whether the model processes audio directly, whether input and output are streamed, and whether it can listen and speak at the same time are capabilities that can be examined separately. A cascaded system can add streaming modules and interruption control; the interaction rhythm of an end-to-end model depends on its specific design.</p>",
+   "lines": [
+    401,
+    401
+   ]
+  }
+ ]
+}

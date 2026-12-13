@@ -1,0 +1,78 @@
+{
+  "chapter": "ch6",
+  "family": "sort-bins",
+  "answers": [
+    {
+      "id": "C6-S018-1",
+      "assignments": {
+        "card-1": "cancel",
+        "card-2": "queue",
+        "card-3": "parallel",
+        "card-4": "cancel",
+        "card-5": "queue",
+        "card-6": "queue",
+        "card-7": "parallel"
+      }
+    },
+    {
+      "id": "C6-S018-2",
+      "assignments": {
+        "card-1": "queue",
+        "card-2": "cancel",
+        "card-3": "parallel",
+        "card-4": "queue",
+        "card-5": "cancel",
+        "card-6": "parallel",
+        "card-7": "queue"
+      }
+    },
+    {
+      "id": "C6-S060-1",
+      "assignments": {
+        "card-1": "index",
+        "card-2": "som",
+        "card-3": "coords",
+        "card-4": "index",
+        "card-5": "som",
+        "card-6": "coords",
+        "card-7": "index"
+      }
+    },
+    {
+      "id": "C6-S060-2",
+      "assignments": {
+        "card-1": "som",
+        "card-2": "index",
+        "card-3": "coords",
+        "card-4": "som",
+        "card-5": "index",
+        "card-6": "coords",
+        "card-7": "index"
+      }
+    },
+    {
+      "id": "C6-S069-1",
+      "assignments": {
+        "card-1": "planning",
+        "card-2": "skill",
+        "card-3": "low",
+        "card-4": "planning",
+        "card-5": "skill",
+        "card-6": "low",
+        "card-7": "low"
+      }
+    },
+    {
+      "id": "C6-S069-2",
+      "assignments": {
+        "card-1": "skill",
+        "card-2": "planning",
+        "card-3": "low",
+        "card-4": "planning",
+        "card-5": "low",
+        "card-6": "skill",
+        "card-7": "skill"
+      }
+    }
+  ]
+}

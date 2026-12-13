@@ -1,0 +1,214 @@
+{
+  "chapter": "ch6",
+  "family": "retry-ledger",
+  "cases": [
+    {
+      "id": "C6-S015-1",
+      "tag": "retry-ledger",
+      "rules": [
+        "C6-K14",
+        "C6-K10",
+        "C6-K12"
+      ],
+      "ask": "Each event reaches the adapter in order. What does the log do with each one, and how many events end up in it?",
+      "story": "One refund reaches the system through the payment callback, a Kafka event and the app chat.",
+      "retentionHours": 168,
+      "requests": [
+        {
+          "id": "r1",
+          "key": "pay:dlv_81",
+          "args": "refund 12345 succeeded",
+          "hour": 0
+        },
+        {
+          "id": "r2",
+          "key": "pay:dlv_81",
+          "args": "refund 12345 succeeded",
+          "hour": 0
+        },
+        {
+          "id": "r3",
+          "key": "kafka:orders-3:41",
+          "args": "refund 12345 succeeded",
+          "hour": 0
+        },
+        {
+          "id": "r4",
+          "key": "app:msg_1029",
+          "args": "I would like a refund",
+          "hour": 1
+        },
+        {
+          "id": "r5",
+          "key": "app:msg_1029",
+          "args": "I would like a refund",
+          "hour": 1
+        },
+        {
+          "id": "r6",
+          "key": "app:msg_1030",
+          "args": "I would like a refund",
+          "hour": 1
+        }
+      ]
+    },
+    {
+      "id": "C6-S015-2",
+      "tag": "retry-ledger",
+      "rules": [
+        "C6-K14",
+        "C6-K10",
+        "C6-K12"
+      ],
+      "ask": "Each event reaches the adapter in order. What does the log do with each one, and how many events end up in it?",
+      "story": "A queue, a chat group and two adapters that share one business key deliver events for order 88.",
+      "retentionHours": 168,
+      "requests": [
+        {
+          "id": "q1",
+          "key": "sqs:msg-77",
+          "args": "order 88 shipped",
+          "hour": 0
+        },
+        {
+          "id": "q2",
+          "key": "sqs:msg-77",
+          "args": "order 88 shipped",
+          "hour": 0
+        },
+        {
+          "id": "q3",
+          "key": "wecom:evt-301",
+          "args": "supervisor clicked Approve on card 9",
+          "hour": 2
+        },
+        {
+          "id": "q4",
+          "key": "wecom:evt-301",
+          "args": "supervisor clicked Approve on card 9",
+          "hour": 2
+        },
+        {
+          "id": "q5",
+          "key": "refund:88:succeeded",
+          "args": "refund 88 succeeded",
+          "hour": 3
+        },
+        {
+          "id": "q6",
+          "key": "refund:88:succeeded",
+          "args": "refund 88 succeeded",
+          "hour": 3
+        },
+        {
+          "id": "q7",
+          "key": "app:msg-2001",
+          "args": "never mind, I will exchange it",
+          "hour": 4
+        }
+      ]
+    },
+    {
+      "id": "C6-S022-1",
+      "tag": "retry-ledger",
+      "rules": [
+        "C6-K18"
+      ],
+      "ask": "The runtime restarts and replays its log. What happens to each send, and how many messages go out in the end?",
+      "story": "The runtime sent replies, then crashed before it stored the receipts. App chat takes an idempotency key, email has a sent folder to check, SMS has neither.",
+      "retentionHours": 168,
+      "requests": [
+        {
+          "id": "r1",
+          "key": "reply:app:conv_88:1",
+          "args": "Your refund is approved.",
+          "hour": 0
+        },
+        {
+          "id": "r2",
+          "key": "reply:app:conv_88:1",
+          "args": "Your refund is approved.",
+          "hour": 0
+        },
+        {
+          "id": "r3",
+          "key": "sent:mail_5521",
+          "args": "We are checking your complaint.",
+          "hour": 0
+        },
+        {
+          "id": "r4",
+          "key": "sent:mail_5521",
+          "args": "We are checking your complaint.",
+          "hour": 0
+        },
+        {
+          "id": "r5",
+          "key": null,
+          "args": "Your code is 4821.",
+          "hour": 1
+        },
+        {
+          "id": "r6",
+          "key": null,
+          "args": "Your code is 4821.",
+          "hour": 1
+        }
+      ]
+    },
+    {
+      "id": "C6-S022-2",
+      "tag": "retry-ledger",
+      "rules": [
+        "C6-K18"
+      ],
+      "ask": "The runtime restarts and replays its log. What happens to each send, and how many messages go out in the end?",
+      "story": "Another run crashed before the receipts. Only the SMS reply has no key and no way to look it up.",
+      "retentionHours": 168,
+      "requests": [
+        {
+          "id": "q1",
+          "key": "reply:app:conv_90:3",
+          "args": "Sorry, the room is booked.",
+          "hour": 0
+        },
+        {
+          "id": "q2",
+          "key": "reply:app:conv_90:3",
+          "args": "Sorry, the room is booked.",
+          "hour": 1
+        },
+        {
+          "id": "q3",
+          "key": null,
+          "args": "Verification code 5532.",
+          "hour": 1
+        },
+        {
+          "id": "q4",
+          "key": "sent:mail_7003",
+          "args": "Meeting accepted for Tuesday.",
+          "hour": 2
+        },
+        {
+          "id": "q5",
+          "key": "sent:mail_7003",
+          "args": "Meeting accepted for Tuesday.",
+          "hour": 2
+        },
+        {
+          "id": "q6",
+          "key": "reply:app:conv_90:4",
+          "args": "Anything else?",
+          "hour": 3
+        },
+        {
+          "id": "q7",
+          "key": "reply:app:conv_90:4",
+          "args": "Anything else?",
+          "hour": 3
+        }
+      ]
+    }
+  ]
+}

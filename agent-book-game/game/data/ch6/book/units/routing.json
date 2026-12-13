@@ -1,0 +1,57 @@
+{
+ "id": "routing",
+ "heading": "Urgency and routing",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Urgency and routing.</strong></p>",
+   "lines": [
+    245,
+    245
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Event types provide initial clues: <code>user.interrupt</code>, trusted supervisor instructions, and system alerts can go into a high-priority lane; <code>user.input</code>, <code>agent.input</code>, <code>tool.result</code>, and <code>timer.trigger</code> are judged further based on content and task state. When a sender calls their message &quot;urgent&quot; in the body, the system still determines permissions based on verified identity and rules.</p>",
+   "lines": [
+    247,
+    247
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For routing decisions that require understanding what a message means, I recommend a lightweight classification model: &quot;Stop right now&quot; maps to cancellation, &quot;What's the weather today?&quot; may suit parallel processing, and &quot;Please write the report in Chinese&quot; usually goes into the current task's supplementary queue. Explicit stop entry points are handled directly by the runtime, and semantic classification is used for the remaining messages that require understanding.</p>",
+   "lines": [
+    249,
+    249
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A general-purpose model can also label messages, but even to output a two-word label like &quot;needs handling,&quot; it still has to read the task description and the message content. Making that judgment for every new message means call costs grow with message volume, and a genuinely urgent message also has to wait for the model's label before it can move on. TypeSafe's Jev is built specifically for this kind of judgment task, where the options are given in advance. Given a message and the current task state, it returns the probability of each option in parallel at lower cost and latency.<sup class=\"fn\" data-fn=\"ch6-jev\"></sup></p>",
+   "lines": [
+    251,
+    251
+   ],
+   "notes": [
+    "ch6-jev"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The observation-space sparsification discussed in Chapter 1 determines here which messages trigger a new round of reasoning. Take Feishu messages and GitHub Issue comments as an example: the program can first filter duplicate notifications by event ID, then let Jev judge whether a new message supplements an existing task or makes a new request that the main model must handle. On reading &quot;adding the reproduction steps I mentioned yesterday,&quot; the model need only judge that this is a supplementary note. Which Issue it supplements, the program can read directly from the ID attached to the comment.</p>",
+   "lines": [
+    253,
+    253
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Even when the model reports a high probability, it may be overconfident. For example, 100 messages may all be judged &quot;supplements an existing task&quot; with a probability of about 90%, while only 60 of them actually are. Automatically merging this batch into existing tasks would miss what the other 40 messages were really for.</p>",
+   "lines": [
+    255,
+    255
+   ]
+  }
+ ]
+}

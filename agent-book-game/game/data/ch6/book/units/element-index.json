@@ -1,0 +1,64 @@
+{
+ "id": "element-index",
+ "heading": "Structured element indexing",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Structured element indexing.</strong></p>",
+   "lines": [
+    623,
+    623
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The browser can also provide another kind of clue. The Document Object Model (DOM) describes which elements the page contains and how they are nested, layout information gives where elements are displayed, and the accessibility tree preserves the roles and accessible names that assistive technologies need. For example, if a button showing only a magnifying-glass icon has been given the accessible name &quot;Search,&quot; the Agent has a chance to find it by role and name. In approaches such as browser-use, the system can obtain element information through browser debugging interfaces such as the Chrome DevTools Protocol (CDP), identify input fields, buttons, and links, and then number the actionable elements on the current page. In Figure 6-14, the model has selected [2] in the upper right of the page. How does this number become a click on the Submit button?</p>",
+   "lines": [
+    625,
+    625
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-14.svg\" width=\"900\" height=\"1037\" alt=\"Figure 6-14: Set-of-Mark vs. Structured Element Indexing (browser-use Implementation)\" loading=\"lazy\"><figcaption>Figure 6-14: Set-of-Mark vs. Structured Element Indexing (browser-use Implementation)</figcaption></figure>",
+   "lines": [
+    627,
+    627
+   ],
+   "w": 900,
+   "h": 1037
+  },
+  {
+   "kind": "p",
+   "html": "<p>The process can be divided into four steps: read the DOM, layout, and any available accessibility information; filter for interactive elements; build a numbering map for the current page; and give the model the element descriptions together with an annotated screenshot where needed. For example, the model might see the following four numbered elements:</p>",
+   "lines": [
+    629,
+    629
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">截图中标有 [1]、[2]、[3]、[4]\n\n[1] &lt;input type=&quot;text&quot; placeholder=&quot;Search&quot; aria-label=&quot;Search&quot; /&gt;\n[2] &lt;button id=&quot;submit-btn&quot; aria-label=&quot;Submit form&quot; /&gt;\n[3] &lt;input type=&quot;text&quot; placeholder=&quot;Enter your name&quot; value=&quot;&quot; /&gt;\n[4] &lt;a href=&quot;/docs&quot; aria-label=&quot;Documentation&quot; /&gt;</code></pre>",
+   "lines": [
+    631,
+    638
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(The first line notes that the screenshot is marked with [1], [2], [3], and [4].)</p>",
+   "lines": [
+    640,
+    640
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After the model chooses a number, the execution layer resolves it to an element reference or coordinates, checks that the target is still visible and interactive, and then performs the operation. After the page refreshes, scrolls, or dynamically inserts elements, the map must be updated to avoid using stale numbers. Structured indexing can draw on tags, roles, and text, whereas canvases, occlusion, or incomplete semantic markup require judgment from the screenshot. The more elements listed and the larger the screenshot, the more information goes into the context.</p>",
+   "lines": [
+    642,
+    642
+   ]
+  }
+ ]
+}

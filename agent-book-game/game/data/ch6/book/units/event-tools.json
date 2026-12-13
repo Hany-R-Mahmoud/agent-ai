@@ -1,0 +1,62 @@
+{
+ "id": "event-tools",
+ "heading": "Event-Triggered Tools",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>If you ask an assistant to &quot;remind me when the client replies,&quot; how does it wake up at exactly the right moment tomorrow? First check whether the mailbox can push an event when mail arrives; for systems that can only be queried, the assistant has to remember when to check next. The three illustrative interfaces below hand these waiting conditions to the runtime for safekeeping, so the model can end its current round of work.</p>",
+   "lines": [
+    77,
+    77
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Timers</strong> (<code>set_timer</code>) wake a task at an agreed time. A one-shot timer suits &quot;call the bank next Monday at 10 a.m. to check on the mortgage&quot;; a recurring timer suits checking service health every hour. Waiting for a reply after sending an email, or redialing after hitting non-business hours, can also be scheduled with a timer. The interface needs to store the time zone, trigger condition, and task identifier, and provide a way to cancel or modify the timer. When an external service only supports queries, scheduled jobs can also handle progress polling.</p>",
+   "lines": [
+    79,
+    79
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Background task monitoring</strong> (<code>monitor_shell</code>) turns long-running commands into progress events. It returns a task identifier at startup, sends notifications on new output, keywords, or state changes while running, and reports the exit status and result when finished.</p>",
+   "lines": [
+    81,
+    81
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Having the model query progress repeatedly costs a model call even when nothing has changed; waiting only for the completion notice may miss a failure midway. I therefore recommend leaving monitoring to the runtime and waking the model only when useful progress, an error, or a stall appears. This lets the Agent keep communicating during a build while still stepping in promptly when something goes wrong. Monitoring rules can filter, merge, and rate-limit events so that not every log line triggers a model call.</p>",
+   "lines": [
+    83,
+    83
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, after the model subscribes to status updates for a pending ticket, it can end this round of reasoning and wait for a notification carrying the ticket number to wake it. If the other side only provides a query interface, the model can set a scheduled job for its next check. When the time comes, if the ticket is &quot;still in progress,&quot; it schedules another check; if the ticket has been resolved, it cancels further checks. In both approaches the runtime does the waiting, and the model makes a judgment only when a notification arrives or a timer expires.</p>",
+   "lines": [
+    85,
+    85
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>External event channels</strong> (<code>connect_channel</code>) subscribe to email, instant messages, or API callbacks. The channel adapter verifies the source, maps the service's own identifiers to threads and correlated objects, and submits events in a unified format; the &quot;Ingress Layer&quot; section below covers this in detail. PineClaw's call-status notifications belong to this category.</p>",
+   "lines": [
+    87,
+    87
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>All three tool types need clear trigger conditions, filtering rules, and event payloads. The payload should include the event identifier, time of occurrence, source, related task, and the necessary content, so the Agent can judge whether the event is still valid and what information the next step requires.</p>",
+   "lines": [
+    89,
+    89
+   ]
+  }
+ ]
+}

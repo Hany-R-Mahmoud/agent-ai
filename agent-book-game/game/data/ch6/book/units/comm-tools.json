@@ -1,0 +1,70 @@
+{
+ "id": "comm-tools",
+ "heading": "User Communication Tools",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Back to the flight-change task. A question to the airline agent, a confirmation message to the user that they can answer directly, and a note in the task record saying &quot;awaiting reply&quot; go to three different places. The user can step away for a while and come back when they need to add conditions, confirm a decision, or receive the result.</p>",
+   "lines": [
+    93,
+    93
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A conversation interface can display the final reply, tool progress, and execution results; communication tools, by contrast, explicitly specify the recipient, channel, message content, and attachments. The model decides what needs to be said, the Harness checks the target and permissions, and the messaging service handles delivery. The runtime can also route the final reply back to the original conversation automatically. The two approaches can work together.</p>",
+   "lines": [
+    95,
+    95
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>OpenClaw's multichannel interaction lets users send messages, wait for progress, and receive reminders as they would with a secretary. This &quot;human-like presence&quot; comes from persistent task state and timely communication. Users can continue a task in the channels they already use, while the Agent must keep identities, sessions, and message associations consistent.</p>",
+   "lines": [
+    97,
+    97
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The form of communication can also change with the task: brief progress updates use text, complex results come with images or files, information the user must fill in uses structured cards, and interactive deliverables use the generative UI introduced in Chapter 5. When a channel supports delivery or read receipts, the system stores that status; retries after failure, duplicate messages, and cross-channel synchronization also go into the delivery record.</p>",
+   "lines": [
+    99,
+    99
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Multichannel notification and user re-engagement.</strong></p>",
+   "lines": [
+    101,
+    101
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Instant messaging, SMS, email, phone calls, and app push notifications each suit different levels of urgency and different kinds of content. The Agent can choose a channel based on urgency, user preferences, the user's current status, and message length. A call event that needs immediate confirmation calls for a prompt alert, while a full report can be delivered by email or as an app link.</p>",
+   "lines": [
+    103,
+    103
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I once had an assistant watch hotel prices for the ATC conference. Every day at the same time, the assistant sent a message saying the price had not yet dropped to the target. Once the price dipped briefly, and the window was caught not by the assistant but by a script I had written. A brief low price can appear between two checks. Even if the assistant catches it in time, a late message may still cause the user to miss the booking. On days with no price drop, the scheduled checks can keep running without the user having to read the same message every day. Chapter 7 uses a five-minute price-drop window to test this kind of alert.</p>",
+   "lines": [
+    105,
+    105
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When a long task finishes, a notification brings the user back to the results page; daily summaries and weekly reports are sent on an agreed schedule. A multichannel strategy should also set rules for deduplication, quiet hours, and escalation—for example, whether to switch to another channel if the first alert goes unanswered. Notification records are linked to task state so that users can continue working from the message they received.</p>",
+   "lines": [
+    107,
+    107
+   ]
+  }
+ ]
+}

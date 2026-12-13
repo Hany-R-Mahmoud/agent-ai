@@ -1,0 +1,33 @@
+{
+ "id": "grounding-som",
+ "heading": "Visual Grounding",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>To have the model click a search box, the problem can be posed in two forms. One shows it a screenshot and asks it to report click coordinates. The other numbers the candidate targets and asks it to pick the search box; the numbers can be placed on candidate regions in the screenshot, or they can come from an element list provided by the browser. The three routes are introduced below. When choosing a number, the execution layer is responsible for mapping the number back to the actual target; when reporting coordinates directly, the model must also estimate the target's position, which places higher demands on grounding training and on adapting to screen resolution.</p>",
+   "lines": [
+    617,
+    617
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Set-of-Mark: visual annotation.</strong></p>",
+   "lines": [
+    619,
+    619
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Set-of-Mark (SoM) overlays referable numbers on an image, linking visual regions to the model's output. The original work generated candidate regions using segmentation and similar methods—for example, obtaining regions with SAM or SEEM and then placing marks on them. After the model chooses a number, the execution layer determines where to operate from the corresponding region. This method can be used for desktop software or game interfaces that lack a DOM, provided the control to be clicked falls within a numbered region and the model can see clearly which number it corresponds to.<sup class=\"fn\" data-fn=\"ch6-som\"></sup></p>",
+   "lines": [
+    621,
+    621
+   ],
+   "notes": [
+    "ch6-som"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "approach3",
+ "heading": "Approach 3: Formulation and Expression Advance Together",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The Step-Audio series provides two related examples. <strong>Modality-Grounded Reasoning Distillation (MGRD)</strong> concerns the information that reasoning relies on: it constructs and filters reasoning data around acoustic features such as pitch, rhythm, and intonation, and improves audio understanding through iterative distillation. In its reinforcement learning stage, Step-Audio R1 scores audio questions on two items: 0.8 points for a correct answer, plus 0.2 points for giving a reasoning process. The latter encourages the model to write out its grounds; whether the reasoning actually uses acoustic cues from the recording has to be checked during the earlier sample filtering.<sup class=\"fn\" data-fn=\"ch6-mgrd\"></sup></p>",
+   "lines": [
+    548,
+    548
+   ],
+   "notes": [
+    "ch6-mgrd"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Mind-Paced Speaking (MPS)</strong> concerns the timing of reasoning and expression. It uses a Formulation Brain and an Articulation Brain, letting the formulation process guide speech generation. Step-Audio R1.1's real-time solution adopts this method.<sup class=\"fn\" data-fn=\"ch6-mps\"></sup></p>",
+   "lines": [
+    550,
+    550
+   ],
+   "notes": [
+    "ch6-mps"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The two modules exchange information as they progress: formulation keeps moving forward, while articulation composes speech from the content already available and what has been said so far. This lets part of the expression overlap with later reasoning while keeping track of what has already been said.</p>",
+   "lines": [
+    552,
+    552
+   ]
+  }
+ ]
+}

@@ -1,7 +1,12 @@
 """run-loop: K8, at most maxRounds model calls; a reply without tool calls ends the loop."""
 
 
+from families.run_loop_act_verify import solve as solve_act_verify
+
+
 def solve(case, ctx):
+    if case.get("mode") == "act-verify":
+        return solve_act_verify(case, ctx)
     roles = ["system", "user"]
     calls = tools = 0
     outcome = "round_limit"

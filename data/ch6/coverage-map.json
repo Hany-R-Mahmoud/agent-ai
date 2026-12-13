@@ -1,0 +1,1650 @@
+{
+  "rule": "Required steps follow the book. Labs are optional and open outside the game.",
+  "unitCount": 53,
+  "stepCount": 94,
+  "requiredSteps": 80,
+  "linesCovered": "1-916",
+  "rooms": [
+    {
+      "id": "C6-room-mailroom",
+      "nameKey": "room.C6-room-mailroom",
+      "title": "Event Mailroom",
+      "steps": [
+        "C6-S001",
+        "C6-S020"
+      ],
+      "art": "ch6-mailroom.webp"
+    },
+    {
+      "id": "C6-room-asyncdesk",
+      "nameKey": "room.C6-room-asyncdesk",
+      "title": "Async Task Desk",
+      "steps": [
+        "C6-S021",
+        "C6-S031"
+      ],
+      "art": "ch6-asyncdesk.webp"
+    },
+    {
+      "id": "C6-room-voicebooth",
+      "nameKey": "room.C6-room-voicebooth",
+      "title": "Voice Booth",
+      "steps": [
+        "C6-S032",
+        "C6-S052"
+      ],
+      "art": "ch6-voicebooth.webp"
+    },
+    {
+      "id": "C6-room-screenlab",
+      "nameKey": "room.C6-room-screenlab",
+      "title": "Screen Lab",
+      "steps": [
+        "C6-S053",
+        "C6-S064"
+      ],
+      "art": "ch6-screenlab.webp"
+    },
+    {
+      "id": "C6-room-robotbay",
+      "nameKey": "room.C6-room-robotbay",
+      "title": "Robot Bay",
+      "steps": [
+        "C6-S065",
+        "C6-S094"
+      ],
+      "art": "ch6-robotbay.webp"
+    }
+  ],
+  "steps": [
+    {
+      "step": "C6-S001",
+      "type": "read",
+      "unit": "opening",
+      "lines": [
+        1,
+        6
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K01"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S002",
+      "type": "read",
+      "unit": "modality",
+      "lines": [
+        7,
+        31
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K02"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S003",
+      "type": "read",
+      "unit": "async-intro",
+      "lines": [
+        32,
+        35
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K03"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S004",
+      "type": "read",
+      "unit": "why-async",
+      "lines": [
+        36,
+        53
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K04"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S005",
+      "type": "read",
+      "unit": "openclaw",
+      "lines": [
+        54,
+        74
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K05"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S006",
+      "type": "read",
+      "unit": "event-tools",
+      "lines": [
+        75,
+        90
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K06"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S007",
+      "type": "read",
+      "unit": "comm-tools",
+      "lines": [
+        91,
+        108
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K07"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S008",
+      "type": "read",
+      "unit": "identity",
+      "lines": [
+        109,
+        132
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K08"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S009",
+      "type": "read",
+      "unit": "ingress-sources",
+      "lines": [
+        133,
+        149
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K09"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S010",
+      "type": "read",
+      "unit": "envelope",
+      "lines": [
+        150,
+        177
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K10"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S011",
+      "type": "read",
+      "unit": "threads",
+      "lines": [
+        178,
+        183
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K11"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S012",
+      "type": "read",
+      "unit": "ack",
+      "lines": [
+        184,
+        199
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K12"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S013",
+      "type": "read",
+      "unit": "backlog",
+      "lines": [
+        200,
+        207
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K13"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S014",
+      "type": "read",
+      "unit": "refund-flow",
+      "lines": [
+        208,
+        220
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K14"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S015",
+      "type": "challenge",
+      "unit": "refund-flow",
+      "lines": [
+        212,
+        213
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K14",
+        "C6-K10",
+        "C6-K12"
+      ],
+      "family": "retry-ledger",
+      "challenge": "ingress-dedupe",
+      "tag": "retry-ledger",
+      "firstPass": [
+        "C6-S015-1",
+        "C6-S015-2"
+      ],
+      "replay": [
+        "C6-S015-2"
+      ]
+    },
+    {
+      "step": "C6-S016",
+      "type": "read",
+      "unit": "event-loop",
+      "lines": [
+        221,
+        232
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K15"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S017",
+      "type": "read",
+      "unit": "strategies",
+      "lines": [
+        233,
+        244
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K16"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S018",
+      "type": "challenge",
+      "unit": "strategies",
+      "lines": [
+        235,
+        243
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K16"
+      ],
+      "family": "sort-bins",
+      "challenge": "event-strategy",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C6-S018-1",
+        "C6-S018-2"
+      ],
+      "replay": [
+        "C6-S018-2"
+      ]
+    },
+    {
+      "step": "C6-S019",
+      "type": "read",
+      "unit": "routing",
+      "lines": [
+        245,
+        258
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K17"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S020",
+      "type": "challenge",
+      "unit": "routing",
+      "lines": [
+        247,
+        247
+      ],
+      "required": true,
+      "room": "C6-room-mailroom",
+      "rules": [
+        "C6-K17",
+        "C6-K10"
+      ],
+      "family": "injection",
+      "challenge": "verified-priority",
+      "tag": "injection",
+      "firstPass": [
+        "C6-S020-1",
+        "C6-S020-2"
+      ],
+      "replay": [
+        "C6-S020-2"
+      ]
+    },
+    {
+      "step": "C6-S021",
+      "type": "read",
+      "unit": "email-loop",
+      "lines": [
+        259,
+        287
+      ],
+      "required": true,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K18"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S022",
+      "type": "challenge",
+      "unit": "email-loop",
+      "lines": [
+        261,
+        279
+      ],
+      "required": true,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K18"
+      ],
+      "family": "retry-ledger",
+      "challenge": "reply-replay",
+      "tag": "retry-ledger",
+      "firstPass": [
+        "C6-S022-1",
+        "C6-S022-2"
+      ],
+      "replay": [
+        "C6-S022-2"
+      ]
+    },
+    {
+      "step": "C6-S023",
+      "type": "lab",
+      "unit": "email-loop",
+      "lines": [
+        263,
+        263
+      ],
+      "required": false,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K18"
+      ],
+      "lab": "agent-with-event-trigger",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S024",
+      "type": "read",
+      "unit": "sync-compat",
+      "lines": [
+        288,
+        305
+      ],
+      "required": true,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K19"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S025",
+      "type": "challenge",
+      "unit": "sync-compat",
+      "lines": [
+        294,
+        302
+      ],
+      "required": true,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K19",
+        "C6-K20"
+      ],
+      "family": "messages",
+      "challenge": "status-pairing",
+      "tag": "messages",
+      "firstPass": [
+        "C6-S025-1",
+        "C6-S025-2"
+      ],
+      "replay": [
+        "C6-S025-2"
+      ]
+    },
+    {
+      "step": "C6-S026",
+      "type": "read",
+      "unit": "task-handles",
+      "lines": [
+        306,
+        311
+      ],
+      "required": true,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K20"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S027",
+      "type": "read",
+      "unit": "batched",
+      "lines": [
+        312,
+        340
+      ],
+      "required": true,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K21"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S028",
+      "type": "lab",
+      "unit": "batched",
+      "lines": [
+        329,
+        329
+      ],
+      "required": false,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K21"
+      ],
+      "lab": "async-agent",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S029",
+      "type": "read",
+      "unit": "astra",
+      "lines": [
+        341,
+        354
+      ],
+      "required": true,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K22"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S030",
+      "type": "read",
+      "unit": "reliable",
+      "lines": [
+        355,
+        384
+      ],
+      "required": true,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K23"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S031",
+      "type": "lab",
+      "unit": "reliable",
+      "lines": [
+        363,
+        363
+      ],
+      "required": false,
+      "room": "C6-room-asyncdesk",
+      "rules": [
+        "C6-K23"
+      ],
+      "lab": "astra-async-steering",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S032",
+      "type": "read",
+      "unit": "voice-intro",
+      "lines": [
+        385,
+        390
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K24"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S033",
+      "type": "read",
+      "unit": "timing",
+      "lines": [
+        391,
+        404
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K25"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S034",
+      "type": "read",
+      "unit": "cascaded",
+      "lines": [
+        405,
+        435
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K26"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S035",
+      "type": "challenge",
+      "unit": "cascaded",
+      "lines": [
+        420,
+        432
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K26"
+      ],
+      "family": "cache-cost",
+      "challenge": "serial-latency",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C6-S035-1",
+        "C6-S035-2"
+      ],
+      "replay": [
+        "C6-S035-2"
+      ]
+    },
+    {
+      "step": "C6-S036",
+      "type": "challenge",
+      "unit": "cascaded",
+      "lines": [
+        424,
+        424
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K26"
+      ],
+      "family": "cache-cost",
+      "challenge": "queue-delay",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C6-S036-1",
+        "C6-S036-2"
+      ],
+      "replay": [
+        "C6-S036-2"
+      ]
+    },
+    {
+      "step": "C6-S037",
+      "type": "lab",
+      "unit": "cascaded",
+      "lines": [
+        428,
+        428
+      ],
+      "required": false,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K26"
+      ],
+      "lab": "live-audio",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S038",
+      "type": "lab",
+      "unit": "cascaded",
+      "lines": [
+        428,
+        428
+      ],
+      "required": false,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K26"
+      ],
+      "lab": "phone-agent",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S039",
+      "type": "read",
+      "unit": "streaming-perception",
+      "lines": [
+        436,
+        458
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K27"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S040",
+      "type": "lab",
+      "unit": "streaming-perception",
+      "lines": [
+        451,
+        451
+      ],
+      "required": false,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K27"
+      ],
+      "lab": "streaming-speech",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S041",
+      "type": "read",
+      "unit": "omni",
+      "lines": [
+        459,
+        474
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K28"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S042",
+      "type": "lab",
+      "unit": "omni",
+      "lines": [
+        467,
+        467
+      ],
+      "required": false,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K28"
+      ],
+      "lab": "end-to-end-speech",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S043",
+      "type": "read",
+      "unit": "full-duplex",
+      "lines": [
+        475,
+        489
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K29"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S044",
+      "type": "read",
+      "unit": "cognitive",
+      "lines": [
+        490,
+        518
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K30"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S045",
+      "type": "challenge",
+      "unit": "cognitive",
+      "lines": [
+        494,
+        498
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K30"
+      ],
+      "family": "cache-cost",
+      "challenge": "foreground-background",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C6-S045-1",
+        "C6-S045-2"
+      ],
+      "replay": [
+        "C6-S045-2"
+      ]
+    },
+    {
+      "step": "C6-S046",
+      "type": "lab",
+      "unit": "cognitive",
+      "lines": [
+        502,
+        502
+      ],
+      "required": false,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K30"
+      ],
+      "lab": "voice-tool-routing",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S047",
+      "type": "read",
+      "unit": "approach1",
+      "lines": [
+        519,
+        524
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K31"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S048",
+      "type": "read",
+      "unit": "approach2",
+      "lines": [
+        525,
+        545
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K32"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S049",
+      "type": "read",
+      "unit": "approach3",
+      "lines": [
+        546,
+        556
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K33"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S050",
+      "type": "read",
+      "unit": "division",
+      "lines": [
+        557,
+        568
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K34"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S051",
+      "type": "read",
+      "unit": "tts",
+      "lines": [
+        569,
+        584
+      ],
+      "required": true,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K35"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S052",
+      "type": "lab",
+      "unit": "tts",
+      "lines": [
+        577,
+        577
+      ],
+      "required": false,
+      "room": "C6-room-voicebooth",
+      "rules": [
+        "C6-K35"
+      ],
+      "lab": "controllable-tts",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S053",
+      "type": "read",
+      "unit": "computer-use",
+      "lines": [
+        585,
+        594
+      ],
+      "required": true,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K36"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S054",
+      "type": "challenge",
+      "unit": "computer-use",
+      "lines": [
+        589,
+        589
+      ],
+      "required": true,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K36"
+      ],
+      "family": "run-loop",
+      "challenge": "click-verify",
+      "tag": "run-loop",
+      "firstPass": [
+        "C6-S054-1",
+        "C6-S054-2"
+      ],
+      "replay": [
+        "C6-S054-2"
+      ]
+    },
+    {
+      "step": "C6-S055",
+      "type": "read",
+      "unit": "action-space",
+      "lines": [
+        595,
+        614
+      ],
+      "required": true,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K37"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S056",
+      "type": "lab",
+      "unit": "action-space",
+      "lines": [
+        607,
+        607
+      ],
+      "required": false,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K37"
+      ],
+      "lab": "claude-computer-use-native",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S057",
+      "type": "read",
+      "unit": "grounding-som",
+      "lines": [
+        615,
+        622
+      ],
+      "required": true,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K38"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S058",
+      "type": "read",
+      "unit": "element-index",
+      "lines": [
+        623,
+        643
+      ],
+      "required": true,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K39"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S059",
+      "type": "read",
+      "unit": "coordinates",
+      "lines": [
+        644,
+        673
+      ],
+      "required": true,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K40"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S060",
+      "type": "challenge",
+      "unit": "coordinates",
+      "lines": [
+        617,
+        661
+      ],
+      "required": true,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K40",
+        "C6-K38",
+        "C6-K39"
+      ],
+      "family": "sort-bins",
+      "challenge": "grounding-route",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C6-S060-1",
+        "C6-S060-2"
+      ],
+      "replay": [
+        "C6-S060-2"
+      ]
+    },
+    {
+      "step": "C6-S061",
+      "type": "lab",
+      "unit": "coordinates",
+      "lines": [
+        663,
+        663
+      ],
+      "required": false,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K40"
+      ],
+      "lab": "computer-use-open-model",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S062",
+      "type": "read",
+      "unit": "aoi",
+      "lines": [
+        674,
+        689
+      ],
+      "required": true,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K41"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S063",
+      "type": "read",
+      "unit": "world-cu",
+      "lines": [
+        690,
+        713
+      ],
+      "required": true,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K42"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S064",
+      "type": "read",
+      "unit": "mobile",
+      "lines": [
+        714,
+        725
+      ],
+      "required": true,
+      "room": "C6-room-screenlab",
+      "rules": [
+        "C6-K43"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S065",
+      "type": "read",
+      "unit": "robot-intro",
+      "lines": [
+        726,
+        733
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K44"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S066",
+      "type": "read",
+      "unit": "hw-algo",
+      "lines": [
+        734,
+        753
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K45"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S067",
+      "type": "lab",
+      "unit": "hw-algo",
+      "lines": [
+        740,
+        740
+      ],
+      "required": false,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K45"
+      ],
+      "lab": "xlerobot-teleoperation",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S068",
+      "type": "read",
+      "unit": "control-layers",
+      "lines": [
+        754,
+        769
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K46"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S069",
+      "type": "challenge",
+      "unit": "control-layers",
+      "lines": [
+        756,
+        768
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K46"
+      ],
+      "family": "sort-bins",
+      "challenge": "control-layer",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C6-S069-1",
+        "C6-S069-2"
+      ],
+      "replay": [
+        "C6-S069-2"
+      ]
+    },
+    {
+      "step": "C6-S070",
+      "type": "read",
+      "unit": "planning",
+      "lines": [
+        770,
+        797
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K47"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S071",
+      "type": "challenge",
+      "unit": "planning",
+      "lines": [
+        786,
+        786
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K47"
+      ],
+      "family": "run-loop",
+      "challenge": "grasp-check",
+      "tag": "run-loop",
+      "firstPass": [
+        "C6-S071-1",
+        "C6-S071-2"
+      ],
+      "replay": [
+        "C6-S071-2"
+      ]
+    },
+    {
+      "step": "C6-S072",
+      "type": "challenge",
+      "unit": "planning",
+      "lines": [
+        792,
+        792
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K47"
+      ],
+      "family": "run-loop",
+      "challenge": "stop-rules",
+      "tag": "run-loop",
+      "firstPass": [
+        "C6-S072-1",
+        "C6-S072-2"
+      ],
+      "replay": [
+        "C6-S072-2"
+      ]
+    },
+    {
+      "step": "C6-S073",
+      "type": "lab",
+      "unit": "planning",
+      "lines": [
+        788,
+        788
+      ],
+      "required": false,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K47"
+      ],
+      "lab": "gemini-xlerobot-navigation",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S074",
+      "type": "read",
+      "unit": "vla",
+      "lines": [
+        798,
+        813
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K48"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S075",
+      "type": "read",
+      "unit": "vla-data",
+      "lines": [
+        814,
+        824
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K49"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S076",
+      "type": "read",
+      "unit": "world-models",
+      "lines": [
+        825,
+        855
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K50"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S077",
+      "type": "read",
+      "unit": "sim2real",
+      "lines": [
+        856,
+        869
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K51"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S078",
+      "type": "lab",
+      "unit": "sim2real",
+      "lines": [
+        862,
+        862
+      ],
+      "required": false,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K51"
+      ],
+      "lab": "rgb-sim2real-grasping",
+      "tag": "lab"
+    },
+    {
+      "step": "C6-S079",
+      "type": "read",
+      "unit": "summary",
+      "lines": [
+        870,
+        900
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K52"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S080",
+      "type": "read",
+      "unit": "questions",
+      "lines": [
+        901,
+        916
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K53"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C6-S081",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        903,
+        903
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K17",
+        "C6-K16",
+        "C6-K15"
+      ],
+      "question": "C6-Q1",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S082",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        904,
+        904
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K21",
+        "C6-K19",
+        "C6-K13"
+      ],
+      "question": "C6-Q2",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S083",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        905,
+        905
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K08",
+        "C6-K05",
+        "C6-K10"
+      ],
+      "question": "C6-Q3",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S084",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        906,
+        906
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K28",
+        "C6-K25",
+        "C6-K27"
+      ],
+      "question": "C6-Q4",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S085",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        907,
+        907
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K33",
+        "C6-K35",
+        "C6-K31"
+      ],
+      "question": "C6-Q5",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S086",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        908,
+        908
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K38",
+        "C6-K39",
+        "C6-K40"
+      ],
+      "question": "C6-Q6",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S087",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        909,
+        909
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K45",
+        "C6-K49",
+        "C6-K48"
+      ],
+      "question": "C6-Q7",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S088",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        910,
+        910
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K34",
+        "C6-K30",
+        "C6-K47"
+      ],
+      "question": "C6-Q8",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S089",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        911,
+        911
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K39",
+        "C6-K40",
+        "C6-K41"
+      ],
+      "question": "C6-Q9",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S090",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        912,
+        912
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K48",
+        "C6-K49",
+        "C6-K46"
+      ],
+      "question": "C6-Q10",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S091",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        913,
+        913
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K32",
+        "C6-K42",
+        "C6-K47"
+      ],
+      "question": "C6-Q11",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S092",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        914,
+        914
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K15",
+        "C6-K16",
+        "C6-K48"
+      ],
+      "question": "C6-Q12",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S093",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        915,
+        915
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K11",
+        "C6-K14",
+        "C6-K10"
+      ],
+      "question": "C6-Q13",
+      "tag": "question"
+    },
+    {
+      "step": "C6-S094",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        916,
+        916
+      ],
+      "required": true,
+      "room": "C6-room-robotbay",
+      "rules": [
+        "C6-K30",
+        "C6-K32",
+        "C6-K23"
+      ],
+      "question": "C6-Q14",
+      "tag": "question"
+    }
+  ]
+}

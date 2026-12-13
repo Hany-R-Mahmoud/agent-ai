@@ -1,0 +1,56 @@
+{
+ "id": "strategies",
+ "heading": "Three processing strategies",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Three processing strategies.</strong></p>",
+   "lines": [
+    233,
+    233
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 6-3 compares three choices for when a new event arrives. If it queues, the response time depends on when the next safe point comes; if the current task is cancelled, you must confirm which operations have already completed and where work can resume; if a separate loop is started, you must check whether the two tasks will contend for the same resources.</p>",
+   "lines": [
+    235,
+    235
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-3.svg\" width=\"900\" height=\"734\" alt=\"Figure 6-3: Three Strategies for Asynchronous Event Processing\" loading=\"lazy\"><figcaption>Figure 6-3: Three Strategies for Asynchronous Event Processing</figcaption></figure>",
+   "lines": [
+    237,
+    237
+   ],
+   "w": 900,
+   "h": 734
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Cancellation-Based Processing</strong> suits user stop commands and control events that need immediate handling. The runtime first stops dispatching related operations, sends stop signals to in-progress generation requests and cancellable tools, and then saves the completed messages, tool states, and cancellation receipts. The new event then enters the decision context. For example, when the user says &quot;Stop! I said the wrong thing,&quot; the system first restricts further execution, then reconfirms the task against the actual current state. Queue items not yet processed keep their identifiers and states and are reordered according to their correlation scope.</p>",
+   "lines": [
+    239,
+    239
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Queued Processing</strong> suits routine supplementary information and progress updates. The event enters the queue and is handed to the model together with the tool results at the next safe point. For example, if the user adds &quot;only show results from the last month&quot; during a search, the model reads the results and the new condition together when the search returns, then decides whether to filter or search again.</p>",
+   "lines": [
+    241,
+    241
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Parallel Processing</strong> suits requests that are independent of the main task and need a timely reply. For example, if the user asks about the weather during a large data analysis, the system can open a separate session to answer the question.</p>",
+   "lines": [
+    243,
+    243
+   ]
+  }
+ ]
+}

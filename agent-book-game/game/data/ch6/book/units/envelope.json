@@ -1,0 +1,78 @@
+{
+ "id": "envelope",
+ "heading": "The unified envelope",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>The unified envelope.</strong></p>",
+   "lines": [
+    150,
+    150
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The adapter converts each raw message into a unified <strong>envelope</strong>. The envelope records only facts that are known on arrival; priority and deadlines are added by routing rules, customer tier and order status by business systems, and processing status is stored separately. The customer's refund request can be written like this:</p>",
+   "lines": [
+    152,
+    152
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-json\">{\n  &quot;id&quot;: &quot;evt_7f3a&quot;,\n  &quot;source&quot;: {&quot;type&quot;: &quot;app_chat&quot;, &quot;sender&quot;: &quot;user:u_5521&quot;, &quot;verified&quot;: true},\n  &quot;dedupe_key&quot;: &quot;app:msg:msg_1029&quot;,\n  &quot;thread&quot;: &quot;app:conv:conv_88&quot;,\n  &quot;kind&quot;: &quot;message&quot;,\n  &quot;correlation&quot;: [&quot;order:12345&quot;],\n  &quot;content&quot;: {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;这个订单我想退款&quot;},\n  &quot;raw_ref&quot;: &quot;raw/2026-11-23/app/msg_1029.json&quot;,\n  &quot;reply&quot;: {&quot;via&quot;: &quot;app_chat&quot;, &quot;target&quot;: &quot;app:conv:conv_88&quot;},\n  &quot;occurred_at&quot;: &quot;2026-11-23T14:02:09+08:00&quot;,\n  &quot;expires_at&quot;: null\n}</code></pre>",
+   "lines": [
+    154,
+    168
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(The message text reads &quot;I'd like a refund for this order.&quot;)</p>",
+   "lines": [
+    170,
+    170
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><code>source</code>: the source type and the verified sender. &quot;Verified&quot; is determined by the adapter from signatures, tokens, or channel accounts—not from a self-introduction in the message body; the runtime decides permissions based on this field.</li></ul>",
+   "lines": [
+    172,
+    172
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><code>dedupe_key</code>: the deduplication key; what counts as a duplicate is determined by the source's semantics. Delivery IDs, message IDs, and partition-plus-offset identify a single delivery and block redeliveries at the transport layer. If a business message carries an idempotency key—for example, a refund number plus status—the adapter must extract it to block business-level duplicates. User conversations are the opposite case: a customer saying &quot;refund&quot; twice sends two messages, so deduplication uses only the client message ID.</li></ul>",
+   "lines": [
+    173,
+    173
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><code>raw_ref</code>: the raw payload, stored verbatim; when an adapter misbehaves, it is the only thing you can debug from.</li></ul>",
+   "lines": [
+    174,
+    174
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><code>reply</code>: which outbound adapter to use and which target to send to. A payment callback has no reply path, so this field is empty.</li></ul>",
+   "lines": [
+    175,
+    175
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><code>occurred_at</code> is the time of occurrence given by the source; <code>expires_at</code> is the validity period, filled in only for events such as price quotes and verification codes.</li></ul>",
+   "lines": [
+    176,
+    176
+   ]
+  }
+ ]
+}

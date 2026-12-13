@@ -1,0 +1,65 @@
+{
+ "id": "aoi",
+ "heading": "A Computer Use Agent That Can Watch Animations and Hear Sound",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A page shows &quot;Sync failed&quot; only briefly after saving, yet two screenshots taken a few seconds apart both show the same form. Looking at the two images again, the model will very likely be unable to reconstruct what happened in between. Videos, animations, short-lived notifications, and meeting audio have the same problem. <strong>For interfaces that change continuously, I argue that the observation interface should be the main target for improvement.</strong> To decide the next step based on change, the events and frames that appeared between actions must also be preserved.</p>",
+   "lines": [
+    676,
+    676
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The <strong>Agent–Computer Observation Interface (AOI)</strong>, which a collaborator and I proposed, converts the continuous screen and audio into images and text that a model can take in<sup class=\"fn\" data-fn=\"ch6-9\"></sup>. The interface has three components:</p>",
+   "lines": [
+    678,
+    678
+   ],
+   "notes": [
+    "ch6-9"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Keyframe capture between actions.</strong> While the main loop runs, monitor changes on screen, filter candidate frames by pixel difference or a lightweight vision model, and pass the useful frames to the next decision.</li></ul>",
+   "lines": [
+    680,
+    680
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Volume-gated transcription.</strong> When sound is detected, invoke speech recognition and add the transcript with timing information to the observation record, helping the Agent use meeting content or spoken instructions.</li></ul>",
+   "lines": [
+    681,
+    681
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Persistent screen descriptions.</strong> Summarize key frames as text; after the original image leaves the context, the text still preserves what changed, for later steps to refer to.</li></ul>",
+   "lines": [
+    682,
+    682
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, if a video demonstrates a menu operation, a model that receives the intermediate frames and their descriptions can keep referring to that step after playback ends. The paper's ablation results show that persistent text descriptions are especially important to the gains, while finer keyframe selection contributes less; some models actually degrade when too many images are added.</p>",
+   "lines": [
+    684,
+    684
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Return to the earlier example of saving a form. Even if a keyframe captured &quot;Sync failed,&quot; once the original image leaves the context the model can rely only on the description left behind. &quot;A notification appeared on the page&quot; could mean the save succeeded or failed; only &quot;Sync failed; address not saved&quot; preserves the clue needed to decide the next step.</p>",
+   "lines": [
+    686,
+    686
+   ]
+  }
+ ]
+}

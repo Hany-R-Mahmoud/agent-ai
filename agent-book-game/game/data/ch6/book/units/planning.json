@@ -1,0 +1,101 @@
+{
+ "id": "planning",
+ "heading": "Long-Horizon Planning and Task Decomposition",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When the user says &quot;Tidy up the desk,&quot; the planner first identifies the objects and their target areas, decides the order of handling, and writes down for each step its start condition, completion condition, and action limits. For example, the order might be:</p>",
+   "lines": [
+    772,
+    772
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">处理红色杯子 → 清理黄色纸张 → 检查桌面</code></pre>",
+   "lines": [
+    774,
+    776
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(That is: handle the red cup → clear the yellow paper → check the desk.)</p>",
+   "lines": [
+    778,
+    778
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>&quot;Handle the red cup&quot; breaks down further into two actions and one check:</p>",
+   "lines": [
+    780,
+    780
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">pick(red_cup) → place(red_cup, tray) → verify_state()</code></pre>",
+   "lines": [
+    782,
+    784
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take &quot;pick up the cup and put it in the tray.&quot; When the arm finishes running its grasp routine, that only means the routine has ended. Before lifting, the system must use gripper feedback or a new image to judge whether the cup is really held. If the grasp missed, it relocates the cup; if someone has moved the tray, the successful grasp still counts and only the placement needs replanning. When each skill corresponds to a checkable state change, with bounded actions and duration, and returns its execution status and a fresh observation, the planner can recover from the exact step that went wrong.</p>",
+   "lines": [
+    786,
+    786
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-13 ★★: Driving XLeRobot to Tidy a Desk Autonomously with Gemini Robotics-ER 1.5</strong></p>",
+   "lines": [
+    788,
+    788
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Keep the hardware, desk layout, task, and acceptance conditions of Experiment 6-11, and let an embodied reasoning model handle observation and planning. Following RoboCrew's orchestration approach, design five tools for this task: <code>observe_scene</code>, <code>pick</code>, <code>place</code>, <code>verify_state</code>, and <code>stop</code>.<sup class=\"fn\" data-fn=\"ch6-2\"></sup></p>",
+   "lines": [
+    790,
+    790
+   ],
+   "quote": true,
+   "notes": [
+    "ch6-2"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The model first reads the desk observation and decides the order of handling, then calls the calibrated grasp and place skills. After completing each skill, it obtains a new observation and checks the postconditions; after a failure, it chooses to retry or stop based on the current state. The runtime stops execution directly when it receives an emergency-stop signal, detects out-of-bounds motion, or cannot confirm a key state, and the model can also end the task itself by calling <code>stop</code>.</p>",
+   "lines": [
+    792,
+    792
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Finally, a fresh observation of the environment confirms that the cup is inside the tray, the paper is inside the bin, and the arm has returned to a safe pose, and the collision and out-of-bounds records are reviewed. The operator is responsible for starting the run, the emergency stop, and on-site supervision, and any midway takeover is recorded separately.</p>",
+   "lines": [
+    794,
+    794
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Experiment 6-13 shows how to connect real-hardware actions and how to accept the tidying result, but the accompanying records do not yet include real-hardware trials of this task. Below, three approaches are first compared in simulation: executing the plan open-loop, checking the result after every step, and predicting an action's consequences first. The task goal and the five kinds of tools stay the same, and faults can be triggered repeatedly, making it easy to observe how each approach handles the same mistake.</p>",
+   "lines": [
+    796,
+    796
+   ]
+  }
+ ]
+}

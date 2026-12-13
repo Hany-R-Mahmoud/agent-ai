@@ -1,0 +1,90 @@
+{
+  "chapter": "ch6",
+  "family": "run-loop",
+  "answers": [
+    {
+      "id": "C6-S054-1",
+      "completed": false,
+      "calls": 12,
+      "stoppedBy": null,
+      "final": {
+        "name": "done",
+        "street": "done",
+        "postcode": "done",
+        "phone": "done",
+        "note": "done",
+        "city": "start"
+      }
+    },
+    {
+      "id": "C6-S054-2",
+      "completed": true,
+      "calls": 16,
+      "stoppedBy": null,
+      "final": {
+        "card": "done",
+        "expiry": "done",
+        "cvc": "done",
+        "holder": "done",
+        "billing": "done",
+        "coupon": "done"
+      }
+    },
+    {
+      "id": "C6-S071-1",
+      "completed": true,
+      "calls": 14,
+      "stoppedBy": null,
+      "final": {
+        "cup": "done",
+        "paper": "done",
+        "pen": "done",
+        "tape": "done",
+        "stapler": "done",
+        "ruler": "done"
+      }
+    },
+    {
+      "id": "C6-S071-2",
+      "completed": true,
+      "calls": 16,
+      "stoppedBy": null,
+      "final": {
+        "mug": "done",
+        "napkin": "done",
+        "spoon": "done",
+        "plate": "done",
+        "fork": "done",
+        "knife": "done"
+      }
+    },
+    {
+      "id": "C6-S072-1",
+      "completed": false,
+      "calls": 5,
+      "stoppedBy": "out_of_bounds",
+      "final": {
+        "cup": "done",
+        "paper": "done",
+        "pen": "held",
+        "tape": "start",
+        "stapler": "start",
+        "ruler": "start"
+      }
+    },
+    {
+      "id": "C6-S072-2",
+      "completed": false,
+      "calls": 7,
+      "stoppedBy": "unconfirmed_state",
+      "final": {
+        "mug": "done",
+        "napkin": "done",
+        "spoon": "done",
+        "plate": "held",
+        "fork": "start",
+        "knife": "start"
+      }
+    }
+  ]
+}

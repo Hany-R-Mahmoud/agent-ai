@@ -1,0 +1,57 @@
+{
+ "id": "vla",
+ "heading": "VLA Control",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>VLA stands for Vision-Language-Action. A VLA model generates the actions to execute next from the current image, the task instruction, and whatever robot state is available:</p>",
+   "lines": [
+    800,
+    800
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">当前观测 + 技能指令 → 动作或动作序列</code></pre>",
+   "lines": [
+    802,
+    804
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(That is: current observation + skill instruction → action or action sequence.)</p>",
+   "lines": [
+    806,
+    806
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the desk-tidying example, the high-level planner submits <code>pick(red_cup)</code>, and the skill policy decides from the image which direction to approach the cup from, when to close the gripper, and along what trajectory to lift the arm. After executing this segment of motion, the system obtains a new observation of the desk, confirms that the cup has been grasped, and then proceeds to <code>place(red_cup, tray)</code>. The tool interface specifies the desired state change, while the VLA learns to achieve that change through continuous motion.</p>",
+   "lines": [
+    808,
+    808
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Actions can be represented in different ways. RT-2 and the original OpenVLA quantize the value of each action dimension into discrete tokens and output them the way a language model generates text; π₀ uses flow matching to generate continuous action chunks. The former makes it easy to reuse an autoregressive generation framework, while the latter directly models the distribution of a continuous segment of actions.<sup class=\"fn\" data-fn=\"ch6-15\"></sup></p>",
+   "lines": [
+    810,
+    810
+   ],
+   "notes": [
+    "ch6-15"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Model inference and actuator control usually run at different update rates. Action chunking has the model generate a short segment of future actions at once, which a control thread executes at a higher rate. By further overlapping inference with execution, the system can prepare the next chunk while executing the current one, reducing waiting. Joining chunks also requires handling trajectory continuity and observation freshness: if the cup is bumped as the arm reaches for it, the remaining actions may still point to the old position. Shortening the segment actually executed each time, updating on a rolling basis with new observations, or interrupting the action when an anomaly is detected all improve responsiveness; these choices also add inference and scheduling overhead.</p>",
+   "lines": [
+    812,
+    812
+   ]
+  }
+ ]
+}

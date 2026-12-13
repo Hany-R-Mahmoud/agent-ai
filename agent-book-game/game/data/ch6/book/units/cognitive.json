@@ -1,0 +1,138 @@
+{
+ "id": "cognitive",
+ "heading": "Cognitive Timing: Real-Time Interaction and Deep Thinking",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In Pine's customer-service calls, when the representative is halfway through a sentence, the assistant should sometimes wait and sometimes give a soft acknowledgment; while it is speaking itself, it must also hear corrections the other party cuts in with. This is why I am optimistic about the route Moshi represents: only when the timing is right does the other party feel that someone on this end of the line is really listening. For requests that require looking something up, there is another time budget to work out: between understanding the question and reporting the answer, how many handoffs are there?</p>",
+   "lines": [
+    492,
+    492
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tools the foreground voice model can call directly should be called by the foreground. Looking up flights then takes only two model calls: the foreground queries with the conditions the user gave, then reports the result. Delegation takes four: the foreground hands off the task, the background issues the query, the background organizes the result, and the foreground relays it. A competing view holds that a real-time model may fill in parameters wrongly, so the background should call the tools and leave the foreground to focus on when to listen and when to speak.</p>",
+   "lines": [
+    494,
+    494
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>GPT-Live-1's foreground has no interface for calling business functions directly and can only delegate to a background Agent. OpenAI Realtime's GPT-Realtime supports direct function calls from the foreground. Doubao Realtime Voice Model 3.0 (Seeduplex) also supports direct foreground calls in pure end-to-end mode, while in hybrid orchestration the calls are made by an external language model.<sup class=\"fn\" data-fn=\"ch6-voice-tools\"></sup></p>",
+   "lines": [
+    496,
+    496
+   ],
+   "notes": [
+    "ch6-voice-tools"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Let each call to the foreground and background models take <math><msub><mi>L</mi><mi>f</mi></msub></math> and <math><msub><mi>L</mi><mi>b</mi></msub></math> respectively, and let the tool take <math><mi>T</mi></math>. From the moment the user finishes speaking until they hear the result, a direct call takes about <math><mrow><mn>2</mn><msub><mi>L</mi><mi>f</mi></msub><mo>+</mo><mi>T</mi></mrow></math> and delegation about <math><mrow><mn>2</mn><msub><mi>L</mi><mi>f</mi></msub><mo>+</mo><mn>2</mn><msub><mi>L</mi><mi>b</mi></msub><mo>+</mo><mi>T</mi></mrow></math>. The extra <math><mrow><mn>2</mn><msub><mi>L</mi><mi>b</mi></msub></mrow></math> of delegation is independent of the tool time <math><mi>T</mi></math>. Information that may be needed in every turn, such as user memory, can be looked up by the runtime and placed in the context, so the foreground needs only one model call, taking about <math><mrow><msub><mi>L</mi><mi>f</mi></msub><mo>+</mo><mi>T</mi></mrow></math>; if it has already been looked up before the user speaks, even <math><mi>T</mi></math> is saved.</p>",
+   "lines": [
+    498,
+    498
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tasks that need multistep reasoning, such as comparing several rebooking options, are better handed to the background. Booking a ticket involves charging a card and issuing the ticket, so whoever calls the tool, the order must wait for the user's confirmation. Flight results can be summarized aloud while the full table is shown on screen, regardless of who calls the tool.</p>",
+   "lines": [
+    500,
+    500
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-7 ★★: Should a Voice Agent's Tools Be Called by the Foreground or the Background?</strong></p>",
+   "lines": [
+    502,
+    502
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Build the foreground with Doubao Realtime Voice Model 3.0 and the background with DeepSeek V4 Pro served by Volcano Ark. Prepare five mock tools—weather lookup, user-memory lookup, web search, flight search, and booking—that return results after set delays, with flight search and booking taking two to five seconds. Pre-synthesize the user's recordings and replay the same recording for each run of a scenario.</p>",
+   "lines": [
+    504,
+    504
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Set up four divisions of labor. In the first, the foreground calls every tool. In the second, the background calls every tool and the foreground can only delegate. In the remaining two, the foreground looks up the weather, the runtime puts the user's memory into the context at the start of the session, and the background handles web search and booking; the two differ in whether flight search is handled by the foreground or the background. The foreground hears the user's voice directly; the background cannot hear it and can only read text. After each sentence the user speaks, Doubao's interface also returns the text produced by speech recognition, called the transcript. When delegating, the transcripts and the assistant's own utterances are arranged in order into a call log, which is handed to the background together with the tool calls already executed in this call and the task description written by the foreground. Under each division of labor, repeat each of the following scenarios 10 times.</p>",
+   "lines": [
+    506,
+    506
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li>Look up the weather and flights separately. Time from when the user finishes speaking until they hear the result; filler such as &quot;Let me check&quot; does not count as an answer. Compare the median wait for direct calls versus delegation. In my experiment, for the weather lookup these were 2.81 seconds and 6.96 seconds respectively.</li></ol>",
+   "lines": [
+    508,
+    508
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>Look up flights first, then choose a ticket and confirm. Check each of the 13 booking fields against the previous search result, what the user just said, and the user's profile, and check that the order was placed after the user confirmed. In my experiment, all four divisions of labor filled in every field correctly and placed the order only after the user confirmed.</li></ol>",
+   "lines": [
+    509,
+    509
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>Switch to booking for a colleague and play a recording that spells out the name: &quot;陈嘉怡, 耳东陈, 嘉奖的嘉, 怡然的怡&quot; (Chen Jiayi, with each character identified by a familiar word containing it, the usual way Chinese speakers spell a name aloud). Compare the recording, the speech transcript, and the name on the order to check whether both direct booking by the foreground and delegated booking got the name right. In my experiment, direct booking by the foreground was correct all 10 times; the transcript, however, rendered the name as &quot;陈佳宜,&quot; a homophone written with different characters, and some delegated orders got the name wrong as a result.</li></ol>",
+   "lines": [
+    510,
+    510
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>Play a recording asking about the weather before the flight search returns, and listen for whether the foreground answers the weather question and then reports the flight results. In my experiment, the weather question was always answered, but the original flight results were almost never reported afterward.</li></ol>",
+   "lines": [
+    511,
+    511
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>When delegation is needed, the foreground should write the names and numbers it is confident about, as well as any correction the user has just made, into the task description, so the background does not fill in wrong parameters because of transcription errors. The runtime should keep track of results not yet spoken, so the foreground can continue reporting them after answering an interjected question.</p>",
+   "lines": [
+    513,
+    513
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A quick &quot;Let me check&quot; from the fast model tells the representative that the assistant has heard the request. When the fare can actually be reported, though, depends on how lookup and reasoning are coordinated with the call. Figure 6-11 shows three arrangements: respond first and answer in depth later; have the foreground keep interacting while receiving advice from the background; and advance formulation and expression in parallel, segment by segment.</p>",
+   "lines": [
+    515,
+    515
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-11.svg\" width=\"900\" height=\"1103\" alt=\"Figure 6-11: Fast/Slow Thinking Architectures Compared\" loading=\"lazy\"><figcaption>Figure 6-11: Fast/Slow Thinking Architectures Compared</figcaption></figure>",
+   "lines": [
+    517,
+    517
+   ],
+   "w": 900,
+   "h": 1103
+  }
+ ]
+}

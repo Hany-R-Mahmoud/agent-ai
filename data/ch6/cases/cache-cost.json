@@ -1,0 +1,354 @@
+{
+  "chapter": "ch6",
+  "family": "cache-cost",
+  "cases": [
+    {
+      "id": "C6-S035-1",
+      "tag": "cache-cost",
+      "rules": [
+        "C6-K26"
+      ],
+      "mode": "latency",
+      "kind": "serial",
+      "ask": "Add up the stages. How long is the backend wait, how long until the user hears the first sound, and which stage is longest?",
+      "rule": "Stages run one after another, so their times add. The backend wait starts when the endpoint is decided. The user also waits for the endpoint decision, the network and the playback buffer.",
+      "story": "One replayed recording through the serial voice agent of Experiment 6-4.",
+      "stages": [
+        {
+          "id": "endpoint",
+          "label": "Silence check before the utterance counts as finished",
+          "ms": 500,
+          "where": "edge"
+        },
+        {
+          "id": "asr",
+          "label": "Transcription",
+          "ms": 2710,
+          "where": "backend"
+        },
+        {
+          "id": "llm",
+          "label": "Reply from the language model",
+          "ms": 792,
+          "where": "backend"
+        },
+        {
+          "id": "tts",
+          "label": "Speech synthesis, first audio batch",
+          "ms": 2819,
+          "where": "backend"
+        },
+        {
+          "id": "network",
+          "label": "Audio travels to the browser",
+          "ms": 120,
+          "where": "edge"
+        },
+        {
+          "id": "buffer",
+          "label": "Playback buffer",
+          "ms": 80,
+          "where": "edge"
+        }
+      ]
+    },
+    {
+      "id": "C6-S035-2",
+      "tag": "cache-cost",
+      "rules": [
+        "C6-K26"
+      ],
+      "mode": "latency",
+      "kind": "serial",
+      "ask": "Add up the stages. How long is the backend wait, how long until the user hears the first sound, and which stage is longest?",
+      "rule": "Stages run one after another, so their times add. The backend wait starts when the endpoint is decided. The user also waits for the endpoint decision, the network and the playback buffer.",
+      "story": "A fast serial pipeline, like the latency chart in the chapter.",
+      "stages": [
+        {
+          "id": "endpoint",
+          "label": "Silence check before the utterance counts as finished",
+          "ms": 500,
+          "where": "edge"
+        },
+        {
+          "id": "asr",
+          "label": "Transcription",
+          "ms": 100,
+          "where": "backend"
+        },
+        {
+          "id": "llm",
+          "label": "Reply from the language model",
+          "ms": 400,
+          "where": "backend"
+        },
+        {
+          "id": "tts",
+          "label": "Speech synthesis, first audio batch",
+          "ms": 250,
+          "where": "backend"
+        },
+        {
+          "id": "network",
+          "label": "Audio travels to the browser",
+          "ms": 100,
+          "where": "edge"
+        },
+        {
+          "id": "buffer",
+          "label": "Playback buffer",
+          "ms": 50,
+          "where": "edge"
+        }
+      ]
+    },
+    {
+      "id": "C6-S036-1",
+      "tag": "cache-cost",
+      "rules": [
+        "C6-K26"
+      ],
+      "mode": "latency",
+      "kind": "queue",
+      "ask": "For each server, how long is the mean total time, and how much of it is queue time?",
+      "rule": "Mean total time is the service time divided by one minus the utilization. Whatever is more than the service time is queue time.",
+      "items": [
+        {
+          "id": "q1",
+          "text": "Service takes 1000 ms. The server is busy 50 percent of the time.",
+          "facts": {
+            "serviceMs": 1000,
+            "utilizationPct": 50
+          }
+        },
+        {
+          "id": "q2",
+          "text": "Service takes 1000 ms. The server is busy 80 percent of the time.",
+          "facts": {
+            "serviceMs": 1000,
+            "utilizationPct": 80
+          }
+        },
+        {
+          "id": "q3",
+          "text": "Service takes 500 ms. The server is busy 80 percent of the time.",
+          "facts": {
+            "serviceMs": 500,
+            "utilizationPct": 80
+          }
+        },
+        {
+          "id": "q4",
+          "text": "Service takes 800 ms. The server is busy 75 percent of the time.",
+          "facts": {
+            "serviceMs": 800,
+            "utilizationPct": 75
+          }
+        },
+        {
+          "id": "q5",
+          "text": "Service takes 1000 ms. The server is busy 90 percent of the time.",
+          "facts": {
+            "serviceMs": 1000,
+            "utilizationPct": 90
+          }
+        },
+        {
+          "id": "q6",
+          "text": "Service takes 600 ms. The server is busy 50 percent of the time.",
+          "facts": {
+            "serviceMs": 600,
+            "utilizationPct": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "C6-S036-2",
+      "tag": "cache-cost",
+      "rules": [
+        "C6-K26"
+      ],
+      "mode": "latency",
+      "kind": "queue",
+      "ask": "For each server, how long is the mean total time, and how much of it is queue time?",
+      "rule": "Mean total time is the service time divided by one minus the utilization. Whatever is more than the service time is queue time.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "Service takes 200 ms. The server is busy 50 percent of the time.",
+          "facts": {
+            "serviceMs": 200,
+            "utilizationPct": 50
+          }
+        },
+        {
+          "id": "s2",
+          "text": "Service takes 300 ms. The server is busy 60 percent of the time.",
+          "facts": {
+            "serviceMs": 300,
+            "utilizationPct": 60
+          }
+        },
+        {
+          "id": "s3",
+          "text": "Service takes 900 ms. The server is busy 90 percent of the time.",
+          "facts": {
+            "serviceMs": 900,
+            "utilizationPct": 90
+          }
+        },
+        {
+          "id": "s4",
+          "text": "Service takes 400 ms. The server is busy 75 percent of the time.",
+          "facts": {
+            "serviceMs": 400,
+            "utilizationPct": 75
+          }
+        },
+        {
+          "id": "s5",
+          "text": "Service takes 250 ms. The server is busy 80 percent of the time.",
+          "facts": {
+            "serviceMs": 250,
+            "utilizationPct": 80
+          }
+        },
+        {
+          "id": "s6",
+          "text": "Service takes 1200 ms. The server is busy 25 percent of the time.",
+          "facts": {
+            "serviceMs": 1200,
+            "utilizationPct": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "C6-S045-1",
+      "tag": "cache-cost",
+      "rules": [
+        "C6-K30"
+      ],
+      "mode": "latency",
+      "kind": "handoff",
+      "ask": "How long does the user wait for each answer, and which wait is the longest?",
+      "rule": "Let Lf be one foreground model call, Lb one background model call and T the tool time. A direct call waits 2 Lf + T. Delegation waits 2 Lf + 2 Lb + T. Memory the runtime puts in the context waits Lf + T. Memory looked up before the user spoke waits Lf.",
+      "lfMs": 400,
+      "lbMs": 1500,
+      "items": [
+        {
+          "id": "a",
+          "text": "Weather lookup. The foreground holds the tool. The tool takes 800 ms.",
+          "facts": {
+            "route": "direct",
+            "toolMs": 800
+          }
+        },
+        {
+          "id": "b",
+          "text": "The same weather lookup, handed to the background. The tool takes 800 ms.",
+          "facts": {
+            "route": "delegated",
+            "toolMs": 800
+          }
+        },
+        {
+          "id": "c",
+          "text": "Flight search that takes 3000 ms. The foreground holds the tool.",
+          "facts": {
+            "route": "direct",
+            "toolMs": 3000
+          }
+        },
+        {
+          "id": "d",
+          "text": "Flight search through the background. The tool takes 3000 ms.",
+          "facts": {
+            "route": "delegated",
+            "toolMs": 3000
+          }
+        },
+        {
+          "id": "e",
+          "text": "User memory placed in the context by the runtime. The lookup takes 200 ms.",
+          "facts": {
+            "route": "context",
+            "toolMs": 200
+          }
+        },
+        {
+          "id": "f",
+          "text": "User memory looked up before the user spoke.",
+          "facts": {
+            "route": "prefetched",
+            "toolMs": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "C6-S045-2",
+      "tag": "cache-cost",
+      "rules": [
+        "C6-K30"
+      ],
+      "mode": "latency",
+      "kind": "handoff",
+      "ask": "How long does the user wait for each answer, and which wait is the longest?",
+      "rule": "Let Lf be one foreground model call, Lb one background model call and T the tool time. A direct call waits 2 Lf + T. Delegation waits 2 Lf + 2 Lb + T. Memory the runtime puts in the context waits Lf + T. Memory looked up before the user spoke waits Lf.",
+      "lfMs": 300,
+      "lbMs": 1200,
+      "items": [
+        {
+          "id": "a",
+          "text": "Web search that takes 500 ms. The foreground holds the tool.",
+          "facts": {
+            "route": "direct",
+            "toolMs": 500
+          }
+        },
+        {
+          "id": "b",
+          "text": "The same web search, handed to the background.",
+          "facts": {
+            "route": "delegated",
+            "toolMs": 500
+          }
+        },
+        {
+          "id": "c",
+          "text": "User memory placed in the context by the runtime. The lookup takes 150 ms.",
+          "facts": {
+            "route": "context",
+            "toolMs": 150
+          }
+        },
+        {
+          "id": "d",
+          "text": "A saved preference looked up before the user spoke.",
+          "facts": {
+            "route": "prefetched",
+            "toolMs": 0
+          }
+        },
+        {
+          "id": "e",
+          "text": "Comparing rebooking options in the background. The tool takes 4000 ms.",
+          "facts": {
+            "route": "delegated",
+            "toolMs": 4000
+          }
+        },
+        {
+          "id": "f",
+          "text": "Flight search that takes 2500 ms. The foreground holds the tool.",
+          "facts": {
+            "route": "direct",
+            "toolMs": 2500
+          }
+        }
+      ]
+    }
+  ]
+}

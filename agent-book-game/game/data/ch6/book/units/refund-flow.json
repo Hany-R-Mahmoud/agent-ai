@@ -1,0 +1,62 @@
+{
+ "id": "refund-flow",
+ "heading": "One refund across four sources",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>One refund across four sources.</strong></p>",
+   "lines": [
+    208,
+    208
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li>The customer requests a refund in the app chat. The adapter deduplicates by client message ID, writes the event to the log, and then sends a receipt to the client; the router creates a refund task keyed on <code>order:12345</code>, and the task subscribes to this conversation thread.</li></ol>",
+   "lines": [
+    210,
+    210
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>The amount exceeds the Agent's authority, so it posts an approval card in the WeCom after-sales group and records the card identifier in the task. The supervisor clicks &quot;Approve&quot;; the adapter writes the event to the log, returns success, and fills in the correlated object based on the card identifier.</li></ol>",
+   "lines": [
+    211,
+    211
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>After the Agent calls the refund API, the payment service sends the &quot;refund succeeded&quot; callback twice with the same delivery ID, and the second is deduplicated.</li></ol>",
+   "lines": [
+    212,
+    212
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>The order system publishes &quot;order refunded&quot; on Kafka, which says the same thing as the callback. If both adapters extract the refund number plus status from the payload as their deduplication key, this event is blocked at ingress; if one deduplicates by delivery ID and the other by partition and offset, both enter the log, and the runtime, seeing that the task has already confirmed the refund, only records the event in the trajectory.</li></ol>",
+   "lines": [
+    213,
+    213
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>Neither the callback nor the Kafka event has a reply path. The runtime uses the <code>reply</code> of the conversation thread from step 1 and notifies the customer through the app's outbound adapter.</li></ol>",
+   "lines": [
+    214,
+    214
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 4 marks the boundary of ingress-layer deduplication: which duplicates can be blocked depends on which deduplication keys the adapters declare; anything that slips through must be judged from task state. Once an event has been dispatched to a task, whether it continues an existing session or opens a new one is a question of context management: information that crosses sessions is carried by the memory discussed in Chapter 3, and whether contexts can be shared is discussed in Chapter 10.</p>",
+   "lines": [
+    216,
+    216
+   ]
+  }
+ ]
+}

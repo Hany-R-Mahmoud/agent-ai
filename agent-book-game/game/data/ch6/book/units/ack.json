@@ -1,0 +1,54 @@
+{
+ "id": "ack",
+ "heading": "Separating acknowledgment timing from progress",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Separating acknowledgment timing from progress.</strong></p>",
+   "lines": [
+    184,
+    184
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The adapter should acknowledge the source after the event has been written to the ingress log, not after the Agent has finished processing it.</strong> Feishu's event callbacks require a response within 3 seconds and WeCom's within 5, or the event is pushed again; an SQS message that is not deleted within its visibility timeout will be received again. If acknowledgment waits until processing completes, one slightly long model call will trigger a redelivery. By writing to the log first and acknowledging afterward, the delivery guarantees of all sources converge on a single statement: <strong>every event enters the ingress log at least once (at-least-once)</strong>, and the redelivered copy is blocked by the deduplication key.</p>",
+   "lines": [
+    186,
+    186
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The ingress log acts as an inbox. It follows the append-only principle from Chapter 1 and is partitioned by thread. When Kafka serves as the ingress log, deduplication requires a separate store with a uniqueness constraint or filtering by deduplication key on the consumer side: Kafka cannot reject writes based on an application-supplied key, and its idempotent producer covers only the producer's own retries.</p>",
+   "lines": [
+    188,
+    188
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The system must store three kinds of progress separately:</p>",
+   "lines": [
+    190,
+    190
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Progress</th>\n<th>What is recorded</th>\n<th>Maintained by</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Source progress</td>\n<td>Kafka offset, SQS receipt handle, mailbox read position</td>\n<td>Adapter</td>\n</tr>\n<tr>\n<td>Dispatch progress</td>\n<td>Which tasks each event in the log has been handed to</td>\n<td>Router</td>\n</tr>\n<tr>\n<td>Task state</td>\n<td>Which step processing has reached; whether the reply has been sent</td>\n<td>Runtime</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    192,
+    196
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If offsets are treated as task progress, replaying the log will send replies that have already been sent a second time; once they are separated, replay affects only dispatch progress. The outbound direction corresponds to an outbox: before sending, record the intent to send and the idempotency key, and mark it complete when the channel receipt arrives. How to reconcile after a restart is covered below in &quot;Building a Basic Loop from Email Events.&quot;</p>",
+   "lines": [
+    198,
+    198
+   ]
+  }
+ ]
+}

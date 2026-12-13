@@ -1,0 +1,100 @@
+{
+ "id": "streaming-perception",
+ "heading": "From Serial to Streaming Perception",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A serial design is easy to inspect stage by stage, but it also exposes three problems. Waiting for silence adds endpointing latency; the transcript may miss tone, emotion, and ambient sound; and when audio is split at pauses, email addresses, names, or proper nouns may lose their full context. For systems already built on a cascaded architecture, I recommend a streaming retrofit first: let each stage deliver incremental results as early as possible, overlap recognition, reasoning, and playback, and keep track of which parts are confirmed and which may still change. This reuses the existing modules and makes it possible to pinpoint, step by step, where the waiting comes from.</p>",
+   "lines": [
+    438,
+    438
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>ASR transcribes while listening.</strong> It receives audio continuously and outputs provisional transcripts; as more audio arrives it revises the unstable parts, and it delivers the final text when the endpoint is confirmed.</li></ul>",
+   "lines": [
+    440,
+    440
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>LLM speculative execution.</strong> The provisional transcript is used to prepare a reply in advance. Once the final text is confirmed, the system checks whether the input matches and whether the work already done still applies, then decides to keep, adjust, or regenerate it. Operations such as sending messages externally or writing business data wait until the required conditions are confirmed.</li></ul>",
+   "lines": [
+    441,
+    441
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Segmented LLM output.</strong> As soon as a segment of text suitable for speaking is complete, it goes to TTS; segmentation preserves sentence meaning, punctuation, and intonation cues.</li></ul>",
+   "lines": [
+    442,
+    442
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Incremental TTS.</strong> Audio chunks come back progressively, so later text generation, synthesis, and playback can overlap. When the user barges in, both the generation task and the unplayed content in the playback buffer must be handled.</li></ul>",
+   "lines": [
+    443,
+    443
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Whisper's standard transcription implementation encodes and decodes audio in windows<sup class=\"fn\" data-fn=\"ch6-whisper\"></sup>. An incremental transcription pipeline can be built by chunking externally or repeatedly submitting the accumulated prefix; reusing persistent state, the cost of repeated encoding, and revising earlier text must be managed by the specific implementation. Native streaming recognition models, by contrast, handle continuous input directly in their architecture and training.</p>",
+   "lines": [
+    445,
+    445
+   ],
+   "notes": [
+    "ch6-whisper"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A perception system built on an audio language model can also output text and acoustic events jointly. Past audio, transcripts, and vocabulary hints help recognize names, brands, and proper nouns; how much history is kept depends on the context and cache design. To decide whether the user has finished, the model can combine semantic completeness with silence. At the pause in &quot;I'd like to book…&quot;, however, a real-time system has heard only those few words and has no way of knowing that a date will follow.</p>",
+   "lines": [
+    447,
+    447
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Beyond transcription, the interface can also define the following events: <code>speak_start</code> and <code>speak_end</code> mark the start and end of speech, <code>interrupt</code> marks an interruption, <code>emotion</code> describes emotional state, and <code>laugh</code>, <code>sigh</code>, and <code>noise</code> record laughter, sighs, and ambient sound. These events can be sent to the Agent together with the text and timestamps.</p>",
+   "lines": [
+    449,
+    449
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-5 ★: Simulating Streaming Voice Perception with Qwen2-Audio</strong></p>",
+   "lines": [
+    451,
+    451
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment progressively lengthens the audio prefix, each time feeding the audio from the start up to the current moment back into Qwen2-Audio, and observes how the transcript and acoustic events change as the input grows. The baseline path uses a 600-millisecond silence endpoint with Whisper. The test material includes normal speech, a long sentence with a 900-millisecond pause inserted, and speech mixed with pink noise.</p>",
+   "lines": [
+    453,
+    453
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This run of the locally quantized model kept 13 prefix inferences, each taking about 8 to 11 seconds. The mid-sentence pause triggered a segment split in the baseline path; the audio model detected the noise but also falsely reported coughing and laughter.</p>",
+   "lines": [
+    455,
+    455
+   ],
+   "quote": true
+  }
+ ]
+}

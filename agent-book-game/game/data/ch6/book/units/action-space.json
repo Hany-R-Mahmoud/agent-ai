@@ -1,0 +1,87 @@
+{
+ "id": "action-space",
+ "heading": "Action Space Design",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In Figure 6-13, Anthropic's Computer Use reference implementation provides three kinds of tools: GUI operation, command execution, and file editing. Even within the GUI category alone, data flows in two directions: the click action goes to the executor, and the screenshot taken after the click goes back to the model as the observation for the next decision. The native API defines the tool format; with a different model, an adapter layer has to convert screenshots, action requests, and execution results into messages that model's interface can accept.<sup class=\"fn\" data-fn=\"ch6-computer-tools\"></sup></p>",
+   "lines": [
+    597,
+    597
+   ],
+   "notes": [
+    "ch6-computer-tools"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-13.svg\" width=\"900\" height=\"986\" alt=\"Figure 6-13: Computer Use Action Space\" loading=\"lazy\"><figcaption>Figure 6-13: Computer Use Action Space</figcaption></figure>",
+   "lines": [
+    599,
+    599
+   ],
+   "w": 900,
+   "h": 986
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>GUI operation tool.</strong> Mouse actions include moving, left/right/middle clicks, double-clicks, triple-clicks, and dragging; finer-grained interfaces can express pressing and releasing separately. Scrolling requires a direction and an amount, and some implementations also support modifier keys. The keyboard interface provides text input, key combinations, and holding a key down. Screenshots and the cursor position are used to obtain state, and a wait action gives page loads or animations time to finish. The tool version determines the exact set of actions, and the Harness validates arguments according to the interface in use.</p>",
+   "lines": [
+    601,
+    601
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Command execution tool.</strong> A persistent terminal keeps the working directory and environment state across calls. For example, after one call changes directory, the next call continues to run in that directory. The reference implementation can use a sentinel string to detect when a command has finished and set a timeout; the state of a process after a timeout still needs to be checked by the executor.</p>",
+   "lines": [
+    603,
+    603
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>File editing tool.</strong> A string-replacement interface locates the region to modify by its original text, and can also offer viewing, creation, insertion, and undo. Before executing, check the location and number of matches; afterward, check the diff; if the file changed between two calls, reread the relevant content first. The editing strategies introduced in Chapter 5 can be reused here.</p>",
+   "lines": [
+    605,
+    605
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-9 ★: Running the Anthropic Computer Use Reference Implementation</strong></p>",
+   "lines": [
+    607,
+    607
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses the Ubuntu desktop, browser, and tool execution layer provided by the official container example. After the user enters a task, the model reads the screenshot and returns an action, the execution layer operates the desktop, and the new screenshot is returned to the model.</p>",
+   "lines": [
+    609,
+    609
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The accompanying task looks up the weather in San Francisco. The saved trajectory first visits Google, runs into a CAPTCHA, follows a recovery instruction given during the run to switch to publicly readable Open-Meteo data, and finally reports the temperature and conditions. The record contains 15 desktop actions and the corresponding screenshots, so you can check round by round how clicks, key presses, text input, and waits change the page.</p>",
+   "lines": [
+    611,
+    611
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>For the path in which an open model drives the browser, see Experiment 6-10.</p>",
+   "lines": [
+    613,
+    613
+   ],
+   "quote": true
+  }
+ ]
+}

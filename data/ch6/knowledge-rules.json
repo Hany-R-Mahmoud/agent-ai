@@ -1,0 +1,3156 @@
+{
+  "version": "1",
+  "note": "Citations point to data/book/chapter6.md.",
+  "goal": "Let the Agent learn of changes while it works and react at the right moment: events, voice, screens and robot control.",
+  "player": "An adult learning to build AI agents, playing in English on phone or desktop.",
+  "ruleSources": [
+    {
+      "id": "ai-agent-book-ch6",
+      "publisher": "Bojie Li, AI Agent book, Apache-2.0",
+      "url": "https://github.com/bojieli/ai-agent-book/blob/2531d2b58129fb6d625ddcb6f924e068b8fcd076/book-en/chapter6.md",
+      "version": "2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+      "summary": "Interaction: Expanding the Observation and Action Spaces",
+      "scope": "Deciding rules for Chapter 6."
+    }
+  ],
+  "rules": [
+    {
+      "id": "C6-K01",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Once the model is fixed, only the prompt can improve the Agent.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "With the model fixed, reorganizing the observation and action interfaces is often the most effective engineering lever.",
+          "lines": [
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "text": "While the Agent waits for a tool result, the user and the outside world keep changing.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "Two design questions: through which channels can the assistant learn of a change, and when can it react?",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "The chapter covers asynchronous email and tool results, then speech, changing screens and robot feedback.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        }
+      ],
+      "statement": "With the model fixed, reorganizing the observation and action interfaces is often the most effective engineering lever. While the Agent waits for a tool result, the user and the outside world keep changing. Two design questions: through which channels can the assistant learn of a change, and when can it react? The chapter covers asynchronous email and tool results, then speech, changing screens and robot feedback.",
+      "section": "L3, L5"
+    },
+    {
+      "id": "C6-K02",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "The observation space and the context are the same thing.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Modality is the form information and action take: text, sound, screen, torque in; speech, clicks, joint motion out.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Timing is when information arrives, when an action starts and when the system responds.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "A new event forces two choices: interrupt the current work or not, and how to resume it.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "Context carries what one decision needs; the observation space is everything the system can receive.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Device capabilities, parameters, permissions and the runtime still limit an expanded range.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Voice audio arrives continuously, so output is streamed and barge-in stops playback.",
+          "lines": [
+            [
+              28,
+              28
+            ]
+          ]
+        }
+      ],
+      "statement": "Modality is the form information and action take: text, sound, screen, torque in; speech, clicks, joint motion out. Timing is when information arrives, when an action starts and when the system responds. A new event forces two choices: interrupt the current work or not, and how to resume it. Context carries what one decision needs; the observation space is everything the system can receive. Device capabilities, parameters, permissions and the runtime still limit an expanded range. Voice audio arrives continuously, so output is streamed and barge-in stops playback.",
+      "section": "L9, L11, L19, L28"
+    },
+    {
+      "id": "C6-K03",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Event tools and communication tools do the same job.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Event-trigger tools bring environmental changes to the Agent.",
+          "lines": [
+            [
+              34,
+              34
+            ]
+          ]
+        },
+        {
+          "text": "Communication tools let the Agent reach the user as a task progresses.",
+          "lines": [
+            [
+              34,
+              34
+            ]
+          ]
+        },
+        {
+          "text": "The Harness ties these inputs and outputs to running tasks, which forms an event loop.",
+          "lines": [
+            [
+              34,
+              34
+            ]
+          ]
+        }
+      ],
+      "statement": "Event-trigger tools bring environmental changes to the Agent. Communication tools let the Agent reach the user as a task progresses. The Harness ties these inputs and outputs to running tasks, which forms an event loop.",
+      "section": "L34"
+    },
+    {
+      "id": "C6-K04",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "An asynchronous call is just a faster synchronous call.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "An asynchronous call returns a task handle first, so the caller can do other work while waiting.",
+          "lines": [
+            [
+              38,
+              38
+            ]
+          ]
+        },
+        {
+          "text": "Long tasks run in the background while the user can still ask about progress.",
+          "lines": [
+            [
+              42,
+              42
+            ]
+          ]
+        },
+        {
+          "text": "Emergency stops enter the control flow promptly; routine updates wait in a queue.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Interruption means saving task state, recording what has happened, and rechecking which conditions still hold.",
+          "lines": [
+            [
+              44,
+              44
+            ]
+          ]
+        },
+        {
+          "text": "Some model interfaces need each tool call paired with its result before the next request.",
+          "lines": [
+            [
+              48,
+              48
+            ]
+          ]
+        },
+        {
+          "text": "Push services notify on a state change; query-only services need an adapter that polls and raises an event.",
+          "lines": [
+            [
+              50,
+              50
+            ]
+          ]
+        }
+      ],
+      "statement": "An asynchronous call returns a task handle first, so the caller can do other work while waiting. Long tasks run in the background while the user can still ask about progress. Emergency stops enter the control flow promptly; routine updates wait in a queue. Interruption means saving task state, recording what has happened, and rechecking which conditions still hold. Some model interfaces need each tool call paired with its result before the next request. Push services notify on a state change; query-only services need an adapter that polls and raises an event.",
+      "section": "L38, L42, L43, L44, L48, L50"
+    },
+    {
+      "id": "C6-K05",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Polling on a timer is always the best way to be proactive.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Hooks react to events inside the framework; Cron runs jobs at set times, such as 9 a.m. every Friday.",
+          "lines": [
+            [
+              58,
+              59
+            ]
+          ]
+        },
+        {
+          "text": "Heartbeat wakes the Agent periodically to check for items that need attention.",
+          "lines": [
+            [
+              60,
+              60
+            ]
+          ]
+        },
+        {
+          "text": "Webhooks receive events from outside services and trigger work after authentication and routing.",
+          "lines": [
+            [
+              61,
+              61
+            ]
+          ]
+        },
+        {
+          "text": "On a phone task, identity checks, three-way calls and decisions need the user quickly.",
+          "lines": [
+            [
+              67,
+              69
+            ]
+          ]
+        },
+        {
+          "text": "The best proactive service has the event source notify the Agent when its state changes.",
+          "lines": [
+            [
+              73,
+              73
+            ]
+          ]
+        },
+        {
+          "text": "The Harness finds the task and checks for duplicate or expired events before the model decides.",
+          "lines": [
+            [
+              73,
+              73
+            ]
+          ]
+        }
+      ],
+      "statement": "Hooks react to events inside the framework; Cron runs jobs at set times, such as 9 a.m. every Friday. Heartbeat wakes the Agent periodically to check for items that need attention. Webhooks receive events from outside services and trigger work after authentication and routing. On a phone task, identity checks, three-way calls and decisions need the user quickly. The best proactive service has the event source notify the Agent when its state changes. The Harness finds the task and checks for duplicate or expired events before the model decides.",
+      "section": "L58-59, L60, L61, L67-69, L73"
+    },
+    {
+      "id": "C6-K06",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Let the model ask for progress again and again until the task ends.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Hand waiting conditions to the runtime, so the model can end its round of work.",
+          "lines": [
+            [
+              77,
+              77
+            ]
+          ]
+        },
+        {
+          "text": "A timer wakes a task at an agreed time; it stores the time zone, trigger and task ID.",
+          "lines": [
+            [
+              79,
+              79
+            ]
+          ]
+        },
+        {
+          "text": "Background monitoring turns a long command into progress events and reports its exit status at the end.",
+          "lines": [
+            [
+              81,
+              81
+            ]
+          ]
+        },
+        {
+          "text": "Wake the model only on useful progress, an error or a stall, not on every log line.",
+          "lines": [
+            [
+              83,
+              83
+            ]
+          ]
+        },
+        {
+          "text": "An event channel subscribes to email, messages or callbacks; the adapter verifies the source first.",
+          "lines": [
+            [
+              87,
+              87
+            ]
+          ]
+        },
+        {
+          "text": "Every event payload carries an ID, time, source, related task and the content the next step needs.",
+          "lines": [
+            [
+              89,
+              89
+            ]
+          ]
+        }
+      ],
+      "statement": "Hand waiting conditions to the runtime, so the model can end its round of work. A timer wakes a task at an agreed time; it stores the time zone, trigger and task ID. Background monitoring turns a long command into progress events and reports its exit status at the end. Wake the model only on useful progress, an error or a stall, not on every log line. An event channel subscribes to email, messages or callbacks; the adapter verifies the source first. Every event payload carries an ID, time, source, related task and the content the next step needs.",
+      "section": "L77, L79, L81, L83, L87, L89"
+    },
+    {
+      "id": "C6-K07",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Send every update on every channel at once.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Communication tools name the recipient, channel, message and attachments; the Harness checks target and permissions.",
+          "lines": [
+            [
+              95,
+              95
+            ]
+          ]
+        },
+        {
+          "text": "Human-like presence comes from persistent task state and timely messages.",
+          "lines": [
+            [
+              97,
+              97
+            ]
+          ]
+        },
+        {
+          "text": "Message form follows the task: text for progress, files for results, cards for input.",
+          "lines": [
+            [
+              99,
+              99
+            ]
+          ]
+        },
+        {
+          "text": "Delivery status, retries, duplicates and cross-channel sync belong in a delivery record.",
+          "lines": [
+            [
+              99,
+              99
+            ]
+          ]
+        },
+        {
+          "text": "Pick the channel by urgency, user preference, current status and message length.",
+          "lines": [
+            [
+              103,
+              103
+            ]
+          ]
+        },
+        {
+          "text": "Notification rules need deduplication, quiet hours and escalation to another channel.",
+          "lines": [
+            [
+              107,
+              107
+            ]
+          ]
+        }
+      ],
+      "statement": "Communication tools name the recipient, channel, message and attachments; the Harness checks target and permissions. Human-like presence comes from persistent task state and timely messages. Message form follows the task: text for progress, files for results, cards for input. Delivery status, retries, duplicates and cross-channel sync belong in a delivery record. Pick the channel by urgency, user preference, current status and message length. Notification rules need deduplication, quiet hours and escalation to another channel.",
+      "section": "L95, L97, L99, L103, L107"
+    },
+    {
+      "id": "C6-K08",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A verbal promise from the representative means the fee is already waived.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "A dedicated mailbox, number, storage and computer give the assistant its own virtual identity.",
+          "lines": [
+            [
+              111,
+              111
+            ]
+          ]
+        },
+        {
+          "text": "A separate identity makes permissions easier to grant, audit and revoke, and limits damage from mistakes.",
+          "lines": [
+            [
+              111,
+              111
+            ]
+          ]
+        },
+        {
+          "text": "Report only the evidence you hold: a spoken promise is a promise; a waived fee shows on the bill.",
+          "lines": [
+            [
+              115,
+              115
+            ]
+          ]
+        },
+        {
+          "text": "Virtual machines, containers and emulators run continuously; isolation depends on network, mounts, credentials and permissions.",
+          "lines": [
+            [
+              119,
+              119
+            ]
+          ]
+        },
+        {
+          "text": "A local task needs the computer on; a cloud task needs the approved data uploaded first.",
+          "lines": [
+            [
+              121,
+              121
+            ]
+          ]
+        },
+        {
+          "text": "When login needs a graphical interface, the user logs in on a remote desktop while automation pauses.",
+          "lines": [
+            [
+              123,
+              123
+            ]
+          ]
+        }
+      ],
+      "statement": "A dedicated mailbox, number, storage and computer give the assistant its own virtual identity. A separate identity makes permissions easier to grant, audit and revoke, and limits damage from mistakes. Report only the evidence you hold: a spoken promise is a promise; a waived fee shows on the bill. Virtual machines, containers and emulators run continuously; isolation depends on network, mounts, credentials and permissions. A local task needs the computer on; a cloud task needs the approved data uploaded first. When login needs a graphical interface, the user logs in on a remote desktop while automation pauses.",
+      "section": "L111, L115, L119, L121, L123"
+    },
+    {
+      "id": "C6-K09",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "All sources deliver in order and exactly once.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The ingress layer unifies how events look on entry, while keeping each source's differences in capability.",
+          "lines": [
+            [
+              135,
+              135
+            ]
+          ]
+        },
+        {
+          "text": "There are four kinds of source: conversations, signed callbacks, message buses, and timers or internal events.",
+          "lines": [
+            [
+              139,
+              139
+            ]
+          ]
+        },
+        {
+          "text": "Callbacks usually carry only a notification; GitHub needs redelivery by hand or through its API.",
+          "lines": [
+            [
+              139,
+              139
+            ]
+          ]
+        },
+        {
+          "text": "Ordering holds only in some places: within a conversation, a FIFO message group or a Kafka partition.",
+          "lines": [
+            [
+              144,
+              144
+            ]
+          ]
+        },
+        {
+          "text": "Each source deduplicates by its own key: message ID, delivery ID, or topic, partition and offset.",
+          "lines": [
+            [
+              145,
+              145
+            ]
+          ]
+        },
+        {
+          "text": "Acknowledgment differs: return success in time, delete the message, or commit the offset.",
+          "lines": [
+            [
+              147,
+              147
+            ]
+          ]
+        }
+      ],
+      "statement": "The ingress layer unifies how events look on entry, while keeping each source's differences in capability. There are four kinds of source: conversations, signed callbacks, message buses, and timers or internal events. Callbacks usually carry only a notification; GitHub needs redelivery by hand or through its API. Ordering holds only in some places: within a conversation, a FIFO message group or a Kafka partition. Each source deduplicates by its own key: message ID, delivery ID, or topic, partition and offset. Acknowledgment differs: return success in time, delete the message, or commit the offset.",
+      "section": "L135, L139, L144, L145, L147"
+    },
+    {
+      "id": "C6-K10",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Trust a sender who says in the message body who they are.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The envelope records only facts known on arrival; priority, customer tier and processing status come from elsewhere.",
+          "lines": [
+            [
+              152,
+              152
+            ]
+          ]
+        },
+        {
+          "text": "Verified comes from signatures, tokens or channel accounts, never from a self-introduction in the message body.",
+          "lines": [
+            [
+              172,
+              172
+            ]
+          ]
+        },
+        {
+          "text": "The dedupe key decides what counts as a duplicate: a delivery ID, a message ID or a business key.",
+          "lines": [
+            [
+              173,
+              173
+            ]
+          ]
+        },
+        {
+          "text": "A customer who says refund twice sent two messages, so conversations deduplicate only by client message ID.",
+          "lines": [
+            [
+              173,
+              173
+            ]
+          ]
+        },
+        {
+          "text": "The raw payload is stored verbatim; it is the only thing you can debug a misbehaving adapter from.",
+          "lines": [
+            [
+              174,
+              174
+            ]
+          ]
+        },
+        {
+          "text": "The expiry time is filled in only for events such as price quotes and verification codes.",
+          "lines": [
+            [
+              176,
+              176
+            ]
+          ]
+        }
+      ],
+      "statement": "The envelope records only facts known on arrival; priority, customer tier and processing status come from elsewhere. Verified comes from signatures, tokens or channel accounts, never from a self-introduction in the message body. The dedupe key decides what counts as a duplicate: a delivery ID, a message ID or a business key. A customer who says refund twice sent two messages, so conversations deduplicate only by client message ID. The raw payload is stored verbatim; it is the only thing you can debug a misbehaving adapter from. The expiry time is filled in only for events such as price quotes and verification codes.",
+      "section": "L152, L172, L173, L174, L176"
+    },
+    {
+      "id": "C6-K11",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Put everything about one order into one thread.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The ingress layer promises ordering only within a thread.",
+          "lines": [
+            [
+              180,
+              180
+            ]
+          ]
+        },
+        {
+          "text": "The adapter maps the source's ordering unit to a thread: a conversation, message group, partition key or issue number.",
+          "lines": [
+            [
+              180,
+              180
+            ]
+          ]
+        },
+        {
+          "text": "Without source ordering, the occurrence time or a version number reveals stale states that arrive late.",
+          "lines": [
+            [
+              180,
+              180
+            ]
+          ]
+        },
+        {
+          "text": "Merging threads makes unrelated discussions queue behind each other and makes partition keys hard to migrate.",
+          "lines": [
+            [
+              182,
+              182
+            ]
+          ]
+        },
+        {
+          "text": "Correlation is a separate field; tasks subscribe to threads by correlated object.",
+          "lines": [
+            [
+              182,
+              182
+            ]
+          ]
+        }
+      ],
+      "statement": "The ingress layer promises ordering only within a thread. The adapter maps the source's ordering unit to a thread: a conversation, message group, partition key or issue number. Without source ordering, the occurrence time or a version number reveals stale states that arrive late. Merging threads makes unrelated discussions queue behind each other and makes partition keys hard to migrate. Correlation is a separate field; tasks subscribe to threads by correlated object.",
+      "section": "L180, L182"
+    },
+    {
+      "id": "C6-K12",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Acknowledge the source only after the Agent has finished the work.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Acknowledge the source after the event is written to the ingress log, not after the Agent finishes.",
+          "lines": [
+            [
+              186,
+              186
+            ]
+          ]
+        },
+        {
+          "text": "Every event then enters the log at least once, and redelivered copies are blocked by the dedupe key.",
+          "lines": [
+            [
+              186,
+              186
+            ]
+          ]
+        },
+        {
+          "text": "Source progress, dispatch progress and task state are stored separately, by the adapter, router and runtime.",
+          "lines": [
+            [
+              190,
+              196
+            ]
+          ]
+        },
+        {
+          "text": "If offsets stand in for task progress, replay sends replies that were already sent.",
+          "lines": [
+            [
+              198,
+              198
+            ]
+          ]
+        },
+        {
+          "text": "Outbound work records the intent and idempotency key first and marks it done when the receipt arrives.",
+          "lines": [
+            [
+              198,
+              198
+            ]
+          ]
+        }
+      ],
+      "statement": "Acknowledge the source after the event is written to the ingress log, not after the Agent finishes. Every event then enters the log at least once, and redelivered copies are blocked by the dedupe key. Source progress, dispatch progress and task state are stored separately, by the adapter, router and runtime. If offsets stand in for task progress, replay sends replies that were already sent. Outbound work records the intent and idempotency key first and marks it done when the receipt arrives.",
+      "section": "L186, L190-196, L198"
+    },
+    {
+      "id": "C6-K13",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "When the queue is long, drop the oldest events.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Events past their expiry are only recorded in the trajectory and no longer wake the model.",
+          "lines": [
+            [
+              204,
+              204
+            ]
+          ]
+        },
+        {
+          "text": "State events give an object's current value; only the latest in a thread goes to the model.",
+          "lines": [
+            [
+              205,
+              205
+            ]
+          ]
+        },
+        {
+          "text": "Message events are what a person said or did; they may be batched but never dropped.",
+          "lines": [
+            [
+              205,
+              205
+            ]
+          ]
+        },
+        {
+          "text": "Pull sources can be pulled more slowly; push sources keep writing to the log, which absorbs the backlog.",
+          "lines": [
+            [
+              206,
+              206
+            ]
+          ]
+        }
+      ],
+      "statement": "Events past their expiry are only recorded in the trajectory and no longer wake the model. State events give an object's current value; only the latest in a thread goes to the model. Message events are what a person said or did; they may be batched but never dropped. Pull sources can be pulled more slowly; push sources keep writing to the log, which absorbs the backlog.",
+      "section": "L204, L205, L206"
+    },
+    {
+      "id": "C6-K14",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "The ingress layer blocks every duplicate.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Chat is deduplicated by client message ID, written to the log, and only then receipted.",
+          "lines": [
+            [
+              210,
+              210
+            ]
+          ]
+        },
+        {
+          "text": "A supervisor's approval click is logged, success is returned, and the card ID fills in the correlated object.",
+          "lines": [
+            [
+              211,
+              211
+            ]
+          ]
+        },
+        {
+          "text": "A payment callback sent twice with one delivery ID is deduplicated at the second copy.",
+          "lines": [
+            [
+              212,
+              212
+            ]
+          ]
+        },
+        {
+          "text": "If the callback and the Kafka event use different dedupe keys, both enter and the runtime judges from task state.",
+          "lines": [
+            [
+              213,
+              213
+            ]
+          ]
+        },
+        {
+          "text": "Neither callback has a reply path, so the runtime replies through the conversation thread.",
+          "lines": [
+            [
+              214,
+              214
+            ]
+          ]
+        },
+        {
+          "text": "Ingress deduplication blocks only what the declared keys can see; the rest is judged from task state.",
+          "lines": [
+            [
+              216,
+              216
+            ]
+          ]
+        }
+      ],
+      "statement": "Chat is deduplicated by client message ID, written to the log, and only then receipted. A supervisor's approval click is logged, success is returned, and the card ID fills in the correlated object. A payment callback sent twice with one delivery ID is deduplicated at the second copy. If the callback and the Kafka event use different dedupe keys, both enter and the runtime judges from task state. Neither callback has a reply path, so the runtime replies through the conversation thread. Ingress deduplication blocks only what the declared keys can see; the rest is judged from task state.",
+      "section": "L210, L211, L212, L213, L214, L216"
+    },
+    {
+      "id": "C6-K15",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Stopping the model also stops its background tools.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The event loop takes events off the queue, updates task state, builds requests, schedules tools and waits.",
+          "lines": [
+            [
+              223,
+              223
+            ]
+          ]
+        },
+        {
+          "text": "Who receives a message depends on threads and subscriptions; what a ticket may do follows its own authorization.",
+          "lines": [
+            [
+              225,
+              225
+            ]
+          ]
+        },
+        {
+          "text": "The main session talks to people; executor sessions do the work and report a summary and an object ID.",
+          "lines": [
+            [
+              227,
+              227
+            ]
+          ]
+        },
+        {
+          "text": "At a safe point the runtime records finished messages, running calls and progress, then switches to the new step.",
+          "lines": [
+            [
+              229,
+              229
+            ]
+          ]
+        },
+        {
+          "text": "Cancellation needs the executor's cooperation; background tools may keep running after the model stops.",
+          "lines": [
+            [
+              231,
+              231
+            ]
+          ]
+        },
+        {
+          "text": "Writes, sends or payments already completed are undone or compensated through business processes.",
+          "lines": [
+            [
+              231,
+              231
+            ]
+          ]
+        }
+      ],
+      "statement": "The event loop takes events off the queue, updates task state, builds requests, schedules tools and waits. Who receives a message depends on threads and subscriptions; what a ticket may do follows its own authorization. The main session talks to people; executor sessions do the work and report a summary and an object ID. At a safe point the runtime records finished messages, running calls and progress, then switches to the new step. Cancellation needs the executor's cooperation; background tools may keep running after the model stops. Writes, sends or payments already completed are undone or compensated through business processes.",
+      "section": "L223, L225, L227, L229, L231"
+    },
+    {
+      "id": "C6-K16",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Every new message should interrupt the running task.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Queuing waits for a safe point; cancelling needs a check of finished work; a separate loop may contend for resources.",
+          "lines": [
+            [
+              235,
+              235
+            ]
+          ]
+        },
+        {
+          "text": "Cancellation suits stop commands: stop dispatching, signal running work, save states and receipts, then decide.",
+          "lines": [
+            [
+              239,
+              239
+            ]
+          ]
+        },
+        {
+          "text": "Queued processing suits routine additions and progress updates, handed over with tool results at the next safe point.",
+          "lines": [
+            [
+              241,
+              241
+            ]
+          ]
+        },
+        {
+          "text": "Parallel processing suits independent requests that need a timely reply, such as weather during a big analysis.",
+          "lines": [
+            [
+              243,
+              243
+            ]
+          ]
+        }
+      ],
+      "statement": "Queuing waits for a safe point; cancelling needs a check of finished work; a separate loop may contend for resources. Cancellation suits stop commands: stop dispatching, signal running work, save states and receipts, then decide. Queued processing suits routine additions and progress updates, handed over with tool results at the next safe point. Parallel processing suits independent requests that need a timely reply, such as weather during a big analysis.",
+      "section": "L235, L239, L241, L243"
+    },
+    {
+      "id": "C6-K17",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A high model probability means the label is right.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Interrupts, trusted supervisor instructions and system alerts go to a high-priority lane by event type.",
+          "lines": [
+            [
+              247,
+              247
+            ]
+          ]
+        },
+        {
+          "text": "A sender who writes urgent in the body gains no priority; verified identity and rules decide.",
+          "lines": [
+            [
+              247,
+              247
+            ]
+          ]
+        },
+        {
+          "text": "Use a light classifier for messages that need understanding; explicit stop entry points go straight to the runtime.",
+          "lines": [
+            [
+              249,
+              249
+            ]
+          ]
+        },
+        {
+          "text": "Asking a general model to label every message adds cost per message and delays a truly urgent one.",
+          "lines": [
+            [
+              251,
+              251
+            ]
+          ]
+        },
+        {
+          "text": "A classifier can be overconfident: 100 messages judged 90% likely may be only 60 correct.",
+          "lines": [
+            [
+              255,
+              255
+            ]
+          ]
+        }
+      ],
+      "statement": "Interrupts, trusted supervisor instructions and system alerts go to a high-priority lane by event type. A sender who writes urgent in the body gains no priority; verified identity and rules decide. Use a light classifier for messages that need understanding; explicit stop entry points go straight to the runtime. Asking a general model to label every message adds cost per message and delays a truly urgent one. A classifier can be overconfident: 100 messages judged 90% likely may be only 60 correct.",
+      "section": "L247, L249, L251, L255"
+    },
+    {
+      "id": "C6-K18",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "After a crash, simply send the reply again.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Record every write and its receipt under the same email, so a restart can tell what was sent.",
+          "lines": [
+            [
+              261,
+              261
+            ]
+          ]
+        },
+        {
+          "text": "After a restart, a request sent without a receipt is checked against the real mailbox before any resend.",
+          "lines": [
+            [
+              261,
+              261
+            ]
+          ]
+        },
+        {
+          "text": "Acceptance uses three emails: an invitation, a complaint and a marketing email, each handled differently.",
+          "lines": [
+            [
+              271,
+              271
+            ]
+          ]
+        },
+        {
+          "text": "Duplicate delivery with one delivery ID leaves only one event in the log.",
+          "lines": [
+            [
+              277,
+              277
+            ]
+          ]
+        },
+        {
+          "text": "A crash after the log write but before the queue delete still leaves one event after redelivery.",
+          "lines": [
+            [
+              278,
+              278
+            ]
+          ]
+        },
+        {
+          "text": "After a crash before the receipt, skip the resend if an idempotency key or sent folder confirms it.",
+          "lines": [
+            [
+              279,
+              279
+            ]
+          ]
+        }
+      ],
+      "statement": "Record every write and its receipt under the same email, so a restart can tell what was sent. After a restart, a request sent without a receipt is checked against the real mailbox before any resend. Acceptance uses three emails: an invitation, a complaint and a marketing email, each handled differently. Duplicate delivery with one delivery ID leaves only one event in the log. A crash after the log write but before the queue delete still leaves one event after redelivery. After a crash before the receipt, skip the resend if an idempotency key or sent folder confirms it.",
+      "section": "L261, L271, L277, L278, L279"
+    },
+    {
+      "id": "C6-K19",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A still-running status counts as the tool's result.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "With a synchronous interface, keep normal calls paired with real results and add status replies only when switching tasks.",
+          "lines": [
+            [
+              294,
+              294
+            ]
+          ]
+        },
+        {
+          "text": "Filling in still running for every call too early clutters the trajectory.",
+          "lines": [
+            [
+              294,
+              294
+            ]
+          ]
+        },
+        {
+          "text": "On a switch, answer the pending call with a status, then add the user event.",
+          "lines": [
+            [
+              298,
+              298
+            ]
+          ]
+        },
+        {
+          "text": "Half-written arguments from an interrupted generation must never be treated as an executable call.",
+          "lines": [
+            [
+              299,
+              299
+            ]
+          ]
+        },
+        {
+          "text": "The later result arrives as an event tagged with source and task ID, and the Agent continues.",
+          "lines": [
+            [
+              302,
+              302
+            ]
+          ]
+        },
+        {
+          "text": "A status response describes only progress; steps that need the data wait for the real result.",
+          "lines": [
+            [
+              304,
+              304
+            ]
+          ]
+        }
+      ],
+      "statement": "With a synchronous interface, keep normal calls paired with real results and add status replies only when switching tasks. Filling in still running for every call too early clutters the trajectory. On a switch, answer the pending call with a status, then add the user event. Half-written arguments from an interrupted generation must never be treated as an executable call. The later result arrives as an event tagged with source and task ID, and the Agent continues. A status response describes only progress; steps that need the data wait for the real result.",
+      "section": "L294, L298, L299, L302, L304"
+    },
+    {
+      "id": "C6-K20",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A start call should block until the job is done.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Define start as a complete operation that immediately returns a real task handle.",
+          "lines": [
+            [
+              308,
+              308
+            ]
+          ]
+        },
+        {
+          "text": "The handle lets the model tell started from finished, and ties queries, cancels and result events together.",
+          "lines": [
+            [
+              308,
+              308
+            ]
+          ]
+        },
+        {
+          "text": "The tool description says it starts a task, returns an ID, and reports progress as separate events.",
+          "lines": [
+            [
+              310,
+              310
+            ]
+          ]
+        },
+        {
+          "text": "The system offers query, cancel and resume by task ID.",
+          "lines": [
+            [
+              310,
+              310
+            ]
+          ]
+        }
+      ],
+      "statement": "Define start as a complete operation that immediately returns a real task handle. The handle lets the model tell started from finished, and ties queries, cancels and result events together. The tool description says it starts a task, returns an ID, and reports progress as separate events. The system offers query, cancel and resume by task ID.",
+      "section": "L308, L310"
+    },
+    {
+      "id": "C6-K21",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Reply to the newest event; older ones will repeat if they matter.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "With several events at once, the model may answer only the last, so keep a processing state for each.",
+          "lines": [
+            [
+              314,
+              314
+            ]
+          ]
+        },
+        {
+          "text": "A status bar lists the unhandled events: a tool result, a user note, a reminder and a question.",
+          "lines": [
+            [
+              316,
+              321
+            ]
+          ]
+        },
+        {
+          "text": "Each item ends as done, waiting or needing clarification; unresolved items carry to the next round.",
+          "lines": [
+            [
+              325,
+              325
+            ]
+          ]
+        },
+        {
+          "text": "The same task number ties together the start, progress and result; check it for a cancellation receipt.",
+          "lines": [
+            [
+              327,
+              327
+            ]
+          ]
+        },
+        {
+          "text": "After an interrupt only T1 was cancelled; T2 was a new task and its result belongs to T2.",
+          "lines": [
+            [
+              335,
+              335
+            ]
+          ]
+        },
+        {
+          "text": "In the parallel run, tasks at or below 50% progress were cancelled and the rest were kept.",
+          "lines": [
+            [
+              336,
+              336
+            ]
+          ]
+        }
+      ],
+      "statement": "With several events at once, the model may answer only the last, so keep a processing state for each. A status bar lists the unhandled events: a tool result, a user note, a reminder and a question. Each item ends as done, waiting or needing clarification; unresolved items carry to the next round. The same task number ties together the start, progress and result; check it for a cancellation receipt. After an interrupt only T1 was cancelled; T2 was a new task and its result belongs to T2. In the parallel run, tasks at or below 50% progress were cancelled and the rest were kept.",
+      "section": "L314, L316-321, L325, L327, L335, L336"
+    },
+    {
+      "id": "C6-K22",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Native asynchrony makes task state and cancellation unnecessary.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "GPT-6 Astra offers async tool calling and mid-turn steering, for tool waits and user updates.",
+          "lines": [
+            [
+              343,
+              343
+            ]
+          ]
+        },
+        {
+          "text": "With async declared, the model keeps preparing other work and the result returns under the original call ID.",
+          "lines": [
+            [
+              347,
+              347
+            ]
+          ]
+        },
+        {
+          "text": "A steering event adds requirements over the same connection while the model is still thinking.",
+          "lines": [
+            [
+              349,
+              349
+            ]
+          ]
+        },
+        {
+          "text": "The executor keeps the true state of background tasks; cancellations are checked by receipt and finished work is compensated.",
+          "lines": [
+            [
+              351,
+              351
+            ]
+          ]
+        },
+        {
+          "text": "Prefer the native protocol when the model supports it; remove pairing workarounds as models upgrade.",
+          "lines": [
+            [
+              353,
+              353
+            ]
+          ]
+        }
+      ],
+      "statement": "GPT-6 Astra offers async tool calling and mid-turn steering, for tool waits and user updates. With async declared, the model keeps preparing other work and the result returns under the original call ID. A steering event adds requirements over the same connection while the model is still thinking. The executor keeps the true state of background tasks; cancellations are checked by receipt and finished work is compensated. Prefer the native protocol when the model supports it; remove pairing workarounds as models upgrade.",
+      "section": "L343, L347, L349, L351, L353"
+    },
+    {
+      "id": "C6-K23",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A correct final choice proves every update was applied.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "A delayed result carries the original call ID, and decisions that depend on it wait for the data.",
+          "lines": [
+            [
+              359,
+              359
+            ]
+          ]
+        },
+        {
+          "text": "When requirements change, keep valid work, update the remaining steps and say which tasks run or stopped.",
+          "lines": [
+            [
+              360,
+              360
+            ]
+          ]
+        },
+        {
+          "text": "Budget, attendance, region and deadline each enter task state, and the answer is checked against all of them.",
+          "lines": [
+            [
+              361,
+              361
+            ]
+          ]
+        },
+        {
+          "text": "Picking the right venue does not show the budget was updated, because B fit both budgets.",
+          "lines": [
+            [
+              379,
+              379
+            ]
+          ]
+        },
+        {
+          "text": "Reuse the in-flight result if the tool returns every venue; rerun if the query already filtered one out.",
+          "lines": [
+            [
+              381,
+              381
+            ]
+          ]
+        }
+      ],
+      "statement": "A delayed result carries the original call ID, and decisions that depend on it wait for the data. When requirements change, keep valid work, update the remaining steps and say which tasks run or stopped. Budget, attendance, region and deadline each enter task state, and the answer is checked against all of them. Picking the right venue does not show the budget was updated, because B fit both budgets. Reuse the in-flight result if the tool returns every venue; rerun if the query already filtered one out.",
+      "section": "L359, L360, L361, L379, L381"
+    },
+    {
+      "id": "C6-K24",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A dictation tool is the same as a voice Agent.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Voice lets users describe needs and confirm results while their hands and eyes are busy.",
+          "lines": [
+            [
+              387,
+              387
+            ]
+          ]
+        },
+        {
+          "text": "Dictation turns speech into text; a voice Agent also manages the conversation, tool calls and playback.",
+          "lines": [
+            [
+              387,
+              387
+            ]
+          ]
+        },
+        {
+          "text": "Talking to an Agent centers on recognition, response and barge-in.",
+          "lines": [
+            [
+              389,
+              389
+            ]
+          ]
+        },
+        {
+          "text": "Talking for the user adds identity checks, business inquiries and decisions during the call.",
+          "lines": [
+            [
+              389,
+              389
+            ]
+          ]
+        }
+      ],
+      "statement": "Voice lets users describe needs and confirm results while their hands and eyes are busy. Dictation turns speech into text; a voice Agent also manages the conversation, tool calls and playback. Talking to an Agent centers on recognition, response and barge-in. Talking for the user adds identity checks, business inquiries and decisions during the call.",
+      "section": "L387, L389"
+    },
+    {
+      "id": "C6-K25",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Streaming and full-duplex mean the same thing.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Voice interaction has three kinds: cascaded, turn-based audio models and full-duplex.",
+          "lines": [
+            [
+              393,
+              393
+            ]
+          ]
+        },
+        {
+          "text": "Each step hands more of the choice between speaking and listening to the model.",
+          "lines": [
+            [
+              393,
+              393
+            ]
+          ]
+        },
+        {
+          "text": "Cascaded splits VAD, ASR, LLM and TTS: modules swap easily, but delay builds up and acoustic cues are lost.",
+          "lines": [
+            [
+              397,
+              397
+            ]
+          ]
+        },
+        {
+          "text": "Full-duplex hears while it speaks, so it can handle overlap, backchannels and barge-in.",
+          "lines": [
+            [
+              399,
+              399
+            ]
+          ]
+        },
+        {
+          "text": "Direct audio, streaming, and listening while speaking are separate capabilities.",
+          "lines": [
+            [
+              401,
+              401
+            ]
+          ]
+        }
+      ],
+      "statement": "Voice interaction has three kinds: cascaded, turn-based audio models and full-duplex. Each step hands more of the choice between speaking and listening to the model. Cascaded splits VAD, ASR, LLM and TTS: modules swap easily, but delay builds up and acoustic cues are lost. Full-duplex hears while it speaks, so it can handle overlap, backchannels and barge-in. Direct audio, streaming, and listening while speaking are separate capabilities.",
+      "section": "L393, L397, L399, L401"
+    },
+    {
+      "id": "C6-K26",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Speed up any one stage and the whole answer speeds up the same.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "VAD finds speech, ASR writes text, the LLM replies and TTS speaks, in sequence.",
+          "lines": [
+            [
+              407,
+              407
+            ]
+          ]
+        },
+        {
+          "text": "Semantic endpointing keeps listening after I'd like to book, and submits after a finished question.",
+          "lines": [
+            [
+              411,
+              411
+            ]
+          ]
+        },
+        {
+          "text": "Serial stages add up: the first sound comes at 1.4 seconds, and the longest wait is the 500 ms endpoint.",
+          "lines": [
+            [
+              420,
+              420
+            ]
+          ]
+        },
+        {
+          "text": "Cutting transcription from 100 to 50 milliseconds saves the user only 50 milliseconds.",
+          "lines": [
+            [
+              420,
+              420
+            ]
+          ]
+        },
+        {
+          "text": "Queuing adds delay: mean time is S over one minus utilization, so 0.5 to 0.8 turns 2 seconds into 5.",
+          "lines": [
+            [
+              424,
+              424
+            ]
+          ]
+        },
+        {
+          "text": "The three serial backend stages in Experiment 6-4 add up to about 6.321 seconds.",
+          "lines": [
+            [
+              432,
+              432
+            ]
+          ]
+        }
+      ],
+      "statement": "VAD finds speech, ASR writes text, the LLM replies and TTS speaks, in sequence. Semantic endpointing keeps listening after I'd like to book, and submits after a finished question. Serial stages add up: the first sound comes at 1.4 seconds, and the longest wait is the 500 ms endpoint. Cutting transcription from 100 to 50 milliseconds saves the user only 50 milliseconds. Queuing adds delay: mean time is S over one minus utilization, so 0.5 to 0.8 turns 2 seconds into 5. The three serial backend stages in Experiment 6-4 add up to about 6.321 seconds.",
+      "section": "L407, L411, L420, L424, L432"
+    },
+    {
+      "id": "C6-K27",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Start sending a reply as soon as the draft transcript looks right.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Serial voice waits for silence, misses tone and noise, and splits names at pauses.",
+          "lines": [
+            [
+              438,
+              438
+            ]
+          ]
+        },
+        {
+          "text": "Retrofit streaming first: each stage hands over early results and tracks what is confirmed.",
+          "lines": [
+            [
+              438,
+              438
+            ]
+          ]
+        },
+        {
+          "text": "ASR gives provisional text and revises the unstable parts until the endpoint is confirmed.",
+          "lines": [
+            [
+              440,
+              440
+            ]
+          ]
+        },
+        {
+          "text": "The LLM prepares a reply from provisional text; sends and writes wait until the final text is confirmed.",
+          "lines": [
+            [
+              441,
+              441
+            ]
+          ]
+        },
+        {
+          "text": "Each speakable segment goes to TTS as soon as it is complete.",
+          "lines": [
+            [
+              442,
+              442
+            ]
+          ]
+        },
+        {
+          "text": "At a pause after I'd like to book, a real-time system cannot know a date will follow.",
+          "lines": [
+            [
+              447,
+              447
+            ]
+          ]
+        }
+      ],
+      "statement": "Serial voice waits for silence, misses tone and noise, and splits names at pauses. Retrofit streaming first: each stage hands over early results and tracks what is confirmed. ASR gives provisional text and revises the unstable parts until the endpoint is confirmed. The LLM prepares a reply from provisional text; sends and writes wait until the final text is confirmed. Each speakable segment goes to TTS as soon as it is complete. At a pause after I'd like to book, a real-time system cannot know a date will follow.",
+      "section": "L438, L440, L441, L442, L447"
+    },
+    {
+      "id": "C6-K28",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "End-to-end audio always beats transcribing first.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "End-to-end audio can use speaking rate, pitch, pauses and ambient sound; transcribing first keeps text easy to inspect.",
+          "lines": [
+            [
+              461,
+              461
+            ]
+          ]
+        },
+        {
+          "text": "The same sentence said hurriedly or slowly leaves a different impression.",
+          "lines": [
+            [
+              463,
+              463
+            ]
+          ]
+        },
+        {
+          "text": "Direct audio can still wait for the user to finish; endpoint detection decides when to respond.",
+          "lines": [
+            [
+              465,
+              465
+            ]
+          ]
+        },
+        {
+          "text": "In the test, direct audio heard twelve boxes as 8, while transcription kept 12.",
+          "lines": [
+            [
+              471,
+              471
+            ]
+          ]
+        },
+        {
+          "text": "Transcription made two speaking rates identical and lost the speed cue.",
+          "lines": [
+            [
+              471,
+              471
+            ]
+          ]
+        }
+      ],
+      "statement": "End-to-end audio can use speaking rate, pitch, pauses and ambient sound; transcribing first keeps text easy to inspect. The same sentence said hurriedly or slowly leaves a different impression. Direct audio can still wait for the user to finish; endpoint detection decides when to respond. In the test, direct audio heard twelve boxes as 8, while transcription kept 12. Transcription made two speaking rates identical and lost the speed cue.",
+      "section": "L461, L463, L465, L471"
+    },
+    {
+      "id": "C6-K29",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Barge-in stops playback within one block.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "A full-duplex system listens while it speaks; it stops reading Wednesday when it hears no, Thursday.",
+          "lines": [
+            [
+              477,
+              477
+            ]
+          ]
+        },
+        {
+          "text": "A light acknowledgment lets the speaker know the assistant is listening.",
+          "lines": [
+            [
+              477,
+              477
+            ]
+          ]
+        },
+        {
+          "text": "Moshi models the user's and the model's audio as parallel streams to represent overlap and interruption.",
+          "lines": [
+            [
+              479,
+              479
+            ]
+          ]
+        },
+        {
+          "text": "Thinking Machines cuts input and output into 200 millisecond blocks called micro-turns.",
+          "lines": [
+            [
+              481,
+              481
+            ]
+          ]
+        },
+        {
+          "text": "The 200 milliseconds is block length; the time to stop also includes processing and playback buffering.",
+          "lines": [
+            [
+              485,
+              485
+            ]
+          ]
+        }
+      ],
+      "statement": "A full-duplex system listens while it speaks; it stops reading Wednesday when it hears no, Thursday. A light acknowledgment lets the speaker know the assistant is listening. Moshi models the user's and the model's audio as parallel streams to represent overlap and interruption. Thinking Machines cuts input and output into 200 millisecond blocks called micro-turns. The 200 milliseconds is block length; the time to stop also includes processing and playback buffering.",
+      "section": "L477, L479, L481, L485"
+    },
+    {
+      "id": "C6-K30",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Delegating to the background costs only one extra model call.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Timing feels right when the other party believes someone on the line is really listening.",
+          "lines": [
+            [
+              492,
+              492
+            ]
+          ]
+        },
+        {
+          "text": "A foreground that can call tools directly needs two model calls; delegation needs four.",
+          "lines": [
+            [
+              494,
+              494
+            ]
+          ]
+        },
+        {
+          "text": "A competing view says the background should call tools, because the foreground may fill parameters wrongly.",
+          "lines": [
+            [
+              494,
+              494
+            ]
+          ]
+        },
+        {
+          "text": "A direct call takes about two foreground calls plus the tool; delegation adds two background calls.",
+          "lines": [
+            [
+              498,
+              498
+            ]
+          ]
+        },
+        {
+          "text": "Memory the runtime puts in context needs one foreground call; looked up earlier, even the tool time is saved.",
+          "lines": [
+            [
+              498,
+              498
+            ]
+          ]
+        },
+        {
+          "text": "Multistep reasoning goes to the background; booking always waits for the user's confirmation.",
+          "lines": [
+            [
+              500,
+              500
+            ]
+          ]
+        }
+      ],
+      "statement": "Timing feels right when the other party believes someone on the line is really listening. A foreground that can call tools directly needs two model calls; delegation needs four. A competing view says the background should call tools, because the foreground may fill parameters wrongly. A direct call takes about two foreground calls plus the tool; delegation adds two background calls. Memory the runtime puts in context needs one foreground call; looked up earlier, even the tool time is saved. Multistep reasoning goes to the background; booking always waits for the user's confirmation.",
+      "section": "L492, L494, L498, L500"
+    },
+    {
+      "id": "C6-K31",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Let the fast model recommend now and fix it later if wrong.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The fast model acknowledges first; the slow model analyzes in the background and then gives a detailed answer.",
+          "lines": [
+            [
+              521,
+              521
+            ]
+          ]
+        },
+        {
+          "text": "The two answers can conflict, and a spoken recommendation may already have been acted on.",
+          "lines": [
+            [
+              521,
+              521
+            ]
+          ]
+        },
+        {
+          "text": "Acknowledge a task at once, but wait for lookup and analysis before stating a business conclusion.",
+          "lines": [
+            [
+              523,
+              523
+            ]
+          ]
+        },
+        {
+          "text": "When the background returns, compare its result with what was already said before replying.",
+          "lines": [
+            [
+              523,
+              523
+            ]
+          ]
+        }
+      ],
+      "statement": "The fast model acknowledges first; the slow model analyzes in the background and then gives a detailed answer. The two answers can conflict, and a spoken recommendation may already have been acted on. Acknowledge a task at once, but wait for lookup and analysis before stating a business conclusion. When the background returns, compare its result with what was already said before replying.",
+      "section": "L521, L523"
+    },
+    {
+      "id": "C6-K32",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A reply of go ahead and book always refers to the newest price.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Say the key point aloud and leave the details on screen for the user to check.",
+          "lines": [
+            [
+              527,
+              527
+            ]
+          ]
+        },
+        {
+          "text": "Sensitive information is typed into an input interface the business recognizes.",
+          "lines": [
+            [
+              527,
+              527
+            ]
+          ]
+        },
+        {
+          "text": "When syncing the call log, mark who said what and separate cut-off speech from what was played.",
+          "lines": [
+            [
+              531,
+              531
+            ]
+          ]
+        },
+        {
+          "text": "The foreground writes names, numbers and corrections into the task description, which wins when records disagree.",
+          "lines": [
+            [
+              531,
+              531
+            ]
+          ]
+        },
+        {
+          "text": "The background only supplies information; the foreground talks to the agent and makes commitments.",
+          "lines": [
+            [
+              542,
+              542
+            ]
+          ]
+        },
+        {
+          "text": "Messages carry the flight, the price conditions and a timestamp, so a stale quote can be recognized.",
+          "lines": [
+            [
+              542,
+              542
+            ]
+          ]
+        }
+      ],
+      "statement": "Say the key point aloud and leave the details on screen for the user to check. Sensitive information is typed into an input interface the business recognizes. When syncing the call log, mark who said what and separate cut-off speech from what was played. The foreground writes names, numbers and corrections into the task description, which wins when records disagree. The background only supplies information; the foreground talks to the agent and makes commitments. Messages carry the flight, the price conditions and a timestamp, so a stale quote can be recognized.",
+      "section": "L527, L531, L542"
+    },
+    {
+      "id": "C6-K33",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A reward for writing reasoning proves the model used the sound.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Modality-grounded distillation builds audio reasoning data around pitch, rhythm and intonation.",
+          "lines": [
+            [
+              548,
+              548
+            ]
+          ]
+        },
+        {
+          "text": "Step-Audio R1 scores 0.8 for a correct answer and 0.2 for giving a reasoning process.",
+          "lines": [
+            [
+              548,
+              548
+            ]
+          ]
+        },
+        {
+          "text": "Whether reasoning truly uses the sound has to be checked earlier, during sample filtering.",
+          "lines": [
+            [
+              548,
+              548
+            ]
+          ]
+        },
+        {
+          "text": "Mind-Paced Speaking uses a formulation brain and an articulation brain to time reasoning and speech.",
+          "lines": [
+            [
+              550,
+              550
+            ]
+          ]
+        },
+        {
+          "text": "Articulation speaks from content already available while formulation keeps moving forward.",
+          "lines": [
+            [
+              552,
+              552
+            ]
+          ]
+        }
+      ],
+      "statement": "Modality-grounded distillation builds audio reasoning data around pitch, rhythm and intonation. Step-Audio R1 scores 0.8 for a correct answer and 0.2 for giving a reasoning process. Whether reasoning truly uses the sound has to be checked earlier, during sample filtering. Mind-Paced Speaking uses a formulation brain and an articulation brain to time reasoning and speech. Articulation speaks from content already available while formulation keeps moving forward.",
+      "section": "L548, L550, L552"
+    },
+    {
+      "id": "C6-K34",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Choosing one voice paradigm settles the other design choices.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "A fast and slow split lets interaction and reasoning improve separately; swap in a stronger background model.",
+          "lines": [
+            [
+              559,
+              559
+            ]
+          ]
+        },
+        {
+          "text": "Prefer a replaceable split while reasoning models iterate fast; use tighter coupling only with training resources.",
+          "lines": [
+            [
+              561,
+              561
+            ]
+          ]
+        },
+        {
+          "text": "Pine AI's voice Agent pairs a fast foreground with a slow background and reports first place on its voice track.",
+          "lines": [
+            [
+              563,
+              563
+            ]
+          ]
+        },
+        {
+          "text": "Three design dimensions: audio path, listen and speak timing, and the cognitive division of labor.",
+          "lines": [
+            [
+              565,
+              565
+            ]
+          ]
+        },
+        {
+          "text": "A system can process audio directly, be full-duplex and still hand hard tasks to a background model.",
+          "lines": [
+            [
+              565,
+              565
+            ]
+          ]
+        }
+      ],
+      "statement": "A fast and slow split lets interaction and reasoning improve separately; swap in a stronger background model. Prefer a replaceable split while reasoning models iterate fast; use tighter coupling only with training resources. Pine AI's voice Agent pairs a fast foreground with a slow background and reports first place on its voice track. Three design dimensions: audio path, listen and speak timing, and the cognitive division of labor. A system can process audio directly, be full-duplex and still hand hard tasks to a background model.",
+      "section": "L559, L561, L563, L565"
+    },
+    {
+      "id": "C6-K35",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A pause marker changes the voice for the rest of the reply.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Pauses, speed and stress help listeners follow structure; a phone number is read in groups.",
+          "lines": [
+            [
+              571,
+              571
+            ]
+          ]
+        },
+        {
+          "text": "The main model can place control markers such as thinking, emotion and speed in its text.",
+          "lines": [
+            [
+              573,
+              573
+            ]
+          ]
+        },
+        {
+          "text": "The execution layer parses the markers; the application defines what each marker means.",
+          "lines": [
+            [
+              573,
+              573
+            ]
+          ]
+        },
+        {
+          "text": "Control state needs a scope: an emotion lasts until changed, while a pause acts only at its position.",
+          "lines": [
+            [
+              575,
+              575
+            ]
+          ]
+        },
+        {
+          "text": "In the listening test, multiple reference clips scored highest and a single clip scored below no markers.",
+          "lines": [
+            [
+              583,
+              583
+            ]
+          ]
+        }
+      ],
+      "statement": "Pauses, speed and stress help listeners follow structure; a phone number is read in groups. The main model can place control markers such as thinking, emotion and speed in its text. The execution layer parses the markers; the application defines what each marker means. Control state needs a scope: an emotion lasts until changed, while a pause acts only at its position. In the listening test, multiple reference clips scored highest and a single clip scored below no markers.",
+      "section": "L571, L573, L575, L583"
+    },
+    {
+      "id": "C6-K36",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A click that returned success has done its job.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Computer Use works through screen, mouse and keyboard, so each action must fit the interface in front of it.",
+          "lines": [
+            [
+              587,
+              587
+            ]
+          ]
+        },
+        {
+          "text": "A login dialog can change a click's target even when the button has not moved.",
+          "lines": [
+            [
+              587,
+              587
+            ]
+          ]
+        },
+        {
+          "text": "The model clicks from the screenshot, the Harness checks arguments and permissions, then the layer executes.",
+          "lines": [
+            [
+              589,
+              589
+            ]
+          ]
+        },
+        {
+          "text": "A successful click only means the click was sent; the next screenshot shows where focus landed.",
+          "lines": [
+            [
+              589,
+              589
+            ]
+          ]
+        },
+        {
+          "text": "Screen coordinates and element numbers can both name a target, but they ask different things of the model and tools.",
+          "lines": [
+            [
+              593,
+              593
+            ]
+          ]
+        }
+      ],
+      "statement": "Computer Use works through screen, mouse and keyboard, so each action must fit the interface in front of it. A login dialog can change a click's target even when the button has not moved. The model clicks from the screenshot, the Harness checks arguments and permissions, then the layer executes. A successful click only means the click was sent; the next screenshot shows where focus landed. Screen coordinates and element numbers can both name a target, but they ask different things of the model and tools.",
+      "section": "L587, L589, L593"
+    },
+    {
+      "id": "C6-K37",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Each terminal command starts fresh in the home folder.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The reference tools are GUI operation, command execution and file editing; screenshots return as observations.",
+          "lines": [
+            [
+              597,
+              597
+            ]
+          ]
+        },
+        {
+          "text": "GUI tools cover mouse, scroll, keyboard, screenshots and a wait action; arguments are checked per tool version.",
+          "lines": [
+            [
+              601,
+              601
+            ]
+          ]
+        },
+        {
+          "text": "A persistent terminal keeps the working directory; a sentinel string and a timeout detect the end of a command.",
+          "lines": [
+            [
+              603,
+              603
+            ]
+          ]
+        },
+        {
+          "text": "File editing finds text by its original content; check the match count and the diff, and reread if it changed.",
+          "lines": [
+            [
+              605,
+              605
+            ]
+          ]
+        },
+        {
+          "text": "The weather run met a CAPTCHA and switched to public Open-Meteo data after a recovery instruction.",
+          "lines": [
+            [
+              611,
+              611
+            ]
+          ]
+        }
+      ],
+      "statement": "The reference tools are GUI operation, command execution and file editing; screenshots return as observations. GUI tools cover mouse, scroll, keyboard, screenshots and a wait action; arguments are checked per tool version. A persistent terminal keeps the working directory; a sentinel string and a timeout detect the end of a command. File editing finds text by its original content; check the match count and the diff, and reread if it changed. The weather run met a CAPTCHA and switched to public Open-Meteo data after a recovery instruction.",
+      "section": "L597, L601, L603, L605, L611"
+    },
+    {
+      "id": "C6-K38",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Set-of-Mark needs a DOM.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "There are two ways to pose it: report click coordinates, or pick a number from numbered candidates.",
+          "lines": [
+            [
+              617,
+              617
+            ]
+          ]
+        },
+        {
+          "text": "When a number is chosen, the execution layer maps it back to the real target.",
+          "lines": [
+            [
+              617,
+              617
+            ]
+          ]
+        },
+        {
+          "text": "Set-of-Mark overlays numbers on image regions, found by segmentation such as SAM or SEEM.",
+          "lines": [
+            [
+              621,
+              621
+            ]
+          ]
+        },
+        {
+          "text": "It suits software without a DOM, if the control falls in a numbered region and its number is legible.",
+          "lines": [
+            [
+              621,
+              621
+            ]
+          ]
+        }
+      ],
+      "statement": "There are two ways to pose it: report click coordinates, or pick a number from numbered candidates. When a number is chosen, the execution layer maps it back to the real target. Set-of-Mark overlays numbers on image regions, found by segmentation such as SAM or SEEM. It suits software without a DOM, if the control falls in a numbered region and its number is legible.",
+      "section": "L617, L621"
+    },
+    {
+      "id": "C6-K39",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A number from the last page is still valid after a refresh.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The DOM, layout and accessibility tree give elements, positions, roles and accessible names.",
+          "lines": [
+            [
+              625,
+              625
+            ]
+          ]
+        },
+        {
+          "text": "A magnifier-icon button with the accessible name Search can be found by role and name.",
+          "lines": [
+            [
+              625,
+              625
+            ]
+          ]
+        },
+        {
+          "text": "Four steps: read page information, keep interactive elements, build a number map, then give descriptions and a marked screenshot.",
+          "lines": [
+            [
+              629,
+              629
+            ]
+          ]
+        },
+        {
+          "text": "After the model picks a number, check the target is still visible and interactive before acting.",
+          "lines": [
+            [
+              642,
+              642
+            ]
+          ]
+        },
+        {
+          "text": "Refreshes, scrolling and inserted elements make old numbers stale, so update the map.",
+          "lines": [
+            [
+              642,
+              642
+            ]
+          ]
+        }
+      ],
+      "statement": "The DOM, layout and accessibility tree give elements, positions, roles and accessible names. A magnifier-icon button with the accessible name Search can be found by role and name. Four steps: read page information, keep interactive elements, build a number map, then give descriptions and a marked screenshot. After the model picks a number, check the target is still visible and interactive before acting. Refreshes, scrolling and inserted elements make old numbers stale, so update the map.",
+      "section": "L625, L629, L642"
+    },
+    {
+      "id": "C6-K40",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Padding in a letterboxed screenshot does not matter when converting coordinates.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Coordinate output maps a target description to a point; SeeClick and Claude Computer Use work this way.",
+          "lines": [
+            [
+              646,
+              646
+            ]
+          ]
+        },
+        {
+          "text": "Both directions need one transformation: model point 683, 384 becomes 1280, 720 on a 2560 by 1440 desktop.",
+          "lines": [
+            [
+              648,
+              648
+            ]
+          ]
+        },
+        {
+          "text": "With letterboxing, subtract the padding offset first, then apply the scaling factor.",
+          "lines": [
+            [
+              655,
+              655
+            ]
+          ]
+        },
+        {
+          "text": "Cropping, display scaling and multimonitor origins change the mapping, so store the real parameters.",
+          "lines": [
+            [
+              655,
+              655
+            ]
+          ]
+        },
+        {
+          "text": "Prefer DOM or accessibility indexing when structure is complete; use Set-of-Mark when it is missing; use trained models for coordinates.",
+          "lines": [
+            [
+              661,
+              661
+            ]
+          ]
+        },
+        {
+          "text": "The Qwen3-VL run took 16 steps and switched to weather.com when Google showed a CAPTCHA.",
+          "lines": [
+            [
+              669,
+              669
+            ]
+          ]
+        }
+      ],
+      "statement": "Coordinate output maps a target description to a point; SeeClick and Claude Computer Use work this way. Both directions need one transformation: model point 683, 384 becomes 1280, 720 on a 2560 by 1440 desktop. With letterboxing, subtract the padding offset first, then apply the scaling factor. Cropping, display scaling and multimonitor origins change the mapping, so store the real parameters. Prefer DOM or accessibility indexing when structure is complete; use Set-of-Mark when it is missing; use trained models for coordinates. The Qwen3-VL run took 16 steps and switched to weather.com when Google showed a CAPTCHA.",
+      "section": "L646, L648, L655, L661, L669"
+    },
+    {
+      "id": "C6-K41",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A notification appeared is enough to record.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Two screenshots can both show the same form and miss a brief Sync failed notice.",
+          "lines": [
+            [
+              676,
+              676
+            ]
+          ]
+        },
+        {
+          "text": "For continuously changing interfaces, improve the observation interface and keep events between actions.",
+          "lines": [
+            [
+              676,
+              676
+            ]
+          ]
+        },
+        {
+          "text": "Keyframes between actions are chosen by pixel difference or a light vision model.",
+          "lines": [
+            [
+              680,
+              680
+            ]
+          ]
+        },
+        {
+          "text": "Volume-gated transcription runs speech recognition only when sound is detected.",
+          "lines": [
+            [
+              681,
+              681
+            ]
+          ]
+        },
+        {
+          "text": "Persistent screen descriptions keep what changed as text after the image leaves the context.",
+          "lines": [
+            [
+              682,
+              682
+            ]
+          ]
+        },
+        {
+          "text": "Persistent text descriptions mattered most in the ablation; some models got worse with too many images.",
+          "lines": [
+            [
+              684,
+              684
+            ]
+          ]
+        }
+      ],
+      "statement": "Two screenshots can both show the same form and miss a brief Sync failed notice. For continuously changing interfaces, improve the observation interface and keep events between actions. Keyframes between actions are chosen by pixel difference or a light vision model. Volume-gated transcription runs speech recognition only when sound is detected. Persistent screen descriptions keep what changed as text after the image leaves the context. Persistent text descriptions mattered most in the ablation; some models got worse with too many images.",
+      "section": "L676, L680, L681, L682, L684"
+    },
+    {
+      "id": "C6-K42",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "If the prediction says a delete is safe, delete.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "OSWorld-Human compares Agent efficiency with human trajectories and finds redundant steps and model calls.",
+          "lines": [
+            [
+              692,
+              692
+            ]
+          ]
+        },
+        {
+          "text": "A world model predicts the next desktop state from the current state and a candidate action.",
+          "lines": [
+            [
+              694,
+              694
+            ]
+          ]
+        },
+        {
+          "text": "Speculative execution prepares later steps while a page loads, then continues once the real state is confirmed.",
+          "lines": [
+            [
+              702,
+              702
+            ]
+          ]
+        },
+        {
+          "text": "After execution, compare actual changes with the expected ones; on a deviation, relocate and replan.",
+          "lines": [
+            [
+              702,
+              702
+            ]
+          ]
+        },
+        {
+          "text": "Deleting needs its own conditions: right target, allowed, undoable, confirmed, checked by the execution layer.",
+          "lines": [
+            [
+              704,
+              704
+            ]
+          ]
+        },
+        {
+          "text": "Photon-1 predicts in latent tokens and decodes frames only so people can inspect them.",
+          "lines": [
+            [
+              706,
+              706
+            ]
+          ]
+        }
+      ],
+      "statement": "OSWorld-Human compares Agent efficiency with human trajectories and finds redundant steps and model calls. A world model predicts the next desktop state from the current state and a candidate action. Speculative execution prepares later steps while a page loads, then continues once the real state is confirmed. After execution, compare actual changes with the expected ones; on a deviation, relocate and replan. Deleting needs its own conditions: right target, allowed, undoable, confirmed, checked by the execution layer. Photon-1 predicts in latent tokens and decodes frames only so people can inspect them.",
+      "section": "L692, L694, L702, L704, L706"
+    },
+    {
+      "id": "C6-K43",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Mobile agents are held back mainly by technology.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Mobile coordinates can mean a tap, a long press or a swipe start, so gestures need type, duration and path.",
+          "lines": [
+            [
+              716,
+              716
+            ]
+          ]
+        },
+        {
+          "text": "Rotation, the soft keyboard and system pop-ups change the operable area.",
+          "lines": [
+            [
+              716,
+              716
+            ]
+          ]
+        },
+        {
+          "text": "Android's accessibility service reads interface information and acts within the scope it was granted.",
+          "lines": [
+            [
+              718,
+              718
+            ]
+          ]
+        },
+        {
+          "text": "Ecosystem barriers on mobile are often harder than technical ones: delegation, authorization and responsibility.",
+          "lines": [
+            [
+              720,
+              720
+            ]
+          ]
+        },
+        {
+          "text": "Agents that shorten browsing paths touch ad and recommendation revenue, so platforms must rethink access and sharing.",
+          "lines": [
+            [
+              722,
+              722
+            ]
+          ]
+        }
+      ],
+      "statement": "Mobile coordinates can mean a tap, a long press or a swipe start, so gestures need type, duration and path. Rotation, the soft keyboard and system pop-ups change the operable area. Android's accessibility service reads interface information and acts within the scope it was granted. Ecosystem barriers on mobile are often harder than technical ones: delegation, authorization and responsibility. Agents that shorten browsing paths touch ad and recommendation revenue, so platforms must rethink access and sharing.",
+      "section": "L716, L718, L720, L722"
+    },
+    {
+      "id": "C6-K44",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A robot task is only grasping.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The desk task ties perception, planning and control together; each action changes the next decision.",
+          "lines": [
+            [
+              728,
+              728
+            ]
+          ]
+        },
+        {
+          "text": "If the paper slips on the first try, the system must notice and try again.",
+          "lines": [
+            [
+              728,
+              728
+            ]
+          ]
+        },
+        {
+          "text": "Experiments 6-11 and 6-13 use real hardware; 6-12, 6-14 and 6-15 use local simulation.",
+          "lines": [
+            [
+              730,
+              730
+            ]
+          ]
+        },
+        {
+          "text": "Four questions: what the person wants, which subtask is next, what the skill outputs, and whether the world fits.",
+          "lines": [
+            [
+              732,
+              732
+            ]
+          ]
+        }
+      ],
+      "statement": "The desk task ties perception, planning and control together; each action changes the next decision. If the paper slips on the first try, the system must notice and try again. Experiments 6-11 and 6-13 use real hardware; 6-12, 6-14 and 6-15 use local simulation. Four questions: what the person wants, which subtask is next, what the skill outputs, and whether the world fits.",
+      "section": "L728, L730, L732"
+    },
+    {
+      "id": "C6-K45",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "If autonomous control fails, the arm is at fault.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "If a person succeeds repeatedly while the autonomous system keeps failing, the hardware can do the task.",
+          "lines": [
+            [
+              736,
+              736
+            ]
+          ]
+        },
+        {
+          "text": "Then investigate object localization, skill selection, action timing and failure recovery.",
+          "lines": [
+            [
+              736,
+              736
+            ]
+          ]
+        },
+        {
+          "text": "Operator corrections after slips and missed grasps are worth recording as demonstration data.",
+          "lines": [
+            [
+              738,
+              738
+            ]
+          ]
+        },
+        {
+          "text": "A 2D model describes control by steps to completion and path length across three phases.",
+          "lines": [
+            [
+              746,
+              746
+            ]
+          ]
+        },
+        {
+          "text": "The simulation ran 10,240 episodes; each object must pass the carrying phase and the target arrival.",
+          "lines": [
+            [
+              752,
+              752
+            ]
+          ]
+        }
+      ],
+      "statement": "If a person succeeds repeatedly while the autonomous system keeps failing, the hardware can do the task. Then investigate object localization, skill selection, action timing and failure recovery. Operator corrections after slips and missed grasps are worth recording as demonstration data. A 2D model describes control by steps to completion and path length across three phases. The simulation ran 10,240 episodes; each object must pass the carrying phase and the target arrival.",
+      "section": "L736, L738, L746, L752"
+    },
+    {
+      "id": "C6-K46",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "One loop at one speed can plan and control.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Divide work by timescale: planning orders tasks, skills generate motion, a low-level controller tracks it.",
+          "lines": [
+            [
+              756,
+              756
+            ]
+          ]
+        },
+        {
+          "text": "A skill such as picking the red cup is one state change lasting a few seconds.",
+          "lines": [
+            [
+              762,
+              762
+            ]
+          ]
+        },
+        {
+          "text": "Skill policy inference can be configured at 1 to 10 Hz.",
+          "lines": [
+            [
+              763,
+              763
+            ]
+          ]
+        },
+        {
+          "text": "Low-level control and safety run at tens to thousands of Hz, with speed limits and emergency stop.",
+          "lines": [
+            [
+              764,
+              764
+            ]
+          ]
+        },
+        {
+          "text": "Handle task order and the immediate action separately, so each runs at its own rhythm.",
+          "lines": [
+            [
+              766,
+              766
+            ]
+          ]
+        },
+        {
+          "text": "The model gets five tools: observe, pick, place, verify and stop; the Harness checks arguments before the executor moves.",
+          "lines": [
+            [
+              768,
+              768
+            ]
+          ]
+        }
+      ],
+      "statement": "Divide work by timescale: planning orders tasks, skills generate motion, a low-level controller tracks it. A skill such as picking the red cup is one state change lasting a few seconds. Skill policy inference can be configured at 1 to 10 Hz. Low-level control and safety run at tens to thousands of Hz, with speed limits and emergency stop. Handle task order and the immediate action separately, so each runs at its own rhythm. The model gets five tools: observe, pick, place, verify and stop; the Harness checks arguments before the executor moves.",
+      "section": "L756, L762, L763, L764, L766, L768"
+    },
+    {
+      "id": "C6-K47",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Once the grasp routine ends, the cup is held.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The planner finds objects and targets, orders the work, and writes start, completion and limits for each step.",
+          "lines": [
+            [
+              772,
+              772
+            ]
+          ]
+        },
+        {
+          "text": "Handling the red cup splits into pick, place and a state check.",
+          "lines": [
+            [
+              780,
+              780
+            ]
+          ]
+        },
+        {
+          "text": "A finished grasp routine only means the routine ended; check the gripper or a new image before lifting.",
+          "lines": [
+            [
+              786,
+              786
+            ]
+          ]
+        },
+        {
+          "text": "After a missed grasp relocate the cup; if only the tray moved, replan just the placement.",
+          "lines": [
+            [
+              786,
+              786
+            ]
+          ]
+        },
+        {
+          "text": "The runtime stops directly on an emergency stop, out-of-bounds motion or a key state it cannot confirm.",
+          "lines": [
+            [
+              792,
+              792
+            ]
+          ]
+        },
+        {
+          "text": "Open-loop, step-by-step checking and predictive execution are compared in simulation first.",
+          "lines": [
+            [
+              796,
+              796
+            ]
+          ]
+        }
+      ],
+      "statement": "The planner finds objects and targets, orders the work, and writes start, completion and limits for each step. Handling the red cup splits into pick, place and a state check. A finished grasp routine only means the routine ended; check the gripper or a new image before lifting. After a missed grasp relocate the cup; if only the tray moved, replan just the placement. The runtime stops directly on an emergency stop, out-of-bounds motion or a key state it cannot confirm. Open-loop, step-by-step checking and predictive execution are compared in simulation first.",
+      "section": "L772, L780, L786, L792, L796"
+    },
+    {
+      "id": "C6-K48",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A longer action chunk is always better.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "A VLA turns the current image, skill instruction and robot state into actions.",
+          "lines": [
+            [
+              800,
+              800
+            ]
+          ]
+        },
+        {
+          "text": "The planner sends a pick command; the skill policy chooses the approach, the closing time and the lift path.",
+          "lines": [
+            [
+              808,
+              808
+            ]
+          ]
+        },
+        {
+          "text": "RT-2 and OpenVLA turn actions into tokens; pi-zero uses flow matching to produce continuous action chunks.",
+          "lines": [
+            [
+              810,
+              810
+            ]
+          ]
+        },
+        {
+          "text": "Action chunking has the model produce a short segment that a faster control thread executes.",
+          "lines": [
+            [
+              812,
+              812
+            ]
+          ]
+        },
+        {
+          "text": "If the cup is bumped mid-chunk, the remaining actions may still point to the old position.",
+          "lines": [
+            [
+              812,
+              812
+            ]
+          ]
+        },
+        {
+          "text": "Shorter chunks, rolling updates and interrupts improve responsiveness but add inference and scheduling cost.",
+          "lines": [
+            [
+              812,
+              812
+            ]
+          ]
+        }
+      ],
+      "statement": "A VLA turns the current image, skill instruction and robot state into actions. The planner sends a pick command; the skill policy chooses the approach, the closing time and the lift path. RT-2 and OpenVLA turn actions into tokens; pi-zero uses flow matching to produce continuous action chunks. Action chunking has the model produce a short segment that a faster control thread executes. If the cup is bumped mid-chunk, the remaining actions may still point to the old position. Shorter chunks, rolling updates and interrupts improve responsiveness but add inference and scheduling cost.",
+      "section": "L800, L808, L810, L812"
+    },
+    {
+      "id": "C6-K49",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Knowing what a cup is tells the robot how to grip it.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Demonstrations must cover material, shape, pose and friction; one grasp differs on a ceramic mug and a paper cup.",
+          "lines": [
+            [
+              818,
+              818
+            ]
+          ]
+        },
+        {
+          "text": "Behavior cloning learns what the demonstrator would do, not what each action causes.",
+          "lines": [
+            [
+              819,
+              819
+            ]
+          ]
+        },
+        {
+          "text": "Embodiment differences, such as degrees of freedom, gripper and latency, must match when a policy is transferred.",
+          "lines": [
+            [
+              820,
+              820
+            ]
+          ]
+        },
+        {
+          "text": "Objects move during a chunk, so the system must say when to take fresh observations.",
+          "lines": [
+            [
+              821,
+              821
+            ]
+          ]
+        }
+      ],
+      "statement": "Demonstrations must cover material, shape, pose and friction; one grasp differs on a ceramic mug and a paper cup. Behavior cloning learns what the demonstrator would do, not what each action causes. Embodiment differences, such as degrees of freedom, gripper and latency, must match when a policy is transferred. Objects move during a chunk, so the system must say when to take fresh observations.",
+      "section": "L818, L819, L820, L821"
+    },
+    {
+      "id": "C6-K50",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "A prettier predicted video means better planning.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "An action-conditioned world model predicts what happens next from the current state and a candidate action.",
+          "lines": [
+            [
+              827,
+              827
+            ]
+          ]
+        },
+        {
+          "text": "Three jobs: represent the state, predict the change an action causes, and let a planner choose on that basis.",
+          "lines": [
+            [
+              838,
+              838
+            ]
+          ]
+        },
+        {
+          "text": "First predict the task-relevant, checkable consequences, such as whether the paper is easier to grip.",
+          "lines": [
+            [
+              842,
+              842
+            ]
+          ]
+        },
+        {
+          "text": "Longer horizons accumulate error: predict short, execute a short segment, then replan.",
+          "lines": [
+            [
+              844,
+              844
+            ]
+          ]
+        },
+        {
+          "text": "With 50% faults, open-loop completed 205 of 384 episodes; both feedback strategies completed all 384.",
+          "lines": [
+            [
+              854,
+              854
+            ]
+          ]
+        },
+        {
+          "text": "Predicting the next state saved no more episodes than simply checking again.",
+          "lines": [
+            [
+              854,
+              854
+            ]
+          ]
+        }
+      ],
+      "statement": "An action-conditioned world model predicts what happens next from the current state and a candidate action. Three jobs: represent the state, predict the change an action causes, and let a planner choose on that basis. First predict the task-relevant, checkable consequences, such as whether the paper is easier to grip. Longer horizons accumulate error: predict short, execute a short segment, then replan. With 50% faults, open-loop completed 205 of 384 episodes; both feedback strategies completed all 384. Predicting the next state saved no more episodes than simply checking again.",
+      "section": "L827, L838, L842, L844, L854"
+    },
+    {
+      "id": "C6-K51",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "The best score in training predicts the best score in a new setting.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Visual differences are backgrounds, lighting, camera and occlusion; motion differences are friction, noise and latency.",
+          "lines": [
+            [
+              858,
+              858
+            ]
+          ]
+        },
+        {
+          "text": "Domain randomization varies background, appearance, lighting or noise so judgments hold across conditions.",
+          "lines": [
+            [
+              860,
+              860
+            ]
+          ]
+        },
+        {
+          "text": "The grasp label only means the 2D positions meet the approach condition.",
+          "lines": [
+            [
+              864,
+              864
+            ]
+          ]
+        },
+        {
+          "text": "Fixed visual training scored 93.03% at source but 54.82% on the realistic target.",
+          "lines": [
+            [
+              868,
+              868
+            ]
+          ]
+        },
+        {
+          "text": "Combined variation scored 87.50% at source and 76.11% on that target; background-only scored 36.88%.",
+          "lines": [
+            [
+              868,
+              868
+            ]
+          ]
+        }
+      ],
+      "statement": "Visual differences are backgrounds, lighting, camera and occlusion; motion differences are friction, noise and latency. Domain randomization varies background, appearance, lighting or noise so judgments hold across conditions. The grasp label only means the 2D positions meet the approach condition. Fixed visual training scored 93.03% at source but 54.82% on the realistic target. Combined variation scored 87.50% at source and 76.11% on that target; background-only scored 36.88%.",
+      "section": "L858, L860, L864, L868"
+    },
+    {
+      "id": "C6-K52",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Switching a request to voice solves the timing problem.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "The flight example is a timing problem: a search result may answer the old question after a new message.",
+          "lines": [
+            [
+              872,
+              872
+            ]
+          ]
+        },
+        {
+          "text": "The event queue keeps source, task ID and order, so the foreground can continue, cancel or rerun.",
+          "lines": [
+            [
+              872,
+              872
+            ]
+          ]
+        },
+        {
+          "text": "Cascaded and end-to-end describe the path of sound; full-duplex describes whether both sides can speak and listen at once.",
+          "lines": [
+            [
+              874,
+              874
+            ]
+          ]
+        },
+        {
+          "text": "On a screen or a robot only the form of observation and action changes; stale coordinates must be relocated.",
+          "lines": [
+            [
+              876,
+              876
+            ]
+          ]
+        },
+        {
+          "text": "A longer action segment is smoother but slower to respond to change.",
+          "lines": [
+            [
+              876,
+              876
+            ]
+          ]
+        },
+        {
+          "text": "If a quote keeps playing after a cut-in, check who wakes the foreground, whether playback preempts, and where cancellation reached.",
+          "lines": [
+            [
+              888,
+              888
+            ]
+          ]
+        }
+      ],
+      "statement": "The flight example is a timing problem: a search result may answer the old question after a new message. The event queue keeps source, task ID and order, so the foreground can continue, cancel or rerun. Cascaded and end-to-end describe the path of sound; full-duplex describes whether both sides can speak and listen at once. On a screen or a robot only the form of observation and action changes; stale coordinates must be relocated. A longer action segment is smoother but slower to respond to change. If a quote keeps playing after a cut-in, check who wakes the foreground, whether playback preempts, and where cancellation reached.",
+      "section": "L872, L874, L876, L888"
+    },
+    {
+      "id": "C6-K53",
+      "kind": "fact",
+      "boundary": "exact",
+      "misconception": "Each thought question has one fixed answer.",
+      "sourceId": "ai-agent-book-ch6",
+      "dependsOn": [],
+      "keyPoints": [
+        {
+          "text": "Question 1 asks how to split event ranking between a rules engine and a language model.",
+          "lines": [
+            [
+              903,
+              903
+            ]
+          ]
+        },
+        {
+          "text": "Question 2 asks how to order a mixed backlog of tool results, user messages and reminders.",
+          "lines": [
+            [
+              904,
+              904
+            ]
+          ]
+        },
+        {
+          "text": "Question 11 asks for action tiers, state confirmation and stop mechanisms matched to the consequences.",
+          "lines": [
+            [
+              913,
+              913
+            ]
+          ]
+        },
+        {
+          "text": "Question 13 asks whether chat, approval and payment callback for one order share a thread.",
+          "lines": [
+            [
+              915,
+              915
+            ]
+          ]
+        }
+      ],
+      "statement": "Question 1 asks how to split event ranking between a rules engine and a language model. Question 2 asks how to order a mixed backlog of tool results, user messages and reminders. Question 11 asks for action tiers, state confirmation and stop mechanisms matched to the consequences. Question 13 asks whether chat, approval and payment callback for one order share a thread.",
+      "section": "L903, L904, L913, L915"
+    }
+  ]
+}

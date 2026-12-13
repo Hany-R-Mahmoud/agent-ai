@@ -1,0 +1,113 @@
+{
+ "id": "world-models",
+ "heading": "World Models",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In robot planning, an action-conditioned world model can be understood as an &quot;action-outcome predictor&quot;: given the current state and a candidate action, it estimates what will happen next.</p>",
+   "lines": [
+    827,
+    827
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-text\">当前状态 + 候选动作\n    → 预测下一状态或未来片段\n    → 比较候选结果\n    → 选择动作、重新规划或停止</code></pre>",
+   "lines": [
+    829,
+    834
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(That is: current state + candidate action → predict the next state or a future segment → compare candidate outcomes → choose an action, replan, or stop.)</p>",
+   "lines": [
+    836,
+    836
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This process involves three jobs: representing the current state, predicting the state change an action causes, and letting the planner or controller choose an action on that basis. The state can consist of structured variables such as object positions and whether something is grasped, or of an internal representation extracted from images. V-JEPA 2 first learns state representations and prediction from video, and the further-trained V-JEPA 2-AC adds action conditioning for robot planning. Linking actions to future observations is also one modeling approach of World-Action Models.<sup class=\"fn\" data-fn=\"ch6-16\"></sup></p>",
+   "lines": [
+    838,
+    838
+   ],
+   "notes": [
+    "ch6-16"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A world model can help a robot at three stages: before acting, it predicts what grasping, pushing, or waiting would each lead to; during execution, it compares predictions with actual observations and adjusts the action or replans when it detects a deviation; during training, it learns state changes from video, simulation data, and failure trajectories, reducing trial and error on real hardware.</p>",
+   "lines": [
+    840,
+    840
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose the yellow scrap paper is partly hidden by the red cup. The planner can compare &quot;grab the paper first,&quot; &quot;move the cup first,&quot; and &quot;grasp from a different direction.&quot; I would first have the world model predict the state changes that bear directly on the task and can be checked. If it can judge whether the paper becomes easier to grip and whether the cup is likely to be knocked over, it can rank the candidate actions. The model's state representation and training objectives should be designed around these judgments. If the model generates future frames, I would first check whether those frames accurately reflect these consequences before adding visual detail; the value of photorealism must ultimately show up as better planning and control. After execution, the system checks the actual result against the camera and robot state and decides whether to continue, retry, or switch plans.</p>",
+   "lines": [
+    842,
+    842
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The longer the prediction horizon, the more easily errors accumulate. In practice, one can predict short-term consequences first, execute a short segment, replan with new observations, and factor the uncertainty of predictions into the choice. Generative world models can also provide interactive simulation and visualized scenes; for use in control, the action conditioning, contact behavior, and prediction error must be validated further. Hardware limits, emergency stops, and real-time control remain the responsibility of the execution system.<sup class=\"fn\" data-fn=\"ch6-21\"></sup></p>",
+   "lines": [
+    844,
+    844
+   ],
+   "notes": [
+    "ch6-21"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-14 ★★: Comparing Three Autonomous Desk-Tidying Loops in Simulation</strong></p>",
+   "lines": [
+    846,
+    846
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Represent the red cup and the yellow scrap paper with structured state: each object is in one of three phases—&quot;on the desk,&quot; &quot;picked up,&quot; or &quot;placed&quot;—and each target area records whether it is available. The simulator provides five kinds of tools for observing, grasping, placing, checking, and stopping, and injects at most one transient failure when grasping the paper.</p>",
+   "lines": [
+    848,
+    848
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Compare three control approaches. <strong>Open-loop execution</strong> performs the four actions in a fixed order. <strong>Step-by-step checking</strong> reads the state after each action and, after a failure, obtains a new observation before choosing the step that can currently be executed. <strong>Predictive execution</strong> uses a small neural network to learn the mapping from &quot;state and action to next state&quot; and ranks the executable actions by predicted progress toward having everything put away.</p>",
+   "lines": [
+    850,
+    850
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Compare task completion, the number of tool calls, and the failure-recovery process. For example, after a failed grasp the paper remains on the desk, so attempting to place it directly fails because nothing was picked up; only by reading the state and retrying the grasp can placement proceed. Both feedback strategies call <code>verify_state</code> at the end to check that everything is in place.</p>",
+   "lines": [
+    852,
+    852
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>First, look at episodes without injected faults: all three strategies complete the task. With the fault-injection probability set to 50%, each strategy runs 384 episodes across three seeds (128 episodes per seed). Open-loop execution still makes 4 tool calls per episode and completes only 205 episodes. Step-by-step checking and predictive execution both complete all 384 episodes, each averaging about 6.93 calls. The extra calls are what let the controller detect a missed grasp and recover. In this task, where only one recoverable fault is injected, predicting the next state did not save a single episode more than simply checking again.</p>",
+   "lines": [
+    854,
+    854
+   ],
+   "quote": true
+  }
+ ]
+}

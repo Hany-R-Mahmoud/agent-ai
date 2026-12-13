@@ -1,0 +1,61 @@
+{
+ "id": "sim2real",
+ "heading": "From Simulation to a Real Robot",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Moving from a simulated desk to a real robot requires dealing with environmental differences one by one. On the visual side, the same cup and tray appear against different backgrounds, lighting, camera positions, and occlusion relationships; on the motion side, friction, sensor noise, and actuator latency affect trajectories and grasps.</p>",
+   "lines": [
+    858,
+    858
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Domain randomization varies backgrounds, object appearance, lighting, or noise during training, so the model learns to make the same judgment under many conditions. Experiment 6-15 studies just one link in this chain: having seen the object and the target area, which way should the arm move?</p>",
+   "lines": [
+    860,
+    860
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-15 ★★★: A Cross-Environment RGB Test on the Same Desk Task</strong></p>",
+   "lines": [
+    862,
+    862
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Generate RGB desk images with a circle representing the object and a square representing the target area. From their relative positions, the model outputs one of four movement directions—left, right, up, or down; when the two positions are close enough, it outputs the experiment-defined <code>grasp</code> label. This label means the 2D positions satisfy the approach condition.</p>",
+   "lines": [
+    864,
+    864
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Train four groups of visual policies with identical structure: fixed visual conditions, mainly varied backgrounds, mainly varied object appearance, and a combination of several kinds of variation. Apply each group's policy to the original conditions and to test images with new colors, textures, brightness, and noise; compare direction accuracy and examine the images on which judgments go wrong.</p>",
+   "lines": [
+    866,
+    866
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Each test domain has 1,024 synthetic images per seed. First compare the average accuracy across three seeds: the policy trained under fixed visual conditions scores 93.03% in the source domain but drops to 54.82% in the target domain with new textures and noise (<code>target_realistic</code>); the policy trained with a combination of variations scores 87.50% in the source domain yet reaches 76.11% in the same target domain. Now look at the group that randomized only the background: it scores just 36.88% in this target domain.<sup class=\"fn\" data-fn=\"ch6-6\"></sup></p>",
+   "lines": [
+    868,
+    868
+   ],
+   "quote": true,
+   "notes": [
+    "ch6-6"
+   ]
+  }
+ ]
+}

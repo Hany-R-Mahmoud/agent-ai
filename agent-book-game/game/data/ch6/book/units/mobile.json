@@ -1,0 +1,41 @@
+{
+ "id": "mobile",
+ "heading": "Mobile: Technical Interfaces and Ecosystem Cooperation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Mobile devices still use the observe–decide–act loop, but actions take the form of touch gestures more often. The same coordinate can mean a tap location, a long-press location, or the starting point of a swipe, so the interface also needs a gesture type, a duration, and a path. Screen rotation, the soft keyboard appearing, and system pop-ups also change the operable area.</p>",
+   "lines": [
+    716,
+    716
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Android's <code>AccessibilityService</code> can read interface information and perform corresponding actions within the scope it has been granted, and the gesture interface requires declaring the corresponding capability<sup class=\"fn\" data-fn=\"ch6-android\"></sup>. Screenshots, the accessibility tree, and system automation interfaces can be used together, with the exact scope available determined by the operating system, the app's implementation, and authorization. Benchmarks such as AndroidWorld, introduced in Chapter 7, check whether these actions produce the expected results in real app tasks.</p>",
+   "lines": [
+    718,
+    718
+   ],
+   "notes": [
+    "ch6-android"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>In my view, the ecosystem barriers to deploying on mobile are often harder to deal with than the technical problems.</strong> Platforms need to decide which operations can be delegated to an agent, how accounts, payments, and data are authorized, and how responsibility is traced when something goes wrong. These arrangements directly shape the range of tasks an Agent can complete.</p>",
+   "lines": [
+    720,
+    720
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>One structural conflict of interest comes from traffic and attention. Many apps earn revenue from ad impressions, content recommendations, and transaction entry points; when users delegate an Agent to complete a query or purchase directly, browsing paths may shorten, and the attention captured by recommendations and ads changes too. For platforms that monetize these steps, agent operation touches their existing sources of revenue. Platforms therefore need to rethink interface access, revenue sharing, and the management of agent identities.</p>",
+   "lines": [
+    722,
+    722
+   ]
+  }
+ ]
+}

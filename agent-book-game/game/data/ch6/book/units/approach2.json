@@ -1,0 +1,86 @@
+{
+ "id": "approach2",
+ "heading": "Approach 2: Fast Thinking Interacts, Slow Thinking Advises",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Voice and screen can also divide the work. Said aloud, &quot;This month's bill has an extra €15 roaming charge&quot; lets the user grasp the key point at once; leaving the original amount, the current price, and the disputed line items on screen lets the user check them at their own pace. Confirming a specific action can be done with a tap, while sensitive information should be entered by the user in an input interface the business recognizes. The foreground needs only to receive a status such as &quot;verification complete&quot; to pick the conversation back up naturally.</p>",
+   "lines": [
+    527,
+    527
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose a traveler asks Pine to book a flight to Shanghai on Thursday morning, with a budget of 1,200 yuan and a need to reach the venue by noon. While on the phone with the airline, Pine passes a &quot;note&quot; to the background: &quot;If we land at Hongqiao at ten, is there enough time to get from the airport to the venue?&quot; The airline agent checks availability and tells Pine: &quot;The flight landing at Hongqiao at ten is sold out. There's one landing at Pudong at ten-thirty, for 1,250 yuan.&quot; If the background can see only the notes the foreground passes it, it is still calculating the route from Hongqiao. The foreground has to add another instruction: &quot;Recalculate for Pudong, landing at ten-thirty; the venue and arrival time are unchanged.&quot;</p>",
+   "lines": [
+    529,
+    529
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Another approach is to sync the call log to the background in order as well. Having already read the airport and landing time the agent gave in the call log, the background can take on the same task when the foreground simply says &quot;Work out whether this flight gets us there in time.&quot; When syncing the log, mark who said what; half-sentences from the foreground that were cut off before being played must also be distinguished from what has actually been said. Speech transcripts may omit or garble key information, so the foreground should write the names, numbers, and user corrections it heard accurately into the task description. When the two records disagree, the background follows the task description. Once the background finishes, it need only tell the foreground the estimated time of arrival at the venue and how tight the schedule is. Which routes it checked along the way, and which fields the map API returned, can stay in the background for reference. The foreground then takes the result and continues negotiating with the agent.</p>",
+   "lines": [
+    531,
+    531
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The business traveler from Chapter 1 wanted the fare kept within 1,200 yuan. On past trips they were willing to pay a little more for a suitable flight, and they set no separate cap this time. Hearing that the lowest fare is 1,250 yuan, the assistant can book it for them. For a habitually frugal user traveling with family, however, those 50 yuan should be raised first. The foreground then has to look after two conversations at once:</p>",
+   "lines": [
+    533,
+    533
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>To the user: &quot;The lowest fare on this flight is 1,250 yuan, 50 over budget. Would you like to book it?&quot;</li></ul>",
+   "lines": [
+    535,
+    535
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Continuing with the agent: &quot;Can you hold this fare for a little while? Is there anything later the same day under 1,200 yuan?&quot; While the agent checks, the foreground can also ask about the baggage allowance and the change and refund terms.</li></ul>",
+   "lines": [
+    536,
+    536
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>That way, when the user comes back they can see several options, and the agent knows what to look up next. If the user later explains, &quot;Last time I was rushing to a meeting; from now on, ask me first whenever a business trip goes over budget,&quot; the assistant must follow this new rule next time.</p>",
+   "lines": [
+    538,
+    538
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Waiting for the account holder to verify their identity calls for a different conversational rhythm. When the agent says the verification code has been sent, the foreground can reply: &quot;Thank you, please hold on a moment while I ask the traveler to check their phone.&quot; If the traveler messages back that nothing has arrived yet, the foreground then asks the agent which number ending the text was sent to and how soon it can be resent. Once the traveler completes verification through the channel the business specifies, the foreground can carry on. In a call like this, waiting a little longer or issuing the ticket a little later is better than pressing the user to decide on the spot.</p>",
+   "lines": [
+    540,
+    540
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>At this point, the background sends &quot;the original quote has been updated.&quot; The foreground first confirms the new price with the agent, then tells the user. If the user happens to reply &quot;Go ahead and book&quot; at that very moment, the reply refers to the 1,250-yuan quote sent earlier. The foreground must judge from the new price and the existing authorization whether to ask for confirmation again. The background only supplies information; it is always the foreground that talks to the agent and makes commitments. Only when messages carry the flight, the conditions under which a price applies, and a timestamp can the foreground tell which quote is out of date.</p>",
+   "lines": [
+    542,
+    542
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The moment at which the same background message, &quot;The price has changed; please verify,&quot; arrives also affects how the foreground should respond. If the agent has just said &quot;The lowest fare is…&quot;, the foreground can first hear out the amount. If the agent has finished quoting and is waiting for an answer, this is the right time to ask about the new price. If the traveler has just cut in on the call with &quot;Wait, let me change the date,&quot; the foreground should first get the new date clear, then decide whether the original flight still needs verifying. The same &quot;OK,&quot; said while the agent is explaining the terms, may only mean &quot;I'm listening&quot;; said after &quot;Shall I issue the ticket for you now?&quot;, it may be taken as agreeing to buy. Looking only at the transcript text misses distinctions like these.</p>",
+   "lines": [
+    544,
+    544
+   ]
+  }
+ ]
+}

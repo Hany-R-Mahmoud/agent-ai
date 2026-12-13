@@ -1,0 +1,30 @@
+{
+ "id": "robot-intro",
+ "heading": "Robot Manipulation: Tidying a Desk with XLeRobot",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Put the red cup in the tray, put the yellow scrap paper in the bin, and finally confirm that the desk is tidy—this task ties perception, planning, and control together. As the gripper approaches the cup, the cup's position in the camera image changes; once the cup is picked up, the arm must avoid other objects on the desk; if the paper slips out of the gripper on the first try, the system must notice the failure and try again. Every action changes the conditions for the next decision.</p>",
+   "lines": [
+    728,
+    728
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This section organizes five experiments around this task. Experiments 6-11 and 6-13 give practical designs for teleoperation and autonomous operation on real hardware; Experiments 6-12, 6-14, and 6-15 use local simulation to study the control baseline, failure recovery, and changing visual conditions respectively.</p>",
+   "lines": [
+    730,
+    730
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same robot can be operated by a person who continuously watches the camera, or by a model that reads the image, chooses a skill, and hands it to the control system for execution. Keeping the task and hardware fixed, the difference between the two can be analyzed through four questions: what the person wants done, which subtask comes next, what actions the current skill outputs, and whether the environment matches the plan after the action. Long-horizon planning arranges the order in which the cup and the paper are handled; a VLA policy or predefined action primitives perform the grasping and placing; a world model helps estimate the consequences of actions; and sim-to-real transfer handles changes in imagery, contact, and actuator characteristics.</p>",
+   "lines": [
+    732,
+    732
+   ]
+  }
+ ]
+}

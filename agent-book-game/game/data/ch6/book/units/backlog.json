@@ -1,0 +1,46 @@
+{
+ "id": "backlog",
+ "heading": "Expiry, coalescing, and backpressure",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Expiry, coalescing, and backpressure.</strong></p>",
+   "lines": [
+    200,
+    200
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When hundreds of events per second pour into the same thread, they should not be handed to the model one by one. The router handles the backlog before dispatch:</p>",
+   "lines": [
+    202,
+    202
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Expiry.</strong> Price quotes, verification codes, and alerts that have already cleared lose their meaning after a while. Events past <code>expires_at</code> are only recorded in the trajectory and no longer wake the model.</li></ul>",
+   "lines": [
+    204,
+    204
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Coalescing.</strong> <code>kind</code> distinguishes two types of events. State events describe the current value of some object, such as the refund status in a payment callback or the order status on Kafka; when several pile up in the same thread, only the latest is handed to the model, and the intermediate values stay in the log. Message events are something a person said or an instruction they gave, such as a customer message or a supervisor's click; they can be handed to the model in batches but must never be dropped.</li></ul>",
+   "lines": [
+    205,
+    205
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Backpressure.</strong> Pull-based sources can be pulled more slowly, leaving the backlog at the source. Push-based sources cannot be told to pause, so the adapter keeps writing to the log and acknowledging as usual; the backlog shifts to the ingress log and is absorbed by the first two rules.</li></ul>",
+   "lines": [
+    206,
+    206
+   ]
+  }
+ ]
+}

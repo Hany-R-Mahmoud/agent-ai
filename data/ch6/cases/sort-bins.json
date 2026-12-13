@@ -1,0 +1,452 @@
+{
+  "chapter": "ch6",
+  "family": "sort-bins",
+  "cases": [
+    {
+      "id": "C6-S018-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C6-K16"
+      ],
+      "ask": "A new event arrives while a task runs. Choose how to handle each one.",
+      "bins": [
+        {
+          "id": "cancel",
+          "label": "Cancel the running task"
+        },
+        {
+          "id": "queue",
+          "label": "Queue for the next safe point"
+        },
+        {
+          "id": "parallel",
+          "label": "Open a separate loop"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "While a search runs, the user says: Stop! I said the wrong thing.",
+          "facts": {
+            "stop_command": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "During a search the user adds: only show results from the last month.",
+          "facts": {
+            "routine_addition": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "During a large data analysis the user asks what the weather is.",
+          "facts": {
+            "independent": true,
+            "needs_timely_reply": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "A trusted supervisor sends a halt for the running payment task.",
+          "facts": {
+            "stop_command": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "A background build sends a progress update.",
+          "facts": {
+            "progress_update": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The user adds: please write the report in Chinese.",
+          "facts": {
+            "routine_addition": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "While a long file analysis runs, the user asks for the time in Tokyo.",
+          "facts": {
+            "independent": true,
+            "needs_timely_reply": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C6-S018-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C6-K16"
+      ],
+      "ask": "A new event arrives while a task runs. Choose how to handle each one.",
+      "bins": [
+        {
+          "id": "cancel",
+          "label": "Cancel the running task"
+        },
+        {
+          "id": "queue",
+          "label": "Queue for the next safe point"
+        },
+        {
+          "id": "parallel",
+          "label": "Open a separate loop"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "A file upload reports that it is 60 percent done.",
+          "facts": {
+            "progress_update": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The user types: stop, wrong account.",
+          "facts": {
+            "stop_command": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "While a report is drafted, the user asks how to spell a colleague's name.",
+          "facts": {
+            "independent": true,
+            "needs_timely_reply": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "The user adds a budget limit while the venue search runs.",
+          "facts": {
+            "routine_addition": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "A system alert says the running task writes to the wrong folder, so halt it.",
+          "facts": {
+            "stop_command": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "During a code review the user asks for today's exchange rate.",
+          "facts": {
+            "independent": true,
+            "needs_timely_reply": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "The user adds: only look at the Beijing data.",
+          "facts": {
+            "routine_addition": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C6-S060-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C6-K40",
+        "C6-K38",
+        "C6-K39"
+      ],
+      "ask": "Choose how the Agent should point at each target.",
+      "bins": [
+        {
+          "id": "index",
+          "label": "Number the page elements from its structure"
+        },
+        {
+          "id": "som",
+          "label": "Mark regions on the screenshot"
+        },
+        {
+          "id": "coords",
+          "label": "Predict a click point"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "A web form where every field has a role and an accessible name.",
+          "facts": {
+            "structure_complete": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "A desktop game with no page structure, driven by a general vision model.",
+          "facts": {
+            "general_vision": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "A drawing app with no structure, driven by a model trained for screen grounding.",
+          "facts": {
+            "grounding_trained": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "A booking page with full markup and a magnifier button named Search.",
+          "facts": {
+            "structure_complete": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "An old desktop tool that exposes nothing, driven by a general vision model.",
+          "facts": {
+            "general_vision": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "A remote desktop video stream and a model trained to output click points.",
+          "facts": {
+            "grounding_trained": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "A settings page whose structure lists every button and link.",
+          "facts": {
+            "structure_complete": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C6-S060-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C6-K40",
+        "C6-K38",
+        "C6-K39"
+      ],
+      "ask": "Choose how the Agent should point at each target.",
+      "bins": [
+        {
+          "id": "index",
+          "label": "Number the page elements from its structure"
+        },
+        {
+          "id": "som",
+          "label": "Mark regions on the screenshot"
+        },
+        {
+          "id": "coords",
+          "label": "Predict a click point"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "A map canvas with no markup, driven by a general vision model.",
+          "facts": {
+            "general_vision": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "An order form with labels and roles on all controls.",
+          "facts": {
+            "structure_complete": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "A custom-drawn dashboard and a model trained for screen grounding.",
+          "facts": {
+            "grounding_trained": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "A media player skin with no structure and a general-purpose vision model.",
+          "facts": {
+            "general_vision": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "A login page with complete accessibility information.",
+          "facts": {
+            "structure_complete": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "A WebGL scene with no structure, handled by a grounding-trained model.",
+          "facts": {
+            "grounding_trained": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "A table page whose cells and buttons are all listed.",
+          "facts": {
+            "structure_complete": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C6-S069-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C6-K46"
+      ],
+      "ask": "Which layer does each job belong to?",
+      "bins": [
+        {
+          "id": "planning",
+          "label": "Task planning"
+        },
+        {
+          "id": "skill",
+          "label": "Skill policy"
+        },
+        {
+          "id": "low",
+          "label": "Low-level control and safety"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Decide that the red cup is handled before the yellow paper.",
+          "facts": {
+            "orders_tasks": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Choose the approach direction and when to close the gripper, from the camera image.",
+          "facts": {
+            "skill_motion": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Cut the arm's speed when it nears the edge of the workspace.",
+          "facts": {
+            "safety_limit": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Break tidy the desk into pick, place and a state check.",
+          "facts": {
+            "orders_tasks": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Output the next short segment of gripper motion for the skill pick(red_cup).",
+          "facts": {
+            "skill_motion": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Track the commanded joint angles many hundreds of times a second.",
+          "facts": {
+            "tracking": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "Stop all motion the moment the emergency button is pressed.",
+          "facts": {
+            "safety_limit": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C6-S069-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C6-K46"
+      ],
+      "ask": "Which layer does each job belong to?",
+      "bins": [
+        {
+          "id": "planning",
+          "label": "Task planning"
+        },
+        {
+          "id": "skill",
+          "label": "Skill policy"
+        },
+        {
+          "id": "low",
+          "label": "Low-level control and safety"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Decide the lift path after the cup is grasped, from a fresh image.",
+          "facts": {
+            "skill_motion": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Put the paper after the cup, and the final desk check last.",
+          "facts": {
+            "orders_tasks": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Follow the end-effector commands within a few milliseconds.",
+          "facts": {
+            "tracking": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Write the start condition and the completion condition for each step.",
+          "facts": {
+            "orders_tasks": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Enforce the speed limit and the timeout for each skill.",
+          "facts": {
+            "safety_limit": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Turn the instruction place(red_cup, tray) into gripper actions.",
+          "facts": {
+            "skill_motion": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "Run inference at a few hertz to propose the next action chunk.",
+          "facts": {
+            "skill_motion": true
+          }
+        }
+      ]
+    }
+  ]
+}

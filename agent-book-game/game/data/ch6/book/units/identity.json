@@ -1,0 +1,73 @@
+{
+ "id": "identity",
+ "heading": "Virtual Identity and Isolated Execution Environment",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Chapter 4 used Samantha from <em>Her</em> to show how a general-purpose assistant enters the digital world through tools. Building such an assistant requires being clear about what identity it works under and which resources it may access. <strong>I lean toward giving a general-purpose assistant an independent virtual identity.</strong> A dedicated work mailbox, phone number, storage, and computing environment let the Agent act on the user's behalf under a clearly declared agent identity, like a secretary with their own work accounts. An independent identity separates the assistant's day-to-day work from the user's personal accounts, making it easier to grant, audit, and revoke permissions separately; when a mistake happens, the damage is also easier to contain. Tasks that must access the user's accounts obtain the permissions they need through scoped authorization.</p>",
+   "lines": [
+    111,
+    111
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Whoever owns the phone number determines who can pick up the thread when the other party calls back. Manus's Cue gives the assistant its own number, so it can answer incoming calls and leave a call summary for the user. If a business accepts the callback number the assistant leaves, the representative who calls back reaches the same assistant that handled the case before.<sup class=\"fn\" data-fn=\"ch6-cue\"></sup></p>",
+   "lines": [
+    113,
+    113
+   ],
+   "notes": [
+    "ch6-cue"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take a fee waiver as an example. The assistant can contact the business as the user's authorized representative. If the representative requires the account holder to verify verbally, the assistant can invite the user into a three-way call and take over the conversation again once verification is complete. If the business will call the user back, the assistant first gives the user the case number, what has already been agreed, and the questions still to be confirmed. When reporting to the user, it should also be clear about the evidence it holds: if the representative has verbally agreed to the waiver, it records that promise; only after the updated bill shows up does it report that the fee has actually been waived.</p>",
+   "lines": [
+    115,
+    115
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When I needed a replacement Bank of America credit card while in Beijing, Pine contacted the bank, arranged an expedited replacement, and got the $15 expedite fee waived. By the end of the call, the assistant could already report what the bank had accepted and which fee it had agreed to waive. If, a few days later, the user asks &quot;Where is the new card?&quot;, answering requires checking the shipment tracking again or asking the recipient to confirm.</p>",
+   "lines": [
+    117,
+    117
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Virtual computers and virtual phones provide operating environments that run continuously. Virtual machines can run desktop systems, containers are well suited to isolating processes and dependencies, and Android emulators host mobile apps. They support background operation and reduce the interference of automated operations with the user's current work. The scope of isolation is determined jointly by networking, mounts, credentials, and runtime permissions; these settings also determine which data and external systems the Agent can reach.</p>",
+   "lines": [
+    119,
+    119
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose you want Tencent WorkBuddy Enterprise to generate your weekly report after you shut down your computer for the day, but this week's sales spreadsheet exists only on your office computer. If you choose a local task, the assistant can read the spreadsheet, but the computer must be on and the client online. If you choose a cloud task, the assistant can keep working after you shut down, provided you first upload the data approved for the weekly report to the task, or place it in a document library the cloud task can access. If the spreadsheet must stay on your machine, the work should be scheduled while the computer is online.</p>",
+   "lines": [
+    121,
+    121
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Websites and mobile apps may also require authentication, CAPTCHAs, or manual confirmation. When integrating, prefer the APIs and authorization methods the service provides; when authentication requires a graphical interface, a VNC/RDP remote desktop can let the user log in personally, with automated operations paused during authentication. After the user finishes, the system checks the session state and then resumes the task. Tokens and sessions are stored according to their validity periods and cleaned up per policy when authorization is revoked or the task ends.</p>",
+   "lines": [
+    123,
+    123
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Agent and virtual environments can exchange data through a <strong>shared file system</strong>. For example, a user uploads a CSV; the virtual computer reads the file, runs the analysis, and writes a chart back to shared storage; the runtime hands the chart's file location to the Agent, then gives the user an accessible download link. Large file contents stay in storage, and the model reads summaries or excerpts as needed.</p>",
+   "lines": [
+    125,
+    125
+   ]
+  }
+ ]
+}

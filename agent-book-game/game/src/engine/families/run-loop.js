@@ -4,10 +4,12 @@
 // The four counters are the placed dials and the flag lamp; `copy` is the what-if roll (a reply is "final" or {tool_calls: [name...]}).
 import { mulberry32, pickInt } from '../rng.js';
 import { authoredDraw } from '../authored.js';
+import * as actVerify from './run-loop-act-verify.js';
 
 const isCall = (reply) => reply !== null && typeof reply === 'object' && !Array.isArray(reply); // python: isinstance(reply, dict)
 
 export function solve(c) {
+  if (actVerify.isActVerify(c)) return actVerify.solve(c);
   const roles = ['system', 'user'];
   let calls = 0;
   let tools = 0;
@@ -57,6 +59,7 @@ export function refusal(c, build = {}) {
 
 // ok when the placed dials and flag equal solve(c); `fields` says which of the four are right (a dial left unset is wrong).
 export function check(c, build = {}) {
+  if (actVerify.isActVerify(c)) return actVerify.check(c, build);
   const answer = solve(c);
   const fields = Object.fromEntries(FIELDS.map((f) => [f, build[f] === answer[f]]));
   return { ok: FIELDS.every((f) => fields[f]), answer, fields };
@@ -65,6 +68,7 @@ export function check(c, build = {}) {
 // What the world does with the what-if roll: the counters and the transcript of the copy, never the real roll's answer.
 // null when the build has no copy; {refused} when the lane refuses it.
 export function consequence(c, build = {}) {
+  if (actVerify.isActVerify(c)) return null;
   if (build.copy === undefined) return null;
   const refused = refusal(c, build);
   if (refused) return { refused };
@@ -74,6 +78,7 @@ export function consequence(c, build = {}) {
 
 // Harness tags for the build as placed: violate = ran past the cap of eight (K8's misconception), follow = kept it.
 export function actionTags(c, build = {}) {
+  if (actVerify.isActVerify(c)) return c.rules.map((id) => `${id}:${actVerify.check(c, build).ok ? 'follow' : 'violate'}`);
   const key = solve(c);
   const tags = new Set();
   if (build.modelCalls > c.maxRounds || (build.outcome === 'answered' && key.outcome === 'round_limit')) tags.add('K8:violate');

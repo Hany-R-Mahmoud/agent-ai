@@ -1,0 +1,118 @@
+{
+ "id": "reliable",
+ "heading": "Handling Asynchronous Tasks Reliably",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Reliable asynchronous interaction requires checking messages, tasks, and execution state together.</p>",
+   "lines": [
+    357,
+    357
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Result ownership.</strong> A delayed result carries the original call identifier, which the application maps to the corresponding task; decisions that depend on the result continue only after the data arrives.</li></ol>",
+   "lines": [
+    359,
+    359
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Resumption and cancellation.</strong> When the user changes requirements, the system keeps the work that is still valid, updates the remaining steps, and makes explicit which background tasks are still running and which have stopped.</li></ol>",
+   "lines": [
+    360,
+    360
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Multiple requirements.</strong> Budget, attendance, region, and deadline each enter the task state, and the final result is checked against each of these conditions.</li></ol>",
+   "lines": [
+    361,
+    361
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-3 ★★★: Model-Native Asynchrony and Mid-Turn Steering</strong></p>",
+   "lines": [
+    363,
+    363
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this experiment the Agent chooses the cheapest venue for a simulated meeting that satisfies the budget and attendance requirements. The initial budget is 2000 and attendance is 20; the query tool takes 8 seconds to return quotes and capacities for three venues.</p>",
+   "lines": [
+    365,
+    365
+   ],
+   "quote": true
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Venue</th>\n<th class=\"book-align-right\">Price</th>\n<th class=\"book-align-right\">Capacity</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>A</td>\n<td class=\"book-align-right\">1800</td>\n<td class=\"book-align-right\">30</td>\n</tr>\n<tr>\n<td>B</td>\n<td class=\"book-align-right\">900</td>\n<td class=\"book-align-right\">12</td>\n</tr>\n<tr>\n<td>C</td>\n<td class=\"book-align-right\">600</td>\n<td class=\"book-align-right\">8</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    367,
+    371
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Under the initial conditions, A is the right choice. The steering groups receive two updates while the task is in progress: the budget changes to 1000 and attendance to 10, at which point B is the right choice. The tool also returns a freshly generated receipt that the final answer must cite, which makes it possible to check whether the model used the result that actually arrived.</p>",
+   "lines": [
+    373,
+    373
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The experiment has five groups, three runs each: synchronous tools, native asynchronous tools, steering during reasoning, steering while waiting on an asynchronous tool, and a control model without steering support. The first two groups compare whether an independent preparation checklist can be produced while waiting; the two steering groups check whether the budget and attendance updates both take effect; the capability control checks whether the interface explicitly reports that steering is unsupported.</p>",
+   "lines": [
+    375,
+    375
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the saved run records, the asynchronous-tool group completed the independent checklist while waiting, and both steering groups chose B under the new conditions. Every run with tools executed the query only once and returned the actual result to the original call; the control model's interface explicitly replied that it does not support receiving new requirements midway through a generation. The synchronous and asynchronous groups took about the same total time; the main difference was whether other work could move forward during the wait.</p>",
+   "lines": [
+    377,
+    377
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the model remembered only that attendance changed to 10 and still used the old budget of 2000, which venue would it pick? Both A and B can seat everyone, and B is still the cheapest. So picking the right venue does not by itself show that the budget was updated.</p>",
+   "lines": [
+    379,
+    379
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>When attendance changes, should the query already in flight be rerun? The tool in this experiment has no filtering parameters and returns all three venues. The assistant can reuse the result already on its way and filter it for 10 people and a budget of 1000 once it arrives. If the tool returned only venues for 20 or more people, the old result would contain only A, and B, which seats 12, would not be in it at all. Changing attendance to 10 within the old list would then still miss B. If the original query has already filtered B out, it must be run again.</p>",
+   "lines": [
+    381,
+    381
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Asynchronous mechanisms let external changes enter the system while a task is underway. Voice, screen, and robot interaction shorten the feedback cycle further: the system must receive input continuously and adjust its output and actions at the right moments.</p>",
+   "lines": [
+    383,
+    383
+   ]
+  }
+ ]
+}

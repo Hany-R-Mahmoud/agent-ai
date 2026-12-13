@@ -1,0 +1,22 @@
+{
+ "id": "approach1",
+ "heading": "Approach 1: Fast Thinking Responds, Slow Thinking Answers",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The fast model gives a brief response first, and the slow model completes the analysis in the background and then supplies a detailed answer. This design acknowledges the request early, but the consistency of the two answers must be managed. For example, the fast model may first recommend buying a certain plan, and the slow model may then discover that the plan lacks a key feature, so the two recommendations conflict. The root of the conflict is that the two sides answer independently, with possibly different grounds for judgment and different progress in their reasoning. Advice the fast model has already spoken has entered the user's thinking, and the user may even have acted on it; when the slow model corrects it, the system must explain the change and deal with any consequences already incurred.</p>",
+   "lines": [
+    521,
+    521
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The foreground should therefore distinguish acknowledging a task from stating a business conclusion. &quot;I'll check whether the plan includes that feature&quot; can be said immediately, whereas a purchase recommendation waits for the necessary lookup and analysis. When the background result comes back, the system compares it with what has already been said before composing the next reply. Simple questions can be handled entirely by the fast model, reducing duplicate processing.</p>",
+   "lines": [
+    523,
+    523
+   ]
+  }
+ ]
+}

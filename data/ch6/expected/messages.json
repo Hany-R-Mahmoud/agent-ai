@@ -1,0 +1,30 @@
+{
+  "chapter": "ch6",
+  "family": "messages",
+  "answers": [
+    {
+      "id": "C6-S025-1",
+      "ready": false,
+      "defects": [
+        {
+          "index": 3,
+          "defect": "missing_result"
+        },
+        {
+          "index": 6,
+          "defect": "unknown_call_id"
+        }
+      ]
+    },
+    {
+      "id": "C6-S025-2",
+      "ready": false,
+      "defects": [
+        {
+          "index": 7,
+          "defect": "unknown_call_id"
+        }
+      ]
+    }
+  ]
+}

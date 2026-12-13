@@ -1,0 +1,69 @@
+{
+ "id": "omni",
+ "heading": "Paradigm 2 · End-to-End Omnimodal Models (Omni)",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>An end-to-end audio model receives sound directly, combines linguistic and acoustic information to generate a reply, and synthesizes speech through an audio output branch. Processing audio directly makes it possible to use speaking rate, pitch, pauses, and ambient sound; transcribing first and then answering makes it easier to inspect the intermediate text and replace modules independently.</p>",
+   "lines": [
+    461,
+    461
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These acoustic features affect understanding. For example, the same sentence, &quot;Please send the report before lunch,&quot; leaves the listener with a different impression when said hurriedly than when said slowly. On the output side, the model can also organize meaning through pauses, stress, and intonation.</p>",
+   "lines": [
+    463,
+    463
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A system that processes audio directly may still wait until the user finishes before answering. If a user pauses while reading out a phone number, for instance, the system still has to judge whether the string of digits is complete. Endpoint detection decides when to respond; if the other party cuts in during playback, the system must also coordinate model generation with speaker playback.<sup class=\"fn\" data-fn=\"ch6-audio-architectures\"></sup></p>",
+   "lines": [
+    465,
+    465
+   ],
+   "notes": [
+    "ch6-audio-architectures"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-6 ★★: Run MiniCPM-o 4.5 Locally—End-to-End Versus Self-Cascade</strong></p>",
+   "lines": [
+    467,
+    467
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment fixes a single MiniCPM-o 4.5 model with thinking mode disabled and compares two paths: answering questions directly from audio, and having the model first transcribe and then answer from the transcript alone. The inputs include two spoken arithmetic problems and two recordings with identical words but different speaking rates.</p>",
+   "lines": [
+    469,
+    469
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Each path answered three items correctly, with errors in different places. The direct-audio path heard &quot;twelve boxes&quot; in one problem as 8, producing a wrong calculation; the transcription path correctly kept 12. In the speaking-rate items, both recordings say &quot;Please send the report before lunch.&quot;; after transcription the text is identical and the information about speed is lost, whereas the direct-audio path correctly distinguished the two rates.</p>",
+   "lines": [
+    471,
+    471
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The experiment also generated a 24 kHz speech clip, connecting input understanding with audio output.</p>",
+   "lines": [
+    473,
+    473
+   ],
+   "quote": true
+  }
+ ]
+}

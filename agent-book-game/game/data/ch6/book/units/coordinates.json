@@ -1,0 +1,111 @@
+{
+ "id": "coordinates",
+ "heading": "Direct coordinate prediction",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Direct coordinate prediction.</strong></p>",
+   "lines": [
+    644,
+    644
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The coordinate route has the model output a position directly from the screenshot and a description of the target—for example, mapping &quot;click the submit button&quot; to a particular point. GUI grounding research such as SeeClick, as well as Claude's Computer Use, adopt coordinate output. The execution layer converts image coordinates into actual desktop coordinates.</p>",
+   "lines": [
+    646,
+    646
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When a screenshot is scaled, both coordinate systems must use the same transformation. Take a 2560×1440 desktop: if the image sent to the model is 1366×768, the model's output (683, 384) corresponds to:</p>",
+   "lines": [
+    648,
+    648
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><mi>x</mi><mo>=</mo><mn>683</mn><mo>×</mo><mfrac><mn>2560</mn><mn>1366</mn></mfrac><mo>=</mo><mn>1280</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><mi>y</mi><mo>=</mo><mn>384</mn><mo>×</mo><mfrac><mn>1440</mn><mn>768</mn></mfrac><mo>=</mo><mn>720</mn></mrow></math>",
+   "lines": [
+    650,
+    653
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 6-15, the two sizes have nearly the same aspect ratio. If the screenshot was letterboxed to preserve its proportions, the model's coordinates include the padding; before converting back to the original screen coordinates, first subtract the corresponding padding offset, then apply the scaling factor. Cropping, display scaling, and the origin of multimonitor setups also change the mapping, so the tool layer should store the actual transformation parameters.</p>",
+   "lines": [
+    655,
+    655
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch6/fig6-15.svg\" width=\"900\" height=\"760\" alt=\"Figure 6-15: Resolution Matching and Bidirectional Coordinate Scaling\" loading=\"lazy\"><figcaption>Figure 6-15: Resolution Matching and Bidirectional Coordinate Scaling</figcaption></figure>",
+   "lines": [
+    657,
+    657
+   ],
+   "w": 900,
+   "h": 760
+  },
+  {
+   "kind": "p",
+   "html": "<p>The reference implementation has used target sizes such as XGA (1024×768), WXGA (1280×800), and FWXGA (1366×768). Forcing a change in aspect ratio distorts the shapes of controls, and using the wrong inverse mapping puts a correct prediction in the wrong place.<sup class=\"fn\" data-fn=\"ch6-computer-tools\"></sup></p>",
+   "lines": [
+    659,
+    659
+   ],
+   "notes": [
+    "ch6-computer-tools"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When structured information is complete, I prefer DOM or accessibility-tree indexing.</strong> Element names, roles, and references can take part in grounding directly, reducing the work of having the model estimate pixel positions on the fly. When structure is missing, a general-purpose vision model can first be paired with SoM so that it chooses one of the marked regions; a model already trained on GUI grounding can predict coordinates directly, skipping the separate annotation step.</p>",
+   "lines": [
+    661,
+    661
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 6-10 ★: Using browser-use to Implement Automated Browser Operations</strong></p>",
+   "lines": [
+    663,
+    663
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses Qwen3-VL 32B Instruct to drive browser-use, generating actions from browser state, element information, and screenshots. The task is to look up the weather in San Francisco: locate the search box, type &quot;San Francisco weather today,&quot; submit the query, and extract the temperature and conditions.</p>",
+   "lines": [
+    665,
+    665
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The code and instructions for Experiment 6-10 provide two entry points. With an OpenRouter key, you can use a hosted vision model; if you already have a compatible service such as vLLM or SGLang, you can point <code>OPEN_MODEL_BASE_URL</code> and <code>OPEN_MODEL_MODEL</code> at your own endpoint and model and set the key as the service requires. Both routes start by running <code>python main.py --dry-run</code> in the experiment directory to review the configuration, then launch the actual query according to the instructions.</p>",
+   "lines": [
+    667,
+    667
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The saved run completed 16 steps of interaction and kept 15 screenshots. When Google presented a CAPTCHA, the task switched to weather.com to get the result.</p>",
+   "lines": [
+    669,
+    669
+   ],
+   "quote": true
+  }
+ ]
+}
