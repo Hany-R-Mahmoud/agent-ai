@@ -1,0 +1,46 @@
+{
+ "id": "pretrain",
+ "heading": "Pre-training: Learning Textual Regularities from the Next Token",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Given the preceding text, an autoregressive language model assigns a probability to every token in its vocabulary. When the input is &quot;The capital of China is,&quot; the characters or word pieces that actually come next in the training text are the supervision target. How text is split into tokens is decided by the tokenizer; &quot;Beijing&quot; may correspond to one token or several.</p>",
+   "lines": [
+    30,
+    30
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Training uses a <strong>loss function</strong> to measure the probability the model assigned to the actual next token: the lower the probability, the larger the corresponding negative log loss. The gradient of the loss with respect to the parameters is then computed, and the optimizer updates the weights. The gradient describes which parameter changes would affect the loss; the learning rate and the optimizer together determine how this step adjusts them. Through this repeated prediction over vast amounts of text, the lexical, grammatical, factual, and reasoning relationships in the text find their way into the model's parameters.</p>",
+   "lines": [
+    32,
+    32
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The key to understanding all later training is to remember that the model outputs a <strong>conditional probability distribution</strong>. Training changes this distribution so that certain continuations or actions become more likely in the corresponding situations. At generation time, tokens are then picked according to a decoding rule and assembled step by step into a response.</p>",
+   "lines": [
+    34,
+    34
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Pre-training text contains questions and answers, articles, code, and all sorts of fragments, and the continuation target shifts with the context. Given a question, a base model may produce an answer, or it may continue with yet another question. To make it follow user instructions reliably, it needs further training material of the corresponding kind.</p>",
+   "lines": [
+    36,
+    36
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To see concretely what &quot;learning to predict&quot; means, look at a single position. Suppose the training sentence is &quot;The final stop of this train is Shanghai,&quot; and the tokenizer encodes &quot;Shanghai&quot; as one token. If, after &quot;final stop of this train is,&quot; the model's probability for &quot;Shanghai&quot; rises from 0.25 to 0.5, the negative log-likelihood at that position drops from about 1.39 to 0.69 (natural log). This update uses only the word that actually came next in the text. To know whether the user's ticket was actually booked, you would have to query the order status, and the next word in the training text cannot provide that feedback.</p>",
+   "lines": [
+    38,
+    38
+   ]
+  }
+ ]
+}

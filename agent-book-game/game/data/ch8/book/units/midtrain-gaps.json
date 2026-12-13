@@ -1,0 +1,36 @@
+{
+ "id": "midtrain-gaps",
+ "heading": "Mid-training: Filling Gaps in Knowledge and Foundational Capabilities",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In this chapter, <strong>Mid-training</strong> means a stage of continued language-model training on an existing model, centered on the target distribution. A large number of tokens from documents, code, or derivations are supervised, and target-domain corpora can be mixed with general corpora during training. Research on DAPT/TAPT has shown that continued pre-training on domain- or task-relevant corpora helps downstream tasks.<sup class=\"fn\" data-fn=\"ch8-30\"></sup></p>",
+   "lines": [
+    270,
+    270
+   ],
+   "notes": [
+    "ch8-30"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Data selection starts from two kinds of gaps. One is coverage of knowledge and language—for example, the model has seen too little of an enterprise's protocols, the terminology of a target language, or a particular codebase. The other is the foundational capabilities the task needs, such as tracking state over a long context, integrating relationships across documents, or completing a long code derivation. First classify errors as problems of understanding, knowledge, format, or action, then decide what material to add.</p>",
+   "lines": [
+    272,
+    272
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once the loss on domain text has dropped, you should still check whether the model can use the knowledge it learned in real tasks. The order of continued training and instruction training, how question-answer data is organized, and the form of the material all affect how knowledge gets applied.<sup class=\"fn\" data-fn=\"ch8-31\"></sup> For domain tasks where foundational capability is clearly lacking, I recommend first increasing coverage with domain corpora, then using SFT demonstrations to teach the model how to use this information in tasks; only when the model sometimes gets it right but with a low success rate should you invest in RL.</p>",
+   "lines": [
+    274,
+    274
+   ],
+   "notes": [
+    "ch8-31"
+   ]
+  }
+ ]
+}

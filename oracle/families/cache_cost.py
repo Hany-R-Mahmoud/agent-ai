@@ -7,11 +7,14 @@ from families.cache_cost_eval import solve as solve_eval
 
 
 from families.cache_cost_latency import solve as solve_latency
+from families.cache_cost_rl import solve as solve_rl
 
 
 def solve(case, ctx):
     if case.get("mode") == "latency":
         return solve_latency(case, ctx)
+    if case.get("mode") == "rl-numbers":
+        return solve_rl(case, ctx)
     if case.get("mode") == "eval-stats":
         return solve_eval(case, ctx)
     prefix = case["prefixTokens"]

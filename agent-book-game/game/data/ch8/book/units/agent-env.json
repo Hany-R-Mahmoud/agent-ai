@@ -1,0 +1,144 @@
+{
+ "id": "agent-env",
+ "heading": "From Classic RL Agents to Modern Agents: Agent-Environment Interaction",
+ "blocks": [
+  {
+   "kind": "h",
+   "html": "<h3>Agent-Environment Interaction</h3>",
+   "lines": [
+    112,
+    112
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Reinforcement learning studies how to choose actions based on the information currently available so that the long-term cumulative reward is as high as possible. Take chess: the policy chooses a move and the environment updates the board; when the game ends, a reward is given according to the outcome. Early moves earn no immediate points, yet they may shape the final result.</p>",
+   "lines": [
+    114,
+    114
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 8-1 uses a simplified treasure hunt game to show how actions, observations, and rewards relate. The player walks east from the hall, the game says they have reached the storeroom, and the reward for this step is 0. Next the player picks up the red key and receives a reward of 5. The game program knows the state of the whole world; how much of it the player can see depends on the game's rules. If the observation gives the complete state, the environment is called fully observable; if only part of it is visible, the player often has to remember what they have seen and done before in order to decide where to go next.</p>",
+   "lines": [
+    116,
+    116
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-1.svg\" width=\"900\" height=\"860\" alt=\"Figure 8-1: Reinforcement Learning Agent-Environment Interaction Loop\" loading=\"lazy\"><figcaption>Figure 8-1: Reinforcement Learning Agent-Environment Interaction Loop</figcaption></figure>",
+   "lines": [
+    118,
+    118
+   ],
+   "w": 900,
+   "h": 860
+  },
+  {
+   "kind": "p",
+   "html": "<p>Successive interactions form a <strong>trajectory</strong>, which includes each step's observation, action, reward, and termination information; when the training system can access the environment state, that can be recorded too. The policy decides how to act, while the <strong>value function</strong> estimates how much future return can be expected when starting from the current state and continuing under a given policy.</p>",
+   "lines": [
+    120,
+    120
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Where the boundary between Agent and environment lies is determined by the scope of the system chosen during modeling. The model and Harness discussed in this book sit inside the Agent, and tool interfaces connect it to external applications, devices, and services. For example, a request to modify a file is issued by the Agent, the file system performs the write, and the tool returns the result to the Agent.</p>",
+   "lines": [
+    122,
+    122
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>During learning, opportunities must be divided between <strong>exploration and exploitation</strong>. Exploration exposes the policy to actions it is not yet familiar with; exploitation picks the actions currently estimated to be best. For delayed-reward tasks, one must also determine which early steps contributed to the final result—the credit assignment problem discussed later.</p>",
+   "lines": [
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To understand an RL method, start by checking five things:</p>",
+   "lines": [
+    126,
+    126
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Action space</strong>: what outputs are allowed. Board games use discrete moves; robot control can use continuous joint targets; actions may also be constrained by the state, physical limits, and permissions.</li></ul>",
+   "lines": [
+    128,
+    128
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Policy</strong>: the rule for choosing actions based on states, observations, or history. It can be a table or a neural network.</li></ul>",
+   "lines": [
+    129,
+    129
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Reward signal</strong>: through which feedback the training objective is expressed. Per-step rewards combine into the long-term return, and the policy may accept a cost now for a gain later.</li></ul>",
+   "lines": [
+    130,
+    130
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Value function</strong>: an estimate of the subsequent return, which can be used to compare actions or construct the signal for policy updates. Whether it is learned explicitly depends on the specific algorithm.</li></ul>",
+   "lines": [
+    131,
+    131
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Environment model</strong>: a prediction of the state, observation, or reward that follows an action. Model-based methods plan with a known or learned environment model; model-free methods learn the policy or value directly from interaction data.</li></ul>",
+   "lines": [
+    132,
+    132
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 8-3 picks out the environment, actions, and objective from these concepts and compares several familiar systems. When reading the first two rows, think of &quot;keeping balance&quot; and &quot;area cleaned&quot; as objectives we might choose when modeling the task.</p>",
+   "lines": [
+    134,
+    134
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 8-3 Comparison of Key Elements in Different Agent Systems</p>",
+   "lines": [
+    136,
+    136
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Agent Type</th>\n<th>External Environment</th>\n<th>Action Representation</th>\n<th>Example Reward or Objective</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Newborn gazelle</td>\n<td>Terrain, gravity, and body dynamics</td>\n<td>Continuous muscle control</td>\n<td>Keep balance, avoid falling</td>\n</tr>\n<tr>\n<td>Robot vacuum</td>\n<td>Rooms, floor, and charging dock</td>\n<td>Moving, cleaning, returning to charge, and control parameters</td>\n<td>Area cleaned, battery level, and collision cost</td>\n</tr>\n<tr>\n<td>Chess Agent</td>\n<td>Board, opponent, and clock rules</td>\n<td>Legal moves in the current state</td>\n<td>Win +1, loss −1, draw 0</td>\n</tr>\n<tr>\n<td>Customer service Agent</td>\n<td>Users, business databases, and service interfaces</td>\n<td>Reply text, queries, and business calls</td>\n<td>Problem resolution, process compliance, handling time</td>\n</tr>\n<tr>\n<td>Coding assistant Agent</td>\n<td>Source of requirements, codebase, and execution environment</td>\n<td>Search, edit, run, and reply</td>\n<td>Test results, task completion, regressions, and cost</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    138,
+    144
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These systems represent actions differently. Board games usually choose one discrete action per step, robots output continuous control values of a specified dimension, and LLMs first generate a token sequence that the interface then parses into a reply or a tool call. Internal computation can also be included in the policy model and recorded separately from tool executions that actually change external state.</p>",
+   "lines": [
+    146,
+    146
+   ]
+  }
+ ]
+}

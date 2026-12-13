@@ -1,0 +1,22 @@
+{
+ "id": "distill-intro",
+ "heading": "Distillation: Improving Sample Efficiency",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A single Agent rollout often contains multiple rounds of model generation and tool execution. Improving <strong>sample efficiency</strong> means reaching the target performance with fewer environment interactions. Training steps, GPU time, and environment calls each reflect a different cost and need to be considered in light of the task. For example, in this chapter's ReTool case, SFT training takes about 1 hour and RL about 9 days, with repeated sampling and tool execution consuming most of the resources.</p>",
+   "lines": [
+    722,
+    722
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>With a terminal reward, an entire trajectory may receive only a single success-or-failure score. Suppose the business tool has already indicated &quot;the last four digits of the credit card are required,&quot; yet the Agent omits this information and ends up with a reward of 0. Training still has to work out from many attempts whether the failure came from a missing field, a wrong tool argument, or a later operational mistake. If a teacher can provide step-by-step supervision on this trajectory, the same environment interaction can produce a finer-grained learning signal.</p>",
+   "lines": [
+    724,
+    724
+   ]
+  }
+ ]
+}

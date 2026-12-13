@@ -3,6 +3,7 @@
 // rule-scope build: {applies: ruleId[], copy?: {scope, kind, externalSideEffects}}; sop build: {endsAt: gate, actions: token[], copy?: {exists, isConfig, sizeMB}}.
 import { mulberry32, pickInt } from '../rng.js';
 import { authoredDraw } from '../authored.js';
+import * as reward from './prompt-rules-reward.js';
 
 export const REVIEW_STEPS = ['propose', 'review', 'check', 'merge', 'rebuild', 'publish'];
 export const REVIEW_FACTS = ['independentCheck', 'evidencePasses', 'limitReached', 'automatedChecksPass'];
@@ -75,6 +76,7 @@ function sop(c) {
 }
 
 export function solve(c) {
+  if (reward.isPick(c)) return reward.solve(c);
   if (isCancelPolicy(c)) return cancelPolicy(c);
   if (isKnowledgeReview(c)) return knowledgeReview(c);
   return isSop(c) ? sop(c) : scope(c);
@@ -117,7 +119,7 @@ export function applyBuild(c, build = {}) {
 // A copy with another consequence always exists: sop has a missing file against an existing one and the config / size steps in between;
 // rule-scope counts run 0 (file retry), 1 (a read, a modify, a network read), 2 and 3 (network retry), so a partner exists for every case.
 export function refusal(c, build = {}) {
-  if (isKnowledgeReview(c) || isCancelPolicy(c)) return 'invalid';
+  if (isKnowledgeReview(c) || isCancelPolicy(c) || reward.isPick(c)) return 'invalid';
   const copy = applyBuild(c, build);
   if (!copy) return 'invalid';
   if (isSop(c)) return JSON.stringify(solve(copy)) === JSON.stringify(solve(c)) ? 'same' : null;
@@ -140,6 +142,7 @@ export function buildAnswer(c, build = {}) {
 // ok when the build gives solve(c) (the tray holds exactly the applying rules; the parcel stops at the key's gate with the key's extras).
 // `extra` / `missing` name the rules (rule-scope) or tokens (sop) the player put in too many or left out.
 export function check(c, build = {}) {
+  if (reward.isPick(c)) return reward.check(c, build);
   const answer = solve(c);
   const got = buildAnswer(c, build);
   if (isCancelPolicy(c)) {
@@ -172,7 +175,7 @@ export function check(c, build = {}) {
 // What the world does with the what-if copy: rule-scope shows how many cards apply to it (never which); sop walks the copy down the five gates.
 // Never the real state's answer. null when the build has no copy; {refused} when the lane refuses it.
 export function consequence(c, build = {}) {
-  if (isKnowledgeReview(c) || isCancelPolicy(c)) return null;
+  if (isKnowledgeReview(c) || isCancelPolicy(c) || reward.isPick(c)) return null;
   if (build.copy === undefined) return null;
   const refused = refusal(c, build);
   if (refused) return { refused };
@@ -183,7 +186,7 @@ export function consequence(c, build = {}) {
 // Harness tags for the build as placed. violate = did what the rule forbids (a card outside the action's own rules in the tray; an extra token
 // the procedure does not give; running a missing file past the check exit). follow = the key. A build that only leaves something out carries no tag.
 export function actionTags(c, build = {}) {
-  if (isKnowledgeReview(c) || isCancelPolicy(c)) return c.rules.map((id) => `${id}:${check(c, build).ok ? 'follow' : 'violate'}`);
+  if (isKnowledgeReview(c) || isCancelPolicy(c) || reward.isPick(c)) return c.rules.map((id) => `${id}:${check(c, build).ok ? 'follow' : 'violate'}`);
   const id = isSop(c) ? 'K25' : 'K24';
   const r = check(c, build);
   const tags = new Set();

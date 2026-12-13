@@ -1,0 +1,86 @@
+{
+ "id": "cot-distill",
+ "heading": "Chain of Thought Distillation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-9 ★★★: Chain of Thought (CoT) Distillation</strong></p>",
+   "lines": [
+    350,
+    350
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>CoT distillation uses the teacher's reasoning text together with the final answer as supervision, so the student learns the process of decomposing, calculating, checking, and correcting. DeepSeek-R1's distillation into the Qwen and Llama series is the representative example of this method. For teams that want a model under their own control while keeping training investment in check, I recommend considering this route first. When the teacher is clearly stronger than the student on the target task, it can provide valuable demonstrations; you can start by choosing among open-weight models whose full reasoning output is available, then compare the capability gap between teacher and student and the quality of the data. When an interface provides only a reasoning summary, the information available for process distillation shrinks accordingly.</p>",
+   "lines": [
+    352,
+    352
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 1: have the teacher produce several solutions to the same problem. For math problems, check the answer first; for code problems, run the tests; keep only the solutions that pass. This filtering is called <strong>rejection sampling</strong>. Supervised fine-tuning on the filtered solutions is called <strong>Rejection Sampling Fine-Tuning (RFT)</strong>. If the student is also to learn the reasoning process, the intermediate steps must then be checked as well, removing demonstrations whose derivation is wrong but which happen to reach the right answer.</p>",
+   "lines": [
+    354,
+    354
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>For tasks with a reliable verifier, I recommend first building an RFT baseline: generation, filtering, and SFT alone form a training pipeline, sparing you the implementation work of online policy optimization and value estimation, and you can then judge whether the extra investment in RL is worthwhile.</p>",
+   "lines": [
+    356,
+    356
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 2: train the student. Organize &quot;problem → reasoning text + final answer&quot; according to the chosen model's chat format; when using boundaries such as <code>&lt;think&gt;</code> and <code>&lt;/think&gt;</code>, make explicit which tokens participate in the loss. You can start with a 7B-scale student and compare configurations with full trajectories, condensed trajectories, and supervision on the final answer only.</p>",
+   "lines": [
+    358,
+    358
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 3: see what the student learned. The companion experiment had Kimi K3 solve 24 AIME math problems and kept the 23 correct reasoning trajectories to fine-tune Qwen2.5-1.5B-Instruct. On the same set of problems, the student went from 1 correct answer to 2, while the teacher answered 23 correctly. The trained student occasionally went back to double-check its calculations, but a paired per-problem test showed no reliable gain in accuracy (<math><mrow><mi>p</mi><mo>=</mo><mn>1.0</mn></mrow></math>).</p>",
+   "lines": [
+    360,
+    360
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Behind the Book: Developing the Distillation Experiment</strong></p>",
+   "lines": [
+    362,
+    362
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>I first implemented the distillation experiment with Codex powered by GPT-5.6-Sol; after running into refusals, I switched to Claude Code powered by Claude Opus 5, which could not continue either. I then used Kimi K3 to complete the code and the runs.</p>",
+   "lines": [
+    364,
+    364
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>All four cases use supervised learning, each learning something different: timbre and expression conditions in speech, language control in multilingual reasoning, direct answering in Prompt distillation, and the problem-solving process in CoT distillation.</p>",
+   "lines": [
+    366,
+    366
+   ]
+  }
+ ]
+}

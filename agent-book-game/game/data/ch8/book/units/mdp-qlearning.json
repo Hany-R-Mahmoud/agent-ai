@@ -1,0 +1,195 @@
+{
+ "id": "mdp-qlearning",
+ "heading": "Two Action Representations: MDPs and Q-learning",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A <strong>Markov Decision Process (MDP)</strong> describes a decision problem with states, actions, transitions, and rewards. Its Markov property requires that, given the current state and action, predicting the next state and reward need not depend on any additional history; whatever in the history matters for the prediction is already contained in the current state. In Figure 8-2, recording only the room the player is in runs into trouble: even if the player reaches the same door twice, whether it opens also depends on whether they already have the key.</p>",
+   "lines": [
+    150,
+    150
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-2.svg\" width=\"900\" height=\"880\" alt=\"Figure 8-2: Markov Decision Process (MDP) Diagram\" loading=\"lazy\"><figcaption>Figure 8-2: Markov Decision Process (MDP) Diagram</figcaption></figure>",
+   "lines": [
+    152,
+    152
+   ],
+   "w": 900,
+   "h": 880
+  },
+  {
+   "kind": "p",
+   "html": "<p>Chess offers an example of state design. Besides piece positions, the state must record whose turn it is, castling rights, en passant rights, and the information needed to apply the fifty-move rule and detect repeated positions. Only with all of this in the state can the rules be judged from the current state alone. If the Agent can see only part of it, it must use history to fill in the missing information or adopt a partially observable formulation.</p>",
+   "lines": [
+    154,
+    154
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>MDPs can accommodate discrete, continuous, and combinatorial actions. Go has 361 board points, plus passing and legality to consider; Atari games usually provide a handful of discrete controls; robot control values are defined by joints, grippers, and physical constraints. When both the number of states and the number of actions are small, values can be stored directly in a table. At larger scales, function approximation, policy optimization, and search each offer a way forward.</p>",
+   "lines": [
+    156,
+    156
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tabular Q-learning: updating action values from one step of feedback.</strong> <math><mrow><mi>Q</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math> estimates the return after taking action <math><mi>a</mi></math> in state <math><mi>s</mi></math>. The optimal action value satisfies the Bellman optimality equation:</p>",
+   "lines": [
+    158,
+    158
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><msup><mi>Q</mi><mo form=\"prefix\" stretchy=\"false\" class=\"tml-med-pad\">∗</mo></msup><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"true\">[</mo><mi>r</mi><mo>+</mo><mi>γ</mi><mspace width=\"0.1667em\"></mspace><munder><mi>max</mi><msup><mi>a</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup></munder><mo>⁡</mo><mspace width=\"0.1667em\"></mspace><msup><mi>Q</mi><mo form=\"prefix\" stretchy=\"false\" class=\"tml-med-pad\">∗</mo></msup><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>s</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-sml-pad\">′</mo></msup><mo separator=\"true\">,</mo><msup><mi>a</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"true\">]</mo></mrow></mrow></math>",
+   "lines": [
+    160,
+    162
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Here <math><mi>r</mi></math> is the reward for this step, <math><msup><mi>s</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-sml-pad\">′</mo></msup></math> is the next state, and <math><mi>γ</mi></math> is the discount factor. Continuing tasks commonly use <math><mrow><mn>0</mn><mo>≤</mo><mi>γ</mi><mo>&lt;</mo><mn>1</mn></mrow></math>; tasks with clear termination and finite return can also use 1. A larger discount factor keeps more weight on distant rewards. The return computed from the current time step is <math><mrow><msub><mi>G</mi><mi>t</mi></msub><mo>=</mo><msub><mo movablelimits=\"false\">∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></msub><msup><mi>γ</mi><mi>k</mi></msup><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math>.</p>",
+   "lines": [
+    164,
+    164
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After one interaction yields <math><mi>r</mi></math> and <math><msup><mi>s</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-sml-pad\">′</mo></msup></math>, Q-learning updates as follows:</p>",
+   "lines": [
+    166,
+    166
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><mi>Q</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo stretchy=\"false\">←</mo><mi>Q</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>+</mo><mi>α</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"true\">[</mo><mi>r</mi><mo>+</mo><mi>γ</mi><mspace width=\"0.1667em\"></mspace><munder><mi>max</mi><msup><mi>a</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup></munder><mo>⁡</mo><mspace width=\"0.1667em\"></mspace><mi>Q</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>s</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-sml-pad\">′</mo></msup><mo separator=\"true\">,</mo><msup><mi>a</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>−</mo><mi>Q</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo fence=\"true\" form=\"postfix\" stretchy=\"true\">]</mo></mrow></mrow></math>",
+   "lines": [
+    168,
+    170
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><math><mi>α</mi></math> is the learning rate, and the bracketed term is the difference between &quot;the one-step reward plus the discounted subsequent value&quot; and the current estimate. When the task reaches a terminal state, the subsequent value is taken as 0. Try it once in the companion game: turn off random perturbation, walk east from the entrance, then pick up the red key in the storeroom. Picking up the key is worth 5 points and every step costs 0.5, so the <math><mi>r</mi></math> returned by this action is 4.5. Suppose the table's old estimate for &quot;pick up the key in the storeroom&quot; is 0.25, and the maximum Q value among the actions available after taking the key is 0.63. With <math><mrow><mi>γ</mi><mo>=</mo><mn>0.99</mn></mrow></math> and <math><mrow><mi>α</mi><mo>=</mo><mn>0.2</mn></mrow></math>, the one-step target is <math><mrow><mn>4.5</mn><mo>+</mo><mn>0.99</mn><mo>×</mo><mn>0.63</mn><mo>=</mo><mn>5.1237</mn></mrow></math>. The old estimate moves one fifth of the way toward this target and becomes 1.22474. This method of correcting estimates with actual one-step feedback is called <strong>Temporal-Difference (TD) Learning</strong>.</p>",
+   "lines": [
+    172,
+    172
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Putting together the Q values of all actions in a state lets you pick the action currently estimated to be best. Figure 8-3 draws such a policy on a simplified grid. The number in each cell is the normalized state value. Cover the numbers with your hand and look only at the arrows—can you still get from the top-left corner to the treasure?</p>",
+   "lines": [
+    174,
+    174
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-3.svg\" width=\"900\" height=\"578\" alt=\"Figure 8-3: Q-learning Grid World\" loading=\"lazy\"><figcaption>Figure 8-3: Q-learning Grid World</figcaption></figure>",
+   "lines": [
+    176,
+    176
+   ],
+   "w": 900,
+   "h": 578
+  },
+  {
+   "kind": "p",
+   "html": "<p>The next round of exploration may change the direction of the arrows. Figure 8-4 breaks down the red-key calculation just performed: the reward from this step changes the estimate for &quot;pick up the key in the storeroom,&quot; while the Q values of other states in the table must wait for their own updates.</p>",
+   "lines": [
+    178,
+    178
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-4.svg\" width=\"900\" height=\"598\" alt=\"Figure 8-4: Q-value Update Visualization\" loading=\"lazy\"><figcaption>Figure 8-4: Q-value Update Visualization</figcaption></figure>",
+   "lines": [
+    180,
+    180
+   ],
+   "w": 900,
+   "h": 598
+  },
+  {
+   "kind": "p",
+   "html": "<p>Q-learning's behavior policy can include random exploration, while its update target uses the maximum action value of the next state, so it is an <strong>off-policy</strong> learning method.</p>",
+   "lines": [
+    182,
+    182
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-1 ★: Q-learning Performance in a Treasure Hunt Game</strong></p>",
+   "lines": [
+    184,
+    184
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The treasure hunt game contains hidden rules such as keys and doors, weapon effects, and item crafting. Winning requires completing several steps in order, and the optimal path is 11 steps; key actions and victory provide rewards, while the other steps give little feedback.</p>",
+   "lines": [
+    186,
+    186
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This treasure hunt training uses a learning rate of 0.2 and a discount factor of 0.99, with the exploration rate ε decaying gradually from 1.0 to 0.1. Tabular Q-learning uses ε-greedy exploration: at each step, with probability ε it picks a random available action; otherwise it picks one of the actions with the highest current Q value. Record the win rate, number of visited states, and steps to completion at each stage.</p>",
+   "lines": [
+    188,
+    188
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>When reading the training and evaluation logs of the treasure hunt experiment, keep two questions apart: during training, when does the policy with random exploration first find the treasure? After training, can a fixed Q table acting greedily win reliably? The former reflects how the model discovers paths; the latter tests whether it can choose actions according to the values it has learned.</p>",
+   "lines": [
+    190,
+    190
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In an earlier training run, the first 1,000 episodes produced no wins and the Q table contained 124 states; by 5,000 episodes it was still not winning reliably, with 133 states; between 7,000 and 8,000 episodes the win rate rose from 34% to 96%; by 10,000 episodes it reached 100%, the Q table contained 145 states, and the 11-step path had been found.</p>",
+   "lines": [
+    192,
+    192
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Why was there so little progress early on, and then such a rapid rise in win rate? Exploration first discovers the key actions and paths, and later visits gradually propagate the terminal return back to earlier states. The entire small simulation takes about 10 seconds, so it can afford a great deal of repeated interaction.</p>",
+   "lines": [
+    194,
+    194
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the analysis, record both computation time and the number of interactions. In a game, an action is cheap; in a browser, on a phone call, or on a physical device, a single interaction also involves waiting, fees, and changes of state. The table is also bound to a specific state encoding, so when the rules or the map change, the existing values must be rechecked for applicability. The next experiment compares how pre-trained knowledge can change the starting point of exploration.</p>",
+   "lines": [
+    196,
+    196
+   ],
+   "quote": true
+  }
+ ]
+}

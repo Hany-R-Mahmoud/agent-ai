@@ -1,0 +1,119 @@
+{
+ "id": "generalpoints",
+ "heading": "Experiment 8-11: GeneralPoints",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-11 ★★: GeneralPoints—A &quot;Memorization versus Generalization&quot; Comparison in Single-Turn RL</strong></p>",
+   "lines": [
+    475,
+    475
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Chu et al. used GeneralPoints, a card game similar to the &quot;24 game,&quot; to test model generalization<sup class=\"fn\" data-fn=\"ch8-3\"></sup>. The player must use each of the four card values exactly once, combining them with addition, subtraction, multiplication, and division to make 24. If the model has learned to solve the problem, can it still compute correctly when the card-value rules or the suits change? Figure 8-12 shows the two problem formats: GP-L gives the cards as text, while GP-VL requires the model to read the card faces.</p>",
+   "lines": [
+    477,
+    477
+   ],
+   "quote": true,
+   "notes": [
+    "ch8-3"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-12.svg\" width=\"900\" height=\"1040\" alt=\"Figure 8-12: GeneralPoints Experimental Architecture (Training and Testing Design for the GP-L and GP-VL Variants)\" loading=\"lazy\"><figcaption>Figure 8-12: GeneralPoints Experimental Architecture (Training and Testing Design for the GP-L and GP-VL Variants)</figcaption></figure>",
+   "lines": [
+    479,
+    479
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 1040
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Rule variant</strong>: during training, J/Q/K all count as 10; during testing they count as 11/12/13 respectively. The test set therefore contains number combinations never seen in training, which checks whether the model can compute with 11, 12, and 13 under the new rule. <strong>Visual variant</strong>: training uses black suits (♠♣) and testing uses red suits (♥♦), checking whether the model can adapt to a change in card appearance.</p>",
+   "lines": [
+    481,
+    481
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The experiment starts from Llama-3.2-Vision-11B, first uses SFT to establish basic instruction following, and then splits into two training branches, continued SFT and RL, compared under the same compute budget. The RL branch uses PPO with a value network. Both branches are trained with the J/Q/K=10 rule and then evaluated on in-distribution (ID) and out-of-distribution (OOD) test sets.</p>",
+   "lines": [
+    483,
+    483
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take <code>[7, J, 3, 5]</code>: with J=10 you can use <code>(J−7)×(5+3)=24</code>; once J becomes 11, this expression gives 32, and you need <code>(11−5)×(7−3)=24</code> instead. The same hand of cards therefore requires the model to read the current rule and reorganize its calculation.</p>",
+   "lines": [
+    485,
+    485
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The two training methods diverged sharply on the out-of-distribution tests. <strong>Rule OOD</strong>: on GP-L, RL's success rate rose from 11.5% to 15.0%, a gain of 3.5 percentage points, while SFT fell from 11.5% to 3.4%, a loss of 8.1 percentage points. On GP-VL, RL gained 3.0 percentage points and SFT lost 5.6. <strong>Visual OOD</strong>: on GP-VL, RL rose from 23.6% to 41.2%, a gain of 17.6 percentage points, while SFT fell from 23.6% to 13.7%, a loss of 9.9 percentage points.</p>",
+   "lines": [
+    487,
+    487
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>A closer look at card recognition links final answer performance to visual perception: the RL branch's recognition accuracy rose along with task success, while the SFT branch's recognition accuracy declined. The study connects this difference to the training objective: token-by-token fitting may reinforce textual patterns in the demonstrations, whereas an outcome reward keeps requiring the model to read the cards correctly and complete the calculation. Perception accuracy provides an intermediate metric for analyzing this mechanism.</p>",
+   "lines": [
+    489,
+    489
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The reason for doing SFT first can also be understood through output format. The Llama-3.2-Vision-11B base model in the experiment could not reliably produce the required structured output, so the verifier could not compute a task reward from it, and attempts at end-to-end RL directly from the base model failed. SFT first establishes parseable, scorable output, and only then can subsequent RL make use of task feedback. DeepSeek-R1-Zero, mentioned earlier, instead started from a base model that could already produce scorable answers and went straight into RL.</p>",
+   "lines": [
+    491,
+    491
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>How much can the model learn from the verifier's feedback? Figure 10 of the paper compares the text-only card task (GP-L) on its own. The researchers set 1, 3, 5, and 10 verification iterations and trained and evaluated an RL model for each. Under the same training compute budget, the group allowed 10 verifications improved its success rate on the new rule by 5.99 percentage points over its own training starting point, while the group verifying only once improved by 0.48 percentage points.</p>",
+   "lines": [
+    493,
+    493
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Why did SFT's performance drop under this experiment's distribution shift while RL did better? One explanation consistent with the observations: the limited SFT data reinforced the fixed pattern &quot;treat J/Q/K as 10&quot;; when J=11 at test time, the model still computed with 10. The outcome-driven RL branch was more likely to reinforce the strategy &quot;recompute until reaching the correct answer,&quot; which still applies when J becomes 11.</p>",
+   "lines": [
+    495,
+    495
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>GeneralPoints' rule change and suit change let us observe separately whether the model has learned to compute under new conditions and whether it reads new visual input correctly. With the model, training data, and test budget here, the branch that continued with SFT regressed on the out-of-distribution tests, while the branch that moved on to RL improved. To apply the conclusion to your own task, first ask: has the student already mastered the output format? Did the new test change the rules, the appearance of the input, or both? Only separate comparisons tell you whether to add demonstrations, improve perception, or add exploration with outcome feedback.</p>",
+   "lines": [
+    497,
+    497
+   ],
+   "quote": true
+  }
+ ]
+}

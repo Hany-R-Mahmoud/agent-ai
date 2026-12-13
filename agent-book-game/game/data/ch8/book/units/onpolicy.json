@@ -1,0 +1,57 @@
+{
+ "id": "onpolicy",
+ "heading": "Why LLM RL Usually Prefers On-Policy Training",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Online</strong> and <strong>on-policy</strong> describe two different aspects. Online training keeps interacting with the environment and producing data while it runs; on-policy training concerns the source of the data, requiring that the behavior policy <math><mi>μ</mi></math> that generates trajectories be the same as, or close enough to, the policy <math><msub><mi>π</mi><mi>θ</mi></msub></math> being optimized. An asynchronous cluster can keep sampling online, but if a worker lags several checkpoints behind, the data it returns carries policy staleness and contains an off-policy component.</p>",
+   "lines": [
+    529,
+    529
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I recommend first establishing a stable baseline with near-on-policy training, then introducing asynchronous sampling or reuse of old data to raise throughput. The PPO/GRPO recipes in this chapter usually sample with the latest policy at the start of each step. PPO then performs several epochs of minibatch updates on the same batch of data, and the current policy gradually drifts away from the <code>old_policy</code> that generated the data. The probability ratio measures this drift, and the clipped objective suppresses overly large updates.</p>",
+   "lines": [
+    531,
+    531
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The policy-gradient objective concerns the expected reward under the current policy <math><msub><mi>π</mi><mi>θ</mi></msub></math>. When using data sampled by a behavior policy <math><mi>μ</mi></math>, you can first compute the ratio of action probabilities in the same state and build an importance correction from it:</p>",
+   "lines": [
+    533,
+    533
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><msub><mi>ρ</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>π</mi><mi>θ</mi></msub><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><msub><mi>s</mi><mi>t</mi></msub><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow><mrow><mi>μ</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><msub><mi>s</mi><mi>t</mi></msub><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></mfrac><mo>=</mo><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"true\">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width=\"0.1667em\"></mspace></mrow><msub><mi>π</mi><mi>θ</mi></msub><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><msub><mi>s</mi><mi>t</mi></msub><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>−</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width=\"0.1667em\"></mspace></mrow><mi>μ</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo lspace=\"0.22em\" rspace=\"0.22em\" stretchy=\"false\">|</mo><msub><mi>s</mi><mi>t</mi></msub><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo fence=\"true\" form=\"postfix\" stretchy=\"true\">)</mo></mrow><mi>.</mi></mrow></math>",
+   "lines": [
+    535,
+    538
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose that after the same prefix, the sampling policy chose a certain token with probability 0.2, while the current policy gives it probability 0.3; the probability ratio for this step is then 1.5. Such samples appear too rarely among the old samples, so when estimating under the current policy their weight is raised accordingly. If sampling and training use the same policy, the probability ratio at every step is 1 before any parameter update.</p>",
+   "lines": [
+    540,
+    540
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Reusing old trajectories lets sampling and training run asynchronously, raising throughput. But the further apart the two policies are, the more likely a few samples are to receive very large weights. When reweighting a whole trajectory, the per-step probability ratios must also be multiplied together. PPO clips away part of the extra gain in each action's surrogate objective, which weakens the influence of extreme probability ratios; states the old samples never reached, however, can only be seen through fresh sampling. This is also why I prefer fresh trajectories.<sup class=\"fn\" data-fn=\"ch8-32\"></sup></p>",
+   "lines": [
+    542,
+    542
+   ],
+   "notes": [
+    "ch8-32"
+   ]
+  }
+ ]
+}

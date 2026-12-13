@@ -1,0 +1,62 @@
+{
+ "id": "scheduling",
+ "heading": "Scheduling SFT and RL According to the Model's Starting Point",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>RL uses rewards to evaluate responses or trajectories the model generates itself. Running the policy from a given starting point to the end and collecting one trajectory is called a <strong>rollout</strong>. Whether training gets useful feedback depends on the output protocol and on the current distribution of capabilities.</p>",
+   "lines": [
+    66,
+    66
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>First check the <strong>output protocol</strong>. If the model often produces JSON that cannot be parsed, the verifier can record a format failure, but such feedback says little about finer-grained task ability. Once SFT demonstrations have stabilized the fields, tool calls, and basic procedure, the reward can reflect more of the quality of the content or actions. This is one common use of &quot;SFT first, RL second.&quot;</p>",
+   "lines": [
+    68,
+    68
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Then check the <strong>sampling probability of successful behavior</strong>. Under conditions close to training, measure Pass@1 and Pass@k on held-out tasks. Suppose each attempt at a given problem succeeds with probability <math><mi>p</mi></math> and the samples are approximately independent; the probability of at least one success in <math><mi>k</mi></math> attempts is:</p>",
+   "lines": [
+    70,
+    70
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><mi>Pass@</mi><mo>⁡</mo><mspace width=\"0.1667em\"></mspace><mi>k</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mi>k</mi></msup></mrow></math>",
+   "lines": [
+    72,
+    74
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If Pass@1 is low but the success rate rises clearly as <math><mi>k</mi></math> grows, the current policy can already generate successful paths. RL, rejection sampling, or distillation can exploit those paths and raise how often they appear. If success remains rare under a reasonable budget and task coverage, first work out at which steps the model is missing knowledge, format, or local capability.</p>",
+   "lines": [
+    76,
+    76
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take a binary terminal reward as an example. When every rollout in a group scores 0, GRPO's within-group relative advantage is also 0, and the group's rewards alone cannot tell which attempt was better. In PPO, value estimation, exploration, and other constraints may still produce updates, but a persistent lack of successful samples still makes the task hard to learn. Under the approximation of independent attempts with a fixed success probability, the first success takes <math><mrow><mn>1</mn><mi>/</mi><mi>p</mi></mrow></math> attempts on average, so when the success probability is small, sampling cost rises quickly. I therefore first add demonstrations, foundational knowledge, or reachable intermediate feedback to improve the chance that sampling yields a useful signal, and only then scale up the number of rollouts.</p>",
+   "lines": [
+    78,
+    78
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Training can be supplemented according to where the problem comes from: when coverage of language, facts, or code patterns is insufficient, add the corresponding corpora; when interfaces and basic procedures are unstable, provide SFT demonstrations; when the model can complete local steps, design verifiable partial rewards or curriculum learning. A model that already has a strong starting point can also go straight to RL. DeepSeek-R1-Zero demonstrated this route, and DeepSeek-R1 then combined cold-start data with other training stages to improve the expression, readability, and language consistency of its reasoning. The GeneralPoints experiment later in the chapter shows a different kind of starting point, one that needs its format stabilized first.</p>",
+   "lines": [
+    80,
+    80
+   ]
+  }
+ ]
+}

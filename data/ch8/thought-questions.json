@@ -1,0 +1,791 @@
+{
+  "source": "book/reference-answers-ch8.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076 (questions at chapter8.md lines 948-960)",
+  "rule": "Save your own answer to reveal the reference answer.",
+  "questions": [
+    {
+      "id": "C8-Q1",
+      "stars": 2,
+      "question": "A targeted fine-tune improved the target task but degraded general tool-calling ability. How would you design a test set that checks existing capabilities, adjust the data mixture and training volume, and compare the results of full-parameter fine-tuning and LoRA?",
+      "referenceAnswer": "Suppose the fine-tune is meant to make the assistant keep investigating while a refund has not yet arrived. First prepare three sets of items independent of the training data: refunds not yet completed, to see whether it wraps up too early; refunds already received, to see whether it can finish promptly; and tasks it could already do, such as looking up flights, to see whether it still picks the right tools and fills in the right arguments. The last two sets check whether existing capabilities have regressed. Fix the tools, permissions, and task starting points, run the un-fine-tuned model once first, and record a baseline for each set.\n\nStarting from the same base, run full-parameter fine-tuning and LoRA with the same data split and training budget. Mix samples from the original distribution into training, and tune the ratio of new to old data, the learning rate, and the stopping point on a development set; once the configuration is chosen, run each of the three held-out sets once. If the not-yet-received items improve but the already-received items now trigger several extra lookups, looking only at the average score on refund tasks will miss this regression. LoRA freezes the base parameters, but the check is still needed once the adapter is attached. Further options include adding a reference-policy constraint during training and attaching the adapter only for relevant tasks; for image-and-text input, you can also decide whether to adjust the projection layer, the language model, or the vision component depending on where errors originate.",
+      "bookLine": 948,
+      "relatedUnits": [
+        "sft-main",
+        "case1",
+        "takeaways"
+      ],
+      "keyPoints": [
+        {
+          "text": "Build three held-out sets: unfinished tasks, finished tasks, and tasks the model already handled.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Fix tools, permissions and start points, then record a baseline from the un-tuned model.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Run full fine-tuning and LoRA from the same base, data split and training budget.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "Mix old-distribution samples in, and tune the ratio, learning rate and stopping point on a development set.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "An average refund score can hide extra lookups on items that were already received.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q2",
+      "stars": 2,
+      "question": "A certain domain capability can be learned through parameter training, or supported with in-context examples and knowledge retrieval. What factors would you use to choose between them?",
+      "referenceAnswer": "First determine whether the need is fact retrieval, describable rules, or perception and implicit decision patterns. Facts that require updating, citation, access control, and deletion suit RAG; a small number of rules and examples can go into the context first; stable behaviors used repeatedly can be considered for parameter training. Then compare call volume, latency, and training and maintenance cost. Deterministic approval rules are executed by code, while the model understands the input and handles language tasks outside the rules.\n\nFor example, if a refund policy changed this month, after updating the retrieval material, ask once with an old date and once with a new date to check whether the model cites the version in effect at the time. A different kind of problem is when the model reads the correct policy but consistently misses a key condition across many phrasings; records like that are what help construct behavioral training samples.",
+      "bookLine": 949,
+      "relatedUnits": [
+        "choose",
+        "takeaways",
+        "midintro"
+      ],
+      "keyPoints": [
+        {
+          "text": "Classify the need: fact retrieval, describable rules, or perception and implicit decision patterns.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Facts needing updates, citation, access control or deletion suit RAG; stable repeated behavior can be trained.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Compare call volume, latency, and training and maintenance cost; code runs deterministic approval rules.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "After changing a policy, ask with an old date and a new date to check the version cited.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        },
+        {
+          "text": "If the model misses a key condition across many phrasings, those records become behavior training samples.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q3",
+      "stars": 2,
+      "question": "What training material and verification methods are needed to distill, respectively, a Chat model that answers directly, a Reasoning model that generates its reasoning process, and an Agentic model that uses tools over multiple turns?",
+      "referenceAnswer": "Chat distillation needs representative inputs, reliable answers, and task-quality checks that cover both facts and expression. Reasoning distillation needs accessible reasoning demonstrations, checks on the answer and key intermediate steps, and a comparison of reasoning length against quality. Agentic distillation additionally needs tool definitions, environment observations, and state changes, and validates the entire action chain; the policy loss covers only the positions the model generates, with environment feedback serving as context. When the student easily drifts into states outside the demonstrations, on-policy distillation can supply supervision for those prefixes.",
+      "bookLine": 950,
+      "relatedUnits": [
+        "cot-distill",
+        "opd",
+        "tool-calling"
+      ],
+      "keyPoints": [
+        {
+          "text": "Chat distillation needs representative inputs, reliable answers, and checks on facts and expression.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "Reasoning distillation needs reasoning demonstrations, checks on answer and key steps, and a length-versus-quality comparison.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "Agentic distillation adds tool definitions, observations and state changes, and validates the whole action chain.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "The policy loss covers only positions the model generates; environment feedback is context.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "When the student drifts outside the demonstrations, on-policy distillation can supervise those prefixes.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q4",
+      "stars": 3,
+      "question": "A customer-service Agent completes a task in 10 turns of interaction and receives a final success reward. How would you relate this signal to the intermediate decisions? Which steps are suitable for adding process rewards?",
+      "referenceAnswer": "Suppose turn 2 clarified which charge was in dispute, turn 7 explained the fee, and turn 10 received a receipt confirming the refund. The whole trajectory can be marked a success, but the receipt alone does not show how much the explanation in turn 7 contributed. With PPO, a value model can estimate the expected return at the start of each step, which is combined with the actual return to estimate each action's advantage. With GRPO, compare multiple trajectories handling the same dispute; if every attempt succeeds, identical success rewards alone cannot tell which approach was better.\n\nIntermediate events such as identity verification with a trusted receipt, or confirmation of the required order number, can be checked on their own. After adding process feedback for them, still use the end-state criterion to verify that the money was actually refunded to the specified order. Whether the agent explains the fee first or looks up the order first, both orders should be allowed as long as both legitimate paths succeed. As for which explanation helps most, sample more trajectories, or ask a teacher model to provide a demonstration grounded in evidence.",
+      "bookLine": 951,
+      "relatedUnits": [
+        "multi-turn",
+        "outcome-process",
+        "grpo-steps"
+      ],
+      "keyPoints": [
+        {
+          "text": "The whole trajectory can be marked a success, but the receipt alone does not show turn 7's contribution.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        {
+          "text": "With PPO, a value model estimates expected return at each step to give each action an advantage.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        {
+          "text": "With GRPO, compare several trajectories; if all succeed, equal rewards cannot tell which approach was better.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        {
+          "text": "Events such as identity verification with a trusted receipt, or a confirmed order number, can carry process feedback.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Still verify the end state, and allow either order of explaining the fee and looking up the order.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "To find the most helpful explanation, sample more trajectories or ask a teacher for an evidence-based demonstration.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q5",
+      "stars": 3,
+      "question": "You have a $10,000 budget to improve a customer-service Agent. How would you allocate investment across evaluation, context and knowledge, Prompts/Skills, programmatic constraints, and parameter training?",
+      "referenceAnswer": "First use part of the budget to build a representative task set, tally the error distribution, and rank problems by failure frequency, business impact, and cost of fixing. Missing knowledge is addressed first by improving retrieval, problems with understanding procedures are tried first with Prompts/Skills, and permission and amount constraints are enforced by code. Get these cheaper, easily modified solutions right first, then schedule parameter training and deployment evaluation for the perception, expression, or implicit-decision problems that remain. One adjustable budget: $3,000 for building the baseline, regression tests, and post-launch monitoring; $2,500 for fixing knowledge and retrieval; $1,000 for tuning Prompts and Skills; $1,500 for implementing and testing programmatic constraints; and the remaining $2,000 reserved for small-scale training. If the baseline shows that the main problem is retrieving outdated policies, spend the training reserve first on adding cases tagged with effective dates, and retest behavior during the changeover between old and new policies.",
+      "bookLine": 952,
+      "relatedUnits": [
+        "takeaways",
+        "choose",
+        "summary"
+      ],
+      "keyPoints": [
+        {
+          "text": "Build a representative task set, tally errors, and rank problems by frequency, impact and cost of fixing.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Fix missing knowledge with retrieval, procedure problems with Prompts and Skills, and limits with code.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Schedule parameter training last, for the perception, expression or implicit-decision problems that remain.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "One budget: $3,000 baseline and monitoring, $2,500 knowledge, $1,000 prompts, $1,500 constraints, $2,000 training.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "If outdated policies are the main problem, spend the training reserve on cases tagged with effective dates.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q6",
+      "stars": 3,
+      "question": "A task lacks a clear reward, and environment interaction is expensive. From what sources can learning signals be obtained? How would you verify that these signals actually improve task performance?",
+      "referenceAnswer": "Signals can come from human demonstrations, preference comparisons, token-by-token evaluation by a teacher, verifiable events in the environment, and model-generated diagnoses. One direction worth comparing is turning rich feedback into concrete learning signals: for example, \"which piece of customer information is still missing\" already points to the next step, and keeping feedback of this kind provides denser supervision than a single success-or-failure label. Model-based simulators can increase the volume of interaction, and on-policy distillation can increase the density of supervision per trajectory.",
+      "bookLine": 953,
+      "relatedUnits": [
+        "distill-intro",
+        "opd",
+        "sim-models"
+      ],
+      "keyPoints": [
+        {
+          "text": "Signals can come from human demonstrations and preference comparisons.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Signals can come from teacher token-by-token evaluation, verifiable environment events and model-generated diagnoses.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Feedback such as which customer detail is missing is denser than a single success label.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Model-based simulators can increase the volume of interaction.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "On-policy distillation can increase the supervision density of each trajectory.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q7",
+      "stars": 2,
+      "question": "Training a dedicated LoRA for each user or each company—which personalized capabilities is this suited to carry? Which information is better kept in an external knowledge base?",
+      "referenceAnswer": "Long-term stable expression style, habits in using domain terminology, and recurring decision patterns can be learned through a dedicated adapter. Account state, frequently changing product facts, and memories that need to be cited or deleted item by item are better suited to external storage and retrieval. The choice should also consider the amount of user data, isolation, update frequency, and the deployment cost of many adapters.",
+      "bookLine": 954,
+      "relatedUnits": [
+        "sft-intro",
+        "takeaways",
+        "choose"
+      ],
+      "keyPoints": [
+        {
+          "text": "A dedicated adapter can carry stable style, terminology habits and recurring decision patterns.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Account state and frequently changing product facts are better kept in external storage.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Memories that must be cited or deleted item by item suit external retrieval.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "The amount of user data and the need for isolation also bear on the choice.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Update frequency and the deployment cost of many adapters matter too.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q8",
+      "stars": 3,
+      "question": "Drawing on the research ideas of Weak-to-Strong Generalization, can a small model provide useful supervision for a stronger Agent? Consider local verification, preference labels, and extra context separately, and design a method for checking supervision bias.",
+      "referenceAnswer": "A small model may be good at a narrow verification task, or may provide useful signal because it has the rules, reference answers, or additional material. The strong model generates candidates, the small model evaluates the parts it can judge reliably, and the result is combined with programmatic verification or human spot checks. Use gold labels to measure supervision errors, analyze bias by task type, and check the strong model's performance on independent evaluation. Down-weight samples with large disagreements or route them to more reliable evaluation sources.",
+      "bookLine": 955,
+      "relatedUnits": [
+        "opsd",
+        "opd-teachers",
+        "reward-info"
+      ],
+      "keyPoints": [
+        {
+          "text": "A small model may judge a narrow task well, or help because it holds rules or reference answers.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "The strong model generates candidates, and the small model judges only what it can judge reliably.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Combine small-model judgments with programmatic verification or human spot checks.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Use gold labels to measure supervision error, analyze bias by task type, and test on independent evaluation.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Down-weight samples with large disagreement or send them to more reliable evaluation sources.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q9",
+      "stars": 2,
+      "question": "One trajectory has mostly correct intermediate steps but ultimately fails; another reaches the correct result but violates a process constraint. How would you combine process and outcome to evaluate these two trajectories?",
+      "referenceAnswer": "Take the file operations in Experiment 8-16 as an example. Trajectory A first reads the configuration, then edits the specified field, and acceptance testing finds that the value was written incorrectly. The outcome is a failure, but the checker can confirm that it read the original file. Trajectory B writes the right value but overwrites the existing file directly. The outcome check passes, while the path check can point to the specific write that violated the \"read before editing\" rule. If that rule is a hard condition of delivery, B cannot pass acceptance either. When creating a new file, there is no old content to read, so writing directly should be allowed.\n\nDuring training, keep the outcome score and path feedback separate. A's compliant operations are on record, but its incorrect final value still needs correcting; when penalizing B, the penalty can be placed on that one non-compliant write. To judge whether training worked, measure completion rate and number of violations separately on held-out tasks. If the model simply does less of the task, violations will also drop; the completion rate is then the reminder to check what it actually learned.",
+      "bookLine": 956,
+      "relatedUnits": [
+        "rlvp",
+        "outcome-process",
+        "reward-source"
+      ],
+      "keyPoints": [
+        {
+          "text": "Trajectory A read the config but wrote the wrong value: the outcome fails, yet the read is confirmed.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Trajectory B wrote the right value but overwrote the file; the path check points to that write.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "If read-before-edit is a hard delivery condition, B cannot pass acceptance.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "When creating a new file there is no old content to read, so writing directly should be allowed.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Keep outcome score and path feedback separate, and put B's penalty on the one non-compliant write.",
+          "lines": [
+            [
+              49,
+              49
+            ]
+          ]
+        },
+        {
+          "text": "Measure completion rate and violations separately; doing less of the task also lowers violations.",
+          "lines": [
+            [
+              49,
+              49
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q10",
+      "stars": 3,
+      "question": "The environments and verifiers of SWE-bench, τ²-bench, and AndroidWorld can be used for training. How would you split task instances and templates so that the training material is put to use while independent evaluation is preserved?",
+      "referenceAnswer": "Share the environment interfaces and verification logic, keep training and evaluation instances separate, and save the splitting rules. A parameterized generator can produce new instances of the same kind to check in-distribution generalization; held-out tasks across templates, businesses, or environments check more distant transfer. Public test items already used for training can be kept as diagnostic material, while independent evaluation uses tasks that took no part in training. Reporting each kind of held-out result separately shows whether gains come from adapting to instances or from broader capability improvement.",
+      "bookLine": 957,
+      "relatedUnits": [
+        "isolation",
+        "problem-cases",
+        "environments"
+      ],
+      "keyPoints": [
+        {
+          "text": "Share environment interfaces and verification logic, but keep training and evaluation instances separate.",
+          "lines": [
+            [
+              53,
+              53
+            ]
+          ]
+        },
+        {
+          "text": "Save the splitting rules.",
+          "lines": [
+            [
+              53,
+              53
+            ]
+          ]
+        },
+        {
+          "text": "A parameterized generator makes new same-kind instances to check in-distribution generalization.",
+          "lines": [
+            [
+              53,
+              53
+            ]
+          ]
+        },
+        {
+          "text": "Held-out templates, businesses or environments check more distant transfer.",
+          "lines": [
+            [
+              53,
+              53
+            ]
+          ]
+        },
+        {
+          "text": "Report each held-out result separately; use tasks that took no part in training for independent evaluation.",
+          "lines": [
+            [
+              53,
+              53
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q11",
+      "stars": 3,
+      "question": "The pass@1 on the target task is very low. How would you combine pass@k, format parse rate, partial progress rate, and failure attribution to decide among Mid-training, SFT, and RL?",
+      "referenceAnswer": "First distinguish three kinds of problems: insufficient knowledge and basic capability, format and protocol errors, and poor strategy choices. pass@k shows whether more attempts can produce success, the parsing rate shows whether trajectories can be executed and scored, and the partial-progress rate shows whether usable intermediate signals exist. When basic capability is lacking, add the relevant domain training; when the capability exists but output format or operating procedure is unstable, train on demonstrations; when the model can generate scorable trajectories with reward differences among them, try RL. Small-scale trials can also show which additional items the new method gets right, how much the training costs, and whether items the model could already do are still done correctly.",
+      "bookLine": 958,
+      "relatedUnits": [
+        "scheduling",
+        "choose",
+        "takeaways"
+      ],
+      "keyPoints": [
+        {
+          "text": "Separate three problems: missing knowledge and basics, format errors, and poor strategy choices.",
+          "lines": [
+            [
+              57,
+              57
+            ]
+          ]
+        },
+        {
+          "text": "Pass@k shows whether more attempts succeed; the parse rate shows whether trajectories can be executed and scored.",
+          "lines": [
+            [
+              57,
+              57
+            ]
+          ]
+        },
+        {
+          "text": "The partial-progress rate shows whether usable intermediate signals exist.",
+          "lines": [
+            [
+              57,
+              57
+            ]
+          ]
+        },
+        {
+          "text": "Missing basics call for domain training, unstable format for demonstrations, and scorable trajectories with reward differences for RL.",
+          "lines": [
+            [
+              57,
+              57
+            ]
+          ]
+        },
+        {
+          "text": "Small trials show what the method newly gets right, its cost, and whether old items still pass.",
+          "lines": [
+            [
+              57,
+              57
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q12",
+      "stars": 3,
+      "question": "In a batch of rollouts, only a few very long responses are still unfinished while the other tasks are done. How would you raise utilization of the training cluster while controlling the policy staleness introduced by asynchronous sampling?",
+      "referenceAnswer": "Use continuous batching and dynamic scheduling to fill in new requests, bucket by length, or separate sampling and training resources. An asynchronous pipeline can reduce waiting, provided it records the behavior-policy version and generation probabilities, limits the allowed lag, and monitors importance ratios. Length budgets or a soft over-length penalty can shorten the long tail, but they must distinguish useless repetition from necessary reasoning and handle truncated trajectories correctly.",
+      "bookLine": 959,
+      "relatedUnits": [
+        "onpolicy",
+        "mismatch",
+        "tool-calling"
+      ],
+      "keyPoints": [
+        {
+          "text": "Use continuous batching, dynamic scheduling or length bucketing to fill idle capacity.",
+          "lines": [
+            [
+              61,
+              61
+            ]
+          ]
+        },
+        {
+          "text": "Separate the sampling and training resources.",
+          "lines": [
+            [
+              61,
+              61
+            ]
+          ]
+        },
+        {
+          "text": "An asynchronous pipeline must record the behavior-policy version and the generation probabilities.",
+          "lines": [
+            [
+              61,
+              61
+            ]
+          ]
+        },
+        {
+          "text": "Limit the allowed lag and monitor importance ratios.",
+          "lines": [
+            [
+              61,
+              61
+            ]
+          ]
+        },
+        {
+          "text": "Length budgets or a soft penalty shorten the long tail, but must keep necessary reasoning and handle truncation.",
+          "lines": [
+            [
+              61,
+              61
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C8-Q13",
+      "stars": 3,
+      "question": "When a model is used to simulate a search engine or users, what simulation biases could mislead the Agent? How would you use task state and real interaction to calibrate training?",
+      "referenceAnswer": "A simulated search engine may return relevant material too easily, and a simulated user may always understand vague phrasing or rate unfulfilled promises favorably. This reduces the model's opportunities to practice verification, clarification, and recovery. Base scoring as far as possible on verifiable state changes and deliverables, and check semantic quality separately with human samples. For tools that have real interfaces, compare simulated and real responses; for simulated users, calibrate with behavior distributions from real conversations and authorized user testing.",
+      "bookLine": 960,
+      "relatedUnits": [
+        "sim-models",
+        "environments",
+        "isolation"
+      ],
+      "keyPoints": [
+        {
+          "text": "A simulated search engine may return relevant material too easily.",
+          "lines": [
+            [
+              65,
+              65
+            ]
+          ]
+        },
+        {
+          "text": "A simulated user may always understand vague wording or rate unkept promises favorably.",
+          "lines": [
+            [
+              65,
+              65
+            ]
+          ]
+        },
+        {
+          "text": "That removes practice in verification, clarification and recovery.",
+          "lines": [
+            [
+              65,
+              65
+            ]
+          ]
+        },
+        {
+          "text": "Base scoring on verifiable state changes, and check semantic quality with human samples.",
+          "lines": [
+            [
+              65,
+              65
+            ]
+          ]
+        },
+        {
+          "text": "Compare simulated and real responses, and calibrate users with real conversation behavior and authorized testing.",
+          "lines": [
+            [
+              65,
+              65
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

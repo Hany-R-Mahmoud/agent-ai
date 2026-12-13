@@ -1,0 +1,52 @@
+{
+ "id": "sim-models",
+ "heading": "Using Models to Simulate Tools and Environments",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Search results, user conversations, and complex business state can all be synthesized with the help of a model. A model simulator receives the Agent's actions and generates the next feedback, reducing dependence on live external services. This approach can extend from a single tool to an entire task environment.</p>",
+   "lines": [
+    581,
+    581
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The first level: synthesizing tool return values.</strong> ZeroSearch<sup class=\"fn\" data-fn=\"ch8-13\"></sup> has an LLM play the search engine: the student issues a query and the simulator generates retrieval results. This reduces training's dependence on the fees, rate limits, and result variability of a real search API. It also uses a curriculum, returning high-quality, highly relevant documents early on and then gradually adding noise, so the student practices extracting useful information from imperfect material. After training in the simulated search environment, the model in the study still performed well when connected to a real search engine.</p>",
+   "lines": [
+    583,
+    583
+   ],
+   "notes": [
+    "ch8-13"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The second level: simulating the environment's state transitions.</strong> DreamGym<sup class=\"fn\" data-fn=\"ch8-14\"></sup> distills environment dynamics into a reasoning-based experience model. The model reads the current state and the Agent's action, infers the next state and feedback, and generates interaction trajectories in bulk for online RL, reducing access to the real environment. Customer-service and sales tasks can also have an LLM play the user, simulating follow-up questions, additional information, and changing requests. The τ-bench series uses user simulators; similar interaction frameworks can also be used for training, serving practice and evaluation respectively.</p>",
+   "lines": [
+    585,
+    585
+   ],
+   "notes": [
+    "ch8-14"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Model simulators also need calibration. If a customer-service simulator always understands vague questions perfectly, the policy loses the chance to practice clarification; if a search simulator always returns the right documents, the policy gains no experience identifying noise. Training may also reinforce behaviors that exploit flaws in the simulator's scoring. I recommend a hybrid approach: let model simulation handle most of the interaction, then periodically check the policy's performance on tasks in the real environment and feed the discrepancies found back into the simulator. This forms an iterative loop of &quot;synthetic interaction → real-task evaluation → simulator correction.&quot;</p>",
+   "lines": [
+    587,
+    587
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How do you know a simulator can really teach tool use? Try a small test: on the same initial order, query it, submit a modification, then query again, and check whether the returned order fields change as the action should have made them change. Then reset the environment and confirm that the original values can be read again. An environment that can only generate a plausible-sounding &quot;modified&quot; message but shows no change on the next query rewards a policy that talks well, even if it never changes the order.</p>",
+   "lines": [
+    589,
+    589
+   ]
+  }
+ ]
+}

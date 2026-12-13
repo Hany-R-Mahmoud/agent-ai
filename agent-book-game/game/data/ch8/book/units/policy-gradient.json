@@ -1,0 +1,81 @@
+{
+ "id": "policy-gradient",
+ "heading": "Single-Turn Reinforcement Learning and Policy Gradients",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A single-turn task starts with one input and ends when the model submits an answer and receives a reward. The model can still reason in multiple steps while generating the answer, and the training system can also have it attempt the same problem repeatedly. Restricting the interaction to a single answer makes it easier to observe how a training method changes the model's behavior. Below, AdaptThink first shows how a model learns to allocate its reasoning budget, and then GeneralPoints compares SFT and RL when the rules and the visual appearance change.</p>",
+   "lines": [
+    419,
+    419
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Knowing first how an RL algorithm uses rewards to update the model will make the training process in the later experiments easy to follow. Most of the RL training in this chapter is based on <strong>policy gradients</strong>. Take multiple samples on the same problem: have the model generate several responses, then compare each response's reward with a baseline. Responses better than the baseline receive a positive signal, and training raises their probability of being generated; responses worse than the baseline receive a negative signal, and their probability drops accordingly.</p>",
+   "lines": [
+    421,
+    421
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To keep a single update from pulling the model off course, the mainstream <strong>PPO</strong> algorithm clips away the extra gain in the surrogate objective once the probability ratio leaves a specified interval; the actual size of the update also depends on the learning rate and the number of update epochs. &quot;PPO with a value network,&quot; discussed below, learns a value estimate and uses it to set the baseline for computing each step's action advantage. <strong>GRPO</strong> compares multiple responses to the same problem directly, building the baseline from the rewards within the group, and thus does away with a separately trained value network.</p>",
+   "lines": [
+    423,
+    423
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The following Python-style pseudocode strings together sampling, rewards, advantages, and parameter updates, to show how information flows between the steps. Real training also needs to configure parallel sampling, KL regularization, and the optimizer.</p>",
+   "lines": [
+    425,
+    425
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">for prompt in batch:\n    group = [rollout(policy, env.reset(prompt)) for _ in range(G)]\n    rewards = [verify(trajectory) for trajectory in group]\n    advantages = normalize_within_group(rewards)       # GRPO baseline\n    update(policy, group, advantages)</code></pre>",
+   "lines": [
+    427,
+    433
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How does PPO update the policy using a batch of trajectories of different lengths? First, within each trajectory, compute the discounted return of each step from back to front. Stop accumulating when the trajectory ends, so the reward from the next problem is not counted in. Then gather the actions the model actually chose across all trajectories and compute the average loss over this batch of actions. Below is a single update, omitting multiple epochs of minibatch optimization.<sup class=\"fn\" data-fn=\"ch8-ppo-method\"></sup></p>",
+   "lines": [
+    435,
+    435
+   ],
+   "notes": [
+    "ch8-ppo-method"
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">states, actions, returns = [], [], []\nfor trajectory in rollouts:\n    states.extend(trajectory.states)       # state before each action is chosen\n    actions.extend(trajectory.actions)     # aligned one-to-one with the states\n    returns.extend(discounted_returns(trajectory.rewards))\n\nreturns = tensor(returns)\nvalues = value_model(states)\nadvantages = returns - stop_gradient(values)\nratio = exp(policy.log_prob(actions, given=states)\n            - old_policy.log_prob(actions, given=states))\npolicy_loss = -mean(min(\n    ratio * advantages,\n    clip(ratio, 1 - epsilon, 1 + epsilon) * advantages\n))\nvalue_loss = mean((values - returns) ** 2)\nupdate(policy, value_model, policy_loss + value_coef * value_loss)</code></pre>",
+   "lines": [
+    437,
+    455
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The &quot;relative&quot; in GRPO comes from multiple responses to the same problem; the PPO here instead uses a value network to estimate the expected return of each state. <code>old_policy</code> is the policy frozen at the time this batch of trajectories was generated. Suppose an action's advantage is 1 and the current policy gives it 1.4 times the probability it had at sampling time; with <code>epsilon = 0.2</code>, that term contributes <code>min(1.4, 1.2) = 1.2</code> to the surrogate objective. Raising this action's probability further no longer earns any extra gain from this term.</p>",
+   "lines": [
+    457,
+    457
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the advantage is −1, the direction reverses. When the probability ratio has already fallen to 0.6, plugging into the same line of code gives <code>min(-0.6, -0.8) = -0.8</code>, so pushing the probability lower earns nothing more. Conversely, if this poorly performing action instead becomes more common and the ratio rises to 1.4, taking the smaller value gives <code>min(-1.4, -1.2) = -1.4</code>: raising its probability still carries a cost.</p>",
+   "lines": [
+    459,
+    459
+   ]
+  }
+ ]
+}

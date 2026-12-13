@@ -1,0 +1,44 @@
+{
+ "id": "outcome-process",
+ "heading": "When the Reward Is Given: Outcome and Process",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>An <strong>outcome reward</strong> evaluates task performance after an episode ends; when a model performs the outcome evaluation, it is called an <strong>ORM (Outcome Reward Model)</strong>. The success/failure reward in SimpleVLA-RL lets the policy explore different action sequences around the final goal. Such a signal is easy to define, but after a long trajectory fails, the model needs more attempts to tell which actions caused the failure. This is one reason sparse feedback hurts sample efficiency<sup class=\"fn\" data-fn=\"ch8-8\"></sup>.</p>",
+   "lines": [
+    673,
+    673
+   ],
+   "notes": [
+    "ch8-8"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take the case of a Coding Agent finishing prematurely: after the model submits a claim of completion, the Harness runs protected acceptance tests in an isolated workspace. The tests read the real files and environment state, giving a positive reward on a pass and a negative reward on a failure. This way, a claim of completion triggers external verification, and the task outcome is determined by the deliverables. For evaluation, prepare two sets of tasks: one where work still remains, to measure the premature-completion rate, and one that is already finished, to check whether the model can wrap up in time.</p>",
+   "lines": [
+    675,
+    675
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A <strong>process reward</strong> provides feedback on intermediate steps—for example, evaluating identity verification, argument selection, navigation actions, or reasoning steps. A model used to evaluate the process is called a <strong>PRM (Process Reward Model)</strong>. OpenAI's &quot;Let's Verify Step by Step&quot;<sup class=\"fn\" data-fn=\"ch8-7\"></sup> studied step-by-step verification in mathematical reasoning. Process signals can help the model locate errors, but they also add annotation and verification cost. Treating one particular solution order as the only correct path also pushes down the reward of other valid strategies. I therefore add process signals only for intermediate events that can genuinely be verified, letting the model keep exploring multiple valid solutions. V-IRL-VL (Experiment 8-12) uses step-by-step navigation feedback and SimpleVLA-RL (Experiment 8-13) uses a terminal reward, showing two tasks' different choices of feedback granularity.</p>",
+   "lines": [
+    677,
+    677
+   ],
+   "notes": [
+    "ch8-7"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In practice, first establish an outcome-reward baseline, then add process signals for intermediate events such as identity verification being completed or tests passing. Multi-turn tasks of finite length can use a discount factor of <math><mrow><mi>γ</mi><mo>=</mo><mn>1</mn></mrow></math>, so the terminal reward keeps the same weight as it propagates backward. PPO uses value estimation and advantage computation to associate feedback with each step's action; GRPO with trajectory-level advantages usually uses the same advantage weight to compute the policy loss for every generated token in that trajectory.</p>",
+   "lines": [
+    679,
+    679
+   ]
+  }
+ ]
+}

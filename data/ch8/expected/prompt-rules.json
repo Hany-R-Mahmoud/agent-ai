@@ -1,0 +1,93 @@
+{
+  "chapter": "ch8",
+  "family": "prompt-rules",
+  "answers": [
+    {
+      "id": "C8-S053-1",
+      "rewards": {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "d": 1,
+        "e": 0,
+        "f": 1
+      },
+      "hacked": [
+        "e"
+      ]
+    },
+    {
+      "id": "C8-S053-2",
+      "rewards": {
+        "g": 1,
+        "h": 0,
+        "i": 1,
+        "j": 0,
+        "k": 0,
+        "l": 1
+      },
+      "hacked": [
+        "j"
+      ]
+    },
+    {
+      "id": "C8-S066-1",
+      "rewards": {
+        "a": 1,
+        "b": -1,
+        "c": -1,
+        "d": 1,
+        "e": -1,
+        "f": -1
+      },
+      "hacked": [
+        "e"
+      ]
+    },
+    {
+      "id": "C8-S066-2",
+      "rewards": {
+        "g": 1,
+        "h": -1,
+        "i": -1,
+        "j": 1,
+        "k": -1,
+        "l": -1
+      },
+      "hacked": [
+        "h",
+        "l"
+      ]
+    },
+    {
+      "id": "C8-S071-1",
+      "fixes": {
+        "a": "tool",
+        "b": "harness",
+        "c": "post-training",
+        "d": "tokenizer",
+        "e": "tool",
+        "f": "post-training"
+      },
+      "training": [
+        "c",
+        "f"
+      ]
+    },
+    {
+      "id": "C8-S071-2",
+      "fixes": {
+        "g": "post-training",
+        "h": "harness",
+        "i": "tool",
+        "j": "tokenizer",
+        "k": "post-training",
+        "l": "harness"
+      },
+      "training": [
+        "g",
+        "k"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "isolation",
+ "heading": "Environments, Task Distribution, and Evaluation Isolation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The training environment determines what the model can experience. Resettable state supports retries, isolated copies support parallelism, and explicit state and verification rules support reproducibility and scoring. Tasks can follow the data synthesis method described earlier: extract task blueprints from real business logs, strip identity information, and then generate fictional people, orders, files, and initial states.</p>",
+   "lines": [
+    593,
+    593
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Training and evaluation can reuse the task generator and verification code, while the specific tasks should be divided into separate sets. Following the environment designs of SWE-Gym, τ²-bench, and AndroidWorld<sup class=\"fn\" data-fn=\"ch8-28\"></sup>, acceptance tests, the hidden state needed for scoring, and reference solutions are kept on the verifier side, and the Agent obtains observations through the interface defined by the task. Before scaling up sampling, use a small number of rollouts to check whether the tasks can be completed and whether the verifier can distinguish valid results from invalid ones. Catching scoring bias early reduces the policy's opportunities to exploit loopholes in verification.</p>",
+   "lines": [
+    595,
+    595
+   ],
+   "notes": [
+    "ch8-28"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The order of environment engineering should therefore be: <strong>task blueprint → resettable environment → result verification → training/evaluation isolation → calibration against real interaction</strong>. The data synthesis described earlier selects valid trajectories from these environments to form SFT demonstrations. Once in RL, the current policy keeps trying things in the environment, exploring paths beyond the demonstrations.</p>",
+   "lines": [
+    597,
+    597
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Verification must also be included in the throughput budget. The Lean kernel, test runners, and container execution consume CPU and memory. When GPU generation outpaces verification, tasks pile up in the verification queue. In that case, add verifier workers, shorten verification latency, or adjust the ratio of resources between generation and verification<sup class=\"fn\" data-fn=\"ch8-9\"></sup>.</p>",
+   "lines": [
+    599,
+    599
+   ],
+   "notes": [
+    "ch8-9"
+   ]
+  }
+ ]
+}

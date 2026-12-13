@@ -1,0 +1,68 @@
+{
+ "id": "sft-intro",
+ "heading": "SFT: Learning Responses and Actions from Demonstrations",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Supervised Fine-Tuning (SFT)</strong> organizes user inputs and desired outputs into samples and has the model raise the conditional probability of each token in the demonstrated output. For an autoregressive language model, it keeps the negative log-likelihood objective, while the training material reflects the task requirements more directly.</p>",
+   "lines": [
+    50,
+    50
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, a tool-calling demonstration contains a user query, tool definitions, and the expected call. The model reads the preceding context and learns which tool to pick next, which arguments to fill in, and how to respond once the result comes back. Multi-turn demonstrations can also include steps for clarifying, checking, recovering, and ending the task.</p>",
+   "lines": [
+    52,
+    52
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Reading a demonstration of an order lookup, you can circle the two pieces the assistant must generate at deployment time: the tool name and arguments when it issues the query, and the reply after it receives the order. When computing the loss, only the tokens in these two pieces are scored; this is called <strong>loss masking</strong>. The system instructions, the user's question, and the order returned by the tool are still context, and they determine how the model should respond. If the order content were also labeled as assistant output, the model would be taught to make up information that the order system is supposed to supply.</p>",
+   "lines": [
+    54,
+    54
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>SFT's efficiency comes from dense, token-by-token demonstration. For problems with a stable format and a well-defined scope, a few thousand high-quality samples may be enough for the model to learn the desired behavior; complex tasks need richer coverage. The model learns not only the knowledge in the demonstrations but also their wording, formats, and operating habits. When the data is too uniform, some superficial correlations may be reinforced along with them.</p>",
+   "lines": [
+    56,
+    56
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Parameter-Efficient Training: LoRA</strong></p>",
+   "lines": [
+    58,
+    58
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Full-parameter fine-tuning has to store gradients and optimizer states for a huge number of weights. LoRA (Low-Rank Adaptation) freezes the original matrix <math><mi>W</mi></math> and represents the update as the product of two smaller matrices: <math><mrow><msup><mi>W</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime\">′</mo></msup><mo>=</mo><mi>W</mi><mo>+</mo><mi>γ</mi><mi>B</mi><mi>A</mi></mrow></math>. The rank controls the capacity of the update and <math><mi>γ</mi></math> controls the scaling; the number of trainable parameters depends on the rank, the target layers, and the model architecture. LoRA can be used for both SFT and RL, and a single base model can load multiple adapters. I usually establish a post-training baseline with LoRA first, comparing data and training recipes at a lower memory and storage cost; when the adapter's capacity falls short, I increase the rank or compare against full-parameter training.</p>",
+   "lines": [
+    60,
+    60
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The &quot;LoRA Without Regret&quot; experiments offer several useful configuration hints: include the main weights such as the MLP layers in the adaptation, increase the rank gradually to check whether capacity is sufficient, and search the learning rate separately for LoRA. In their tests, the learning rate suited to LoRA was about ten times that of full fine-tuning, and RL achieved good results even at low rank.<sup class=\"fn\" data-fn=\"ch8-1\"></sup> In practice, ranks of 64–256 for SFT and 8–32 for RL make reasonable candidate ranges, to be compared alongside even lower ranks.</p>",
+   "lines": [
+    62,
+    62
+   ],
+   "quote": true,
+   "notes": [
+    "ch8-1"
+   ]
+  }
+ ]
+}

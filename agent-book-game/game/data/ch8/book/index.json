@@ -1,0 +1,598 @@
+[
+ {
+  "id": "opening",
+  "heading": "Chapter opening",
+  "lines": [
+   1,
+   14
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "stages",
+  "heading": "From Pre-training to RL: The Four Stages at a Glance",
+  "lines": [
+   15,
+   27
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "pretrain",
+  "heading": "Pre-training: Learning Textual Regularities from the Next Token",
+  "lines": [
+   28,
+   39
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "midintro",
+  "heading": "Mid-training: Continued Learning on the Target Distribution",
+  "lines": [
+   40,
+   47
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sft-intro",
+  "heading": "SFT: Learning Responses and Actions from Demonstrations",
+  "lines": [
+   48,
+   63
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch8-1"
+  ]
+ },
+ {
+  "id": "scheduling",
+  "heading": "Scheduling SFT and RL According to the Model's Starting Point",
+  "lines": [
+   64,
+   81
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sft-vs-rl",
+  "heading": "SFT and RL: How Two Training Signals Shape Behavior",
+  "lines": [
+   82,
+   109
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "agent-env",
+  "heading": "From Classic RL Agents to Modern Agents: Agent-Environment Interaction",
+  "lines": [
+   110,
+   147
+  ],
+  "blocks": 17,
+  "figures": [
+   "ch8/fig8-1.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "mdp-qlearning",
+  "heading": "Two Action Representations: MDPs and Q-learning",
+  "lines": [
+   148,
+   197
+  ],
+  "blocks": 22,
+  "figures": [
+   "ch8/fig8-2.svg",
+   "ch8/fig8-3.svg",
+   "ch8/fig8-4.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "llm-actions",
+  "heading": "Pre-trained LLMs: Expressing Computation and Action in Language",
+  "lines": [
+   198,
+   237
+  ],
+  "blocks": 20,
+  "figures": [
+   "ch8/fig8-5.svg",
+   "ch8/fig8-6.svg",
+   "ch8/fig8-7.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch8-21",
+   "ch8-2"
+  ]
+ },
+ {
+  "id": "pretrain-basics",
+  "heading": "Model Pre-training Basics",
+  "lines": [
+   238,
+   267
+  ],
+  "blocks": 14,
+  "figures": [
+   "ch8/fig8-8.svg",
+   "ch8/fig8-9.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "midtrain-gaps",
+  "heading": "Mid-training: Filling Gaps in Knowledge and Foundational Capabilities",
+  "lines": [
+   268,
+   275
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "ch8-30",
+   "ch8-31"
+  ]
+ },
+ {
+  "id": "midtrain-data",
+  "heading": "How to Construct Mid-training Data",
+  "lines": [
+   276,
+   311
+  ],
+  "blocks": 18,
+  "figures": [],
+  "notes": [
+   "ch8-ruler",
+   "ch8-longbench"
+  ]
+ },
+ {
+  "id": "sft-main",
+  "heading": "SFT (Supervised Fine-Tuning)",
+  "lines": [
+   312,
+   323
+  ],
+  "blocks": 5,
+  "figures": [
+   "ch8/fig8-10.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "voice-multi",
+  "heading": "Voice SFT and Multilingual Thinking",
+  "lines": [
+   324,
+   337
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch8-speech-conditioning"
+  ]
+ },
+ {
+  "id": "prompt-distill",
+  "heading": "Prompt Distillation",
+  "lines": [
+   338,
+   349
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "cot-distill",
+  "heading": "Chain of Thought Distillation",
+  "lines": [
+   350,
+   367
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sft-synthesis",
+  "heading": "SFT Data Synthesis: From Demonstrations to Trainable Trajectories",
+  "lines": [
+   368,
+   389
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch8-12",
+   "ch8-17",
+   "ch8-18",
+   "ch8-19",
+   "ch8-20",
+   "ch8-token-provenance"
+  ]
+ },
+ {
+  "id": "choose",
+  "heading": "When to Choose Mid-training, SFT, and RL",
+  "lines": [
+   390,
+   416
+  ],
+  "blocks": 10,
+  "figures": [
+   "ch8/fig8-11.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "policy-gradient",
+  "heading": "Single-Turn Reinforcement Learning and Policy Gradients",
+  "lines": [
+   417,
+   459
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch8-ppo-method"
+  ]
+ },
+ {
+  "id": "adaptthink",
+  "heading": "Experiment 8-10: AdaptThink",
+  "lines": [
+   460,
+   474
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "generalpoints",
+  "heading": "Experiment 8-11: GeneralPoints",
+  "lines": [
+   475,
+   498
+  ],
+  "blocks": 12,
+  "figures": [
+   "ch8/fig8-12.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch8-3"
+  ]
+ },
+ {
+  "id": "grpo-steps",
+  "heading": "RL Algorithms: From 16 Rollouts to One Parameter Update",
+  "lines": [
+   499,
+   526
+  ],
+  "blocks": 12,
+  "figures": [
+   "ch8/fig8-13.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch8-ngu"
+  ]
+ },
+ {
+  "id": "onpolicy",
+  "heading": "Why LLM RL Usually Prefers On-Policy Training",
+  "lines": [
+   527,
+   543
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch8-32"
+  ]
+ },
+ {
+  "id": "mismatch",
+  "heading": "Numerical Mismatch Between Training and Inference",
+  "lines": [
+   544,
+   564
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": [
+   "ch8-33",
+   "ch8-sc",
+   "ch8-34"
+  ]
+ },
+ {
+  "id": "environments",
+  "heading": "RL Environments: Where the Model Practices",
+  "lines": [
+   565,
+   578
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sim-models",
+  "heading": "Using Models to Simulate Tools and Environments",
+  "lines": [
+   579,
+   590
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": [
+   "ch8-13",
+   "ch8-14"
+  ]
+ },
+ {
+  "id": "isolation",
+  "heading": "Environments, Task Distribution, and Evaluation Isolation",
+  "lines": [
+   591,
+   600
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "ch8-28",
+   "ch8-9"
+  ]
+ },
+ {
+  "id": "multi-turn",
+  "heading": "From Single-Turn to Multi-Turn: Credit Assignment",
+  "lines": [
+   601,
+   622
+  ],
+  "blocks": 10,
+  "figures": [
+   "ch8/fig8-14.svg",
+   "ch8/fig8-15.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch8-24"
+  ]
+ },
+ {
+  "id": "tool-calling",
+  "heading": "Tool Calling: Learning to Use External Capabilities",
+  "lines": [
+   623,
+   654
+  ],
+  "blocks": 15,
+  "figures": [
+   "ch8/fig8-16.svg",
+   "ch8/fig8-17.svg",
+   "ch8/fig8-18.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch8-25",
+   "ch8-26",
+   "ch8-27"
+  ]
+ },
+ {
+  "id": "reward-source",
+  "heading": "Reward Design: Where the Reward Comes From",
+  "lines": [
+   655,
+   670
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch8-4",
+   "ch8-5",
+   "ch8-6",
+   "ch8-23",
+   "ch8-29"
+  ]
+ },
+ {
+  "id": "outcome-process",
+  "heading": "When the Reward Is Given: Outcome and Process",
+  "lines": [
+   671,
+   680
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "ch8-8",
+   "ch8-7"
+  ]
+ },
+ {
+  "id": "reward-info",
+  "heading": "How Much Information the Reward Must Express",
+  "lines": [
+   681,
+   690
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "rlvp",
+  "heading": "Path Constraints and RLVP",
+  "lines": [
+   691,
+   719
+  ],
+  "blocks": 11,
+  "figures": [],
+  "notes": [
+   "ch8-9"
+  ]
+ },
+ {
+  "id": "distill-intro",
+  "heading": "Distillation: Improving Sample Efficiency",
+  "lines": [
+   720,
+   725
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "opd",
+  "heading": "On-Policy Distillation: Making One Rollout Produce Dense Supervision",
+  "lines": [
+   726,
+   762
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": [
+   "ch8-10"
+  ]
+ },
+ {
+  "id": "opd-teachers",
+  "heading": "Multi-Teacher Distillation and Sampling Consistency",
+  "lines": [
+   763,
+   774
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": [
+   "ch8-11",
+   "ch8-mopd"
+  ]
+ },
+ {
+  "id": "opsd",
+  "heading": "On-Policy Self-Distillation: Building a Teacher from Extra Context",
+  "lines": [
+   775,
+   796
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch8-15",
+   "ch8-16"
+  ]
+ },
+ {
+  "id": "problem-cases",
+  "heading": "From Problem Cases to Post-Training",
+  "lines": [
+   797,
+   813
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "case1",
+  "heading": "Case 1: A Coding Agent Finishes Prematurely",
+  "lines": [
+   814,
+   835
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "case2",
+  "heading": "Case 2: Chinese Quotation Marks",
+  "lines": [
+   836,
+   851
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "case3",
+  "heading": "Case 3: Frequent File-Edit Failures",
+  "lines": [
+   852,
+   869
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "takeaways",
+  "heading": "Post-Training Practical Takeaways",
+  "lines": [
+   870,
+   897
+  ],
+  "blocks": 18,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "summary",
+  "heading": "Chapter Summary",
+  "lines": [
+   898,
+   945
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "questions",
+  "heading": "Thought Questions",
+  "lines": [
+   946,
+   960
+  ],
+  "blocks": 13,
+  "figures": [],
+  "notes": []
+ }
+]

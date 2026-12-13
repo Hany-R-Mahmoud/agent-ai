@@ -1,0 +1,38 @@
+{
+ "id": "summary",
+ "heading": "Chapter Summary",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When the model gets a problem wrong, first let it try a few more times and see where it fails. If <code>pass@k</code> is still near zero after reasonable sampling, first check whether domain knowledge or foundational capability is lacking, then decide whether to add corpora through Mid-training. If it cannot read long documents in full, increase the training length step by step and use short tasks to check existing capabilities. If the model occasionally answers correctly but often writes tool arguments in an unparseable format, SFT demonstrations are worth trying first. Only once it can generate a variety of executable trajectories, and the reward can tell better from worse, does RL have a chance to raise the probability that good strategies are chosen.</p>",
+   "lines": [
+    900,
+    900
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>I invest in data and environments first.</strong> In the GeneralPoints rule- and visual-transfer experiments, the SFT model trained on limited demonstrations overfit easily, while the RL branch did better on out-of-distribution tasks. Change the demonstrations or the verification method, and the comparison must be run again. In multi-turn tasks such as ReTool, V-IRL, and SimpleVLA-RL, you must also decide which events in tool execution, navigation, or motion control deserve feedback. When a real environment is too expensive, tool returns and state transitions can be simulated, but you must go back to real tasks to check whether the model has learned to exploit the simulator's biases. Some tasks reach their delivery requirements once the foundational knowledge and demonstrations are in place.</p>",
+   "lines": [
+    902,
+    902
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>In my view, the main bottlenecks of Agent RL today are sample efficiency and distributional consistency.</strong> Since a single tool interaction is so expensive, can more be learned from it? On-policy distillation has the teacher give token-by-token guidance at the positions the student actually reaches; RLVP uses verifiable intermediate events to supplement the terminal reward. On the other side, if the policy used for sampling has already fallen behind the training version, or the sampler and trainer compute noticeably different probabilities for the same output, investigate that mismatch first before interpreting the reward curve.</p>",
+   "lines": [
+    904,
+    904
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Finishing prematurely, editing the wrong scope, and failing to copy strings exactly can all be traced from a single failure to specific training samples. After fixing the problem, run regression checks with independent samples and with tasks the model could already do. When the next batch of failures arrives, which ones are worth training the model again for, and which need only updated knowledge, instructions, or programs? That is exactly the choice the next chapter addresses.</p>",
+   "lines": [
+    906,
+    906
+   ]
+  }
+ ]
+}

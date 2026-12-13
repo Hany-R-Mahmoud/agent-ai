@@ -1,0 +1,57 @@
+[
+  {
+    "id": "C8-room-stagedesk",
+    "nameKey": "room.C8-room-stagedesk",
+    "title": "Stage Desk",
+    "steps": [
+      "C8-S001",
+      "C8-S030"
+    ],
+    "art": "ch8-stagedesk.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C8-room-policylab",
+    "nameKey": "room.C8-room-policylab",
+    "title": "Policy Lab",
+    "steps": [
+      "C8-S031",
+      "C8-S040"
+    ],
+    "art": "ch8-policylab.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C8-room-envyard",
+    "nameKey": "room.C8-room-envyard",
+    "title": "Environment Yard",
+    "steps": [
+      "C8-S041",
+      "C8-S051"
+    ],
+    "art": "ch8-envyard.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C8-room-rewardoffice",
+    "nameKey": "room.C8-room-rewardoffice",
+    "title": "Reward Office",
+    "steps": [
+      "C8-S052",
+      "C8-S058"
+    ],
+    "art": "ch8-rewardoffice.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C8-room-teachers",
+    "nameKey": "room.C8-room-teachers",
+    "title": "Teachers' Studio",
+    "steps": [
+      "C8-S059",
+      "C8-S088"
+    ],
+    "art": "ch8-teachers.webp",
+    "placeholder": true
+  }
+]

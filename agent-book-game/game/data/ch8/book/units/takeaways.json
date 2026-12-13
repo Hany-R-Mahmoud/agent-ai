@@ -1,0 +1,150 @@
+{
+ "id": "takeaways",
+ "heading": "Post-Training Practical Takeaways",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A post-training plan should start from the problem to be solved. Insufficient domain knowledge, an unstable output protocol, and poor action selection each need different data and feedback. I place more weight on the quality of data and environments: they determine which problems the model encounters and what signals it receives, and the training algorithm then turns those signals into parameter updates.</p>",
+   "lines": [
+    872,
+    872
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In a project, check in the following order.</p>",
+   "lines": [
+    874,
+    874
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Decide where knowledge and capabilities should live.</strong> Stable domain corpora can be used for Mid-training, and demonstrations can teach the model how to respond and act; facts that need timely updates, citation, access control, or deletion are better managed through RAG.</li></ol>",
+   "lines": [
+    876,
+    876
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Check whether outputs can be scored.</strong> Measure the JSON parse rate, argument completeness, and tool-call success rate on a small number of tasks. When format errors are frequent, improve them first with SFT or constrained decoding before scaling up RL sampling.</li></ol>",
+   "lines": [
+    877,
+    877
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Check the effective context length.</strong> Once the model can accept 128K tokens, you still need to check whether it can complete retrieval, reasoning, and planning at that length. I accept capabilities level by level with a &quot;capability × length&quot; matrix before extending the window, and mix in short samples and data from earlier stages to preserve short-range capability.</li></ol>",
+   "lines": [
+    878,
+    878
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Check the sampling probability of valid trajectories.</strong> Observe <code>pass@k</code>, partial progress, and within-group reward differences together. When successful samples are very rare, establish a better starting point through Mid-training, SFT, distillation, or curriculum tasks; partial rewards should correspond to progress the current policy can actually reach.</li></ol>",
+   "lines": [
+    879,
+    879
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li><strong>Make the reward cover the task goal.</strong> If you score only by reply length, the model may pad its output. Turn acceptance requirements into tests, state checks, and calibrated evaluation criteria, then check the actual quality of high-scoring trajectories.</li></ol>",
+   "lines": [
+    880,
+    880
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li><strong>Calibrate environment feedback.</strong> Compare user phrasing, tool errors, and state changes between simulation and deployment, and add the differences into training tasks. The cost of building a stable environment should also be counted in the training budget.</li></ol>",
+   "lines": [
+    881,
+    881
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"7\"><li><strong>Monitor generalization and forgetting with held-out tasks.</strong> Observe both the target capability and existing general capabilities. When training metrics keep improving while held-out performance declines, adjust the data mixture, the number of epochs, or regularization, and choose checkpoints based on validation results.</li></ol>",
+   "lines": [
+    882,
+    882
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"8\"><li><strong>Watch value estimation and exploration.</strong> PPO's value error affects advantage computation; sampling temperature and randomness affect the diversity of candidate paths. Looking at reward fluctuation, value error, output entropy, and trajectory differences together helps determine why training has stalled.</li></ol>",
+   "lines": [
+    883,
+    883
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"9\"><li><strong>Measure numerical consistency between sampling and training.</strong> Before updating, compare the log probabilities on both sides, monitor the probability ratio, approximate KL, clipping fraction, and policy staleness, and align weights, templates, and compute configurations.</li></ol>",
+   "lines": [
+    884,
+    884
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"10\"><li><strong>Estimate cost across the whole pipeline.</strong> RL cost includes model generation, tool execution, verification, parameter updates, and waiting. The ReTool timing comparison shows that sampling can greatly lengthen the training cycle. If SFT already achieves the target performance, resources can go first to additional data and deployment evaluation.</li></ol>",
+   "lines": [
+    885,
+    885
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"11\"><li><strong>Check the supervision quality of each kind of data.</strong> Spurious associations in Mid-training corpora, noise in SFT demonstrations, and bias in RL verifiers all enter the training signal. Spot-check small batches of data and trajectories before scaling up.</li></ol>",
+   "lines": [
+    886,
+    886
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These checks can be combined into a low-cost trial training run: a small amount of domain corpus tests knowledge gains and forgetting, a small number of demonstrations tests whether the behavior is learnable, and a small batch of rollouts tests reward differences and running cost. The trial run provides the basis for the next investment.</p>",
+   "lines": [
+    888,
+    888
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Post-training can also work together with RAG and in-context learning.</strong> Suppose you are building a money-transfer assistant. You can first show the model a few demonstration dialogues and let it try to explain the approval process clearly to users; the more examples there are, the higher the reading time and cost may be on each call. When the policy changes, retrieve the current terms from the knowledge base and cite the source in the answer. When it comes to submitting the transfer, even if the approval limits have not changed in years, a program should verify the amount and the authorization. Choosing a method depends not only on how often the information changes but also on whether the basis for judgment can be written as rules. A natural tone of voice or the shapes in medical images are hard to enumerate with rules, and learning such patterns often depends on parameter training.</p>",
+   "lines": [
+    890,
+    890
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A system can first validate the strategy with context, provide evidence with RAG, and enforce hard constraints with programs, then improve the model's capabilities through Mid-training, SFT, and RL. Once the model reaches its target, distillation can also transfer the behavior to a smaller model to lower deployment cost.</p>",
+   "lines": [
+    892,
+    892
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How do you verify that &quot;the model has learned judgment from feedback&quot;? In my talk in Porto, I listed having a model continually learn judgment in its weights while retaining its old capabilities as an open problem. Remembering a balance after the user corrects it tests factual memory. To see whether the model has learned how to judge, change the scenario and ask again.</p>",
+   "lines": [
+    894,
+    894
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, the training material involves a user accepting a flight slightly over budget on a business trip. At test time, switch to an unfamiliar hotel and a new amount; let one problem keep the time constraint of hurrying to a meeting, and have the other state explicitly that this is a family vacation on a tight budget. Both problems present the alternatives available at the time, with the acceptable actions and explanations written down in advance. If the model either pays extra in both or asks follow-up questions in both, that suggests it may have memorized only the surface action. Then replay tasks the old version could already handle, such as strictly respecting a reimbursement cap the user explicitly set.</p>",
+   "lines": [
+    896,
+    896
+   ]
+  }
+ ]
+}

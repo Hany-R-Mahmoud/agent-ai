@@ -1,0 +1,131 @@
+{
+ "id": "pretrain-basics",
+ "heading": "Model Pre-training Basics",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Pre-training establishes the model's initial representations and generative distribution, and later training keeps adjusting the parameters from that starting point. To understand this starting point, first observe how a small language model learns from text, and then see how it is connected to visual input.</p>",
+   "lines": [
+    240,
+    240
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Text first goes through <strong>tokenization</strong>, which turns it into discrete tokens. For example, the Chinese sentence &quot;我喜欢编程&quot; (&quot;I like programming&quot;) can be illustrated as three units, &quot;我&quot; (I), &quot;喜欢&quot; (like), and &quot;编程&quot; (programming), although the actual split is determined by the tokenizer. Training uses the preceding tokens as context to predict the following token, computes the loss, and updates the parameters. In Figure 8-8, cover the training sentence up to &quot;environment,&quot; guess what the next word is, and then reveal the original. Moving this position one step further gives the next prediction exercise.</p>",
+   "lines": [
+    242,
+    242
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-8.svg\" width=\"900\" height=\"810\" alt=\"Figure 8-8: Pre-training Next Token Prediction\" loading=\"lazy\"><figcaption>Figure 8-8: Pre-training Next Token Prediction</figcaption></figure>",
+   "lines": [
+    244,
+    244
+   ],
+   "w": 900,
+   "h": 810
+  },
+  {
+   "kind": "p",
+   "html": "<p>After basic language modeling, instruction demonstrations can be added to train answer formats and task behavior; preference data can also be used, with methods such as DPO, to raise the probability of responses people prefer.</p>",
+   "lines": [
+    246,
+    246
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-3 ★★: Training an LLM from Scratch—The Power of Algorithm Improvement</strong></p>",
+   "lines": [
+    248,
+    248
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Using MiniMind 2, with about 100 million parameters, as an example, complete pre-training, SFT, and preference optimization on a consumer GPU. Compare the baseline with a configuration that adds QK Norm and the Muon optimizer, and observe the decline in loss, the time needed to reach the target quality, and the generated output. The companion summary records roughly a threefold speedup in convergence, with full training taking about 14 hours and costing about $34.</p>",
+   "lines": [
+    250,
+    250
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>QK Norm adjusts the numerical scale of queries and keys in attention, and Muon changes how the corresponding parameters receive optimization updates.</p>",
+   "lines": [
+    252,
+    252
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Observe the same set of questions at each stage: the pre-trained model can already answer questions such as &quot;the highest mountain in the world&quot;; after SFT, instruction following and output organization improve; preference optimization further affects factual answers and expression.</p>",
+   "lines": [
+    254,
+    254
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-4 ★★: Training Your Own VLM</strong></p>",
+   "lines": [
+    256,
+    256
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 8-9 shows the &quot;vision encoder → projection layer → language model&quot; connection. A vision encoder such as CLIP extracts image features, the projection layer converts them into the dimensions and representation the language model's input requires, and the language model combines these inputs to generate a description or an answer.</p>",
+   "lines": [
+    258,
+    258
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-9.svg\" width=\"900\" height=\"905\" alt=\"Figure 8-9: Vision-Language Model (VLM) Architecture\" loading=\"lazy\"><figcaption>Figure 8-9: Vision-Language Model (VLM) Architecture</figcaption></figure>",
+   "lines": [
+    260,
+    260
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 905
+  },
+  {
+   "kind": "p",
+   "html": "<p>The first stage freezes the vision encoder and the LLM and trains the newly added projection layer so that image features can take part in language prediction; the second stage unfreezes the LLM as configured and performs SFT on high-quality image–caption or question-answer data. Observe the changes in object recognition, detail description, relationship judgment, and language ability separately.</p>",
+   "lines": [
+    262,
+    262
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This architecture reuses existing vision and language models and concentrates training on the cross-modal connection module first, which makes it the scheme worth trying first on a limited budget. Freezing weights reduces the trainable state; the corresponding modules can be unfrozen later as the task requires. When a description is wrong, first check whether the object information made it into the visual representation; if the information is there but the model still cannot use it, focus on the projection layer's expressive capacity, the alignment data, and the supervision of language generation. Changing the output further into an action representation and aligning it with a control interface connects this to the VLA architecture of Chapter 6.</p>",
+   "lines": [
+    264,
+    264
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The two experiments show, respectively, how optimization configuration and cross-modal connection affect training. On a constrained budget, I recommend first comparing the gains available from algorithmic and architectural improvements before deciding whether to scale up the model. When an existing model enters a new language or domain, it can also continue learning from its pre-trained weights; the next section discusses how to choose data for such training.</p>",
+   "lines": [
+    266,
+    266
+   ]
+  }
+ ]
+}

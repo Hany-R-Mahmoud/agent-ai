@@ -1,0 +1,194 @@
+{
+  "chapter": "ch8",
+  "family": "run-loop",
+  "cases": [
+    {
+      "id": "C8-S043-1",
+      "tag": "run-loop",
+      "rules": [
+        "C8-K27"
+      ],
+      "mode": "act-verify",
+      "ask": "Run this strategy. Did every order end done, how many calls were made, what stopped the run, and what is each order's final state?",
+      "rule": "Each order change is submitted, then confirmed with a query. A submit can silently change nothing. Open loop runs both steps once per order and never reads the fields. Verify-each reads the fields after every call, repeats a submit that changed nothing, and ends with one check.",
+      "story": "A simulator tests six order edits. For order 1183 it replies modified but changes nothing.",
+      "verbs": [
+        "submit the change",
+        "query to confirm"
+      ],
+      "objects": [
+        {
+          "id": "order-1181",
+          "text": "order 1181"
+        },
+        {
+          "id": "order-1182",
+          "text": "order 1182"
+        },
+        {
+          "id": "order-1183",
+          "text": "order 1183"
+        },
+        {
+          "id": "order-1184",
+          "text": "order 1184"
+        },
+        {
+          "id": "order-1185",
+          "text": "order 1185"
+        },
+        {
+          "id": "order-1186",
+          "text": "order 1186"
+        }
+      ],
+      "strategy": "open_loop",
+      "faults": [
+        {
+          "object": "order-1183",
+          "attempt": 1
+        }
+      ],
+      "signals": []
+    },
+    {
+      "id": "C8-S043-2",
+      "tag": "run-loop",
+      "rules": [
+        "C8-K27"
+      ],
+      "mode": "act-verify",
+      "ask": "Run this strategy. Did every order end done, how many calls were made, what stopped the run, and what is each order's final state?",
+      "rule": "Each order change is submitted, then confirmed with a query. A submit can silently change nothing. Open loop runs both steps once per order and never reads the fields. Verify-each reads the fields after every call, repeats a submit that changed nothing, and ends with one check.",
+      "story": "Another simulator test of six order edits. Order 2002 ignores one submit and order 2004 ignores two.",
+      "verbs": [
+        "submit the change",
+        "query to confirm"
+      ],
+      "objects": [
+        {
+          "id": "order-2001",
+          "text": "order 2001"
+        },
+        {
+          "id": "order-2002",
+          "text": "order 2002"
+        },
+        {
+          "id": "order-2003",
+          "text": "order 2003"
+        },
+        {
+          "id": "order-2004",
+          "text": "order 2004"
+        },
+        {
+          "id": "order-2005",
+          "text": "order 2005"
+        },
+        {
+          "id": "order-2006",
+          "text": "order 2006"
+        }
+      ],
+      "strategy": "verify_each",
+      "faults": [
+        {
+          "object": "order-2002",
+          "attempt": 1
+        },
+        {
+          "object": "order-2004",
+          "attempt": 1
+        },
+        {
+          "object": "order-2004",
+          "attempt": 2
+        }
+      ],
+      "signals": []
+    },
+    {
+      "id": "C8-S049-1",
+      "tag": "run-loop",
+      "rules": [
+        "C8-K30"
+      ],
+      "ask": "Run the rollout on these scripted model replies. How many model calls, tool messages and total messages, and how does it end?",
+      "maxRounds": 6,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            "search_web"
+          ]
+        },
+        {
+          "tool_calls": [
+            "open_page",
+            "open_page"
+          ]
+        },
+        {
+          "tool_calls": [
+            "run_code"
+          ]
+        },
+        {
+          "tool_calls": [
+            "read_file"
+          ]
+        },
+        {
+          "tool_calls": [
+            "run_code"
+          ]
+        },
+        {
+          "tool_calls": [
+            "write_file"
+          ]
+        },
+        "final"
+      ]
+    },
+    {
+      "id": "C8-S049-2",
+      "tag": "run-loop",
+      "rules": [
+        "C8-K30"
+      ],
+      "ask": "Run the rollout on these scripted model replies. How many model calls, tool messages and total messages, and how does it end?",
+      "maxRounds": 6,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            "list_files"
+          ]
+        },
+        {
+          "tool_calls": [
+            "read_file",
+            "read_file",
+            "read_file"
+          ]
+        },
+        {
+          "tool_calls": [
+            "edit_file"
+          ]
+        },
+        {
+          "tool_calls": [
+            "run_tests"
+          ]
+        },
+        "final",
+        {
+          "tool_calls": [
+            "run_tests"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "sft-synthesis",
+ "heading": "SFT Data Synthesis: From Demonstrations to Trainable Trajectories",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>To turn one real complaint into a batch of training problems, which information can be swapped out and which relationships must be preserved? Extract the user's intent, initial state, available tools, business constraints, and common failures from production trajectories, and organize them into task templates. Identities, orders, files, and credentials must be replaced; if the original problem involved two similar orders, the generated instance must also preserve the relationship that requires telling them apart. Only by running the instance in a resettable environment can you know whether the new problem really retains the original difficulty.</p>",
+   "lines": [
+    370,
+    370
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A complete pipeline is: <strong>production case → task template → synthetic instance → multiple candidate trajectories → task and trajectory verification → training data</strong>. The two kinds of verification address different problems: task verification checks whether the conditions are sufficient, the goal is achievable, and the reference result is correct; trajectory verification checks, one trajectory at a time, the state at the end of the task, the order of tool calls, and whether the execution complied with business constraints.</p>",
+   "lines": [
+    372,
+    372
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Executable conditions use tests, database assertions, or state-diff checks; the quality of open-ended communication uses Rubrics and model judges, calibrated through human spot checks. Further combining skill graphs, executable environments, and independent verifiers allows task coverage to be expanded systematically.<sup class=\"fn\" data-fn=\"ch8-12\"></sup><sup class=\"fn\" data-fn=\"ch8-17\"></sup><sup class=\"fn\" data-fn=\"ch8-18\"></sup><sup class=\"fn\" data-fn=\"ch8-19\"></sup><sup class=\"fn\" data-fn=\"ch8-20\"></sup></p>",
+   "lines": [
+    374,
+    374
+   ],
+   "notes": [
+    "ch8-12",
+    "ch8-17",
+    "ch8-18",
+    "ch8-19",
+    "ch8-20"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A qualified demonstration can be a trajectory that went smoothly, or a complete process that includes diagnosis and repair. For the erroneous actions in it, make their role in the sample explicit and choose loss positions according to the training objective. Failure records can also be used to construct preference pairs, discover coverage gaps, and generate recovery tasks. When training later moves on to RL, the current policy resamples trajectories and updates using environment feedback.</p>",
+   "lines": [
+    376,
+    376
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The training and evaluation sets are isolated according to the goal: in-distribution evaluation can isolate specific instances, while transfer evaluation further isolates task templates, customer groups, or time periods. Deduplication checks for near-duplicate inputs and solutions; reference answers, hidden tests, and information used only for grading stay on the verification side according to the task protocol.</p>",
+   "lines": [
+    378,
+    378
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After fine-tuning is finished, can the training material still be audited from the weights? Take the public reasoning model s1. Converting the public samples into token IDs using the tokenization and text processing applied during training, then deduplicating, yields one list. Comparing the input embedding matrix row by row before and after fine-tuning and noting which tokens' vectors changed yields another. When I audited it, the 16,573 IDs in the two lists matched one for one. This check requires finding the right base model and tokenizer, inserting the system prompt and truncating long samples according to the training configuration; you also need to confirm that training actually updated the input embeddings and that the input embeddings are separate from the output layer weights. For example, when LoRA is trained only on the attention layers, the input embeddings are left untouched, and the tokens used cannot be listed this way.<sup class=\"fn\" data-fn=\"ch8-token-provenance\"></sup></p>",
+   "lines": [
+    380,
+    380
+   ],
+   "notes": [
+    "ch8-token-provenance"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Three tokens are enough to see the limits of this evidence. Suppose two public samples tokenize to <code>[10, 20]</code> and <code>[20, 30]</code>; deduplication gives <code>{10, 20, 30}</code>. Now add a third sample, <code>[30, 10]</code>, and compute again: the set is exactly the same. Even if every ID matches during the audit, you still cannot tell from this whether the third sample was used, nor rule out that some evaluation problem leaked into the training set.</p>",
+   "lines": [
+    382,
+    382
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take the &quot;premature completion&quot; case from Chapter 7. Cut the prefix at the moment the model is about to claim completion; label the unverified claim of completion <code>rejected</code>, and label the continuation that first checks the remaining goals and runs the relevant tests before answering <code>chosen</code>. The preference pair can be used for DPO; the verified continuation can also serve on its own as an SFT demonstration.</p>",
+   "lines": [
+    386,
+    386
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Chinese curly-quote and special-string experiments later in the chapter further illustrate how to determine the supervision target. The curly-quote task starts from document scope, requiring edits to the target prose while protecting code, quotations, and JSON; the special-string task requires <code>old_string</code> to stay byte-identical in the tool arguments. The former checks editing scope and document syntax; the latter checks exact copying and actual tool matching. A shared failure-attribution process can yield different training objectives.</p>",
+   "lines": [
+    388,
+    388
+   ]
+  }
+ ]
+}

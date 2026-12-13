@@ -1,0 +1,97 @@
+{
+ "id": "multi-turn",
+ "heading": "From Single-Turn to Multi-Turn: Credit Assignment",
+ "blocks": [
+  {
+   "kind": "h",
+   "html": "<h3>The Core Challenge of Multi-Turn Tasks</h3>",
+   "lines": [
+    603,
+    603
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The left side of Figure 8-14 shows the 24 game. The model can work through several steps within its answer, but all of them use the four cards given in the problem, with no new observations from the environment along the way. The right side shows street-view navigation. Only after reaching an intersection and choosing to turn left can the model see the street around the corner. Where to go next must be judged afresh from the street signs in front of it. ReAct, covered in Chapters 1 and 4, can organize this kind of interaction: the model chooses an action, a tool or the environment executes it, and the new observation enters the next round of decision-making.</p>",
+   "lines": [
+    605,
+    605
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-14.svg\" width=\"900\" height=\"678\" alt=\"Figure 8-14: Comparison of Single-Turn RL and Multi-Turn RL\" loading=\"lazy\"><figcaption>Figure 8-14: Comparison of Single-Turn RL and Multi-Turn RL</figcaption></figure>",
+   "lines": [
+    607,
+    607
+   ],
+   "w": 900,
+   "h": 678
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 8-15, the Agent misses an intersection at step 3, realizes at step 4 that it has gone the wrong way and turns back, and reaches the goal at step 5. The terminal reward credits the whole trip but does not distinguish the wrong turn from the timely U-turn. The next time it meets this intersection, we want it to go the right way directly; if it does go wrong again, turning back should still be encouraged. Training must estimate how much each earlier step contributed to the final payoff, a problem called <strong>credit assignment</strong>. Value and advantage estimates can make use of later returns; when intermediate actions can be checked reliably, process rewards can also be added. The U-turn at step 4 scores 0 under the process reward, yet it still helps reach the destination. Estimating the value of this step must also take the later return into account.</p>",
+   "lines": [
+    609,
+    609
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-15.svg\" width=\"900\" height=\"545\" alt=\"Figure 8-15: Credit Assignment in Multi-Turn Interactions\" loading=\"lazy\"><figcaption>Figure 8-15: Credit Assignment in Multi-Turn Interactions</figcaption></figure>",
+   "lines": [
+    611,
+    611
+   ],
+   "w": 900,
+   "h": 545
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same problem arises in customer-service calls. Suppose the user gives a positive rating in turn 10. Clarifying in turn 2 which charge was disputed and explaining the fee in turn 7 may both have helped. From the final positive rating alone, you cannot tell how much each contributed. The next two experiments discuss, respectively, the case where the trainer can check navigation actions step by step, and the case where whether the robot succeeded can be judged only from the task outcome.</p>",
+   "lines": [
+    613,
+    613
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-12 ★★★: V-IRL-VL—Multi-Turn Visual Navigation</strong></p>",
+   "lines": [
+    615,
+    615
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In V-IRL<sup class=\"fn\" data-fn=\"ch8-24\"></sup>, the Agent must find its destination step by step from the street view in front of it. Training uses routes in New York, and testing switches to other cities, changing both how directions are phrased and the street scenes in the images. On both kinds of out-of-distribution tests, rule changes and visual changes, RL performs clearly better than SFT. The experiment uses PPO with a value network. Giving feedback at every step helps tell which decisions along a long route are worth keeping.</p>",
+   "lines": [
+    617,
+    617
+   ],
+   "quote": true,
+   "notes": [
+    "ch8-24"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-13 ★★★: SimpleVLA-RL—Open Exploration Under Outcome Rewards <code>[Extended Experiment]</code></strong></p>",
+   "lines": [
+    619,
+    619
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>SimpleVLA-RL uses a success/failure outcome reward on LIBERO robot tasks. Each task uses one demonstration trajectory for an SFT cold start; RL then raises the success rate from 17.3% to 91.7% and produces a &quot;pushcut&quot; action never seen in the demonstrations. Compare this result with street-view navigation: if you can reliably determine which intermediate step went wrong, you can give feedback on the spot and speed up learning. If you do not yet know all the ways the task can be completed, rewarding by outcome first leaves the model room to try other paths. Writing the action order from human demonstrations into the reward too early may push down the score of new strategies such as &quot;pushcut.&quot;</p>",
+   "lines": [
+    621,
+    621
+   ],
+   "quote": true
+  }
+ ]
+}

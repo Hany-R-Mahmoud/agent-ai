@@ -1,0 +1,72 @@
+{
+ "id": "voice-multi",
+ "heading": "Voice SFT and Multilingual Thinking",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-6 ★★★: Voice SFT—From Voice Cloning to Paralinguistic Modeling <code>[Extended Experiment]</code></strong></p>",
+   "lines": [
+    324,
+    324
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Using Orpheus and Sesame CSM as examples, compare how speaker conditioning, conversational context, and expression tags take part in speech generation. Orpheus represents speech as tokens, can use a reference text–speech clip to generate the corresponding timbre, and also provides expression tags such as <code>&lt;laugh&gt;</code> and <code>&lt;sigh&gt;</code>. Sesame CSM takes text, a speaker identifier, and existing audio clips, and generates the speech that follows.<sup class=\"fn\" data-fn=\"ch8-speech-conditioning\"></sup></p>",
+   "lines": [
+    326,
+    326
+   ],
+   "quote": true,
+   "notes": [
+    "ch8-speech-conditioning"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When constructing training samples, record the text, speaker, audio, and expression conditions separately; use cross-sentence material from the same speaker to learn consistency, and laughter, sighs, and pauses in a variety of contexts to learn expression. Compare outputs with no reference, with a reference, and with specified expression conditions, then score them on accuracy, naturalness, emotion, and timbre.</p>",
+   "lines": [
+    328,
+    328
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The data should cover enough combinations of speakers, sentence types, and emotions. With too few speakers, the output may converge on a single timbre; when a tag is always tied to the same audio clip, repetitive, mechanical expression may result.</p>",
+   "lines": [
+    330,
+    330
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-7 ★★★: Multilingual Thinking—Generating Reasoning in a Specified Language <code>[Extended Experiment]</code></strong></p>",
+   "lines": [
+    332,
+    332
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Perform SFT on gpt-oss-20b, using an instruction to specify the language of the reasoning process. For example, <code>reasoning language: German</code> asks for reasoning text in German. Training samples include English, Spanish, French, and other languages, with Chinese held back for the test stage.</p>",
+   "lines": [
+    334,
+    334
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the companion case, after training, specifying Chinese makes the model generate its reasoning in Chinese. Three results can be compared further: whether it follows the language requirement, whether the final answer is correct, and how generation length and latency change. The multilingual foundation from pre-training and the control learned through SFT jointly contribute to this cross-lingual behavior; comparisons across different languages and base models can further tease apart their roles.</p>",
+   "lines": [
+    336,
+    336
+   ],
+   "quote": true
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "reward-info",
+ "heading": "How Much Information the Reward Must Express",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When the reward appears determines the density of feedback; what the reward contains determines its form of representation. A scalar summarizes overall performance; a semi-scalar form, &quot;brief rationale + score,&quot; adds the basis for the score; a vector expresses dimensions such as accuracy, completeness, and cost separately; a generative diagnosis spells out the specific problems and how to fix them, and can also be aggregated over multiple samples.</p>",
+   "lines": [
+    683,
+    683
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>When there is a definite answer or an acceptance test, start with a binary scalar.</li></ul>",
+   "lines": [
+    685,
+    685
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>When there are multiple quality goals, score them separately, then weight them or set constraints according to business requirements.</li></ul>",
+   "lines": [
+    686,
+    686
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>When evaluation requires explanation in context, generate a diagnosis and calibrate it with fact checking and human spot checks.</li></ul>",
+   "lines": [
+    687,
+    687
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, a customer-service task can record, at the same time, whether the issue was resolved, the number of conversation turns, and whether identity verification was completed. The three dimensions correspond to effectiveness, cost, and process requirements. Before using them for training, first check whether the scoring is stable and whether it can distinguish the behavior of trajectories in the same group. I start with a small number of reliable metrics and add dimensions only after validating each one. Every unvalidated scoring item may let the model optimize along a new proxy metric without improving the real task.</p>",
+   "lines": [
+    689,
+    689
+   ]
+  }
+ ]
+}

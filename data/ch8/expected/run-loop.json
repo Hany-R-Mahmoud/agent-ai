@@ -1,0 +1,80 @@
+{
+  "chapter": "ch8",
+  "family": "run-loop",
+  "answers": [
+    {
+      "id": "C8-S043-1",
+      "completed": false,
+      "calls": 12,
+      "stoppedBy": null,
+      "final": {
+        "order-1181": "done",
+        "order-1182": "done",
+        "order-1184": "done",
+        "order-1185": "done",
+        "order-1186": "done",
+        "order-1183": "start"
+      }
+    },
+    {
+      "id": "C8-S043-2",
+      "completed": true,
+      "calls": 16,
+      "stoppedBy": null,
+      "final": {
+        "order-2001": "done",
+        "order-2002": "done",
+        "order-2003": "done",
+        "order-2004": "done",
+        "order-2005": "done",
+        "order-2006": "done"
+      }
+    },
+    {
+      "id": "C8-S049-1",
+      "modelCalls": 6,
+      "toolMessages": 7,
+      "totalMessages": 15,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "outcome": "round_limit"
+    },
+    {
+      "id": "C8-S049-2",
+      "modelCalls": 5,
+      "toolMessages": 6,
+      "totalMessages": 13,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "tool",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant"
+      ],
+      "outcome": "answered"
+    }
+  ]
+}
