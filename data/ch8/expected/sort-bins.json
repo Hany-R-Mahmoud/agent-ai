@@ -1,0 +1,78 @@
+{
+  "chapter": "ch8",
+  "family": "sort-bins",
+  "answers": [
+    {
+      "id": "C8-S006-1",
+      "assignments": {
+        "card-1": "context",
+        "card-2": "context",
+        "card-3": "loss",
+        "card-4": "context",
+        "card-5": "loss",
+        "card-6": "context",
+        "card-7": "context"
+      }
+    },
+    {
+      "id": "C8-S006-2",
+      "assignments": {
+        "card-1": "context",
+        "card-2": "loss",
+        "card-3": "loss",
+        "card-4": "context",
+        "card-5": "loss",
+        "card-6": "context",
+        "card-7": "context"
+      }
+    },
+    {
+      "id": "C8-S030-1",
+      "assignments": {
+        "card-1": "mid",
+        "card-2": "sft",
+        "card-3": "rl",
+        "card-4": "keep",
+        "card-5": "sft",
+        "card-6": "keep",
+        "card-7": "mid"
+      }
+    },
+    {
+      "id": "C8-S030-2",
+      "assignments": {
+        "card-1": "rl",
+        "card-2": "sft",
+        "card-3": "keep",
+        "card-4": "mid",
+        "card-5": "sft",
+        "card-6": "keep",
+        "card-7": "rl"
+      }
+    },
+    {
+      "id": "C8-S061-1",
+      "assignments": {
+        "card-1": "sft",
+        "card-2": "rl",
+        "card-3": "opd",
+        "card-4": "sft",
+        "card-5": "rl",
+        "card-6": "opd",
+        "card-7": "sft"
+      }
+    },
+    {
+      "id": "C8-S061-2",
+      "assignments": {
+        "card-1": "opd",
+        "card-2": "sft",
+        "card-3": "rl",
+        "card-4": "rl",
+        "card-5": "sft",
+        "card-6": "opd",
+        "card-7": "sft"
+      }
+    }
+  ]
+}

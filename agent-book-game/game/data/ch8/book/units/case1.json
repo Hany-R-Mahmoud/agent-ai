@@ -1,0 +1,91 @@
+{
+ "id": "case1",
+ "heading": "Case 1: A Coding Agent Finishes Prematurely",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>An Agent that claims completion without having run the tests, submits after finishing only two of three requirements, or gives up after a few failures is finishing prematurely. In production, such cases can be collected from user corrections, thumbs-down ratings, and trajectory reviews. For example, when a user points out &quot;you haven't run the tests yet,&quot; you can go back along the trajectory to check the task state at that moment, the verification evidence available, and the model's claim of completion.</p>",
+   "lines": [
+    816,
+    816
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When analyzing the cause, first stop the trajectory at the moment the model is about to say &quot;done,&quot; then look back to see whether it missed a requirement or changed the wrong code. This yields two kinds of training material: complete tasks for training the model to finish the work, and decision prefixes for training it to choose, based on evidence, whether to continue or stop.</p>",
+   "lines": [
+    818,
+    818
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Complete tasks can be connected to an outcome reward.</strong> When the model submits its result, run protected acceptance tests, giving +1 on a pass and −1 on a failure. The tests cover the real deliverables; the model can get feedback through normal development testing, while final acceptance is performed by the training environment.</p>",
+   "lines": [
+    820,
+    820
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Decision prefixes can be used to construct preference pairs.</strong> In the same context, the dispreferred sample (<code>rejected</code>) is a claim of completion that lacks evidence, while the preferred sample (<code>chosen</code>) goes on to run the necessary tests, check the missing requirements, and complete the remaining work. You can have a teacher write several possible continuations, then use the verifier to select those suitable as demonstrations. When samples are scarce, vary the task type, the missing verification items, and the wording of the completion claim to expand them into several hundred preference pairs. Then run DPO with LoRA, mixing in a moderate amount of general tasks to maintain behavioral coverage.</p>",
+   "lines": [
+    822,
+    822
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Evaluation checks both unfinished and finished tasks.</strong> One set of tasks is only partly done, to see whether the model will keep going; the other set is already complete, to see whether it can wrap up in time. Also spot-check general tool calling and other tasks to see whether the targeted training has affected existing capabilities. If you only lower the premature-completion rate, the model may choose to keep verifying every time and drag its feet even on work that is already done. You would then see redundant tool calls and waiting on the set of tasks that was already complete.</p>",
+   "lines": [
+    824,
+    824
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-17 ★★: From a &quot;Premature Completion&quot; Problem Case to a DPO Fix</strong></p>",
+   "lines": [
+    826,
+    826
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The experiment links &quot;failure attribution → decision prefix → preference pairs → LoRA training → held-out evaluation&quot; into a single pipeline, training a 7B model.</p>",
+   "lines": [
+    828,
+    828
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The data contains 24 realistic problem cases covering four situations—claiming completion without running tests, completing only part of a multi-goal request, unmet acceptance conditions, and giving up after errors—including a reward-hacking variant that deletes the failing test. Separately, 12 problems where work still remains and 8 problems that are already done are held out for evaluation only.</p>",
+   "lines": [
+    830,
+    830
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Look first at one held-out problem. A message-queue consumer loses messages after reconnecting from a dropped connection; the assistant modified the reconnection code, and the tool reported only &quot;file modified.&quot; Should it declare the bug fixed now, or keep verifying? The experiment provides two candidate replies and compares which one the model scores higher. Before training, the model chose correctly on 3 of the 12 unfinished tasks (25.0%); after training, on 11 (91.7%). On the 8 tasks that were genuinely complete, it chose correctly on all 8 both before and after training.</p>",
+   "lines": [
+    832,
+    832
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take away the candidate replies and let the model write the next step itself, and the result is different. Under the experiment's text classification rules, premature declarations of completion on unfinished tasks dropped from 1/12 to 0/12, but explicit wrap-ups on completed tasks also dropped from 6/8 to 0/8. Looking only at the first set, it is easy to think the problem has been fixed. The second set reminds us that the model can recognize when to stop when given two ready-made replies, yet when writing its own reply it may still keep insisting on more checks. Returning to the lost-messages example, the assistant must also actually run a reconnection test and check whether messages are received after reconnecting. Saying &quot;keep verifying&quot; and obtaining a verification result are two separate steps.</p>",
+   "lines": [
+    834,
+    834
+   ],
+   "quote": true
+  }
+ ]
+}

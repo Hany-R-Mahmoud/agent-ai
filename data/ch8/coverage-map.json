@@ -1,0 +1,1546 @@
+{
+  "rule": "Required steps follow the book. Labs are optional and open outside the game.",
+  "unitCount": 45,
+  "stepCount": 88,
+  "requiredSteps": 70,
+  "linesCovered": "1-960",
+  "rooms": [
+    {
+      "id": "C8-room-stagedesk",
+      "nameKey": "room.C8-room-stagedesk",
+      "title": "Stage Desk",
+      "steps": [
+        "C8-S001",
+        "C8-S030"
+      ],
+      "art": "ch8-stagedesk.webp"
+    },
+    {
+      "id": "C8-room-policylab",
+      "nameKey": "room.C8-room-policylab",
+      "title": "Policy Lab",
+      "steps": [
+        "C8-S031",
+        "C8-S040"
+      ],
+      "art": "ch8-policylab.webp"
+    },
+    {
+      "id": "C8-room-envyard",
+      "nameKey": "room.C8-room-envyard",
+      "title": "Environment Yard",
+      "steps": [
+        "C8-S041",
+        "C8-S051"
+      ],
+      "art": "ch8-envyard.webp"
+    },
+    {
+      "id": "C8-room-rewardoffice",
+      "nameKey": "room.C8-room-rewardoffice",
+      "title": "Reward Office",
+      "steps": [
+        "C8-S052",
+        "C8-S058"
+      ],
+      "art": "ch8-rewardoffice.webp"
+    },
+    {
+      "id": "C8-room-teachers",
+      "nameKey": "room.C8-room-teachers",
+      "title": "Teachers' Studio",
+      "steps": [
+        "C8-S059",
+        "C8-S088"
+      ],
+      "art": "ch8-teachers.webp"
+    }
+  ],
+  "steps": [
+    {
+      "step": "C8-S001",
+      "type": "read",
+      "unit": "opening",
+      "lines": [
+        1,
+        14
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K01"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S002",
+      "type": "read",
+      "unit": "stages",
+      "lines": [
+        15,
+        27
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K02"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S003",
+      "type": "read",
+      "unit": "pretrain",
+      "lines": [
+        28,
+        39
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K03"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S004",
+      "type": "read",
+      "unit": "midintro",
+      "lines": [
+        40,
+        47
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K04"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S005",
+      "type": "read",
+      "unit": "sft-intro",
+      "lines": [
+        48,
+        63
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K05"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S006",
+      "type": "challenge",
+      "unit": "sft-intro",
+      "lines": [
+        54,
+        54
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K05"
+      ],
+      "family": "sort-bins",
+      "challenge": "loss-mask",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C8-S006-1",
+        "C8-S006-2"
+      ],
+      "replay": [
+        "C8-S006-2"
+      ]
+    },
+    {
+      "step": "C8-S007",
+      "type": "read",
+      "unit": "scheduling",
+      "lines": [
+        64,
+        81
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K06"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S008",
+      "type": "challenge",
+      "unit": "scheduling",
+      "lines": [
+        70,
+        78
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K06"
+      ],
+      "family": "cache-cost",
+      "challenge": "pass-at-k",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C8-S008-1",
+        "C8-S008-2"
+      ],
+      "replay": [
+        "C8-S008-2"
+      ]
+    },
+    {
+      "step": "C8-S009",
+      "type": "read",
+      "unit": "sft-vs-rl",
+      "lines": [
+        82,
+        109
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K07"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S010",
+      "type": "read",
+      "unit": "agent-env",
+      "lines": [
+        110,
+        147
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K08"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S011",
+      "type": "read",
+      "unit": "mdp-qlearning",
+      "lines": [
+        148,
+        197
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K09"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S012",
+      "type": "lab",
+      "unit": "mdp-qlearning",
+      "lines": [
+        184,
+        184
+      ],
+      "required": false,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K09"
+      ],
+      "lab": "learning-from-experience",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S013",
+      "type": "read",
+      "unit": "llm-actions",
+      "lines": [
+        198,
+        237
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K10"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S014",
+      "type": "read",
+      "unit": "pretrain-basics",
+      "lines": [
+        238,
+        267
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K11"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S015",
+      "type": "lab",
+      "unit": "pretrain-basics",
+      "lines": [
+        248,
+        248
+      ],
+      "required": false,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K11"
+      ],
+      "lab": "MiniMind-pretrain",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S016",
+      "type": "read",
+      "unit": "midtrain-gaps",
+      "lines": [
+        268,
+        275
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K12"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S017",
+      "type": "read",
+      "unit": "midtrain-data",
+      "lines": [
+        276,
+        311
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K13"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S018",
+      "type": "lab",
+      "unit": "midtrain-data",
+      "lines": [
+        304,
+        304
+      ],
+      "required": false,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K13"
+      ],
+      "lab": "continued-pretraining",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S019",
+      "type": "read",
+      "unit": "sft-main",
+      "lines": [
+        312,
+        323
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K14"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S020",
+      "type": "read",
+      "unit": "voice-multi",
+      "lines": [
+        324,
+        337
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K15"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S021",
+      "type": "lab",
+      "unit": "voice-multi",
+      "lines": [
+        324,
+        324
+      ],
+      "required": false,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K15"
+      ],
+      "lab": "sesame",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S022",
+      "type": "lab",
+      "unit": "voice-multi",
+      "lines": [
+        324,
+        324
+      ],
+      "required": false,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K15"
+      ],
+      "lab": "orpheus",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S023",
+      "type": "lab",
+      "unit": "voice-multi",
+      "lines": [
+        332,
+        332
+      ],
+      "required": false,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K15"
+      ],
+      "lab": "MultilingualReasoning",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S024",
+      "type": "read",
+      "unit": "prompt-distill",
+      "lines": [
+        338,
+        349
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K16"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S025",
+      "type": "lab",
+      "unit": "prompt-distill",
+      "lines": [
+        338,
+        338
+      ],
+      "required": false,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K16"
+      ],
+      "lab": "prompt-distillation",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S026",
+      "type": "read",
+      "unit": "cot-distill",
+      "lines": [
+        350,
+        367
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K17"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S027",
+      "type": "lab",
+      "unit": "cot-distill",
+      "lines": [
+        350,
+        350
+      ],
+      "required": false,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K17"
+      ],
+      "lab": "cot-distillation",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S028",
+      "type": "read",
+      "unit": "sft-synthesis",
+      "lines": [
+        368,
+        389
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K18"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S029",
+      "type": "read",
+      "unit": "choose",
+      "lines": [
+        390,
+        416
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K19"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S030",
+      "type": "challenge",
+      "unit": "choose",
+      "lines": [
+        400,
+        411
+      ],
+      "required": true,
+      "room": "C8-room-stagedesk",
+      "rules": [
+        "C8-K19"
+      ],
+      "family": "sort-bins",
+      "challenge": "stage-symptom",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C8-S030-1",
+        "C8-S030-2"
+      ],
+      "replay": [
+        "C8-S030-2"
+      ]
+    },
+    {
+      "step": "C8-S031",
+      "type": "read",
+      "unit": "policy-gradient",
+      "lines": [
+        417,
+        459
+      ],
+      "required": true,
+      "room": "C8-room-policylab",
+      "rules": [
+        "C8-K20"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S032",
+      "type": "challenge",
+      "unit": "policy-gradient",
+      "lines": [
+        457,
+        459
+      ],
+      "required": true,
+      "room": "C8-room-policylab",
+      "rules": [
+        "C8-K20"
+      ],
+      "family": "cache-cost",
+      "challenge": "ppo-clip",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C8-S032-1",
+        "C8-S032-2"
+      ],
+      "replay": [
+        "C8-S032-2"
+      ]
+    },
+    {
+      "step": "C8-S033",
+      "type": "read",
+      "unit": "adaptthink",
+      "lines": [
+        460,
+        474
+      ],
+      "required": true,
+      "room": "C8-room-policylab",
+      "rules": [
+        "C8-K21"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S034",
+      "type": "lab",
+      "unit": "adaptthink",
+      "lines": [
+        461,
+        461
+      ],
+      "required": false,
+      "room": "C8-room-policylab",
+      "rules": [
+        "C8-K21"
+      ],
+      "lab": "AdaptThink",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S035",
+      "type": "lab",
+      "unit": "adaptthink",
+      "lines": [
+        461,
+        461
+      ],
+      "required": false,
+      "room": "C8-room-policylab",
+      "rules": [
+        "C8-K21"
+      ],
+      "lab": "Intuitor",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S036",
+      "type": "read",
+      "unit": "generalpoints",
+      "lines": [
+        475,
+        498
+      ],
+      "required": true,
+      "room": "C8-room-policylab",
+      "rules": [
+        "C8-K22"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S037",
+      "type": "read",
+      "unit": "grpo-steps",
+      "lines": [
+        499,
+        526
+      ],
+      "required": true,
+      "room": "C8-room-policylab",
+      "rules": [
+        "C8-K23"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S038",
+      "type": "challenge",
+      "unit": "grpo-steps",
+      "lines": [
+        503,
+        507
+      ],
+      "required": true,
+      "room": "C8-room-policylab",
+      "rules": [
+        "C8-K23"
+      ],
+      "family": "cache-cost",
+      "challenge": "group-advantage",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C8-S038-1",
+        "C8-S038-2"
+      ],
+      "replay": [
+        "C8-S038-2"
+      ]
+    },
+    {
+      "step": "C8-S039",
+      "type": "read",
+      "unit": "onpolicy",
+      "lines": [
+        527,
+        543
+      ],
+      "required": true,
+      "room": "C8-room-policylab",
+      "rules": [
+        "C8-K24"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S040",
+      "type": "read",
+      "unit": "mismatch",
+      "lines": [
+        544,
+        564
+      ],
+      "required": true,
+      "room": "C8-room-policylab",
+      "rules": [
+        "C8-K25"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S041",
+      "type": "read",
+      "unit": "environments",
+      "lines": [
+        565,
+        578
+      ],
+      "required": true,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K26"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S042",
+      "type": "read",
+      "unit": "sim-models",
+      "lines": [
+        579,
+        590
+      ],
+      "required": true,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K27"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S043",
+      "type": "challenge",
+      "unit": "sim-models",
+      "lines": [
+        589,
+        589
+      ],
+      "required": true,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K27"
+      ],
+      "family": "run-loop",
+      "challenge": "state-check",
+      "tag": "run-loop",
+      "firstPass": [
+        "C8-S043-1",
+        "C8-S043-2"
+      ],
+      "replay": [
+        "C8-S043-2"
+      ]
+    },
+    {
+      "step": "C8-S044",
+      "type": "read",
+      "unit": "isolation",
+      "lines": [
+        591,
+        600
+      ],
+      "required": true,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K28"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S045",
+      "type": "read",
+      "unit": "multi-turn",
+      "lines": [
+        601,
+        622
+      ],
+      "required": true,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K29"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S046",
+      "type": "lab",
+      "unit": "multi-turn",
+      "lines": [
+        615,
+        615
+      ],
+      "required": false,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K29"
+      ],
+      "lab": "SpatialReasoning",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S047",
+      "type": "lab",
+      "unit": "multi-turn",
+      "lines": [
+        619,
+        619
+      ],
+      "required": false,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K29"
+      ],
+      "lab": "SimpleVLA-RL",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S048",
+      "type": "read",
+      "unit": "tool-calling",
+      "lines": [
+        623,
+        654
+      ],
+      "required": true,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K30"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S049",
+      "type": "challenge",
+      "unit": "tool-calling",
+      "lines": [
+        625,
+        651
+      ],
+      "required": true,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K30"
+      ],
+      "family": "run-loop",
+      "challenge": "rollout-rounds",
+      "tag": "run-loop",
+      "firstPass": [
+        "C8-S049-1",
+        "C8-S049-2"
+      ],
+      "replay": [
+        "C8-S049-2"
+      ]
+    },
+    {
+      "step": "C8-S050",
+      "type": "lab",
+      "unit": "tool-calling",
+      "lines": [
+        633,
+        633
+      ],
+      "required": false,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K30"
+      ],
+      "lab": "retool",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S051",
+      "type": "lab",
+      "unit": "tool-calling",
+      "lines": [
+        643,
+        643
+      ],
+      "required": false,
+      "room": "C8-room-envyard",
+      "rules": [
+        "C8-K30"
+      ],
+      "lab": "AWorld-train",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S052",
+      "type": "read",
+      "unit": "reward-source",
+      "lines": [
+        655,
+        670
+      ],
+      "required": true,
+      "room": "C8-room-rewardoffice",
+      "rules": [
+        "C8-K31"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S053",
+      "type": "challenge",
+      "unit": "reward-source",
+      "lines": [
+        661,
+        669
+      ],
+      "required": true,
+      "room": "C8-room-rewardoffice",
+      "rules": [
+        "C8-K31"
+      ],
+      "family": "prompt-rules",
+      "challenge": "state-reward",
+      "tag": "prompt-rules",
+      "firstPass": [
+        "C8-S053-1",
+        "C8-S053-2"
+      ],
+      "replay": [
+        "C8-S053-2"
+      ]
+    },
+    {
+      "step": "C8-S054",
+      "type": "read",
+      "unit": "outcome-process",
+      "lines": [
+        671,
+        680
+      ],
+      "required": true,
+      "room": "C8-room-rewardoffice",
+      "rules": [
+        "C8-K32"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S055",
+      "type": "read",
+      "unit": "reward-info",
+      "lines": [
+        681,
+        690
+      ],
+      "required": true,
+      "room": "C8-room-rewardoffice",
+      "rules": [
+        "C8-K33"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S056",
+      "type": "read",
+      "unit": "rlvp",
+      "lines": [
+        691,
+        719
+      ],
+      "required": true,
+      "room": "C8-room-rewardoffice",
+      "rules": [
+        "C8-K34"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S057",
+      "type": "challenge",
+      "unit": "rlvp",
+      "lines": [
+        697,
+        706
+      ],
+      "required": true,
+      "room": "C8-room-rewardoffice",
+      "rules": [
+        "C8-K34"
+      ],
+      "family": "cache-cost",
+      "challenge": "path-weights",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C8-S057-1",
+        "C8-S057-2"
+      ],
+      "replay": [
+        "C8-S057-2"
+      ]
+    },
+    {
+      "step": "C8-S058",
+      "type": "lab",
+      "unit": "rlvp",
+      "lines": [
+        712,
+        712
+      ],
+      "required": false,
+      "room": "C8-room-rewardoffice",
+      "rules": [
+        "C8-K34"
+      ],
+      "lab": "RLVP",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S059",
+      "type": "read",
+      "unit": "distill-intro",
+      "lines": [
+        720,
+        725
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K35"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S060",
+      "type": "read",
+      "unit": "opd",
+      "lines": [
+        726,
+        762
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K36"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S061",
+      "type": "challenge",
+      "unit": "opd",
+      "lines": [
+        728,
+        734
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K36"
+      ],
+      "family": "sort-bins",
+      "challenge": "signal-source",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C8-S061-1",
+        "C8-S061-2"
+      ],
+      "replay": [
+        "C8-S061-2"
+      ]
+    },
+    {
+      "step": "C8-S062",
+      "type": "read",
+      "unit": "opd-teachers",
+      "lines": [
+        763,
+        774
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K37"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S063",
+      "type": "read",
+      "unit": "opsd",
+      "lines": [
+        775,
+        796
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K38"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S064",
+      "type": "read",
+      "unit": "problem-cases",
+      "lines": [
+        797,
+        813
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K39"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S065",
+      "type": "read",
+      "unit": "case1",
+      "lines": [
+        814,
+        835
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K40"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S066",
+      "type": "challenge",
+      "unit": "case1",
+      "lines": [
+        820,
+        824
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K40"
+      ],
+      "family": "prompt-rules",
+      "challenge": "acceptance-reward",
+      "tag": "prompt-rules",
+      "firstPass": [
+        "C8-S066-1",
+        "C8-S066-2"
+      ],
+      "replay": [
+        "C8-S066-2"
+      ]
+    },
+    {
+      "step": "C8-S067",
+      "type": "lab",
+      "unit": "case1",
+      "lines": [
+        826,
+        826
+      ],
+      "required": false,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K40"
+      ],
+      "lab": "premature-completion-dpo",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S068",
+      "type": "read",
+      "unit": "case2",
+      "lines": [
+        836,
+        851
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K41"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S069",
+      "type": "lab",
+      "unit": "case2",
+      "lines": [
+        842,
+        842
+      ],
+      "required": false,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K41"
+      ],
+      "lab": "curly-quote-sft",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S070",
+      "type": "read",
+      "unit": "case3",
+      "lines": [
+        852,
+        869
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K42"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S071",
+      "type": "challenge",
+      "unit": "case3",
+      "lines": [
+        854,
+        856
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K42"
+      ],
+      "family": "prompt-rules",
+      "challenge": "first-break",
+      "tag": "prompt-rules",
+      "firstPass": [
+        "C8-S071-1",
+        "C8-S071-2"
+      ],
+      "replay": [
+        "C8-S071-2"
+      ]
+    },
+    {
+      "step": "C8-S072",
+      "type": "lab",
+      "unit": "case3",
+      "lines": [
+        860,
+        860
+      ],
+      "required": false,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K42"
+      ],
+      "lab": "exact-copy-sft",
+      "tag": "lab"
+    },
+    {
+      "step": "C8-S073",
+      "type": "read",
+      "unit": "takeaways",
+      "lines": [
+        870,
+        897
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K43"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S074",
+      "type": "read",
+      "unit": "summary",
+      "lines": [
+        898,
+        945
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K44"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S075",
+      "type": "read",
+      "unit": "questions",
+      "lines": [
+        946,
+        960
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K45"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C8-S076",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        948,
+        948
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K14",
+        "C8-K40",
+        "C8-K43"
+      ],
+      "question": "C8-Q1",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S077",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        949,
+        949
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K19",
+        "C8-K43",
+        "C8-K04"
+      ],
+      "question": "C8-Q2",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S078",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        950,
+        950
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K17",
+        "C8-K36",
+        "C8-K30"
+      ],
+      "question": "C8-Q3",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S079",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        951,
+        951
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K29",
+        "C8-K32",
+        "C8-K23"
+      ],
+      "question": "C8-Q4",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S080",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        952,
+        952
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K43",
+        "C8-K19",
+        "C8-K44"
+      ],
+      "question": "C8-Q5",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S081",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        953,
+        953
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K35",
+        "C8-K36",
+        "C8-K27"
+      ],
+      "question": "C8-Q6",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S082",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        954,
+        954
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K05",
+        "C8-K43",
+        "C8-K19"
+      ],
+      "question": "C8-Q7",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S083",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        955,
+        955
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K38",
+        "C8-K37",
+        "C8-K33"
+      ],
+      "question": "C8-Q8",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S084",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        956,
+        956
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K34",
+        "C8-K32",
+        "C8-K31"
+      ],
+      "question": "C8-Q9",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S085",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        957,
+        957
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K28",
+        "C8-K39",
+        "C8-K26"
+      ],
+      "question": "C8-Q10",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S086",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        958,
+        958
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K06",
+        "C8-K19",
+        "C8-K43"
+      ],
+      "question": "C8-Q11",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S087",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        959,
+        959
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K24",
+        "C8-K25",
+        "C8-K30"
+      ],
+      "question": "C8-Q12",
+      "tag": "question"
+    },
+    {
+      "step": "C8-S088",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        960,
+        960
+      ],
+      "required": true,
+      "room": "C8-room-teachers",
+      "rules": [
+        "C8-K27",
+        "C8-K26",
+        "C8-K28"
+      ],
+      "question": "C8-Q13",
+      "tag": "question"
+    }
+  ]
+}

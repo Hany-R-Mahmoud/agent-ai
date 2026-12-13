@@ -1,0 +1,46 @@
+{
+ "id": "problem-cases",
+ "heading": "From Problem Cases to Post-Training",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Chapter 7 turned production problems into reproducible tasks, failure attributions, and evaluation criteria. These materials can also be used for post-training: complete tasks provide the interactive environment, trajectory prefixes before the error provide the decision context, and verifiers check newly generated behavior. Table 8-5 lists how they map to training methods.</p>",
+   "lines": [
+    799,
+    799
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 8-5 Chapter 7 Evaluation Materials and Their Post-Training Uses</p>",
+   "lines": [
+    801,
+    801
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Chapter 7 Material</th>\n<th>Chapter 8 Training Use</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>End-to-end tasks and verifiers</td>\n<td>RL sampling tasks, verifiable rewards, task pools for rejection sampling</td>\n</tr>\n<tr>\n<td>Trajectory prefixes and subsequent behavior</td>\n<td>DPO preference pairs, SFT decision demonstrations, teacher inputs for on-policy distillation</td>\n</tr>\n<tr>\n<td>Failure locations and error categories</td>\n<td>Process evaluation labels, verifiable path-penalty rules</td>\n</tr>\n<tr>\n<td>Per-item Rubric scores and human-annotated reference answers</td>\n<td>Multi-dimensional rewards, training and calibration of generative reward models</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    803,
+    808
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A historical prefix can serve as the starting point for a continuation task. When it is used for on-policy distillation, the current student first continues generating from this starting point, and the teacher then evaluates the prefixes the student actually produces; when tools must be executed, the corresponding environment state is restored as well. This connects the local decision evaluation of Chapter 7 to the sampling and training pipeline of this chapter.</p>",
+   "lines": [
+    810,
+    810
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tasks used for training must be kept separate from held-out evaluation tasks. The two sides can share interfaces and verification logic while using independent task instances; when cross-task generalization needs to be examined, the split can also be made by task template or business type. The three examples below show how to make this conversion.</p>",
+   "lines": [
+    812,
+    812
+   ]
+  }
+ ]
+}

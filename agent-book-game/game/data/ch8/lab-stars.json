@@ -1,0 +1,70 @@
+{
+ "learning-from-experience": {
+  "stars": 1,
+  "line": 184
+ },
+ "MiniMind-pretrain": {
+  "stars": 2,
+  "line": 248
+ },
+ "continued-pretraining": {
+  "stars": 2,
+  "line": 304
+ },
+ "sesame": {
+  "stars": 3,
+  "line": 324
+ },
+ "orpheus": {
+  "stars": 3,
+  "line": 324
+ },
+ "MultilingualReasoning": {
+  "stars": 3,
+  "line": 332
+ },
+ "prompt-distillation": {
+  "stars": 2,
+  "line": 338
+ },
+ "cot-distillation": {
+  "stars": 3,
+  "line": 350
+ },
+ "AdaptThink": {
+  "stars": 2,
+  "line": 461
+ },
+ "SpatialReasoning": {
+  "stars": 3,
+  "line": 615
+ },
+ "SimpleVLA-RL": {
+  "stars": 3,
+  "line": 619
+ },
+ "retool": {
+  "stars": 3,
+  "line": 633
+ },
+ "AWorld-train": {
+  "stars": 3,
+  "line": 643
+ },
+ "RLVP": {
+  "stars": 3,
+  "line": 712
+ },
+ "premature-completion-dpo": {
+  "stars": 2,
+  "line": 826
+ },
+ "curly-quote-sft": {
+  "stars": 2,
+  "line": 842
+ },
+ "exact-copy-sft": {
+  "stars": 2,
+  "line": 860
+ }
+}

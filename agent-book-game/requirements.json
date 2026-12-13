@@ -380,6 +380,15 @@
       "check": {
         "kind": "play"
       }
+    },
+    {
+      "id": "R43",
+      "text": "Build Chapter 8, Model Post-Training, as a book hall area with 45 reading units, 12 challenges, 13 written thought questions and 18 optional labs in book order. Add the rl-numbers mode to the cache-cost family and the reward-check and first-break modes to the prompt-rules family. Source: 08-agent-book-ch8/execution-prompt.md, section 1.",
+      "source": "user",
+      "quote": "أنا عايز أغطي محتويات الكتاب كُلّه",
+      "check": {
+        "kind": "play"
+      }
     }
   ],
   "ruleSources": [

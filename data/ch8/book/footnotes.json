@@ -1,0 +1,166 @@
+{
+  "ch8-ruler": {
+    "line": 292,
+    "text": "Hsieh et al., RULER, 2024."
+  },
+  "ch8-longbench": {
+    "line": 293,
+    "text": "Bai et al., LongBench v2, ACL 2025. The paper presents six task categories with 503 multiple-choice questions in total."
+  },
+  "ch8-token-provenance": {
+    "line": 384,
+    "text": "Bojie Li's training-forensics project records the token sets and preprocessing conditions of s1 and other models, and discusses how embedding weight tying and LoRA affect the comparison method."
+  },
+  "ch8-ngu": {
+    "line": 525,
+    "text": "Michael Noukhovitch et al., *Learning to Solve Hard Problems in RL for LLMs by Never Giving Up*, 2026. The extra sampling described there is used for training; problems already solved can still be drawn again later in training."
+  },
+  "ch8-sc": {
+    "line": 552,
+    "text": "Martin Marek and Max Ryabinin, *Score Centering Stabilizes Off-policy Reinforcement Learning*, 2026. When the sampling policy lags too far behind, KL regularization can also be used to constrain the distance between the training policy and the behavior policy (arXiv:2611.21791)."
+  },
+  "ch8-mopd": {
+    "line": 773,
+    "text": "Wenhan Ma et al., *MOPD: Multi-Teacher On-Policy Distillation for Capability Integration in LLM Post-Training*, 2026. The paper uses teachers trained per domain and distills on the student's own trajectories."
+  },
+  "ch8-ppo-method": {
+    "line": 908,
+    "text": "Schulman et al., *Proximal Policy Optimization Algorithms*, 2017, arXiv:1707.06347."
+  },
+  "ch8-1": {
+    "line": 910,
+    "text": "Schulman, John and Thinking Machines Lab, “LoRA Without Regret”, 2025."
+  },
+  "ch8-2": {
+    "line": 911,
+    "text": "Yao, Shunyu, “The Second Half”, April 10, 2025."
+  },
+  "ch8-3": {
+    "line": 912,
+    "text": "Chu, Tianzhe et al., “SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training”, 2025. arXiv:2501.17161."
+  },
+  "ch8-4": {
+    "line": 913,
+    "text": "Ouyang, Long et al., “Training Language Models to Follow Instructions with Human Feedback”, OpenAI, 2022."
+  },
+  "ch8-5": {
+    "line": 914,
+    "text": "Gao, Leo, John Schulman, and Jacob Hilton, “Scaling Laws for Reward Model Overoptimization”, OpenAI, 2023."
+  },
+  "ch8-6": {
+    "line": 915,
+    "text": "Rafailov, Rafael et al., “Direct Preference Optimization: Your Language Model is Secretly a Reward Model”, 2023."
+  },
+  "ch8-7": {
+    "line": 916,
+    "text": "Lightman, Hunter et al., “Let's Verify Step by Step”, OpenAI, 2023."
+  },
+  "ch8-8": {
+    "line": 917,
+    "text": "Silver, David and Richard S. Sutton, “Welcome to the Era of Experience”, 2025."
+  },
+  "ch8-9": {
+    "line": 918,
+    "text": "Li, Bojie, and Noah Shi, “RLVP: Penalize the Path, Reward the Outcome”, 2026. arXiv:2607.07435."
+  },
+  "ch8-10": {
+    "line": 919,
+    "text": "Thinking Machines Lab, “On-Policy Distillation”, 2025."
+  },
+  "ch8-11": {
+    "line": 920,
+    "text": "Li, Bojie, and Noah Shi, “Agents That Sense Physical Time: Urgency, Persistence, and Vigilance as Missing Controls for LLM Agents”, 2026."
+  },
+  "ch8-12": {
+    "line": 921,
+    "text": "Kulikov, Ilia, et al. *Autodata: An Agentic Data Scientist to Create High Quality Synthetic Data.* arXiv:2606.25996, 2026."
+  },
+  "ch8-13": {
+    "line": 922,
+    "text": "Sun, Hao, et al. “ZeroSearch: Incentivize the Search Capability of LLMs without Searching”, 2025. arXiv:2505.04588."
+  },
+  "ch8-14": {
+    "line": 923,
+    "text": "“DreamGym: Scaling Agent Learning via Experience Synthesis”, 2025. arXiv:2511.03773."
+  },
+  "ch8-15": {
+    "line": 924,
+    "text": "Zhao, Siyan, et al. “Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models”, 2026. arXiv:2601.18734."
+  },
+  "ch8-16": {
+    "line": 925,
+    "text": "Shen, Ziqi, et al. “Purified OPSD: On-Policy Self-Distillation Without Losing How to Think”, 2026. arXiv:2607.02234."
+  },
+  "ch8-17": {
+    "line": 926,
+    "text": "Tan, Zelin, et al. “SKT: Skill-Use Training at Scale via Verified Synthetic Data Generation”, 2026. arXiv:2608.02287."
+  },
+  "ch8-18": {
+    "line": 927,
+    "text": "Wei, Yifan, et al. “Towards Compositional Generalization of LLMs via Skill Taxonomy Guided Data Synthesis”, 2026. arXiv:2601.03676."
+  },
+  "ch8-19": {
+    "line": 928,
+    "text": "Zhu, Kaijie, et al. “TermiGen: High-Fidelity Environment and Robust Trajectory Synthesis for Terminal Agents”, 2026. arXiv:2602.07274."
+  },
+  "ch8-20": {
+    "line": 929,
+    "text": "Hua, Zhanbo, et al. “CLI-Universe: Towards Verifiable Task Synthesis Engine for Terminal Agents”, 2026. arXiv:2606.22883."
+  },
+  "ch8-21": {
+    "line": 930,
+    "text": "Kim, Moo Jin et al., “OpenVLA: An Open-Source Vision-Language-Action Model”, 2024. arXiv:2406.09246."
+  },
+  "ch8-23": {
+    "line": 931,
+    "text": "Liu, Zijun et al., “Inference-Time Scaling for Generalist Reward Modeling”, 2025. arXiv:2504.02495."
+  },
+  "ch8-24": {
+    "line": 932,
+    "text": "Yang, Jihan et al., “V-IRL: Grounding Virtual Intelligence in Real Life”, 2024. arXiv:2402.03310."
+  },
+  "ch8-25": {
+    "line": 933,
+    "text": "Jin, Bowen et al., “Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning”, 2025. arXiv:2503.09516."
+  },
+  "ch8-26": {
+    "line": 934,
+    "text": "Feng, Jiazhan et al., “ReTool: Reinforcement Learning for Strategic Tool Use in LLMs”, 2025. arXiv:2504.11536."
+  },
+  "ch8-27": {
+    "line": 935,
+    "text": "Yu, Qiying et al., “DAPO: An Open-Source LLM Reinforcement Learning System at Scale”, 2025. arXiv:2503.14476."
+  },
+  "ch8-28": {
+    "line": 936,
+    "text": "Pan, Jiayi et al., “Training Software Engineering Agents and Verifiers with SWE-Gym”, 2024. arXiv:2412.21139; Barres, Victor et al., “$\\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment”, 2025. arXiv:2506.07982; Rawles, Christopher et al., “AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents”, 2024. arXiv:2405.14573."
+  },
+  "ch8-29": {
+    "line": 937,
+    "text": "storm, “Long-Horizon Agent Self-Checking and Early Stopping: The Reward-Seeking Phenomenon and Its Mitigations”, Qingke Community, August 6, 2026."
+  },
+  "ch8-30": {
+    "line": 938,
+    "text": "Gururangan, Suchin et al., “Don't Stop Pretraining: Adapt Language Models to Domains and Tasks”, ACL, 2020."
+  },
+  "ch8-31": {
+    "line": 939,
+    "text": "Jiang, Zhengbao et al., “Instruction-tuned Language Models are Better Knowledge Learners”, ACL, 2024."
+  },
+  "ch8-32": {
+    "line": 940,
+    "text": "Zheng, Chujie et al., “Stabilizing Reinforcement Learning with LLMs: Formulation and Practices”, 2025. arXiv:2512.01374."
+  },
+  "ch8-33": {
+    "line": 941,
+    "text": "Zhong, Tianle et al., “Diagnosing Training Inference Mismatch in LLM Reinforcement Learning”, 2026. arXiv:2605.14220."
+  },
+  "ch8-34": {
+    "line": 942,
+    "text": "He, Horace and Thinking Machines Lab, “Defeating Nondeterminism in LLM Inference”, 2025."
+  },
+  "ch8-speech-conditioning": {
+    "line": 944,
+    "text": "The Orpheus-TTS documentation covers expression tags and text–speech context conditioning; the Sesame CSM interface uses text, a speaker identifier, and audio clips to generate the speech that follows."
+  }
+}

@@ -1,0 +1,3563 @@
+{
+  "source": "book/chapter8.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+  "units": [
+    {
+      "id": "opening",
+      "level": 1,
+      "heading": "Chapter opening",
+      "part": null,
+      "lines": [
+        1,
+        14
+      ],
+      "keyPoints": [
+        {
+          "text": "Post-training changes the model's parameters so it handles tasks, tools and feedback more reliably.",
+          "lines": [
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "text": "Start with a diagnosis: missing knowledge, wrong tool arguments and weak strategy need different training.",
+          "lines": [
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "text": "Four stages build model capability: pre-training, mid-training, SFT and RL.",
+          "lines": [
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "text": "In GeneralPoints and V-IRL, RL generalized better than limited SFT demonstrations.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Data and environments matter more than algorithms such as PPO and GRPO.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        }
+      ],
+      "words": 505,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K01"
+      ]
+    },
+    {
+      "id": "stages",
+      "level": 2,
+      "heading": "From Pre-training to RL: The Four Stages at a Glance",
+      "part": null,
+      "lines": [
+        15,
+        27
+      ],
+      "keyPoints": [
+        {
+          "text": "What a model learns depends on who writes the response, which tokens count in the loss, and the scoring.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        },
+        {
+          "text": "Pre-training predicts the next token over large text, code and other data.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Mid-training continues language modeling on target-domain corpora mixed with general ones.",
+          "lines": [
+            [
+              24,
+              24
+            ]
+          ]
+        },
+        {
+          "text": "SFT raises the probability of demonstrated responses, tool calls or whole trajectories.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        {
+          "text": "RL raises expected reward using trajectories and rewards that the policy itself produces.",
+          "lines": [
+            [
+              26,
+              26
+            ]
+          ]
+        }
+      ],
+      "words": 310,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C8-K02"
+      ]
+    },
+    {
+      "id": "pretrain",
+      "level": 3,
+      "heading": "Pre-training: Learning Textual Regularities from the Next Token",
+      "part": "From Pre-training to RL: The Four Stages at a Glance",
+      "lines": [
+        28,
+        39
+      ],
+      "keyPoints": [
+        {
+          "text": "The model gives every token a probability; the token that really came next is the target.",
+          "lines": [
+            [
+              30,
+              30
+            ]
+          ]
+        },
+        {
+          "text": "The loss is the negative log probability of the real token, and gradients update the weights.",
+          "lines": [
+            [
+              32,
+              32
+            ]
+          ]
+        },
+        {
+          "text": "Training changes a conditional probability distribution over continuations.",
+          "lines": [
+            [
+              34,
+              34
+            ]
+          ]
+        },
+        {
+          "text": "A base model may answer a question or continue with another question.",
+          "lines": [
+            [
+              36,
+              36
+            ]
+          ]
+        },
+        {
+          "text": "Raising a token's probability from 0.25 to 0.5 cuts its loss from 1.39 to 0.69.",
+          "lines": [
+            [
+              38,
+              38
+            ]
+          ]
+        },
+        {
+          "text": "Next-word text cannot tell whether a ticket was really booked.",
+          "lines": [
+            [
+              38,
+              38
+            ]
+          ]
+        }
+      ],
+      "words": 385,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K03"
+      ]
+    },
+    {
+      "id": "midintro",
+      "level": 3,
+      "heading": "Mid-training: Continued Learning on the Target Distribution",
+      "part": "From Pre-training to RL: The Four Stages at a Glance",
+      "lines": [
+        40,
+        47
+      ],
+      "keyPoints": [
+        {
+          "text": "Continue language modeling on target corpora, mixed with general text to keep old skills.",
+          "lines": [
+            [
+              42,
+              42
+            ]
+          ]
+        },
+        {
+          "text": "Many tokens from documents and derivations count in the loss; SFT supervises mainly the responses.",
+          "lines": [
+            [
+              44,
+              44
+            ]
+          ]
+        },
+        {
+          "text": "A few question-answer pairs may fail when the question is phrased differently.",
+          "lines": [
+            [
+              44,
+              44
+            ]
+          ]
+        },
+        {
+          "text": "Large domain corpora suit continued training; frequently updated facts suit RAG; clear tasks suit SFT.",
+          "lines": [
+            [
+              46,
+              46
+            ]
+          ]
+        }
+      ],
+      "words": 289,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K04"
+      ]
+    },
+    {
+      "id": "sft-intro",
+      "level": 3,
+      "heading": "SFT: Learning Responses and Actions from Demonstrations",
+      "part": "From Pre-training to RL: The Four Stages at a Glance",
+      "lines": [
+        48,
+        63
+      ],
+      "keyPoints": [
+        {
+          "text": "SFT raises the probability of every token in the demonstrated output.",
+          "lines": [
+            [
+              50,
+              50
+            ]
+          ]
+        },
+        {
+          "text": "A tool demonstration teaches which tool to pick, which arguments to fill and how to respond to the result.",
+          "lines": [
+            [
+              52,
+              52
+            ]
+          ]
+        },
+        {
+          "text": "Loss masking scores only the tool call and the reply the assistant must write.",
+          "lines": [
+            [
+              54,
+              54
+            ]
+          ]
+        },
+        {
+          "text": "System text, the user question and tool results stay as context and are not scored.",
+          "lines": [
+            [
+              54,
+              54
+            ]
+          ]
+        },
+        {
+          "text": "A few thousand high-quality samples can teach a stable format; uniform data reinforces surface patterns.",
+          "lines": [
+            [
+              56,
+              56
+            ]
+          ]
+        },
+        {
+          "text": "LoRA freezes the original weights and trains a low-rank update, saving memory and storage.",
+          "lines": [
+            [
+              60,
+              60
+            ]
+          ]
+        }
+      ],
+      "words": 504,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-1"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K05"
+      ]
+    },
+    {
+      "id": "scheduling",
+      "level": 3,
+      "heading": "Scheduling SFT and RL According to the Model's Starting Point",
+      "part": "From Pre-training to RL: The Four Stages at a Glance",
+      "lines": [
+        64,
+        81
+      ],
+      "keyPoints": [
+        {
+          "text": "A rollout runs the policy from a starting point to the end and yields one trajectory.",
+          "lines": [
+            [
+              66,
+              66
+            ]
+          ]
+        },
+        {
+          "text": "Unparseable JSON gives little feedback, so SFT first stabilizes the format.",
+          "lines": [
+            [
+              68,
+              68
+            ]
+          ]
+        },
+        {
+          "text": "With independent attempts, Pass@k equals one minus (one minus p) to the power k.",
+          "lines": [
+            [
+              70,
+              70
+            ]
+          ]
+        },
+        {
+          "text": "Low Pass@1 with a rising Pass@k means successful paths exist for RL or rejection sampling to use.",
+          "lines": [
+            [
+              76,
+              76
+            ]
+          ]
+        },
+        {
+          "text": "When every reward in a group is 0, the GRPO advantage is 0; the first success takes about 1/p tries.",
+          "lines": [
+            [
+              78,
+              78
+            ]
+          ]
+        },
+        {
+          "text": "Add corpora for missing knowledge, demonstrations for unstable interfaces, and partial rewards for local steps.",
+          "lines": [
+            [
+              80,
+              80
+            ]
+          ]
+        }
+      ],
+      "words": 468,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K06"
+      ]
+    },
+    {
+      "id": "sft-vs-rl",
+      "level": 3,
+      "heading": "SFT and RL: How Two Training Signals Shape Behavior",
+      "part": "From Pre-training to RL: The Four Stages at a Glance",
+      "lines": [
+        82,
+        109
+      ],
+      "keyPoints": [
+        {
+          "text": "SFT compares against demonstrated output; RL scores generated behavior by reward.",
+          "lines": [
+            [
+              84,
+              84
+            ]
+          ]
+        },
+        {
+          "text": "Demonstrations that treat J, Q and K as 10 may teach a fixed mapping.",
+          "lines": [
+            [
+              84,
+              84
+            ]
+          ]
+        },
+        {
+          "text": "SFT tends to cover every demonstrated mode; RL tends to concentrate probability on high-reward modes.",
+          "lines": [
+            [
+              98,
+              98
+            ]
+          ]
+        },
+        {
+          "text": "Post-training also shapes when a model acts, such as reading broadly before editing.",
+          "lines": [
+            [
+              100,
+              100
+            ]
+          ]
+        },
+        {
+          "text": "Tasks where checking is easier than solving suit RL, and the verifier decides what is optimized.",
+          "lines": [
+            [
+              105,
+              105
+            ]
+          ]
+        },
+        {
+          "text": "Once the policy leaves the demonstrations it reaches new states, which is called covariate shift.",
+          "lines": [
+            [
+              106,
+              106
+            ]
+          ]
+        }
+      ],
+      "words": 704,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": true,
+      "rules": [
+        "C8-K07"
+      ]
+    },
+    {
+      "id": "agent-env",
+      "level": 2,
+      "heading": "From Classic RL Agents to Modern Agents: Agent-Environment Interaction",
+      "part": null,
+      "lines": [
+        110,
+        147
+      ],
+      "keyPoints": [
+        {
+          "text": "RL picks actions to raise long-term cumulative reward; early moves can shape the final outcome.",
+          "lines": [
+            [
+              114,
+              114
+            ]
+          ]
+        },
+        {
+          "text": "When only part of the state is visible, the player must remember what it saw and did.",
+          "lines": [
+            [
+              116,
+              116
+            ]
+          ]
+        },
+        {
+          "text": "A trajectory records observation, action, reward and termination; a value function estimates future return.",
+          "lines": [
+            [
+              120,
+              120
+            ]
+          ]
+        },
+        {
+          "text": "Exploration tries unfamiliar actions; exploitation picks the action currently estimated best.",
+          "lines": [
+            [
+              124,
+              124
+            ]
+          ]
+        },
+        {
+          "text": "Check an RL method by five things: action space, policy, reward signal, value function and environment model.",
+          "lines": [
+            [
+              126,
+              132
+            ]
+          ]
+        },
+        {
+          "text": "Board games use discrete moves, robots continuous values, and LLMs token sequences parsed into replies or calls.",
+          "lines": [
+            [
+              146,
+              146
+            ]
+          ]
+        }
+      ],
+      "words": 800,
+      "figures": [
+        {
+          "figure": "Figure 8-1",
+          "caption": "Reinforcement Learning Agent-Environment Interaction Loop",
+          "file": "book/images/revised/fig8-1.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C8-K08"
+      ]
+    },
+    {
+      "id": "mdp-qlearning",
+      "level": 3,
+      "heading": "Two Action Representations: MDPs and Q-learning",
+      "part": "From Classic RL Agents to Modern Agents `[Optional Reading]`",
+      "lines": [
+        148,
+        197
+      ],
+      "keyPoints": [
+        {
+          "text": "The Markov property: given the current state and action, more history does not help predict what follows.",
+          "lines": [
+            [
+              150,
+              150
+            ]
+          ]
+        },
+        {
+          "text": "Q(s,a) estimates the return after taking action a in state s, following the Bellman equation.",
+          "lines": [
+            [
+              158,
+              158
+            ]
+          ]
+        },
+        {
+          "text": "The update moves the old estimate toward reward plus discounted best next value: 0.25 becomes 1.22474.",
+          "lines": [
+            [
+              172,
+              172
+            ]
+          ]
+        },
+        {
+          "text": "Q-learning is off-policy: exploration is random, but the update target uses the best next action.",
+          "lines": [
+            [
+              182,
+              182
+            ]
+          ]
+        },
+        {
+          "text": "Wins stayed at zero early, then jumped from 34% to 96% as the terminal return propagated back.",
+          "lines": [
+            [
+              192,
+              194
+            ]
+          ]
+        },
+        {
+          "text": "A Q table is tied to its state encoding; changed rules or maps mean the values need rechecking.",
+          "lines": [
+            [
+              196,
+              196
+            ]
+          ]
+        }
+      ],
+      "words": 1075,
+      "figures": [
+        {
+          "figure": "Figure 8-2",
+          "caption": "Markov Decision Process (MDP) Diagram",
+          "file": "book/images/revised/fig8-2.svg"
+        },
+        {
+          "figure": "Figure 8-3",
+          "caption": "Q-learning Grid World",
+          "file": "book/images/revised/fig8-3.svg"
+        },
+        {
+          "figure": "Figure 8-4",
+          "caption": "Q-value Update Visualization",
+          "file": "book/images/revised/fig8-4.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "8-1",
+          "stars": 1,
+          "title": "Q-learning Performance in a Treasure Hunt Game"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K09"
+      ]
+    },
+    {
+      "id": "llm-actions",
+      "level": 3,
+      "heading": "Pre-trained LLMs: Expressing Computation and Action in Language",
+      "part": "From Classic RL Agents to Modern Agents `[Optional Reading]`",
+      "lines": [
+        198,
+        237
+      ],
+      "keyPoints": [
+        {
+          "text": "Intermediate thinking changes later context; a tool call, once run, changes or reads the environment.",
+          "lines": [
+            [
+              200,
+              200
+            ]
+          ]
+        },
+        {
+          "text": "Pre-training gives useful paths to sample, which cuts blind trial over irrelevant sequences.",
+          "lines": [
+            [
+              202,
+              202
+            ]
+          ]
+        },
+        {
+          "text": "OpenVLA splits each action dimension into 256 bins, one token per bin, with loss only on action tokens.",
+          "lines": [
+            [
+              212,
+              212
+            ]
+          ]
+        },
+        {
+          "text": "Learning from demonstration records is SFT; trying actions and adjusting from task reward is RL.",
+          "lines": [
+            [
+              214,
+              214
+            ]
+          ]
+        },
+        {
+          "text": "The engineering order is priors first, then environments, then algorithms.",
+          "lines": [
+            [
+              220,
+              220
+            ]
+          ]
+        },
+        {
+          "text": "Q-learning trained in 2.12 seconds; the LLM agent used 17 calls and nearly seven minutes.",
+          "lines": [
+            [
+              234,
+              234
+            ]
+          ]
+        }
+      ],
+      "words": 1223,
+      "figures": [
+        {
+          "figure": "Figure 8-5",
+          "caption": "Comparison of Classic RL and Modern LLM Agent",
+          "file": "book/images/revised/fig8-5.svg"
+        },
+        {
+          "figure": "Figure 8-6",
+          "caption": "Shifts in the Focus of Reinforcement Learning Research",
+          "file": "book/images/revised/fig8-6.svg"
+        },
+        {
+          "figure": "Figure 8-7",
+          "caption": "Architecture Comparison of Q-learning and LLM Agent in a Treasure Hunt Game",
+          "file": "book/images/revised/fig8-7.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "8-2",
+          "stars": 2,
+          "title": "Comparative Study of Traditional RL and LLM Agent"
+        }
+      ],
+      "footnoteRefs": [
+        "ch8-2",
+        "ch8-21"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K10"
+      ]
+    },
+    {
+      "id": "pretrain-basics",
+      "level": 2,
+      "heading": "Model Pre-training Basics",
+      "part": null,
+      "lines": [
+        238,
+        267
+      ],
+      "keyPoints": [
+        {
+          "text": "Text becomes tokens, and training predicts each token from the ones before it.",
+          "lines": [
+            [
+              242,
+              242
+            ]
+          ]
+        },
+        {
+          "text": "After language modeling, instruction demonstrations and preference data such as DPO shape behavior.",
+          "lines": [
+            [
+              246,
+              246
+            ]
+          ]
+        },
+        {
+          "text": "MiniMind 2 trained about 14 hours for about $34; QK Norm and Muon sped convergence roughly threefold.",
+          "lines": [
+            [
+              250,
+              250
+            ]
+          ]
+        },
+        {
+          "text": "After SFT, instruction following improves; preference optimization further affects facts and expression.",
+          "lines": [
+            [
+              254,
+              254
+            ]
+          ]
+        },
+        {
+          "text": "A small VLM first trains only the projection layer with the encoder and language model frozen.",
+          "lines": [
+            [
+              262,
+              262
+            ]
+          ]
+        },
+        {
+          "text": "When a description is wrong, first check whether object information reached the visual representation.",
+          "lines": [
+            [
+              264,
+              264
+            ]
+          ]
+        }
+      ],
+      "words": 653,
+      "figures": [
+        {
+          "figure": "Figure 8-8",
+          "caption": "Pre-training Next Token Prediction",
+          "file": "book/images/revised/fig8-8.svg"
+        },
+        {
+          "figure": "Figure 8-9",
+          "caption": "Vision-Language Model (VLM) Architecture",
+          "file": "book/images/revised/fig8-9.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "8-3",
+          "stars": 2,
+          "title": "Training an LLM from Scratch—The Power of Algorithm Improvement"
+        },
+        {
+          "id": "8-4",
+          "stars": 2,
+          "title": "Training Your Own VLM"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K11"
+      ]
+    },
+    {
+      "id": "midtrain-gaps",
+      "level": 2,
+      "heading": "Mid-training: Filling Gaps in Knowledge and Foundational Capabilities",
+      "part": null,
+      "lines": [
+        268,
+        275
+      ],
+      "keyPoints": [
+        {
+          "text": "Mid-training continues language-model training on an existing model, mixing target-domain and general corpora.",
+          "lines": [
+            [
+              270,
+              270
+            ]
+          ]
+        },
+        {
+          "text": "Two gaps: coverage of knowledge and language, and foundational skills such as long-context state tracking.",
+          "lines": [
+            [
+              272,
+              272
+            ]
+          ]
+        },
+        {
+          "text": "Classify errors as understanding, knowledge, format or action before choosing material.",
+          "lines": [
+            [
+              272,
+              272
+            ]
+          ]
+        },
+        {
+          "text": "Check that the model uses the learned knowledge in real tasks, not only that domain loss fell.",
+          "lines": [
+            [
+              274,
+              274
+            ]
+          ]
+        },
+        {
+          "text": "Add corpora first, then SFT to apply the knowledge, and RL only for occasional success.",
+          "lines": [
+            [
+              274,
+              274
+            ]
+          ]
+        }
+      ],
+      "words": 248,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-30",
+        "ch8-31"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K12"
+      ]
+    },
+    {
+      "id": "midtrain-data",
+      "level": 3,
+      "heading": "How to Construct Mid-training Data",
+      "part": "Mid-training: Filling Gaps in Knowledge and Foundational Capabilities",
+      "lines": [
+        276,
+        311
+      ],
+      "keyPoints": [
+        {
+          "text": "Step 1: find missing material by evaluating topic, language, document type and context length separately.",
+          "lines": [
+            [
+              278,
+              278
+            ]
+          ]
+        },
+        {
+          "text": "Step 3: mix data by target skill, including worked derivations and agent trajectories.",
+          "lines": [
+            [
+              282,
+              282
+            ]
+          ]
+        },
+        {
+          "text": "Step 4: keep short and general samples, plus longer versions with moved key facts and distractors.",
+          "lines": [
+            [
+              284,
+              284
+            ]
+          ]
+        },
+        {
+          "text": "Step 5: track domain, general, instruction-following and target-task scores to decide when to stop.",
+          "lines": [
+            [
+              286,
+              286
+            ]
+          ]
+        },
+        {
+          "text": "RULER separates length from difficulty; models near perfect on simple retrieval dropped on longer inputs.",
+          "lines": [
+            [
+              288,
+              288
+            ]
+          ]
+        },
+        {
+          "text": "Frequently updated, cited facts suit RAG; stable large-scale knowledge suits continued training.",
+          "lines": [
+            [
+              302,
+              302
+            ]
+          ]
+        }
+      ],
+      "words": 936,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "8-5",
+          "stars": 2,
+          "title": "Continued Pre-training to Learn a New Language"
+        }
+      ],
+      "footnoteRefs": [
+        "ch8-longbench",
+        "ch8-ruler"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K13"
+      ]
+    },
+    {
+      "id": "sft-main",
+      "level": 2,
+      "heading": "SFT (Supervised Fine-Tuning)",
+      "part": null,
+      "lines": [
+        312,
+        323
+      ],
+      "keyPoints": [
+        {
+          "text": "To teach correcting arguments after a failed call, demonstrate it once.",
+          "lines": [
+            [
+              314,
+              314
+            ]
+          ]
+        },
+        {
+          "text": "Demonstrations come from experts, teacher models and verifiers selecting valid samples; the three combine.",
+          "lines": [
+            [
+              318,
+              318
+            ]
+          ]
+        },
+        {
+          "text": "SFT can move a long grading manual out of the prompt and save its tokens on every call.",
+          "lines": [
+            [
+              320,
+              320
+            ]
+          ]
+        },
+        {
+          "text": "Fix the task distribution, output schema and acceptance method first, then deduplicate and rebalance.",
+          "lines": [
+            [
+              322,
+              322
+            ]
+          ]
+        },
+        {
+          "text": "Repeating one phrasing thousands of times reinforces one pattern; vary the key conditions instead.",
+          "lines": [
+            [
+              322,
+              322
+            ]
+          ]
+        },
+        {
+          "text": "Wrong facts and bad habits in demonstrations also enter the parameters.",
+          "lines": [
+            [
+              322,
+              322
+            ]
+          ]
+        }
+      ],
+      "words": 436,
+      "figures": [
+        {
+          "figure": "Figure 8-10",
+          "caption": "Supervised Fine-Tuning (SFT) Pipeline",
+          "file": "book/images/revised/fig8-10.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K14"
+      ]
+    },
+    {
+      "id": "voice-multi",
+      "level": 2,
+      "heading": "Voice SFT and Multilingual Thinking",
+      "part": null,
+      "lines": [
+        324,
+        337
+      ],
+      "keyPoints": [
+        {
+          "text": "Orpheus turns speech into tokens with expression tags; Sesame takes text, a speaker and audio clips.",
+          "lines": [
+            [
+              326,
+              326
+            ]
+          ]
+        },
+        {
+          "text": "Record text, speaker, audio and expression conditions separately when building samples.",
+          "lines": [
+            [
+              328,
+              328
+            ]
+          ]
+        },
+        {
+          "text": "Too few speakers can collapse output to one timbre; a tag tied to one clip sounds mechanical.",
+          "lines": [
+            [
+              330,
+              330
+            ]
+          ]
+        },
+        {
+          "text": "Multilingual Thinking fine-tunes gpt-oss-20b to reason in the language the instruction names.",
+          "lines": [
+            [
+              334,
+              334
+            ]
+          ]
+        },
+        {
+          "text": "Naming Chinese, held out of training, still makes the model reason in Chinese.",
+          "lines": [
+            [
+              336,
+              336
+            ]
+          ]
+        },
+        {
+          "text": "Compare language compliance, answer correctness, and generation length and latency.",
+          "lines": [
+            [
+              336,
+              336
+            ]
+          ]
+        }
+      ],
+      "words": 312,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "8-6",
+          "stars": 3,
+          "title": "Voice SFT—From Voice Cloning to Paralinguistic Modeling `[Extended Experiment]`"
+        },
+        {
+          "id": "8-7",
+          "stars": 3,
+          "title": "Multilingual Thinking—Generating Reasoning in a Specified Language `[Extended Experiment]`"
+        }
+      ],
+      "footnoteRefs": [
+        "ch8-speech-conditioning"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K15"
+      ]
+    },
+    {
+      "id": "prompt-distill",
+      "level": 2,
+      "heading": "Prompt Distillation",
+      "part": null,
+      "lines": [
+        338,
+        349
+      ],
+      "keyPoints": [
+        {
+          "text": "The teacher answers under the full prompt; the student trains on input and final answer with a short prompt.",
+          "lines": [
+            [
+              340,
+              340
+            ]
+          ]
+        },
+        {
+          "text": "The teacher read about 386 tokens per request; the student about 97.",
+          "lines": [
+            [
+              342,
+              342
+            ]
+          ]
+        },
+        {
+          "text": "The untuned student scored zero because nothing parsed; after tuning all 80 parsed and 76 were right.",
+          "lines": [
+            [
+              344,
+              344
+            ]
+          ]
+        },
+        {
+          "text": "A zero baseline cannot separate not recognizing a language from using the wrong format.",
+          "lines": [
+            [
+              344,
+              344
+            ]
+          ]
+        },
+        {
+          "text": "Keep what the student needs, such as fresh tool results, and filter systematic teacher errors.",
+          "lines": [
+            [
+              346,
+              346
+            ]
+          ]
+        },
+        {
+          "text": "Distill when rules are stable and calls are costly; keep editable prompts while the product changes.",
+          "lines": [
+            [
+              348,
+              348
+            ]
+          ]
+        }
+      ],
+      "words": 379,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "8-8",
+          "stars": 2,
+          "title": "Prompt Distillation—Reproducing Usable Capabilities at Lower Cost"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K16"
+      ]
+    },
+    {
+      "id": "cot-distill",
+      "level": 2,
+      "heading": "Chain of Thought Distillation",
+      "part": null,
+      "lines": [
+        350,
+        367
+      ],
+      "keyPoints": [
+        {
+          "text": "CoT distillation trains on the teacher's reasoning text together with the final answer.",
+          "lines": [
+            [
+              352,
+              352
+            ]
+          ]
+        },
+        {
+          "text": "Rejection sampling keeps only solutions that pass checks; fine-tuning on them is RFT.",
+          "lines": [
+            [
+              354,
+              354
+            ]
+          ]
+        },
+        {
+          "text": "With a reliable verifier, build an RFT baseline before investing in online RL.",
+          "lines": [
+            [
+              356,
+              356
+            ]
+          ]
+        },
+        {
+          "text": "State which tokens between think tags take part in the loss.",
+          "lines": [
+            [
+              358,
+              358
+            ]
+          ]
+        },
+        {
+          "text": "Of 24 teacher solutions, 23 were kept; the student went from 1 correct to 2, not a reliable gain.",
+          "lines": [
+            [
+              360,
+              360
+            ]
+          ]
+        },
+        {
+          "text": "The four cases all use supervised learning, and each teaches something different.",
+          "lines": [
+            [
+              366,
+              366
+            ]
+          ]
+        }
+      ],
+      "words": 488,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "8-9",
+          "stars": 3,
+          "title": "Chain of Thought (CoT) Distillation"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K17"
+      ]
+    },
+    {
+      "id": "sft-synthesis",
+      "level": 2,
+      "heading": "SFT Data Synthesis: From Demonstrations to Trainable Trajectories",
+      "part": null,
+      "lines": [
+        368,
+        389
+      ],
+      "keyPoints": [
+        {
+          "text": "Swap identities, orders and files from a real complaint, but keep the relations that make it hard.",
+          "lines": [
+            [
+              370,
+              370
+            ]
+          ]
+        },
+        {
+          "text": "The pipeline runs from production case to template, instance, candidate trajectories, verification and training data.",
+          "lines": [
+            [
+              372,
+              372
+            ]
+          ]
+        },
+        {
+          "text": "Task verification checks the problem; trajectory verification checks end state, tool order and constraints.",
+          "lines": [
+            [
+              372,
+              372
+            ]
+          ]
+        },
+        {
+          "text": "Mark erroneous actions in a demonstration and choose loss positions by the training goal.",
+          "lines": [
+            [
+              376,
+              376
+            ]
+          ]
+        },
+        {
+          "text": "Isolate evaluation instances; transfer tests also isolate templates, customer groups or time periods.",
+          "lines": [
+            [
+              378,
+              378
+            ]
+          ]
+        },
+        {
+          "text": "A premature-completion prefix gives a rejected unverified claim and a chosen verified continuation for DPO.",
+          "lines": [
+            [
+              386,
+              386
+            ]
+          ]
+        }
+      ],
+      "words": 749,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-12",
+        "ch8-17",
+        "ch8-18",
+        "ch8-19",
+        "ch8-20",
+        "ch8-token-provenance"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K18"
+      ]
+    },
+    {
+      "id": "choose",
+      "level": 2,
+      "heading": "When to Choose Mid-training, SFT, and RL",
+      "part": null,
+      "lines": [
+        390,
+        416
+      ],
+      "keyPoints": [
+        {
+          "text": "A model that cannot write a tool's input format wastes calls when it learns by trial and error.",
+          "lines": [
+            [
+              392,
+              392
+            ]
+          ]
+        },
+        {
+          "text": "Weak domain language with little progress even after many samples points to mid-training; retrievable facts point to RAG.",
+          "lines": [
+            [
+              400,
+              400
+            ]
+          ]
+        },
+        {
+          "text": "Usable content with unstable format or arguments points to SFT, constrained decoding or tool validation.",
+          "lines": [
+            [
+              401,
+              401
+            ]
+          ]
+        },
+        {
+          "text": "Occasional success with a low rate or detours, and a reward that separates attempts, points to RL.",
+          "lines": [
+            [
+              402,
+              402
+            ]
+          ]
+        },
+        {
+          "text": "Offline demonstrations or preferences without an environment point to SFT, RFT or offline preference training.",
+          "lines": [
+            [
+              403,
+              403
+            ]
+          ]
+        },
+        {
+          "text": "First try prompts, context, tools and constraints; keep the editable solution when it meets the need.",
+          "lines": [
+            [
+              405,
+              405
+            ]
+          ]
+        }
+      ],
+      "words": 608,
+      "figures": [
+        {
+          "figure": "Figure 8-11",
+          "caption": "Choosing and Sequencing Mid-training, SFT, and RL",
+          "file": "book/images/revised/fig8-11.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C8-K19"
+      ]
+    },
+    {
+      "id": "policy-gradient",
+      "level": 2,
+      "heading": "Single-Turn Reinforcement Learning and Policy Gradients",
+      "part": null,
+      "lines": [
+        417,
+        459
+      ],
+      "keyPoints": [
+        {
+          "text": "Policy gradients sample several responses and compare each reward with a baseline.",
+          "lines": [
+            [
+              421,
+              421
+            ]
+          ]
+        },
+        {
+          "text": "PPO clips the objective once the probability ratio leaves its interval, which limits each update.",
+          "lines": [
+            [
+              423,
+              423
+            ]
+          ]
+        },
+        {
+          "text": "GRPO builds its baseline from rewards within the group and needs no value network.",
+          "lines": [
+            [
+              423,
+              423
+            ]
+          ]
+        },
+        {
+          "text": "PPO computes discounted returns within each trajectory, stopping where it ends, then averages the action loss.",
+          "lines": [
+            [
+              435,
+              435
+            ]
+          ]
+        },
+        {
+          "text": "With advantage 1, ratio 1.4 and epsilon 0.2, the term is capped at 1.2.",
+          "lines": [
+            [
+              457,
+              457
+            ]
+          ]
+        },
+        {
+          "text": "With advantage minus 1, a ratio of 1.4 gives minus 1.4, so making a bad action likelier still costs.",
+          "lines": [
+            [
+              459,
+              459
+            ]
+          ]
+        }
+      ],
+      "words": 669,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-ppo-method"
+      ],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K20"
+      ]
+    },
+    {
+      "id": "adaptthink",
+      "level": 2,
+      "heading": "Experiment 8-10: AdaptThink",
+      "part": null,
+      "lines": [
+        460,
+        474
+      ],
+      "keyPoints": [
+        {
+          "text": "AdaptThink gives the model Thinking and NoThinking modes so it can pick a reasoning budget.",
+          "lines": [
+            [
+              463,
+              463
+            ]
+          ]
+        },
+        {
+          "text": "A constrained objective favors NoThinking while keeping accuracy; importance sampling balances the two modes.",
+          "lines": [
+            [
+              465,
+              465
+            ]
+          ]
+        },
+        {
+          "text": "Early in training NoThinking samples are scarce, so training must add them to get a comparison.",
+          "lines": [
+            [
+              465,
+              465
+            ]
+          ]
+        },
+        {
+          "text": "By step 300, response lengths fell about 68%, 53% and 47% on the three benchmarks.",
+          "lines": [
+            [
+              467,
+              467
+            ]
+          ]
+        },
+        {
+          "text": "The model answered directly most on MATH500 and GSM8K and least on AIME, at 56.25%.",
+          "lines": [
+            [
+              469,
+              469
+            ]
+          ]
+        },
+        {
+          "text": "Training was planned for 3,140 steps; the run aborted and its last validation was at step 410.",
+          "lines": [
+            [
+              471,
+              471
+            ]
+          ]
+        }
+      ],
+      "words": 400,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "8-10",
+          "stars": 2,
+          "title": "AdaptThink—Learning \"When Not to Think\""
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K21"
+      ]
+    },
+    {
+      "id": "generalpoints",
+      "level": 2,
+      "heading": "Experiment 8-11: GeneralPoints",
+      "part": null,
+      "lines": [
+        475,
+        498
+      ],
+      "keyPoints": [
+        {
+          "text": "GeneralPoints asks for 24 from four cards; GP-L gives text and GP-VL gives card images.",
+          "lines": [
+            [
+              477,
+              477
+            ]
+          ]
+        },
+        {
+          "text": "In the rule variant J, Q and K count as 10 in training and 11, 12 and 13 in testing.",
+          "lines": [
+            [
+              481,
+              481
+            ]
+          ]
+        },
+        {
+          "text": "Both branches start from SFT on Llama-3.2-Vision-11B; the RL branch uses PPO with a value network.",
+          "lines": [
+            [
+              483,
+              483
+            ]
+          ]
+        },
+        {
+          "text": "On rule changes RL rose 3.5 points on GP-L while SFT fell 8.1; on visual changes RL gained 17.6.",
+          "lines": [
+            [
+              487,
+              487
+            ]
+          ]
+        },
+        {
+          "text": "The base model gave unscorable output, so SFT first made RL feedback possible.",
+          "lines": [
+            [
+              491,
+              491
+            ]
+          ]
+        },
+        {
+          "text": "SFT likely reinforced the fixed pattern that J, Q and K are 10; RL reinforced recomputing until correct.",
+          "lines": [
+            [
+              495,
+              495
+            ]
+          ]
+        }
+      ],
+      "words": 801,
+      "figures": [
+        {
+          "figure": "Figure 8-12",
+          "caption": "GeneralPoints Experimental Architecture (Training and Testing Design for the GP-L and GP-VL Variants)",
+          "file": "book/images/revised/fig8-12.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "8-11",
+          "stars": 2,
+          "title": "GeneralPoints—A \"Memorization versus Generalization\" Comparison in Single-Turn RL"
+        }
+      ],
+      "footnoteRefs": [
+        "ch8-3"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K22"
+      ]
+    },
+    {
+      "id": "grpo-steps",
+      "level": 2,
+      "heading": "RL Algorithms: From 16 Rollouts to One Parameter Update",
+      "part": null,
+      "lines": [
+        499,
+        526
+      ],
+      "keyPoints": [
+        {
+          "text": "Step 1: run the same task 16 times in isolated sandboxes; each full trajectory is a rollout.",
+          "lines": [
+            [
+              503,
+              503
+            ]
+          ]
+        },
+        {
+          "text": "Step 2: a verifier runs the tests; passing rollouts get reward 1 and the rest 0.",
+          "lines": [
+            [
+              505,
+              505
+            ]
+          ]
+        },
+        {
+          "text": "Step 3: with 4 of 16 passing, advantages are about plus 1.73 for passes and minus 0.58 for failures.",
+          "lines": [
+            [
+              507,
+              507
+            ]
+          ]
+        },
+        {
+          "text": "When all rewards are equal the advantage is zero, so path or partial-progress signals must separate attempts.",
+          "lines": [
+            [
+              507,
+              507
+            ]
+          ]
+        },
+        {
+          "text": "One step took about 2,600 seconds, so 100 steps take about 72 hours.",
+          "lines": [
+            [
+              515,
+              515
+            ]
+          ]
+        },
+        {
+          "text": "GRPO compares rollouts of one problem; PPO trains a value model; DPO learns from pre-collected preference pairs.",
+          "lines": [
+            [
+              517,
+              517
+            ]
+          ]
+        }
+      ],
+      "words": 1078,
+      "figures": [
+        {
+          "figure": "Figure 8-13",
+          "caption": "Code Repair Example: Verification and Relative Advantage across 16 Rollouts",
+          "file": "book/images/revised/fig8-13.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-ngu"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K23"
+      ]
+    },
+    {
+      "id": "onpolicy",
+      "level": 3,
+      "heading": "Why LLM RL Usually Prefers On-Policy Training",
+      "part": "RL Algorithms: From 16 Rollouts to One Parameter Update",
+      "lines": [
+        527,
+        543
+      ],
+      "keyPoints": [
+        {
+          "text": "Online means interacting while training; on-policy means the data comes from the policy being optimized.",
+          "lines": [
+            [
+              529,
+              529
+            ]
+          ]
+        },
+        {
+          "text": "A lagging asynchronous worker returns stale data that is partly off-policy.",
+          "lines": [
+            [
+              529,
+              529
+            ]
+          ]
+        },
+        {
+          "text": "Start with near-on-policy training, then add asynchronous sampling or old data for throughput.",
+          "lines": [
+            [
+              531,
+              531
+            ]
+          ]
+        },
+        {
+          "text": "The ratio is current probability over sampling probability: 0.3 over 0.2 gives 1.5.",
+          "lines": [
+            [
+              540,
+              540
+            ]
+          ]
+        },
+        {
+          "text": "Far-apart policies give a few samples huge weights; clipping softens this, but fresh data is still best.",
+          "lines": [
+            [
+              542,
+              542
+            ]
+          ]
+        }
+      ],
+      "words": 378,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-32"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K24"
+      ]
+    },
+    {
+      "id": "mismatch",
+      "level": 4,
+      "heading": "Numerical Mismatch Between Training and Inference",
+      "part": "RL Algorithms: From 16 Rollouts to One Parameter Update",
+      "lines": [
+        544,
+        564
+      ],
+      "keyPoints": [
+        {
+          "text": "The same weights in sampler and trainer can still give slightly different log probabilities.",
+          "lines": [
+            [
+              546,
+              546
+            ]
+          ]
+        },
+        {
+          "text": "With equal rewards but a shifted policy, the naive gradient still pushes one action down.",
+          "lines": [
+            [
+              548,
+              548
+            ]
+          ]
+        },
+        {
+          "text": "Score centering subtracts the mean log-probability gradient so equal rewards average to zero update.",
+          "lines": [
+            [
+              550,
+              550
+            ]
+          ]
+        },
+        {
+          "text": "A bias of 0.001 on 4,000 tokens multiplies the trajectory ratio by about 54.6.",
+          "lines": [
+            [
+              554,
+              554
+            ]
+          ]
+        },
+        {
+          "text": "Warning signs are ratio spikes, a rising clip fraction, jumps in gradient or length, and falling reward and entropy.",
+          "lines": [
+            [
+              556,
+              556
+            ]
+          ]
+        },
+        {
+          "text": "Four steps: measure the mismatch, align configuration, correct the bias, and control staleness.",
+          "lines": [
+            [
+              558,
+              558
+            ]
+          ]
+        }
+      ],
+      "words": 683,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-33",
+        "ch8-34",
+        "ch8-sc"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K25"
+      ]
+    },
+    {
+      "id": "environments",
+      "level": 2,
+      "heading": "RL Environments: Where the Model Practices",
+      "part": null,
+      "lines": [
+        565,
+        578
+      ],
+      "keyPoints": [
+        {
+          "text": "A training environment needs resettable starts, parallel copies and verifiable results.",
+          "lines": [
+            [
+              567,
+              567
+            ]
+          ]
+        },
+        {
+          "text": "Building feedback, reset and isolation often costs more than integrating PPO or GRPO.",
+          "lines": [
+            [
+              567,
+              567
+            ]
+          ]
+        },
+        {
+          "text": "A good simulator looks like deployment: vague users, changing requests, production-like tool errors.",
+          "lines": [
+            [
+              573,
+              573
+            ]
+          ]
+        },
+        {
+          "text": "Each rollout needs its own order, file or account state that can be restored afterward.",
+          "lines": [
+            [
+              574,
+              574
+            ]
+          ]
+        },
+        {
+          "text": "Rewards can come from environment state: amounts, order status or test results.",
+          "lines": [
+            [
+              575,
+              575
+            ]
+          ]
+        },
+        {
+          "text": "Check simulator fidelity before tuning algorithms; fidelity, resettability and verification decide what is learned.",
+          "lines": [
+            [
+              577,
+              577
+            ]
+          ]
+        }
+      ],
+      "words": 388,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K26"
+      ]
+    },
+    {
+      "id": "sim-models",
+      "level": 3,
+      "heading": "Using Models to Simulate Tools and Environments",
+      "part": "RL Environments: From Evaluation to Simulation",
+      "lines": [
+        579,
+        590
+      ],
+      "keyPoints": [
+        {
+          "text": "ZeroSearch has an LLM play the search engine, with clean documents first and noise added later.",
+          "lines": [
+            [
+              583,
+              583
+            ]
+          ]
+        },
+        {
+          "text": "DreamGym learns environment dynamics; an LLM can also play the user with follow-ups and changing requests.",
+          "lines": [
+            [
+              585,
+              585
+            ]
+          ]
+        },
+        {
+          "text": "A simulator that always understands vague questions removes practice at clarifying.",
+          "lines": [
+            [
+              587,
+              587
+            ]
+          ]
+        },
+        {
+          "text": "Use a loop: synthetic interaction, real-task evaluation, simulator correction.",
+          "lines": [
+            [
+              587,
+              587
+            ]
+          ]
+        },
+        {
+          "text": "Test a simulator: query, modify, query again, check the fields changed, then reset and confirm.",
+          "lines": [
+            [
+              589,
+              589
+            ]
+          ]
+        },
+        {
+          "text": "A simulator that only says modified rewards talking well, not changing the order.",
+          "lines": [
+            [
+              589,
+              589
+            ]
+          ]
+        }
+      ],
+      "words": 424,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-13",
+        "ch8-14"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K27"
+      ]
+    },
+    {
+      "id": "isolation",
+      "level": 3,
+      "heading": "Environments, Task Distribution, and Evaluation Isolation",
+      "part": "RL Environments: From Evaluation to Simulation",
+      "lines": [
+        591,
+        600
+      ],
+      "keyPoints": [
+        {
+          "text": "Take task blueprints from real logs, strip identity, and generate fictional people, orders and files.",
+          "lines": [
+            [
+              593,
+              593
+            ]
+          ]
+        },
+        {
+          "text": "Share generators and verifiers but split task sets; keep hidden state and answers on the verifier side.",
+          "lines": [
+            [
+              595,
+              595
+            ]
+          ]
+        },
+        {
+          "text": "Run a few rollouts first to see whether tasks can be completed and the verifier separates results.",
+          "lines": [
+            [
+              595,
+              595
+            ]
+          ]
+        },
+        {
+          "text": "The order is blueprint, resettable environment, verification, training and evaluation isolation, then calibration.",
+          "lines": [
+            [
+              597,
+              597
+            ]
+          ]
+        },
+        {
+          "text": "Verification uses CPU and memory; when generation outruns it, add workers or rebalance resources.",
+          "lines": [
+            [
+              599,
+              599
+            ]
+          ]
+        }
+      ],
+      "words": 272,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-28",
+        "ch8-9"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K28"
+      ]
+    },
+    {
+      "id": "multi-turn",
+      "level": 2,
+      "heading": "From Single-Turn to Multi-Turn: Credit Assignment",
+      "part": null,
+      "lines": [
+        601,
+        622
+      ],
+      "keyPoints": [
+        {
+          "text": "In the 24 game every card is given up front; in street-view navigation each turn reveals a new observation.",
+          "lines": [
+            [
+              605,
+              605
+            ]
+          ]
+        },
+        {
+          "text": "Credit assignment estimates how much each earlier step contributed to the final payoff.",
+          "lines": [
+            [
+              609,
+              609
+            ]
+          ]
+        },
+        {
+          "text": "A terminal reward does not separate a wrong turn from a timely U-turn.",
+          "lines": [
+            [
+              609,
+              609
+            ]
+          ]
+        },
+        {
+          "text": "From one positive rating at turn 10, you cannot tell how much turns 2 and 7 each contributed.",
+          "lines": [
+            [
+              613,
+              613
+            ]
+          ]
+        },
+        {
+          "text": "V-IRL-VL gave step-by-step feedback with PPO; RL beat SFT on new cities and new phrasing.",
+          "lines": [
+            [
+              617,
+              617
+            ]
+          ]
+        },
+        {
+          "text": "SimpleVLA-RL used only success or failure, raised success from 17.3% to 91.7% and found pushcut.",
+          "lines": [
+            [
+              621,
+              621
+            ]
+          ]
+        }
+      ],
+      "words": 609,
+      "figures": [
+        {
+          "figure": "Figure 8-14",
+          "caption": "Comparison of Single-Turn RL and Multi-Turn RL",
+          "file": "book/images/revised/fig8-14.svg"
+        },
+        {
+          "figure": "Figure 8-15",
+          "caption": "Credit Assignment in Multi-Turn Interactions",
+          "file": "book/images/revised/fig8-15.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "8-12",
+          "stars": 3,
+          "title": "V-IRL-VL—Multi-Turn Visual Navigation"
+        },
+        {
+          "id": "8-13",
+          "stars": 3,
+          "title": "SimpleVLA-RL—Open Exploration Under Outcome Rewards `[Extended Experiment]`"
+        }
+      ],
+      "footnoteRefs": [
+        "ch8-24"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K29"
+      ]
+    },
+    {
+      "id": "tool-calling",
+      "level": 3,
+      "heading": "Tool Calling: Learning to Use External Capabilities",
+      "part": "From Single-Turn to Multi-Turn: Task Scenarios and Credit Assignment",
+      "lines": [
+        623,
+        654
+      ],
+      "keyPoints": [
+        {
+          "text": "A tool result returns to the current task; rewards and updates come only after the task ends.",
+          "lines": [
+            [
+              625,
+              625
+            ]
+          ]
+        },
+        {
+          "text": "Search-R1 learns when to search; ReTool adds a code interpreter; AWorld-train adds an MCP multi-tool sandbox.",
+          "lines": [
+            [
+              629,
+              629
+            ]
+          ]
+        },
+        {
+          "text": "Only model-generated tokens count in the policy loss; environment feedback is masked but stays as context.",
+          "lines": [
+            [
+              631,
+              631
+            ]
+          ]
+        },
+        {
+          "text": "ReTool raised AIME 2024 accuracy from about 25% to 67.0%.",
+          "lines": [
+            [
+              641,
+              641
+            ]
+          ]
+        },
+        {
+          "text": "The 4B AWorld run allowed at most 32 rounds, sampled 16 trajectories per problem and used GRPO.",
+          "lines": [
+            [
+              651,
+              651
+            ]
+          ]
+        },
+        {
+          "text": "A successful call only shows the tool ran; a verifier must check the change before rewarding the step.",
+          "lines": [
+            [
+              653,
+              653
+            ]
+          ]
+        }
+      ],
+      "words": 729,
+      "figures": [
+        {
+          "figure": "Figure 8-16",
+          "caption": "Tool Calling RL Reward Loop",
+          "file": "book/images/revised/fig8-16.svg"
+        },
+        {
+          "figure": "Figure 8-17",
+          "caption": "ReTool's Loop of Interleaved Text-Code Thinking and Sandbox Execution Feedback",
+          "file": "book/images/revised/fig8-17.svg"
+        },
+        {
+          "figure": "Figure 8-18",
+          "caption": "AWorld-train's Tool Calling and Training Loops",
+          "file": "book/images/revised/fig8-18.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "8-14",
+          "stars": 3,
+          "title": "ReTool—Code Interpreter-Enhanced Math Problem Solving"
+        },
+        {
+          "id": "8-15",
+          "stars": 3,
+          "title": "AWorld-train—Learning to Use Tools in a Sandbox"
+        }
+      ],
+      "footnoteRefs": [
+        "ch8-25",
+        "ch8-26",
+        "ch8-27"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K30"
+      ]
+    },
+    {
+      "id": "reward-source",
+      "level": 2,
+      "heading": "Reward Design: Where the Reward Comes From",
+      "part": null,
+      "lines": [
+        655,
+        670
+      ],
+      "keyPoints": [
+        {
+          "text": "Two refunds can return the same amount while one skipped identity verification; the final balance misses it.",
+          "lines": [
+            [
+              657,
+              657
+            ]
+          ]
+        },
+        {
+          "text": "RLVR writes acceptance rules as programs; the verifier's coverage decides what training optimizes.",
+          "lines": [
+            [
+              661,
+              661
+            ]
+          ]
+        },
+        {
+          "text": "RLHF trains a reward model on human comparisons; DPO skips the reward model and uses preference pairs.",
+          "lines": [
+            [
+              663,
+              663
+            ]
+          ]
+        },
+        {
+          "text": "A generative reward model gives principles, critiques and scores for open-ended tasks.",
+          "lines": [
+            [
+              665,
+              665
+            ]
+          ]
+        },
+        {
+          "text": "Reward hacking exploits scoring flaws; reward seeking picks an easy check and stops when it passes.",
+          "lines": [
+            [
+              667,
+              667
+            ]
+          ]
+        },
+        {
+          "text": "Run two hand-written trajectories through the verifier; if they tie, find out what the grader read.",
+          "lines": [
+            [
+              669,
+              669
+            ]
+          ]
+        }
+      ],
+      "words": 557,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-23",
+        "ch8-29",
+        "ch8-4",
+        "ch8-5",
+        "ch8-6"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K31"
+      ]
+    },
+    {
+      "id": "outcome-process",
+      "level": 3,
+      "heading": "When the Reward Is Given: Outcome and Process",
+      "part": "Reward Design: Turning Task Goals into Learning Signals",
+      "lines": [
+        671,
+        680
+      ],
+      "keyPoints": [
+        {
+          "text": "An outcome reward scores the finished episode; it is simple, but failures are hard to locate.",
+          "lines": [
+            [
+              673,
+              673
+            ]
+          ]
+        },
+        {
+          "text": "After a completion claim, protected tests run in an isolated workspace; a pass is positive and a failure negative.",
+          "lines": [
+            [
+              675,
+              675
+            ]
+          ]
+        },
+        {
+          "text": "Evaluate with unfinished tasks for premature completion and finished tasks for timely wrap-up.",
+          "lines": [
+            [
+              675,
+              675
+            ]
+          ]
+        },
+        {
+          "text": "A process reward scores intermediate steps; add only verifiable events so other valid orders stay open.",
+          "lines": [
+            [
+              677,
+              677
+            ]
+          ]
+        },
+        {
+          "text": "Start with an outcome baseline, then add process signals; GRPO gives every token of a trajectory the same weight.",
+          "lines": [
+            [
+              679,
+              679
+            ]
+          ]
+        }
+      ],
+      "words": 393,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-7",
+        "ch8-8"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K32"
+      ]
+    },
+    {
+      "id": "reward-info",
+      "level": 3,
+      "heading": "How Much Information the Reward Must Express",
+      "part": "Reward Design: Turning Task Goals into Learning Signals",
+      "lines": [
+        681,
+        690
+      ],
+      "keyPoints": [
+        {
+          "text": "A scalar, a rationale plus score, a vector and a generative diagnosis carry increasing information.",
+          "lines": [
+            [
+              683,
+              683
+            ]
+          ]
+        },
+        {
+          "text": "When there is a definite answer or acceptance test, start with a binary scalar.",
+          "lines": [
+            [
+              685,
+              685
+            ]
+          ]
+        },
+        {
+          "text": "With several quality goals, score each separately, then weight or constrain them.",
+          "lines": [
+            [
+              686,
+              686
+            ]
+          ]
+        },
+        {
+          "text": "Contextual evaluation can use a generated diagnosis, calibrated by fact checks and human spot checks.",
+          "lines": [
+            [
+              687,
+              687
+            ]
+          ]
+        },
+        {
+          "text": "Check that scores are stable and separate trajectories in a group; add dimensions one at a time.",
+          "lines": [
+            [
+              689,
+              689
+            ]
+          ]
+        }
+      ],
+      "words": 235,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K33"
+      ]
+    },
+    {
+      "id": "rlvp",
+      "level": 3,
+      "heading": "Path Constraints and RLVP",
+      "part": "Reward Design: Turning Task Goals into Learning Signals",
+      "lines": [
+        691,
+        719
+      ],
+      "keyPoints": [
+        {
+          "text": "RLVP means reward the outcome and penalize the path, with penalties triggered by observable actions.",
+          "lines": [
+            [
+              693,
+              693
+            ]
+          ]
+        },
+        {
+          "text": "R equals O plus beta times Phi separates two passing repairs, but every action gets the same signal.",
+          "lines": [
+            [
+              695,
+              695
+            ]
+          ]
+        },
+        {
+          "text": "The outcome weight is spread over all action tokens; the penalty only over the violating turn's tokens.",
+          "lines": [
+            [
+              697,
+              697
+            ]
+          ]
+        },
+        {
+          "text": "In the example, the first turn gets plus 0.0125 per token and the violating second turn minus 0.0175.",
+          "lines": [
+            [
+              706,
+              706
+            ]
+          ]
+        },
+        {
+          "text": "Equal outcome rewards give zero advantage; differing violation counts or partial progress restore a comparison.",
+          "lines": [
+            [
+              708,
+              708
+            ]
+          ]
+        },
+        {
+          "text": "Violations fell from 3.71 to 0.66 while success stayed flat.",
+          "lines": [
+            [
+              714,
+              714
+            ]
+          ]
+        }
+      ],
+      "words": 700,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "8-16",
+          "stars": 3,
+          "title": "RLVP—Reward the Outcome, Penalize the Path"
+        }
+      ],
+      "footnoteRefs": [
+        "ch8-9"
+      ],
+      "hasCode": true,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K34"
+      ]
+    },
+    {
+      "id": "distill-intro",
+      "level": 2,
+      "heading": "Distillation: Improving Sample Efficiency",
+      "part": null,
+      "lines": [
+        720,
+        725
+      ],
+      "keyPoints": [
+        {
+          "text": "Sample efficiency means reaching the target performance with fewer environment interactions.",
+          "lines": [
+            [
+              722,
+              722
+            ]
+          ]
+        },
+        {
+          "text": "ReTool needed about one hour of SFT but about nine days of RL, mostly sampling and tool execution.",
+          "lines": [
+            [
+              722,
+              722
+            ]
+          ]
+        },
+        {
+          "text": "A terminal reward gives one score to a whole trajectory and hides which step failed.",
+          "lines": [
+            [
+              724,
+              724
+            ]
+          ]
+        },
+        {
+          "text": "A teacher giving step-by-step supervision makes the same interaction yield a finer signal.",
+          "lines": [
+            [
+              724,
+              724
+            ]
+          ]
+        }
+      ],
+      "words": 173,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K35"
+      ]
+    },
+    {
+      "id": "opd",
+      "level": 3,
+      "heading": "On-Policy Distillation: Making One Rollout Produce Dense Supervision",
+      "part": "Distillation: Improving Sample Efficiency",
+      "lines": [
+        726,
+        762
+      ],
+      "keyPoints": [
+        {
+          "text": "The student generates the trajectory and the teacher supervises the prefixes the student actually reached.",
+          "lines": [
+            [
+              728,
+              728
+            ]
+          ]
+        },
+        {
+          "text": "SFT uses demonstrated states; on-policy RL, student states with rewards; on-policy distillation, student states with teacher probabilities.",
+          "lines": [
+            [
+              730,
+              734
+            ]
+          ]
+        },
+        {
+          "text": "A student that refunds before looking up the order gets guidance from that very state.",
+          "lines": [
+            [
+              736,
+              736
+            ]
+          ]
+        },
+        {
+          "text": "One implementation minimizes the reverse KL between student and teacher on prefixes the student generated.",
+          "lines": [
+            [
+              738,
+              738
+            ]
+          ]
+        },
+        {
+          "text": "Teacher probabilities of 80% and 15% on two tokens give a far finer signal than success or failure.",
+          "lines": [
+            [
+              746,
+              746
+            ]
+          ]
+        },
+        {
+          "text": "Compare it first when interactions are costly and the teacher is reliable; a weak student needs mid-training first.",
+          "lines": [
+            [
+              761,
+              761
+            ]
+          ]
+        }
+      ],
+      "words": 473,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-10"
+      ],
+      "hasCode": true,
+      "hasMath": true,
+      "hasTable": true,
+      "rules": [
+        "C8-K36"
+      ]
+    },
+    {
+      "id": "opd-teachers",
+      "level": 3,
+      "heading": "Multi-Teacher Distillation and Sampling Consistency",
+      "part": "Distillation: Improving Sample Efficiency",
+      "lines": [
+        763,
+        774
+      ],
+      "keyPoints": [
+        {
+          "text": "The sampling engine and the training engine must agree, or training states shift.",
+          "lines": [
+            [
+              763,
+              763
+            ]
+          ]
+        },
+        {
+          "text": "On math tasks on-policy distillation gained about an order of magnitude in efficiency.",
+          "lines": [
+            [
+              765,
+              765
+            ]
+          ]
+        },
+        {
+          "text": "On a time-sense task, token-aligned distillation from a frozen teacher beat same-source SFT by 23 to 47 points.",
+          "lines": [
+            [
+              767,
+              767
+            ]
+          ]
+        },
+        {
+          "text": "Multi-teacher distillation picks a domain teacher for each problem, while the student keeps its own prefix.",
+          "lines": [
+            [
+              769,
+              769
+            ]
+          ]
+        },
+        {
+          "text": "Token-level KL needs teacher probabilities on the student's prefixes; teacher-written answers only serve SFT.",
+          "lines": [
+            [
+              771,
+              771
+            ]
+          ]
+        },
+        {
+          "text": "Break scores down by domain, since a rising average can hide a regression.",
+          "lines": [
+            [
+              771,
+              771
+            ]
+          ]
+        }
+      ],
+      "words": 445,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-11",
+        "ch8-mopd"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K37"
+      ]
+    },
+    {
+      "id": "opsd",
+      "level": 3,
+      "heading": "On-Policy Self-Distillation: Building a Teacher from Extra Context",
+      "part": "Distillation: Improving Sample Efficiency",
+      "lines": [
+        775,
+        796
+      ],
+      "keyPoints": [
+        {
+          "text": "Give one model the question twice, the second time with a reference answer or documentation.",
+          "lines": [
+            [
+              777,
+              777
+            ]
+          ]
+        },
+        {
+          "text": "In OPSD the student sees only the task; the teacher role also sees privileged information.",
+          "lines": [
+            [
+              779,
+              779
+            ]
+          ]
+        },
+        {
+          "text": "Privileged information enters only the teacher branch, and stop-gradient means only the student updates.",
+          "lines": [
+            [
+              793,
+              793
+            ]
+          ]
+        },
+        {
+          "text": "At deployment the model never sees the reference answer.",
+          "lines": [
+            [
+              793,
+              793
+            ]
+          ]
+        },
+        {
+          "text": "Check that the extra information really improves the teacher, and hold out samples to protect existing style.",
+          "lines": [
+            [
+              795,
+              795
+            ]
+          ]
+        }
+      ],
+      "words": 408,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch8-15",
+        "ch8-16"
+      ],
+      "hasCode": true,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K38"
+      ]
+    },
+    {
+      "id": "problem-cases",
+      "level": 2,
+      "heading": "From Problem Cases to Post-Training",
+      "part": null,
+      "lines": [
+        797,
+        813
+      ],
+      "keyPoints": [
+        {
+          "text": "Complete tasks give environments, prefixes before errors give decision context, and verifiers check new behavior.",
+          "lines": [
+            [
+              799,
+              799
+            ]
+          ]
+        },
+        {
+          "text": "Evaluation materials map to RL tasks, preference pairs, process labels and multi-dimensional rewards.",
+          "lines": [
+            [
+              803,
+              808
+            ]
+          ]
+        },
+        {
+          "text": "A historical prefix can start a continuation task, with environment state restored when tools run.",
+          "lines": [
+            [
+              810,
+              810
+            ]
+          ]
+        },
+        {
+          "text": "Keep training tasks apart from held-out tasks; split by template or business type to test transfer.",
+          "lines": [
+            [
+              812,
+              812
+            ]
+          ]
+        }
+      ],
+      "words": 278,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C8-K39"
+      ]
+    },
+    {
+      "id": "case1",
+      "level": 3,
+      "heading": "Case 1: A Coding Agent Finishes Prematurely",
+      "part": "From Problem Cases to Post-Training",
+      "lines": [
+        814,
+        835
+      ],
+      "keyPoints": [
+        {
+          "text": "Finishing prematurely means claiming completion unverified, meeting only part of the requirements, or giving up early.",
+          "lines": [
+            [
+              816,
+              816
+            ]
+          ]
+        },
+        {
+          "text": "Stop the trajectory just before the model says done, then check whether a requirement was missed.",
+          "lines": [
+            [
+              818,
+              818
+            ]
+          ]
+        },
+        {
+          "text": "Protected acceptance tests give plus 1 on a pass and minus 1 on a failure.",
+          "lines": [
+            [
+              820,
+              820
+            ]
+          ]
+        },
+        {
+          "text": "For preference pairs, an unsupported claim is rejected; running tests and finishing is chosen; train with DPO and LoRA.",
+          "lines": [
+            [
+              822,
+              822
+            ]
+          ]
+        },
+        {
+          "text": "Evaluate unfinished and finished tasks, or the model may keep verifying forever.",
+          "lines": [
+            [
+              824,
+              824
+            ]
+          ]
+        },
+        {
+          "text": "Written wrap-ups on finished tasks fell from 6 of 8 to 0, a regression the first test missed.",
+          "lines": [
+            [
+              834,
+              834
+            ]
+          ]
+        }
+      ],
+      "words": 745,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "8-17",
+          "stars": 2,
+          "title": "From a \"Premature Completion\" Problem Case to a DPO Fix"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K40"
+      ]
+    },
+    {
+      "id": "case2",
+      "level": 3,
+      "heading": "Case 2: Chinese Quotation Marks",
+      "part": "From Problem Cases to Post-Training",
+      "lines": [
+        836,
+        851
+      ],
+      "keyPoints": [
+        {
+          "text": "Curly quotes apply to Chinese prose; English text, strings, JSON, paths and code keep their own quotes.",
+          "lines": [
+            [
+              838,
+              838
+            ]
+          ]
+        },
+        {
+          "text": "Write the rules as a Skill, then generate inputs and targets with positive and protected samples together.",
+          "lines": [
+            [
+              840,
+              840
+            ]
+          ]
+        },
+        {
+          "text": "Fragments whose scope cannot be determined keep their original text.",
+          "lines": [
+            [
+              840,
+              840
+            ]
+          ]
+        },
+        {
+          "text": "The run used Qwen3-8B with bf16 LoRA for 2 epochs and 256 updates.",
+          "lines": [
+            [
+              844,
+              844
+            ]
+          ]
+        },
+        {
+          "text": "Data came from 16 fragment types, 10 genres and 9 languages: 1,024 train, 256 held-out and 256 boundary samples.",
+          "lines": [
+            [
+              846,
+              846
+            ]
+          ]
+        },
+        {
+          "text": "Exact match was 96.9% held out and 97.7% on the boundary set, with protected regions fully preserved.",
+          "lines": [
+            [
+              848,
+              848
+            ]
+          ]
+        }
+      ],
+      "words": 340,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "8-18",
+          "stars": 2,
+          "title": "Scope-Sensitive Chinese Curly-Quote SFT"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K41"
+      ]
+    },
+    {
+      "id": "case3",
+      "level": 3,
+      "heading": "Case 3: Frequent File-Edit Failures",
+      "part": "From Problem Cases to Post-Training",
+      "lines": [
+        852,
+        869
+      ],
+      "keyPoints": [
+        {
+          "text": "The edit tool needs old_string copied exactly; one space, line break, backslash or Unicode difference breaks the match.",
+          "lines": [
+            [
+              854,
+              854
+            ]
+          ]
+        },
+        {
+          "text": "Compare each link: file bytes, tool return, Harness serialization, model context, model output, decoded string.",
+          "lines": [
+            [
+              856,
+              856
+            ]
+          ]
+        },
+        {
+          "text": "Fix the first link that changed the text; train only when the input was intact.",
+          "lines": [
+            [
+              856,
+              856
+            ]
+          ]
+        },
+        {
+          "text": "Training tasks: verbatim repetition, picking the exact match among similar strings, and writing old_string into a tool call.",
+          "lines": [
+            [
+              858,
+              858
+            ]
+          ]
+        },
+        {
+          "text": "Tool-argument tasks use a full JSON object containing only old_string, with every token supervised.",
+          "lines": [
+            [
+              862,
+              862
+            ]
+          ]
+        },
+        {
+          "text": "Byte-exact held-out accuracy rose from 37.5% to 78.9%, and was 80.1% on the boundary set.",
+          "lines": [
+            [
+              864,
+              864
+            ]
+          ]
+        }
+      ],
+      "words": 574,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "8-19",
+          "stars": 2,
+          "title": "Exact-Copy SFT for Special Strings"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K42"
+      ]
+    },
+    {
+      "id": "takeaways",
+      "level": 2,
+      "heading": "Post-Training Practical Takeaways",
+      "part": null,
+      "lines": [
+        870,
+        897
+      ],
+      "keyPoints": [
+        {
+          "text": "Start from the problem: knowledge gaps, an unstable protocol and poor action choice need different data.",
+          "lines": [
+            [
+              872,
+              872
+            ]
+          ]
+        },
+        {
+          "text": "Stable corpora suit mid-training; timely, cited or deletable facts belong in RAG.",
+          "lines": [
+            [
+              876,
+              876
+            ]
+          ]
+        },
+        {
+          "text": "Fix JSON parse rate and argument completeness with SFT or constrained decoding before scaling RL.",
+          "lines": [
+            [
+              877,
+              877
+            ]
+          ]
+        },
+        {
+          "text": "Watch pass@k, partial progress and within-group reward differences together.",
+          "lines": [
+            [
+              879,
+              879
+            ]
+          ]
+        },
+        {
+          "text": "Before updating, compare sampler and trainer log probabilities, and watch ratio, KL, clip fraction and staleness.",
+          "lines": [
+            [
+              884,
+              884
+            ]
+          ]
+        },
+        {
+          "text": "Validate strategy with context, evidence with RAG and hard limits with programs, then train the model.",
+          "lines": [
+            [
+              892,
+              892
+            ]
+          ]
+        }
+      ],
+      "words": 989,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C8-K43"
+      ]
+    },
+    {
+      "id": "summary",
+      "level": 2,
+      "heading": "Chapter Summary",
+      "part": null,
+      "lines": [
+        898,
+        945
+      ],
+      "keyPoints": [
+        {
+          "text": "If pass@k stays near zero, check knowledge first; if arguments will not parse, try SFT first.",
+          "lines": [
+            [
+              900,
+              900
+            ]
+          ]
+        },
+        {
+          "text": "RL needs executable trajectories and a reward that tells better from worse.",
+          "lines": [
+            [
+              900,
+              900
+            ]
+          ]
+        },
+        {
+          "text": "Invest in data and environments first; rerun the comparison when demonstrations or verification change.",
+          "lines": [
+            [
+              902,
+              902
+            ]
+          ]
+        },
+        {
+          "text": "The main bottlenecks are sample efficiency and consistency between sampling and training.",
+          "lines": [
+            [
+              904,
+              904
+            ]
+          ]
+        },
+        {
+          "text": "Trace each failure to training samples, then run regression checks on independent and old tasks.",
+          "lines": [
+            [
+              906,
+              906
+            ]
+          ]
+        }
+      ],
+      "words": 982,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K44"
+      ]
+    },
+    {
+      "id": "questions",
+      "level": 2,
+      "heading": "Thought Questions",
+      "part": null,
+      "lines": [
+        946,
+        960
+      ],
+      "keyPoints": [
+        {
+          "text": "A fine-tune can improve the target task while harming general tool calling.",
+          "lines": [
+            [
+              948,
+              948
+            ]
+          ]
+        },
+        {
+          "text": "Chat, reasoning and agentic distillation need different material and verification.",
+          "lines": [
+            [
+              950,
+              950
+            ]
+          ]
+        },
+        {
+          "text": "A budget must be split across evaluation, context, prompts, constraints and parameter training.",
+          "lines": [
+            [
+              952,
+              952
+            ]
+          ]
+        },
+        {
+          "text": "A dedicated LoRA suits some personalized abilities, while other information belongs in external knowledge.",
+          "lines": [
+            [
+              954,
+              954
+            ]
+          ]
+        },
+        {
+          "text": "A very low pass@1 can be read together with pass@k, parse rate, progress and failure attribution.",
+          "lines": [
+            [
+              958,
+              958
+            ]
+          ]
+        },
+        {
+          "text": "Raising cluster use with asynchronous sampling must be balanced against policy staleness.",
+          "lines": [
+            [
+              960,
+              960
+            ]
+          ]
+        }
+      ],
+      "words": 451,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C8-K45"
+      ]
+    }
+  ]
+}

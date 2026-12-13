@@ -1,0 +1,86 @@
+{
+ "id": "sft-vs-rl",
+ "heading": "SFT and RL: How Two Training Signals Shape Behavior",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>SFT compares against demonstrated output; RL evaluates generated behavior by reward. GeneralPoints provides a concrete comparison: if a limited set of demonstrations treats the cards J, Q, and K as 10, the model may learn this fixed mapping; changing the card values at test time reveals whether it actually computes according to the current rules.</p>",
+   "lines": [
+    84,
+    84
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 8-2 Comparison of SFT and RL Training Mechanisms</p>",
+   "lines": [
+    86,
+    86
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Dimension</th>\n<th>SFT</th>\n<th>RL</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Direct optimization objective</td>\n<td>Raise the conditional probability of the demonstrated output</td>\n<td>Raise the policy's expected reward</td>\n</tr>\n<tr>\n<td>Source of supervision</td>\n<td>Tokens in the specified response or action</td>\n<td>Trajectories of the current or an existing policy, plus their feedback</td>\n</tr>\n<tr>\n<td>Data form</td>\n<td>Input–output samples, multi-turn demonstrations</td>\n<td>Tasks, states, actions, rewards, and termination conditions</td>\n</tr>\n<tr>\n<td>Main engineering work</td>\n<td>Constructing and filtering demonstrations, configuring loss positions</td>\n<td>Generating rollouts, running environments, scoring, and updating the policy</td>\n</tr>\n<tr>\n<td>What generalization depends on</td>\n<td>Demonstration coverage, foundational capability, training intensity</td>\n<td>Task distribution, reward design, exploration, and optimization stability</td>\n</tr>\n<tr>\n<td>Resource profile</td>\n<td>Offline demonstrations can be reused directly</td>\n<td>Online generation and environment execution may dominate the cost</td>\n</tr>\n<tr>\n<td>Suitable starting point</td>\n<td>High-quality demonstrations exist and task behavior needs to be established</td>\n<td>The model can already produce useful responses or actions, and rewards can be computed from results</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    88,
+    96
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The two objectives can also be understood in terms of probability distributions. If the demonstrations contain several correct ways of writing something, maximum-likelihood training pushes the model to cover all of them, a tendency often called <strong>mass-covering</strong>. RL instead redistributes probability according to reward; given reward differences and the corresponding regularization, probability may concentrate on a few high-reward modes, which shows up as <strong>mode-seeking</strong>. How much diversity ultimately survives also depends on the data, the KL constraint, entropy regularization, and the sampling settings.</p>",
+   "lines": [
+    98,
+    98
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Post-training also affects when a model acts.</strong> If demonstrations repeatedly show &quot;read the repository broadly, then edit,&quot; the model learns that exploration order; if feedback consistently rewards a combination of quick localization, modification, and testing, that behavior is reinforced. When a model switches from reading to editing reflects a trade-off between two payoffs: how much more confidence one more file would buy, and how much useful feedback it would get by changing the code first and running the tests. Chapter 7 observed this difference inside the same Coding Harness: some models read many files before acting, while others started modifying very early.</p>",
+   "lines": [
+    100,
+    100
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Online interaction also offers three kinds of learning opportunity.</p>",
+   "lines": [
+    102,
+    102
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Trying approaches absent from the demonstrations.</strong> The model can combine existing knowledge to propose new paths, and the environment then checks the results. The robotics case in SimpleVLA-RL includes action strategies beyond the demonstrations; later in the chapter we will use that task to explain how exploration produces effective behavior.</li></ul>",
+   "lines": [
+    104,
+    104
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Exploiting tasks where verification is easier than generation.</strong> Math answers, code tests, and formal proofs can be checked by the corresponding verifiers. The model can solve the problem, write the code, or produce the proof itself, then receive a reward according to the verification result. Which conditions the verifier covers also determines which behaviors the model will optimize toward.</li></ul>",
+   "lines": [
+    105,
+    105
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Learning on the states the policy actually reaches.</strong> Once the model deviates from the demonstrations it enters new states, and its subsequent actions change accordingly; this is called <strong>covariate shift</strong>. Under the corresponding assumptions of classic sequential imitation learning, the error bound may grow as <math><msup><mi>T</mi><mn class=\"tml-med-pad\">2</mn></msup></math> with trajectory length <math><mi>T</mi></math>; by aggregating online data that covers the states the policy visits, the bound can be improved to grow linearly in <math><mi>T</mi></math>. On-Policy Distillation, later in this chapter, uses contexts generated by the current policy and then adds the teacher's dense supervision.</li></ul>",
+   "lines": [
+    106,
+    106
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The training pipeline can thus unfold step by step: first establish usable capability and a behavioral protocol, then improve performance through a loop of generation, verification, and updating. The next two sections, on classic RL and pre-training basics, fill in background; you can also skip ahead to the Mid-training section, which continues with the specifics of data selection.</p>",
+   "lines": [
+    108,
+    108
+   ]
+  }
+ ]
+}

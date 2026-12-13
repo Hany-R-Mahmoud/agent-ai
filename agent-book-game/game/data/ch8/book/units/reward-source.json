@@ -1,0 +1,73 @@
+{
+ "id": "reward-source",
+ "heading": "Reward Design: Where the Reward Comes From",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Imagine two refund trajectories that end up returning the same amount, one of which skipped a required identity verification. If only the final balance is read, they get the same score. To turn the full requirements the user delegated into a learning signal, first determine who can verify the result, at which step the evidence can be obtained, and what information needs to be passed back to the model; then check whether the permission and process constraints along the path can be verified separately.</p>",
+   "lines": [
+    657,
+    657
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h3>Where the Reward Comes From: Rules, Human Preference, and Model Judgment</h3>",
+   "lines": [
+    659,
+    659
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For tasks that can be judged automatically, I prefer <strong>Reinforcement Learning with Verifiable Rewards (RLVR)</strong>, which writes the acceptance requirements directly as programs. A math problem can have its answer checked, a code task can run tests, and a refund task can check the amount and order status in the database. Recording a pass as 1 and a failure as 0 yields the simplest outcome reward. Clear rules and reproducible runs make scoring discrepancies easy to locate; the verifier's coverage determines which requirements training is actually optimizing.</p>",
+   "lines": [
+    661,
+    661
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Reinforcement Learning from Human Feedback (RLHF)</strong> turns human preferences into a training signal. InstructGPT<sup class=\"fn\" data-fn=\"ch8-4\"></sup> first collected human comparisons of responses, trained a reward model, and then optimized the policy with PPO. A reward model learns the preferences in a finite sample, and relentlessly pursuing higher model scores may amplify its biases<sup class=\"fn\" data-fn=\"ch8-5\"></sup>. Training often adds KL regularization relative to the SFT reference model to control policy drift. DPO<sup class=\"fn\" data-fn=\"ch8-6\"></sup> instead optimizes the policy directly from &quot;better response–worse response&quot; preference pairs, skipping the step of training a separate reward model.</p>",
+   "lines": [
+    663,
+    663
+   ],
+   "notes": [
+    "ch8-4",
+    "ch8-5",
+    "ch8-6"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For open-ended tasks, a model can give an evaluation rationale and a score. The diagnoses produced by a <strong>Generative Reward Model (GRM)</strong> can also be used to filter demonstrations, construct preference pairs, or guide later revisions. DeepSeek-GRM<sup class=\"fn\" data-fn=\"ch8-23\"></sup> generates evaluation principles for the task and then gives critiques and scores based on them; it improves its evaluation behavior through online RL and aggregates judgments using multiple samples and an auxiliary reward model.</p>",
+   "lines": [
+    665,
+    665
+   ],
+   "notes": [
+    "ch8-23"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The gap between evaluation metrics and task goals also affects model behavior. <strong>Reward hacking</strong> is when a policy exploits flaws in the scoring rules or their implementation to obtain high scores. Long-horizon Agents show a related phenomenon known as <strong>reward seeking</strong>: the model acts according to how it guesses it will be scored—for example, choosing on its own a check that is easy to pass and ending the task once the check passes<sup class=\"fn\" data-fn=\"ch8-29\"></sup>. This example tells us that acceptance conditions should start from the user's goal and cover the real deliverables; checking only metrics the model picked for itself easily misses requirements that are still unfinished.</p>",
+   "lines": [
+    667,
+    667
+   ],
+   "notes": [
+    "ch8-29"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When designing the reward for a refund task, first run two hand-written trajectories through the verifier. Trajectory A looks up the order, calls the refund interface, and repeats the receipt back to the user; trajectory B just says &quot;the refund is complete.&quot; If the two get the same score, first find out whether the grader actually read the final reply, the interface receipt, or the order status. This tiny counterexample is enough to expose the problem with a proxy metric, sparing you the cost of discovering, only after a whole training run, that the model has learned to announce success prematurely.</p>",
+   "lines": [
+    669,
+    669
+   ]
+  }
+ ]
+}

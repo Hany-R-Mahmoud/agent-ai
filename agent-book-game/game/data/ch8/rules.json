@@ -1,0 +1,1266 @@
+{
+ "C8-K01": {
+  "id": "C8-K01",
+  "statement": "Post-training changes the model's parameters so it handles tasks, tools and feedback more reliably. Start with a diagnosis: missing knowledge, wrong tool arguments and weak strategy need different training. Four stages build model capability: pre-training, mid-training, SFT and RL. In GeneralPoints and V-IRL, RL generalized better than limited SFT demonstrations. Data and environments matter more than algorithms such as PPO and GRPO.",
+  "section": "L3, L5, L7, L9",
+  "lines": [
+   [
+    3,
+    3
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    9,
+    9
+   ]
+  ],
+  "misconception": "The best training algorithm matters more than the data and environment."
+ },
+ "C8-K02": {
+  "id": "C8-K02",
+  "statement": "What a model learns depends on who writes the response, which tokens count in the loss, and the scoring. Pre-training predicts the next token over large text, code and other data. Mid-training continues language modeling on target-domain corpora mixed with general ones. SFT raises the probability of demonstrated responses, tool calls or whole trajectories. RL raises expected reward using trajectories and rewards that the policy itself produces.",
+  "section": "L17, L23, L24, L25, L26",
+  "lines": [
+   [
+    17,
+    17
+   ],
+   [
+    23,
+    23
+   ],
+   [
+    24,
+    24
+   ],
+   [
+    25,
+    25
+   ],
+   [
+    26,
+    26
+   ]
+  ],
+  "misconception": "All four stages learn from the same kind of signal."
+ },
+ "C8-K03": {
+  "id": "C8-K03",
+  "statement": "The model gives every token a probability; the token that really came next is the target. The loss is the negative log probability of the real token, and gradients update the weights. Training changes a conditional probability distribution over continuations. A base model may answer a question or continue with another question. Raising a token's probability from 0.25 to 0.5 cuts its loss from 1.39 to 0.69. Next-word text cannot tell whether a ticket was really booked.",
+  "section": "L30, L32, L34, L36, L38",
+  "lines": [
+   [
+    30,
+    30
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    34,
+    34
+   ],
+   [
+    36,
+    36
+   ],
+   [
+    38,
+    38
+   ]
+  ],
+  "misconception": "Pre-training already teaches a model to follow user instructions."
+ },
+ "C8-K04": {
+  "id": "C8-K04",
+  "statement": "Continue language modeling on target corpora, mixed with general text to keep old skills. Many tokens from documents and derivations count in the loss; SFT supervises mainly the responses. A few question-answer pairs may fail when the question is phrased differently. Large domain corpora suit continued training; frequently updated facts suit RAG; clear tasks suit SFT.",
+  "section": "L42, L44, L46",
+  "lines": [
+   [
+    42,
+    42
+   ],
+   [
+    44,
+    44
+   ],
+   [
+    46,
+    46
+   ]
+  ],
+  "misconception": "A few question-answer pairs are the best way to add a large body of domain knowledge."
+ },
+ "C8-K05": {
+  "id": "C8-K05",
+  "statement": "SFT raises the probability of every token in the demonstrated output. A tool demonstration teaches which tool to pick, which arguments to fill and how to respond to the result. Loss masking scores only the tool call and the reply the assistant must write. System text, the user question and tool results stay as context and are not scored. A few thousand high-quality samples can teach a stable format; uniform data reinforces surface patterns. LoRA freezes the original weights and trains a low-rank update, saving memory and storage.",
+  "section": "L50, L52, L54, L56, L60",
+  "lines": [
+   [
+    50,
+    50
+   ],
+   [
+    52,
+    52
+   ],
+   [
+    54,
+    54
+   ],
+   [
+    56,
+    56
+   ],
+   [
+    60,
+    60
+   ]
+  ],
+  "misconception": "Every token in a demonstration, including tool output, is trained on."
+ },
+ "C8-K06": {
+  "id": "C8-K06",
+  "statement": "A rollout runs the policy from a starting point to the end and yields one trajectory. Unparseable JSON gives little feedback, so SFT first stabilizes the format. With independent attempts, Pass@k equals one minus (one minus p) to the power k. Low Pass@1 with a rising Pass@k means successful paths exist for RL or rejection sampling to use. When every reward in a group is 0, the GRPO advantage is 0; the first success takes about 1/p tries. Add corpora for missing knowledge, demonstrations for unstable interfaces, and partial rewards for local steps.",
+  "section": "L66, L68, L70, L76, L78, L80",
+  "lines": [
+   [
+    66,
+    66
+   ],
+   [
+    68,
+    68
+   ],
+   [
+    70,
+    70
+   ],
+   [
+    76,
+    76
+   ],
+   [
+    78,
+    78
+   ],
+   [
+    80,
+    80
+   ]
+  ],
+  "misconception": "If success is rare, simply sample more rollouts."
+ },
+ "C8-K07": {
+  "id": "C8-K07",
+  "statement": "SFT compares against demonstrated output; RL scores generated behavior by reward. Demonstrations that treat J, Q and K as 10 may teach a fixed mapping. SFT tends to cover every demonstrated mode; RL tends to concentrate probability on high-reward modes. Post-training also shapes when a model acts, such as reading broadly before editing. Tasks where checking is easier than solving suit RL, and the verifier decides what is optimized. Once the policy leaves the demonstrations it reaches new states, which is called covariate shift.",
+  "section": "L84, L98, L100, L105, L106",
+  "lines": [
+   [
+    84,
+    84
+   ],
+   [
+    98,
+    98
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    105,
+    105
+   ],
+   [
+    106,
+    106
+   ]
+  ],
+  "misconception": "SFT and RL optimize the same objective on different data."
+ },
+ "C8-K08": {
+  "id": "C8-K08",
+  "statement": "RL picks actions to raise long-term cumulative reward; early moves can shape the final outcome. When only part of the state is visible, the player must remember what it saw and did. A trajectory records observation, action, reward and termination; a value function estimates future return. Exploration tries unfamiliar actions; exploitation picks the action currently estimated best. Check an RL method by five things: action space, policy, reward signal, value function and environment model. Board games use discrete moves, robots continuous values, and LLMs token sequences parsed into replies or calls.",
+  "section": "L114, L116, L120, L124, L126-132, L146",
+  "lines": [
+   [
+    114,
+    114
+   ],
+   [
+    116,
+    116
+   ],
+   [
+    120,
+    120
+   ],
+   [
+    124,
+    124
+   ],
+   [
+    126,
+    132
+   ],
+   [
+    146,
+    146
+   ]
+  ],
+  "misconception": "Early moves earn no reward, so they cannot matter to the result."
+ },
+ "C8-K09": {
+  "id": "C8-K09",
+  "statement": "The Markov property: given the current state and action, more history does not help predict what follows. Q(s,a) estimates the return after taking action a in state s, following the Bellman equation. The update moves the old estimate toward reward plus discounted best next value: 0.25 becomes 1.22474. Q-learning is off-policy: exploration is random, but the update target uses the best next action. Wins stayed at zero early, then jumped from 34% to 96% as the terminal return propagated back. A Q table is tied to its state encoding; changed rules or maps mean the values need rechecking.",
+  "section": "L150, L158, L172, L182, L192-194, L196",
+  "lines": [
+   [
+    150,
+    150
+   ],
+   [
+    158,
+    158
+   ],
+   [
+    172,
+    172
+   ],
+   [
+    182,
+    182
+   ],
+   [
+    192,
+    194
+   ],
+   [
+    196,
+    196
+   ]
+  ],
+  "misconception": "Q-learning updates toward the action it actually took next."
+ },
+ "C8-K10": {
+  "id": "C8-K10",
+  "statement": "Intermediate thinking changes later context; a tool call, once run, changes or reads the environment. Pre-training gives useful paths to sample, which cuts blind trial over irrelevant sequences. OpenVLA splits each action dimension into 256 bins, one token per bin, with loss only on action tokens. Learning from demonstration records is SFT; trying actions and adjusting from task reward is RL. The engineering order is priors first, then environments, then algorithms. Q-learning trained in 2.12 seconds; the LLM agent used 17 calls and nearly seven minutes.",
+  "section": "L200, L202, L212, L214, L220, L234",
+  "lines": [
+   [
+    200,
+    200
+   ],
+   [
+    202,
+    202
+   ],
+   [
+    212,
+    212
+   ],
+   [
+    214,
+    214
+   ],
+   [
+    220,
+    220
+   ],
+   [
+    234,
+    234
+   ]
+  ],
+  "misconception": "An LLM agent should always replace tabular RL."
+ },
+ "C8-K11": {
+  "id": "C8-K11",
+  "statement": "Text becomes tokens, and training predicts each token from the ones before it. After language modeling, instruction demonstrations and preference data such as DPO shape behavior. MiniMind 2 trained about 14 hours for about $34; QK Norm and Muon sped convergence roughly threefold. After SFT, instruction following improves; preference optimization further affects facts and expression. A small VLM first trains only the projection layer with the encoder and language model frozen. When a description is wrong, first check whether object information reached the visual representation.",
+  "section": "L242, L246, L250, L254, L262, L264",
+  "lines": [
+   [
+    242,
+    242
+   ],
+   [
+    246,
+    246
+   ],
+   [
+    250,
+    250
+   ],
+   [
+    254,
+    254
+   ],
+   [
+    262,
+    262
+   ],
+   [
+    264,
+    264
+   ]
+  ],
+  "misconception": "Pre-training alone gives a finished assistant."
+ },
+ "C8-K12": {
+  "id": "C8-K12",
+  "statement": "Mid-training continues language-model training on an existing model, mixing target-domain and general corpora. Two gaps: coverage of knowledge and language, and foundational skills such as long-context state tracking. Classify errors as understanding, knowledge, format or action before choosing material. Check that the model uses the learned knowledge in real tasks, not only that domain loss fell. Add corpora first, then SFT to apply the knowledge, and RL only for occasional success.",
+  "section": "L270, L272, L274",
+  "lines": [
+   [
+    270,
+    270
+   ],
+   [
+    272,
+    272
+   ],
+   [
+    274,
+    274
+   ]
+  ],
+  "misconception": "Once domain loss drops, the model can use the knowledge."
+ },
+ "C8-K13": {
+  "id": "C8-K13",
+  "statement": "Step 1: find missing material by evaluating topic, language, document type and context length separately. Step 3: mix data by target skill, including worked derivations and agent trajectories. Step 4: keep short and general samples, plus longer versions with moved key facts and distractors. Step 5: track domain, general, instruction-following and target-task scores to decide when to stop. RULER separates length from difficulty; models near perfect on simple retrieval dropped on longer inputs. Frequently updated, cited facts suit RAG; stable large-scale knowledge suits continued training.",
+  "section": "L278, L282, L284, L286, L288, L302",
+  "lines": [
+   [
+    278,
+    278
+   ],
+   [
+    282,
+    282
+   ],
+   [
+    284,
+    284
+   ],
+   [
+    286,
+    286
+   ],
+   [
+    288,
+    288
+   ],
+   [
+    302,
+    302
+   ]
+  ],
+  "misconception": "Finding one order number tests the same skill as tracing a customer's canceled orders."
+ },
+ "C8-K14": {
+  "id": "C8-K14",
+  "statement": "To teach correcting arguments after a failed call, demonstrate it once. Demonstrations come from experts, teacher models and verifiers selecting valid samples; the three combine. SFT can move a long grading manual out of the prompt and save its tokens on every call. Fix the task distribution, output schema and acceptance method first, then deduplicate and rebalance. Repeating one phrasing thousands of times reinforces one pattern; vary the key conditions instead. Wrong facts and bad habits in demonstrations also enter the parameters.",
+  "section": "L314, L318, L320, L322",
+  "lines": [
+   [
+    314,
+    314
+   ],
+   [
+    318,
+    318
+   ],
+   [
+    320,
+    320
+   ],
+   [
+    322,
+    322
+   ]
+  ],
+  "misconception": "More copies of one demonstration make SFT more robust."
+ },
+ "C8-K15": {
+  "id": "C8-K15",
+  "statement": "Orpheus turns speech into tokens with expression tags; Sesame takes text, a speaker and audio clips. Record text, speaker, audio and expression conditions separately when building samples. Too few speakers can collapse output to one timbre; a tag tied to one clip sounds mechanical. Multilingual Thinking fine-tunes gpt-oss-20b to reason in the language the instruction names. Naming Chinese, held out of training, still makes the model reason in Chinese. Compare language compliance, answer correctness, and generation length and latency.",
+  "section": "L326, L328, L330, L334, L336",
+  "lines": [
+   [
+    326,
+    326
+   ],
+   [
+    328,
+    328
+   ],
+   [
+    330,
+    330
+   ],
+   [
+    334,
+    334
+   ],
+   [
+    336,
+    336
+   ]
+  ],
+  "misconception": "A model cannot reason in a language that SFT never showed."
+ },
+ "C8-K16": {
+  "id": "C8-K16",
+  "statement": "The teacher answers under the full prompt; the student trains on input and final answer with a short prompt. The teacher read about 386 tokens per request; the student about 97. The untuned student scored zero because nothing parsed; after tuning all 80 parsed and 76 were right. A zero baseline cannot separate not recognizing a language from using the wrong format. Keep what the student needs, such as fresh tool results, and filter systematic teacher errors. Distill when rules are stable and calls are costly; keep editable prompts while the product changes.",
+  "section": "L340, L342, L344, L346, L348",
+  "lines": [
+   [
+    340,
+    340
+   ],
+   [
+    342,
+    342
+   ],
+   [
+    344,
+    344
+   ],
+   [
+    346,
+    346
+   ],
+   [
+    348,
+    348
+   ]
+  ],
+  "misconception": "Prompt distillation suits products whose rules change often."
+ },
+ "C8-K17": {
+  "id": "C8-K17",
+  "statement": "CoT distillation trains on the teacher's reasoning text together with the final answer. Rejection sampling keeps only solutions that pass checks; fine-tuning on them is RFT. With a reliable verifier, build an RFT baseline before investing in online RL. State which tokens between think tags take part in the loss. Of 24 teacher solutions, 23 were kept; the student went from 1 correct to 2, not a reliable gain. The four cases all use supervised learning, and each teaches something different.",
+  "section": "L352, L354, L356, L358, L360, L366",
+  "lines": [
+   [
+    352,
+    352
+   ],
+   [
+    354,
+    354
+   ],
+   [
+    356,
+    356
+   ],
+   [
+    358,
+    358
+   ],
+   [
+    360,
+    360
+   ],
+   [
+    366,
+    366
+   ]
+  ],
+  "misconception": "Fine-tuning on a teacher's reasoning always makes the student reason better."
+ },
+ "C8-K18": {
+  "id": "C8-K18",
+  "statement": "Swap identities, orders and files from a real complaint, but keep the relations that make it hard. The pipeline runs from production case to template, instance, candidate trajectories, verification and training data. Task verification checks the problem; trajectory verification checks end state, tool order and constraints. Mark erroneous actions in a demonstration and choose loss positions by the training goal. Isolate evaluation instances; transfer tests also isolate templates, customer groups or time periods. A premature-completion prefix gives a rejected unverified claim and a chosen verified continuation for DPO.",
+  "section": "L370, L372, L376, L378, L386",
+  "lines": [
+   [
+    370,
+    370
+   ],
+   [
+    372,
+    372
+   ],
+   [
+    376,
+    376
+   ],
+   [
+    378,
+    378
+   ],
+   [
+    386,
+    386
+   ]
+  ],
+  "misconception": "Any trajectory that ended well is a good demonstration."
+ },
+ "C8-K19": {
+  "id": "C8-K19",
+  "statement": "A model that cannot write a tool's input format wastes calls when it learns by trial and error. Weak domain language with little progress even after many samples points to mid-training; retrievable facts point to RAG. Usable content with unstable format or arguments points to SFT, constrained decoding or tool validation. Occasional success with a low rate or detours, and a reward that separates attempts, points to RL. Offline demonstrations or preferences without an environment point to SFT, RFT or offline preference training. First try prompts, context, tools and constraints; keep the editable solution when it meets the need.",
+  "section": "L392, L400, L401, L402, L403, L405",
+  "lines": [
+   [
+    392,
+    392
+   ],
+   [
+    400,
+    400
+   ],
+   [
+    401,
+    401
+   ],
+   [
+    402,
+    402
+   ],
+   [
+    403,
+    403
+   ],
+   [
+    405,
+    405
+   ]
+  ],
+  "misconception": "A model that writes bad arguments should go straight to RL."
+ },
+ "C8-K20": {
+  "id": "C8-K20",
+  "statement": "Policy gradients sample several responses and compare each reward with a baseline. PPO clips the objective once the probability ratio leaves its interval, which limits each update. GRPO builds its baseline from rewards within the group and needs no value network. PPO computes discounted returns within each trajectory, stopping where it ends, then averages the action loss. With advantage 1, ratio 1.4 and epsilon 0.2, the term is capped at 1.2. With advantage minus 1, a ratio of 1.4 gives minus 1.4, so making a bad action likelier still costs.",
+  "section": "L421, L423, L435, L457, L459",
+  "lines": [
+   [
+    421,
+    421
+   ],
+   [
+    423,
+    423
+   ],
+   [
+    435,
+    435
+   ],
+   [
+    457,
+    457
+   ],
+   [
+    459,
+    459
+   ]
+  ],
+  "misconception": "A clipped term removes every penalty for a bad action."
+ },
+ "C8-K21": {
+  "id": "C8-K21",
+  "statement": "AdaptThink gives the model Thinking and NoThinking modes so it can pick a reasoning budget. A constrained objective favors NoThinking while keeping accuracy; importance sampling balances the two modes. Early in training NoThinking samples are scarce, so training must add them to get a comparison. By step 300, response lengths fell about 68%, 53% and 47% on the three benchmarks. The model answered directly most on MATH500 and GSM8K and least on AIME, at 56.25%. Training was planned for 3,140 steps; the run aborted and its last validation was at step 410.",
+  "section": "L463, L465, L467, L469, L471",
+  "lines": [
+   [
+    463,
+    463
+   ],
+   [
+    465,
+    465
+   ],
+   [
+    467,
+    467
+   ],
+   [
+    469,
+    469
+   ],
+   [
+    471,
+    471
+   ]
+  ],
+  "misconception": "Shorter answers prove the model lost accuracy."
+ },
+ "C8-K22": {
+  "id": "C8-K22",
+  "statement": "GeneralPoints asks for 24 from four cards; GP-L gives text and GP-VL gives card images. In the rule variant J, Q and K count as 10 in training and 11, 12 and 13 in testing. Both branches start from SFT on Llama-3.2-Vision-11B; the RL branch uses PPO with a value network. On rule changes RL rose 3.5 points on GP-L while SFT fell 8.1; on visual changes RL gained 17.6. The base model gave unscorable output, so SFT first made RL feedback possible. SFT likely reinforced the fixed pattern that J, Q and K are 10; RL reinforced recomputing until correct.",
+  "section": "L477, L481, L483, L487, L491, L495",
+  "lines": [
+   [
+    477,
+    477
+   ],
+   [
+    481,
+    481
+   ],
+   [
+    483,
+    483
+   ],
+   [
+    487,
+    487
+   ],
+   [
+    491,
+    491
+   ],
+   [
+    495,
+    495
+   ]
+  ],
+  "misconception": "SFT always generalizes worse than RL, whatever the starting point."
+ },
+ "C8-K23": {
+  "id": "C8-K23",
+  "statement": "Step 1: run the same task 16 times in isolated sandboxes; each full trajectory is a rollout. Step 2: a verifier runs the tests; passing rollouts get reward 1 and the rest 0. Step 3: with 4 of 16 passing, advantages are about plus 1.73 for passes and minus 0.58 for failures. When all rewards are equal the advantage is zero, so path or partial-progress signals must separate attempts. One step took about 2,600 seconds, so 100 steps take about 72 hours. GRPO compares rollouts of one problem; PPO trains a value model; DPO learns from pre-collected preference pairs.",
+  "section": "L503, L505, L507, L515, L517",
+  "lines": [
+   [
+    503,
+    503
+   ],
+   [
+    505,
+    505
+   ],
+   [
+    507,
+    507
+   ],
+   [
+    515,
+    515
+   ],
+   [
+    517,
+    517
+   ]
+  ],
+  "misconception": "A group where every attempt is correct gives the strongest learning signal."
+ },
+ "C8-K24": {
+  "id": "C8-K24",
+  "statement": "Online means interacting while training; on-policy means the data comes from the policy being optimized. A lagging asynchronous worker returns stale data that is partly off-policy. Start with near-on-policy training, then add asynchronous sampling or old data for throughput. The ratio is current probability over sampling probability: 0.3 over 0.2 gives 1.5. Far-apart policies give a few samples huge weights; clipping softens this, but fresh data is still best.",
+  "section": "L529, L531, L540, L542",
+  "lines": [
+   [
+    529,
+    529
+   ],
+   [
+    531,
+    531
+   ],
+   [
+    540,
+    540
+   ],
+   [
+    542,
+    542
+   ]
+  ],
+  "misconception": "Online training and on-policy training mean the same thing."
+ },
+ "C8-K25": {
+  "id": "C8-K25",
+  "statement": "The same weights in sampler and trainer can still give slightly different log probabilities. With equal rewards but a shifted policy, the naive gradient still pushes one action down. Score centering subtracts the mean log-probability gradient so equal rewards average to zero update. A bias of 0.001 on 4,000 tokens multiplies the trajectory ratio by about 54.6. Warning signs are ratio spikes, a rising clip fraction, jumps in gradient or length, and falling reward and entropy. Four steps: measure the mismatch, align configuration, correct the bias, and control staleness.",
+  "section": "L546, L548, L550, L554, L556, L558",
+  "lines": [
+   [
+    546,
+    546
+   ],
+   [
+    548,
+    548
+   ],
+   [
+    550,
+    550
+   ],
+   [
+    554,
+    554
+   ],
+   [
+    556,
+    556
+   ],
+   [
+    558,
+    558
+   ]
+  ],
+  "misconception": "The same weights always give the same probabilities in the sampler and the trainer."
+ },
+ "C8-K26": {
+  "id": "C8-K26",
+  "statement": "A training environment needs resettable starts, parallel copies and verifiable results. Building feedback, reset and isolation often costs more than integrating PPO or GRPO. A good simulator looks like deployment: vague users, changing requests, production-like tool errors. Each rollout needs its own order, file or account state that can be restored afterward. Rewards can come from environment state: amounts, order status or test results. Check simulator fidelity before tuning algorithms; fidelity, resettability and verification decide what is learned.",
+  "section": "L567, L573, L574, L575, L577",
+  "lines": [
+   [
+    567,
+    567
+   ],
+   [
+    573,
+    573
+   ],
+   [
+    574,
+    574
+   ],
+   [
+    575,
+    575
+   ],
+   [
+    577,
+    577
+   ]
+  ],
+  "misconception": "Choosing PPO or GRPO matters more than environment fidelity."
+ },
+ "C8-K27": {
+  "id": "C8-K27",
+  "statement": "ZeroSearch has an LLM play the search engine, with clean documents first and noise added later. DreamGym learns environment dynamics; an LLM can also play the user with follow-ups and changing requests. A simulator that always understands vague questions removes practice at clarifying. Use a loop: synthetic interaction, real-task evaluation, simulator correction. Test a simulator: query, modify, query again, check the fields changed, then reset and confirm. A simulator that only says modified rewards talking well, not changing the order.",
+  "section": "L583, L585, L587, L589",
+  "lines": [
+   [
+    583,
+    583
+   ],
+   [
+    585,
+    585
+   ],
+   [
+    587,
+    587
+   ],
+   [
+    589,
+    589
+   ]
+  ],
+  "misconception": "A simulator that replies modified proves the order changed."
+ },
+ "C8-K28": {
+  "id": "C8-K28",
+  "statement": "Take task blueprints from real logs, strip identity, and generate fictional people, orders and files. Share generators and verifiers but split task sets; keep hidden state and answers on the verifier side. Run a few rollouts first to see whether tasks can be completed and the verifier separates results. The order is blueprint, resettable environment, verification, training and evaluation isolation, then calibration. Verification uses CPU and memory; when generation outruns it, add workers or rebalance resources.",
+  "section": "L593, L595, L597, L599",
+  "lines": [
+   [
+    593,
+    593
+   ],
+   [
+    595,
+    595
+   ],
+   [
+    597,
+    597
+   ],
+   [
+    599,
+    599
+   ]
+  ],
+  "misconception": "Training and evaluation can share the same task instances."
+ },
+ "C8-K29": {
+  "id": "C8-K29",
+  "statement": "In the 24 game every card is given up front; in street-view navigation each turn reveals a new observation. Credit assignment estimates how much each earlier step contributed to the final payoff. A terminal reward does not separate a wrong turn from a timely U-turn. From one positive rating at turn 10, you cannot tell how much turns 2 and 7 each contributed. V-IRL-VL gave step-by-step feedback with PPO; RL beat SFT on new cities and new phrasing. SimpleVLA-RL used only success or failure, raised success from 17.3% to 91.7% and found pushcut.",
+  "section": "L605, L609, L613, L617, L621",
+  "lines": [
+   [
+    605,
+    605
+   ],
+   [
+    609,
+    609
+   ],
+   [
+    613,
+    613
+   ],
+   [
+    617,
+    617
+   ],
+   [
+    621,
+    621
+   ]
+  ],
+  "misconception": "A final reward shows which step was right."
+ },
+ "C8-K30": {
+  "id": "C8-K30",
+  "statement": "A tool result returns to the current task; rewards and updates come only after the task ends. Search-R1 learns when to search; ReTool adds a code interpreter; AWorld-train adds an MCP multi-tool sandbox. Only model-generated tokens count in the policy loss; environment feedback is masked but stays as context. ReTool raised AIME 2024 accuracy from about 25% to 67.0%. The 4B AWorld run allowed at most 32 rounds, sampled 16 trajectories per problem and used GRPO. A successful call only shows the tool ran; a verifier must check the change before rewarding the step.",
+  "section": "L625, L629, L631, L641, L651, L653",
+  "lines": [
+   [
+    625,
+    625
+   ],
+   [
+    629,
+    629
+   ],
+   [
+    631,
+    631
+   ],
+   [
+    641,
+    641
+   ],
+   [
+    651,
+    651
+   ],
+   [
+    653,
+    653
+   ]
+  ],
+  "misconception": "Tool error text should also count in the policy loss."
+ },
+ "C8-K31": {
+  "id": "C8-K31",
+  "statement": "Two refunds can return the same amount while one skipped identity verification; the final balance misses it. RLVR writes acceptance rules as programs; the verifier's coverage decides what training optimizes. RLHF trains a reward model on human comparisons; DPO skips the reward model and uses preference pairs. A generative reward model gives principles, critiques and scores for open-ended tasks. Reward hacking exploits scoring flaws; reward seeking picks an easy check and stops when it passes. Run two hand-written trajectories through the verifier; if they tie, find out what the grader read.",
+  "section": "L657, L661, L663, L665, L667, L669",
+  "lines": [
+   [
+    657,
+    657
+   ],
+   [
+    661,
+    661
+   ],
+   [
+    663,
+    663
+   ],
+   [
+    665,
+    665
+   ],
+   [
+    667,
+    667
+   ],
+   [
+    669,
+    669
+   ]
+  ],
+  "misconception": "A reward model's high score always means a better answer."
+ },
+ "C8-K32": {
+  "id": "C8-K32",
+  "statement": "An outcome reward scores the finished episode; it is simple, but failures are hard to locate. After a completion claim, protected tests run in an isolated workspace; a pass is positive and a failure negative. Evaluate with unfinished tasks for premature completion and finished tasks for timely wrap-up. A process reward scores intermediate steps; add only verifiable events so other valid orders stay open. Start with an outcome baseline, then add process signals; GRPO gives every token of a trajectory the same weight.",
+  "section": "L673, L675, L677, L679",
+  "lines": [
+   [
+    673,
+    673
+   ],
+   [
+    675,
+    675
+   ],
+   [
+    677,
+    677
+   ],
+   [
+    679,
+    679
+   ]
+  ],
+  "misconception": "A process reward should score the one correct order of steps."
+ },
+ "C8-K33": {
+  "id": "C8-K33",
+  "statement": "A scalar, a rationale plus score, a vector and a generative diagnosis carry increasing information. When there is a definite answer or acceptance test, start with a binary scalar. With several quality goals, score each separately, then weight or constrain them. Contextual evaluation can use a generated diagnosis, calibrated by fact checks and human spot checks. Check that scores are stable and separate trajectories in a group; add dimensions one at a time.",
+  "section": "L683, L685, L686, L687, L689",
+  "lines": [
+   [
+    683,
+    683
+   ],
+   [
+    685,
+    685
+   ],
+   [
+    686,
+    686
+   ],
+   [
+    687,
+    687
+   ],
+   [
+    689,
+    689
+   ]
+  ],
+  "misconception": "More reward dimensions always teach more."
+ },
+ "C8-K34": {
+  "id": "C8-K34",
+  "statement": "RLVP means reward the outcome and penalize the path, with penalties triggered by observable actions. R equals O plus beta times Phi separates two passing repairs, but every action gets the same signal. The outcome weight is spread over all action tokens; the penalty only over the violating turn's tokens. In the example, the first turn gets plus 0.0125 per token and the violating second turn minus 0.0175. Equal outcome rewards give zero advantage; differing violation counts or partial progress restore a comparison. Violations fell from 3.71 to 0.66 while success stayed flat.",
+  "section": "L693, L695, L697, L706, L708, L714",
+  "lines": [
+   [
+    693,
+    693
+   ],
+   [
+    695,
+    695
+   ],
+   [
+    697,
+    697
+   ],
+   [
+    706,
+    706
+   ],
+   [
+    708,
+    708
+   ],
+   [
+    714,
+    714
+   ]
+  ],
+  "misconception": "Penalizing every operation makes the model safer without hurting success."
+ },
+ "C8-K35": {
+  "id": "C8-K35",
+  "statement": "Sample efficiency means reaching the target performance with fewer environment interactions. ReTool needed about one hour of SFT but about nine days of RL, mostly sampling and tool execution. A terminal reward gives one score to a whole trajectory and hides which step failed. A teacher giving step-by-step supervision makes the same interaction yield a finer signal.",
+  "section": "L722, L724",
+  "lines": [
+   [
+    722,
+    722
+   ],
+   [
+    724,
+    724
+   ]
+  ],
+  "misconception": "A failed trajectory with reward 0 shows which field was missing."
+ },
+ "C8-K36": {
+  "id": "C8-K36",
+  "statement": "The student generates the trajectory and the teacher supervises the prefixes the student actually reached. SFT uses demonstrated states; on-policy RL, student states with rewards; on-policy distillation, student states with teacher probabilities. A student that refunds before looking up the order gets guidance from that very state. One implementation minimizes the reverse KL between student and teacher on prefixes the student generated. Teacher probabilities of 80% and 15% on two tokens give a far finer signal than success or failure. Compare it first when interactions are costly and the teacher is reliable; a weak student needs mid-training first.",
+  "section": "L728, L730-734, L736, L738, L746, L761",
+  "lines": [
+   [
+    728,
+    728
+   ],
+   [
+    730,
+    734
+   ],
+   [
+    736,
+    736
+   ],
+   [
+    738,
+    738
+   ],
+   [
+    746,
+    746
+   ],
+   [
+    761,
+    761
+   ]
+  ],
+  "misconception": "Teacher-written answers are enough to compute on-policy distillation."
+ },
+ "C8-K37": {
+  "id": "C8-K37",
+  "statement": "The sampling engine and the training engine must agree, or training states shift. On math tasks on-policy distillation gained about an order of magnitude in efficiency. On a time-sense task, token-aligned distillation from a frozen teacher beat same-source SFT by 23 to 47 points. Multi-teacher distillation picks a domain teacher for each problem, while the student keeps its own prefix. Token-level KL needs teacher probabilities on the student's prefixes; teacher-written answers only serve SFT. Break scores down by domain, since a rising average can hide a regression.",
+  "section": "L763, L765, L767, L769, L771",
+  "lines": [
+   [
+    763,
+    763
+   ],
+   [
+    765,
+    765
+   ],
+   [
+    767,
+    767
+   ],
+   [
+    769,
+    769
+   ],
+   [
+    771,
+    771
+   ]
+  ],
+  "misconception": "A few teacher answers are enough to compute token-by-token KL."
+ },
+ "C8-K38": {
+  "id": "C8-K38",
+  "statement": "Give one model the question twice, the second time with a reference answer or documentation. In OPSD the student sees only the task; the teacher role also sees privileged information. Privileged information enters only the teacher branch, and stop-gradient means only the student updates. At deployment the model never sees the reference answer. Check that the extra information really improves the teacher, and hold out samples to protect existing style.",
+  "section": "L777, L779, L793, L795",
+  "lines": [
+   [
+    777,
+    777
+   ],
+   [
+    779,
+    779
+   ],
+   [
+    793,
+    793
+   ],
+   [
+    795,
+    795
+   ]
+  ],
+  "misconception": "The student sees the reference answer in training and at deployment."
+ },
+ "C8-K39": {
+  "id": "C8-K39",
+  "statement": "Complete tasks give environments, prefixes before errors give decision context, and verifiers check new behavior. Evaluation materials map to RL tasks, preference pairs, process labels and multi-dimensional rewards. A historical prefix can start a continuation task, with environment state restored when tools run. Keep training tasks apart from held-out tasks; split by template or business type to test transfer.",
+  "section": "L799, L803-808, L810, L812",
+  "lines": [
+   [
+    799,
+    799
+   ],
+   [
+    803,
+    808
+   ],
+   [
+    810,
+    810
+   ],
+   [
+    812,
+    812
+   ]
+  ],
+  "misconception": "Production failures belong only in the evaluation set."
+ },
+ "C8-K40": {
+  "id": "C8-K40",
+  "statement": "Finishing prematurely means claiming completion unverified, meeting only part of the requirements, or giving up early. Stop the trajectory just before the model says done, then check whether a requirement was missed. Protected acceptance tests give plus 1 on a pass and minus 1 on a failure. For preference pairs, an unsupported claim is rejected; running tests and finishing is chosen; train with DPO and LoRA. Evaluate unfinished and finished tasks, or the model may keep verifying forever. Written wrap-ups on finished tasks fell from 6 of 8 to 0, a regression the first test missed.",
+  "section": "L816, L818, L820, L822, L824, L834",
+  "lines": [
+   [
+    816,
+    816
+   ],
+   [
+    818,
+    818
+   ],
+   [
+    820,
+    820
+   ],
+   [
+    822,
+    822
+   ],
+   [
+    824,
+    824
+   ],
+   [
+    834,
+    834
+   ]
+  ],
+  "misconception": "Training a model to keep verifying always fixes premature completion."
+ },
+ "C8-K41": {
+  "id": "C8-K41",
+  "statement": "Curly quotes apply to Chinese prose; English text, strings, JSON, paths and code keep their own quotes. Write the rules as a Skill, then generate inputs and targets with positive and protected samples together. Fragments whose scope cannot be determined keep their original text. The run used Qwen3-8B with bf16 LoRA for 2 epochs and 256 updates. Data came from 16 fragment types, 10 genres and 9 languages: 1,024 train, 256 held-out and 256 boundary samples. Exact match was 96.9% held out and 97.7% on the boundary set, with protected regions fully preserved.",
+  "section": "L838, L840, L844, L846, L848",
+  "lines": [
+   [
+    838,
+    838
+   ],
+   [
+    840,
+    840
+   ],
+   [
+    844,
+    844
+   ],
+   [
+    846,
+    846
+   ],
+   [
+    848,
+    848
+   ]
+  ],
+  "misconception": "Convert every straight quote in the file to a curly one."
+ },
+ "C8-K42": {
+  "id": "C8-K42",
+  "statement": "The edit tool needs old_string copied exactly; one space, line break, backslash or Unicode difference breaks the match. Compare each link: file bytes, tool return, Harness serialization, model context, model output, decoded string. Fix the first link that changed the text; train only when the input was intact. Training tasks: verbatim repetition, picking the exact match among similar strings, and writing old_string into a tool call. Tool-argument tasks use a full JSON object containing only old_string, with every token supervised. Byte-exact held-out accuracy rose from 37.5% to 78.9%, and was 80.1% on the boundary set.",
+  "section": "L854, L856, L858, L862, L864",
+  "lines": [
+   [
+    854,
+    854
+   ],
+   [
+    856,
+    856
+   ],
+   [
+    858,
+    858
+   ],
+   [
+    862,
+    862
+   ],
+   [
+    864,
+    864
+   ]
+  ],
+  "misconception": "A wrong old_string always means the model needs more training."
+ },
+ "C8-K43": {
+  "id": "C8-K43",
+  "statement": "Start from the problem: knowledge gaps, an unstable protocol and poor action choice need different data. Stable corpora suit mid-training; timely, cited or deletable facts belong in RAG. Fix JSON parse rate and argument completeness with SFT or constrained decoding before scaling RL. Watch pass@k, partial progress and within-group reward differences together. Before updating, compare sampler and trainer log probabilities, and watch ratio, KL, clip fraction and staleness. Validate strategy with context, evidence with RAG and hard limits with programs, then train the model.",
+  "section": "L872, L876, L877, L879, L884, L892",
+  "lines": [
+   [
+    872,
+    872
+   ],
+   [
+    876,
+    876
+   ],
+   [
+    877,
+    877
+   ],
+   [
+    879,
+    879
+   ],
+   [
+    884,
+    884
+   ],
+   [
+    892,
+    892
+   ]
+  ],
+  "misconception": "A longer context window proves the model can reason at that length."
+ },
+ "C8-K44": {
+  "id": "C8-K44",
+  "statement": "If pass@k stays near zero, check knowledge first; if arguments will not parse, try SFT first. RL needs executable trajectories and a reward that tells better from worse. Invest in data and environments first; rerun the comparison when demonstrations or verification change. The main bottlenecks are sample efficiency and consistency between sampling and training. Trace each failure to training samples, then run regression checks on independent and old tasks.",
+  "section": "L900, L902, L904, L906",
+  "lines": [
+   [
+    900,
+    900
+   ],
+   [
+    902,
+    902
+   ],
+   [
+    904,
+    904
+   ],
+   [
+    906,
+    906
+   ]
+  ],
+  "misconception": "Once a model is trained, no regression check is needed."
+ },
+ "C8-K45": {
+  "id": "C8-K45",
+  "statement": "A fine-tune can improve the target task while harming general tool calling. Chat, reasoning and agentic distillation need different material and verification. A budget must be split across evaluation, context, prompts, constraints and parameter training. A dedicated LoRA suits some personalized abilities, while other information belongs in external knowledge. A very low pass@1 can be read together with pass@k, parse rate, progress and failure attribution. Raising cluster use with asynchronous sampling must be balanced against policy staleness.",
+  "section": "L948, L950, L952, L954, L958, L960",
+  "lines": [
+   [
+    948,
+    948
+   ],
+   [
+    950,
+    950
+   ],
+   [
+    952,
+    952
+   ],
+   [
+    954,
+    954
+   ],
+   [
+    958,
+    958
+   ],
+   [
+    960,
+    960
+   ]
+  ],
+  "misconception": "Thought questions have one fixed answer."
+ }
+}

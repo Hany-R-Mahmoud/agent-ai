@@ -1,0 +1,67 @@
+{
+ "id": "case2",
+ "heading": "Case 2: Chinese Quotation Marks",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>&quot;Change the straight quotes in a Chinese article to curly quotes&quot; requires first determining the scope of the edit. Quotations in Chinese natural language can use <code>“”</code>, with nested quotations handled according to Chinese punctuation rules; quotation marks in English source text, string literals, JSON, paths, and identifiers each serve their own syntactic function. The training goal is for the model to recognize these scopes and make the minimal edit.</p>",
+   "lines": [
+    838,
+    838
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>You can first write the rules as a Skill and then generate input and target text from it. Positive examples include Chinese paragraphs, nested quotations, and Chinese comments; protected samples include English quotations, string and character literals, JSON, inline code, and code blocks. For Chinese comments in code, both the comment boundary and the quotation scope must be recognized; fragments whose scope cannot be determined keep their original text. Only by combining these situations in the same document can the model practice the scope judgment that real editing requires.</p>",
+   "lines": [
+    840,
+    840
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-18 ★★: Scope-Sensitive Chinese Curly-Quote SFT</strong></p>",
+   "lines": [
+    842,
+    842
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The experiment uses Qwen3-8B with bf16 LoRA SFT, training for 2 epochs, 256 updates in total. The training goal is to convert quotations in Chinese natural language while preserving the syntactic quotation marks in code and structured data.</p>",
+   "lines": [
+    844,
+    844
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The data combines 16 fragment categories, 10 article genres, and 9 programming languages to generate 1,024 training samples, 256 held-out samples, and 256 boundary samples. Each sample stores the source and target text, covering quotations that need conversion, strings that need protection, and cases where the two are nested.</p>",
+   "lines": [
+    846,
+    846
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>After training, the exact-match rate was 96.9% on the held-out set and 97.7% on the boundary set, with a 100% preservation rate for protected regions.</p>",
+   "lines": [
+    848,
+    848
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same set of scope rules is used both to generate labels and to check outputs. The model learns to judge the editing scope, while the parser and syntax checks verify the structure of the modified document. Text-editing quality and format correctness can thus be checked separately.</p>",
+   "lines": [
+    850,
+    850
+   ],
+   "quote": true
+  }
+ ]
+}

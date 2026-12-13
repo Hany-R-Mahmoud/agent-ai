@@ -1,0 +1,257 @@
+{
+ "source": "chapter8/README.en.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+ "labs": [
+  {
+   "id": "learning-from-experience",
+   "title": "Q-learning Versus an LLM Agent",
+   "unit": "mdp-qlearning",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter1/learning-from-experience",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 184,
+   "stars": 1,
+   "sourceExperiments": [
+    "8-1",
+    "8-2"
+   ],
+   "description": "Run Q-learning and an LLM agent in the same treasure hunt and compare cost and steps."
+  },
+  {
+   "id": "MiniMind-pretrain",
+   "title": "Small Model Pre-training and VLM",
+   "unit": "pretrain-basics",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/MiniMind-pretrain",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 248,
+   "stars": 2,
+   "sourceExperiments": [
+    "8-3",
+    "8-4"
+   ],
+   "description": "Train a small language model with and without QK Norm and Muon, then connect a vision encoder."
+  },
+  {
+   "id": "continued-pretraining",
+   "title": "Continued Pre-training for Korean",
+   "unit": "midtrain-data",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/continued-pretraining",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 304,
+   "stars": 2,
+   "sourceExperiments": [
+    "8-5"
+   ],
+   "description": "Continue training a 7B model on Korean text mixed with English, then tune it on instructions."
+  },
+  {
+   "id": "sesame",
+   "title": "Speech Tag SFT with Sesame",
+   "unit": "voice-multi",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/sesame",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 324,
+   "stars": 3,
+   "sourceExperiments": [
+    "8-6"
+   ],
+   "description": "Fine-tune a speech model so that expression tags change the audio it makes."
+  },
+  {
+   "id": "orpheus",
+   "title": "Voice Consistency SFT with Orpheus",
+   "unit": "voice-multi",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/orpheus",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 324,
+   "stars": 3,
+   "sourceExperiments": [
+    "8-6"
+   ],
+   "description": "Fine-tune a speech model for a consistent voice and compare with the base model."
+  },
+  {
+   "id": "MultilingualReasoning",
+   "title": "Multilingual Thinking",
+   "unit": "voice-multi",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/MultilingualReasoning",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 332,
+   "stars": 3,
+   "sourceExperiments": [
+    "8-7"
+   ],
+   "description": "Fine-tune a model to reason in the language the instruction names."
+  },
+  {
+   "id": "prompt-distillation",
+   "title": "Prompt Distillation",
+   "unit": "prompt-distill",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/prompt-distillation",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 338,
+   "stars": 2,
+   "sourceExperiments": [
+    "8-8"
+   ],
+   "description": "Teach a small student to answer under a short prompt from a teacher's full-prompt answers."
+  },
+  {
+   "id": "cot-distillation",
+   "title": "Chain of Thought Distillation",
+   "unit": "cot-distill",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/cot-distillation",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 350,
+   "stars": 3,
+   "sourceExperiments": [
+    "8-9"
+   ],
+   "description": "Keep a teacher's checked solutions and fine-tune a small student on them."
+  },
+  {
+   "id": "AdaptThink",
+   "title": "AdaptThink",
+   "unit": "adaptthink",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/AdaptThink",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 461,
+   "stars": 2,
+   "sourceExperiments": [
+    "8-10"
+   ],
+   "description": "Train a model to choose between thinking and answering directly."
+  },
+  {
+   "id": "Intuitor",
+   "title": "Intuitive Reasoning Training",
+   "unit": "adaptthink",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/Intuitor",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 461,
+   "stars": 0,
+   "sourceExperiments": [],
+   "description": "Train a model to make quick, reasonable judgments without a long chain of thought."
+  },
+  {
+   "id": "SpatialReasoning",
+   "title": "Spatial Reasoning Training",
+   "unit": "multi-turn",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/SpatialReasoning",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 615,
+   "stars": 3,
+   "sourceExperiments": [
+    "8-12"
+   ],
+   "description": "Train a model on position, direction and distance problems."
+  },
+  {
+   "id": "SimpleVLA-RL",
+   "title": "Vision-Language-Action RL",
+   "unit": "multi-turn",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/SimpleVLA-RL",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 619,
+   "stars": 3,
+   "sourceExperiments": [
+    "8-13"
+   ],
+   "description": "Train a robot policy with a success or failure reward."
+  },
+  {
+   "id": "retool",
+   "title": "ReTool: Code Interpreter RL",
+   "unit": "tool-calling",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/retool",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 633,
+   "stars": 3,
+   "sourceExperiments": [
+    "8-14"
+   ],
+   "description": "Train a model to use a code sandbox for math in two stages, SFT and RL."
+  },
+  {
+   "id": "AWorld-train",
+   "title": "AWorld Tool Training",
+   "unit": "tool-calling",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/AWorld-train",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 643,
+   "stars": 3,
+   "sourceExperiments": [
+    "8-15"
+   ],
+   "description": "Train an agent to use many tools in a resettable sandbox."
+  },
+  {
+   "id": "RLVP",
+   "title": "Reward the Outcome, Penalize the Path",
+   "unit": "rlvp",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/RLVP",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 712,
+   "stars": 3,
+   "sourceExperiments": [
+    "8-16"
+   ],
+   "description": "Add verified path penalties to an outcome reward and compare violations."
+  },
+  {
+   "id": "premature-completion-dpo",
+   "title": "Premature Completion DPO",
+   "unit": "case1",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/premature-completion-dpo",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 826,
+   "stars": 2,
+   "sourceExperiments": [
+    "8-17"
+   ],
+   "description": "Turn problem cases into preference pairs and fix early completion claims with DPO."
+  },
+  {
+   "id": "curly-quote-sft",
+   "title": "Chinese Curly-Quote SFT",
+   "unit": "case2",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/curly-quote-sft",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 842,
+   "stars": 2,
+   "sourceExperiments": [
+    "8-18"
+   ],
+   "description": "Fine-tune a model to convert quotes in prose and protect code and data."
+  },
+  {
+   "id": "exact-copy-sft",
+   "title": "Exact-Copy SFT",
+   "unit": "case3",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/exact-copy-sft",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 860,
+   "stars": 2,
+   "sourceExperiments": [
+    "8-19"
+   ],
+   "description": "Fine-tune a model to copy special strings byte for byte, and check tokenizers."
+  }
+ ]
+}

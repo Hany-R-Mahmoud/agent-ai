@@ -1,0 +1,48 @@
+{
+ "id": "sft-main",
+ "heading": "SFT (Supervised Fine-Tuning)",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Domain corpora can let a model see an interface a few more times, but to teach it to correct its arguments after a failed call, you can also simply demonstrate it once. SFT takes a task input and trains the model, token by token, to generate the response or action in the demonstration. When looking at Figure 8-10, first be clear about which behavior you intend to teach, then decide how to collect demonstrations. The facts, tone, and output format in the demonstrations will enter training along with it.</p>",
+   "lines": [
+    314,
+    314
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-10.svg\" width=\"900\" height=\"880\" alt=\"Figure 8-10: Supervised Fine-Tuning (SFT) Pipeline\" loading=\"lazy\"><figcaption>Figure 8-10: Supervised Fine-Tuning (SFT) Pipeline</figcaption></figure>",
+   "lines": [
+    316,
+    316
+   ],
+   "w": 900,
+   "h": 880
+  },
+  {
+   "kind": "p",
+   "html": "<p>Data usually comes from three sources: human experts define key behaviors and boundaries, teacher models write demonstrations in bulk, and verifiers select valid outputs from model samples. The three can be combined. For example, experts first write a small number of tool-calling demonstrations, a teacher then varies the task conditions to generate more samples, and finally the arguments, execution results, and business constraints are checked.</p>",
+   "lines": [
+    318,
+    318
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>One use of SFT is to teach the model practices that are written again and again into prompts and Skills.</strong> Take the memory grading from Chapter 7: suppose the grading manual, together with its precedent cases, runs to ten thousand tokens. Working from the full manual, a teacher grades a batch of responses, demonstrating how to handle cases such as people with the same name, reversed relationships, or insufficient evidence. When training the student, the input keeps only the short names of the grading criteria, the history material for that instance, and the response to be graded; the target output is the grade the teacher chose. After deployment, only a short prompt and the material for that instance are needed, saving those ten thousand tokens of fixed instructions on every inference. For a Skill that is invoked repeatedly, the same approach can demonstrate when to look things up and how to choose tools, distilling these stable steps into the model.</p>",
+   "lines": [
+    320,
+    320
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Data preparation starts by fixing the task distribution, the output schema, and the acceptance method. Once demonstrations pass inspection, deduplicate them, adjust the proportions of the different kinds of samples, and split the dataset. Sample count and coverage should be designed together: repeating the same phrasing thousands of times reinforces the same pattern over and over; constructing variations around the key conditions is what helps the model choose appropriate behavior across different inputs. I first polish a batch of demonstrations covering the key situations, then scale up. SFT learns the target output token by token, so wrong facts, redundant steps, and inappropriate operating habits will also find their way into the parameters.</p>",
+   "lines": [
+    322,
+    322
+   ]
+  }
+ ]
+}

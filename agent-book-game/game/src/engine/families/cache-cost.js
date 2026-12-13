@@ -5,6 +5,7 @@ import { mulberry32, pickInt } from '../rng.js';
 import { authoredDraw } from '../authored.js';
 import * as latency from './cache-cost-latency.js';
 import * as evalStats from './cache-cost-eval.js';
+import * as rl from './cache-cost-rl.js';
 
 // CPython 3.12+ sum() of floats is compensated (Neumaier) and the oracle runs there, so the same steps keep the total identical.
 function pySum(xs) {
@@ -21,6 +22,7 @@ function pySum(xs) {
 export function solve(c) {
   if (latency.isLatency(c)) return latency.solve(c);
   if (evalStats.isEval(c)) return evalStats.solve(c);
+  if (rl.isRl(c)) return rl.solve(c);
   const prefix = c.prefixTokens;
   const ttl = c.timeToLiveMinutes;
   let writtenAt = null;
@@ -73,6 +75,7 @@ export function price(c, stamps = []) {
 export function check(c, build = {}) {
   if (latency.isLatency(c)) return latency.check(c, build);
   if (evalStats.isEval(c)) return evalStats.check(c, build);
+  if (rl.isRl(c)) return rl.check(c, build);
   const answer = solve(c);
   const stamps = build.stamps ?? [];
   const right = answer.perRequest.map((row, i) => stamps[i] === row.prefix);
@@ -83,7 +86,7 @@ export function check(c, build = {}) {
 // What the till shows for the stamps as they stand (the coin count against the no-cache line); never the key. null when no stamps are placed.
 export function consequence(c, build = {}) {
   if (latency.isLatency(c)) return null;
-  if (evalStats.isEval(c)) return null;
+  if (evalStats.isEval(c) || rl.isRl(c)) return null;
   if (build.stamps === undefined) return null;
   const { live, misses, ...built } = price(c, build.stamps); // `misses` (the faulty read stamps) stays in check().built for the ruling
   return { ...built, unstamped: c.requests.filter((_, i) => build.stamps[i] === undefined).length };
@@ -94,6 +97,7 @@ export function consequence(c, build = {}) {
 export function actionTags(c, build = {}) {
   if (latency.isLatency(c)) return c.rules.map((id) => `${id}:${latency.check(c, build).ok ? 'follow' : 'violate'}`);
   if (evalStats.isEval(c)) return evalStats.actionTags(c, build);
+  if (rl.isRl(c)) return rl.actionTags(c, build);
   const stamps = build.stamps ?? [];
   const { live } = price(c, stamps);
   const tags = [];

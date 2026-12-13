@@ -1,5 +1,7 @@
 """prompt-rules: K24 (rule scope), K25 (procedure with exits), knowledge-review and cancel-policy (Chapter 5 rule, lines 454-459 and 502-506)."""
 
+from families.prompt_rules_reward import solve as solve_reward
+
 
 def _scope(case):
     a = case["action"]
@@ -88,6 +90,8 @@ def _cancel_policy(case):
 
 
 def solve(case, ctx):
+    if case.get("mode") in ("reward-check", "first-break"):
+        return solve_reward(case, ctx)
     if case.get("mode") == "cancel-policy":
         return _cancel_policy(case)
     if case.get("mode") == "knowledge-review":

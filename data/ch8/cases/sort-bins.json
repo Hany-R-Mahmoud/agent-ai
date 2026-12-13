@@ -1,0 +1,452 @@
+{
+  "chapter": "ch8",
+  "family": "sort-bins",
+  "cases": [
+    {
+      "id": "C8-S006-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C8-K05"
+      ],
+      "ask": "Look at each piece of this demonstration. Does it count toward the loss, or is it only context?",
+      "bins": [
+        {
+          "id": "loss",
+          "label": "Counts toward the loss"
+        },
+        {
+          "id": "context",
+          "label": "Context only, not scored"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "The system instruction: you are an order assistant.",
+          "facts": {
+            "supplied_at_deployment": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The user's question: where is order 1182?",
+          "facts": {
+            "supplied_at_deployment": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The assistant's tool call: lookup_order with the order number.",
+          "facts": {
+            "generated_at_deployment": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "The order record that the tool sends back.",
+          "facts": {
+            "supplied_at_deployment": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "The assistant's reply that gives the delivery date.",
+          "facts": {
+            "generated_at_deployment": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The tool definitions listed before the conversation.",
+          "facts": {
+            "supplied_at_deployment": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "The order record again, which the data file wrongly labels as assistant output.",
+          "facts": {
+            "supplied_at_deployment": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C8-S006-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C8-K05"
+      ],
+      "ask": "Look at each piece of this demonstration. Does it count toward the loss, or is it only context?",
+      "bins": [
+        {
+          "id": "loss",
+          "label": "Counts toward the loss"
+        },
+        {
+          "id": "context",
+          "label": "Context only, not scored"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "The user's message: please cancel my second booking.",
+          "facts": {
+            "supplied_at_deployment": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The assistant's question asking which booking the user means.",
+          "facts": {
+            "generated_at_deployment": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The assistant's tool call: cancel_booking with the booking ID.",
+          "facts": {
+            "generated_at_deployment": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "The error text the tool returns: booking not found.",
+          "facts": {
+            "supplied_at_deployment": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "The assistant's corrected call after the error.",
+          "facts": {
+            "generated_at_deployment": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The company policy text in the system message.",
+          "facts": {
+            "supplied_at_deployment": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "The booking list that the environment prints, tagged as assistant by a labeling bug.",
+          "facts": {
+            "supplied_at_deployment": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C8-S030-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C8-K19"
+      ],
+      "ask": "Choose the first thing to try for each symptom.",
+      "bins": [
+        {
+          "id": "mid",
+          "label": "Mid-training"
+        },
+        {
+          "id": "sft",
+          "label": "SFT, constrained decoding or validation"
+        },
+        {
+          "id": "rl",
+          "label": "RL"
+        },
+        {
+          "id": "keep",
+          "label": "Keep prompts, context, tools or RAG"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "The model barely understands Korean medical terms, even after many samples.",
+          "facts": {
+            "weak_domain": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The content is right, but tool arguments come out in the wrong shape about half the time.",
+          "facts": {
+            "unstable_format": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "It finishes the task now and then but takes long detours, and tests can score each try.",
+          "facts": {
+            "occasional_success": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Fare rules change every week and answers must cite the current version.",
+          "facts": {
+            "dynamic_facts": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "The team has 3,000 good demonstrations but no interactive environment yet.",
+          "facts": {
+            "offline_demos_only": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "A clearer prompt and two tool constraints already meet the target.",
+          "facts": {
+            "baseline_meets_need": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "The model cannot follow the company's internal protocol documents at all.",
+          "facts": {
+            "weak_domain": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C8-S030-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C8-K19"
+      ],
+      "ask": "Choose the first thing to try for each symptom.",
+      "bins": [
+        {
+          "id": "mid",
+          "label": "Mid-training"
+        },
+        {
+          "id": "sft",
+          "label": "SFT, constrained decoding or validation"
+        },
+        {
+          "id": "rl",
+          "label": "RL"
+        },
+        {
+          "id": "keep",
+          "label": "Keep prompts, context, tools or RAG"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "The coding agent sometimes fixes the bug, tests give a score, and tries differ in cost.",
+          "facts": {
+            "occasional_success": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The agent understands the order task but puts user text into the order-number field.",
+          "facts": {
+            "unstable_format": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "A short Skill and argument validation already give the success rate the product needs.",
+          "facts": {
+            "baseline_meets_need": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Legal clauses in a rare language stay unreadable to the model across many tries.",
+          "facts": {
+            "weak_domain": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Preference pairs exist from past chats, and no simulator has been built.",
+          "facts": {
+            "offline_demos_only": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Product prices change daily and every answer needs a source link.",
+          "facts": {
+            "dynamic_facts": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "Some rollouts solve the puzzle and some wander, and the verifier gives a clear reward.",
+          "facts": {
+            "occasional_success": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C8-S061-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C8-K36"
+      ],
+      "ask": "Who produces the states, and what teaches the model? Choose the method for each description.",
+      "bins": [
+        {
+          "id": "sft",
+          "label": "SFT or off-policy distillation"
+        },
+        {
+          "id": "rl",
+          "label": "On-policy RL"
+        },
+        {
+          "id": "opd",
+          "label": "On-policy distillation"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "A teacher writes full answers, and the student learns them token by token.",
+          "facts": {
+            "demo_states": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The student runs the task itself and gets a pass or fail at the end.",
+          "facts": {
+            "student_states": true,
+            "reward_signal": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The student runs the task, and a teacher scores each token the student wrote.",
+          "facts": {
+            "student_states": true,
+            "teacher_token_probs": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Human experts record tool-call demonstrations for the student to copy.",
+          "facts": {
+            "demo_states": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "The student's trajectories are scored by tests, and good ones become more likely.",
+          "facts": {
+            "student_states": true,
+            "reward_signal": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The student refunds before looking up the order, and the teacher rates what to do from there.",
+          "facts": {
+            "student_states": true,
+            "teacher_token_probs": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "A stronger model's finished reasoning traces serve as training text.",
+          "facts": {
+            "demo_states": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C8-S061-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C8-K36"
+      ],
+      "ask": "Who produces the states, and what teaches the model? Choose the method for each description.",
+      "bins": [
+        {
+          "id": "sft",
+          "label": "SFT or off-policy distillation"
+        },
+        {
+          "id": "rl",
+          "label": "On-policy RL"
+        },
+        {
+          "id": "opd",
+          "label": "On-policy distillation"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "A frozen teacher gives next-token probabilities on the student's own multi-turn runs.",
+          "facts": {
+            "student_states": true,
+            "teacher_token_probs": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Recorded expert chats are the only data, and the student predicts the expert's replies.",
+          "facts": {
+            "demo_states": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The student plays a game many times and gets a score for each full play.",
+          "facts": {
+            "student_states": true,
+            "reward_signal": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "A verifier checks the student's patch and gives it 1 or 0.",
+          "facts": {
+            "student_states": true,
+            "reward_signal": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "A script writes thousands of correct tool calls, and the student imitates them.",
+          "facts": {
+            "demo_states": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The teacher sees the student's half-written plan and says how likely each next token is.",
+          "facts": {
+            "student_states": true,
+            "teacher_token_probs": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "Solutions that passed rejection sampling are used as plain training samples.",
+          "facts": {
+            "demo_states": true
+          }
+        }
+      ]
+    }
+  ]
+}

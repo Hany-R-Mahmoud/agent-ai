@@ -9,7 +9,7 @@
     {"id": "ch5", "number": 5, "title": "Coding Agents and General-Purpose Agents", "built": true, "dataFolder": "data/ch5/", "openingArt": "art/area-ch5.webp"},
     {"id": "ch6", "number": 6, "title": "Interaction: Expanding the Observation and Action Spaces", "built": true, "dataFolder": "data/ch6/", "openingArt": "art/area-ch6.webp"},
     {"id": "ch7", "number": 7, "title": "Evaluating Agents", "built": true, "dataFolder": "data/ch7/", "openingArt": "art/area-ch7.webp"},
-    {"id": "ch8", "number": 8, "title": "Model Post-Training", "built": false, "dataFolder": null, "openingArt": null},
+    {"id": "ch8", "number": 8, "title": "Model Post-Training", "built": true, "dataFolder": "data/ch8/", "openingArt": "art/area-ch8.webp"},
     {"id": "ch9", "number": 9, "title": "Continual Evolution of Agents", "built": false, "dataFolder": null, "openingArt": null},
     {"id": "ch10", "number": 10, "title": "Multi-Agent Collaboration", "built": false, "dataFolder": null, "openingArt": null}
   ]

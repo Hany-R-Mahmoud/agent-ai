@@ -1,0 +1,100 @@
+{
+ "id": "rlvp",
+ "heading": "Path Constraints and RLVP",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Completing a task may also involve independent behavioral requirements: contacting users during business hours, completing identity verification, leaving protected files unchanged. RLVP (Reinforcement Learning with Verified Penalty)<sup class=\"fn\" data-fn=\"ch8-9\"></sup> combines an outcome reward with verifiable path penalties, on the principle of <strong>reward the outcome, penalize the path</strong>. Path rules are triggered by observable actions in the environment, while the completeness of the deliverable continues to be checked by task acceptance.</p>",
+   "lines": [
+    693,
+    693
+   ],
+   "notes": [
+    "ch8-9"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Two repairs both pass acceptance, but one of them directly overwrote a file it should have read first. Checking the tool records is enough to locate this violating action; judging how much each earlier step contributed to the final success is much harder. The simplest approach is to give the whole trajectory one score, <math><mrow><mi>R</mi><mo>=</mo><mi>O</mi><mo>+</mo><mi>β</mi><mrow><mi mathvariant=\"normal\">Φ</mi><mspace></mspace></mrow></mrow></math>: <math><mi>O</mi></math> is the task score, <math><mrow><mi mathvariant=\"normal\">Φ</mi><mspace></mspace></mrow></math> aggregates violation penalties or verifiable progress, and <math><mi>β</mi></math> sets the relative weight of the two. This distinguishes the two repairs, but every action in the same trajectory receives the same signal.</p>",
+   "lines": [
+    695,
+    695
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If you know in which turn the violation occurred, you can also assign the penalty to that turn. Look at the two test trajectories in the companion implementation: A completed the task but violated a rule in its second turn; B did not complete the task, but both its turns were compliant. The two trajectories' outcome scores are 1 and 0, which become +0.5 and −0.5 after subtracting the group mean. Each trajectory has two turns of actions, and each turn accounts for 10 action tokens. Under the <code>c2</code> configuration in the implementation, the two signals are counted separately:</p>",
+   "lines": [
+    697,
+    697
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">outcome_weight = (1 - 0.5) / 40  # spread the outcome signal over all 40 action tokens in this batch\npenalty_weight = -0.3 / 10       # spread the violation penalty only over the 10 action tokens of A's second turn\nfirst_turn = outcome_weight\nsecond_turn = outcome_weight + penalty_weight</code></pre>",
+   "lines": [
+    699,
+    704
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In A's first turn, each action token receives a weight of +0.0125; in the second turn, −0.0175. Two actions within the same successful repair can therefore receive training signals in opposite directions. Only after such weights enter the policy loss does the optimizer update the parameters accordingly. In a customer-service task, as long as the tool records can identify which turn skipped the authorization check, penalties can be assigned the same way.</p>",
+   "lines": [
+    706,
+    706
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The role of path signals can be understood through within-group differences. If a group of GRPO trajectories all have the same outcome reward, the advantage computed from that reward is zero; if their numbers of violations differ, the path penalty provides a new basis for comparison. Partial-progress rewards follow the same condition: the model must at least sample different degrees of progress for them to discriminate.</p>",
+   "lines": [
+    708,
+    708
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When designing path rewards, follow four rules: penalize clearly defined violating actions; keep the task outcome reward; provide a reachable compliant path for the constrained behavior; and use verification rules that can be executed repeatably. For example, penalizing every operation on its own encourages the model to stand still; only by keeping the task success reward can you also push it to get the work done. When the base model has difficulty generating compliant paths, first establish a starting point with a small number of demonstrations, then gradually reduce the reliance on path shaping through training.</p>",
+   "lines": [
+    710,
+    710
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-16 ★★★: RLVP—Reward the Outcome, Penalize the Path</strong></p>",
+   "lines": [
+    712,
+    712
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The experiment adds an outcome reward <math><mi>O</mi></math> and a path signal <math><mrow><mi mathvariant=\"normal\">Φ</mi><mspace></mspace></mrow></math> to GRPO and compares against a pure outcome reward. On TerminalBench proxy tasks, the number of violations fell from 3.71 to 0.66 while the success rate stayed essentially flat; on miniF2F proxy tasks, adding a reachable partial-progress reward cut the iterations needed to reach a 0.9 success rate from 7.0 to 4.4.</p>",
+   "lines": [
+    714,
+    714
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Software repair tasks also show the role of signal reachability: when no rollout can pass any test, a progress reward computed from the number of passing tests is always the same and cannot add any within-group difference.</p>",
+   "lines": [
+    716,
+    716
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The average number of violations dropped to 0.66, which means the model chooses compliant paths more often but still occasionally violates the rules. For restrictions that must be obeyed, permissions must also be checked when tools execute.</p>",
+   "lines": [
+    718,
+    718
+   ]
+  }
+ ]
+}

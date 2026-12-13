@@ -1,0 +1,62 @@
+{
+ "id": "environments",
+ "heading": "RL Environments: Where the Model Practices",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>RL training for Agents requires executing tasks over and over. A code repair can be retried in an isolated copy, but a payment changes the state of a real account. A training environment must provide resettable initial states, parallelizable task copies, and verifiable results, so the model can explore different paths under controlled conditions. Chapter 7 already introduced evaluation environments; for training, long-running operation, the side effects of actions, and the cost of massive interaction must also be considered. I allocate staff and budget to environment building first, then schedule large-scale training. Implementing realistic feedback, state reset, and parallel isolation often consumes more engineering resources than integrating PPO or GRPO, and the cost of building environments may exceed that of the training itself.</p>",
+   "lines": [
+    567,
+    567
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h3>Environments: Where the Model Practices</h3>",
+   "lines": [
+    569,
+    569
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An environment updates its state according to actions and returns new observations to the model. When building an environment, start from three questions.</p>",
+   "lines": [
+    571,
+    571
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Is the interaction close to the deployment scenario?</strong> A customer-service simulator needs to cover users adding information, changing their requests, and expressing themselves vaguely; a tool simulator needs to return the errors and latencies common in production. Through this feedback the model learns to handle real problems. Overly uniform feedback makes the policy depend on the fixed routines of the simulation.</li></ul>",
+   "lines": [
+    573,
+    573
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Can tasks be retried and run in parallel reliably?</strong> Each rollout needs its own independent order, file, or account state, which can be cleaned up and restored afterward. ReTool's code interpreter sandbox and AWorld's MCP sandbox both serve this purpose. For real APIs with rate limits, fees, or write side effects, use sandbox accounts, replayed data, or mock interfaces as the task requires.</li></ul>",
+   "lines": [
+    574,
+    574
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>How are results judged?</strong> Environment state is an important basis for computing rewards. For example, a refund task can check the amount, order status, and authorization conditions; a code task can run the tests. Reward design is discussed separately later.</li></ul>",
+   "lines": [
+    575,
+    575
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Before you start tuning algorithms, I recommend checking first: is the simulation environment close enough to the real task? That matters more than choosing between PPO and GRPO.</strong> Fidelity, resettability, and verification capability together determine what the model can learn from interaction. Getting all three working on a small number of tasks before scaling up training usually makes problems easier to locate.</p>",
+   "lines": [
+    577,
+    577
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "id": "grpo-steps",
+ "heading": "RL Algorithms: From 16 Rollouts to One Parameter Update",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>GRPO (Group Relative Policy Optimization)</strong>, proposed by DeepSeek, builds its learning signal from the relative performance of multiple attempts on the same problem. Take a SWE-bench-style code repair task: in a Python project, <code>parser.py</code> raises an <code>IndexError</code> on empty input, and the Agent must fix the implementation while leaving the test files unchanged. One training iteration can be divided into four steps.</p>",
+   "lines": [
+    501,
+    501
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Step 1: have the policy model attempt the task repeatedly.</strong> The policy model is the language model being trained. The system places the same initial code and problem description into 16 isolated sandboxes and has the model complete the task independently 16 times. Each attempt starts by reading the code and proceeds through modification and testing until a result is submitted; this entire interaction trajectory is called a <strong>rollout</strong>. Random sampling makes the same starting point produce different paths: some add the missing boundary check, some merely catch the exception, some edit the wrong file, and some try to modify the tests.</p>",
+   "lines": [
+    503,
+    503
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Step 2: compute rewards.</strong> After each rollout ends, the verifier applies the patch in a clean environment and runs the tests. Suppose 4 of the 16 attempts pass all tests without modifying the test files and the other 12 fail; the 4 passing trajectories receive a reward of 1 and the remaining 12 receive 0. Figure 8-13 puts the scores of these 16 trajectories in a single table. For code tasks like this, rewards can be computed directly from tests and rules. For goals that are harder to write as tests, such as readability or explanation quality, human evaluation or a reward model can be added.</p>",
+   "lines": [
+    505,
+    505
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Step 3: compute relative advantages.</strong> The reward only says whether a single trajectory succeeded or failed; the <strong>relative advantage</strong> says how good it was compared with the other attempts in the same group. This group's average success rate is 4/16: the 4 trajectories that passed are above the group average and get positive advantages; the 12 that failed are below average and get negative advantages. Normalizing by the within-group standard deviation, the mean reward is 0.25 and the standard deviation about 0.433, so successful trajectories have an advantage of about 1.73 and failed ones about −0.58. GRPO builds its learning signal from this kind of within-group comparison. If all 16 rewards are identical, subtracting the group mean from each gives zero. Adding a tiny stabilizing term to the denominator avoids division by zero; after normalization, however, this group's outcome rewards still cannot indicate which trajectory training should favor. At that point, check whether path constraints, process rewards, or partial progress can distinguish the trajectories in the group. For example, of two attempts that both failed to fix the code, only one passed the boundary test that had originally failed. As long as this intermediate result can be verified independently, it provides one more clue that could be used for learning.</p>",
+   "lines": [
+    507,
+    507
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Step 4: update the policy with gradient descent.</strong> The training program turns the relative advantages into a training loss, computes gradients, and an optimizer (such as AdamW or Muon) performs gradient descent, raising the probability of the choices the model made in positive-advantage trajectories and lowering the probability of those in negative-advantage trajectories. Training adjusts the probabilities of these choices again and again across many tasks and rollouts. As optimization gradually takes effect, when similar errors come up, &quot;first reproduce the problem, check boundary conditions, modify the implementation, and run the tests&quot; becomes more likely, and &quot;mask the exception, change the tests, submit without verifying&quot; becomes less likely.</p>",
+   "lines": [
+    509,
+    509
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-13.svg\" width=\"900\" height=\"1090\" alt=\"Figure 8-13: Code Repair Example: Verification and Relative Advantage across 16 Rollouts\" loading=\"lazy\"><figcaption>Figure 8-13: Code Repair Example: Verification and Relative Advantage across 16 Rollouts</figcaption></figure>",
+   "lines": [
+    511,
+    511
+   ],
+   "w": 900,
+   "h": 1090
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 8-13, the same problem is sampled 16 times—how many <strong>training iterations (steps)</strong> is that? By this section's count, these 16 rollouts belong to the same batch. Round <math><mi>k</mi></math> samples with the current policy, computes rewards, advantages, and gradients, and updates the policy once; only round <math><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math> resamples with the new parameters. Training for 100 steps means doing about 100 rounds of such iterations.</p>",
+   "lines": [
+    513,
+    513
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This allows a rough estimate of training time. A complex task may involve dozens of rounds of tool calls; when synchronous training waits for the whole batch, the slowest of the 16 parallel trajectories determines when the sampling phase ends. Suppose it takes about 2,000 seconds, and gradient computation and the optimizer update take another 600 seconds; one step then takes about <math><mrow><mn>2,000</mn><mo>+</mo><mn>600</mn><mo>=</mo><mn>2,600</mn></mrow></math> seconds, or 43 minutes. Training 100 steps in a row at this pace takes about 72 hours.</p>",
+   "lines": [
+    515,
+    515
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>PPO and GRPO both follow this loop; the main difference is &quot;what to compare against.&quot; GRPO compares multiple rollouts of the same problem directly, needing no additional value model; PPO trains a value model to estimate &quot;how well things usually go&quot; at each step of a trajectory and then judges whether the current action does better than that expectation, providing the baseline needed for step-by-step credit assignment. Both use mechanisms such as a clipped surrogate objective to suppress overly large updates. DPO is different: it learns directly from pre-collected &quot;better response–worse response&quot; preference pairs and does not have the current policy generate this group of rollouts online.</p>",
+   "lines": [
+    517,
+    517
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The cases in this chapter use different training recipes: AdaptThink uses a custom constrained objective; GeneralPoints, V-IRL, and ReTool use PPO, with the value model participating in advantage estimation in the first two; SimpleVLA-RL and RLVP use GRPO.</p>",
+   "lines": [
+    519,
+    519
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose problems A and B are each attempted four times; A is solved every time and B never. A's four rewards are all 1 and B's are all 0. After subtracting each group's mean, the advantages of both groups become 0. If there is compute to try a few more times, which problem is more likely to yield useful training samples?</p>",
+   "lines": [
+    521,
+    521
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Never Give Up builds this choice into the sampling process. Problem A was solved every time, so that group is skipped; problem B failed every time, so another group is added with some probability. Suppose the second group finally gets one right; training then puts both groups' eight responses together: one correct solution and seven incorrect ones, giving the same problem rewards that differ. Asynchronous sampling lets the other problems proceed as usual without waiting for B's results.<sup class=\"fn\" data-fn=\"ch8-ngu\"></sup></p>",
+   "lines": [
+    523,
+    523
+   ],
+   "notes": [
+    "ch8-ngu"
+   ]
+  }
+ ]
+}

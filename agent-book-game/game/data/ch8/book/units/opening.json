@@ -1,0 +1,56 @@
+{
+ "id": "opening",
+ "heading": "Chapter opening",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The first seven chapters improved Agents mainly through context, tools, and runtime mechanisms. This chapter turns to the model's parameters: how can a model learn to understand tasks more reliably, use tools, handle feedback, and choose suitable actions in new situations? These capabilities can be built up step by step through training. The task sets, verifiers, and simulation environments from Chapter 7 thereby become the sources of data and feedback that training needs.</p>",
+   "lines": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A training plan starts with a diagnosis of what is wrong with the model. If the model cannot read material from the target domain, it needs stronger language ability and domain knowledge. If it understands the task but keeps producing wrong tool arguments, it needs demonstrations that teach the interface and the operating steps. If it occasionally succeeds but often wanders down inefficient paths, rewards can raise the probability of the strategies that work. Different problems call for different data, objective functions, and training pipelines.</p>",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Developing the capabilities of a modern model usually involves four stages: <strong>pre-training</strong> builds a general foundation of language and knowledge, <strong>Mid-training</strong> continues learning on the target distribution, <strong>Supervised Fine-Tuning (SFT)</strong> learns responses and actions from demonstrations, and <strong>Reinforcement Learning (RL)</strong> optimizes the policy from task feedback. This chapter first explains how each of the four works, then uses cases from mathematics, navigation, tool calling, and robotics to discuss how to combine them.</p>",
+   "lines": [
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I pay particular attention to two questions. The first is how learning from demonstrations and learning from rewards affect generalization. In the controlled experiments on GeneralPoints and V-IRL, a limited set of SFT demonstrations made it easier for the model to memorize training patterns, while RL generalized better when the task conditions changed. Later sections explain these differences in terms of training data, optimization objectives, and test distributions. The second is how training outcomes depend on data and environments. My engineering judgment is this: <strong>data and environments matter more than algorithms.</strong> Once you understand the basic mechanics of algorithms such as PPO and GRPO, put most of your effort into corpus coverage, demonstration quality, environment feedback, and reward design. For many tasks, once the foundational capabilities and demonstration data are in place, SFT alone meets the application's requirements.</p>",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Reading Guide</strong></p>",
+   "lines": [
+    11,
+    11
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>If this is your first encounter with training, read with one question in mind: a customer-service Agent always manages to find the order but often passes the wrong tool arguments—what training material does the team need? Start with &quot;The Four Stages at a Glance&quot; and &quot;When to Choose Mid-training, SFT, and RL,&quot; write down one demonstration you would collect, and then test your judgment against the three problem cases at the end of the chapter. Readers with training experience can follow another path straight through: start from data synthesis, compute GRPO's within-group advantage by hand once, and then examine which actions a multi-turn task's reward would encourage. The two sections on classic RL and pre-training basics can be consulted whenever you meet concepts such as actions, policies, or losses.</p>",
+   "lines": [
+    13,
+    13
+   ],
+   "quote": true
+  }
+ ]
+}

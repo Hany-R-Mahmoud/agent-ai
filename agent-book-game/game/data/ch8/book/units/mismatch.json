@@ -1,0 +1,95 @@
+{
+ "id": "mismatch",
+ "heading": "Numerical Mismatch Between Training and Inference",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Large-scale LLM reinforcement learning usually samples with inference engines such as vLLM and SGLang, then computes log probabilities and gradients with training systems such as FSDP and Megatron. Even when both sides load the same weights, differences in floating-point precision, reduction order, tensor parallelism, batch size, KV Cache, and fused kernels can produce slightly different log probabilities for the same token. In that case, <math><msub><mi>ρ</mi><mi>t</mi></msub></math> already deviates from 1 before the parameters have been updated, and a numerical policy mismatch appears between training and sampling. Controlled experiments have found that even tiny token-level differences can cause training to collapse.<sup class=\"fn\" data-fn=\"ch8-33\"></sup></p>",
+   "lines": [
+    546,
+    546
+   ],
+   "notes": [
+    "ch8-33"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once the sampling distribution shifts, a naive policy gradient may favor one of two actions even when their rewards are exactly the same. Suppose that at sampling time A and B each had a 50% chance, while at training time the model's probability of choosing A has become 0.8. For the logit controlling A, the gradient of the log probability is <math><mrow><mn>1</mn><mo>−</mo><mn>0.8</mn><mo>=</mo><mn>0.2</mn></mrow></math> when A is chosen and <math><mrow><mn>0</mn><mo>−</mo><mn>0.8</mn><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">−</mo><mn>0.8</mn></mrow></math> when B is chosen. If both actions score 1, averaging by the sampling-time probabilities gives a gradient of <math><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo><mn>0.3</mn></mrow></math>. The two choices score the same, yet the update pushes down the probability of A.</p>",
+   "lines": [
+    548,
+    548
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Score centering subtracts from the log-probability gradient under a given prefix its mean under the sampling distribution. In the example above, subtracting <math><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo><mn>0.3</mn></mrow></math> turns the two terms into <math><mn>0.5</mn></math> and <math><mrow><mo form=\"prefix\" stretchy=\"false\">−</mo><mn>0.5</mn></mrow></math>, so identical rewards produce an average update of exactly zero. GRPO, earlier, subtracts the mean from the rewards of a group of responses; here, what gets centered is the gradient.<sup class=\"fn\" data-fn=\"ch8-sc\"></sup></p>",
+   "lines": [
+    550,
+    550
+   ],
+   "notes": [
+    "ch8-sc"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Numerical errors between the training side and the sampling side are also amplified along long sequences: <strong>log-probability error → probability-ratio bias → accumulation over long prefixes → changes in clipping and advantage weighting → changes in gradients and effective sample size</strong>. For example, if the log probability ratios of 4,000 tokens all carry a <math><msup><mn>10</mn><mrow><mo form=\"prefix\" stretchy=\"false\" lspace=\"0em\" rspace=\"0em\">−</mo><mn>3</mn></mrow></msup></math> bias in the same direction, the computed trajectory-level probability ratio will be <math><mrow><msup><mi>e</mi><mrow class=\"tml-sml-pad\"><mn>4000</mn><mo>×</mo><mn>0.001</mn></mrow></msup><mo>=</mo><msup><mi>e</mi><mn class=\"tml-sml-pad\">4</mn></msup><mo>≈</mo><mn>54.6</mn></mrow></math> times the true value.</p>",
+   "lines": [
+    554,
+    554
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Early probability changes can also alter the sampling results, sending subsequent states down a different path. Signals observable during training include spikes in the importance ratio, a rising clipping fraction, abrupt changes in gradients or response length, and drops in reward and entropy. When changing the batch size changes the reduction process, the numerical results for the same input may also change, which means batch invariance is broken. Related research has observed the implicit off-policy effect this produces and improved stability by aligning the sampling and training computations, or by explicitly correcting the policy mismatch.<sup class=\"fn\" data-fn=\"ch8-34\"></sup></p>",
+   "lines": [
+    556,
+    556
+   ],
+   "notes": [
+    "ch8-34"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I therefore list numerical consistency between sampling and training as a core check before training starts, and monitor it continuously alongside the reward curve. It can be handled in four steps: &quot;measure the mismatch, align the configuration, correct the bias, control staleness&quot;:</p>",
+   "lines": [
+    558,
+    558
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Before any parameter update</strong>, compare the token log probabilities given by the sampler and the trainer on the same batch of trajectories, and monitor the mean, quantiles, and maximum of <math><msub><mi>ρ</mi><mi>t</mi></msub></math>, the approximate KL, and the clipped fraction; this is the most direct on-policy unit test.</li></ul>",
+   "lines": [
+    560,
+    560
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>When syncing weights, also align the LoRA adapters, tokenizer, chat template, model version, and positional encoding configuration. Rollouts should save the log probabilities the sampling policy gave at generation time, to be used later for computing probability ratios.</li></ul>",
+   "lines": [
+    561,
+    561
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Align the precision, parallel layout, and key compute kernels of sampling and training as far as possible; where that cannot be done, explicitly treat the difference as off-policy, apply importance correction, monitor the effective sample size, and use the clipping fraction to judge how well the correction works.</li></ul>",
+   "lines": [
+    562,
+    562
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Resample promptly with the updated policy, and limit both the number of update epochs per batch of data and the number of checkpoints asynchronous sampling may lag behind training.</li></ul>",
+   "lines": [
+    563,
+    563
+   ]
+  }
+ ]
+}

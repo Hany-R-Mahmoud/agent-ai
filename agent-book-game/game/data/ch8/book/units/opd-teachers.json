@@ -1,0 +1,52 @@
+{
+ "id": "opd-teachers",
+ "heading": "Multi-Teacher Distillation and Sampling Consistency",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Consistency between sampling and training matters here too: the sampling engine produces trajectories under policy <math><mi>μ</mi></math>, the training engine computes the loss under <math><msub><mi>π</mi><mi>θ</mi></msub></math>, and the difference between the two changes the distribution of training states.</p>",
+   "lines": [
+    763,
+    763
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Thinking Machines Lab's comparison on math tasks showed a training-efficiency gain of about an order of magnitude. In multi-turn Agents, the same kind of comparison can be used while recording task success rate, number of environment calls, and teacher compute cost. The states the student encounters in the environment and whether the teacher can give reliable feedback jointly determine the gain.</p>",
+   "lines": [
+    765,
+    765
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>My collaborators and I also compared DPO, four RL recipes, and on-policy distillation on a &quot;time-sense&quot; task<sup class=\"fn\" data-fn=\"ch8-11\"></sup>. The first several recipes ran into, respectively, sparse rewards, misaligned objectives, mismatched rollout shapes, and policy collapse. After switching to a frozen Qwen3-32B teacher and aligning token by token on the student's own multi-turn trajectories, training converged smoothly, and pass rates under the four conditions were 23–47 percentage points higher than a same-source SFT baseline. This experience made me value the signal density each interaction provides all the more. When every intermediate decision in an interaction can take part in learning, the value of existing trajectories is put to much fuller use.</p>",
+   "lines": [
+    767,
+    767
+   ],
+   "notes": [
+    "ch8-11"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If one math teacher is good at reasoning and one code teacher is good at fixing programs, how can a single student learn the strengths of both? Multi-teacher on-policy distillation (MOPD) keeps the training process above and simply replaces the fixed teacher with one chosen according to the problem's domain. When the student works on a code problem, even if it has taken a detour halfway through, it hands the prefix it has already written to the code teacher and gets the probability distribution for the next step; for a math problem, the math teacher provides guidance during the student's solution. Teachers for each domain can first be trained independently, with their parameters frozen during the distillation stage. At deployment, only one student needs to run.<sup class=\"fn\" data-fn=\"ch8-mopd\"></sup></p>",
+   "lines": [
+    769,
+    769
+   ],
+   "notes": [
+    "ch8-mopd"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>There are two practical conditions here. First, computing the token-by-token KL above requires obtaining teacher probabilities that can be aligned with the prefixes the student produced. If all you have are a few complete answers written by a teacher, you can use them for SFT, but they are not enough to compute this loss. Second, at acceptance time, break down the scores by domain. When the student's math scores rise while its code scores fall, a rising overall average easily masks the regression.</p>",
+   "lines": [
+    771,
+    771
+   ]
+  }
+ ]
+}

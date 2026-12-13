@@ -1,0 +1,60 @@
+{
+ "id": "prompt-distill",
+ "heading": "Prompt Distillation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-8 ★★: Prompt Distillation—Reproducing Usable Capabilities at Lower Cost</strong></p>",
+   "lines": [
+    338,
+    338
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>A stable business function may depend on a system prompt of several thousand tokens, and the teacher may also generate lengthy reasoning. Prompt distillation first has the teacher produce high-quality outputs under the full conditions, then assembles &quot;user input → final answer&quot; pairs as the student's SFT data. The student uses a shorter prompt and answers directly under the target configuration.</p>",
+   "lines": [
+    340,
+    340
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Open the first training sample and you can see that the Kimi K3 teacher read a passage of Arabic text interspersed with Latin letters, explained the basis for its judgment, and finally gave the language code <code>ar</code>. The demonstration handed to the SmolLM2-135M-Instruct student contains only the original text and <code>ar</code>. Across the same set of 80 test records, the teacher read about 386 tokens per request on average and the student about 97. Each figure is counted with its own tokenizer.</p>",
+   "lines": [
+    342,
+    342
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The companion language identification comparison records can be used to separate &quot;answering correctly&quot; from &quot;producing output in the right format.&quot; The teacher generated demonstrations on 160 training samples and also answered all 80 test records correctly. The untuned student did not produce a single output the grader could parse at test time and scored zero; after fine-tuning, all 80 could be parsed and 76 had the correct label. The baseline's zero by itself cannot distinguish &quot;did not recognize the language&quot; from &quot;recognized it but did not answer in the required format.&quot; This test set contains 75 distinct passages, and no passage is identical between training and testing.</p>",
+   "lines": [
+    344,
+    344
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Data construction must also preserve the conditions the student needs to complete the task. When the teacher relies on fresh tool results, those results can be given to the student as input, or the tool interface can be kept; when the teacher makes systematic errors, filter them out through independent verification.</p>",
+   "lines": [
+    346,
+    346
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>When product rules are stable, the input distribution is well understood, and invocation is expensive, I recommend evaluating Prompt distillation first, compressing the repeatedly processed prompts and reasoning into the parameters. While the product is still being explored and task requirements change frequently, keep editable prompts and explicit reasoning, which make rapid experimentation and error localization easier.</p>",
+   "lines": [
+    348,
+    348
+   ],
+   "quote": true
+  }
+ ]
+}

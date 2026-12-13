@@ -1,0 +1,69 @@
+{
+ "id": "adaptthink",
+ "heading": "Experiment 8-10: AdaptThink",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-10 ★★: AdaptThink—Learning &quot;When Not to Think&quot;</strong></p>",
+   "lines": [
+    461,
+    461
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Reasoning models often solve problems with long reasoning processes. For simple problems, answering directly saves generation cost. AdaptThink gives the model two modes, Thinking and NoThinking: in models that support this protocol, NoThinking closes the reasoning segment with <code>&lt;think&gt;&lt;/think&gt;</code> and then generates the answer directly. The goal of training is for the model to choose an appropriate reasoning budget according to the task.</p>",
+   "lines": [
+    463,
+    463
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The method has two core components. A <strong>constrained optimization objective</strong> encourages the model to use NoThinking more often while maintaining overall answer performance; <strong>importance sampling</strong> adjusts the sampling proportions of the two modes and then uses weights to correct the discrepancy between the sampling distribution and the optimization objective. The initial model tends to favor Thinking, so only by actively adding NoThinking samples can training obtain a signal for comparing the two modes. The cold-start problem here specifically means that NoThinking samples are scarce early in training.</p>",
+   "lines": [
+    465,
+    465
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The book's experiment uses 8 H100 80GB GPUs. By step 300 of training, MATH500 accuracy went from 81.00% to 81.80%, with average response length dropping from about 4,911 tokens to 1,577; GSM8K accuracy rose from 79.68% to 81.88%, with response length dropping from about 1,025 tokens to 477; AIME mean@16 went from 31.46% to 31.04%, with response length dropping from about 12,120 tokens to 6,402. The three response lengths shrank by about 68%, 53%, and 47% respectively.</p>",
+   "lines": [
+    467,
+    467
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The NoThinking ratios on the three datasets were 83.80%, 84.15%, and 56.25% respectively. The model kept more reasoning computation on AIME and answered directly more often on MATH500 and GSM8K. AIME2024 samples each problem 16 times, and mean@16 is the average accuracy over those 16 attempts. By step 300, average answers were nearly half as long, while accuracy was about 0.42 percentage points lower.</p>",
+   "lines": [
+    469,
+    469
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 300 was a validation checkpoint partway through training. The team had planned to train for 3,140 steps, but the run later aborted abnormally, and the last validation record stopped at step 410. At that point, average accuracy on AIME2024 was 31.88%, with average answers of about 5,874 tokens.</p>",
+   "lines": [
+    471,
+    471
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>AdaptThink can work together with Prompt distillation: distillation writes repeatedly used instructions and problem-solving patterns into the parameters, and AdaptThink then learns how much reasoning computation to allocate to each task. Together they affect answer quality, latency, and cost.</p>",
+   "lines": [
+    473,
+    473
+   ],
+   "quote": true
+  }
+ ]
+}

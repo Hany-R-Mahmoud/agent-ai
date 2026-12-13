@@ -1,0 +1,188 @@
+{
+ "id": "llm-actions",
+ "heading": "Pre-trained LLMs: Expressing Computation and Action in Language",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Pre-trained LLMs: expressing computation and action in language.</strong></p>",
+   "lines": [
+    198,
+    198
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An LLM can generate a piece of intermediate computation before calling a tool, or it can output the call directly. Both are represented as token sequences, but they play different roles: intermediate computation changes the context available to the model afterward, while a tool call, once executed, changes or reads the external environment. During training, these outputs can be recorded according to a protocol and evaluated together with task results and computation cost. &quot;How long to think, what to think about, and when to call a tool&quot; thus become choices that a single policy can learn; AdaptThink, discussed later, centers on the reasoning budget.</p>",
+   "lines": [
+    200,
+    200
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Variable-length sequences bring a much larger combinatorial space. The model can write queries, programs, JSON arguments, and multi-step derivations, with sequence length limited by budget and context. Pre-training provides a starting point for the search: mathematical material often contains analysis of conditions and calculation, while code and discussions often contain localization, modification, and verification. The model can borrow these structures to generate candidate paths and then adjust them based on environment feedback. Existing knowledge makes useful combinations of actions easier to sample from the outset, reducing the need for blind trial and error across a vast number of irrelevant paths.</p>",
+   "lines": [
+    202,
+    202
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, &quot;convert a foreign-currency amount into US dollars&quot; requires obtaining an exchange rate and doing the calculation. Pre-training makes it relatively easy for the model to generate such connected steps; post-training can then further adjust the probability of paths according to the source of the exchange rate, the computed result, and the task's constraints. Here, linguistic knowledge provides the initial policy and the reward provides task feedback.</p>",
+   "lines": [
+    204,
+    204
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 8-5 contrasts the two settings in this section: tabular Q-learning starts from a specified state encoding and exploration rule, while an LLM Agent starts from a pre-trained language policy and uses context to organize tool observations and past experience.</p>",
+   "lines": [
+    206,
+    206
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-5.svg\" width=\"900\" height=\"980\" alt=\"Figure 8-5: Comparison of Classic RL and Modern LLM Agent\" loading=\"lazy\"><figcaption>Figure 8-5: Comparison of Classic RL and Modern LLM Agent</figcaption></figure>",
+   "lines": [
+    208,
+    208
+   ],
+   "w": 900,
+   "h": 980
+  },
+  {
+   "kind": "p",
+   "html": "<p>Pre-training also lets the model interpret new instructions and adjust its task behavior from a few demonstrations. Tools connect language output to search, code execution, and business operations. When designing such an Agent, you need to settle the tool interfaces and execution permissions, and also build feedback on task results, operating costs, and key steps of the process.</p>",
+   "lines": [
+    210,
+    210
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If a model is to control a robot arm, how can &quot;predict the next token&quot; be applied to actions? OpenVLA used roughly 970,000 real robot demonstrations. Take one step of a demonstration: the input is the camera image at that moment plus the task instruction, and the training target is the action the demonstrator executed next. How far the arm moves along a horizontal axis, for instance, is naturally a continuous value. OpenVLA divides each action dimension into 256 bins and uses one token to indicate which bin the value falls into. The model can then predict action tokens one by one, with the loss computed only at those positions.<sup class=\"fn\" data-fn=\"ch8-21\"></sup></p>",
+   "lines": [
+    212,
+    212
+   ],
+   "notes": [
+    "ch8-21"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This example also gives a way to tell behavior cloning apart from reinforcement learning: look at which signal makes the model update. OpenVLA learns from demonstration records—the higher the probability the model assigns to the demonstrated action tokens, the lower the loss—so this is supervised fine-tuning. In SimpleVLA-RL, Experiment 8-13, the policy actually tries actions in the environment and then adjusts its future choices according to the task reward.</p>",
+   "lines": [
+    214,
+    214
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>From Algorithms and Environments to Priors</strong></p>",
+   "lines": [
+    216,
+    216
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In &quot;The Second Half,&quot; Shunyu Yao reviews the development of RL through algorithms, environments, and priors.<sup class=\"fn\" data-fn=\"ch8-2\"></sup> Building on this, I summarize the shift in focus as three phases: in 2015–2016 the emphasis was on improving algorithms, in 2016–2018 environment building received more attention, and from 2018 onward the value of pre-trained priors came to be recognized. Gym provided a unified environment interface, Universe and World of Bits explored computer and web tasks, and projects such as Dota 2 demonstrated training in complex environments. Then GPT-2 and GPT-3 showed the knowledge and expressive power accumulated through language pre-training, and systems such as WebGPT and ChatGPT further built on that starting point. The priors a task needs can be acquired first through language modeling, with RL then optimizing the specific behavior.</p>",
+   "lines": [
+    218,
+    218
+   ],
+   "quote": true,
+   "notes": [
+    "ch8-2"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I agree with the engineering priority here: <strong>priors, environments, algorithms</strong>. First check what knowledge and capabilities the model has, then construct suitable environments and feedback, and finally choose an optimization method that fits them. Figure 8-6 arranges research concerns in the order they emerged; when working on a project, you can go in the reverse direction, starting from existing capabilities.</p>",
+   "lines": [
+    220,
+    220
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-6.svg\" width=\"900\" height=\"558\" alt=\"Figure 8-6: Shifts in the Focus of Reinforcement Learning Research\" loading=\"lazy\"><figcaption>Figure 8-6: Shifts in the Focus of Reinforcement Learning Research</figcaption></figure>",
+   "lines": [
+    222,
+    222
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 558
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-2 ★★: Comparative Study of Traditional RL and LLM Agent</strong></p>",
+   "lines": [
+    224,
+    224
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Compare tabular Q-learning with an LLM Agent in the same treasure hunt game. The LLM configuration uses Kimi K3 and maintains up to 50 pieces of experience in its context. At every step, both choose one item from the available actions offered by the environment. Following the two paths in Figure 8-7, you can see how the Q table and the language model each make that choice.</p>",
+   "lines": [
+    226,
+    226
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-7.svg\" width=\"900\" height=\"790\" alt=\"Figure 8-7: Architecture Comparison of Q-learning and LLM Agent in a Treasure Hunt Game\" loading=\"lazy\"><figcaption>Figure 8-7: Architecture Comparison of Q-learning and LLM Agent in a Treasure Hunt Game</figcaption></figure>",
+   "lines": [
+    228,
+    228
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 790
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the companion Kimi K3 run log, the Agent took 17 steps in its first episode. It first picked up the rusty sword, found that the north door was locked, went to the storeroom to get the red key and the magic crystal, and at step 9 combined the sword and the crystal into a silver sword. When it tried to use the key at step 12, the environment replied that the key &quot;will be used automatically when needed&quot;; only when it moved north at step 13 did the door actually open. After defeating the guard with the silver sword at step 14, it tried using the sword once more, and the environment said it could not be used at that point. At step 17 it took the treasure. As you read this log, cover the next line and, based on the current feedback, guess which steps were still necessary.</p>",
+   "lines": [
+    230,
+    230
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Aligning each action with the observation at that moment lets you analyze how the model uses existing knowledge such as &quot;keys open doors&quot; and &quot;weapons deal with guards,&quot; and how tool feedback changes its subsequent plans. The tabular approach accumulates these relationships through state–action visits.</p>",
+   "lines": [
+    232,
+    232
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this comparison, Q-learning trained for 10,000 episodes in 2.12 seconds; a separate greedy evaluation over 100 episodes then won every one, averaging 12 steps. Kimi called the model 17 times in one episode and took 6 minutes 56 seconds. From this I draw a selection principle: when simulation is cheap and can be repeated at scale, make full use of traditional RL's exploration; when every interaction costs waiting time, money, or real-world operations, prefer policies that can draw on existing knowledge, so each interaction is worth more.</p>",
+   "lines": [
+    234,
+    234
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>These two experiments connect this chapter to the engineering methods covered earlier: context can organize experience within a single run, external memory can preserve experience across tasks, and post-training changes the policy through parameter updates. The next section fills in the basic process of language and vision pre-training before we turn to specific training data and optimization methods.</p>",
+   "lines": [
+    236,
+    236
+   ]
+  }
+ ]
+}

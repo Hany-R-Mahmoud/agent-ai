@@ -1,0 +1,88 @@
+{
+ "id": "choose",
+ "heading": "When to Choose Mid-training, SFT, and RL",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>If a model cannot even write a tool's input format correctly, how many of its calls will actually run if you let it learn by trial and error right now? Follow Figure 8-11 to find the step where it gets stuck, then use Table 8-4 to choose the training material and feedback method.</p>",
+   "lines": [
+    392,
+    392
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch8/fig8-11.svg\" width=\"900\" height=\"643\" alt=\"Figure 8-11: Choosing and Sequencing Mid-training, SFT, and RL\" loading=\"lazy\"><figcaption>Figure 8-11: Choosing and Sequencing Mid-training, SFT, and RL</figcaption></figure>",
+   "lines": [
+    394,
+    394
+   ],
+   "w": 900,
+   "h": 643
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 8-4 Criteria for Choosing Mid-training, SFT, and RL</p>",
+   "lines": [
+    396,
+    396
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Observed Symptom</th>\n<th>Check First</th>\n<th>Candidate Methods</th>\n<th>Focus of Follow-up Evaluation</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Weak domain language, concepts, or basic operations; little progress even with multiple samples</td>\n<td>Corpus coverage and foundational capability</td>\n<td>Mid-training; RAG for retrievable facts</td>\n<td>Domain tasks, test sets that check general capability, and partially correct trajectories</td>\n</tr>\n<tr>\n<td>Usable content, but unstable format, arguments, or fixed procedures</td>\n<td>Demonstrations, interfaces, and constraints</td>\n<td>SFT, constrained decoding, or tool validation</td>\n<td>Parse success, task results, and recovery behavior</td>\n</tr>\n<tr>\n<td>Occasionally completes the task, but with a low success rate or frequent detours</td>\n<td>Reward quality, exploration, and task distribution</td>\n<td>RL</td>\n<td>Task gains, reward differences, independent generalization, and cost</td>\n</tr>\n<tr>\n<td>Demonstrations or preference data exist, but no interactive environment yet</td>\n<td>Offline data coverage and verification method</td>\n<td>SFT, RFT, offline preference optimization</td>\n<td>Baseline quality, data bias, and the payoff of building an environment</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    398,
+    403
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>You can proceed in four steps. First, establish a baseline with prompts, context, tools, and constraints. When these methods already meet the task's requirements, I prefer to keep the externally editable solution, which reduces the maintenance cost of training, deployment, and regression. Dynamic facts are supplied through retrieval and version management; implicit judgments, perceptual patterns, and stable behaviors that need to be learned repeatedly are the ones to consider improving through parameter training.</p>",
+   "lines": [
+    405,
+    405
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Second, observe success, partial progress, parse results, and error types on held-out tasks. With the sampling configuration fixed, Pass@1 and Pass@k show whether the current policy already has paths to exploit; failed trajectories help distinguish missing knowledge, missing feedback, and procedural errors.</p>",
+   "lines": [
+    407,
+    407
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Third, provide demonstrations for the behaviors to be learned. JSON schemas, tool calls, terminology use, clarification, and recovery can all be written as SFT samples, while the necessary knowledge is supplied through corresponding corpora and task context.</p>",
+   "lines": [
+    409,
+    409
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Fourth, assess the feedback conditions for RL. When the model can generate scorable candidates, the reward discriminates between them, and the environment permits enough interaction, the gains of policy optimization can be compared; when the reward is too sparse, first consider a curriculum, partial rewards, or a more suitable initial policy.</p>",
+   "lines": [
+    411,
+    411
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>At every step, evaluation results decide the next investment: a task with a clear format can be deployed after SFT, a strong starting point can go directly to RL, and after domain continued training the existing instruction-following ability can be reused. Next, single-turn tasks let us observe concretely the behavioral differences produced by learning from demonstrations and learning from rewards.</p>",
+   "lines": [
+    413,
+    413
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Return to the order problem from the Reading Guide. Hand the model the same real tool documentation and see whether it can write the arguments correctly. If fields in the documentation have changed, first update the documentation available at runtime. If the meaning of the fields is clear but the model keeps putting user text into the order-number slot, provide SFT demonstrations that include querying, clarifying, and filling in arguments correctly. If it can already occasionally complete the whole task, and different query orders lead to different success rates and costs, the conditions are in place for comparing multiple policy trajectories.</p>",
+   "lines": [
+    415,
+    415
+   ]
+  }
+ ]
+}

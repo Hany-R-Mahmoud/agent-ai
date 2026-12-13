@@ -1,0 +1,60 @@
+{
+ "id": "opsd",
+ "heading": "On-Policy Self-Distillation: Building a Teacher from Extra Context",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>If the team has only one model that is good at the domain, who serves as teacher? You can give the same problem to it twice. The first time, give the user's question under deployment conditions; the second time, also give the reference answer, an expert demonstration, or domain documentation. The extra information available in the second attempt can be used to guide the student under the first set of conditions.</p>",
+   "lines": [
+    777,
+    777
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>On-Policy Self-Distillation (OPSD)</strong><sup class=\"fn\" data-fn=\"ch8-15\"></sup> has the same model play two roles: the student sees only the task input, while the teacher additionally sees the reference answer or an already verified solution. After the student generates a trajectory, the teacher uses this privileged information to evaluate each prefix and passes the supervision back to the student.</p>",
+   "lines": [
+    779,
+    779
+   ],
+   "notes": [
+    "ch8-15"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, the student is solving a math problem and the teacher already knows the correct answer. The teacher can use it to evaluate the student's current direction of reasoning, and the student learns to improve its own generation with only the problem available. The following pseudocode shows where the extra context and the gradient isolation come in:</p>",
+   "lines": [
+    781,
+    781
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">trajectory = rollout(model, task_without_answer)\nloss = 0\nfor prefix in model_generated_positions(trajectory):\n    privileged_prefix = add_verified_answer(prefix)\n    target = stop_gradient(model.distribution(privileged_prefix))\n    loss += KL(model.distribution(prefix), target)\nupdate(model, loss)</code></pre>",
+   "lines": [
+    783,
+    791
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Privileged information enters only the teacher branch during training; the student's input and the evaluation input stay the same as at deployment. You can follow the pseudocode to check the two information paths: the reference answer enters only the line that constructs the teacher's prefix, so the student never sees it at deployment; the teacher's output goes through a stop-gradient, so in this step only the student branch updates its parameters according to the difference between the two distributions. When the next round uses the updated model, the teacher's judgments may change along with it. In this way, the same model can use the richer information available on the training side to supervise its own actual generations.</p>",
+   "lines": [
+    793,
+    793
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Privileged information can also come from human demonstrations or curated domain documents. When choosing it, check whether it improves the teacher's judgment: the better the informed teacher can identify the student's mistakes, the more useful the distillation signal. During training, also use samples set aside in advance for testing to check existing capabilities and generation style; research such as Purified OPSD further uses regularization constraints to help the model keep its original reasoning style<sup class=\"fn\" data-fn=\"ch8-16\"></sup>.</p>",
+   "lines": [
+    795,
+    795
+   ],
+   "notes": [
+    "ch8-16"
+   ]
+  }
+ ]
+}

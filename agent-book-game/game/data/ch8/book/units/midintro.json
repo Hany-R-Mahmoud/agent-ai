@@ -1,0 +1,30 @@
+{
+ "id": "midintro",
+ "heading": "Mid-training: Continued Learning on the Target Distribution",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose a general model has seen relatively little professional Korean documentation or a company's internal protocols. You can continue language modeling on the relevant corpora, giving the model more chances to learn the target language, technical terminology, code patterns, and relationships across long documents. Mixing general corpora into the domain corpus helps the model keep doing well on the tasks it was already good at. This kind of training is often called <strong>Mid-training</strong> or Continued Pre-training (CPT); Domain-Adaptive Pre-training (DAPT) and Task-Adaptive Pre-training (TAPT) further illustrate the range of choices for the corpus.</p>",
+   "lines": [
+    42,
+    42
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Mid-training usually lets a large number of tokens from documents, code, and derivations participate in the loss. A concept can appear again and again in definitions, examples, derivations, and different documents, so the model learns many associations and ways of using it. SFT, by contrast, usually organizes such content into inputs and desired outputs, concentrating supervision on the responses or actions the task requires. A small set of question-answer pairs covers only a few ways of asking and answering. Even if the model memorizes the facts in them, it may fail to call up that knowledge when the question is phrased differently or several concepts must be combined. This is exactly why large bodies of domain knowledge need richer corpus coverage.</p>",
+   "lines": [
+    44,
+    44
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When choosing, first look at the scale of the knowledge and how it gets updated: large domain corpora suit continued training; material that must be retrieved by source and updated frequently suits RAG; when you already have well-defined tasks and high-quality responses, SFT can teach the model how to use that knowledge. These approaches can also be combined, each handling foundational capability, external knowledge, or behavioral requirements.</p>",
+   "lines": [
+    46,
+    46
+   ]
+  }
+ ]
+}

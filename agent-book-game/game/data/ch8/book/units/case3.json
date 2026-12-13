@@ -1,0 +1,74 @@
+{
+ "id": "case3",
+ "heading": "Case 3: Frequent File-Edit Failures",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Chapter 5 introduced tools like <code>edit_file(path, old_string, new_string)</code>. The model must copy the original text into <code>old_string</code>, and the tool then performs an exact match. A discrepancy in spaces, line breaks, backslashes, or Unicode characters can make the match fail.</p>",
+   "lines": [
+    854,
+    854
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>First compare segment by segment along the chain of information transfer: <strong>raw file bytes → tool return → Harness serialization → model context → model token output → decoded string → call argument parsing → tool matching</strong>. If the read step changed the bytes, fix the tool; if escaping or context assembly changed the content, fix the Harness; if encoding and then decoding produces a change, check the tokenizer. If the model's input is intact and the discrepancy first appears at the model's generation, the case can be used for post-training on exact copying.</p>",
+   "lines": [
+    856,
+    856
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Training data can include three kinds of tasks: repeating specified content verbatim; choosing the exactly matching item from several similar strings of equal length; and writing the original text into the <code>old_string</code> field of a tool call. Samples add spaces, real line breaks, backslashes, and different Unicode representations to cover the error-prone spots in real editing.</p>",
+   "lines": [
+    858,
+    858
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 8-19 ★★: Exact-Copy SFT for Special Strings</strong></p>",
+   "lines": [
+    860,
+    860
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The experiment uses Qwen3-8B as the base, trained with bf16 LoRA for 2 epochs, with the prompt excluded from the loss. Direct repetition problems use the target string as the demonstration; tool-argument problems use a complete JSON object containing only <code>old_string</code> as the demonstration, with field names, quotation marks, and brackets all included in the token-by-token supervision. The experiment also tests the tokenizer's encode–decode consistency separately.</p>",
+   "lines": [
+    862,
+    862
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Byte-exact accuracy on the model's held-out set rose from 37.5% to 78.9%, and was 80.1% on an independent boundary set; the mean position of the first diverging byte was 54.0 and 54.2 for the two sets. Separately, 512 probes drawn from the held-out and boundary sets were used to compare three tokenizers, and the lossless round-trip rate was 80.1% for both Qwen3 and Qwen2.5.</p>",
+   "lines": [
+    864,
+    864
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>After fine-tuning the model got 106 more problems right, but are the problems it used to get right still right? Putting the two answers to each problem side by side, 107 problems went from wrong to right, and one went from right to wrong. The first held-out problem asks for a single JSON object to be returned. The base model copied <code>old_string</code> correctly but also returned extra fields such as the file path; after fine-tuning it returned only the field the problem asked for, and that is how it earned the point. The problem that regressed (<code>eval-095</code>) asks for two lines of text to be repeated verbatim; the fine-tuned answer joined the two lines together, dropping the line break between them.</p>",
+   "lines": [
+    866,
+    866
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Write each of these three cases up as a diagnostic card: keep the input the model could actually see before the failure, write down at least one acceptable action, and then write a contrasting case that &quot;looks similar on the surface but should not be followed.&quot; For example, when an edit conflicts, the model should reread the file, whereas when the file is unchanged and the modification has been verified, it may finish. Train on the former, then accept against similar and contrasting tasks that never took part in training; only then can you check whether the model has learned a conditional judgment or simply takes one more step no matter what.</p>",
+   "lines": [
+    868,
+    868
+   ]
+  }
+ ]
+}
