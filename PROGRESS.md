@@ -121,8 +121,8 @@ Chapters 4 to 10 queue (owner, 2026-12-13: "ابدأ تنفذ في الsections 
 - [x] Chapter 4 closed 2026-12-13: A (9 challenges, 6 families, new retry-ledger), C+D (every room played at both sizes), E (check 90/90, oracle 208/208, units 466/467 then fixed, journeys 63/65 then J11 7/7 after the fix, lint pass, verify 8/10: `onboarding` and `copy` fail with 'no new labelled prompt after Continue', D-29, likely from the R4 reading change; fix next). Build sha256:e49eff81d303360d5da0f0001e9821aa56de44ba33c231c62615cc55371e5a68.
 - [ ] Chapter 5: A done (6 rooms, 85 steps, 13 challenges in 9 families, new prompt-rules mode cancel-policy; check 26/26). C built (3cb739e); play running with a new reusable `tools/play-chapter.mjs`.
 - [ ] Chapter 6: A done (5 rooms, 94 steps, 13 challenges in 6 families; new modes cache-cost `latency`, run-loop `act-verify`; check 26/26).
-- [ ] Chapter 7
-- [ ] Chapter 8
+- [ ] Chapter 7: A done after one variety round (5 rooms, 97 steps, 13 challenges: sort-bins 3, cache-cost `eval-stats` 4 (new mode), prefix-cache 2, prompt-rules 2, retry-ledger 1, run-loop 1; check 26/26).
+- [ ] Chapter 8: A done (5 rooms, 88 steps, 12 challenges: sort-bins 3, cache-cost `rl-numbers` 4 (new), prompt-rules 3 (new modes `reward-check`, `first-break`), run-loop 2; check 24/24).
 - [ ] Chapter 9
 - [ ] Chapter 10
   - E1 verification and reporting complete. Results are in `docs/verify/2026-12-12-ch3.md`.
