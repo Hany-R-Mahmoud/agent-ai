@@ -341,3 +341,35 @@ The data build reported zero problems and the service worker precached 470 files
 - `copy` fails on a Chapter 2 book sentence over 25 words (D-29); book text stays verbatim. `onboarding` passes. Log: `.logs/ch5-e1-verify.log`.
 - Open from the Chapter 5 play (`docs/worker-notes/ch5-build.md`): the prefix-cache capsule overflows at 390 wide (Chapter 2 layout), the messages pin ring is covered by a slip tag at 1280 (Chapter 2 bench), and rank-list actions `rank:E:2` have no clickable element in the play tool.
 - Chapter 5 room art still uses placeholders for all six rooms.
+
+## Chapter 6
+
+Chapter 6 adds five rooms, 94 steps (80 required), 13 challenges (cache-cost 3 with the new `latency` mode, sort-bins 3, run-loop 3 with the new `act-verify` mode, retry-ledger 2, injection, messages), 14 thought questions, 14 labs, and 15 figures.
+
+The data build reported zero problems and the service worker precached 655 files (both chapters built). File checks passed 102/102, the oracle matched 286/286, unit tests passed 477/477, and browser journeys passed 65/65 with no fix round. Spec lint passed. The Game-Anything run of ten suites finished with nine passes and one failure (`copy`). Build ID is `sha256:c5ba4693b9a49e9a21c3c6c9ddb6932564aedd50b0fe2e3efc996e384c106eb8`. See [the Chapter 6 verification record](docs/verify/2026-12-13-ch6.md).
+
+### Not run: known result
+
+`ux`, `dominance`, and `groundTruth` hang on this game. `anim`, `art`, `world`, `render`, `feel`, and `outcome` fail by design. `spec` needs an independent full-game review.
+
+### Known problems
+
+- `copy` fails on a Chapter 2 book sentence over 25 words (D-29); book text stays verbatim. Log: `.logs/ch67-e1-verify.log`.
+- Open from the Chapter 6 play (`docs/worker-notes/ch6-build.md`): the messages bench (C6-S025) at 1280 reports 2 covered controls (Chapter 2 bench). The Chapter 6 latency `check` called `rows(c)` twice, so `fields.rows` was always true; fixed at the Chapter 7 merge (d5ef109).
+- Chapter 6 room art still uses placeholders for all five rooms.
+
+## Chapter 7
+
+Chapter 7 adds five rooms, 97 steps (84 required), 13 challenges (cache-cost 4 with the new `eval-stats` mode, sort-bins 3, prompt-rules 2, prefix-cache 2, retry-ledger, run-loop), 10 thought questions, 13 labs, and 10 figures.
+
+Results are the same run as Chapter 6: zero data problems, checks 102/102, oracle 286/286, unit tests 477/477, journeys 65/65, spec lint pass, nine of ten suites pass with `copy` failing. No fix round. Build ID is `sha256:c5ba4693b9a49e9a21c3c6c9ddb6932564aedd50b0fe2e3efc996e384c106eb8`. See [the Chapter 7 verification record](docs/verify/2026-12-13-ch7.md).
+
+### Not run: known result
+
+Same list as Chapter 6.
+
+### Known problems
+
+- `copy` fails on the Chapter 2 book sentence (D-29). Log: `.logs/ch67-e1-verify.log`.
+- Open from the Chapter 7 play (`docs/worker-notes/ch7-build.md`): the prefix-cache capsule overflows at 390 wide (Chapter 2 layout, see D-32), and the credits page text clips at the right edge at 390 (existing).
+- Chapter 7 room art still uses placeholders for all five rooms.
