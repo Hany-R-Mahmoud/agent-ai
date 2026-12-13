@@ -1,0 +1,70 @@
+{
+ "id": "cost-table",
+ "heading": "Cost of the Fixed Eight-Turn Workflow",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The companion experiment uses a fixed eight-turn customer service refund workflow that supplies preset results in sequence for the order, shipping, policy, knowledge base, risk control, refund, notification, and ticket closure, and has the model generate follow-up replies from that information. The experiment controls prefix stability and history compression separately, forming four comparison groups. Table 7-4 summarizes model call cost from the recorded gpt-4o-mini usage at the prices in effect at the time.</p>",
+   "lines": [
+    591,
+    591
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 7-4 Model Call Cost of the Fixed Eight-Turn Workflow</p>",
+   "lines": [
+    593,
+    593
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Configuration</th>\n<th class=\"book-align-right\">Input Tokens</th>\n<th class=\"book-align-right\">Cached Tokens</th>\n<th class=\"book-align-right\">Model Cost</th>\n<th class=\"book-align-right\">Savings vs. Baseline</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Unstable prefix, history kept</td>\n<td class=\"book-align-right\">20,700</td>\n<td class=\"book-align-right\">0</td>\n<td class=\"book-align-right\">$0.003776</td>\n<td class=\"book-align-right\">—</td>\n</tr>\n<tr>\n<td>Stable prefix only</td>\n<td class=\"book-align-right\">20,386</td>\n<td class=\"book-align-right\">13,568</td>\n<td class=\"book-align-right\">$0.002708</td>\n<td class=\"book-align-right\">28.3%</td>\n</tr>\n<tr>\n<td>History compression only</td>\n<td class=\"book-align-right\">16,177</td>\n<td class=\"book-align-right\">0</td>\n<td class=\"book-align-right\">$0.003115</td>\n<td class=\"book-align-right\">17.5%</td>\n</tr>\n<tr>\n<td>Stable prefix and compression together</td>\n<td class=\"book-align-right\">16,035</td>\n<td class=\"book-align-right\">6,144</td>\n<td class=\"book-align-right\">$0.002643</td>\n<td class=\"book-align-right\">30.0%</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    595,
+    600
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The input-token column includes the cached portion; for billing it should be split into cached and uncached input. In the baseline group, per-turn input grows from 1,113 to 3,668 tokens, and tool results contribute a cumulative 9,544 input tokens over the eight turns; with both optimizations enabled, the tool-result contribution drops to 5,248 tokens.</p>",
+   "lines": [
+    602,
+    602
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>With both optimizations enabled together, the measured saving is 30.0%. Compression shortens later inputs but may also change the length of the reusable prefix, and output length and cache hits vary between runs. So the savings measured separately for each optimization cannot simply be added.</p>",
+   "lines": [
+    604,
+    604
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Cost optimization and run control.</strong> On the input side, start by comparing the stable prefix and history compression introduced in Chapter 2; on the model side, compare the tiered routing introduced earlier in this chapter.</p>",
+   "lines": [
+    606,
+    606
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Non-real-time tasks can use <strong>asynchronous batch processing</strong>, scheduled together within the allowed completion window to take advantage of the batch pricing offered by the service. Local deployments can schedule pending tasks for periods when resources are idle, raising hardware utilization.</p>",
+   "lines": [
+    608,
+    608
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Production systems should also track cost by task type, model, and user, and set task budgets and staged checkpoints. As a task approaches its budget limit, the Harness can save state, narrow subsequent exploration, or hand the remaining work to the user to decide.</p>",
+   "lines": [
+    610,
+    610
+   ]
+  }
+ ]
+}

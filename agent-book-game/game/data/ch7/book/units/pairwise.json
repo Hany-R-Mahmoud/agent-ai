@@ -1,0 +1,91 @@
+{
+ "id": "pairwise",
+ "heading": "Pairwise Comparison and Model Ranking",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>After reading two answers to the same open-ended question, people can often say which one they prefer. Collecting many such <strong>pairwise comparisons</strong> makes it possible to estimate relative ratings for each model. Look at the two refund replies in Figure 7-6: one states the amount and the timing, while the other only says the refund will be processed. A vote tells us which reply the reader favored this time. To turn that vote into points, we also need to know how far apart the two contestants' ratings were to begin with.</p>",
+   "lines": [
+    497,
+    497
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch7/fig7-6.svg\" width=\"900\" height=\"804\" alt=\"Figure 7-6: Elo Rating and Pairwise Comparison Ranking\" loading=\"lazy\"><figcaption>Figure 7-6: Elo Rating and Pairwise Comparison Ranking</figcaption></figure>",
+   "lines": [
+    499,
+    499
+   ],
+   "w": 900,
+   "h": 804
+  },
+  {
+   "kind": "p",
+   "html": "<p>The <strong>Elo rating</strong> was originally devised for chess. On the common 400-point scale, the expected score of model A against model B is:</p>",
+   "lines": [
+    501,
+    501
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><msub><mi>E</mi><mi>A</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>R</mi><mi>B</mi></msub><mo>−</mo><msub><mi>R</mi><mi>A</mi></msub><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mi>/</mi><mn>400</mn></mrow></msup></mrow></mfrac></mrow></math>",
+   "lines": [
+    503,
+    505
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, if A is rated 1200 and B 1000, A's expected score is about 0.76. In a binary model with only wins and losses, this is also the expected win rate. In actual matches, a win, draw, and loss are scored 1, 0.5, and 0, and ratings are updated by the following rule:</p>",
+   "lines": [
+    507,
+    507
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><msubsup><mi>R</mi><mi>A</mi><mo lspace=\"0em\" rspace=\"0em\" class=\"tml-prime tml-med-pad\">′</mo></msubsup><mo>=</mo><msub><mi>R</mi><mi>A</mi></msub><mo>+</mo><mi>K</mi><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>S</mi><mi>A</mi></msub><mo>−</mo><msub><mi>E</mi><mi>A</mi></msub><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math>",
+   "lines": [
+    509,
+    511
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Here <math><msub><mi>S</mi><mi>A</mi></msub></math> is the actual score and <math><mi>K</mi></math> controls the influence of a single match. If B pulls off an upset, A's actual score falls far below expectation and the deduction is large; if A wins as expected, the change is small. B updates symmetrically using its own actual and expected scores. As matches keep being processed, the ratings come to reflect the preference relations in this body of comparison data.</p>",
+   "lines": [
+    513,
+    513
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The <strong>Bradley–Terry model</strong> likewise explains win probabilities by the difference in latent strength between the two contestants, and it can be fit to a whole batch of comparison data by maximum likelihood. Online Elo updates match by match, so its results depend on <math><mi>K</mi></math> and on input order; batch fitting estimates the ratings of all contestants simultaneously for fixed data and model assumptions. Chatbot Arena adopted the Bradley–Terry ranking method in 2024.<sup class=\"fn\" data-fn=\"ch7-arena-ranking\"></sup></p>",
+   "lines": [
+    515,
+    515
+   ],
+   "notes": [
+    "ch7-arena-ranking"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Chatbot Arena lets users compare the answers of two models anonymously. Whose preferences the leaderboard reflects, and which of a model's abilities those preferences reward, depend on who votes, what questions they ask, and which models get to face each other. When programming questions make up a large share, the overall rating reflects programming performance more heavily.</p>",
+   "lines": [
+    517,
+    517
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Model judges can also be used for pairwise comparison. In that case, swap the display positions of A and B and judge again to check for <strong>Position Bias</strong>. First map both judgments back to their respective models and note who won or whether it was a tie, then aggregate by rules fixed in advance; if the results conflict, flag the disagreement, add more judgments, or send it to human review.</p>",
+   "lines": [
+    519,
+    519
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "data-protection",
+ "heading": "Building Data Protection into the Analytics Interface",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Data protection should be designed together with evaluation data collection.</strong> Decide which questions you need to answer, then decide which fields to collect; only then will you keep getting usable diagnostic material. Handling sensitive data after the fact often means the existing trajectories are hard to reuse safely and the whole collection pipeline has to be redesigned. Structured fields such as task category, elapsed time, usage, and status are often already enough to answer the main operational questions; detailed content is masked and access-controlled according to its diagnostic purpose.</p>",
+   "lines": [
+    809,
+    809
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A type system can help constrain the data flow. Have the analytics interface accept only a specially wrapped &quot;collectable field&quot; type, for example, so that review or masking logic is concentrated at the construction entry point and arbitrary text is kept from flowing directly into the analytics system. Type checking constrains how the interface is called; the content of the fields still has to be checked against the appropriate handling rules.</p>",
+   "lines": [
+    811,
+    811
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Together these capabilities support continuous evaluation: ablations check the contribution of components, A/B tests compare product effects, feature flags fix experimental conditions, prompt snapshots track behavioral inputs, and data collection supplies the material for conclusions.</p>",
+   "lines": [
+    813,
+    813
+   ]
+  }
+ ]
+}

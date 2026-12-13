@@ -1,0 +1,60 @@
+{
+ "id": "selection-lab",
+ "heading": "Experiment 7-12: Selecting a User Memory System",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-12 ★★: End-to-End Selection Evaluation of User Memory Systems</strong></p>",
+   "lines": [
+    634,
+    634
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Reuse the contextual retrieval or agentic RAG from Chapter 3 and compare three decision points, the embedding model, the reranker, and the Agent's main model, on the same set of 60 user memory questions.</p>",
+   "lines": [
+    636,
+    636
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Embedding models can include the relevant versions from BGE-M3, OpenAI, Qwen, or Mistral; rerankers include a no-rerank baseline and semantic reranking configurations; main models are compared on task success rate and tool-use efficiency under identical retrieval conditions. Record top-5 hit rate, recall of required information, retrieval latency, and cost, and then the Rubric score of the final answer.</p>",
+   "lines": [
+    638,
+    638
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The companion matrix uses 4 embeddings, 3 reranking configurations, and 2 main models, giving 24 configurations. In analysis, first fix the other two decision points and compare single changes, then check the interaction effects: under which retrieval conditions reranking helps, whether the main model can use scattered evidence, and how it acts when key facts are missing.</p>",
+   "lines": [
+    640,
+    640
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take one cell from the companion matrix: BGE-M3 embeddings, Doubao semantic reranking, and Doubao answering. This cell ran 60 questions, and for every question at least one of the top five retrieved passages was relevant, yet among all passages labeled relevant, the top five recovered only about 47.8% on average (computed per question and then averaged). The final answers passed the scoring rules on 25 questions. Those 25 can also be broken down by level: each of the three levels has 20 questions, and they passed 18, 5, and 2, respectively.</p>",
+   "lines": [
+    642,
+    642
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, one first-level question asks the assistant to list each business expense the user mentioned, with amounts. The retriever recovered every passage labeled relevant, so this question's recall@5 is 1; the scoring record, however, points out that the reply left out the $1,525 home-office item. Two kinds of omission need to be kept apart here: one counts how many passages were missed during retrieval, the other counts which answer points were missed in the reply.</p>",
+   "lines": [
+    644,
+    644
+   ],
+   "quote": true
+  }
+ ]
+}

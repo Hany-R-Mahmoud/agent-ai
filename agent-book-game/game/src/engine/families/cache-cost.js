@@ -2,6 +2,8 @@
 // Pure, no DOM. `solve` is a line-by-line port of oracle/families/cache_cost.py. Costs are in normal-input-token units, left unrounded.
 // Build (what the bench sends): {stamps: ('write'|'read'|'plain')[]}, one wax stamp per request in time order; an unset slot counts as plain.
 import { mulberry32, pickInt } from '../rng.js';
+import { authoredDraw } from '../authored.js';
+import * as evalStats from './cache-cost-eval.js';
 
 // CPython 3.12+ sum() of floats is compensated (Neumaier) and the oracle runs there, so the same steps keep the total identical.
 function pySum(xs) {
@@ -16,6 +18,7 @@ function pySum(xs) {
 }
 
 export function solve(c) {
+  if (evalStats.isEval(c)) return evalStats.solve(c);
   const prefix = c.prefixTokens;
   const ttl = c.timeToLiveMinutes;
   let writtenAt = null;
@@ -66,6 +69,7 @@ export function price(c, stamps = []) {
 // ok when every stamp equals the key's kind for its request (the key is the oracle's: each request goes through the cache);
 // `fields.stamps[i]` says which are right; `built` is what the player's stamps cost (the ruling's number).
 export function check(c, build = {}) {
+  if (evalStats.isEval(c)) return evalStats.check(c, build);
   const answer = solve(c);
   const stamps = build.stamps ?? [];
   const right = answer.perRequest.map((row, i) => stamps[i] === row.prefix);
@@ -75,6 +79,7 @@ export function check(c, build = {}) {
 
 // What the till shows for the stamps as they stand (the coin count against the no-cache line); never the key. null when no stamps are placed.
 export function consequence(c, build = {}) {
+  if (evalStats.isEval(c)) return null;
   if (build.stamps === undefined) return null;
   const { live, misses, ...built } = price(c, build.stamps); // `misses` (the faulty read stamps) stays in check().built for the ruling
   return { ...built, unstamped: c.requests.filter((_, i) => build.stamps[i] === undefined).length };
@@ -83,6 +88,7 @@ export function consequence(c, build = {}) {
 // Harness tags: violate K18 = a read stamp where no stored prefix is live (first request, or after the time to live: the cache expired);
 // violate K19 = a write stamp where one is live (the write is paid once); follow = every stamp equals the key.
 export function actionTags(c, build = {}) {
+  if (evalStats.isEval(c)) return evalStats.actionTags(c, build);
   const stamps = build.stamps ?? [];
   const { live } = price(c, stamps);
   const tags = [];
@@ -110,9 +116,11 @@ const ASK = 'Price these requests in normal-input-token units. Which pay the cac
 // Same seed, same case. Varies what the family's `replay` names: prefix size (1,000 to 50,000), request times, new tokens per request, time to
 // live (5 or 60 minutes) and the write factor. Odd seed = counter-case: one request, or a gap longer than the time to live before every request
 // (so every request pays the write). Even seed = a plain draw. Gaps never land exactly `ttl` after the write.
-export function generate(seed, tag, variant) {
+export function generate(seed, tag, variant, pool = [], previous) {
   const sfx = variant ?? tag; // id suffix: a retry or review draw is named by its variant
   const r = mulberry32(seed);
+  const authored = authoredDraw(pool, previous, r); // an authored chapter plays its own cases
+  if (authored) return authored;
   const ttl = pickInt(r, 2) ? 60 : 5;
   const writePriceFactor = [1.25, 1.5, 2.0][pickInt(r, 3)];
   const prefixTokens = 1000 + 100 * pickInt(r, 491);

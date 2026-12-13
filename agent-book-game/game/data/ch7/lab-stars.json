@@ -1,0 +1,50 @@
+{
+ "tau2-bench-eval": {
+  "stars": 1,
+  "line": 52
+ },
+ "experiment-7-2-human-benchmark": {
+  "stars": 1,
+  "line": 247
+ },
+ "user-memory-evaluation": {
+  "stars": 2,
+  "line": 321
+ },
+ "user-memory-system-evaluation": {
+  "stars": 2,
+  "line": 331
+ },
+ "tts-quality-eval": {
+  "stars": 2,
+  "line": 366
+ },
+ "android-world": {
+  "stars": 2,
+  "line": 420
+ },
+ "user-memory-policy-eval": {
+  "stars": 2,
+  "line": 485
+ },
+ "elo-leaderboard": {
+  "stars": 2,
+  "line": 521
+ },
+ "model-action-threshold": {
+  "stars": 2,
+  "line": 569
+ },
+ "agent-cost-analysis": {
+  "stars": 1,
+  "line": 612
+ },
+ "model-benchmark": {
+  "stars": 2,
+  "line": 624
+ },
+ "openvla-robotwin2-eval": {
+  "stars": 2,
+  "line": 833
+ }
+}

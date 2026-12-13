@@ -1,0 +1,80 @@
+{
+ "id": "opening",
+ "heading": "Chapter opening",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The first six chapters covered how to build a single Agent: context, memory, knowledge bases, tools, code, and the interfaces for observation and action. Once the system is built, you need a set of repeatable tasks to judge what it can do, under which conditions it tends to fail, and what to change next. Evaluation results also provide feedback for post-training and continual evolution.</p>",
+   "lines": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>During development, many choices have to be compared on real tasks: which model to use, which tools to expose, what content and indexing the knowledge base should use, how to organize user memory, prompts, and Skills, and which constraints the Harness should add. These choices also interact. More detailed tool descriptions, for example, may reduce parameter errors but increase context overhead; adding a verification step may raise the success rate while lengthening completion time.</p>",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A <strong>comparative experiment</strong> compares different approaches on the same tasks under the same conditions and records how success rate, time, and cost change. An <strong>ablation experiment</strong> removes or disables a component, such as retrieval reranking, state summaries, or result verification, and observes how the system's behavior shifts. By stating exactly what changes in each round, holding all other run conditions fixed, and measuring repeatedly, you gradually build a link between engineering choices and task outcomes. I advocate making comparison and ablation part of everyday development. A handful of trajectories that happened to go smoothly make it easy to mistake a lucky success for an improvement, or to see the gain on one kind of task while missing the regression on others.</p>",
+   "lines": [
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Evaluation should target the complete Agent, consisting of the model and the Harness.</strong> The model determines how a task is understood and which actions are chosen; the Harness organizes context, dispatches tools, maintains state, and runs checks. The same model connected to different tools or feedback loops can produce different task outcomes. The Coding Harness introduced in Chapter 5 provides exactly this kind of comparison.</p>",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A <strong>model swap experiment</strong> is a way to study how model and Harness work together: fix the runtime framework and the tasks, swap the model, and compare the final results and the distribution of errors. If a stronger model still fails at the same step, check whether a tool is missing, whether feedback arrives in time, and whether the scoring covers the goal. If task performance shifts sharply with the model, analyze which reasoning, planning, or instruction-following abilities drove the result.</p>",
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Model swaps and component ablations can be crossed. For example, have two models each run two configurations, &quot;with state summary&quot; and &quot;without state summary,&quot; and check whether the summary helps both recover on long tasks and whether the benefit depends on the model. This analyzes model differences and also reveals under what conditions a given Harness component is effective.</p>",
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Evaluation is also the regression check for model upgrades. A new model may improve on public benchmarks yet regress on some business tasks; your own task set will show those changes. I advocate &quot;building products for future models&quot;: finish the tools, business workflows, and evaluation set ahead of time, and keep tracking each new model's performance on the same tasks. When success rate, response time, and cost meet the product's requirements, move toward launch.</p>",
+   "lines": [
+    15,
+    15
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How do you turn launch requirements into an evaluation? When reading Figure 7-1, follow a single test from top to bottom: what is being measured, where the tasks come from, what evidence decides success, and finally how results are recorded and compared.</p>",
+   "lines": [
+    17,
+    17
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch7/fig7-1.svg\" width=\"900\" height=\"846\" alt=\"Figure 7-1: The Four Stages of an Agent Evaluation System\" loading=\"lazy\"><figcaption>Figure 7-1: The Four Stages of an Agent Evaluation System</figcaption></figure>",
+   "lines": [
+    19,
+    19
+   ],
+   "w": 900,
+   "h": 846
+  }
+ ]
+}

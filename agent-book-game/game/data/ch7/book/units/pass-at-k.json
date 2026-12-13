@@ -1,0 +1,41 @@
+{
+ "id": "pass-at-k",
+ "heading": "Technical Wonders: Pass@k",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>I call some impressive Agent demonstrations &quot;technical wonders&quot;: given enough time and attempts, the system completes a task that was previously hard to automate. For exploratory work, a single verified successful trajectory can already be valuable. The metric <strong>Pass@k</strong> fits this kind of use: run the same task <math><mi>k</mi></math> times and count it as a success if at least one run passes. For tasks with continuous scores, you can also report the highest score among the <math><mi>k</mi></math> runs, called <strong>Best@k</strong>.</p>",
+   "lines": [
+    84,
+    84
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, Anthropic had multiple Claude instances collaborate on building a C compiler, showing that long-running execution, test feedback, and division of labor can support complex engineering. Researchers searching for mathematical counterexamples can likewise let a model try repeatedly and then independently verify whether one of the counterexamples holds. Software security reviews can double-check the suspicious issues a model reports, and open-ended creative work can pick the best of several pieces.<sup class=\"fn\" data-fn=\"ch7-long-running\"></sup></p>",
+   "lines": [
+    86,
+    86
+   ],
+   "notes": [
+    "ch7-long-running"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Application products also demonstrate capability through complex tasks. Manus gives the Agent a virtual computer, so users can watch it operate an interface, look up information, and keep working. OpenClaw takes assignments through instant messaging, accesses files and services that have been configured and authorized, reports progress and asks for additional information along the way, and can be woken by a scheduler to check pending items. These concrete behaviors make it easier for users to understand what an Agent is good for.</p>",
+   "lines": [
+    88,
+    88
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In my view, demonstrations that complete new kinds of tasks are an important reason these products attract users.</p>",
+   "lines": [
+    90,
+    90
+   ]
+  }
+ ]
+}

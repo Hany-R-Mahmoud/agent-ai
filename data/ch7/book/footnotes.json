@@ -1,0 +1,74 @@
+{
+  "ch7-tau2-task": {
+    "line": 76,
+    "text": "Sierra Research's τ²-bench defines the user tools for the telecom domain in `user_tools.py`, with `evaluator.py` as the scoring entry point. The case content and results are compiled from the five tasks and run trajectories saved with the companion materials."
+  },
+  "ch7-tau2-metrics": {
+    "line": 111,
+    "text": "The experimental version of τ²-bench (revision 8d005b0) computes Pass^k per task in `agent_metrics.py`. When the number of successes is less than $k$, the number of all-pass combinations is zero."
+  },
+  "ch7-paperqa2-denominators": {
+    "line": 119,
+    "text": "Skarlinski et al., *Language Agents Achieve Superhuman Synthesis of Scientific Knowledge*, 2024; see Section 2 and Figure 2."
+  },
+  "ch7-long-running": {
+    "line": 125,
+    "text": "Anthropic, Building a C compiler with a team of parallel Claudes, 2026-02-05, describing multi-instance collaboration, long-horizon execution, and test feedback."
+  },
+  "ch7-verifiers-env": {
+    "line": 166,
+    "text": "Prime Intellect, ToolEnv and StatefulToolEnv in Verifiers v0.1.9, demonstrating multi-turn trajectories, tool dispatch, and state-argument injection."
+  },
+  "ch7-appworld-scope": {
+    "line": 193,
+    "text": "Trivedi et al., *AppWorld*, ACL 2024; Figure 2 gives the task and acceptance conditions."
+  },
+  "ch7-funsearch-cap": {
+    "line": 199,
+    "text": "Romera-Paredes et al., *Mathematical discoveries from program search with large language models*, Nature, published online in 2023. The authors also released the eight-dimensional point set and the computational notebook used for verification."
+  },
+  "ch7-workbuddy-office": {
+    "line": 209,
+    "text": "Tencent WorkBuddy Bench office task `channel-period-compare-L4-017`. The data package used (revision 3e8ad83) includes the original workbook, the reference answer, and the scoring program."
+  },
+  "ch7-swe-verified": {
+    "line": 267,
+    "text": "OpenAI, Introducing SWE-bench Verified, 2024, covering test categorization, annotation standards, and manual screening."
+  },
+  "ch7-osworld-design": {
+    "line": 268,
+    "text": "The OSWorld project description lays out task initialization and execution-based evaluation; the count of 134 evaluation functions is from the original version."
+  },
+  "ch7-gaia-design": {
+    "line": 269,
+    "text": "Grégoire Mialon et al., GAIA: A Benchmark for General AI Assistants; the original paper describes task levels, answer conventions, and the human and model configurations."
+  },
+  "ch7-androidworld-design": {
+    "line": 270,
+    "text": "Christopher Rawles et al., AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents, covering parameterized tasks and acceptance against device state."
+  },
+  "ch7-osworld-verified": {
+    "line": 271,
+    "text": "XLANG Lab, Introducing OSWorld-Verified, 2025, covering community feedback, initialization, and verifier revisions."
+  },
+  "ch7-denario": {
+    "line": 418,
+    "text": "Francisco Villaescusa-Navarro et al., *The Denario Project: Deep Knowledge Artificial Intelligence Agents for Scientific Discovery*; the authors describe the data substitution that can occur when reading input fails."
+  },
+  "ch7-porto": {
+    "line": 789,
+    "text": "I discussed these different motives for shopping, bill negotiation, and making slides in a talk, \"The Road to JARVIS,\" in Porto. The grouping and follow-up design in this section are evaluation examples built on that discussion."
+  },
+  "re-bench-2025": {
+    "line": 853,
+    "text": "Wijk, Hjalmar, et al. *RE-Bench: Evaluating Frontier AI R&D Capabilities of Language Model Agents against Human Experts.* arXiv:2411.15114, 2025."
+  },
+  "ch7-rubrics": {
+    "line": 878,
+    "text": "Scale AI, Using Rubrics to Build Better Models, September 2025. The four principles are used here to organize the evaluation criteria; the veto conditions and user memory rulings in this section are designed for the specific task."
+  },
+  "ch7-arena-ranking": {
+    "line": 880,
+    "text": "LMArena, Arena Leaderboard Dataset, which records the history of adopting Bradley–Terry scoring in 2024. The experiment in this section uses a fixed historical vote snapshot to compare online Elo with batch fitting."
+  }
+}

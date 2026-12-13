@@ -1,0 +1,86 @@
+{
+ "id": "questions",
+ "heading": "Thought Questions",
+ "blocks": [
+  {
+   "kind": "li",
+   "html": "<ol><li>★★ A judge model may favor longer answers, a particular writing style, or a particular display position. How would you design control samples, swap tests, and a human calibration set to separate content quality from these preferences?</li></ol>",
+   "lines": [
+    867,
+    867
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>★★★ Public evaluation sets may end up in training data. How would you combine new tasks, parameterized environments, unreleased test items, and production samples to reduce the effect of data contamination on your conclusions? What clues can canary markers provide?</li></ol>",
+   "lines": [
+    868,
+    868
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>★★ Using the four principles of expert guidance, comprehensive coverage, importance weighting, and self-containment, design Rubrics for &quot;the answer is helpful&quot; and &quot;the tone is appropriate.&quot; How can edge cases be used to handle disagreement among evaluators?</li></ol>",
+   "lines": [
+    869,
+    869
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>★★ τ²-bench uses a model to simulate the user. How would you check whether the simulated user follows the task setup, and whether it can cover real interaction conditions such as emotion, ambiguity, and missing information?</li></ol>",
+   "lines": [
+    870,
+    870
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>★★ Bradley–Terry explains pairwise preferences with a one-dimensional latent strength. Which task distributions or user groups might produce cyclical preferences? How can subgroup analysis and model fit error be used to interpret a leaderboard?</li></ol>",
+   "lines": [
+    871,
+    871
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li>★★ An Agent has a single-run success rate of 60%. Under the assumption of independent attempts, compare Pass@k and Pass^k at <math><mrow><mi>k</mi><mo>=</mo><mn>5</mn></mrow></math>; then, taking retry cost, result selection, and action side effects into account, explain how to design a realistic evaluation.</li></ol>",
+   "lines": [
+    872,
+    872
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"7\"><li>★★ Under a limited budget, how would you schedule small-scale diagnostics, paired comparisons, repeated runs, and a final validation on tasks that took no part in selection, so that each round of evaluation helps the decision as much as possible?</li></ol>",
+   "lines": [
+    873,
+    873
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"8\"><li>★ Among AndroidWorld's four Wi-Fi tasks, the full element tree raised the success rate from 25% to 100% at 2.498 times the token cost of the original scheme; after trimming, all four still succeeded at 0.506 times the tokens of the full tree. How would you design the pruning rules and the regression tasks so that control state, accessibility relationships, and dependencies for later actions are preserved?</li></ol>",
+   "lines": [
+    874,
+    874
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"9\"><li>★★ A user simulator reveals information step by step as the Agent asks. How would you compare different disclosure strategies, and determine how the number of turns, the success rate, and task difficulty are affected?</li></ol>",
+   "lines": [
+    875,
+    875
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"10\"><li>★★ A user gives a research assistant three observations, 2, 5, and 8, and asks for a plot and the mean. The read log shows the file failed to open, and the plotting program then generated a figure from 4, 5, and 6, with the report giving a mean of 5. The existing check only requires that &quot;the figure opens and the mean is correct.&quot; What result will this check give? How should the acceptance check and the regression case be changed so that the substituted data is caught?</li></ol>",
+   "lines": [
+    876,
+    876
+   ]
+  }
+ ]
+}

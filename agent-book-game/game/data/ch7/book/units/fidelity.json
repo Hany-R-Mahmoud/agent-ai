@@ -1,0 +1,30 @@
+{
+ "id": "fidelity",
+ "heading": "Fidelity Trade-offs and Domain Randomization",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Fidelity should be chosen around the target task. A grasping task needs plausible collisions, friction, and gripper contact; an interface-manipulation task needs faithful control state and response behavior. Adding detail usually adds resource cost, so identify the factors that most affect the policy first, then decide how precise the simulation needs to be.</p>",
+   "lines": [
+    847,
+    847
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Domain randomization</strong> varies physical parameters, visual appearance, object positions, and sensor noise so that the policy encounters a broader range of conditions. The randomization range should cover the variation expected at deployment while keeping the task solvable. Varying lighting and background, for example, helps check whether the model depends on incidental visual cues; varying friction and object mass checks whether its actions adapt to changes in dynamics.</p>",
+   "lines": [
+    849,
+    849
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Digital environments also have a gap between simulation and actual operation, in rendering, service latency, and failure modes. You can introduce latency, partial failures, and layout changes in a controlled environment, then measure transfer through an independent target-environment evaluation. The environment thus provides repeatable conditions for evaluation and diverse interactions for post-training.</p>",
+   "lines": [
+    851,
+    851
+   ]
+  }
+ ]
+}

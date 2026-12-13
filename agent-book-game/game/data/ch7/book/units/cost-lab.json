@@ -1,0 +1,33 @@
+{
+ "id": "cost-lab",
+ "heading": "Experiment 7-10: End-to-End Cost Analysis",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-10 ★: End-to-End Cost Analysis of Agent Tasks</strong></p>",
+   "lines": [
+    612,
+    612
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>First learn per-call accounting with the fixed eight-turn workflow, then switch to your own typical workload. Use LangSmith or a self-built tracing system to record input, cached input, output, and thinking tokens; the number of tool calls and the size of their results; and end-to-end latency for requests and tasks. Aggregate model, tool, and infrastructure costs according to each service's billing definitions.</p>",
+   "lines": [
+    614,
+    614
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Make a guess first: with prefix caching already enabled, will compressing history always make the model cost of the eight turns lower? In the companion Kimi K2.5 records, with a stable prefix only, 14,779 of 19,508 input tokens were billed at the cache price. After adding history compression, total input fell to 15,303 tokens, but the portion billed at the normal price rose from 4,729 to 7,180. Counting output as well, the cost of the eight turns actually went up, from about $0.00825 to $0.00906.</p>",
+   "lines": [
+    616,
+    616
+   ],
+   "quote": true
+  }
+ ]
+}

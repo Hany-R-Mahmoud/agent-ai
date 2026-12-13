@@ -1,0 +1,72 @@
+{
+ "id": "observability",
+ "heading": "Agent Observability",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Evaluation needs to know what actions the Agent took under what conditions, and what results those actions produced. <strong>Observability</strong> records these runtime signals through logs, metrics, and traces, helping teams diagnose problems, analyze cost, and keep adding evaluation cases. Figure 7-7 uses a task that checks the weather and sends a message as an example. The user waited 3.2 seconds; to decide which stage to optimize, first follow this request and find the step that took longest.</p>",
+   "lines": [
+    689,
+    689
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch7/fig7-7.svg\" width=\"900\" height=\"1200\" alt=\"Figure 7-7: Observability Technology Stack\" loading=\"lazy\"><figcaption>Figure 7-7: Observability Technology Stack</figcaption></figure>",
+   "lines": [
+    691,
+    691
+   ],
+   "w": 900,
+   "h": 1200
+  },
+  {
+   "kind": "p",
+   "html": "<p>An Agent's execution path changes with model output, tool results, and environment state. At runtime, save the current input, tool calls and their results, state transitions, and the final output. Explanations the model makes public can help in understanding why it chose an action; when diagnosing, compare those explanations against the actual actions, tool returns, and environment state.</p>",
+   "lines": [
+    693,
+    693
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>One task usually corresponds to one <strong>Trace</strong>, within which each model call, tool call, and retrieval corresponds to a <strong>span</strong>. A span records the operation name, start and end times, status, and errors, and can also carry the model version, token usage, and processed inputs and outputs. The &quot;Agent main loop&quot; can serve as a parent span with model calls and tool executions under it; parallel subtasks and cross-service callbacks can be associated with links. This lets the team inspect the details of a single step and also reconstruct the task's timeline.</p>",
+   "lines": [
+    695,
+    695
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>OpenTelemetry</strong> provides a general mechanism for collecting and propagating telemetry, and specifications such as <strong>OpenInference</strong> define fields for LLM applications covering model calls, prompts, retrieval, and usage. Unified fields and trace identifiers make it easy to connect the collection side to different analysis backends. Platforms such as LangSmith, Langfuse, and Arize Phoenix can host trace viewing, dataset management, and evaluation workflows.</p>",
+   "lines": [
+    697,
+    697
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Collection also needs engineering design. Asynchronous buffering and batched sending reduce the impact on the main flow; queue capacity, sampling rules, and drop counts should also be set, and collection overhead monitored. Record inputs and outputs selectively by field, and store sensitive content only after masking or under access control. For environment state needed for reproduction, save versions, snapshot references, or parameters from which it can be rebuilt.</p>",
+   "lines": [
+    699,
+    699
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Trace data can answer several concrete questions: which tasks retrieve repeatedly without getting the information they need, which tools fail often, which calls account for most of the waiting time, and which tasks consume markedly more than similar ones. Attaching prompt versions, feature configurations, and experiment groups to traces also allows behavior before and after a change to be compared.</p>",
+   "lines": [
+    701,
+    701
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Data feedback forms a loop of continuous improvement: filter failed and suspicious cases, handle privacy and sensitive fields, have people confirm the task requirements and failure causes, and then convert them into end-to-end or prefix regression cases. Keeping the task type and sampling source makes it possible to maintain both an evaluation set close to the production distribution and a dedicated set aimed at high-risk boundaries.</p>",
+   "lines": [
+    703,
+    703
+   ]
+  }
+ ]
+}

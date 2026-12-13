@@ -1,0 +1,46 @@
+{
+ "id": "cost-parts",
+ "heading": "Cost Analysis of Agent Systems",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The cost of a multi-turn Agent is made up of model calls, tool execution, and infrastructure. Context keeps accumulating, and early information may appear many times in later requests, so costs need to be broken down over the whole task trajectory.</p>",
+   "lines": [
+    581,
+    581
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Model inference cost</strong> includes billing items such as input, cached input, and output. If turns 1, 2, and 3 take 1,000, 2,000, and 3,000 input tokens, cumulative input is 6,000 tokens. If each turn adds the same length and the full history is kept, cumulative input grows roughly quadratically with the number of turns. Prefix caching can reuse computation already done, and the fee discount in an API follows the corresponding billing rules.</p>",
+   "lines": [
+    583,
+    583
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Tool call cost</strong> includes fees for external services such as search and database access, plus the compute used by code sandboxes. Tool results also become model input: a search that brings back several thousand tokens and is then kept for several turns adds input cost several times over.</p>",
+   "lines": [
+    585,
+    585
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Infrastructure cost</strong> includes vector stores, message queues, relational databases, and log and trace storage. Allocated per task or per tenant, it lets you compute the overall cost of completing one business operation.</p>",
+   "lines": [
+    587,
+    587
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Here is a selection calculation. Suppose two configurations process the same batch of 100 tasks: configuration A costs 60 yuan in total and succeeds on 60, while configuration B costs 72 yuan and succeeds on 90. Per attempt B is more expensive, but per successfully completed task A spends 1 yuan and B 0.8 yuan. The numerator here includes money spent on failed attempts. If the two groups use different definitions of success, for instance one counts only the representative's agreement while the other requires verifying the bill, these two unit costs cannot be compared directly.</p>",
+   "lines": [
+    589,
+    589
+   ]
+  }
+ ]
+}

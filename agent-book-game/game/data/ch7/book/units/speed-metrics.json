@@ -1,0 +1,38 @@
+{
+ "id": "speed-metrics",
+ "heading": "Key Dimensions for Selection: Speed",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>To understand speed metrics, start with the two phases of inference. <strong>Prefill</strong> processes the input context, and <strong>Decode</strong> generates subsequent tokens one step at a time. Longer input usually requires more prefill computation, while prefix caching, batching, and the inference implementation change the actual time taken. Decode speed affects when output finishes: assuming a steady 50 tokens per second, generating 2,000 thinking tokens takes about 40 seconds.</p>",
+   "lines": [
+    538,
+    538
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When measuring, distinguish a single request from the service as a whole, and be explicit about where timing starts and stops.</p>",
+   "lines": [
+    540,
+    540
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>What It Measures</th>\n<th>Conditions to Consider When Interpreting</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Time to first token (TTFT)</td>\n<td>From sending the request to the arrival of the first valid output token</td>\n<td>Includes network, queuing, prefill, and first-token generation overhead; streaming protocols may also buffer output</td>\n</tr>\n<tr>\n<td>Per-request output speed</td>\n<td>Tokens output per unit time during generation</td>\n<td>Input length, actual output length, concurrency, and server-side scheduling</td>\n</tr>\n<tr>\n<td>Aggregate throughput</td>\n<td>Total input or output tokens processed by the service over a period</td>\n<td>Concurrency, batching, share of successful requests; count input and output separately</td>\n</tr>\n<tr>\n<td>Thinking-related time</td>\n<td>Time a reasoning model spends in observable phases</td>\n<td>Thinking budget, whether the service exposes thinking events, and the eventual task benefit</td>\n</tr>\n<tr>\n<td>End-to-end latency</td>\n<td>From the start of a request or task to its completion</td>\n<td>Contributions from multiple model calls, tool execution, retries, and state recovery</td>\n</tr>\n<tr>\n<td>p95 tail latency</td>\n<td>The 95th percentile of the latency distribution under the same load</td>\n<td>About 95% of samples fall at or below this value; observe alongside the mean and p99 to see the long tail</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    542,
+    549
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For models that hide their thinking process, the first user-visible token may arrive only after internal reasoning has finished. Experiments should name the timing metrics for &quot;first streamed content&quot; and &quot;first visible answer&quot; separately. The same 50 tokens/s can correspond to very different user waiting times depending on thinking length. For interactive products, I pay particular attention to p95, p99, and the trajectories behind them: a large number of fast requests can pull the mean down, while a few tasks that stall for a long time still badly hurt the experience.</p>",
+   "lines": [
+    551,
+    551
+   ]
+  }
+ ]
+}

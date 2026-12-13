@@ -1,0 +1,56 @@
+{
+ "id": "report-loop",
+ "heading": "From Benchmark Reports to System Improvements",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>An Agent on AndroidWorld keeps getting stuck on the Wi-Fi settings page. Does it not know where to tap next, or can it simply not see that control? Follow Figure 7-8 to see how a team uses the results of one experiment to decide what to investigate next.</p>",
+   "lines": [
+    707,
+    707
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch7/fig7-8.svg\" width=\"900\" height=\"945\" alt=\"Figure 7-8: Benchmark to Improvement Loop\" loading=\"lazy\"><figcaption>Figure 7-8: Benchmark to Improvement Loop</figcaption></figure>",
+   "lines": [
+    709,
+    709
+   ],
+   "w": 900,
+   "h": 945
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When you see a score drop, check the evaluation system before you touch the Agent.</strong> Specifically: did the task initialize successfully, are resources sufficient, is the verifier correct, and have the test conditions changed? A process killed by a resource limit and a correct answer misgraded by the scorer both show up as a lower score. Only by separating problems in the measurement chain from problems in model behavior can you decide what to fix next.</p>",
+   "lines": [
+    711,
+    711
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h3>Reading a Benchmark Report: Looking for Concentrated Failure Modes</h3>",
+   "lines": [
+    713,
+    713
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The historical report covers 116 tasks, each run once, with an overall success rate of about 88%. Three of the failures cluster on four Wi-Fi settings tasks, and the trajectories show repeated navigation and an inability to confirm state. Two initial explanations follow: the model lacks navigation information, or the current observation does not display the interface adequately.</p>",
+   "lines": [
+    715,
+    715
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The team narrowed the follow-up experiments to the four Wi-Fi tasks on an API 35 emulator, testing both explanations at low cost. The total score shows overall performance, while per-task results and trajectories help find the clusters of failures most worth fixing first.</p>",
+   "lines": [
+    717,
+    717
+   ]
+  }
+ ]
+}

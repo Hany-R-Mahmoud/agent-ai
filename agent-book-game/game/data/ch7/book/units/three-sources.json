@@ -1,0 +1,46 @@
+{
+ "id": "three-sources",
+ "heading": "Three Sources of an Evaluation Set",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Production evaluation can combine public benchmarks, an in-house business set, and production trajectories. The three serve different purposes and together cover the range of how the system is used.</p>",
+   "lines": [
+    257,
+    257
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Public benchmarks</strong> are good for an initial comparison of models, and they also provide references for task design, parameterized generation, and verifiers. I use them to shortlist candidate models, and then decide selection and launch from the results of the in-house business set.</p>",
+   "lines": [
+    259,
+    259
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>An in-house business set</strong> organizes tasks around real user goals, tools, and policies, and serves model selection and Harness improvement. You can borrow the structure of τ²-bench: configure domain data, user scenarios, tools, and state checks, and then calibrate task difficulty and user-simulator behavior.</p>",
+   "lines": [
+    261,
+    261
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Production trajectory feedback</strong> uncovers gaps from real runs, such as user corrections, negative feedback, anomalous business state, or errors found in trajectory review. After authorized processing and de-identification, verify the failure causes by hand, restore the necessary task conditions, and add the case to the regression set. User feedback is a clue for locating problems; a score label still has to be confirmed against the actual state.</p>",
+   "lines": [
+    263,
+    263
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To start, use public benchmarks plus a small number of hand-written business tasks; after launch, real errors and new business scenarios should become the main source of new regression cases. These tasks come directly from the problems users ran into, and they keep filling in the conditions that were missed at design time.</p>",
+   "lines": [
+    265,
+    265
+   ]
+  }
+ ]
+}

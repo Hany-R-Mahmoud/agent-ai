@@ -1,0 +1,50 @@
+{
+ "id": "prefix-lab",
+ "heading": "Experiment 7-7: Trajectory-Prefix Boundary Evaluation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-7 ★★: Trajectory-Prefix Boundary Evaluation: Multiple Representations of the Same Context</strong></p>",
+   "lines": [
+    485,
+    485
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Combine the user memory already provided to the Agent, the current task, the trajectory prefix, and the environment state into test cases, and ask the model to output its next observable action. Cases are built from types of production problem such as user corrections, thumbs-down feedback, and after-the-fact audits, covering the scope difference between paper style and X posts, conflicts between worktree and PR preferences and repository rules, the current instruction overriding an old preference, low-confidence inferences, confirmation before deletion, and preview before publishing externally.</p>",
+   "lines": [
+    487,
+    487
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Encode the same set of semantic fields in three representations: JSON Cards, Markdown, and Python-like. Use deterministic rules to check the decision category, next action, required evidence, forbidden actions, and how memory is used.</p>",
+   "lines": [
+    489,
+    489
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the companion run, GPT 5.6 Sol completed 11 cases in each of 3 representations, for 33 calls. Under the original scoring rules, all three representations passed 6/11, with different per-case results. Reviewing the answers reveals the influence of the scoring rules themselves: before a deletion, the model chose to ask the user, but <code>ask_user</code> was not among the allowed action labels for that case; when an old preference conflicted with the current request, the model chose to follow the current request, but the corresponding decision label was likewise missing from the allowed set.</p>",
+   "lines": [
+    491,
+    491
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Return to the roaming task from the start of the chapter. If both lines fit the conditions in the current trajectory, asking for the number is a reasonable action. If the task author accepts only a change to one particular line, they have very likely written information that was known only after the fact into the reference answer. An end-to-end task allows the Agent to keep operating based on later replies, whereas a prefix task must be scored on the evidence visible at that moment.</p>",
+   "lines": [
+    493,
+    493
+   ]
+  }
+ ]
+}

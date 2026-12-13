@@ -1,0 +1,48 @@
+{
+ "id": "automated",
+ "heading": "Automated Evaluation Methods",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Automated evaluation starts by making clear what is being checked. SWE-bench checks code behavior with a test suite, AndroidWorld queries app state, and GAIA compares answers after normalizing them by answer type. These checks can be executed by programs and are suited to running over and over. τ²-bench combines several criteria: tool calls and environment state can be checked directly, while natural-language requirements can also be handed to a model to judge. The same task often needs both kinds of method.</p>",
+   "lines": [
+    275,
+    275
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Programmatic checks can also provide diagnostic information. In the telecom task from the start of this chapter, checking the roaming setting, the data balance, and the top-up action separately tells you which conditions remain unmet. Pinpointing the moment the wrong line was chosen requires linking these check results to the call trajectory.</p>",
+   "lines": [
+    277,
+    277
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Open-ended output needs its quality requirements spelled out more concretely. A reply to a complaint should explain the resolution and fit the customer's mood and problem; a research report should cover the key facts and have its conclusions supported by sources; an answer drawn from memory should correctly link people, times, and events. For such requirements, a <strong>Rubric</strong> can list item-by-item criteria, and <strong>LLM-as-a-Judge</strong> can then score against the materials.</p>",
+   "lines": [
+    279,
+    279
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Whatever can be verified by a program, I prefer to write as a program check.</strong> Format, numbers, permissions, and final state usually have clear criteria; once inputs and environment are fixed they can be checked repeatedly, and the cost is easy to estimate. Both scoring methods may be needed within a single response. Take Figure 7-4: checking the refund amount only requires comparing numbers, but judging whether the agent explained the refund conditions clearly requires understanding the whole passage. That item can be scored by a model and then calibrated by human sampling.</p>",
+   "lines": [
+    281,
+    281
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch7/fig7-4.svg\" width=\"900\" height=\"533\" alt=\"Figure 7-4: A Spectrum of Verification Modes, from Deterministic Verification to Model Judgment\" loading=\"lazy\"><figcaption>Figure 7-4: A Spectrum of Verification Modes, from Deterministic Verification to Model Judgment</figcaption></figure>",
+   "lines": [
+    283,
+    283
+   ],
+   "w": 900,
+   "h": 533
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "id": "metrics",
+ "heading": "Evaluation Metrics: Defining Success",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Four of five tasks passing gives the overall result of this run. To make product decisions from it, you also need to be clear about the task type and the cost of failure. A refund agent has to keep completing eligible refunds. When writing a program, you can generate several implementations and use tests to pick out the ones that run and give correct results; in research, you can propose several hypotheses and let the researcher test them. Evaluation metrics should match how the system is actually used.</p>",
+   "lines": [
+    80,
+    80
+   ]
+  }
+ ]
+}

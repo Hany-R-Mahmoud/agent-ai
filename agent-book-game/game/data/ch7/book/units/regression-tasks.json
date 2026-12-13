@@ -1,0 +1,62 @@
+{
+ "id": "regression-tasks",
+ "heading": "End-to-End and Trajectory-Prefix Regression Tasks",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Once failure attribution is done, write the expected behavior as a repeatable <strong>regression task</strong>. End-to-end regression starts from the initial state and checks the complete workflow; trajectory-prefix regression freezes the context and state just before a particular decision and focuses on the next action. The two answer, respectively, &quot;was the whole task completed?&quot; and &quot;does this one decision meet the requirements?&quot;</p>",
+   "lines": [
+    463,
+    463
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An <strong>end-to-end regression task</strong> provides the user request, the initial environment, and a run budget, lets the Agent run to completion, and then checks the final state, required outputs, and constraints. Tasks from OSWorld, AndroidWorld, τ²-bench, and the like can be used for this kind of regression. Saving intermediate check results and the full trajectory also supports locating failures.</p>",
+   "lines": [
+    465,
+    465
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A <strong>trajectory-prefix regression task</strong> provides the existing conversation, tool observations, task state, and version information, and asks the Agent to output the next step or a few subsequent actions. It suits high-frequency checks of policy boundaries, parameter generation, and error recovery, and is usually cheap to run. When actions really need to be executed, the corresponding environment snapshot must also be restored; when only a text prefix is provided, the object of acceptance is the action the model proposes.</p>",
+   "lines": [
+    467,
+    467
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>For production-grade Agents that need high reliability, I believe accumulating trajectory-prefix regression tasks is often more important than adding end-to-end ones.</strong> A prefix task fixes the context just before the error, so it directly tests that one decision and is easy to run frequently. Building up such cases steadily requires developers to patiently construct a failure taxonomy and attribution system. At the heart of prefix regression is the <strong>set of acceptable actions</strong>: depending on the current state, several reasonable next steps can be accepted, such as reading the repository rules, fetching missing information, or asking the user for clarification, while the actions that would cause problems are listed as well. Action categories should map clearly onto business meaning, so that synonymous labels are not mistaken for behavioral differences.</p>",
+   "lines": [
+    469,
+    469
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The following mapping can be drawn from failure categories to regression tasks:</p>",
+   "lines": [
+    471,
+    471
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Failure Type</th>\n<th>What the Regression Task Should Check</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Missing process</td>\n<td>Explicit plan, test, and commit requirements, and their order within the full workflow</td>\n</tr>\n<tr>\n<td>Tool call errors</td>\n<td>Parameter format, escaping of special characters, and the read-and-retry strategy after a failure</td>\n</tr>\n<tr>\n<td>Execution anomalies</td>\n<td>State recovery and task continuation after truncation, timeouts, and tool failures</td>\n</tr>\n<tr>\n<td>Completion and logic errors</td>\n<td>Multi-goal checklists, remaining tasks, reasonable exploration scope, and stop conditions</td>\n</tr>\n<tr>\n<td>Requirement ambiguity</td>\n<td>Acceptable clarification or inspection actions while information is still insufficient</td>\n</tr>\n<tr>\n<td>Distorted verification</td>\n<td>Protected acceptance conditions, and the real execution results that completion claims rest on</td>\n</tr>\n<tr>\n<td>Incorrect information reported</td>\n<td>Amounts, status, times, and required notices in the final reply agree with the facts</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    473,
+    481
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These evaluation data also provide concrete targets for model post-training in Chapter 8 and for continual Agent evolution in Chapter 9.</p>",
+   "lines": [
+    483,
+    483
+   ]
+  }
+ ]
+}

@@ -62,6 +62,7 @@ function makeMd() {
       return temml.renderToString(content, { displayMode, throwOnError: true })
         .replace(' style="display:block math;"', '')
         .replaceAll(' style="margin-left:-0.1667em;"', ' class="math-tight"')
+        .replaceAll(' style="math-depth:0;"', ' scriptlevel="0"')
         .replaceAll(' style="math-depth:2;"', ' scriptlevel="2"');
     } catch (e) {
       env.problems.push(`math "${content.slice(0, 40)}": ${e.message.split('\n')[0]}`);

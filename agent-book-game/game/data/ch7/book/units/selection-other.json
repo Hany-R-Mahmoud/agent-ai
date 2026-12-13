@@ -1,0 +1,49 @@
+{
+ "id": "selection-other",
+ "heading": "Key Dimensions for Selection: Cost, Quality and Routing",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Cost</strong> should be measured per completed task. Record input, cached input, output, and tool fees, then summarize average cost and its distribution. A model whose individual calls are cheap but that retries often after failures may cost more per completed task.</p>",
+   "lines": [
+    553,
+    553
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Task quality</strong> can use Pass@1, Pass@k, Pass^k, and Best@k from earlier in this chapter. Everyday single requests call for Pass@1, consistency under repeated execution calls for Pass^k, and exploratory tasks that allow multiple attempts can be compared with Pass@k. Best@k records the highest score among those <math><mi>k</mi></math> attempts; in real deployment, the result picked by the selector should also be evaluated separately. Once the metrics are chosen to fit the business, decide on the number of trials and the run budget.</p>",
+   "lines": [
+    555,
+    555
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Rate limits and reliability</strong> affect how much load the service can carry. RPM is the requests-per-minute limit and TPM the tokens-per-minute limit. Selection also needs to observe timeouts, rate limiting, and service errors, as well as goal retention and error recovery in long tasks.</p>",
+   "lines": [
+    557,
+    557
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A <strong>budget–capability curve</strong> shows how task performance changes as time, tokens, tool calls, or compute increase. In RE-Bench's human–AI comparison, with a total budget of 2 hours per environment, the best Agent scored about 4 times as high as human experts; with the budget raised to 8 hours, humans pulled slightly ahead; and with 32 hours summed across multiple attempts, humans scored about twice as high as the best Agent.<sup class=\"fn\" data-fn=\"re-bench-2025\"></sup> The Agent that led at two hours was overtaken by humans given longer working time.</p>",
+   "lines": [
+    559,
+    559
+   ],
+   "notes": [
+    "re-bench-2025"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Multi-model collaboration can divide labor by task type: a lightweight model handles the requests it is suited to, a more capable model handles complex orchestration, and specialized models take on image understanding or code generation. The router itself also needs evaluation. &quot;Which is larger, 9.9 or 9.11?&quot; is a short sentence, yet it involves understanding numbers; &quot;The car wash is 50 meters from home; should I walk or drive?&quot; also requires considering the purpose of the trip. Count correct routes, wrong routes, and the effectiveness of handoff recovery separately, then compare the full-task quality, latency, and cost with a single-model approach. I adopt a more complex model combination only when the overall gain is enough to cover routing errors and maintenance overhead.</p>",
+   "lines": [
+    561,
+    561
+   ]
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+  "chapter": "ch7",
+  "family": "retry-ledger",
+  "cases": [
+    {
+      "id": "C7-S010-1",
+      "tag": "retry-ledger",
+      "rules": [
+        "C7-K07"
+      ],
+      "ask": "Each attempt reaches the test environment in order. What does the log do with each one, and how many operations really run?",
+      "rule": "A retry after a timeout carries the same request ID, so it returns the first result and does not write again. A request with no ID is a new operation. The same ID with different arguments is rejected. Every attempt is recorded.",
+      "retentionHours": 168,
+      "story": "Evaluation runs write to a test billing system. Some first attempts timed out and were sent again.",
+      "requests": [
+        {
+          "id": "r1",
+          "key": "req-A1",
+          "args": "refund order 12345",
+          "hour": 0
+        },
+        {
+          "id": "r2",
+          "key": "req-A1",
+          "args": "refund order 12345",
+          "hour": 0
+        },
+        {
+          "id": "r3",
+          "key": "req-A2",
+          "args": "update the address",
+          "hour": 0
+        },
+        {
+          "id": "r4",
+          "key": null,
+          "args": "update the address",
+          "hour": 1
+        },
+        {
+          "id": "r5",
+          "key": "req-A2",
+          "args": "update the address",
+          "hour": 1
+        },
+        {
+          "id": "r6",
+          "key": "req-A3",
+          "args": "top up 2 GB",
+          "hour": 2
+        }
+      ]
+    },
+    {
+      "id": "C7-S010-2",
+      "tag": "retry-ledger",
+      "rules": [
+        "C7-K07"
+      ],
+      "ask": "Each attempt reaches the test environment in order. What does the log do with each one, and how many operations really run?",
+      "rule": "A retry after a timeout carries the same request ID, so it returns the first result and does not write again. A request with no ID is a new operation. The same ID with different arguments is rejected. Every attempt is recorded.",
+      "retentionHours": 168,
+      "story": "A second evaluation run against the same test system, with one request that reuses an ID for a different order.",
+      "requests": [
+        {
+          "id": "q1",
+          "key": "req-B1",
+          "args": "cancel order 88",
+          "hour": 0
+        },
+        {
+          "id": "q2",
+          "key": "req-B1",
+          "args": "cancel order 88",
+          "hour": 0
+        },
+        {
+          "id": "q3",
+          "key": "req-B1",
+          "args": "cancel order 89",
+          "hour": 1
+        },
+        {
+          "id": "q4",
+          "key": "req-B2",
+          "args": "check the delivery",
+          "hour": 1
+        },
+        {
+          "id": "q5",
+          "key": null,
+          "args": "check the delivery",
+          "hour": 2
+        },
+        {
+          "id": "q6",
+          "key": "req-B2",
+          "args": "check the delivery",
+          "hour": 2
+        },
+        {
+          "id": "q7",
+          "key": "req-B3",
+          "args": "change the time slot",
+          "hour": 3
+        }
+      ]
+    }
+  ]
+}

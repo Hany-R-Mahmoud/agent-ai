@@ -1,0 +1,736 @@
+[
+ {
+  "id": "opening",
+  "heading": "Chapter opening",
+  "lines": [
+   1,
+   20
+  ],
+  "blocks": 9,
+  "figures": [
+   "ch7/fig7-1.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "telecom-task",
+  "heading": "One Task: The telecom Domain of τ²-bench",
+  "lines": [
+   21,
+   26
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": [
+   "ch7-tau2-task"
+  ]
+ },
+ {
+  "id": "task-parts",
+  "heading": "The Four Components of a Task Definition",
+  "lines": [
+   27,
+   47
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "trajectory",
+  "heading": "Checking Results Along the Run Trajectory",
+  "lines": [
+   48,
+   77
+  ],
+  "blocks": 13,
+  "figures": [
+   "ch7/fig7-2.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "metrics",
+  "heading": "Evaluation Metrics: Defining Success",
+  "lines": [
+   78,
+   81
+  ],
+  "blocks": 1,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "pass-at-k",
+  "heading": "Technical Wonders: Pass@k",
+  "lines": [
+   82,
+   91
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "ch7-long-running"
+  ]
+ },
+ {
+  "id": "pass-hat-k",
+  "heading": "Business Reliability: Focus on Pass^k",
+  "lines": [
+   92,
+   126
+  ],
+  "blocks": 12,
+  "figures": [],
+  "notes": [
+   "ch7-tau2-metrics",
+   "ch7-paperqa2-denominators"
+  ]
+ },
+ {
+  "id": "eval-env",
+  "heading": "The Evaluation Environment",
+  "lines": [
+   127,
+   130
+  ],
+  "blocks": 1,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "five-components",
+  "heading": "The Five Components",
+  "lines": [
+   131,
+   144
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "env-types",
+  "heading": "Human-Computer Interaction and Tool-Calling Evaluation Environments",
+  "lines": [
+   145,
+   167
+  ],
+  "blocks": 7,
+  "figures": [
+   "ch7/fig7-3.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch7-verifiers-env"
+  ]
+ },
+ {
+  "id": "dataset-design",
+  "heading": "Designing the Evaluation Dataset",
+  "lines": [
+   168,
+   171
+  ],
+  "blocks": 1,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "benchmark-compare",
+  "heading": "A Cross-Benchmark Comparison of Design Choices",
+  "lines": [
+   172,
+   186
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "verifiers",
+  "heading": "Verifiers",
+  "lines": [
+   187,
+   212
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch7-appworld-scope",
+   "ch7-funsearch-cap",
+   "ch7-swe-verified",
+   "ch7-osworld-design",
+   "ch7-workbuddy-office"
+  ]
+ },
+ {
+  "id": "difficulty",
+  "heading": "Difficulty Stratification of Tasks",
+  "lines": [
+   213,
+   222
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "ch7-gaia-design"
+  ]
+ },
+ {
+  "id": "contamination",
+  "heading": "Preventing Data Contamination",
+  "lines": [
+   223,
+   230
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "ch7-gaia-design",
+   "ch7-androidworld-design"
+  ]
+ },
+ {
+  "id": "quality-control",
+  "heading": "Quality Control and Long-Term Maintenance",
+  "lines": [
+   231,
+   254
+  ],
+  "blocks": 13,
+  "figures": [],
+  "notes": [
+   "ch7-swe-verified",
+   "ch7-osworld-verified"
+  ]
+ },
+ {
+  "id": "three-sources",
+  "heading": "Three Sources of an Evaluation Set",
+  "lines": [
+   255,
+   272
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "automated",
+  "heading": "Automated Evaluation Methods",
+  "lines": [
+   273,
+   284
+  ],
+  "blocks": 5,
+  "figures": [
+   "ch7/fig7-4.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "judge-calibration",
+  "heading": "LLM-as-a-Judge: Calibrating the Judge",
+  "lines": [
+   285,
+   292
+  ],
+  "blocks": 3,
+  "figures": [
+   "ch7/fig7-5.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "rubric-design",
+  "heading": "Four Design Principles for a Rubric",
+  "lines": [
+   293,
+   316
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": [
+   "ch7-rubrics"
+  ]
+ },
+ {
+  "id": "judge-scale",
+  "heading": "Scoring at Scale and Training a Judge",
+  "lines": [
+   317,
+   336
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "memory-results",
+  "heading": "Reading the Memory Evaluation Results",
+  "lines": [
+   337,
+   350
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "judge-bias",
+  "heading": "Same-Family Models and Multi-Source Judging",
+  "lines": [
+   351,
+   356
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "multimodal-judge",
+  "heading": "Multimodal LLM-as-a-Judge",
+  "lines": [
+   357,
+   379
+  ],
+  "blocks": 13,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "failure-attribution",
+  "heading": "Failure Attribution: Locating the First Error",
+  "lines": [
+   380,
+   403
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "final-reply",
+  "heading": "Accept the Final State and the Final Reply Separately",
+  "lines": [
+   404,
+   419
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch7-denario"
+  ]
+ },
+ {
+  "id": "attribution-practice",
+  "heading": "Experiment 7-6: Failure Attribution Practice",
+  "lines": [
+   420,
+   433
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "scoped-format",
+  "heading": "Scope-Sensitive Document Formatting Errors",
+  "lines": [
+   434,
+   447
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "exact-copy",
+  "heading": "Exact-Copy Errors: Locating the Difference Along the String's Path",
+  "lines": [
+   448,
+   460
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "regression-tasks",
+  "heading": "End-to-End and Trajectory-Prefix Regression Tasks",
+  "lines": [
+   461,
+   484
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "prefix-lab",
+  "heading": "Experiment 7-7: Trajectory-Prefix Boundary Evaluation",
+  "lines": [
+   485,
+   494
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "pairwise",
+  "heading": "Pairwise Comparison and Model Ranking",
+  "lines": [
+   495,
+   520
+  ],
+  "blocks": 10,
+  "figures": [
+   "ch7/fig7-6.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch7-arena-ranking"
+  ]
+ },
+ {
+  "id": "elo-lab",
+  "heading": "Experiment 7-8: A Model Leaderboard from Pairwise Data",
+  "lines": [
+   521,
+   531
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "model-selection",
+  "heading": "Evaluation-Driven Model Selection",
+  "lines": [
+   532,
+   535
+  ],
+  "blocks": 1,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "speed-metrics",
+  "heading": "Key Dimensions for Selection: Speed",
+  "lines": [
+   536,
+   552
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "selection-other",
+  "heading": "Key Dimensions for Selection: Cost, Quality and Routing",
+  "lines": [
+   553,
+   562
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": [
+   "re-bench-2025"
+  ]
+ },
+ {
+  "id": "behavior",
+  "heading": "Model Behavior Strategies",
+  "lines": [
+   563,
+   578
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "cost-parts",
+  "heading": "Cost Analysis of Agent Systems",
+  "lines": [
+   579,
+   590
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "cost-table",
+  "heading": "Cost of the Fixed Eight-Turn Workflow",
+  "lines": [
+   591,
+   611
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "cost-lab",
+  "heading": "Experiment 7-10: End-to-End Cost Analysis",
+  "lines": [
+   612,
+   617
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "iteration",
+  "heading": "Evaluation-Driven Continuous Iteration",
+  "lines": [
+   618,
+   623
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "bench-lab",
+  "heading": "Experiment 7-11: Model Benchmarking",
+  "lines": [
+   624,
+   633
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "selection-lab",
+  "heading": "Experiment 7-12: Selecting a User Memory System",
+  "lines": [
+   634,
+   646
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "significance",
+  "heading": "Statistical Significance of Evaluation Results",
+  "lines": [
+   647,
+   658
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "paired",
+  "heading": "Paired Analysis of Two Configurations",
+  "lines": [
+   659,
+   686
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "observability",
+  "heading": "Agent Observability",
+  "lines": [
+   687,
+   704
+  ],
+  "blocks": 8,
+  "figures": [
+   "ch7/fig7-7.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "report-loop",
+  "heading": "From Benchmark Reports to System Improvements",
+  "lines": [
+   705,
+   718
+  ],
+  "blocks": 6,
+  "figures": [
+   "ch7/fig7-8.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "hypotheses",
+  "heading": "From Data to Hypotheses",
+  "lines": [
+   719,
+   726
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "decisions",
+  "heading": "From Results to Decisions: Quality and Cost Together",
+  "lines": [
+   727,
+   740
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "full-regression",
+  "heading": "Continuous Iteration: A Local Improvement in the Full Regression",
+  "lines": [
+   741,
+   760
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "ablation",
+  "heading": "From External to Internal Evaluation: Ablation Infrastructure",
+  "lines": [
+   761,
+   774
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "ab-testing",
+  "heading": "A/B Testing: Mechanism and Business Goal",
+  "lines": [
+   775,
+   790
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch7-porto"
+  ]
+ },
+ {
+  "id": "feature-flags",
+  "heading": "Two-Layer Feature Flag System",
+  "lines": [
+   791,
+   798
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "prompt-sensitivity",
+  "heading": "Prompt Sensitivity Assessment",
+  "lines": [
+   799,
+   806
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "data-protection",
+  "heading": "Building Data Protection into the Analytics Interface",
+  "lines": [
+   807,
+   814
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sim-intro",
+  "heading": "Simulation Environments: The Bridge from Evaluation to Post-Training",
+  "lines": [
+   815,
+   824
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sim-envs",
+  "heading": "Digital and Embodied Environments",
+  "lines": [
+   825,
+   832
+  ],
+  "blocks": 4,
+  "figures": [
+   "ch7/fig7-9.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "embodied-lab",
+  "heading": "Experiment 7-14: OpenVLA and RoboTwin2",
+  "lines": [
+   833,
+   844
+  ],
+  "blocks": 6,
+  "figures": [
+   "ch7/fig7-10.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "fidelity",
+  "heading": "Fidelity Trade-offs and Domain Randomization",
+  "lines": [
+   845,
+   854
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "summary",
+  "heading": "Chapter Summary",
+  "lines": [
+   855,
+   864
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "questions",
+  "heading": "Thought Questions",
+  "lines": [
+   865,
+   880
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ }
+]

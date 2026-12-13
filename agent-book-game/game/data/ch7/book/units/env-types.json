@@ -1,0 +1,67 @@
+{
+ "id": "env-types",
+ "heading": "Human-Computer Interaction and Tool-Calling Evaluation Environments",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A telecom task includes a user simulator that keeps responding and operating the device. Code repair, data analysis, and mathematical problem solving, by contrast, are usually launched by a task instruction, after which the Agent mainly interacts with tools. Both kinds of environment need tasks, state, interfaces, scoring, and an execution protocol; the difference is whether a conversational counterpart must also be simulated, and how the two sides coordinate their actions.</p>",
+   "lines": [
+    147,
+    147
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Code tasks can check output with tests, database tasks can query the records after a change, and open-ended analysis may require a person or a model to review the content. Human-computer interaction tasks often require piecing together two kinds of evidence. Whether the phone's network is restored, for example, depends on device state; whether the agent clarified the number and guided the user through the operations depends on the conversation. The refund in Figure 7-3 works the same way: whether the order has been canceled is visible in the database, but whether the agent told the customer when the money would arrive has to be found in the conversation.</p>",
+   "lines": [
+    149,
+    149
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch7/fig7-3.svg\" width=\"900\" height=\"643\" alt=\"Figure 7-3: Tool-Calling and Human-Computer Interaction Evaluation Environments\" loading=\"lazy\"><figcaption>Figure 7-3: Tool-Calling and Human-Computer Interaction Evaluation Environments</figcaption></figure>",
+   "lines": [
+    151,
+    151
+   ],
+   "w": 900,
+   "h": 643
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Verifiers, these two kinds of task can start from different environment interfaces. Table 7-1 lists the interfaces in v0.1.9 for single-turn responses, multi-turn tool calling, runtime state injection, and sandbox resource management, making it easy to follow along in code.<sup class=\"fn\" data-fn=\"ch7-verifiers-env\"></sup></p>",
+   "lines": [
+    153,
+    153
+   ],
+   "notes": [
+    "ch7-verifiers-env"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 7-1 Comparison of Verifiers Environment Types</p>",
+   "lines": [
+    155,
+    155
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Environment Type</th>\n<th>Main Responsibility</th>\n<th>Tool and State Handling</th>\n<th>Typical Use Case</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>SingleTurnEnv</code></td>\n<td>Organizes a single-turn response</td>\n<td>Scores once after the response</td>\n<td>Math problems, single-turn Q&amp;A</td>\n</tr>\n<tr>\n<td><code>ToolEnv</code></td>\n<td>Organizes multi-turn tool interaction</td>\n<td>Saves the trajectory, dispatches tools, and receives results</td>\n<td>Search and information synthesis</td>\n</tr>\n<tr>\n<td><code>StatefulToolEnv</code></td>\n<td>Feeds runtime state into tool execution</td>\n<td>Adds tool arguments or updates state from the current state</td>\n<td>Binding a database or resource ID to this task</td>\n</tr>\n<tr>\n<td><code>SandboxEnv</code></td>\n<td>Manages an isolated execution environment</td>\n<td>Allocates a sandbox to the run and uses its tools</td>\n<td>Executing code, inspecting files and test results</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    157,
+    162
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When two tasks modify the database at the same time, for instance, the runner can inject each run's database ID into its tool calls so that each trajectory operates on its own data. When an execution fails, the tool should return information the Agent can act on, such as an object not existing, arguments not meeting requirements, or a service timeout. The evaluation system stores observations, calls, execution results, and rewards, so that analysis can trace an error to a specific step.</p>",
+   "lines": [
+    164,
+    164
+   ]
+  }
+ ]
+}

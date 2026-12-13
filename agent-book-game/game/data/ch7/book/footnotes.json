@@ -1,0 +1,20 @@
+{
+ "ch7-tau2-task": "Sierra Research's τ²-bench defines the user tools for the telecom domain in <code>user_tools.py</code>, with <code>evaluator.py</code> as the scoring entry point. The case content and results are compiled from the five tasks and run trajectories saved with the companion materials.",
+ "ch7-tau2-metrics": "The experimental version of τ²-bench (revision 8d005b0) computes Pass^k per task in <code>agent_metrics.py</code>. When the number of successes is less than <math><mi>k</mi></math>, the number of all-pass combinations is zero.",
+ "ch7-paperqa2-denominators": "Skarlinski et al., <em>Language Agents Achieve Superhuman Synthesis of Scientific Knowledge</em>, 2024; see Section 2 and Figure 2.",
+ "ch7-long-running": "Anthropic, Building a C compiler with a team of parallel Claudes, 2026-02-05, describing multi-instance collaboration, long-horizon execution, and test feedback.",
+ "ch7-verifiers-env": "Prime Intellect, ToolEnv and StatefulToolEnv in Verifiers v0.1.9, demonstrating multi-turn trajectories, tool dispatch, and state-argument injection.",
+ "ch7-appworld-scope": "Trivedi et al., <em>AppWorld</em>, ACL 2024; Figure 2 gives the task and acceptance conditions.",
+ "ch7-funsearch-cap": "Romera-Paredes et al., <em>Mathematical discoveries from program search with large language models</em>, Nature, published online in 2023. The authors also released the eight-dimensional point set and the computational notebook used for verification.",
+ "ch7-workbuddy-office": "Tencent WorkBuddy Bench office task <code>channel-period-compare-L4-017</code>. The data package used (revision 3e8ad83) includes the original workbook, the reference answer, and the scoring program.",
+ "ch7-swe-verified": "OpenAI, Introducing SWE-bench Verified, 2024, covering test categorization, annotation standards, and manual screening.",
+ "ch7-osworld-design": "The OSWorld project description lays out task initialization and execution-based evaluation; the count of 134 evaluation functions is from the original version.",
+ "ch7-gaia-design": "Grégoire Mialon et al., GAIA: A Benchmark for General AI Assistants; the original paper describes task levels, answer conventions, and the human and model configurations.",
+ "ch7-androidworld-design": "Christopher Rawles et al., AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents, covering parameterized tasks and acceptance against device state.",
+ "ch7-osworld-verified": "XLANG Lab, Introducing OSWorld-Verified, 2025, covering community feedback, initialization, and verifier revisions.",
+ "ch7-denario": "Francisco Villaescusa-Navarro et al., <em>The Denario Project: Deep Knowledge Artificial Intelligence Agents for Scientific Discovery</em>; the authors describe the data substitution that can occur when reading input fails.",
+ "ch7-porto": "I discussed these different motives for shopping, bill negotiation, and making slides in a talk, &quot;The Road to JARVIS,&quot; in Porto. The grouping and follow-up design in this section are evaluation examples built on that discussion.",
+ "re-bench-2025": "Wijk, Hjalmar, et al. <em>RE-Bench: Evaluating Frontier AI R&amp;D Capabilities of Language Model Agents against Human Experts.</em> arXiv:2411.15114, 2025.",
+ "ch7-rubrics": "Scale AI, Using Rubrics to Build Better Models, September 2025. The four principles are used here to organize the evaluation criteria; the veto conditions and user memory rulings in this section are designed for the specific task.",
+ "ch7-arena-ranking": "LMArena, Arena Leaderboard Dataset, which records the history of adopting Bradley–Terry scoring in 2024. The experiment in this section uses a fixed historical vote snapshot to compare online Elo with batch fitting."
+}

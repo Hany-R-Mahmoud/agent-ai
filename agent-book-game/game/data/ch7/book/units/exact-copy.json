@@ -1,0 +1,54 @@
+{
+ "id": "exact-copy",
+ "heading": "Exact-Copy Errors: Locating the Difference Along the String's Path",
+ "blocks": [
+  {
+   "kind": "h",
+   "html": "<h4>Exact-Copy Errors: Locating the Difference Along the String's Path</h4>",
+   "lines": [
+    449,
+    449
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Exact-replacement tools usually require <code>old_string</code> to match the file content character for character. When the match fails, you can check along the following chain to see at which layer the string changed:</p>",
+   "lines": [
+    451,
+    451
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>raw file bytes → tool return → Harness serialization → model context → model output → decoded string → tool-call parsing → tool matching.</p>",
+   "lines": [
+    453,
+    453
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The comparison materials include the raw bytes and their hash, the Unicode code-point sequence, and the tokenizer token IDs where the interface exposes them. First undo expected transformations such as JSON escaping and newline conventions to bring everything to the same representation, then look for the first unexpected difference. Characters that display identically may use different Unicode composition forms, for instance, and a backslash kept in an argument may be decoded once too often or once too few at some layer.</p>",
+   "lines": [
+    455,
+    455
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Minimal probes should cover direct repetition, extraction from a long context, placement in a tool argument, selection among similar strings, and spaces, newlines, backslashes, Unicode combining characters, and low-frequency tokens. Metrics can include exact byte match, exact code-point match, position of first divergence, and real tool success rate. Comparing token sequences requires fixing the tokenizer, its version, and the encoding conditions; the same text may also correspond to different generated token segmentations, so in the end you still have to check the string the tool actually received.</p>",
+   "lines": [
+    457,
+    457
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Placing the same probe at different points in the chain helps narrow the scope of the fix. If the difference already appears in the tool return, check reading and serialization; if the model output is correct but the tool receives the wrong string, check decoding and the protocol; if the model still generates the wrong string with complete information in context, the case can be added to the copy-ability training data in Chapter 8. Concurrent modification has to be checked separately through file versions or a fresh read.</p>",
+   "lines": [
+    459,
+    459
+   ]
+  }
+ ]
+}

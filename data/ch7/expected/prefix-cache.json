@@ -1,0 +1,34 @@
+{
+  "chapter": "ch7",
+  "family": "prefix-cache",
+  "answers": [
+    {
+      "id": "C7-S058-1",
+      "firstChangeAtToken": 0,
+      "reusedTokens": 0,
+      "recomputedTokens": 6570,
+      "newRequestTokens": 6570
+    },
+    {
+      "id": "C7-S058-2",
+      "firstChangeAtToken": 2000,
+      "reusedTokens": 2000,
+      "recomputedTokens": 4540,
+      "newRequestTokens": 6540
+    },
+    {
+      "id": "C7-S059-1",
+      "firstChangeAtToken": 3500,
+      "reusedTokens": 3500,
+      "recomputedTokens": 860,
+      "newRequestTokens": 4360
+    },
+    {
+      "id": "C7-S059-2",
+      "firstChangeAtToken": 3000,
+      "reusedTokens": 3000,
+      "recomputedTokens": 4270,
+      "newRequestTokens": 7270
+    }
+  ]
+}

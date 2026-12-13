@@ -1,0 +1,54 @@
+{
+ "id": "five-components",
+ "heading": "The Five Components",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Taking a telecom task as an example, an evaluation environment can be broken into five parts.</p>",
+   "lines": [
+    133,
+    133
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The <strong>Dataset</strong> stores task definitions: the user's background, behavioral requirements, initial state, and acceptance conditions. One record corresponds to one test case, and at runtime the information is distributed according to each participant's role.</p>",
+   "lines": [
+    135,
+    135
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The <strong>Environment State</strong> stores the mutable information during task execution, such as customers, lines, plans, and bills, as well as the device's airplane mode, roaming, and data saver settings. At the start of a new run, the environment first restores the base data and then executes <code>initialization_actions</code> to recreate the fault the current task specifies. Cleanup and initialization have to work together so that a top-up or setting change from the previous run does not leak into the next.</p>",
+   "lines": [
+    137,
+    137
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The <strong>Tools</strong> determine what each participant can read and change. The agent can look up customers, check usage, top up data, or transfer to a human agent; the user can check device status, flip switches, and run speed tests. Tool granularity should correspond to the capability under test: to evaluate diagnosis and planning, let the Agent combine queries and operations; if you provide a single &quot;fix the internet problem&quot; tool instead, the test shifts to when that capability gets called.</p>",
+   "lines": [
+    139,
+    139
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The <strong>Rubric</strong> states how the result is judged. A telecom task can check actions, environment state, required communication, and natural-language requirements, and then use <code>reward_basis</code> to determine which checks count toward the total.</p>",
+   "lines": [
+    141,
+    141
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The <strong>Interaction Protocol</strong> arranges who speaks, how tools are called, and how the interaction terminates. The user simulator can emit <code>###STOP###</code> to end the interaction, and the runner also sets a turn budget and other limits. The reason for termination and the task score are recorded separately: after the user ends the conversation, the environment assertions still decide whether the goal was met, and if the budget runs out, the final state and the unfinished steps still need to be preserved.</p>",
+   "lines": [
+    143,
+    143
+   ]
+  }
+ ]
+}

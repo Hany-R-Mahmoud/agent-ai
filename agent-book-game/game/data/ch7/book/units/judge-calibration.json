@@ -1,0 +1,32 @@
+{
+ "id": "judge-calibration",
+ "heading": "LLM-as-a-Judge: Calibrating the Judge",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In Figure 7-5, the agent accurately stated the refund amount and the expected arrival time, so why did completeness get only 2 points? The rubric also requires stating where the refund goes, and the reply left out &quot;returned to the original payment method.&quot; The judge model needs to see the task, the rubric, and the reference materials together to point out which item was missed.</p>",
+   "lines": [
+    287,
+    287
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch7/fig7-5.svg\" width=\"900\" height=\"1010\" alt=\"Figure 7-5: LLM-as-a-Judge Pipeline\" loading=\"lazy\"><figcaption>Figure 7-5: LLM-as-a-Judge Pipeline</figcaption></figure>",
+   "lines": [
+    289,
+    289
+   ],
+   "w": 900,
+   "h": 1010
+  },
+  {
+   "kind": "p",
+   "html": "<p>A judge model needs to be calibrated first. A common problem is <strong>length bias</strong>: with comparable content, a longer answer may receive a higher score. You can prepare samples with the same facts and conclusions expressed at different lengths and check whether the score changes with length; when two answers are judged together, swap their order and see whether the judge switches its pick. If the task itself calls for brevity, write that into the Rubric and give examples of appropriate length. A batch statistic such as &quot;high scores correlate with long answers&quot; is a useful lead, but you then need to compare information content, correctness, and task difficulty to identify the actual cause.</p>",
+   "lines": [
+    291,
+    291
+   ]
+  }
+ ]
+}

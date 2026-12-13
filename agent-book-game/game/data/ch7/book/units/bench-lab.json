@@ -1,0 +1,51 @@
+{
+ "id": "bench-lab",
+ "heading": "Experiment 7-11: Model Benchmarking",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-11 ★★: Multi-Dimensional Model Performance Benchmarking</strong></p>",
+   "lines": [
+    624,
+    624
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Choose specific model versions relevant to your business, such as GPT, Claude, Gemini, Doubao, Qwen, Kimi, and DeepSeek, and build a configuration matrix; the same weights or model version can also be compared across service providers. Record whatever is available about the service endpoint, quantization, and inference configuration, and compare against third-party monitoring data using the same measurement definitions.</p>",
+   "lines": [
+    626,
+    626
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Fix input tiers, such as 8K, 32K, and 128K tokens, and output targets, such as 512 and 2,048 tokens; choose combinations within each model's supported range and record actual token counts. Run each configuration at least 100 times and compute TTFT, end-to-end latency, output speed, standard deviation, and percentiles. Record thinking tokens and related time separately, to the extent the interface makes them observable.</p>",
+   "lines": [
+    628,
+    628
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Probe the services hourly over one week, recording successes, timeouts, rate limiting, and other errors, and summarize stretches of consecutive failure and recovery times. Hourly probing gives availability observations at that sampling resolution; to estimate outage duration precisely, increase the probing frequency or combine it with the service's event records. Flag separately any outage whose interval crosses the start or end of the observation period, since it was not fully observed.</p>",
+   "lines": [
+    630,
+    630
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Within the load range agreed for your account, increase concurrency step by step and observe success rate, aggregate throughput, and tail latency, recording RPM and TPM quotas and the conditions that trigger rate limiting. Use dated unit prices for input, cached input, and output; for cross-currency comparisons fix the exchange rate, and then compute the cost of a typical multi-turn task.</p>",
+   "lines": [
+    632,
+    632
+   ],
+   "quote": true
+  }
+ ]
+}

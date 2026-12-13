@@ -4,16 +4,23 @@
 import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { check } from '../../engine/families/cache-cost.js';
+import * as ev from './cache-cost-eval.js';
+import { keepDesk } from './keep-desk.js';
+
+const isEv = (c) => c?.mode === 'eval-stats'; // cache-cost-eval.js
+const keepEv = keepDesk('.capsule.ev-capsule', 'ev');
 
 const STAMPS = ['write', 'read', 'plain'];
 const NS = 'http://www.w3.org/2000/svg';
 const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString('en-US');
 
 // build = {stamps}: one slot per request, null until a stamp is put there (an unset slot is wrong in `check`, never a default).
-const init = (c) => ({ stamps: c.requests.map(() => null) });
-const engineBuild = ({ build }) => ({ stamps: build.stamps.map((x) => x ?? undefined) });
+const init = (c) => (isEv(c) ? ev.init(c) : { stamps: c.requests.map(() => null) });
+const engineBuild = ({ build }) => (build.eval ? ev.engineBuild({ build }) : { stamps: build.stamps.map((x) => x ?? undefined) });
 
-function legal({ build, held }) {
+function legal(ctx) {
+  if (isEv(ctx.case)) return ev.legal(ctx);
+  const { build, held } = ctx;
   const out = STAMPS.filter((x) => x !== held?.stamp).map((x) => ({ id: `pick:${x}` }));
   if (held) out.push(...build.stamps.map((_, i) => ({ id: `put:${i}` })), { id: 'cancel' });
   else build.stamps.forEach((x, i) => x && out.push({ id: `lift:${i}` }));
@@ -21,6 +28,7 @@ function legal({ build, held }) {
 }
 
 function act(ctx, id) {
+  if (isEv(ctx.case)) return ev.act(ctx, id);
   const [kind, a] = id.split(':');
   const { build } = ctx;
   if (kind === 'pick' && STAMPS.includes(a)) ctx.held = { stamp: a };
@@ -36,6 +44,7 @@ function act(ctx, id) {
 
 // K18 and K19 tags of a commit, and of a stamp as it would sit once put or lifted.
 function tags(ctx, id) {
+  if (isEv(ctx.case)) return id === 'send' ? ctx.fam.actionTags(ctx.case, engineBuild(ctx)) : [];
   const kind = id.split(':')[0];
   if (kind === 'send') return ctx.fam.actionTags(ctx.case, engineBuild(ctx));
   if (kind !== 'put' && kind !== 'lift') return [];
@@ -66,6 +75,7 @@ function why(c, key, i) {
 }
 
 export function effects({ case: c, build }, consequence, left = null) {
+  if (isEv(c)) return ev.effects({ case: c, build }, consequence, left);
   if (left === null) return consequence ? [tillLine(consequence)] : [];
   const { fields, answer, built } = check(c, engineBuild({ build }));
   const rows = answer.perRequest.map((row, i) => {
@@ -84,9 +94,9 @@ export default {
   tags,
   engineBuild,
   desk: (game) => desk(game),
-  maxProbes: 3, // a build bench: three probes, each reads the till for the stamps as they stand
+  maxProbes: ({ case: c }) => (isEv(c) ? 0 : 3), // a build bench: three probes, each reads the till for the stamps as they stand
   effects,
-  after: (root, game) => after(root, game),
+  after: (root, game) => (isEv(game.state.case) ? keepEv(root, game) : after(root, game)),
 };
 
 const icon = (markup) => {
@@ -113,6 +123,7 @@ function braces(c, stamps) {
 }
 
 function desk(game) {
+  if (isEv(game.state.case)) return ev.desk(game);
   const s = game.state;
   const c = s.case;
   const b = s.build;

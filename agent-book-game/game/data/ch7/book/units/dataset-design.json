@@ -1,0 +1,14 @@
+{
+ "id": "dataset-design",
+ "heading": "Designing the Evaluation Dataset",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Now let us expand the five telecom tasks into an evaluation set that can guide a launch. If every new item is &quot;enable roaming for a given number,&quot; a system that never learns to tell apart the two lines on the same account may still score well. If performance on this set is going to decide whether the service can go live, the items should be drawn from real tickets, including both routine business and hard cases that confuse the lines, and scoring has to check which line the agent ultimately changed. After launch, these items also need maintenance so that they keep reflecting the work users actually give the system.</p>",
+   "lines": [
+    170,
+    170
+   ]
+  }
+ ]
+}

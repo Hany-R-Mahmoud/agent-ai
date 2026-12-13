@@ -1,0 +1,51 @@
+{
+ "id": "elo-lab",
+ "heading": "Experiment 7-8: A Model Leaderboard from Pairwise Data",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-8 ★★: Building a Model Leaderboard from Pairwise Comparison Data</strong></p>",
+   "lines": [
+    521,
+    521
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Implement online Elo using a public snapshot of Chatbot Arena votes. The companion run filtered 1,670,250 matches out of about 1.8 million raw ones. All models start at 1000; read the matches in chronological order, compute expected scores, and update both ratings with a fixed step size of <math><mrow><mi>K</mi><mo>=</mo><mn>4</mn></mrow></math>. Of these, 281,121 matches were voted ties, and another 295,254 were voted &quot;both are bad.&quot; Both kinds of vote give each side half a point. If the product team wants to know in how many comparisons users were dissatisfied with both answers, it has to keep the original label of the latter kind of vote.</p>",
+   "lines": [
+    523,
+    523
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Under the same data-filtering rules, also fit ratings in batch with Bradley–Terry, and compare the two methods' rank correlation, overlap among the top entries, and the models on which they disagree most. Vary <math><mi>K</mi></math> and the match order to see how online updating affects the ranking. These matches involve 129 models, and the top 20 of the two leaderboards share 12 models.</p>",
+   "lines": [
+    525,
+    525
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Try reading one empty cell of the pairwise score matrix (<code>win_rate_matrix.json</code>). Find the row for <code>chatgpt-4o-latest</code> and the column for <code>bard-jan-24-gemini-pro</code>: the observed score rate is empty, because in the filtered records the two never met directly. Yet both were compared against other models, and their final online Elo ratings are about 1126.69 and 1094.21. Plugging these two numbers back into the formula gives the former an expected score of about 0.547. To answer &quot;which of the two did users actually choose,&quot; you would still need to collect votes that compare them directly.</p>",
+   "lines": [
+    527,
+    527
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The companion records produce cumulative monthly snapshots, so each month's score uses all matches included up to that point. If you switch to looking only at the most recent four weeks, ratings will also change as old matches drop out of the window. When you redo the experiment, pick one convention first and then explain the rises and falls in rank. Use D3.js to build an animated bar chart, with bar length showing the rating and vertical position showing rank. Explain rating changes in light of when models joined, number of matches, opponent mix, and task distribution; for positions that change noticeably, go back to the specific data to check why.</p>",
+   "lines": [
+    529,
+    529
+   ],
+   "quote": true
+  }
+ ]
+}

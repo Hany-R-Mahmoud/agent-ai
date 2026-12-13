@@ -1,0 +1,57 @@
+[
+  {
+    "id": "C7-room-taskbench",
+    "nameKey": "room.C7-room-taskbench",
+    "title": "Task Bench",
+    "steps": [
+      "C7-S001",
+      "C7-S022"
+    ],
+    "art": "ch7-taskbench.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C7-room-judgebench",
+    "nameKey": "room.C7-room-judgebench",
+    "title": "Judge Bench",
+    "steps": [
+      "C7-S023",
+      "C7-S035"
+    ],
+    "art": "ch7-judgebench.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C7-room-faultdesk",
+    "nameKey": "room.C7-room-faultdesk",
+    "title": "Fault Desk",
+    "steps": [
+      "C7-S036",
+      "C7-S049"
+    ],
+    "art": "ch7-faultdesk.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C7-room-selectdesk",
+    "nameKey": "room.C7-room-selectdesk",
+    "title": "Selection Desk",
+    "steps": [
+      "C7-S050",
+      "C7-S068"
+    ],
+    "art": "ch7-selectdesk.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C7-room-loopyard",
+    "nameKey": "room.C7-room-loopyard",
+    "title": "Improvement Loop Yard",
+    "steps": [
+      "C7-S069",
+      "C7-S097"
+    ],
+    "art": "ch7-loopyard.webp",
+    "placeholder": true
+  }
+]

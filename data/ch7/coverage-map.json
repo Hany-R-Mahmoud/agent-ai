@@ -1,0 +1,1682 @@
+{
+  "rule": "Required steps follow the book. Labs are optional and open outside the game.",
+  "unitCount": 61,
+  "stepCount": 97,
+  "requiredSteps": 84,
+  "linesCovered": "1-880",
+  "rooms": [
+    {
+      "id": "C7-room-taskbench",
+      "nameKey": "room.C7-room-taskbench",
+      "title": "Task Bench",
+      "steps": [
+        "C7-S001",
+        "C7-S022"
+      ],
+      "art": "ch7-taskbench.webp"
+    },
+    {
+      "id": "C7-room-judgebench",
+      "nameKey": "room.C7-room-judgebench",
+      "title": "Judge Bench",
+      "steps": [
+        "C7-S023",
+        "C7-S035"
+      ],
+      "art": "ch7-judgebench.webp"
+    },
+    {
+      "id": "C7-room-faultdesk",
+      "nameKey": "room.C7-room-faultdesk",
+      "title": "Fault Desk",
+      "steps": [
+        "C7-S036",
+        "C7-S049"
+      ],
+      "art": "ch7-faultdesk.webp"
+    },
+    {
+      "id": "C7-room-selectdesk",
+      "nameKey": "room.C7-room-selectdesk",
+      "title": "Selection Desk",
+      "steps": [
+        "C7-S050",
+        "C7-S068"
+      ],
+      "art": "ch7-selectdesk.webp"
+    },
+    {
+      "id": "C7-room-loopyard",
+      "nameKey": "room.C7-room-loopyard",
+      "title": "Improvement Loop Yard",
+      "steps": [
+        "C7-S069",
+        "C7-S097"
+      ],
+      "art": "ch7-loopyard.webp"
+    }
+  ],
+  "steps": [
+    {
+      "step": "C7-S001",
+      "type": "read",
+      "unit": "opening",
+      "lines": [
+        1,
+        20
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K01"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S002",
+      "type": "read",
+      "unit": "telecom-task",
+      "lines": [
+        21,
+        26
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K02"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S003",
+      "type": "read",
+      "unit": "task-parts",
+      "lines": [
+        27,
+        47
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K03"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S004",
+      "type": "challenge",
+      "unit": "task-parts",
+      "lines": [
+        31,
+        46
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K03"
+      ],
+      "family": "sort-bins",
+      "challenge": "task-parts",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C7-S004-1",
+        "C7-S004-2"
+      ],
+      "replay": [
+        "C7-S004-2"
+      ]
+    },
+    {
+      "step": "C7-S005",
+      "type": "read",
+      "unit": "trajectory",
+      "lines": [
+        48,
+        77
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K04"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S006",
+      "type": "lab",
+      "unit": "trajectory",
+      "lines": [
+        52,
+        52
+      ],
+      "required": false,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K04"
+      ],
+      "lab": "tau2-bench-eval",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S007",
+      "type": "read",
+      "unit": "metrics",
+      "lines": [
+        78,
+        81
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K05"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S008",
+      "type": "read",
+      "unit": "pass-at-k",
+      "lines": [
+        82,
+        91
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K06"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S009",
+      "type": "read",
+      "unit": "pass-hat-k",
+      "lines": [
+        92,
+        126
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K07"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S010",
+      "type": "challenge",
+      "unit": "pass-hat-k",
+      "lines": [
+        121,
+        123
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K07"
+      ],
+      "family": "retry-ledger",
+      "challenge": "retry-record",
+      "tag": "retry-ledger",
+      "firstPass": [
+        "C7-S010-1",
+        "C7-S010-2"
+      ],
+      "replay": [
+        "C7-S010-2"
+      ]
+    },
+    {
+      "step": "C7-S011",
+      "type": "read",
+      "unit": "eval-env",
+      "lines": [
+        127,
+        130
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K08"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S012",
+      "type": "read",
+      "unit": "five-components",
+      "lines": [
+        131,
+        144
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K09"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S013",
+      "type": "read",
+      "unit": "env-types",
+      "lines": [
+        145,
+        167
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K10"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S014",
+      "type": "read",
+      "unit": "dataset-design",
+      "lines": [
+        168,
+        171
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K11"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S015",
+      "type": "read",
+      "unit": "benchmark-compare",
+      "lines": [
+        172,
+        186
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K12"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S016",
+      "type": "read",
+      "unit": "verifiers",
+      "lines": [
+        187,
+        212
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K13"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S017",
+      "type": "read",
+      "unit": "difficulty",
+      "lines": [
+        213,
+        222
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K14"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S018",
+      "type": "challenge",
+      "unit": "difficulty",
+      "lines": [
+        221,
+        221
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K14"
+      ],
+      "family": "prompt-rules",
+      "challenge": "policy-boundary",
+      "tag": "prompt-rules",
+      "firstPass": [
+        "C7-S018-1",
+        "C7-S018-2"
+      ],
+      "replay": [
+        "C7-S018-2"
+      ]
+    },
+    {
+      "step": "C7-S019",
+      "type": "read",
+      "unit": "contamination",
+      "lines": [
+        223,
+        230
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K15"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S020",
+      "type": "read",
+      "unit": "quality-control",
+      "lines": [
+        231,
+        254
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K16"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S021",
+      "type": "lab",
+      "unit": "quality-control",
+      "lines": [
+        247,
+        247
+      ],
+      "required": false,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K16"
+      ],
+      "lab": "experiment-7-2-human-benchmark",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S022",
+      "type": "read",
+      "unit": "three-sources",
+      "lines": [
+        255,
+        272
+      ],
+      "required": true,
+      "room": "C7-room-taskbench",
+      "rules": [
+        "C7-K17"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S023",
+      "type": "read",
+      "unit": "automated",
+      "lines": [
+        273,
+        284
+      ],
+      "required": true,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K18"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S024",
+      "type": "lab",
+      "unit": "automated",
+      "lines": [
+        275,
+        275
+      ],
+      "required": false,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K18"
+      ],
+      "lab": "public-health-reporting-eval",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S025",
+      "type": "read",
+      "unit": "judge-calibration",
+      "lines": [
+        285,
+        292
+      ],
+      "required": true,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K19"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S026",
+      "type": "challenge",
+      "unit": "judge-calibration",
+      "lines": [
+        291,
+        291
+      ],
+      "required": true,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K19"
+      ],
+      "family": "prompt-rules",
+      "challenge": "judge-swap",
+      "tag": "prompt-rules",
+      "firstPass": [
+        "C7-S026-1",
+        "C7-S026-2"
+      ],
+      "replay": [
+        "C7-S026-2"
+      ]
+    },
+    {
+      "step": "C7-S027",
+      "type": "read",
+      "unit": "rubric-design",
+      "lines": [
+        293,
+        316
+      ],
+      "required": true,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K20"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S028",
+      "type": "read",
+      "unit": "judge-scale",
+      "lines": [
+        317,
+        336
+      ],
+      "required": true,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K21"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S029",
+      "type": "challenge",
+      "unit": "judge-scale",
+      "lines": [
+        299,
+        329
+      ],
+      "required": true,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K21",
+        "C7-K20"
+      ],
+      "family": "cache-cost",
+      "challenge": "rubric-reward",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C7-S029-1",
+        "C7-S029-2"
+      ],
+      "replay": [
+        "C7-S029-2"
+      ]
+    },
+    {
+      "step": "C7-S030",
+      "type": "lab",
+      "unit": "judge-scale",
+      "lines": [
+        321,
+        321
+      ],
+      "required": false,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K21"
+      ],
+      "lab": "user-memory-evaluation",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S031",
+      "type": "lab",
+      "unit": "judge-scale",
+      "lines": [
+        331,
+        331
+      ],
+      "required": false,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K21"
+      ],
+      "lab": "user-memory-system-evaluation",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S032",
+      "type": "read",
+      "unit": "memory-results",
+      "lines": [
+        337,
+        350
+      ],
+      "required": true,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K22"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S033",
+      "type": "read",
+      "unit": "judge-bias",
+      "lines": [
+        351,
+        356
+      ],
+      "required": true,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K23"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S034",
+      "type": "read",
+      "unit": "multimodal-judge",
+      "lines": [
+        357,
+        379
+      ],
+      "required": true,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K24"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S035",
+      "type": "lab",
+      "unit": "multimodal-judge",
+      "lines": [
+        366,
+        366
+      ],
+      "required": false,
+      "room": "C7-room-judgebench",
+      "rules": [
+        "C7-K24"
+      ],
+      "lab": "tts-quality-eval",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S036",
+      "type": "read",
+      "unit": "failure-attribution",
+      "lines": [
+        380,
+        403
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K25"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S037",
+      "type": "challenge",
+      "unit": "failure-attribution",
+      "lines": [
+        388,
+        398
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K25"
+      ],
+      "family": "sort-bins",
+      "challenge": "error-category",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C7-S037-1",
+        "C7-S037-2"
+      ],
+      "replay": [
+        "C7-S037-2"
+      ]
+    },
+    {
+      "step": "C7-S038",
+      "type": "read",
+      "unit": "final-reply",
+      "lines": [
+        404,
+        419
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K26"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S039",
+      "type": "read",
+      "unit": "attribution-practice",
+      "lines": [
+        420,
+        433
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K27"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S040",
+      "type": "lab",
+      "unit": "attribution-practice",
+      "lines": [
+        420,
+        420
+      ],
+      "required": false,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K27"
+      ],
+      "lab": "android-world",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S041",
+      "type": "read",
+      "unit": "scoped-format",
+      "lines": [
+        434,
+        447
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K28"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S042",
+      "type": "read",
+      "unit": "exact-copy",
+      "lines": [
+        448,
+        460
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K29"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S043",
+      "type": "read",
+      "unit": "regression-tasks",
+      "lines": [
+        461,
+        484
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K30"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S044",
+      "type": "read",
+      "unit": "prefix-lab",
+      "lines": [
+        485,
+        494
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K31"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S045",
+      "type": "lab",
+      "unit": "prefix-lab",
+      "lines": [
+        485,
+        485
+      ],
+      "required": false,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K31"
+      ],
+      "lab": "user-memory-policy-eval",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S046",
+      "type": "read",
+      "unit": "pairwise",
+      "lines": [
+        495,
+        520
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K32"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S047",
+      "type": "challenge",
+      "unit": "pairwise",
+      "lines": [
+        501,
+        513
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K32"
+      ],
+      "family": "cache-cost",
+      "challenge": "elo-update",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C7-S047-1",
+        "C7-S047-2"
+      ],
+      "replay": [
+        "C7-S047-2"
+      ]
+    },
+    {
+      "step": "C7-S048",
+      "type": "read",
+      "unit": "elo-lab",
+      "lines": [
+        521,
+        531
+      ],
+      "required": true,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K33"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S049",
+      "type": "lab",
+      "unit": "elo-lab",
+      "lines": [
+        521,
+        521
+      ],
+      "required": false,
+      "room": "C7-room-faultdesk",
+      "rules": [
+        "C7-K33"
+      ],
+      "lab": "elo-leaderboard",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S050",
+      "type": "read",
+      "unit": "model-selection",
+      "lines": [
+        532,
+        535
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K34"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S051",
+      "type": "read",
+      "unit": "speed-metrics",
+      "lines": [
+        536,
+        552
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K35"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S052",
+      "type": "read",
+      "unit": "selection-other",
+      "lines": [
+        553,
+        562
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K36"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S053",
+      "type": "read",
+      "unit": "behavior",
+      "lines": [
+        563,
+        578
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K37"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S054",
+      "type": "lab",
+      "unit": "behavior",
+      "lines": [
+        569,
+        569
+      ],
+      "required": false,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K37"
+      ],
+      "lab": "model-action-threshold",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S055",
+      "type": "read",
+      "unit": "cost-parts",
+      "lines": [
+        579,
+        590
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K38"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S056",
+      "type": "challenge",
+      "unit": "cost-parts",
+      "lines": [
+        589,
+        589
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K38"
+      ],
+      "family": "cache-cost",
+      "challenge": "cost-per-success",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C7-S056-1",
+        "C7-S056-2"
+      ],
+      "replay": [
+        "C7-S056-2"
+      ]
+    },
+    {
+      "step": "C7-S057",
+      "type": "read",
+      "unit": "cost-table",
+      "lines": [
+        591,
+        611
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K39"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S058",
+      "type": "challenge",
+      "unit": "cost-table",
+      "lines": [
+        597,
+        598
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K39"
+      ],
+      "family": "prefix-cache",
+      "challenge": "stable-prefix",
+      "tag": "prefix-cache",
+      "firstPass": [
+        "C7-S058-1",
+        "C7-S058-2"
+      ],
+      "replay": [
+        "C7-S058-2"
+      ]
+    },
+    {
+      "step": "C7-S059",
+      "type": "challenge",
+      "unit": "cost-table",
+      "lines": [
+        604,
+        604
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K39"
+      ],
+      "family": "prefix-cache",
+      "challenge": "compressed-prefix",
+      "tag": "prefix-cache",
+      "firstPass": [
+        "C7-S059-1",
+        "C7-S059-2"
+      ],
+      "replay": [
+        "C7-S059-2"
+      ]
+    },
+    {
+      "step": "C7-S060",
+      "type": "read",
+      "unit": "cost-lab",
+      "lines": [
+        612,
+        617
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K40"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S061",
+      "type": "lab",
+      "unit": "cost-lab",
+      "lines": [
+        612,
+        612
+      ],
+      "required": false,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K40"
+      ],
+      "lab": "agent-cost-analysis",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S062",
+      "type": "read",
+      "unit": "iteration",
+      "lines": [
+        618,
+        623
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K41"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S063",
+      "type": "read",
+      "unit": "bench-lab",
+      "lines": [
+        624,
+        633
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K42"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S064",
+      "type": "lab",
+      "unit": "bench-lab",
+      "lines": [
+        624,
+        624
+      ],
+      "required": false,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K42"
+      ],
+      "lab": "model-benchmark",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S065",
+      "type": "read",
+      "unit": "selection-lab",
+      "lines": [
+        634,
+        646
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K43"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S066",
+      "type": "read",
+      "unit": "significance",
+      "lines": [
+        647,
+        658
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K44"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S067",
+      "type": "read",
+      "unit": "paired",
+      "lines": [
+        659,
+        686
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K45"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S068",
+      "type": "challenge",
+      "unit": "paired",
+      "lines": [
+        659,
+        683
+      ],
+      "required": true,
+      "room": "C7-room-selectdesk",
+      "rules": [
+        "C7-K45"
+      ],
+      "family": "cache-cost",
+      "challenge": "paired-diff",
+      "tag": "cache-cost",
+      "firstPass": [
+        "C7-S068-1",
+        "C7-S068-2"
+      ],
+      "replay": [
+        "C7-S068-2"
+      ]
+    },
+    {
+      "step": "C7-S069",
+      "type": "read",
+      "unit": "observability",
+      "lines": [
+        687,
+        704
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K46"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S070",
+      "type": "read",
+      "unit": "report-loop",
+      "lines": [
+        705,
+        718
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K47"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S071",
+      "type": "read",
+      "unit": "hypotheses",
+      "lines": [
+        719,
+        726
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K48"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S072",
+      "type": "read",
+      "unit": "decisions",
+      "lines": [
+        727,
+        740
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K49"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S073",
+      "type": "read",
+      "unit": "full-regression",
+      "lines": [
+        741,
+        760
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K50"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S074",
+      "type": "challenge",
+      "unit": "full-regression",
+      "lines": [
+        743,
+        759
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K50",
+        "C7-K49"
+      ],
+      "family": "run-loop",
+      "challenge": "improvement-budget",
+      "tag": "run-loop",
+      "firstPass": [
+        "C7-S074-1",
+        "C7-S074-2"
+      ],
+      "replay": [
+        "C7-S074-2"
+      ]
+    },
+    {
+      "step": "C7-S075",
+      "type": "read",
+      "unit": "ablation",
+      "lines": [
+        761,
+        774
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K51"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S076",
+      "type": "read",
+      "unit": "ab-testing",
+      "lines": [
+        775,
+        790
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K52"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S077",
+      "type": "read",
+      "unit": "feature-flags",
+      "lines": [
+        791,
+        798
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K53"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S078",
+      "type": "read",
+      "unit": "prompt-sensitivity",
+      "lines": [
+        799,
+        806
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K54"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S079",
+      "type": "read",
+      "unit": "data-protection",
+      "lines": [
+        807,
+        814
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K55"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S080",
+      "type": "challenge",
+      "unit": "data-protection",
+      "lines": [
+        813,
+        813
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K55",
+        "C7-K51",
+        "C7-K52",
+        "C7-K53",
+        "C7-K54"
+      ],
+      "family": "sort-bins",
+      "challenge": "eval-tools",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C7-S080-1",
+        "C7-S080-2"
+      ],
+      "replay": [
+        "C7-S080-2"
+      ]
+    },
+    {
+      "step": "C7-S081",
+      "type": "read",
+      "unit": "sim-intro",
+      "lines": [
+        815,
+        824
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K56"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S082",
+      "type": "read",
+      "unit": "sim-envs",
+      "lines": [
+        825,
+        832
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K57"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S083",
+      "type": "read",
+      "unit": "embodied-lab",
+      "lines": [
+        833,
+        844
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K58"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S084",
+      "type": "lab",
+      "unit": "embodied-lab",
+      "lines": [
+        833,
+        833
+      ],
+      "required": false,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K58"
+      ],
+      "lab": "openvla-robotwin2-eval",
+      "tag": "lab"
+    },
+    {
+      "step": "C7-S085",
+      "type": "read",
+      "unit": "fidelity",
+      "lines": [
+        845,
+        854
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K59"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S086",
+      "type": "read",
+      "unit": "summary",
+      "lines": [
+        855,
+        864
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K60"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S087",
+      "type": "read",
+      "unit": "questions",
+      "lines": [
+        865,
+        880
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K61"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C7-S088",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        867,
+        867
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K19",
+        "C7-K23",
+        "C7-K32"
+      ],
+      "question": "C7-Q1",
+      "tag": "question"
+    },
+    {
+      "step": "C7-S089",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        868,
+        868
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K15",
+        "C7-K17",
+        "C7-K14"
+      ],
+      "question": "C7-Q2",
+      "tag": "question"
+    },
+    {
+      "step": "C7-S090",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        869,
+        869
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K20",
+        "C7-K21",
+        "C7-K19"
+      ],
+      "question": "C7-Q3",
+      "tag": "question"
+    },
+    {
+      "step": "C7-S091",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        870,
+        870
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K03",
+        "C7-K04",
+        "C7-K02"
+      ],
+      "question": "C7-Q4",
+      "tag": "question"
+    },
+    {
+      "step": "C7-S092",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        871,
+        871
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K32",
+        "C7-K33",
+        "C7-K22"
+      ],
+      "question": "C7-Q5",
+      "tag": "question"
+    },
+    {
+      "step": "C7-S093",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        872,
+        872
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K07",
+        "C7-K06",
+        "C7-K38"
+      ],
+      "question": "C7-Q6",
+      "tag": "question"
+    },
+    {
+      "step": "C7-S094",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        873,
+        873
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K45",
+        "C7-K44",
+        "C7-K50"
+      ],
+      "question": "C7-Q7",
+      "tag": "question"
+    },
+    {
+      "step": "C7-S095",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        874,
+        874
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K49",
+        "C7-K48",
+        "C7-K50"
+      ],
+      "question": "C7-Q8",
+      "tag": "question"
+    },
+    {
+      "step": "C7-S096",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        875,
+        875
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K03",
+        "C7-K04",
+        "C7-K44"
+      ],
+      "question": "C7-Q9",
+      "tag": "question"
+    },
+    {
+      "step": "C7-S097",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        876,
+        876
+      ],
+      "required": true,
+      "room": "C7-room-loopyard",
+      "rules": [
+        "C7-K26",
+        "C7-K13",
+        "C7-K30"
+      ],
+      "question": "C7-Q10",
+      "tag": "question"
+    }
+  ]
+}

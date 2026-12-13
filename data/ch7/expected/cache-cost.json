@@ -1,0 +1,151 @@
+{
+  "chapter": "ch7",
+  "family": "cache-cost",
+  "answers": [
+    {
+      "id": "C7-S029-1",
+      "passed": {
+        "a1": true,
+        "a2": true,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": true
+      },
+      "rewardPct": {
+        "a1": 58,
+        "a2": 100,
+        "a3": 0,
+        "a4": 75,
+        "a5": 67,
+        "a6": 75
+      }
+    },
+    {
+      "id": "C7-S029-2",
+      "passed": {
+        "a1": true,
+        "a2": false,
+        "a3": true,
+        "a4": false,
+        "a5": false,
+        "a6": true
+      },
+      "rewardPct": {
+        "a1": 58,
+        "a2": 75,
+        "a3": 67,
+        "a4": 0,
+        "a5": 75,
+        "a6": 75
+      }
+    },
+    {
+      "id": "C7-S047-1",
+      "expectedPct": {
+        "m1": 76,
+        "m2": 76,
+        "m3": 50,
+        "m4": 9,
+        "m5": 91,
+        "m6": 85
+      },
+      "newRatingA": {
+        "m1": 1208,
+        "m2": 1176,
+        "m3": 1000,
+        "m4": 1029,
+        "m5": 1487,
+        "m6": 1305
+      }
+    },
+    {
+      "id": "C7-S047-2",
+      "expectedPct": {
+        "m1": 76,
+        "m2": 24,
+        "m3": 50,
+        "m4": 9,
+        "m5": 95,
+        "m6": 24
+      },
+      "newRatingA": {
+        "m1": 1388,
+        "m2": 1012,
+        "m3": 1258,
+        "m4": 1107,
+        "m5": 1601,
+        "m6": 896
+      }
+    },
+    {
+      "id": "C7-S056-1",
+      "perAttemptCents": {
+        "a": 60,
+        "b": 72,
+        "c": 45,
+        "d": 90,
+        "e": 60,
+        "f": 70
+      },
+      "perSuccessCents": {
+        "a": 100,
+        "b": 80,
+        "c": 90,
+        "d": 120,
+        "e": 75,
+        "f": 70
+      },
+      "cheapest": "f"
+    },
+    {
+      "id": "C7-S056-2",
+      "perAttemptCents": {
+        "a": 100,
+        "b": 110,
+        "c": 60,
+        "d": 120,
+        "e": 60,
+        "f": 50
+      },
+      "perSuccessCents": {
+        "a": 200,
+        "b": 120,
+        "c": 70,
+        "d": 150,
+        "e": 120,
+        "f": 100
+      },
+      "cheapest": "c"
+    },
+    {
+      "id": "C7-S068-1",
+      "gains": [
+        "t3",
+        "t4",
+        "t9"
+      ],
+      "losses": [
+        "t2"
+      ],
+      "rateAPct": 60,
+      "rateBPct": 80,
+      "netPct": 20
+    },
+    {
+      "id": "C7-S068-2",
+      "gains": [
+        "t1",
+        "t6",
+        "t9"
+      ],
+      "losses": [
+        "t3",
+        "t8"
+      ],
+      "rateAPct": 60,
+      "rateBPct": 70,
+      "netPct": 10
+    }
+  ]
+}

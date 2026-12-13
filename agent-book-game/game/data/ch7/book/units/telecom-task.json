@@ -1,0 +1,25 @@
+{
+ "id": "telecom-task",
+ "heading": "One Task: The telecom Domain of τ²-bench",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Start with a mobile data outage. John Smith, phone number 555-123-2002, is in France, and his phone's status bar shows &quot;No Service.&quot; He wants his connection back, and he will consider the problem solved only when a speed test comes back excellent. He is willing to top up 2.0 GB of data if necessary, but wants to keep his current plan.</p>",
+   "lines": [
+    23,
+    23
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The case comes from the telecom domain of Sierra's τ²-bench. The environment simulates both the carrier's back end and the user's device, and the customer service Agent and the user simulator each read and change part of that state through their own tools. Evaluation has to follow the interaction on both sides and check how the problem was found, how operations were carried out, and whether the network was finally restored.<sup class=\"fn\" data-fn=\"ch7-tau2-task\"></sup></p>",
+   "lines": [
+    25,
+    25
+   ],
+   "notes": [
+    "ch7-tau2-task"
+   ]
+  }
+ ]
+}

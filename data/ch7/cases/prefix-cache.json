@@ -1,0 +1,237 @@
+{
+  "chapter": "ch7",
+  "family": "prefix-cache",
+  "cases": [
+    {
+      "id": "C7-S058-1",
+      "tag": "prefix-cache",
+      "rules": [
+        "C7-K39"
+      ],
+      "ask": "The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?",
+      "story": "The eight-turn refund workflow writes the current time at the top of the prompt each turn.",
+      "blockSize": 1,
+      "previous": [
+        {
+          "id": "system-time",
+          "version": "10:00",
+          "tokens": 10
+        },
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "tools",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "history-1",
+          "version": 1,
+          "tokens": 3000
+        }
+      ],
+      "next": [
+        {
+          "id": "system-time",
+          "version": "10:05",
+          "tokens": 10
+        },
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "tools",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "history-1",
+          "version": 1,
+          "tokens": 3000
+        },
+        {
+          "id": "user-2",
+          "version": 1,
+          "tokens": 60
+        }
+      ]
+    },
+    {
+      "id": "C7-S058-2",
+      "tag": "prefix-cache",
+      "rules": [
+        "C7-K39"
+      ],
+      "ask": "The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?",
+      "story": "A second workflow swaps one tool definition for a new version each turn, right after the rules.",
+      "blockSize": 1,
+      "previous": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "tools",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "history-1",
+          "version": 1,
+          "tokens": 3000
+        }
+      ],
+      "next": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "tools",
+          "version": 2,
+          "tokens": 1500
+        },
+        {
+          "id": "history-1",
+          "version": 1,
+          "tokens": 3000
+        },
+        {
+          "id": "user-2",
+          "version": 1,
+          "tokens": 40
+        }
+      ]
+    },
+    {
+      "id": "C7-S059-1",
+      "tag": "prefix-cache",
+      "rules": [
+        "C7-K39"
+      ],
+      "ask": "The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?",
+      "story": "History compression rewrites the first turns into a short summary before the next call.",
+      "blockSize": 1,
+      "previous": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "tools",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "history-1",
+          "version": 1,
+          "tokens": 3000
+        },
+        {
+          "id": "history-2",
+          "version": 1,
+          "tokens": 2500
+        }
+      ],
+      "next": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "tools",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "history-1",
+          "version": 2,
+          "tokens": 800
+        },
+        {
+          "id": "user-5",
+          "version": 1,
+          "tokens": 60
+        }
+      ]
+    },
+    {
+      "id": "C7-S059-2",
+      "tag": "prefix-cache",
+      "rules": [
+        "C7-K39"
+      ],
+      "ask": "The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?",
+      "story": "Compression shortens only the oldest turn and leaves the later turns as they were.",
+      "blockSize": 1,
+      "previous": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 1800
+        },
+        {
+          "id": "tools",
+          "version": 1,
+          "tokens": 1200
+        },
+        {
+          "id": "history-1",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "history-2",
+          "version": 1,
+          "tokens": 2200
+        },
+        {
+          "id": "history-3",
+          "version": 1,
+          "tokens": 1500
+        }
+      ],
+      "next": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 1800
+        },
+        {
+          "id": "tools",
+          "version": 1,
+          "tokens": 1200
+        },
+        {
+          "id": "history-1",
+          "version": 2,
+          "tokens": 500
+        },
+        {
+          "id": "history-2",
+          "version": 1,
+          "tokens": 2200
+        },
+        {
+          "id": "history-3",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "user-4",
+          "version": 1,
+          "tokens": 70
+        }
+      ]
+    }
+  ]
+}

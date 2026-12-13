@@ -1,0 +1,78 @@
+{
+  "chapter": "ch7",
+  "family": "sort-bins",
+  "answers": [
+    {
+      "id": "C7-S004-1",
+      "assignments": {
+        "card-1": "ticket",
+        "card-2": "scenario",
+        "card-3": "scenario",
+        "card-4": "state",
+        "card-5": "criteria",
+        "card-6": "state",
+        "card-7": "ticket"
+      }
+    },
+    {
+      "id": "C7-S004-2",
+      "assignments": {
+        "card-1": "ticket",
+        "card-2": "scenario",
+        "card-3": "scenario",
+        "card-4": "state",
+        "card-5": "criteria",
+        "card-6": "criteria",
+        "card-7": "state"
+      }
+    },
+    {
+      "id": "C7-S037-1",
+      "assignments": {
+        "card-1": "tool",
+        "card-2": "verification",
+        "card-3": "report",
+        "card-4": "early",
+        "card-5": "incomplete",
+        "card-6": "verification",
+        "card-7": "report"
+      }
+    },
+    {
+      "id": "C7-S037-2",
+      "assignments": {
+        "card-1": "tool",
+        "card-2": "verification",
+        "card-3": "report",
+        "card-4": "early",
+        "card-5": "incomplete",
+        "card-6": "tool",
+        "card-7": "early"
+      }
+    },
+    {
+      "id": "C7-S080-1",
+      "assignments": {
+        "card-1": "ablation",
+        "card-2": "ab",
+        "card-3": "flag",
+        "card-4": "snapshot",
+        "card-5": "collect",
+        "card-6": "ablation",
+        "card-7": "ab"
+      }
+    },
+    {
+      "id": "C7-S080-2",
+      "assignments": {
+        "card-1": "flag",
+        "card-2": "collect",
+        "card-3": "ablation",
+        "card-4": "snapshot",
+        "card-5": "ab",
+        "card-6": "flag",
+        "card-7": "collect"
+      }
+    }
+  ]
+}

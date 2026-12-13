@@ -17,7 +17,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const SHORT = { get_current_time: 'time', get_weather: 'weather', read_file: 'read' }; // chip words; the full name is the chip title
 
 const isFinal = (r) => r === 'final';
-const tagsOf = (r) => (isFinal(r) ? [] : r.tool_calls);
+const tagsOf = (r) => (isFinal(r) ? [] : r.tool_calls.map((x) => x.name ?? x)); // a call is a tool name or {id, name, arguments}
 const word = (name) => SHORT[name] ?? name.replace(/^get_/, '').slice(0, 7);
 const what = (r) => (isFinal(r) ? t('loop.final') : tagsOf(r).join(', '));
 

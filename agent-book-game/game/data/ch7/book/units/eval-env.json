@@ -1,0 +1,14 @@
+{
+ "id": "eval-env",
+ "heading": "The Evaluation Environment",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose you want to re-examine the run that picked the wrong line. The reviewer needs to see the same user, the same two lines, and the same initial plan. If the first run has already changed one of those lines, rerunning directly makes it impossible to tell whether a change in the result comes from the model or from the database. The evaluation environment is responsible for establishing the starting point of the task, providing the interaction interfaces, recording the process, and checking the end point.</p>",
+   "lines": [
+    129,
+    129
+   ]
+  }
+ ]
+}

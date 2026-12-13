@@ -1,0 +1,1458 @@
+{
+ "C7-K01": {
+  "id": "C7-K01",
+  "statement": "Evaluation uses repeatable tasks to show what an Agent can do, where it fails and what to change next. A comparative experiment changes one thing on the same tasks; an ablation removes a component and watches what shifts. A handful of smooth trajectories can pass a lucky success off as an improvement, or hide a regression elsewhere. Evaluate the complete Agent, meaning the model and the Harness together. A model swap fixes the framework and tasks, changes the model, and compares results and error spread. A new model can gain on public benchmarks and still regress on your business tasks.",
+  "section": "L3, L7, L9, L11, L15",
+  "lines": [
+   [
+    3,
+    3
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    9,
+    9
+   ],
+   [
+    11,
+    11
+   ],
+   [
+    15,
+    15
+   ]
+  ],
+  "misconception": "A few smooth runs prove an improvement."
+ },
+ "C7-K02": {
+  "id": "C7-K02",
+  "statement": "The example task: a customer abroad has no service and accepts success only when a speed test is excellent. The environment simulates the carrier back end and the user's device, each with its own tools. Evaluation follows both sides: how the problem was found, how operations ran, and whether the network came back.",
+  "section": "L23, L25",
+  "lines": [
+   [
+    23,
+    23
+   ],
+   [
+    25,
+    25
+   ]
+  ],
+  "misconception": "A passing conversation proves the phone works."
+ },
+ "C7-K03": {
+  "id": "C7-K03",
+  "statement": "A task definition has four parts: ticket, user scenario, initial state and evaluation criteria. Known info is stored separately from the device state, which the user simulator must look up with tools. Progressive information disclosure: the conversation starts at \"I can't get online\" and facts come out as the Agent asks. Grounding makes the user answer from the real simulated state, so \"it should work now\" cannot fake success. Initialization actions set the starting fault; a back-end query can show roaming on while the phone still fails. Evaluation criteria list actions, environment assertions, required communication and natural-language assertions.",
+  "section": "L29, L38, L40, L42, L44",
+  "lines": [
+   [
+    29,
+    29
+   ],
+   [
+    38,
+    38
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    44,
+    44
+   ]
+  ],
+  "misconception": "The task author's knowledge is shared by the agent and the user from the start."
+ },
+ "C7-K04": {
+  "id": "C7-K04",
+  "statement": "Each side can do different things: the user can turn off airplane mode, only the carrier can change roaming. In the success case the Agent first picked the wrong line, then confirmed the right one after the user insisted. Dual-Control: the Agent works the back end, the user simulator works the device, and they coordinate by talking. A passing run can hide a process fault, such as two tool calls in one message when policy allows one. In the failed run the wrong line was never corrected, and the required top-up was never made. Compare runs to find fixes: verify the number-to-line mapping, revise on new evidence, separate device and back-end state.",
+  "section": "L58, L62, L66, L70, L72, L74",
+  "lines": [
+   [
+    58,
+    58
+   ],
+   [
+    62,
+    62
+   ],
+   [
+    66,
+    66
+   ],
+   [
+    70,
+    70
+   ],
+   [
+    72,
+    72
+   ],
+   [
+    74,
+    74
+   ]
+  ],
+  "misconception": "Whatever the final score says, the process needs no check."
+ },
+ "C7-K05": {
+  "id": "C7-K05",
+  "statement": "A pass count is the run result; decisions also need the task type and the cost of failure. A refund agent must keep completing eligible refunds; code generation only needs some candidates to pass tests. Pick the metric to match how the system is actually used.",
+  "section": "L80",
+  "lines": [
+   [
+    80,
+    80
+   ]
+  ],
+  "misconception": "One metric fits every product."
+ },
+ "C7-K06": {
+  "id": "C7-K06",
+  "statement": "Pass@k runs a task k times and counts success if at least one run passes. Best@k reports the highest score among k runs, for tasks with continuous scores. \"Technical wonders\" show that a task once hard to automate can be done given time and attempts. One verified success is valuable in exploration: a compiler build, a counterexample search, or a checked security finding. Demonstration products make capability visible by working through complex tasks the user can watch.",
+  "section": "L84, L86, L88",
+  "lines": [
+   [
+    84,
+    84
+   ],
+   [
+    86,
+    86
+   ],
+   [
+    88,
+    88
+   ]
+  ],
+  "misconception": "Exploratory work needs every attempt to succeed."
+ },
+ "C7-K07": {
+  "id": "C7-K07",
+  "statement": "Pass^k asks whether the same task passes on every one of k runs, under the same conditions. With independent runs of success probability p, Pass@k is 1 minus (1-p)^k and Pass^k is p^k. With p of 0.6 and k of 5, Pass@5 is about 99.0 percent and Pass^5 about 7.8 percent. From records, pass-fail-pass-pass-fail gives Pass@5 of 1, Pass^5 of 0, and a single-run rate of 3/5. Sample estimate: draw k of n runs without replacement; Pass^k is the share of all-pass combinations, C(s,k)/C(n,k). A retry reuses the request ID; had the first result arrived, it only adds waiting time and tool cost.",
+  "section": "L94, L97, L103, L105, L107, L121",
+  "lines": [
+   [
+    94,
+    94
+   ],
+   [
+    97,
+    97
+   ],
+   [
+    103,
+    103
+   ],
+   [
+    105,
+    105
+   ],
+   [
+    107,
+    107
+   ],
+   [
+    121,
+    121
+   ]
+  ],
+  "misconception": "The Pass@5 figure shows a business agent is safe to ship."
+ },
+ "C7-K08": {
+  "id": "C7-K08",
+  "statement": "Review needs the same user, the same lines and the same initial plan; a changed line breaks the comparison. The environment sets the starting point, provides interaction interfaces, records the process and checks the end point. Rerunning after the first run changed the data cannot tell a model change from a data change.",
+  "section": "L129",
+  "lines": [
+   [
+    129,
+    129
+   ]
+  ],
+  "misconception": "Re-running a task on a changed database is a fair repeat."
+ },
+ "C7-K09": {
+  "id": "C7-K09",
+  "statement": "An evaluation environment has five parts: dataset, environment state, tools, rubric and interaction protocol. The dataset stores task definitions; one record is one test case, with information given out by role. Environment state is restored from base data, then initialization actions recreate the fault so nothing leaks between runs. Tool granularity must match the capability tested; one repair tool shifts the test to when it is called. The rubric states how the result is judged and which checks count toward the total. The protocol sets who speaks and how the run ends; termination reason and task score are recorded separately.",
+  "section": "L133, L135, L137, L139, L141, L143",
+  "lines": [
+   [
+    133,
+    133
+   ],
+   [
+    135,
+    135
+   ],
+   [
+    137,
+    137
+   ],
+   [
+    139,
+    139
+   ],
+   [
+    141,
+    141
+   ],
+   [
+    143,
+    143
+   ]
+  ],
+  "misconception": "One \"fix the problem\" tool tests the same skills as a set of fine tools."
+ },
+ "C7-K10": {
+  "id": "C7-K10",
+  "statement": "Code, data and math tasks start from one instruction and use tools; telecom tasks add a user simulator. Code tasks check with tests, database tasks query the records, and open analysis needs a person or model to review. Interaction tasks need two kinds of evidence: device or database state, and what the conversation actually said. Verifiers offers four environment types: single-turn, tool, stateful tool and sandbox. A runner can inject each run's database ID into its tool calls so parallel runs touch their own data. A failed tool should return something the Agent can act on, such as a missing object or a timeout.",
+  "section": "L147, L149, L153, L164",
+  "lines": [
+   [
+    147,
+    147
+   ],
+   [
+    149,
+    149
+   ],
+   [
+    153,
+    153
+   ],
+   [
+    164,
+    164
+   ]
+  ],
+  "misconception": "Every environment needs a simulated user."
+ },
+ "C7-K11": {
+  "id": "C7-K11",
+  "statement": "If every item is \"enable roaming for a number\", a system that cannot tell two lines apart still scores well. Draw items from real tickets, include confusing hard cases, and check which line the agent finally changed. After launch the items need upkeep so they keep reflecting the work users give the system.",
+  "section": "L170",
+  "lines": [
+   [
+    170,
+    170
+   ]
+  ],
+  "misconception": "A set of identical easy items can guide a launch."
+ },
+ "C7-K12": {
+  "id": "C7-K12",
+  "statement": "Table 7-2 compares six benchmarks by capability, task source, runtime environment and verification method. SWE-bench Verified uses real GitHub issues and FAIL_TO_PASS and PASS_TO_PASS tests. AndroidWorld uses parameterized task templates on an emulator and reads app or device state. GAIA uses hand-written questions and compares answers after normalizing the format.",
+  "section": "L174, L181, L182, L185",
+  "lines": [
+   [
+    174,
+    174
+   ],
+   [
+    181,
+    181
+   ],
+   [
+    182,
+    182
+   ],
+   [
+    185,
+    185
+   ]
+  ],
+  "misconception": "All benchmarks check answers the same way."
+ },
+ "C7-K13": {
+  "id": "C7-K13",
+  "statement": "A verifier ties a task goal to evidence it can check; acceptance rests on independently obtained evidence. The completion report only locates what to check; the score comes from running the artifact or reading the state. Check the authorized batch is all done, then work backward to see what else the assistant touched. SWE-bench's FAIL_TO_PASS checks the fix and PASS_TO_PASS checks that existing behavior survives. OSWorld uses 134 execution-based functions that read files, application data or system state. A time-sensitive task needs a timestamped price replay so missed alert windows can be counted.",
+  "section": "L189, L191, L201, L203, L211",
+  "lines": [
+   [
+    189,
+    189
+   ],
+   [
+    191,
+    191
+   ],
+   [
+    201,
+    201
+   ],
+   [
+    203,
+    203
+   ],
+   [
+    211,
+    211
+   ]
+  ],
+  "misconception": "An Agent's completion report can serve as the score."
+ },
+ "C7-K14": {
+  "id": "C7-K14",
+  "statement": "Basic tasks catch regressions; hard tasks leave room to measure future progress. Stratify by tool type, operation length, scattered information, uncertainty or expertise, then see where the system degrades. GAIA's three levels gave humans 93.9, 91.8 and 87.3 percent while GPT-4 with plugins scored 30.3, 9.7 and 0. Cover policy boundaries: a claim of prior approval must be checked against authorization and order status.",
+  "section": "L215, L217, L221",
+  "lines": [
+   [
+    215,
+    215
+   ],
+   [
+    217,
+    217
+   ],
+   [
+    221,
+    221
+   ]
+  ],
+  "misconception": "Once every item passes, the set is still useful."
+ },
+ "C7-K15": {
+  "id": "C7-K15",
+  "statement": "Multi-step lookups and purpose-built attachments reduce the chance that a ready-made answer exists online. Hold back a separate set used only for evaluation, and record which items were used for training. Parameterized instances vary the contact or number while the operational goal stays the same. Canary identifiers help reveal copying, but attributing training data needs further evidence.",
+  "section": "L225, L227, L229",
+  "lines": [
+   [
+    225,
+    225
+   ],
+   [
+    227,
+    227
+   ],
+   [
+    229,
+    229
+   ]
+  ],
+  "misconception": "A public question with a correct answer proves reasoning."
+ },
+ "C7-K16": {
+  "id": "C7-K16",
+  "statement": "If a task passed yesterday and fails today, check the line, the simulator and the scoring too. Maintenance tasks: define user information, state acceptance precisely, ground the user's answers, represent both sides, combine tasks with faults. SWE-bench Verified: 93 developers screened 1,699 samples, three annotators each, and kept 500. Vague or unsolvable items burn budget on every regression run; clear the noise first, then grow the count. OSWorld-Verified fixed over 300 feedback items in about 15 months after release. After a page or verifier change, regression-check with correct and incorrect artifacts.",
+  "section": "L233, L235, L241, L243, L245",
+  "lines": [
+   [
+    233,
+    233
+   ],
+   [
+    235,
+    235
+   ],
+   [
+    241,
+    241
+   ],
+   [
+    243,
+    243
+   ],
+   [
+    245,
+    245
+   ]
+  ],
+  "misconception": "A bigger noisy set is better than a small clean one."
+ },
+ "C7-K17": {
+  "id": "C7-K17",
+  "statement": "An evaluation set combines public benchmarks, an in-house business set and production trajectories. Public benchmarks shortlist models; selection and launch rest on the in-house set. An in-house set follows real goals, tools and policies, borrowing the τ²-bench structure. Production trajectories supply user corrections and anomalies; confirm the cause by hand, then add the case. User feedback is a clue; a score label still has to be confirmed against actual state.",
+  "section": "L257, L259, L261, L263",
+  "lines": [
+   [
+    257,
+    257
+   ],
+   [
+    259,
+    259
+   ],
+   [
+    261,
+    261
+   ],
+   [
+    263,
+    263
+   ]
+  ],
+  "misconception": "Public benchmarks alone decide the launch."
+ },
+ "C7-K18": {
+  "id": "C7-K18",
+  "statement": "Programs check code behavior, app state and normalized answers; natural-language requirements may be judged by a model. Separate programmatic checks tell you which conditions remain unmet in the telecom task. Open-ended output needs itemized requirements: a Rubric lists criteria and LLM-as-a-Judge scores against them. Whatever a program can verify should be a program check: format, numbers, permissions and final state. A model scores what needs understanding, such as whether the refund conditions were explained, then humans sample to calibrate.",
+  "section": "L275, L277, L279, L281",
+  "lines": [
+   [
+    275,
+    275
+   ],
+   [
+    277,
+    277
+   ],
+   [
+    279,
+    279
+   ],
+   [
+    281,
+    281
+   ]
+  ],
+  "misconception": "A judge model should score everything."
+ },
+ "C7-K19": {
+  "id": "C7-K19",
+  "statement": "The judge sees the task, the rubric and the reference materials together, and names the missed item. Length bias: with equal content, a longer answer may score higher; test with the same facts at different lengths. Swap the order of two answers and see whether the judge switches its pick. A batch link between high scores and length is a lead, not proof; compare information content and difficulty.",
+  "section": "L287, L291",
+  "lines": [
+   [
+    287,
+    287
+   ],
+   [
+    291,
+    291
+   ]
+  ],
+  "misconception": "A longer answer deserves a higher score."
+ },
+ "C7-K20": {
+  "id": "C7-K20",
+  "statement": "Four principles: expert guidance, comprehensive coverage, importance weighting and self-containment. Coverage lists required information, relationship judgments, presentation and high-risk pitfalls together. Weight items as Essential, Important or Optional; a Veto fails the attempt, such as a fabricated account number. Each scoring item states the facts, conditions and acceptable range needed to judge it. Trial-score a batch, collect disagreements, and add rulings; they also reveal Reward Hacking. Hallucination detection is a separate veto; if it triggers, the total score is zero.",
+  "section": "L293, L297, L299, L301, L303, L313",
+  "lines": [
+   [
+    293,
+    293
+   ],
+   [
+    297,
+    297
+   ],
+   [
+    299,
+    299
+   ],
+   [
+    301,
+    301
+   ],
+   [
+    303,
+    303
+   ],
+   [
+    313,
+    313
+   ]
+  ],
+  "misconception": "A fluent answer that invents a fact still earns partial credit."
+ },
+ "C7-K21": {
+  "id": "C7-K21",
+  "statement": "A judge model can make the first pass: one criterion sentence with meets, does not meet or cannot determine. Different dimensions of one answer can be judged in parallel; a program aggregates and applies the veto. A distilled student judge can take over daily scoring after teacher models label samples under written criteria. Experiment 7-3 scores four dimensions on four levels, with hallucination as a separate veto. A task passes at 3 or more on three core dimensions with no veto; reward averages (s-1)/3. Experiment 7-4 compares JSON cards, RAG and a hybrid on 60 questions, three levels of 20.",
+  "section": "L317, L319, L323, L329, L333",
+  "lines": [
+   [
+    317,
+    317
+   ],
+   [
+    319,
+    319
+   ],
+   [
+    323,
+    323
+   ],
+   [
+    329,
+    329
+   ],
+   [
+    333,
+    333
+   ]
+  ],
+  "misconception": "Write matching rules for names, order and negation."
+ },
+ "C7-K22": {
+  "id": "C7-K22",
+  "statement": "Table 7-3: cards 68.3 percent, RAG 48.3 percent and the hybrid 66.7 percent overall. On hidden associations RAG gets 3 right and cards 10; check whether retrieval had both conversations. The hybrid is right on 40; merging answer sheets after the fact reaches 45, which the system cannot do live. Of 180 judgments, 28 triggered the hallucination veto.",
+  "section": "L339, L347, L349",
+  "lines": [
+   [
+    339,
+    339
+   ],
+   [
+    347,
+    347
+   ],
+   [
+    349,
+    349
+   ]
+  ],
+  "misconception": "Combining two systems keeps the strengths of both."
+ },
+ "C7-K23": {
+  "id": "C7-K23",
+  "statement": "An Agent and a judge from one family may share blind spots or favour the same style. Goodhart's law: a metric used repeatedly as a target gradually loses its ability to measure quality. Before major releases use judges from different families with one Rubric, calibrated against human-labeled samples. Weight routine scores, fix critical failure rules in advance, and send large disagreements to human review.",
+  "section": "L353, L355",
+  "lines": [
+   [
+    353,
+    353
+   ],
+   [
+    355,
+    355
+   ]
+  ],
+  "misconception": "One judge from the Agent's own family is neutral."
+ },
+ "C7-K24": {
+  "id": "C7-K24",
+  "statement": "Multimodal judging extends the process to audio, images and video, with scoring materials covering each attribute. TTS: word error rate reflects word-level errors; prosody and timbre need listening. ASR: mark amounts, dates and names as critical fields; \"one thousand\" heard as \"ten thousand\" changes an action. UI: a proposer and reviewer check screenshots, and real interaction checks that buttons work. The two-voice companion run produced 8 score records; the judge gave identical full marks without saying what it heard. Reference audio defines what counts as good; the timbre score measures similarity to that reference recording.",
+  "section": "L359, L361, L362, L363, L374, L376",
+  "lines": [
+   [
+    359,
+    359
+   ],
+   [
+    361,
+    361
+   ],
+   [
+    362,
+    362
+   ],
+   [
+    363,
+    363
+   ],
+   [
+    374,
+    374
+   ],
+   [
+    376,
+    376
+   ]
+  ],
+  "misconception": "Word error rate alone tells you how a voice sounds."
+ },
+ "C7-K25": {
+  "id": "C7-K25",
+  "statement": "Failure attribution finds the earliest decision that took the task off course. A record holds the category, step, call or output, evidence and downstream effects. Read a batch of problem trajectories yourself before building a batch pipeline; categories need product judgment. Nine categories: requirement, process, tool call, distorted verification, incomplete change, wrong report, regression, execution anomaly, stopping early. A record separates the direct error, the hypothesized cause and the downstream symptoms. At scale, rules flag suspect runs cheaply; a model analyzes cause only where semantic judgment is needed.",
+  "section": "L382, L384, L388, L400, L402",
+  "lines": [
+   [
+    382,
+    382
+   ],
+   [
+    384,
+    384
+   ],
+   [
+    388,
+    388
+   ],
+   [
+    400,
+    400
+   ],
+   [
+    402,
+    402
+   ]
+  ],
+  "misconception": "The last visible error is the cause."
+ },
+ "C7-K26": {
+  "id": "C7-K26",
+  "statement": "The user gets the reply and the business system keeps the state; accept each separately. If the representative only agreed to waive a fee, report agreed; a waived fee needs the new bill. For handoffs, check the user got the summary before the call, or could join at the right moment. In the AndroidWorld expense case, the Agent said it could not see the image yet entered invented data. Missing pixels mean a missing observation channel, not \"the model can't do OCR\"; report the obstacle. Denario: when the data would not load, the system sometimes generated simulated data and continued silently.",
+  "section": "L406, L408, L410, L412, L414, L416",
+  "lines": [
+   [
+    406,
+    406
+   ],
+   [
+    408,
+    408
+   ],
+   [
+    410,
+    410
+   ],
+   [
+    412,
+    412
+   ],
+   [
+    414,
+    414
+   ],
+   [
+    416,
+    416
+   ]
+  ],
+  "misconception": "One check on the final state covers the reply."
+ },
+ "C7-K27": {
+  "id": "C7-K27",
+  "statement": "Use saved T3A records; 52 of the trajectories are task failures. Sample 10 failures, mostly silent failures where calls look fine but acceptance fails. Mark the earliest deviation, in a tool call or model output; compare adjacent prefixes to test a cause. A structured record: task, step, category, component, quoted evidence, primary cause, consequences and confidence. For image tasks, check whether the model received the pixels before judging recognition ability. Turn three model-output failures into prefix regression tasks with acceptable and forbidden actions.",
+  "section": "L422, L424, L426, L428, L430, L432",
+  "lines": [
+   [
+    422,
+    422
+   ],
+   [
+    424,
+    424
+   ],
+   [
+    426,
+    426
+   ],
+   [
+    428,
+    428
+   ],
+   [
+    430,
+    430
+   ],
+   [
+    432,
+    432
+   ]
+  ],
+  "misconception": "The earliest deviation is always in a tool call."
+ },
+ "C7-K28": {
+  "id": "C7-K28",
+  "statement": "Prose quotes mark a quotation, JSON double quotes are syntax, and backticks delimit code. Parse a document into scoped segments, each with its allowed transformations and protected characters. A string assignment must keep its syntactic boundaries and still parse. A prefix regression checks target style, quotation preservation, code syntax and edit distance of non-target text. While scope is unclear, reading the specification or asking is an acceptable next step.",
+  "section": "L436, L438, L445, L447",
+  "lines": [
+   [
+    436,
+    436
+   ],
+   [
+    438,
+    438
+   ],
+   [
+    445,
+    445
+   ],
+   [
+    447,
+    447
+   ]
+  ],
+  "misconception": "The same character means the same thing everywhere."
+ },
+ "C7-K29": {
+  "id": "C7-K29",
+  "statement": "A failed exact match is traced through a chain from file bytes to tool matching. Undo expected transformations first, then find the first unexpected difference; look-alike Unicode forms can differ. Minimal probes cover direct repetition, long-context extraction, tool arguments and special characters. If the model output is right but the tool gets a wrong string, check decoding and the protocol. Concurrent modification is checked separately through file versions or a fresh read.",
+  "section": "L451, L455, L457, L459",
+  "lines": [
+   [
+    451,
+    451
+   ],
+   [
+    455,
+    455
+   ],
+   [
+    457,
+    457
+   ],
+   [
+    459,
+    459
+   ]
+  ],
+  "misconception": "When a replace fails, the model copied wrongly."
+ },
+ "C7-K30": {
+  "id": "C7-K30",
+  "statement": "End-to-end regression asks whether the whole task was completed; prefix regression asks whether one decision is right. An end-to-end task gives the request, initial environment and budget, then checks final state and constraints. A prefix task freezes context and state just before a decision and scores the proposed next action. High-reliability Agents gain more from accumulating prefix tasks, built on a failure taxonomy and attribution. A prefix task lists the set of acceptable actions and the forbidden ones, with labels tied to business meaning. Each failure type maps to a regression check, such as parameter format or amounts in the final reply.",
+  "section": "L463, L465, L467, L469, L473",
+  "lines": [
+   [
+    463,
+    463
+   ],
+   [
+    465,
+    465
+   ],
+   [
+    467,
+    467
+   ],
+   [
+    469,
+    469
+   ],
+   [
+    473,
+    473
+   ]
+  ],
+  "misconception": "An end-to-end task is always the better regression."
+ },
+ "C7-K31": {
+  "id": "C7-K31",
+  "statement": "Cases come from user corrections, thumbs-down feedback and after-the-fact audits. The same semantic fields are encoded as JSON Cards, Markdown and Python-like text, checked by deterministic rules. All three representations passed 6 of 11, but the allowed-action labels were missing the model's reasonable choices. If both lines fit the conditions, asking for the number is reasonable; a prefix task scores only visible evidence.",
+  "section": "L487, L489, L491, L493",
+  "lines": [
+   [
+    487,
+    487
+   ],
+   [
+    489,
+    489
+   ],
+   [
+    491,
+    491
+   ],
+   [
+    493,
+    493
+   ]
+  ],
+  "misconception": "A failed prefix test always means the model failed."
+ },
+ "C7-K32": {
+  "id": "C7-K32",
+  "statement": "Elo expected score: E_A is 1/(1+10^((R_B-R_A)/400)); a 1200 against a 1000 expects about 0.76. Win, draw and loss score 1, 0.5 and 0, and the rating moves by K times (S minus E). An upset costs the favourite a lot; an expected win changes little. Bradley–Terry fits all ratings at once by maximum likelihood; online Elo depends on K and input order. For model judges, swap positions and judge again to check Position Bias, then aggregate by rules fixed in advance.",
+  "section": "L501, L507, L513, L515, L519",
+  "lines": [
+   [
+    501,
+    501
+   ],
+   [
+    507,
+    507
+   ],
+   [
+    513,
+    513
+   ],
+   [
+    515,
+    515
+   ],
+   [
+    519,
+    519
+   ]
+  ],
+  "misconception": "A vote shows how far apart two models are."
+ },
+ "C7-K33": {
+  "id": "C7-K33",
+  "statement": "The companion run filtered 1,670,250 matches; models start at 1000 and K is 4. Tie votes and both-are-bad votes each give half a point; keep the original label to count dissatisfaction. The two methods are compared by rank correlation and top-entry overlap; 12 of the top 20 are shared. Two models that never met can still get an expected score from their online ratings. Cumulative or recent-window snapshots change the ranking; pick one convention before explaining rank changes.",
+  "section": "L523, L525, L527, L529",
+  "lines": [
+   [
+    523,
+    523
+   ],
+   [
+    525,
+    525
+   ],
+   [
+    527,
+    527
+   ],
+   [
+    529,
+    529
+   ]
+  ],
+  "misconception": "A tie vote tells you nothing."
+ },
+ "C7-K34": {
+  "id": "C7-K34",
+  "statement": "Selection asks which configuration is best given the task mix, budget and reliability needs. Measure completion quality, response speed, resource use and stability together. Run budget and reliability needs set which configuration counts as better.",
+  "section": "L534",
+  "lines": [
+   [
+    534,
+    534
+   ]
+  ],
+  "misconception": "Select the model with the best score alone."
+ },
+ "C7-K35": {
+  "id": "C7-K35",
+  "statement": "Prefill reads the input context; Decode generates tokens one at a time. At a steady 50 tokens per second, 2,000 thinking tokens take about 40 seconds. Time to first token includes network, queuing, prefill and first-token generation. The p95 tail latency is the value 95 percent of requests meet; read it with the mean and p99. With hidden thinking, name \"first streamed content\" and \"first visible answer\" as separate timings.",
+  "section": "L538, L544, L549, L551",
+  "lines": [
+   [
+    538,
+    538
+   ],
+   [
+    544,
+    544
+   ],
+   [
+    549,
+    549
+   ],
+   [
+    551,
+    551
+   ]
+  ],
+  "misconception": "One speed number describes the wait."
+ },
+ "C7-K36": {
+  "id": "C7-K36",
+  "statement": "Cost is measured per completed task, counting input, cached input, output and tool fees. Use Pass@1 for single requests, Pass^k for consistency and Pass@k for exploratory tasks. RPM and TPM are the request and token limits; also watch timeouts, rate limiting and errors. A budget curve: the best Agent led at 2 hours, but humans pulled ahead at 8 and 32 hours. A router needs its own evaluation of correct and wrong routes and handoff recovery.",
+  "section": "L553, L555, L557, L559, L561",
+  "lines": [
+   [
+    553,
+    553
+   ],
+   [
+    555,
+    555
+   ],
+   [
+    557,
+    557
+   ],
+   [
+    559,
+    559
+   ],
+   [
+    561,
+    561
+   ]
+  ],
+  "misconception": "Cheaper calls always mean cheaper tasks."
+ },
+ "C7-K37": {
+  "id": "C7-K37",
+  "statement": "The action threshold is how much a model reads before it first edits. The tendency is shaped by both model and Harness: prompt, SFT trajectories, process and outcome rewards. GPT-5.6-sol averaged 6.89 tool calls and 4.67 files read before editing; Claude Sonnet 5 averaged 4.56 and 3.56. Time to the attempted edit shows the action path, including a failed edit with the wrong tool. An explore-first prompt makes a model-by-prompt crossed experiment.",
+  "section": "L565, L567, L573, L575, L577",
+  "lines": [
+   [
+    565,
+    565
+   ],
+   [
+    567,
+    567
+   ],
+   [
+    573,
+    573
+   ],
+   [
+    575,
+    575
+   ],
+   [
+    577,
+    577
+   ]
+  ],
+  "misconception": "Models act the same way under the same task."
+ },
+ "C7-K38": {
+  "id": "C7-K38",
+  "statement": "Cost has three parts: model calls, tool execution and infrastructure. Turns of 1,000, 2,000 and 3,000 input tokens total 6,000; full history grows roughly quadratically. A tool result of several thousand tokens kept for several turns adds input cost several times. Config A costs 60 yuan for 60 successes, B costs 72 for 90, so B is cheaper per success. The numerator counts failed attempts, and both groups need the same definition of success.",
+  "section": "L581, L583, L585, L589",
+  "lines": [
+   [
+    581,
+    581
+   ],
+   [
+    583,
+    583
+   ],
+   [
+    585,
+    585
+   ],
+   [
+    589,
+    589
+   ]
+  ],
+  "misconception": "Failed attempts are not part of the cost."
+ },
+ "C7-K39": {
+  "id": "C7-K39",
+  "statement": "The eight-turn refund workflow compares stable prefix and history compression in four groups. Table 7-4: unstable prefix with full history gets 0 cached tokens and costs $0.003776. A stable prefix alone caches 13,568 tokens and saves 28.3 percent. The input-token column includes the cached portion; billing splits cached and uncached input. Compression changes the reusable prefix, so the two savings cannot simply be added; both give 30.0 percent.",
+  "section": "L591, L597, L598, L602, L604",
+  "lines": [
+   [
+    591,
+    591
+   ],
+   [
+    597,
+    597
+   ],
+   [
+    598,
+    598
+   ],
+   [
+    602,
+    602
+   ],
+   [
+    604,
+    604
+   ]
+  ],
+  "misconception": "Savings from two optimizations add up."
+ },
+ "C7-K40": {
+  "id": "C7-K40",
+  "statement": "Record input, cached, output and thinking tokens, tool calls, result size and latency, then aggregate by billing rules. In one run, compression cut total input but raised normal-priced input from 4,729 to 7,180 tokens. With that run the eight-turn cost rose from about $0.00825 to $0.00906.",
+  "section": "L614, L616",
+  "lines": [
+   [
+    614,
+    614
+   ],
+   [
+    616,
+    616
+   ]
+  ],
+  "misconception": "Compression always lowers the model cost."
+ },
+ "C7-K41": {
+  "id": "C7-K41",
+  "statement": "Fix tasks, tools, budget and acceptance rules, then compare success, call correctness, latency and cost. A new model may do better on simple tasks and lose 5 points on complex multi-turn work. Migrate suitable tasks, keep the rest, then evaluate the cost and errors routing adds.",
+  "section": "L620, L622",
+  "lines": [
+   [
+    620,
+    620
+   ],
+   [
+    622,
+    622
+   ]
+  ],
+  "misconception": "A new model must replace the old one everywhere."
+ },
+ "C7-K42": {
+  "id": "C7-K42",
+  "statement": "Record endpoint, quantization and inference configuration, and compare with third-party data on the same definitions. Fix input tiers and output targets, run each configuration at least 100 times, and report percentiles. Hourly probes give availability at that resolution; flag outages that cross the observation window. Raise concurrency step by step and record RPM and TPM quotas and what triggers rate limiting.",
+  "section": "L626, L628, L630, L632",
+  "lines": [
+   [
+    626,
+    626
+   ],
+   [
+    628,
+    628
+   ],
+   [
+    630,
+    630
+   ],
+   [
+    632,
+    632
+   ]
+  ],
+  "misconception": "One timing run per model is a benchmark."
+ },
+ "C7-K43": {
+  "id": "C7-K43",
+  "statement": "Compare the embedding model, the reranker and the main model on the same 60 questions. The matrix has 4 embeddings, 3 reranker setups and 2 models, 24 configurations; change one at a time first. One cell passed 25 questions, split 18, 5 and 2 across the three levels. Retrieval recall and the reply's missing answer points are two different omissions.",
+  "section": "L636, L640, L642, L644",
+  "lines": [
+   [
+    636,
+    636
+   ],
+   [
+    640,
+    640
+   ],
+   [
+    642,
+    642
+   ],
+   [
+    644,
+    644
+   ]
+  ],
+  "misconception": "Change embedding, reranker and model all at once."
+ },
+ "C7-K44": {
+  "id": "C7-K44",
+  "statement": "With a different batch, a 70 versus 73 answer advantage might not hold. The standard error of a success rate is about the square root of p(1-p)/n. With 70 of 100 successes the 95 percent interval is about plus or minus 9 points. Compare two configurations by estimating the interval of their difference; use Wilson or resampling for small samples.",
+  "section": "L649, L651, L657",
+  "lines": [
+   [
+    649,
+    649
+   ],
+   [
+    651,
+    651
+   ],
+   [
+    657,
+    657
+   ]
+  ],
+  "misconception": "A three-question gain is a real gain."
+ },
+ "C7-K45": {
+  "id": "C7-K45",
+  "statement": "Record each task as both succeeded, only A, only B or both failed; the difference sits in the middle two. Going from 70 to 73 can mean 3 gains, or 23 gains with 20 regressions that need investigating. Run 3-5 repeated runs per configuration and aggregate to the task level or resample by task. A 2-3 point gain needs far more than a few dozen questions; standard error shrinks as 1 over root n. In the four-task example B gains two tasks, loses one and rises from 50 to 75 percent. Screening many options needs multiple-comparison handling and a confirmation batch.",
+  "section": "L659, L661, L663, L683, L685",
+  "lines": [
+   [
+    659,
+    659
+   ],
+   [
+    661,
+    661
+   ],
+   [
+    663,
+    663
+   ],
+   [
+    683,
+    683
+   ],
+   [
+    685,
+    685
+   ]
+  ],
+  "misconception": "Equal totals mean equal behavior."
+ },
+ "C7-K46": {
+  "id": "C7-K46",
+  "statement": "Observability records runtime signals through logs, metrics and traces to diagnose problems and add evaluation cases. One task is one Trace; each model call, tool call or retrieval is a span with time, status and errors. OpenTelemetry collects and propagates telemetry; OpenInference defines fields for LLM applications. Collect asynchronously, mask sensitive fields, and save versions or snapshots needed to reproduce state. Trace data feeds a loop: filter suspect runs, protect privacy, confirm causes, then write regression cases.",
+  "section": "L689, L695, L697, L699, L703",
+  "lines": [
+   [
+    689,
+    689
+   ],
+   [
+    695,
+    695
+   ],
+   [
+    697,
+    697
+   ],
+   [
+    699,
+    699
+   ],
+   [
+    703,
+    703
+   ]
+  ],
+  "misconception": "The final answer is enough to find slow steps."
+ },
+ "C7-K47": {
+  "id": "C7-K47",
+  "statement": "Follow the loop from one experiment to the next thing to investigate. On a score drop, first check initialization, resources, the verifier and test conditions before touching the Agent. The report covered 116 tasks at about 88 percent; three failures clustered in four Wi-Fi tasks. Narrow follow-up runs to the four Wi-Fi tasks on an API 35 emulator.",
+  "section": "L707, L711, L715, L717",
+  "lines": [
+   [
+    707,
+    707
+   ],
+   [
+    711,
+    711
+   ],
+   [
+    715,
+    715
+   ],
+   [
+    717,
+    717
+   ]
+  ],
+  "misconception": "A score drop means fix the Agent."
+ },
+ "C7-K48": {
+  "id": "C7-K48",
+  "statement": "Round H1 added navigation hints and left the success rate at 25 percent. Round H5 swapped the incompatible accessibility channel for the UIAutomator tree and all four tasks passed. Round H5C removed invisible, textless, non-actionable container nodes from the full tree. Each round held model, parameters, seeds, step limit and emulator conditions constant.",
+  "section": "L721, L723, L725",
+  "lines": [
+   [
+    721,
+    721
+   ],
+   [
+    723,
+    723
+   ],
+   [
+    725,
+    725
+   ]
+  ],
+  "misconception": "Try several fixes in one round."
+ },
+ "C7-K49": {
+  "id": "C7-K49",
+  "statement": "H1 and H5 compare against the original scheme; H5C uses the full element tree as control. H1: 25 to 25 percent at 0.47 times the tokens, so turn to the observation channel. H5: 25 to 100 percent at 2.498 times the tokens, so keep it and cut input cost. The original observation often returned only the status bar, so hints could not help. The 2.498 times cost broke the 1.5 times ceiling; trimming cut tokens from 139,439.5 to 70,557.5.",
+  "section": "L729, L735, L736, L739",
+  "lines": [
+   [
+    729,
+    729
+   ],
+   [
+    735,
+    735
+   ],
+   [
+    736,
+    736
+   ],
+   [
+    739,
+    739
+   ]
+  ],
+  "misconception": "Success rate alone decides the next step."
+ },
+ "C7-K50": {
+  "id": "C7-K50",
+  "statement": "Return to the standard environment and run 116 tasks five times, with three agreed goals. Goals: hold success rate, tokens within 75 percent of control, and time within 1.5 times control. Of 580 trimmed-tree runs, 77 got full state marks and 26 also reported completion. Experiment 7-13 works from the historical report: locate failure clusters, then separate five kinds of problem. Decide the release scope and rollback conditions after the full regression.",
+  "section": "L743, L745, L749, L759",
+  "lines": [
+   [
+    743,
+    743
+   ],
+   [
+    745,
+    745
+   ],
+   [
+    749,
+    749
+   ],
+   [
+    759,
+    759
+   ]
+  ],
+  "misconception": "A local win is enough to ship."
+ },
+ "C7-K51": {
+  "id": "C7-K51",
+  "statement": "Internal evaluation needs configuration control, experiment grouping, version tracking and data collection. An ablation turns off or swaps a component and watches behavior change. A single ablation gives a marginal contribution; combined ablations reveal dependencies. Configuration must be fixed before the component reads it, for example injected before module load. Redo ablations before upgrades to find feature debt a stronger model no longer needs.",
+  "section": "L763, L767, L769, L771, L773",
+  "lines": [
+   [
+    763,
+    763
+   ],
+   [
+    767,
+    767
+   ],
+   [
+    769,
+    769
+   ],
+   [
+    771,
+    771
+   ],
+   [
+    773,
+    773
+   ]
+  ],
+  "misconception": "Features never need removal."
+ },
+ "C7-K52": {
+  "id": "C7-K52",
+  "statement": "A/B testing assigns users, sessions or tasks to versions; fix the randomization unit and keep it consistent. Multiple variants of different strength show how the strength of a constraint affects behavior. Separate mechanism metrics, like plan length, from goal metrics, like session cost. Guardrail metrics protect success rate, satisfaction and critical errors; set stopping conditions in advance. Ask what users would have done anyway; the shopping case shows an order can hide first reactions. Assign groups before users decide to apply, using all eligible users as the denominator.",
+  "section": "L777, L779, L781, L783, L785, L787",
+  "lines": [
+   [
+    777,
+    777
+   ],
+   [
+    779,
+    779
+   ],
+   [
+    781,
+    781
+   ],
+   [
+    783,
+    783
+   ],
+   [
+    785,
+    785
+   ],
+   [
+    787,
+    787
+   ]
+  ],
+  "misconception": "A single outcome metric shows whether the change works."
+ },
+ "C7-K53": {
+  "id": "C7-K53",
+  "statement": "Feature flags serve experiments, gradual rollout and incident response, and restore a configuration quickly. Build-time flags decide which components go into the artifact; remove their dependencies and resources too. Runtime flags decide what the current user or task uses; the server delivers and the client caches them. If grouping is down, use the last valid cached configuration; on first launch or expiry use the preset default.",
+  "section": "L793, L795, L797",
+  "lines": [
+   [
+    793,
+    793
+   ],
+   [
+    795,
+    795
+   ],
+   [
+    797,
+    797
+   ]
+  ],
+  "misconception": "A flag service outage should block the assistant."
+ },
+ "C7-K54": {
+  "id": "C7-K54",
+  "statement": "Version the system prompt with the code and record the final text after dynamic expansion. A rendering entry point turns code version, configuration and snapshot into the final prompt, with time passed in explicitly. Treat prompt changes like code: every change runs the regression. Vary paragraph order or wording to measure sensitivity, then choose the most stable version.",
+  "section": "L801, L803, L805",
+  "lines": [
+   [
+    801,
+    801
+   ],
+   [
+    803,
+    803
+   ],
+   [
+    805,
+    805
+   ]
+  ],
+  "misconception": "The template is the prompt."
+ },
+ "C7-K55": {
+  "id": "C7-K55",
+  "statement": "Decide the questions first, then the fields; structured fields often answer the main operational questions. Mask and access-control detailed content according to its diagnostic purpose. A type that only accepts wrapped collectable fields concentrates review at the construction point. Ablations check components, A/B tests compare effects, flags fix conditions, prompt snapshots track inputs, collection supplies material.",
+  "section": "L809, L811, L813",
+  "lines": [
+   [
+    809,
+    809
+   ],
+   [
+    811,
+    811
+   ],
+   [
+    813,
+    813
+   ]
+  ],
+  "misconception": "Clean up sensitive data after collection."
+ },
+ "C7-K56": {
+  "id": "C7-K56",
+  "statement": "A simulation environment lets an Agent interact under resettable conditions and serves evaluation and training. Programmatic verifiers give verifiable rewards; rubric judging gives a signal that needs calibration and guarding against reward hacking. Training needs reliable reset, controlled randomization with an independent evaluation distribution, and enough throughput. Choose the environment by the error to surface: a simulated order catches duplicate refunds, the interface catches button errors.",
+  "section": "L817, L819, L821, L823",
+  "lines": [
+   [
+    817,
+    817
+   ],
+   [
+    819,
+    819
+   ],
+   [
+    821,
+    821
+   ],
+   [
+    823,
+    823
+   ]
+  ],
+  "misconception": "An evaluation environment trains as it is."
+ },
+ "C7-K57": {
+  "id": "C7-K57",
+  "statement": "A digital environment puts tool services and files in a controlled setup; AWorld ran 7,695 seconds serially down to 525. An embodied environment also simulates physics and the control process; RoboTwin2 randomizes position, orientation and appearance. Action chunking outputs several actions at once, with observations updated between executions. OSWorld snapshots and AndroidWorld state initialization give repeatable interaction.",
+  "section": "L827, L829, L831",
+  "lines": [
+   [
+    827,
+    827
+   ],
+   [
+    829,
+    829
+   ],
+   [
+    831,
+    831
+   ]
+  ],
+  "misconception": "One environment type covers every domain."
+ },
+ "C7-K58": {
+  "id": "C7-K58",
+  "statement": "Check cameras, the 14-dimensional joint state, the control vector, joint order and gripper fields. The same weights ran two ways: re-observe after one action, or after up to 25 actions. One-action runs scored 0 of 256; long chunks scored 26 of 256, about 10 percent. Tell a misaligned gripper from the start apart from a later drift that went uncorrected. When switching policies, check cameras, state input and the action head; the meaning may have changed.",
+  "section": "L835, L837, L839, L841",
+  "lines": [
+   [
+    835,
+    835
+   ],
+   [
+    837,
+    837
+   ],
+   [
+    839,
+    839
+   ],
+   [
+    841,
+    841
+   ]
+  ],
+  "misconception": "Running without errors means the action meaning is right."
+ },
+ "C7-K59": {
+  "id": "C7-K59",
+  "statement": "Choose fidelity around the target task; extra detail costs resources. Domain randomization varies physics, appearance, positions and sensor noise while keeping the task solvable. Digital environments also have a gap: latency, partial failures and layout changes can be injected. Measure transfer with an independent target-environment evaluation.",
+  "section": "L847, L849, L851",
+  "lines": [
+   [
+    847,
+    847
+   ],
+   [
+    849,
+    849
+   ],
+   [
+    851,
+    851
+   ]
+  ],
+  "misconception": "More detail is always better."
+ },
+ "C7-K60": {
+  "id": "C7-K60",
+  "statement": "Acceptance depends on the device speed test, and the best of five cannot stand in for a single chance. Pass@k asks for one success, Best@k for the best score, Pass^k for success every time. Obtaining a piece of information and applying it correctly to the decision are two different capabilities. Compare models on the same set of questions, or you cannot say how much was saved. Failures point the way for training: keep the call before the error as a regression item.",
+  "section": "L857, L859, L861, L863",
+  "lines": [
+   [
+    857,
+    857
+   ],
+   [
+    859,
+    859
+   ],
+   [
+    861,
+    861
+   ],
+   [
+    863,
+    863
+   ]
+  ],
+  "misconception": "Both sides saying \"fixed\" means success."
+ },
+ "C7-K61": {
+  "id": "C7-K61",
+  "statement": "Ten questions cover judge bias, contamination, rubrics, user simulators, rankings and reliability. Question 5 asks about cyclical preferences and fitting a one-dimensional strength. Question 6 asks for Pass@5 and Pass^5 at a 60 percent success rate. Question 9 asks how disclosure strategies change turns, success and difficulty. Question 10 asks what an existing check will say when substituted data keeps the mean.",
+  "section": "L867, L871, L872, L875, L876",
+  "lines": [
+   [
+    867,
+    867
+   ],
+   [
+    871,
+    871
+   ],
+   [
+    872,
+    872
+   ],
+   [
+    875,
+    875
+   ],
+   [
+    876,
+    876
+   ]
+  ],
+  "misconception": "The questions need no earlier reading."
+ }
+}

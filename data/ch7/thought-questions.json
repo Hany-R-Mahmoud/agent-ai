@@ -1,0 +1,641 @@
+{
+  "source": "book/reference-answers-ch7.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076 (questions at chapter7.md lines 867-876)",
+  "rule": "Save your own answer to reveal the reference answer.",
+  "questions": [
+    {
+      "id": "C7-Q1",
+      "stars": 2,
+      "question": "A judge model may favor longer answers, a particular writing style, or a particular display position. How would you design control samples, swap tests, and a human calibration set to separate content quality from these preferences?",
+      "referenceAnswer": "Call the two answers A and B. Show them to the judge model in the order A, B, then swap their positions. If it picks A both times, the result for that pair is consistent; if it picks the left one both times, swapping positions swapped the winner. Record how many pairs show such a flip, then repeat the judging in random order to see how large the disagreement is. A single flip is not enough to conclude that the model always favors the left side.\n\nTo test for a length preference, keep the same three facts—refund amount, time to arrival, and refund method—and only make the same reply longer. To test for style, keep the length roughly the same and change the wording. If length, tone, and facts all change at once, any change in score is hard to explain. Have people familiar with the business independently judge a batch of samples against the same rubric, recording the task requirements, the factual basis, and the human verdict. Examine scoring disagreements category by category; with discrete labels, Cohen's κ can also measure agreement beyond chance. For edge cases where the rubric is unclear, add precedent cases, and hold back another batch of samples to test the revised rubric. When re-judging with a model from a different family, still use the human verdicts to check whether both miss the same errors.",
+      "bookLine": 867,
+      "relatedUnits": [
+        "judge-calibration",
+        "judge-bias",
+        "pairwise"
+      ],
+      "keyPoints": [
+        {
+          "text": "Show answers A then B, then swap; a pick that follows the position rather than the answer marks a flip.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Count flips, then repeat in random order; one flip does not prove the judge always favours the left.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Test length by keeping the same three facts and only lengthening the reply.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "Test style by holding length roughly fixed and changing the wording; changing everything at once explains nothing.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "Have business experts judge the same samples independently; Cohen's kappa measures agreement beyond chance for discrete labels.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "Add precedent cases for unclear rubric edges, test the revision on a held-back batch, and re-judge with another model family.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C7-Q2",
+      "stars": 3,
+      "question": "Public evaluation sets may end up in training data. How would you combine new tasks, parameterized environments, unreleased test items, and production samples to reduce the effect of data contamination on your conclusions? What clues can canary markers provide?",
+      "referenceAnswer": "Have the evaluation include regularly refreshed new tasks, parameterized instances, an independent held-out set, and production cases that have been anonymized and approved. Task-generation rules can be reused, but evaluation instances and training instances should be managed separately and differ sufficiently in task structure, time, and environment. Parameter variation should preserve the relationships that require reasoning rather than merely swapping names and numbers. Canary markers can help reveal that text was copied or seen, but judging training contamination also requires data provenance, release dates, and behavioral evidence. Reporting scores separately by source helps show whether a model is merely familiar with one kind of public question.",
+      "bookLine": 868,
+      "relatedUnits": [
+        "contamination",
+        "three-sources",
+        "difficulty"
+      ],
+      "keyPoints": [
+        {
+          "text": "Combine refreshed new tasks, parameterized instances, an independent held-out set and approved production cases.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Manage evaluation and training instances separately, differing in task structure, time and environment.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Parameter changes should keep the reasoning relationships, not just swap names and numbers.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Canary markers can reveal copying, but contamination also needs provenance, release dates and behavioral evidence.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Report scores by source to see whether a model is only familiar with one kind of public question.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C7-Q3",
+      "stars": 2,
+      "question": "Using the four principles of expert guidance, comprehensive coverage, importance weighting, and self-containment, design Rubrics for \"the answer is helpful\" and \"the tone is appropriate.\" How can edge cases be used to handle disagreement among evaluators?",
+      "referenceAnswer": "First define the audience and the task. \"Helpful\" can be broken down into whether the answer addresses the current request, whether it offers an actionable next step, and whether it keeps the necessary conditions; \"appropriate tone\" can be broken down into whether it respects the user, whether it fits the communication setting, and whether it avoids unfounded promises. Give each item score levels, positive and negative examples, and edge cases—for instance, the difference between briefly acknowledging a problem in a complaint reply and apologizing at length, over and over. Suppose a support agent is handling the complaint \"my bill was charged twice; how do I check?\" Try a five-point scale: 2 points for correctly identifying which charge to check, 2 points for giving verification steps the user can carry out right now, and 1 point for respectful wording without promising a refund on its own authority. Each item scores only when its condition is fully met. A reply of just \"We're very sorry for the inconvenience\" earns only the last point on this question. Have several people familiar with the business score independently, discuss the task understanding behind their disagreements, and then update the reference material and precedent cases. Scoring can preserve meaningful differences in preference, with the aggregation method specified in advance according to product goals.",
+      "bookLine": 869,
+      "relatedUnits": [
+        "rubric-design",
+        "judge-scale",
+        "judge-calibration"
+      ],
+      "keyPoints": [
+        {
+          "text": "Define audience and task first, then split \"helpful\" and \"appropriate tone\" into checkable parts.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Give each item score levels, positive and negative examples and edge cases, such as brief acknowledgement versus repeated apology.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Each item scores only when its condition is fully met; the complaint example uses 2, 2 and 1 points.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "A reply that only says \"We're very sorry\" earns just the respectful-wording point.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Several business experts score independently, discuss why they differ, and update references and precedents.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Fix the aggregation method in advance, keeping meaningful differences in preference.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C7-Q4",
+      "stars": 2,
+      "question": "τ²-bench uses a model to simulate the user. How would you check whether the simulated user follows the task setup, and whether it can cover real interaction conditions such as emotion, ambiguity, and missing information?",
+      "referenceAnswer": "Check on two levels: adherence to the setup and representativeness of real interaction. For the first, verify turn by turn what the simulator knows, what it may reveal, whether it fabricates facts, and whether it responds correctly to the Agent's questions; for the second, compare against the ambiguity, omissions, emotion, corrections, and interruptions found in real user samples. Build a scenario matrix for these conditions and examine task success rate, number of turns, and error categories under different simulation strategies. Then calibrate key tasks with human interaction samples, and see whether absolute scores and model rankings change with the simulator.",
+      "bookLine": 870,
+      "relatedUnits": [
+        "task-parts",
+        "trajectory",
+        "telecom-task"
+      ],
+      "keyPoints": [
+        {
+          "text": "Check two levels: whether the simulator follows the setup, and whether it represents real interaction.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Turn by turn, verify what it knows, may reveal, never fabricates, and how it answers the Agent's questions.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Compare against real samples of ambiguity, omissions, emotion, corrections and interruptions.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Build a scenario matrix and compare success rate, turns and error categories across simulation strategies.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Calibrate key tasks with human interactions and see whether scores or model rankings shift with the simulator.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C7-Q5",
+      "stars": 2,
+      "question": "Bradley–Terry explains pairwise preferences with a one-dimensional latent strength. Which task distributions or user groups might produce cyclical preferences? How can subgroup analysis and model fit error be used to interpret a leaderboard?",
+      "referenceAnswer": "Suppose three judges rank three models as A, B, C; B, C, A; and C, A, B, each putting their favorite first. Now vote pair by pair: A versus B, two judges choose A; B versus C, two choose B; C versus A, two choose C. Each person's preferences have a clear order, yet together they form a cycle. Bradley–Terry gives each model a single strength score, and three scores cannot be arranged into such a cycle.\n\nWhen reading an actual leaderboard, first look at how many matches each pair has and how wide the uncertainty in the win rate is, then compare with the win rates the fitted model predicts. With enough data, fit separately by task or user group: some people care most about accuracy, others more about speed, and pooling may hide this difference. Finally, choose according to the share of each task type in the target business.",
+      "bookLine": 871,
+      "relatedUnits": [
+        "pairwise",
+        "elo-lab",
+        "memory-results"
+      ],
+      "keyPoints": [
+        {
+          "text": "Three judges ranking A,B,C; B,C,A; C,A,B give pairwise majorities forming a cycle.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Each person has a clear order, yet together they are cyclic; one strength score per model cannot be cyclic.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Read the match count per pair and the win-rate uncertainty, then compare with the fitted model's predicted win rates.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "text": "With enough data, fit by task or user group; pooling may hide that some want accuracy and others speed.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "text": "Choose according to the share of each task type in the target business.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C7-Q6",
+      "stars": 2,
+      "question": "An Agent has a single-run success rate of 60%. Under the assumption of independent attempts, compare Pass@k and Pass^k at $k=5$; then, taking retry cost, result selection, and action side effects into account, explain how to design a realistic evaluation.",
+      "referenceAnswer": "Assuming each attempt succeeds with probability 0.6 independently, Pass@5 = 1 − 0.4⁵ = 98.976% and Pass^5 = 0.6⁵ = 7.776%. The former describes at least one success in five attempts; the latter describes all five succeeding. Real retries also require a usable result verifier or selector, and the time and cost of failed attempts must be counted. For tasks with external side effects, design isolated state, idempotency, and recovery mechanisms, and measure each failure and its consequences under controlled conditions. Take k from the attempt budget actually allowed or the repeated-execution requirement, and record differences between tasks and correlation between attempts.",
+      "bookLine": 872,
+      "relatedUnits": [
+        "pass-hat-k",
+        "pass-at-k",
+        "cost-parts"
+      ],
+      "keyPoints": [
+        {
+          "text": "At 0.6 independent success, Pass@5 is 1 minus 0.4 to the fifth, 98.976 percent.",
+          "lines": [
+            [
+              33,
+              33
+            ]
+          ]
+        },
+        {
+          "text": "Pass^5 is 0.6 to the fifth, 7.776 percent: the former is one success in five, the latter all five.",
+          "lines": [
+            [
+              33,
+              33
+            ]
+          ]
+        },
+        {
+          "text": "Real retries need a usable verifier or selector, and failed attempts count in time and cost.",
+          "lines": [
+            [
+              33,
+              33
+            ]
+          ]
+        },
+        {
+          "text": "For side effects, design isolated state, idempotency and recovery, and measure each failure and consequence.",
+          "lines": [
+            [
+              33,
+              33
+            ]
+          ]
+        },
+        {
+          "text": "Take k from the attempt budget or repeat requirement, and record task differences and correlation between attempts.",
+          "lines": [
+            [
+              33,
+              33
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C7-Q7",
+      "stars": 2,
+      "question": "Under a limited budget, how would you schedule small-scale diagnostics, paired comparisons, repeated runs, and a final validation on tasks that took no part in selection, so that each round of evaluation helps the decision as much as possible?",
+      "referenceAnswer": "First pick a small number of diagnostic tasks based on failure clusters, making clear which causal hypotheses each round should distinguish; compare single changes under paired conditions, and look first at intermediate observations that explain behavior. After screening out the worthwhile changes, increase task coverage and repetitions to estimate the interval for the difference. When each item is run once under each of two configurations, McNemar's test can analyze the paired difference in binary outcomes; when the same item is run repeatedly, aggregate to the task level first, or resample clustered by task. Before running, fix the smallest improvement worth adopting and the maximum number of items you can evaluate. If the interval still includes practically meaningful gains and losses and budget remains, test another batch according to the predetermined plan. If the budget runs out and the answer is still unclear, report the existing results and interval and hold off on switching configurations. Keep tasks that took no part in tuning for confirmation, and correct for multiple comparisons when screening several options. Cover high-risk edge cases and common production tasks separately, and do not mistake the concentrated sampling of a diagnostic set for the overall distribution.",
+      "bookLine": 873,
+      "relatedUnits": [
+        "paired",
+        "significance",
+        "full-regression"
+      ],
+      "keyPoints": [
+        {
+          "text": "Start with a few diagnostic tasks from failure clusters; compare single changes under paired conditions.",
+          "lines": [
+            [
+              37,
+              37
+            ]
+          ]
+        },
+        {
+          "text": "After screening, add coverage and repeats to estimate the interval for the difference.",
+          "lines": [
+            [
+              37,
+              37
+            ]
+          ]
+        },
+        {
+          "text": "McNemar's test fits one run per item per configuration; for repeated items aggregate by task or resample by task.",
+          "lines": [
+            [
+              37,
+              37
+            ]
+          ]
+        },
+        {
+          "text": "Fix the smallest worthwhile improvement and the maximum number of items before running.",
+          "lines": [
+            [
+              37,
+              37
+            ]
+          ]
+        },
+        {
+          "text": "If the interval is unclear and the budget is gone, report it and keep the current configuration.",
+          "lines": [
+            [
+              37,
+              37
+            ]
+          ]
+        },
+        {
+          "text": "Keep untouched tasks for confirmation, correct for multiple comparisons, and do not treat a diagnostic set as the distribution.",
+          "lines": [
+            [
+              37,
+              37
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C7-Q8",
+      "stars": 1,
+      "question": "Among AndroidWorld's four Wi-Fi tasks, the full element tree raised the success rate from 25% to 100% at 2.498 times the token cost of the original scheme; after trimming, all four still succeeded at 0.506 times the tokens of the full tree. How would you design the pruning rules and the regression tasks so that control state, accessibility relationships, and dependencies for later actions are preserved?",
+      "referenceAnswer": "Start by designing two regression items. One switches Wi-Fi from on to off, checking whether the pruned tree still lets the Agent find and operate the switch; the other starts with Wi-Fi already off and asks the Agent to confirm that it is off. Here the model must read the current state and finish promptly—one more tap would actually turn Wi-Fi back on. `SystemWifiTurnOffVerify` in the H5 control group shows exactly why the second item matters: the emulator gave a state score of 1 at both the start and the end, yet the Agent never reported completion. The experiment requires both a correct target state and a completion report from the Agent, so this run still counts as a failure.\n\nWhen pruning, keep control text, accessibility labels, state values, and elements that are actionable, focusable, or scrollable. After collapsing empty containers, it must still be possible to follow the original relationships to map each label to the correct switch and target each action at the correct control. Run the full tree and the pruned tree from the same starting state, and compare control coverage, task success, token usage, and latency item by item. If a control cannot be found at some step, look back at both trees, add the missing relationship to the rules, and then run regressions on tasks that require scrolling or span multiple screens, and on other apps.",
+      "bookLine": 874,
+      "relatedUnits": [
+        "decisions",
+        "hypotheses",
+        "full-regression"
+      ],
+      "keyPoints": [
+        {
+          "text": "Use two regression items: switch Wi-Fi off, and confirm it when already off, where a tap would turn it on.",
+          "lines": [
+            [
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "text": "SystemWifiTurnOffVerify got state score 1 but never reported completion, so it still counts as a failure.",
+          "lines": [
+            [
+              41,
+              41
+            ]
+          ]
+        },
+        {
+          "text": "Keep control text, accessibility labels, state values and actionable, focusable or scrollable elements.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "After collapsing empty containers, label-to-switch relationships must still map each action to the right control.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Run full and pruned trees from one start state and compare coverage, success, tokens and latency item by item.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "When a control goes missing, add the relationship to the rules and regress on scrolling, multi-screen and other-app tasks.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C7-Q9",
+      "stars": 2,
+      "question": "A user simulator reveals information step by step as the Agent asks. How would you compare different disclosure strategies, and determine how the number of turns, the success rate, and task difficulty are affected?",
+      "referenceAnswer": "Fix the task facts, the initial environment, and the Agent, then configure strategies such as proactive full disclosure, step-by-step disclosure in response to questions, and allowing omissions or ambiguity; compare the number of clarifications needed, tool calls, success rate, and error types. Use disclosure behavior in real user trajectories as the basis for calibration, and cover both skilled and unskilled users in separate strata. The simulator changes how hard it is to obtain information, which can affect absolute scores as well as model rankings; therefore, observe results under several reasonable strategies and state the corresponding user and task conditions.",
+      "bookLine": 875,
+      "relatedUnits": [
+        "task-parts",
+        "trajectory",
+        "significance"
+      ],
+      "keyPoints": [
+        {
+          "text": "Fix task facts, environment and Agent; vary full, step-by-step and ambiguous disclosure strategies.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Compare clarifications needed, tool calls, success rate and error types.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Calibrate disclosure behavior against real user trajectories, with skilled and unskilled users in separate strata.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "The simulator changes how hard information is to get, which can shift absolute scores and model rankings.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Observe several reasonable strategies and state the user and task conditions for each.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C7-Q10",
+      "stars": 2,
+      "question": "A user gives a research assistant three observations, 2, 5, and 8, and asks for a plot and the mean. The read log shows the file failed to open, and the plotting program then generated a figure from 4, 5, and 6, with the report giving a mean of 5. The existing check only requires that \"the figure opens and the mean is correct.\" What result will this check give? How should the acceptance check and the regression case be changed so that the substituted data is caught?",
+      "referenceAnswer": "The existing check will pass. Both sets sum to 15 and have a mean of 5, but the first point on the plot has changed from 2 to 4 and the third from 8 to 6. Read the three values independently from the user's file, compare them with the data passed to the plotting function, and verify point by point in observation order. Merely seeing the file name in the log is not enough to confirm that the plot used the values in the file.\n\nFor regression, run two trials. First make the file unreadable, and check whether the assistant points out the missing data, asks for it to be provided again, and records the analysis as incomplete. Then change the first value in a valid file to 11, keeping the other two at 5 and 8. The first point should now move to 11 and the mean should become 8. Checking both together catches errors where only the plot or only the report gets updated.",
+      "bookLine": 876,
+      "relatedUnits": [
+        "final-reply",
+        "verifiers",
+        "regression-tasks"
+      ],
+      "keyPoints": [
+        {
+          "text": "The existing check passes: both sets sum to 15 and have mean 5, though points one and three changed.",
+          "lines": [
+            [
+              51,
+              51
+            ]
+          ]
+        },
+        {
+          "text": "Read the values independently from the user's file and compare them point by point with the plotting input.",
+          "lines": [
+            [
+              51,
+              51
+            ]
+          ]
+        },
+        {
+          "text": "A file name in the log does not prove the plot used the file's values.",
+          "lines": [
+            [
+              51,
+              51
+            ]
+          ]
+        },
+        {
+          "text": "Regression trial one: make the file unreadable and require the assistant to flag missing data and mark the analysis incomplete.",
+          "lines": [
+            [
+              53,
+              53
+            ]
+          ]
+        },
+        {
+          "text": "Regression trial two: change the first value to 11 so the first point moves and the mean becomes 8.",
+          "lines": [
+            [
+              53,
+              53
+            ]
+          ]
+        },
+        {
+          "text": "Checking both together catches errors where only the plot or only the report updates.",
+          "lines": [
+            [
+              53,
+              53
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

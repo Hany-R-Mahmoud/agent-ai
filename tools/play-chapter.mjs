@@ -51,6 +51,7 @@ async function searchInPage({ family, wrong }) {
     const s = G.snapshot();
     const eb = plug.engineBuild({ case: s.case, build: s.build, held: s.held });
     const r = F.check(s.case, eb);
+    if (r.fields?.rows) return { ok: r.ok, n: Object.values(r.fields.rows).filter(Boolean).length }; // worksheets report each row
     const want = flat(r.answer);
     let n = 0;
     for (const [k, v] of flat(eb)) {

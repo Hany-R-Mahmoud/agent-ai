@@ -1,0 +1,38 @@
+{
+ "id": "scoped-format",
+ "heading": "Scope-Sensitive Document Formatting Errors",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The same character serves different functions in different places. Quotation marks in Chinese prose mark a quotation, double quotes in JSON are syntax, and Markdown backticks delimit code. When a user asks for quotation marks to be reformatted, evaluation must first make clear which regions may be changed.</p>",
+   "lines": [
+    436,
+    436
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A document can be parsed into scoped segments: Chinese prose (<code>ZH_PROSE</code>), English prose (<code>EN_PROSE</code>), quoted source text (<code>QUOTED_SOURCE</code>), inline code (<code>INLINE_CODE</code>), code blocks (<code>CODE_BLOCK</code>), code comments (<code>CODE_COMMENT</code>), and JSON or schema (<code>JSON_OR_SCHEMA</code>). Each segment records its allowed transformations, protected characters, and validation rules. For example:</p>",
+   "lines": [
+    438,
+    438
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Segment</th>\n<th>Handling Requirement</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>A Chinese explanation saying &quot;call the <code>reset()</code> method&quot;</td>\n<td>Preserve the inline code and its backticks when adjusting prose punctuation</td>\n</tr>\n<tr>\n<td>English source text &quot;Please restart the service.&quot;</td>\n<td>Handle the outer punctuation per quotation conventions and preserve the quoted content</td>\n</tr>\n<tr>\n<td>Quotation marks in a Chinese code comment</td>\n<td>Handle the comment text separately per convention and keep the comment boundaries intact</td>\n</tr>\n<tr>\n<td><code>name = &quot;status&quot;</code></td>\n<td>Preserve the string's syntactic boundaries and check that the code still parses</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    440,
+    445
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A prefix regression checks, all at once, the style of the target region, how well quotations are preserved, the syntax of code and JSON, and the edit distance of non-target text. While the scope is still unclear, acceptable next steps include reading the formatting specification, inspecting the document structure, or asking for necessary clarification. This gives &quot;minimal change&quot; an acceptance condition that can actually be executed.</p>",
+   "lines": [
+    447,
+    447
+   ]
+  }
+ ]
+}

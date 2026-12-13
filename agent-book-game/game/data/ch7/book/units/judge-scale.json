@@ -1,0 +1,94 @@
+{
+ "id": "judge-scale",
+ "heading": "Scoring at Scale and Training a Judge",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>When there are many scoring items, let a judge model make the first pass.</strong> Suppose there are a thousand answers and each has twenty items to check: that is twenty thousand judgments. Take the relationship in the table: &quot;Dr. Chen is Lily's pediatrician&quot; and &quot;Dr. Chen is my pediatrician, and Lily went with me&quot; contain the same names but reach different conclusions. Rather than writing matching rules for names, word order, and negations one by one, write the criterion as a single sentence: &quot;Given the question and the two conversations, does the answer correctly link this doctor to the user's daughter?&quot; Hand these materials, the answer under review, and the criterion to a judge model such as Jev, and have it choose among &quot;meets,&quot; &quot;does not meet,&quot; and &quot;cannot determine.&quot; This question identifies answers that attach the doctor to the wrong person. To distinguish the four levels of association correctness in the table, list the four level criteria directly as the options, with &quot;cannot determine&quot; kept for review. Different dimensions of the same answer can be judged in parallel, and a program then aggregates the item scores and applies explicit rules such as the hallucination veto.</p>",
+   "lines": [
+    317,
+    317
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To put this scoring method to use quickly, you can call a frontier judge model such as TypeSafe's official Jev directly. Write the scoring rules as a prompt, give the available levels, and send each answer together with its corresponding history; you will get judgments back quickly. If you have to score a large volume of answers under the same rules every day and want to push the per-call cost lower, you can distill your own judge model. First have the evaluation designer write clear criteria for each level, then let frontier models such as DeepSeek, Kimi, GPT, Claude, or Gemini act as teachers and score samples according to the rules. Assemble the verified triples of &quot;materials, answer, teacher-assigned level&quot; into a synthetic training set and train a smaller student model with the supervised fine-tuning methods of Chapter 8. Once trained, the student model can take over day-to-day scoring.</p>",
+   "lines": [
+    319,
+    319
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-3 ★★: Building a Rubric-Based User Memory Evaluation System</strong></p>",
+   "lines": [
+    321,
+    321
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Implement structured scoring in the user memory evaluation framework from Chapter 3, covering three levels of task: basic recall, multi-session disambiguation, and hidden cross-session associations. The evaluation dimensions are factual correctness, factual completeness, association correctness, proactiveness, and a separate hallucination check.</p>",
+   "lines": [
+    323,
+    323
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Factual correctness checks the information given, such as numbers, dates, and names; factual completeness checks the key facts the answer should contain; association correctness checks relationships among people, times, and events; proactiveness checks whether well-grounded suggestions or risk warnings are offered at the right time. The first four use four-level scoring, with explicit criteria for each level, supplemented by examples and edge cases; hallucination detection serves as a veto.</p>",
+   "lines": [
+    325,
+    325
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The implementation keeps Precision and Recall as the field names for the first two dimensions, but what they record are Rubric levels. To report precision and recall in the statistical sense, you would need to define countable fact units and compute the share of correct facts among the facts given and the share of required facts covered among all required facts.</p>",
+   "lines": [
+    327,
+    327
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>When reading the experiment's results, first check whether the task passed, then look at the score. A task passes as long as factual correctness, factual completeness, and association correctness all reach 3 points and the hallucination veto is not triggered. The continuous reward also counts proactiveness: each of the four dimensions is converted by <math><mrow><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mi>/</mi><mn>3</mn></mrow></math> and the results are averaged; a hallucination sets the reward to zero. For example, one configuration in Experiment 7-12 used BGE-M3 for retrieval, skipped reranking, and had Doubao answer. On one insurance-claim question its four dimension scores were 3, 3, 3, and 2. It passed the task, with a continuous reward of about 0.583.</p>",
+   "lines": [
+    329,
+    329
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-4 ★★: Comparative Evaluation of Advanced JSON Cards vs. RAG</strong></p>",
+   "lines": [
+    331,
+    331
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Compare three memory approaches on the same set of 60 questions: pure Advanced JSON Cards puts structured cards into context; pure RAG chunks the conversations and retrieves relevant content; the hybrid system keeps core facts resident in context and retrieves the original conversations on demand. Each of the three task levels has 20 questions, for 180 &quot;approach–question&quot; combinations in total.</p>",
+   "lines": [
+    333,
+    333
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>All three approaches use the same questions, source conversations, answering model, and scoring rules. Report per-level success rates, hallucination vetoes, and cost for each. Then align the three results for each question and analyze on which questions the hybrid system is complementary, and on which it loses because of how information is selected or merged.</p>",
+   "lines": [
+    335,
+    335
+   ],
+   "quote": true
+  }
+ ]
+}
