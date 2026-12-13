@@ -7,8 +7,9 @@ import { rules as fifthChapter } from './sort-bins-ch5.js';
 import { rules as sixthChapter } from './sort-bins-ch6.js';
 import { rules as seventhChapter } from './sort-bins-ch7.js';
 import { rules as eighthChapter } from './sort-bins-ch8.js';
+import { rules as tenthChapter } from './sort-bins-ch10.js';
 
-const rules = { ...firstChapter, ...thirdChapter, ...fourthChapter, ...fifthChapter, ...sixthChapter, ...seventhChapter, ...eighthChapter };
+const rules = { ...firstChapter, ...thirdChapter, ...fourthChapter, ...fifthChapter, ...sixthChapter, ...seventhChapter, ...eighthChapter, ...tenthChapter };
 
 export function solve(c) {
   const decide = Object.hasOwn(rules, c.rules.join(',')) && rules[c.rules.join(',')];

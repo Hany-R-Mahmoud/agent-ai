@@ -1,0 +1,49 @@
+{
+ "id": "manager-intro",
+ "heading": "Manager Pattern: Centralized Coordination",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When a task involves many subtasks, complex dependencies, or dynamic scheduling, a Manager Agent can do the planning centrally. It first understands the overall goal, then breaks down the work, chooses members, and tracks progress; when something goes wrong, it decides whether to retry, reassign, or revise the plan; and finally it integrates the results.</p>",
+   "lines": [
+    309,
+    309
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A common implementation registers specialized Agents as tools. Through the tool interface, the Manager passes in the task, constraints, and necessary material, and receives back a structured result or a task ID. This way, search, file operations, and delegating subtasks can all use a similar calling style, while long-running subtasks have their progress, cancellation, and retries managed separately. Different members can use different models, prompts, tools, and runtime environments. When a new member is added, registering its interface is not enough: the Manager must also understand its responsibilities, input requirements, and the situations it suits.</p>",
+   "lines": [
+    311,
+    311
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When I worked on long tasks in Claude Code and Codex, discussion, command execution, and testing all used to happen in the main session. To ask a follow-up question about a design choice midway, I often had to wait for the current step to wrap up; hours later, finding an earlier agreement meant scrolling through a long stream of command output. Later I handed modifications and testing to sub-agents and kept the main session for discussion. When proofreading a book manuscript, for example, the executor can keep checking figure numbers while I discuss with a reader whether a passage should be rewritten. If the discussion changes the scope of the task, the new agreement also has to be sent to the executor and checked against its work when it hands it in.</p>",
+   "lines": [
+    313,
+    313
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The DeepSeek Harness team has published <code>dsh-superagent</code>, a research prototype aimed at a single GitHub repository. Take fixing the date format in exported files: a maintainer raises the request in an Issue, and the Router decides, according to the repository's rules, whether to take it on. Once it is accepted, the system creates a Ticket and gives a Worker its own session and working directory. The Worker can modify code and run tests in its own directory, while another Ticket proceeds at the same time; each keeps its own change history and test results.<sup class=\"fn\" data-fn=\"ch10-dsh-prototype\"></sup></p>",
+   "lines": [
+    315,
+    315
+   ],
+   "notes": [
+    "ch10-dsh-prototype"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose the maintainer then adds to the original Issue: &quot;Only change CSV; keep the JSON date format.&quot; Open Tickets subscribed to this discussion receive the additional message, and the Worker can narrow the scope of its changes accordingly and test the two formats separately. When done, it can open a pull request (PR) and post the link and results back to the original Issue. The maintainer can see the original request, the later restriction, and the changes awaiting review in one place, and the Router does not have to break every follow-up message into a new task.</p>",
+   "lines": [
+    317,
+    317
+   ]
+  }
+ ]
+}

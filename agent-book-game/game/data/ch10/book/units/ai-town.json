@@ -1,0 +1,83 @@
+{
+ "id": "ai-town",
+ "heading": "Stanford AI Town",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>In 2023, researchers from Stanford University and Google proposed generative agents, which use memory, reflection, and planning to organize sustained everyday behavior. In Figure 10-10, Isabella asks Maria for help, and a new record is added to the memory stream, so that the next time Isabella plans a party, she has a chance of remembering this helper.<sup class=\"fn\" data-fn=\"generative-agents\"></sup></p>",
+   "lines": [
+    622,
+    622
+   ],
+   "notes": [
+    "generative-agents"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-10.svg\" width=\"900\" height=\"1096\" alt=\"Figure 10-10: AI Town Architecture\" loading=\"lazy\"><figcaption>Figure 10-10: AI Town Architecture</figcaption></figure>",
+   "lines": [
+    624,
+    624
+   ],
+   "w": 900,
+   "h": 1096
+  },
+  {
+   "kind": "p",
+   "html": "<p>Smallville is a two-dimensional virtual town similar to <em>The Sims</em>, with a café, a park, houses, and shops. The 25 Agents each have their own backstory, personality, and relationships. For example, John Lin works at a pharmacy and cares about his family and community; Isabella Rodriguez runs Hobbs Cafe; Klaus Mueller is a college student writing a research paper. The characters schedule activities, run into one another, and talk in a shared environment.</p>",
+   "lines": [
+    626,
+    626
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Memory Stream</strong> stores experiences, including observed events, conversations, and later generalizations. At retrieval time, recency, importance, and relevance to the current situation are combined to select what goes into the context. For example, a recent invitation and one's relationship with the person who extended it may both influence whether one attends an event.</p>",
+   "lines": [
+    628,
+    628
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Reflection</strong> forms more abstract understanding from concrete experiences. Based on accumulated memories, the system poses questions—such as what a certain person has been focused on lately, or whom one is close to—then retrieves the relevant records to generate generalizations and writes them back into the memory stream. Later decisions can thus draw on both the raw events and summaries of long-term relationships. The experiential learning of Chapter 9 can go further, evaluating how well these generalizations work and, once they are validated, organizing them into reusable knowledge or behavioral rules.</p>",
+   "lines": [
+    630,
+    630
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Planning and Reacting</strong> combines a daily schedule with immediate reactions. An Agent might plan &quot;8:30 breakfast, 9:00–12:00 writing, 12:30 walk,&quot; and then, based on new observations, decide whether to continue with the plan, talk with someone, or adjust the schedule. Memory provides background for judgment, plans organize activity over longer stretches of time, and environmental feedback triggers local changes.</p>",
+   "lines": [
+    632,
+    632
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The two-day simulation showed how information spreads through everyday conversation. The researchers gave Isabella an initial intention to host a Valentine's Day party; she invited acquaintances at the café and asked for help with decorations. Members who heard the news passed it on to others, and each decided whether to attend based on their memories and schedules. The environment provided places, times, and possible actions; whom to invite, how the news spread, and who ultimately showed up were decided step by step by the members based on their memories and schedules. The initial intention set by the researchers thus grew into a bottom-up coordination process.</p>",
+   "lines": [
+    634,
+    634
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Another piece of information was Sam Moore's intention to run for mayor. He talked about his plan with acquaintances, and the news then entered other members' conversations. Counting how many members knew about the party and the election after two days shows how far the information spread; tracing the conversation records reconstructs which relationships it passed through.</p>",
+   "lines": [
+    636,
+    636
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Relationships and coordination can be observed as well: when characters meet again, they continue their conversations from earlier exchanges, and new social connections gradually form; attending the party requires members to arrange their time individually and meet at the same place. These phenomena link individual memory retrieval and plan adjustment with group activities, giving social simulation a process that can be analyzed.</p>",
+   "lines": [
+    638,
+    638
+   ]
+  }
+ ]
+}

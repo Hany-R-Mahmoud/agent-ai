@@ -1,0 +1,46 @@
+{
+ "id": "society",
+ "heading": "Agent Society",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Beyond shared tasks, multiple Agents can also be made to live, communicate, and compete in the same environment over long periods, so that we can observe how group behavior takes shape. This section explores three directions.</p>",
+   "lines": [
+    612,
+    612
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Social behavior.</strong> Individual memories, schedules, and conversations interact to produce information diffusion, relationship networks, and collective activities. Smallville, Agentopia, and Moltbook respectively demonstrate interaction in a controlled town, a long-term life simulation, and an open social platform.</li></ul>",
+   "lines": [
+    614,
+    614
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Economic coordination.</strong> Members trade around prices, resources, and tasks. Vending-Bench Arena provides a competitive market, while Pinchwork and RentAHuman hand specialized tasks or real-world work to executors in a marketplace.</li></ul>",
+   "lines": [
+    615,
+    615
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Strategic gameplay.</strong> In games such as Werewolf, with clear rules and asymmetric information, Agents reason from the evidence each can see, choose actions, and respond to the other players' strategies.</li></ul>",
+   "lines": [
+    616,
+    616
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Environment rules also shape group behavior. A message may spread through an entire town because every resident can read a public notice, or because residents held many rounds of one-on-one conversations. The latter kind of diffusion passes through a chain of different personal relationships.</p>",
+   "lines": [
+    618,
+    618
+   ]
+  }
+ ]
+}

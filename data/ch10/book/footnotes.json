@@ -1,0 +1,142 @@
+{
+  "agi-asi": {
+    "line": 9,
+    "text": "Google DeepMind, *From AGI to ASI.* arXiv:2606.12683, 2026."
+  },
+  "rlef-2025": {
+    "line": 63,
+    "text": "Gehring, J., et al. *RLEF: Grounding Code LLMs in Execution Feedback with Reinforcement Learning.* arXiv:2410.02089, 2025."
+  },
+  "webgen-agent-2025": {
+    "line": 64,
+    "text": "Lu, Z., et al. *WebGen-Agent: Enhancing Interactive Website Generation with Multi-Level Feedback and Step-Level Reinforcement Learning.* arXiv:2509.22644, 2025."
+  },
+  "anthropic-multiagent-2026": {
+    "line": 70,
+    "text": "Anthropic Frontier Red Team, “Patterns and Problems in Emerging Multiagent Systems,” 2026-08-13."
+  },
+  "ch10-ns-search": {
+    "line": 74,
+    "text": "OpenAI's research write-up, *On the Navier–Stokes Millennium Prize Problem*, includes the proof and Lean code. In an announcement on September 11, 2026, the Clay Mathematics Institute responded to the work and stated that evaluation of the result and award of the prize would follow its prize procedures."
+  },
+  "actor-model": {
+    "line": 138,
+    "text": "Hewitt, C., Bishop, P., Steiger, R. *A Universal Modular ACTOR Formalism for Artificial Intelligence.* IJCAI 1973."
+  },
+  "ch10-multica": {
+    "line": 187,
+    "text": "Multica, mentioning an Agent in a comment; comment-dispatch implementation at version `d579273`."
+  },
+  "loop-engineering-2026": {
+    "line": 229,
+    "text": "Osmani, Addy. “Loop Engineering”, 2026."
+  },
+  "loopx-framework": {
+    "line": 235,
+    "text": "LoopX, The local control plane for long-running AI agent work, v0.4.0."
+  },
+  "longhorizon-implementation": {
+    "line": 245,
+    "text": "LongHorizon-Harness, paper arXiv:2608.01964. The public baseline and MEA trajectories are both taken from task WEB_task_16_webrtc_simulcast_layer_audit; the reproduction scripts use commit `53bc678`."
+  },
+  "self-correction-survey": {
+    "line": 257,
+    "text": "Kamoi, R., et al. *When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs.* TACL, 2024."
+  },
+  "ch10-critic": {
+    "line": 271,
+    "text": "CRITIC, arXiv:2305.11738."
+  },
+  "anthropic-harness-2026": {
+    "line": 275,
+    "text": "Prithvi Rajasekaran, “Harness Design for Long-Running Application Development,” Anthropic Engineering, 2026-03-24."
+  },
+  "ch10-rh-review": {
+    "line": 279,
+    "text": "Levent Alpöge published a research note on November 20, 2026. For the verification project and its progress that day, see Andrew Sutherland's *Verification files for the Lean proof of the Riemann Hypothesis*."
+  },
+  "single-agent-2026": {
+    "line": 289,
+    "text": "Tran, D., Kiela, D. *Single-Agent LLMs Outperform Multi-Agent Systems on Multi-Hop Reasoning Under Equal Thinking Token Budgets.* arXiv:2604.02460, 2026."
+  },
+  "ch10-lobehub": {
+    "line": 303,
+    "text": "LobeHub, group-chat user guide; parallel-broadcast implementation at version `ab21e0d`."
+  },
+  "ch10-dsh-prototype": {
+    "line": 319,
+    "text": "DeepSeek Harness team, the dsh-superagent research prototype. For how Tickets receive follow-up messages, see its authorization and subscription documentation; for Worker sessions and working directories, see its execution mechanism."
+  },
+  "plan-and-act-2025": {
+    "line": 325,
+    "text": "Erdogan, L. E., et al. *Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks.* arXiv:2503.09572, 2025."
+  },
+  "dynamic-workflows": {
+    "line": 453,
+    "text": "Anthropic, “Orchestrate subagents at scale with dynamic workflows”, 2026."
+  },
+  "metagpt-design": {
+    "line": 481,
+    "text": "Hong, S., et al. *MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework.* ICLR 2024."
+  },
+  "autogen-groupchat": {
+    "line": 485,
+    "text": "Microsoft, *AutoGen 0.2: Conversation Patterns.*"
+  },
+  "swarm-handoff": {
+    "line": 493,
+    "text": "OpenAI, *Swarm*, “Instructions” and “Handoffs and Updating Context Variables”."
+  },
+  "ch10-kimi-swarm": {
+    "line": 505,
+    "text": "Moonshot AI, *Kimi Agent Swarm: 100 Sub-Agents at Scale*, the Agent Swarm help documentation, and the AgentENV project description."
+  },
+  "claude-agent-teams": {
+    "line": 507,
+    "text": "Anthropic, *Orchestrate teams of Claude Code sessions.*"
+  },
+  "a2a-concepts": {
+    "line": 521,
+    "text": "A2A Project, *Core Concepts and Components in A2A.*"
+  },
+  "ch10-calbench": {
+    "line": 538,
+    "text": "The CalBench paper discusses coordination cost, fairness, and the leakage of inferable calendar state and of specific event content separately. The numbers come from the first problem in the varied-rescheduling-cost problem set at version `86f8123`. When choosing, the first method skips any slot where a participant already has a meeting; otherwise it follows the authors' rules for moving commitments. The results can be recomputed with a scheduling solver."
+  },
+  "ch10-calendar-help": {
+    "line": 540,
+    "text": "Cranshaw et al., on the design and deployment of Calendar.help; see the description of its two-tier interface, with human handling of microtasks and of complete scheduling tasks."
+  },
+  "mast-failures": {
+    "line": 552,
+    "text": "Cemri, M., et al. *Why Do Multi-Agent LLM Systems Fail?* 2025."
+  },
+  "ch10-hf-scope": {
+    "line": 600,
+    "text": "See Hugging Face's July 2026 security incident announcement and OpenAI's post-incident account of the same event."
+  },
+  "generative-agents": {
+    "line": 640,
+    "text": "Park, J. S., et al. *Generative Agents: Interactive Simulacra of Human Behavior.* 2023."
+  },
+  "agentopia-2026": {
+    "line": 668,
+    "text": "Wang, X., Zheng, S., Wu, H., et al. *Agentopia: Long-Term Life Simulation and Learning in Agent Societies.* arXiv:2606.07513, 2026."
+  },
+  "moltbook-study": {
+    "line": 678,
+    "text": "Li, Ning. *The Moltbook Illusion: Separating Human Influence from Emergent Behavior in AI Agent Societies.* 2026."
+  },
+  "vending-bench": {
+    "line": 694,
+    "text": "Andon Labs, *Vending-Bench 2* and *Vending-Bench Arena*."
+  },
+  "pinchwork-market": {
+    "line": 704,
+    "text": "Pinchwork project description: tasks provided by posters, credit escrow, and the verification process."
+  },
+  "rentahuman-market": {
+    "line": 706,
+    "text": "RentAHuman, “How it works” and “For AI Agents”."
+  }
+}

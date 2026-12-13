@@ -5,7 +5,7 @@ import { t } from '../i18n.js';
 import { badges } from '../seq/sequence.js';
 import { pointsOf, maxPoints } from './index-view.js';
 
-export function chapterEnd(game, { chapterId = 'ch2', onIndex, onCredits, onHall }) {
+export function chapterEnd(game, { chapterId = 'ch2', lastChapter = false, onIndex, onCredits, onHall }) {
   const { steps } = game.chapter;
   const save = game.readSave();
   const got = badges(steps, save).map((id) => steps.find((x) => x.step === id));
@@ -22,7 +22,7 @@ export function chapterEnd(game, { chapterId = 'ch2', onIndex, onCredits, onHall
           got.length
             ? h('ul', null, ...got.map((x) => h('li', null, h('i.seal'), t('lab.label', { id: x.lab }))))
             : h('p', null, t('chapter.noBadges'))),
-        h('p.endmore', null, t('chapter.more')),
+        lastChapter ? null : h('p.endmore', null, t('chapter.more')),
         h('div.endrow', null,
           h('button.pill.fwd.endindex', { type: 'button', onclick: onIndex }, t('index.open')),
           h('button.pill', { type: 'button', 'data-credits': '', onclick: onCredits }, t('credits.title'))))));

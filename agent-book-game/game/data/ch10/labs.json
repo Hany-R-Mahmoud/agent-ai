@@ -1,0 +1,89 @@
+{
+ "source": "chapter10/README.en.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+ "labs": [
+  {
+   "id": "multi-role-transfer",
+   "title": "Role Switch or Skill",
+   "unit": "exp10-1",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter10/multi-role-transfer",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 101,
+   "stars": 2,
+   "sourceExperiments": [
+    "10-1"
+   ],
+   "description": "Compare system-prompt role switching with loading a Skill on 30 paired tasks, with deterministic gates and judged briefs."
+  },
+  {
+   "id": "book-translation",
+   "title": "Book Translation Team",
+   "unit": "exp10-2",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter10/book-translation",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 356,
+   "stars": 2,
+   "sourceExperiments": [
+    "10-2"
+   ],
+   "description": "Run a single Agent against a Manager, Glossary, Translation and Proofreading team on a 26-unit book sample."
+  },
+  {
+   "id": "autonomous-phone-registration",
+   "title": "Phone and Computer Agents",
+   "unit": "exp10-3",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter10/autonomous-phone-registration",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 397,
+   "stars": 3,
+   "sourceExperiments": [
+    "10-3"
+   ],
+   "description": "Let a Computer Agent decide to call a Phone Agent that collects form fields by voice, with validation and re-asking."
+  },
+  {
+   "id": "parallel-web-research",
+   "title": "Parallel Website Search",
+   "unit": "exp10-4",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter10/parallel-web-research",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 417,
+   "stars": 3,
+   "sourceExperiments": [
+    "10-4"
+   ],
+   "description": "Search ten university sites with parallel browser sessions, record the first verified hit and cancel the rest."
+  },
+  {
+   "id": "generative-agents",
+   "title": "Stanford AI Town Guide",
+   "unit": "exp10-5",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter10/generative-agents",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 642,
+   "stars": 1,
+   "sourceExperiments": [
+    "10-5"
+   ],
+   "description": "Follow the guide for running the two-day Smallville baseline from the external generative agents project."
+  },
+  {
+   "id": "voice-werewolf",
+   "title": "Voice Werewolf",
+   "unit": "werewolf",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter10/voice-werewolf",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 712,
+   "stars": 3,
+   "sourceExperiments": [
+    "10-6"
+   ],
+   "description": "Run a voice Werewolf game with a code judge, seat-filtered information and a simulated user."
+  }
+ ]
+}

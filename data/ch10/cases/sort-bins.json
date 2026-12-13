@@ -1,0 +1,476 @@
+{
+  "chapter": "ch10",
+  "family": "sort-bins",
+  "cases": [
+    {
+      "id": "C10-S003-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C10-K02"
+      ],
+      "ask": "Which channel carries each handoff?",
+      "bins": [
+        {
+          "id": "params",
+          "label": "Tool call parameters"
+        },
+        {
+          "id": "file",
+          "label": "Shared file"
+        },
+        {
+          "id": "bus",
+          "label": "Message bus"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "The upstream Agent wraps the translator as a tool, passes a paragraph and glossary terms, and waits for the translation.",
+          "facts": {
+            "small_task_wait_for_result": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "An analysis Agent finishes a 5,000-row table that the report writer needs later.",
+          "facts": {
+            "large_or_kept_artifact": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Progress events go to a relay, and the editor, the tracker and the logger each subscribe.",
+          "facts": {
+            "many_async_subscribers": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "The Manager calls the proofreading Agent with a chapter ID and a deadline, and gets a verdict back.",
+          "facts": {
+            "small_task_wait_for_result": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "The final translated book must stay available after the translator exits.",
+          "facts": {
+            "large_or_kept_artifact": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Five reviewers post status updates at their own pace, and the Manager collects them as they arrive.",
+          "facts": {
+            "many_async_subscribers": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "A draft with figures is handed to a reviewer by path rather than pasted into a message.",
+          "facts": {
+            "large_or_kept_artifact": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C10-S003-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C10-K02"
+      ],
+      "ask": "Which channel carries each handoff?",
+      "bins": [
+        {
+          "id": "params",
+          "label": "Tool call parameters"
+        },
+        {
+          "id": "file",
+          "label": "Shared file"
+        },
+        {
+          "id": "bus",
+          "label": "Message bus"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "A coding Agent asks a search sub-agent one question, with the file name as a parameter, and waits.",
+          "facts": {
+            "small_task_wait_for_result": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "A research Agent saves a long PDF summary for the writing Agent to read next hour.",
+          "facts": {
+            "large_or_kept_artifact": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Many worker Agents report task completion, and a tracker and a billing service both listen for those events.",
+          "facts": {
+            "many_async_subscribers": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "A Manager sends the glossary version and one chapter to a translator and uses the returned text.",
+          "facts": {
+            "small_task_wait_for_result": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Test logs from a long run are kept for later review.",
+          "facts": {
+            "large_or_kept_artifact": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Several Agents post updates whenever they like, and each reader follows only the topics it subscribed to.",
+          "facts": {
+            "many_async_subscribers": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "The upstream Agent passes a ticket ID and a short note, then goes on once the result returns.",
+          "facts": {
+            "small_task_wait_for_result": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C10-S015-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C10-K10"
+      ],
+      "ask": "Which area of the virtual file system holds each item?",
+      "bins": [
+        {
+          "id": "scratch",
+          "label": "Agent workspace"
+        },
+        {
+          "id": "shared",
+          "label": "Shared workspace"
+        },
+        {
+          "id": "mounted",
+          "label": "Mounted external resource"
+        },
+        {
+          "id": "system",
+          "label": "Built-in system resource"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "The translator's trial renderings of one hard sentence.",
+          "facts": {
+            "private_draft": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The glossary that the translator and the reviewer both read.",
+          "facts": {
+            "handoff_between_members": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The original manuscript kept in the user's cloud drive.",
+          "facts": {
+            "lives_in_user_cloud": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "The preinstalled Skills and templates, pinned to version 3.",
+          "facts": {
+            "pinned_read_only_package": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Debug logs from a sub-agent's failed first attempt.",
+          "facts": {
+            "private_draft": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The finished chapter draft placed for the reviewer to pick up.",
+          "facts": {
+            "handoff_between_members": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "An enterprise wiki page that the Agent reads through an adapter.",
+          "facts": {
+            "lives_in_user_cloud": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C10-S015-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C10-K10"
+      ],
+      "ask": "Which area of the virtual file system holds each item?",
+      "bins": [
+        {
+          "id": "scratch",
+          "label": "Agent workspace"
+        },
+        {
+          "id": "shared",
+          "label": "Shared workspace"
+        },
+        {
+          "id": "mounted",
+          "label": "Mounted external resource"
+        },
+        {
+          "id": "system",
+          "label": "Built-in system resource"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "A half-finished table that the analyst is still changing.",
+          "facts": {
+            "private_draft": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The report deliverable that the user can download.",
+          "facts": {
+            "handoff_between_members": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "A reference manual that every Agent reads and none may edit.",
+          "facts": {
+            "pinned_read_only_package": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "A Notion page reached through an adapter with the user's permission.",
+          "facts": {
+            "lives_in_user_cloud": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Temporary files that are cleaned up when the instance exits.",
+          "facts": {
+            "private_draft": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The merged chapter that two members update in turn, guarded by version checks.",
+          "facts": {
+            "handoff_between_members": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "A tool-definition package whose upgrade is done by switching versions.",
+          "facts": {
+            "pinned_read_only_package": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C10-S057-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C10-K40"
+      ],
+      "ask": "Which failure mode names each incident?",
+      "bins": [
+        {
+          "id": "file",
+          "label": "Concurrency conflict"
+        },
+        {
+          "id": "cascade",
+          "label": "Cascading error"
+        },
+        {
+          "id": "same",
+          "label": "Homogeneous convergence"
+        },
+        {
+          "id": "goals",
+          "label": "Responsibility or goal conflict"
+        },
+        {
+          "id": "loop",
+          "label": "Runaway loop"
+        },
+        {
+          "id": "debt",
+          "label": "Comprehension debt or surrender"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Two Agents read glossary version 7, and the later write erases the earlier edit.",
+          "facts": {
+            "overwrote_or_broke_shared_artifact": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "A promised reduction is summarized as already applied, and the to-do item is closed.",
+          "facts": {
+            "meaning_changed_in_retelling": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Eighteen of thirty Agents started at once create a branch with the same name.",
+          "facts": {
+            "same_wrong_choice_repeated": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Three Agents migrate one backend to different languages and treat each other's changes as obstruction.",
+          "facts": {
+            "conflicting_goals_or_blame": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "A reviewer and a developer pass the same version back and forth with no cap on rounds.",
+          "facts": {
+            "no_stop_condition": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "An engineer accepts every module an Agent delivers but cannot explain how they depend on each other.",
+          "facts": {
+            "understanding_lags_output": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "One Agent renumbers every figure while another edits a chapter that cites the old numbers.",
+          "facts": {
+            "overwrote_or_broke_shared_artifact": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C10-S057-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C10-K40"
+      ],
+      "ask": "Which failure mode names each incident?",
+      "bins": [
+        {
+          "id": "file",
+          "label": "Concurrency conflict"
+        },
+        {
+          "id": "cascade",
+          "label": "Cascading error"
+        },
+        {
+          "id": "same",
+          "label": "Homogeneous convergence"
+        },
+        {
+          "id": "goals",
+          "label": "Responsibility or goal conflict"
+        },
+        {
+          "id": "loop",
+          "label": "Runaway loop"
+        },
+        {
+          "id": "debt",
+          "label": "Comprehension debt or surrender"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Two Agents both write to the same table, and the second save replaces the first.",
+          "facts": {
+            "overwrote_or_broke_shared_artifact": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "A summary says the refund is done, but the first message said it was only approved.",
+          "facts": {
+            "meaning_changed_in_retelling": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Five similar reviewers approve the same wrong term because they share a model and inputs.",
+          "facts": {
+            "same_wrong_choice_repeated": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "The tester, the frontend and the backend each say another team should fix the bug first.",
+          "facts": {
+            "conflicting_goals_or_blame": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "A sub-agent creates sub-agents that create more sub-agents until the budget is gone.",
+          "facts": {
+            "no_stop_condition": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "A lead stops asking questions and takes every Agent judgment as correct.",
+          "facts": {
+            "understanding_lags_output": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "A retry keeps resending the same failing call with no round limit.",
+          "facts": {
+            "no_stop_condition": true
+          }
+        }
+      ]
+    }
+  ]
+}

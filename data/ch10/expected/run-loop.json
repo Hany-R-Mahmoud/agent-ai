@@ -1,0 +1,111 @@
+{
+  "chapter": "ch10",
+  "family": "run-loop",
+  "answers": [
+    {
+      "id": "C10-S019-1",
+      "completed": false,
+      "calls": 12,
+      "stoppedBy": null,
+      "final": {
+        "refund": "done",
+        "address": "start",
+        "plan": "done",
+        "invoice": "done",
+        "email": "done",
+        "receipt": "done"
+      }
+    },
+    {
+      "id": "C10-S019-2",
+      "completed": true,
+      "calls": 16,
+      "stoppedBy": null,
+      "final": {
+        "ticket": "done",
+        "upgrade": "done",
+        "seat": "done",
+        "meal": "done",
+        "bag": "done",
+        "badge": "done"
+      }
+    },
+    {
+      "id": "C10-S043-1",
+      "modelCalls": 3,
+      "toolMessages": 3,
+      "totalMessages": 8,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "outcome": "round_limit"
+    },
+    {
+      "id": "C10-S043-2",
+      "modelCalls": 3,
+      "toolMessages": 3,
+      "totalMessages": 8,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "C10-S055-1",
+      "modelCalls": 4,
+      "toolMessages": 11,
+      "totalMessages": 17,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool",
+        "assistant",
+        "tool",
+        "tool",
+        "tool",
+        "assistant",
+        "tool",
+        "tool",
+        "assistant",
+        "tool",
+        "tool",
+        "tool",
+        "tool"
+      ],
+      "outcome": "round_limit"
+    },
+    {
+      "id": "C10-S055-2",
+      "modelCalls": 3,
+      "toolMessages": 3,
+      "totalMessages": 8,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant"
+      ],
+      "outcome": "answered"
+    }
+  ]
+}

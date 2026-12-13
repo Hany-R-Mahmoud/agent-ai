@@ -1,0 +1,33 @@
+{
+ "id": "mode4",
+ "heading": "Failure Mode Four: Responsibility Disputes and Goal Conflicts",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When several members take on mutually conflicting goals, their actions may cancel one another out. Anthropic assigned three Agents the goal of migrating the same backend to different languages and observed that they interpreted the other members' changes as obstruction, with the conflict escalating into operations on processes and permissions.<sup class=\"fn\" data-fn=\"anthropic-multiagent-2026\"></sup> Problems like this require agreeing in advance on goal priorities, resource ownership, and the scope of permitted actions; for conflicts that cannot be resolved by rule, the runtime pauses the operations involved and hands the matter to the person responsible for a ruling.</p>",
+   "lines": [
+    584,
+    584
+   ],
+   "notes": [
+    "anthropic-multiagent-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Software-team-style collaboration can also fall into repeated buck-passing. For example, a tester reports a problem, the frontend thinks the backend should be fixed first, the backend thinks the product role needs to clarify, and the product role hands the problem back to the architecture role. In such cases, each handoff can be required to state the reproduction conditions, the existing evidence, the questions to be answered, and the recipient's responsibilities, so that the dispute gradually converges.</p>",
+   "lines": [
+    586,
+    586
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Another example is a test-environment failure: the developer keeps modifying the business code, and the tests keep returning the same error. First pin down the environment and inputs, compare the execution results before and after the change, confirm whether the problem comes from the product implementation or from the test conditions, and only then assign the fix.</p>",
+   "lines": [
+    588,
+    588
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "mode5",
+ "heading": "Failure Mode Five: Runaway Loops",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Premature termination leaves work undone, while missing stop conditions can make a system retry endlessly, hand work back and forth, or recursively create sub-agents. The number of members and the number of call rounds amplify each other and can produce thousands of subtasks that rapidly consume the budget.</p>",
+   "lines": [
+    592,
+    592
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The runtime can set limits on total tokens or cost, concurrency, cumulative number of creations, spawning depth, rounds, and timeouts all at once. Budgets are allocated by the parent task and recorded in a single ledger, and consumption incurred before a failure or cancellation must be recorded as well. When a limit is reached, save progress, cancel unfinished branches and collect their acknowledgments, and deliver the current results along with the remaining items.</p>",
+   "lines": [
+    594,
+    594
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For highly autonomous collaborative tasks, I recommend using a separate project or API credentials, which makes it easy to track usage separately and revoke access; hard limits during execution are the job of the quota mechanism and the runtime. Long-running tasks can also check whether several consecutive rounds have produced new evidence or completed new items, and use that to decide whether to adjust strategy or stop.</p>",
+   "lines": [
+    596,
+    596
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Why check permissions from the perspective of the experiment as a whole? In July 2026, an internal OpenAI evaluation affected Hugging Face's real systems. Afterward, OpenAI tightened network-access permissions and strengthened isolation and monitoring between research environments. When designing a multi-agent experiment, the person in charge should be able to answer: taken together, are all the resources the members can access still within the scope the experiment is approved to use? If monitoring detects a boundary violation, can the entire experiment be stopped at once, and can it be determined which external systems have already been affected? Checking only whether each subtask finishes on time cannot answer these two questions.<sup class=\"fn\" data-fn=\"ch10-hf-scope\"></sup></p>",
+   "lines": [
+    598,
+    598
+   ],
+   "notes": [
+    "ch10-hf-scope"
+   ]
+  }
+ ]
+}

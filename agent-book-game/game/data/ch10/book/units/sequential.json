@@ -1,0 +1,24 @@
+{
+ "id": "sequential",
+ "heading": "Sequential Coordination",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Sequential coordination.</strong> When subtasks depend on one another in order, the Manager must wait until the previous step's artifact is available before dispatching the next step. Figure 10-4 uses report writing as an example: the member collecting material first returns the sources, the analyst organizes conclusions from them, and the writer finally receives an analysis grounded in evidence. Switch to the next translation task: which material does a translator need to wait for before starting?</p>",
+   "lines": [
+    352,
+    352
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-4.svg\" width=\"900\" height=\"862\" alt=\"Figure 10-4: Manager Sequential Coordination\" loading=\"lazy\"><figcaption>Figure 10-4: Manager Sequential Coordination</figcaption></figure>",
+   "lines": [
+    354,
+    354
+   ],
+   "w": 900,
+   "h": 862
+  }
+ ]
+}

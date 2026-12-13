@@ -1,0 +1,46 @@
+{
+ "id": "mode1",
+ "heading": "Failure Mode One: Concurrency Conflicts",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Shared artifacts let members pick up one another's work, but they also bring the problem of simultaneous modification. Two levels can be distinguished first.</p>",
+   "lines": [
+    558,
+    558
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>File-level conflicts</strong> occur when two members modify the same file: both read the old version and write back one after the other, and the later write overwrites the earlier result.</p>",
+   "lines": [
+    560,
+    560
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Semantic conflicts</strong> occur between related artifacts. For example, Agent A renumbers all the images in a book while Agent B modifies a chapter and references the original numbers. The two modify different files, so there may be no textual conflict at merge time, yet the correspondence between figures and text has been broken.</p>",
+   "lines": [
+    562,
+    562
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose the glossary is currently at version 7. A and B both start editing from version 7; A submits first, and the version becomes 8. If B, on submitting, simply says &quot;write this table,&quot; A's changes may be overwritten; if B requires &quot;write only if the current version is still 7,&quot; the program can detect that a merge is needed. File-level concurrency can be handled with <strong>optimistic locking</strong>: record the version number on read, and on submit perform the version check and the write as one atomic operation; if the version has changed, reject the stale submission, re-read, and merge.</p>",
+   "lines": [
+    564,
+    564
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Semantic consistency across files requires checking the relationships between them. When several Coding Agents modify the same repository, I prefer to give each member its own worktree and branch, have each produce its own commits, and then check for conflicts, run tests, and verify interfaces at the merge point. Creating a branch alone is not enough; it must be paired with a separate working directory to isolate file modifications that happen at the same time.</p>",
+   "lines": [
+    566,
+    566
+   ]
+  }
+ ]
+}

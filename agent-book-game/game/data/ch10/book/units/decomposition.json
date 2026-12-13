@@ -1,0 +1,25 @@
+{
+ "id": "decomposition",
+ "heading": "Planning Quality",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The Manager also carries a large share of the decision-making responsibility. A wrong task decomposition affects all subsequent execution, insufficient handoff material leads to repeated questions, and too many call records crowd the context. The design should keep a concise task state and artifact index, read details on demand, and give each subtask clear inputs, outputs, and completion criteria.</p>",
+   "lines": [
+    321,
+    321
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Plan-and-Act studied how planning quality affects long tasks in a Planner-Executor architecture and reported a 57.58% success rate on WebArena-Lite.<sup class=\"fn\" data-fn=\"plan-and-act-2025\"></sup> Planning errors cause several executors to keep working along a wrong decomposition, and adding members only amplifies the rework. I therefore check the quality of the Manager's task decomposition first; when planning is the bottleneck, give the Manager a stronger model, more complete task information, and a more generous reasoning budget. Once the subtask boundaries are clear, choose suitable configurations for the executors.</p>",
+   "lines": [
+    323,
+    323
+   ],
+   "notes": [
+    "plan-and-act-2025"
+   ]
+  }
+ ]
+}

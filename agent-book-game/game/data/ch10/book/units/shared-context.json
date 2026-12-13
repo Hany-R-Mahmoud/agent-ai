@@ -1,0 +1,80 @@
+{
+ "id": "shared-context",
+ "heading": "Dimension 1: Shared vs. Non-Shared Context",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Shared context</strong> means that a later role carries forward the conversation history, tool-call results, and task state passed down from the previous stage. The system switches the role instructions and tool configuration, and the new role continues the work. For example, after a requirements analyst finishes a requirements document, the developer receives the document and can also look back over the analyst's conversations with the user. This approach makes it easy to trace details, but as the task progresses, the context-management methods of Chapter 2 are needed to keep the history from growing too long.</p>",
+   "lines": [
+    17,
+    17
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Non-shared context</strong> means that each Agent maintains its own model input, conversation history, and task state, and exchanges information through explicit interfaces. For example, the analyst hands the requirements document to the developer, who implements the features from the document and sends a message to ask when something is unclear. Each member's working process stays in its own context, and the recipient fetches only the material relevant to its responsibilities. Clear interfaces also make it easy to develop, test, and replace members separately.</p>",
+   "lines": [
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>On the left of Figure 10-1, a developer who needs to confirm which files a CSV script should process can look back through the conversation between the user and the analyst. On the right, a reviewer who needs to confirm how a word should be translated has the translation and the glossary at hand. To find out why the translator chose that rendering, the reviewer has to ask separately or retrieve the records.</p>",
+   "lines": [
+    21,
+    21
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-1.svg\" width=\"900\" height=\"953\" alt=\"Figure 10-1: Shared Context vs. Non-Shared Context\" loading=\"lazy\"><figcaption>Figure 10-1: Shared Context vs. Non-Shared Context</figcaption></figure>",
+   "lines": [
+    23,
+    23
+   ],
+   "w": 900,
+   "h": 953
+  },
+  {
+   "kind": "p",
+   "html": "<p>When each member has its own context, how do they exchange material? Distributed systems commonly communicate through shared storage or message passing. Both ideas apply to Agent systems, in the following concrete forms:</p>",
+   "lines": [
+    25,
+    25
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Tool call parameters.</strong> The downstream Agent is wrapped as a tool; the upstream Agent passes in the task and structured material as parameters and then receives the result.</li></ul>",
+   "lines": [
+    27,
+    27
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Shared file system.</strong> One party writes documents, code, or data, and the other reads them by reference. This suits larger intermediate artifacts and material that must be kept persistently.</li></ul>",
+   "lines": [
+    28,
+    28
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Message bus.</strong> Agents submit messages to a relay service, which delivers them according to their target or to subscriptions. This suits asynchronous communication among multiple members.</li></ul>",
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, after the upstream Agent sends out a translation task, it can wait for the translation to come back, or it can take a task ID and move on to another chapter. Even when both translators can open the same file, the system still has to specify who writes it and when the other party reads it. The Go community emphasizes using communication to organize access to shared data, and the same idea applies to Agents: make clear who owns a piece of state, who may modify it, and how other members obtain updates.</p>",
+   "lines": [
+    31,
+    31
+   ]
+  }
+ ]
+}

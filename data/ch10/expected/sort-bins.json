@@ -1,0 +1,78 @@
+{
+  "chapter": "ch10",
+  "family": "sort-bins",
+  "answers": [
+    {
+      "id": "C10-S003-1",
+      "assignments": {
+        "card-1": "params",
+        "card-2": "file",
+        "card-3": "bus",
+        "card-4": "params",
+        "card-5": "file",
+        "card-6": "bus",
+        "card-7": "file"
+      }
+    },
+    {
+      "id": "C10-S003-2",
+      "assignments": {
+        "card-1": "params",
+        "card-2": "file",
+        "card-3": "bus",
+        "card-4": "params",
+        "card-5": "file",
+        "card-6": "bus",
+        "card-7": "params"
+      }
+    },
+    {
+      "id": "C10-S015-1",
+      "assignments": {
+        "card-1": "scratch",
+        "card-2": "shared",
+        "card-3": "mounted",
+        "card-4": "system",
+        "card-5": "scratch",
+        "card-6": "shared",
+        "card-7": "mounted"
+      }
+    },
+    {
+      "id": "C10-S015-2",
+      "assignments": {
+        "card-1": "scratch",
+        "card-2": "shared",
+        "card-3": "system",
+        "card-4": "mounted",
+        "card-5": "scratch",
+        "card-6": "shared",
+        "card-7": "system"
+      }
+    },
+    {
+      "id": "C10-S057-1",
+      "assignments": {
+        "card-1": "file",
+        "card-2": "cascade",
+        "card-3": "same",
+        "card-4": "goals",
+        "card-5": "loop",
+        "card-6": "debt",
+        "card-7": "file"
+      }
+    },
+    {
+      "id": "C10-S057-2",
+      "assignments": {
+        "card-1": "file",
+        "card-2": "cascade",
+        "card-3": "same",
+        "card-4": "goals",
+        "card-5": "loop",
+        "card-6": "debt",
+        "card-7": "loop"
+      }
+    }
+  ]
+}

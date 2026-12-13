@@ -1,0 +1,94 @@
+{
+ "id": "questions",
+ "heading": "Thought Questions",
+ "blocks": [
+  {
+   "kind": "li",
+   "html": "<ol><li>★★ After a role switch, a code reviewer carries over the context of the requirements-analysis stage and keeps talking mostly about requirements. How can this kind of role interference be detected? How should the input, tool configuration, and handoff method be adjusted?</li></ol>",
+   "lines": [
+    752,
+    752
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>★★ The Manager's task decomposition misses a dependency, causing several sub-agents to redo their work. How can the quality of a decomposition be evaluated, and how can problems in the plan be discovered and corrected during execution?</li></ol>",
+   "lines": [
+    753,
+    753
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>★★ In decentralized collaboration, members may suffer from communication gaps, disputes over responsibilities, and goal conflicts. Choose two of these situations and design mechanisms that can locate the cause, move the handling forward, and bring the dispute to an end.</li></ol>",
+   "lines": [
+    754,
+    754
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>★★★ A parallel search needs to find only one result that meets the criteria. Design a complete process for &quot;cancel the remaining branches after a verified success,&quot; handling two results arriving at the same time, duplicate messages, cancellation timeouts, and resource cleanup.</li></ol>",
+   "lines": [
+    755,
+    755
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>★★★ Several Agents modify a book manuscript and its image numbering at the same time, and may also create duplicate files or mistakenly delete shared artifacts. How would you combine permissions, versions, working copies, semantic checks, and recovery mechanisms to manage the file system?</li></ol>",
+   "lines": [
+    756,
+    756
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li>★★★ When an Agent delegates paid tasks through Pinchwork or RentAHuman, how should delivery quality be agreed on and checked? When the two parties dispute the acceptance result, how should review, payment, and appeals be organized?</li></ol>",
+   "lines": [
+    757,
+    757
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"7\"><li>★★ Agents can delegate tasks to real people through marketplaces and payment interfaces. Besides on-site execution, what responsibilities can humans take on in goal setting, professional judgment, acceptance, and the allocation of accountability? Illustrate with an example.</li></ol>",
+   "lines": [
+    758,
+    758
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"8\"><li>★★ The same model can either complete a task on its own or be organized into multiple roles. How would you design a controlled comparison to determine how much benefit comes from specialized division of labor, context isolation, parallel search, and external feedback respectively?</li></ol>",
+   "lines": [
+    759,
+    759
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"9\"><li>★★★ Drawing on the transparent minds of <em>The Three-Body Problem</em> and on the questions the paperclip thought experiment raises about goal setting, discuss information sharing, shared goals, and diversity of viewpoints in multi-agent systems. How can observable experiments be used to judge whether the scope of sharing and the stages of independent analysis are appropriate?</li></ol>",
+   "lines": [
+    760,
+    760
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"10\"><li>★★★ The same Coding Agent is given budgets of 30 steps and 300 steps. How should planning, implementation, verification, and revision be arranged in each case, and how should the strategy be adjusted according to the remaining budget and actual progress?</li></ol>",
+   "lines": [
+    761,
+    761
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"11\"><li>★★ What design insights can virtual memory and paging, file permissions, deadlock detection, and scheduling algorithms each offer multi-agent systems? Explain the scope within which these analogies apply, and the constraints that the runtime must explicitly enforce.</li></ol>",
+   "lines": [
+    762,
+    762
+   ]
+  }
+ ]
+}

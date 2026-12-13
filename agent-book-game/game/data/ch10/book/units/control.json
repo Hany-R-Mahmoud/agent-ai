@@ -1,0 +1,81 @@
+{
+ "id": "control",
+ "heading": "Messages and Status",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The tools for creation, communication, cancellation, and discovery introduced in Chapter 4 provide the basic control interface for multi-agent collaboration: <code>spawn_subagent</code> creates a member, <code>send_message_to_subagent</code> delivers a message, <code>cancel_subagent</code> requests cancellation, and <code>list_agents</code> lists members. Around these interfaces, the behavior of messages, status, termination, and scheduling also has to be agreed on.</p>",
+   "lines": [
+    179,
+    179
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>I. Message Passing.</strong> When there are few members and their relationships are fixed, point-to-point interfaces can be used; for example, a phone Agent and a computer Agent can exchange progress directly. If every member needs to communicate with every other member, the number of potential relationships grows with the square of the number of members; when there are many subscriptions, a message bus makes it easier to manage routing, buffering, and retries in one place. Both point-to-point and bus-based communication can deliver messages asynchronously; whether the receiver must be online at the same time depends on the queueing and persistence mechanisms.</p>",
+   "lines": [
+    181,
+    181
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A message usually carries a structured <strong>envelope</strong>: the sender ID, the target Agent or broadcast scope, the message type, and the payload. Message types can include <code>task_assigned</code>, <code>status_update</code>, <code>result</code>, and <code>terminate</code>. Task IDs, message IDs, and correlated requests help the receiver deduplicate messages and let debugging tools reconstruct the communication chain. Business content goes in the JSON payload, which both sides process according to agreed fields.</p>",
+   "lines": [
+    183,
+    183
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, suppose an editor is responsible for delivering a translated draft and wants a terminology-review Agent to check a word. Mentioning it (<code>@</code>) in a comment on the Multica ticket and writing down the question is enough to trigger the review. The review comments can be posted as a reply on that same ticket; the editor remains the owner, and the ticket status stays as it was. If the reviewer is meant to take over the entire ticket, the owner has to be changed explicitly.<sup class=\"fn\" data-fn=\"ch10-multica\"></sup></p>",
+   "lines": [
+    185,
+    185
+   ],
+   "notes": [
+    "ch10-multica"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>II. Getting Status.</strong> The main Agent needs to know whether a subtask is still running, whether it needs input, and whether its result is available. Status interfaces, event notifications, and progress files can be used in combination: the runtime interface provides lifecycle state, messages describe business progress, and persistent files retain recoverable records.</p>",
+   "lines": [
+    189,
+    189
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><code>get_subagent_status(agent_id)</code> can return states such as running, needs input, completed, or failed. In day-to-day coordination, I prefer completion notifications and stage-progress messages, which let the main Agent get on with its own work. Active queries are reserved for delayed notifications, reconnection, or troubleshooting, so that model calls are not wasted on repeatedly asking &quot;Are you done yet?&quot; The status interface is maintained by the runtime and can promptly report whether a process is alive and whether a task has finished.</p>",
+   "lines": [
+    191,
+    191
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Exchanging progress through messages.</strong> The main Agent can ask about current progress, and the sub-agent replies at a suitable step; the sub-agent can also proactively publish a <code>status_update</code> when it reaches a milestone, hits a blocker, or needs help. The message should state what has been completed, what comes next, and why the work is blocked, and all members should use the same set of status names so that status can be aggregated and judged. The A2A protocol later in this chapter introduces a standardized representation of the task lifecycle.</p>",
+   "lines": [
+    193,
+    193
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Saving progress in files.</strong> The system can append messages, tool requests, tool results, and state changes to a log in event order, for example in JSONL format with one event per line. A main Agent or an operations tool with diagnostic permissions can use this log to examine retries, errors, and waits. The model's input history is only part of the run trajectory; the log can also record scheduling and external execution events.</p>",
+   "lines": [
+    195,
+    195
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A full trajectory may contain tens of thousands of tokens, and the main Agent would have to distill the status again every time it read it. Messages notify the main Agent of new progress, while a short progress file holds the current state for later queries and recovery. I prefer to combine these two for day-to-day coordination. Each time a sub-agent completes an item, it updates the task list, the artifact references, and the current blocker; the main Agent decides the next step based on these fields. The detailed trajectory is kept for troubleshooting when needed. If progress has not changed for a long time, heartbeats, tool-call status, and the task timeout can be combined to decide whether to intervene: a long-running tool may still be working, so confirm the status before deciding to wait, cancel, or retry.</p>",
+   "lines": [
+    197,
+    197
+   ]
+  }
+ ]
+}

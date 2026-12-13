@@ -1,0 +1,30 @@
+{
+ "id": "mode6",
+ "heading": "Failure Mode Six: Comprehension Debt and Cognitive Surrender",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Maintaining a collaborative system also involves human understanding. <strong>Comprehension debt</strong> refers to artifacts piling up while the maintainers' grasp of the actual implementation gradually falls behind. For example, an Agent rapidly submits several modules, and the engineer checks only each individual result; some time later, the engineer finds it hard to explain the dependencies among the modules, and the cost of locating faults and making changes rises accordingly. The faster the Agent delivers, the more human understanding and review must keep pace; otherwise this debt keeps growing.</p>",
+   "lines": [
+    604,
+    604
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The delivery process can require clear design notes, the rationale for key decisions, and runnable verification entry points. Engineers maintain their understanding of the system's structure by reading key code, tracing actual requests, and reviewing interfaces.</p>",
+   "lines": [
+    606,
+    606
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Cognitive surrender</strong> shows up as gradually accepting the Agent's judgments while asking fewer independent questions and doing less review. Managing Agents has something in common with managing a technical team: a technical lead needs to understand the architecture, define the division of labor clearly, and keep judging whether the goals are reasonable, whether the evidence is sufficient, and why the implementation works. After handing concrete work to Agents, one must still be able to explain the system's key behaviors and make decisions when something goes wrong. In my view, technical fundamentals remain important in this kind of collaboration: only an engineer who understands the implementation can judge which work is suitable to delegate and which results deserve trust.</p>",
+   "lines": [
+    608,
+    608
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "topology",
+ "heading": "Dimension 2: Collaboration Topology",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Collaboration topology describes the task dependencies, information flow, and control relationships among Agents. This chapter uses three typical forms of organization:</p>",
+   "lines": [
+    35,
+    35
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Peer Collaboration Pattern.</strong> A small number of members work together repeatedly on the same artifact. For example, a drafter writes a draft of a paper, a commenter suggests revisions, and the drafter then revises it.</li></ul>",
+   "lines": [
+    37,
+    37
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Manager Pattern</strong> (Orchestration Pattern). A centralized Manager Agent decomposes, assigns, and aggregates tasks, while sub-agents carry out their own specialized work.</li></ul>",
+   "lines": [
+    38,
+    38
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Decentralized Pattern.</strong> Members pick up the work based on their roles, messages, and local state, and together they decide how the work moves forward.</li></ul>",
+   "lines": [
+    39,
+    39
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Terminology: Graph Engineering.</strong> Chapter 1 introduced the July 2026 discussion of Graph Engineering. This perspective focuses on the execution graph: nodes can be Agents, ordinary programs, or human decisions; edges express dependencies, conditional routing, and where to go after a failure; and state flows along the execution relationships. Multi-agent collaboration topology is one application of this design perspective, focused on how multiple decision-making units hand off, run in parallel, and give feedback.</p>",
+   "lines": [
+    41,
+    41
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Peer collaboration, manager, and decentralized designs can be combined. For example, a Manager can hand a writing task to a drafter-reviewer team, which iterates internally before submitting the result.</p>",
+   "lines": [
+    43,
+    43
+   ]
+  }
+ ]
+}

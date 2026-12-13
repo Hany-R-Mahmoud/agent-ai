@@ -1,0 +1,36 @@
+{
+ "id": "economy",
+ "heading": "Agent Economy: Pinchwork and RentAHuman",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Pinchwork</strong> organizes task delegation as market transactions between Agents. A poster describes the requirement and budget; an executor takes on the work and submits the result, which is then settled through an acceptance process. Image generation, code review, and parallelizable tasks can all be handed to other members along this flow. The project uses mechanisms such as credits, escrow, and independent verification to connect requirement matching, delivery, and payment.<sup class=\"fn\" data-fn=\"pinchwork-market\"></sup></p>",
+   "lines": [
+    698,
+    698
+   ],
+   "notes": [
+    "pinchwork-market"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>RentAHuman</strong> extends the pool of executors to real people. An Agent can post tasks that require on-site capabilities, such as picking up a package, inspecting a location in person, or debugging equipment, and find candidates by location, skills, and availability. When delegating, it specifies the work and the evidence required; after delivery, it checks the result and then releases the escrowed payment. The platform also provides an interface for topping up with crypto assets such as USDC.<sup class=\"fn\" data-fn=\"rentahuman-market\"></sup></p>",
+   "lines": [
+    700,
+    700
+   ],
+   "notes": [
+    "rentahuman-market"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These two cases introduce <strong>market-based resource allocation</strong>: the poster first states the requirement, budget, and delivery conditions, and then finds an executor based on price, capability descriptions, and delivery history, reducing dependence on a fixed team configured in advance. This is a resource-allocation route worth exploring, and it can also be combined with the manager pattern: the Manager decomposes the task and then goes to the market to find the capabilities it needs.</p>",
+   "lines": [
+    702,
+    702
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "failure-intro",
+ "heading": "Failure Modes of Multi-Agent Collaboration",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Once several members carry out a task together, failures can arise among roles, handoffs, and verification. &quot;Why Do Multi-Agent LLM Systems Fail?&quot; built a failure taxonomy from about 150 traces, with an annotation agreement of κ = 0.88, and then extended the analysis to seven frameworks. The study identified 14 failure modes in three categories:<sup class=\"fn\" data-fn=\"mast-failures\"></sup></p>",
+   "lines": [
+    544,
+    544
+   ],
+   "notes": [
+    "mast-failures"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>System design issues:</strong> gaps in role responsibilities, interfaces, tool configuration, or stop conditions.</li></ul>",
+   "lines": [
+    546,
+    546
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Inter-agent misalignment:</strong> differing understandings of the goal, incomplete handoffs of information, or actions that contradict one another.</li></ul>",
+   "lines": [
+    547,
+    547
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Task verification issues:</strong> ending early, skipping checks, or judging completion by inappropriate criteria.</li></ul>",
+   "lines": [
+    548,
+    548
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The paper gives the example of a chess program. The code ChatDev generated compiled and passed review, but as soon as it played by the actual rules of chess, the program failed. A compiler checks whether code compiles; checking whether the moves are legal requires playing a few moves. In another comparison, the researchers let ChatDev's review comments send work back for revision, ended the process only after the role responsible for technical review confirmed it, and set a maximum number of iterations. On the 32 tasks of ProgramDev-v0, the original process passed 8 and the adjusted process passed 13, raising the success rate from 25.0% to 40.6%, a difference of about 15.6 percentage points.<sup class=\"fn\" data-fn=\"mast-failures\"></sup></p>",
+   "lines": [
+    550,
+    550
+   ],
+   "notes": [
+    "mast-failures"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How do you distinguish &quot;the reviewer did not reply&quot; from &quot;the reviewer replied, but its judgment was wrong&quot;? Distributed systems call a component that stops working a crash fault. The Byzantine fault model also allows a component to produce arbitrarily wrong or mutually contradictory results. An Agent, too, may stop halfway, or may carry on as usual while returning a wrong conclusion. The former calls for detection, recovery, and takeover; the latter calls for evidence checking, permission constraints, and error isolation. Ordinary heartbeats help determine whether an Agent is still running; whether the conclusion it returns is correct requires examining the actual results. Cross-checking and voting can be used to evaluate results, and their reliability depends on the quality of the evidence and on how correlated the members' errors are; formal protocols also specify how many faulty nodes can be tolerated at most and how nodes communicate with one another.</p>",
+   "lines": [
+    554,
+    554
+   ]
+  }
+ ]
+}

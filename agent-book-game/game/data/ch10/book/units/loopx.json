@@ -1,0 +1,60 @@
+{
+ "id": "loopx",
+ "heading": "LoopX and LongHorizon-Harness",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>LoopX: Keeping work state across rounds.</strong> LoopX places objectives, boundaries, todos, gates, evidence, and quotas in a durable control plane, which arranges the work for the next round or the next executor. The process can be summarized as: <strong>control plane decides → Agent executes → independent verification → verified progress is committed</strong>.</p>",
+   "lines": [
+    231,
+    231
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Agent calls tools, reasons, and turns in the results of the round. The control plane records the work already completed and decides where the next round picks up. When verification passes, the completion state is committed; when it fails, the loop moves to repair or replanning. Human gates, wait conditions, and budget limits together determine when execution may continue.<sup class=\"fn\" data-fn=\"loopx-framework\"></sup></p>",
+   "lines": [
+    233,
+    233
+   ],
+   "notes": [
+    "loopx-framework"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>LongHorizon-Harness: Connecting long tasks across applications.</strong> This framework starts from multimodal Computer Use and handles continuous execution of a task across GUIs, CLIs, multiple desktop applications, and repeated context refreshes. It uses a Manage–Execute–Audit (MEA) loop: the Manager generates a clearly scoped subtask based on the original objective, verified progress, failure evidence, and the remaining work; the Executor performs GUI or CLI operations in a fresh context; and the Auditor inspects the results read-only and then writes the verified progress into the next round's state. Failure evidence is retained as well, for use in recovery and replanning.</p>",
+   "lines": [
+    237,
+    237
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The framework calls execution backends such as Claude Code and Codex CLI through an adapter layer, connecting the outer task management with the backend's run loop. This approach grounds the continuity of a long task in verified task state. The execution context can be refreshed, and the next round can still continue from the objective, the completion evidence, and the unresolved items, while rechecking whether changes in the environment affect earlier conclusions.<sup class=\"fn\" data-fn=\"longhorizon-implementation\"></sup></p>",
+   "lines": [
+    239,
+    239
+   ],
+   "notes": [
+    "longhorizon-implementation"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In a comparison that kept Qwen 3.7-Plus and the Claude Code execution backend the same and changed only the outer loop, the paper reports WeaveBench PassRate rising from 51.8% to 80.7%, OSWorld 2.0 binary completion from 2.8% to 8.3%, and Terminal-Bench 2.1 success from 69.7% to 77.2%. The cost also varied by task: on the first two benchmarks the method consumed 2.3 times the baseline's total tokens and 3.6 times its output tokens, respectively, while token consumption on Terminal-Bench 2.1 fell by 24%.</p>",
+   "lines": [
+    241,
+    241
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the same WebRTC simulcast-layer audit task, the baseline executor got stuck in the Wireshark interface, tried a few more times, and finally scored 0.59. With MEA, the auditor recorded the missing evidence, the next round's executor filled in those checks, and the final score was 0.92.</p>",
+   "lines": [
+    243,
+    243
+   ]
+  }
+ ]
+}

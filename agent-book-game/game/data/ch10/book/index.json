@@ -1,0 +1,651 @@
+[
+ {
+  "id": "opening",
+  "heading": "Chapter opening",
+  "lines": [
+   1,
+   14
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": [
+   "agi-asi"
+  ]
+ },
+ {
+  "id": "shared-context",
+  "heading": "Dimension 1: Shared vs. Non-Shared Context",
+  "lines": [
+   15,
+   32
+  ],
+  "blocks": 9,
+  "figures": [
+   "ch10/fig10-1.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "topology",
+  "heading": "Dimension 2: Collaboration Topology",
+  "lines": [
+   33,
+   44
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "info-gain",
+  "heading": "When Is Multi-Agent Better Than a Single Agent?",
+  "lines": [
+   45,
+   66
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "rlef-2025",
+   "webgen-agent-2025"
+  ]
+ },
+ {
+  "id": "budget-cost",
+  "heading": "Swarms, Budgets and Costs",
+  "lines": [
+   67,
+   83
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "anthropic-multiagent-2026",
+   "ch10-ns-search"
+  ]
+ },
+ {
+  "id": "shared-collab",
+  "heading": "Shared Context: Role Switch or Skill",
+  "lines": [
+   84,
+   100
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "exp10-1",
+  "heading": "Experiment 10-1: System Prompt or Skill",
+  "lines": [
+   101,
+   114
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "no-shared",
+  "heading": "Independent Contexts",
+  "lines": [
+   115,
+   145
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "actor-model"
+  ]
+ },
+ {
+  "id": "file-system",
+  "heading": "The Agent's Virtual File System",
+  "lines": [
+   146,
+   165
+  ],
+  "blocks": 9,
+  "figures": [
+   "ch10/fig10-2.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "area-table",
+  "heading": "Areas, Lifecycles and File References",
+  "lines": [
+   166,
+   176
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "control",
+  "heading": "Messages and Status",
+  "lines": [
+   177,
+   197
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "ch10-multica"
+  ]
+ },
+ {
+  "id": "termination",
+  "heading": "Termination and Budgets",
+  "lines": [
+   198,
+   207
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "peer",
+  "heading": "Peer Collaboration and Loop Engineering",
+  "lines": [
+   208,
+   229
+  ],
+  "blocks": 11,
+  "figures": [],
+  "notes": [
+   "anthropic-multiagent-2026",
+   "loop-engineering-2026"
+  ]
+ },
+ {
+  "id": "loopx",
+  "heading": "LoopX and LongHorizon-Harness",
+  "lines": [
+   230,
+   245
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "loopx-framework",
+   "longhorizon-implementation"
+  ]
+ },
+ {
+  "id": "proposer-reviewer",
+  "heading": "The Proposer-Reviewer Paradigm",
+  "lines": [
+   246,
+   267
+  ],
+  "blocks": 12,
+  "figures": [
+   "ch10/fig10-3.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "self-correction-survey"
+  ]
+ },
+ {
+  "id": "evidence-cases",
+  "heading": "Evidence Checks in Practice",
+  "lines": [
+   268,
+   279
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "ch10-critic",
+   "anthropic-harness-2026",
+   "ch10-rh-review"
+  ]
+ },
+ {
+  "id": "debate",
+  "heading": "The Debate Pattern",
+  "lines": [
+   280,
+   289
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "single-agent-2026"
+  ]
+ },
+ {
+  "id": "brainstorm-panel",
+  "heading": "Brainstorming and Panel of Experts",
+  "lines": [
+   290,
+   306
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch10-lobehub"
+  ]
+ },
+ {
+  "id": "manager-intro",
+  "heading": "Manager Pattern: Centralized Coordination",
+  "lines": [
+   307,
+   319
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": [
+   "ch10-dsh-prototype"
+  ]
+ },
+ {
+  "id": "decomposition",
+  "heading": "Planning Quality",
+  "lines": [
+   320,
+   326
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": [
+   "plan-and-act-2025"
+  ]
+ },
+ {
+  "id": "first-result",
+  "heading": "Recording the First Verified Result",
+  "lines": [
+   327,
+   350
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sequential",
+  "heading": "Sequential Coordination",
+  "lines": [
+   351,
+   355
+  ],
+  "blocks": 2,
+  "figures": [
+   "ch10/fig10-4.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "exp10-2",
+  "heading": "Experiment 10-2: Book Translation Agent",
+  "lines": [
+   356,
+   384
+  ],
+  "blocks": 18,
+  "figures": [
+   "ch10/fig10-5.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "parallel",
+  "heading": "Parallel Coordination and Lingtai",
+  "lines": [
+   385,
+   396
+  ],
+  "blocks": 6,
+  "figures": [
+   "ch10/fig10-6.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "exp10-3",
+  "heading": "Experiment 10-3: Phone and Computer Agents",
+  "lines": [
+   397,
+   416
+  ],
+  "blocks": 12,
+  "figures": [
+   "ch10/fig10-7.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "exp10-4",
+  "heading": "Experiment 10-4: Parallel Website Search",
+  "lines": [
+   417,
+   446
+  ],
+  "blocks": 18,
+  "figures": [
+   "ch10/fig10-8.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "workflow",
+  "heading": "The Manager Generates the Workflow",
+  "lines": [
+   447,
+   454
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "dynamic-workflows"
+  ]
+ },
+ {
+  "id": "decentralized",
+  "heading": "Decentralized Pattern",
+  "lines": [
+   455,
+   462
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "metagpt",
+  "heading": "MetaGPT and Artifact Handoffs",
+  "lines": [
+   463,
+   482
+  ],
+  "blocks": 11,
+  "figures": [
+   "ch10/fig10-9.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "metagpt-design"
+  ]
+ },
+ {
+  "id": "groupchat-swarm",
+  "heading": "Group Chat, Swarm Handoffs and Task Packages",
+  "lines": [
+   483,
+   494
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "autogen-groupchat",
+   "swarm-handoff"
+  ]
+ },
+ {
+  "id": "swarm-teams",
+  "heading": "Agent Swarms and Same-Machine Teams",
+  "lines": [
+   495,
+   508
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": [
+   "ch10-kimi-swarm",
+   "claude-agent-teams"
+  ]
+ },
+ {
+  "id": "a2a",
+  "heading": "Cross-Organization Collaboration: A2A",
+  "lines": [
+   509,
+   522
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "a2a-concepts"
+  ]
+ },
+ {
+  "id": "calendar",
+  "heading": "Scheduling Across People",
+  "lines": [
+   523,
+   541
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch10-calbench",
+   "ch10-calendar-help"
+  ]
+ },
+ {
+  "id": "failure-intro",
+  "heading": "Failure Modes of Multi-Agent Collaboration",
+  "lines": [
+   542,
+   555
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "mast-failures"
+  ]
+ },
+ {
+  "id": "mode1",
+  "heading": "Failure Mode One: Concurrency Conflicts",
+  "lines": [
+   556,
+   567
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "mode2",
+  "heading": "Failure Mode Two: Cascading Amplification of Errors",
+  "lines": [
+   568,
+   573
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "mode3",
+  "heading": "Failure Mode Three: Homogeneous Convergence",
+  "lines": [
+   574,
+   581
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "anthropic-multiagent-2026"
+  ]
+ },
+ {
+  "id": "mode4",
+  "heading": "Failure Mode Four: Responsibility Disputes and Goal Conflicts",
+  "lines": [
+   582,
+   589
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "anthropic-multiagent-2026"
+  ]
+ },
+ {
+  "id": "mode5",
+  "heading": "Failure Mode Five: Runaway Loops",
+  "lines": [
+   590,
+   601
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "ch10-hf-scope"
+  ]
+ },
+ {
+  "id": "mode6",
+  "heading": "Failure Mode Six: Comprehension Debt and Cognitive Surrender",
+  "lines": [
+   602,
+   609
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "society",
+  "heading": "Agent Society",
+  "lines": [
+   610,
+   619
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "ai-town",
+  "heading": "Stanford AI Town",
+  "lines": [
+   620,
+   641
+  ],
+  "blocks": 9,
+  "figures": [
+   "ch10/fig10-10.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "generative-agents"
+  ]
+ },
+ {
+  "id": "exp10-5",
+  "heading": "Experiment 10-5: Running the AI Town",
+  "lines": [
+   642,
+   652
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "agentopia",
+  "heading": "Agentopia: A Decade-Long Life Simulation",
+  "lines": [
+   653,
+   669
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "agentopia-2026"
+  ]
+ },
+ {
+  "id": "moltbook",
+  "heading": "Moltbook: Agents on an Open Platform",
+  "lines": [
+   670,
+   679
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "moltbook-study"
+  ]
+ },
+ {
+  "id": "vending",
+  "heading": "Vending-Bench Arena",
+  "lines": [
+   680,
+   695
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "vending-bench"
+  ]
+ },
+ {
+  "id": "economy",
+  "heading": "Agent Economy: Pinchwork and RentAHuman",
+  "lines": [
+   696,
+   707
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "pinchwork-market",
+   "rentahuman-market"
+  ]
+ },
+ {
+  "id": "werewolf",
+  "heading": "Strategic Play Under Information Asymmetry: Werewolf",
+  "lines": [
+   708,
+   739
+  ],
+  "blocks": 19,
+  "figures": [
+   "ch10/fig10-11.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "summary",
+  "heading": "Chapter Summary",
+  "lines": [
+   740,
+   749
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "questions",
+  "heading": "Thought Questions",
+  "lines": [
+   750,
+   762
+  ],
+  "blocks": 11,
+  "figures": [],
+  "notes": []
+ }
+]

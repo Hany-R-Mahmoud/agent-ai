@@ -1,0 +1,59 @@
+{
+ "id": "parallel",
+ "heading": "Parallel Coordination and Lingtai",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Parallel coordination.</strong> Independent subtasks can run at the same time. The Manager assigns tasks, receives status, and decides based on the results whether to continue, add work, or finish. When translating this book, once the glossary is confirmed, different chapters can be handed to several translators who start work simultaneously. Figure 10-6 switches to a research report: the charts are finished and the analysis is still in progress, so why does format validation have to wait? Following the events the members report shows which two artifacts the final step depends on.</p>",
+   "lines": [
+    385,
+    385
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-6.svg\" width=\"900\" height=\"769\" alt=\"Figure 10-6: Manager Parallel Coordination\" loading=\"lazy\"><figcaption>Figure 10-6: Manager Parallel Coordination</figcaption></figure>",
+   "lines": [
+    387,
+    387
+   ],
+   "w": 900,
+   "h": 769
+  },
+  {
+   "kind": "p",
+   "html": "<p>A message bus is well suited to organizing this kind of asynchronous communication: members publish progress and results, the Manager subscribes to the corresponding events, and the runtime takes care of delivery, buffering, and retries.</p>",
+   "lines": [
+    389,
+    389
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Product Case: Lingtai</strong></p>",
+   "lines": [
+    391,
+    391
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Lingtai is a long-lived Agent system that runs locally and keeps identity and memory in files. It provides three roles: the main agent converses with the user and manages the plan and memory; a daemon takes on a clearly scoped, short-lived parallel task and returns its conclusion when done; and an avatar keeps its own memory, mailbox, and responsibilities, serving as a specialist division of labor that persists across sessions.</p>",
+   "lines": [
+    393,
+    393
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Each role has its own private, persistent knowledge and shares skill playbooks written in Markdown. When its context approaches capacity, a role <strong>molts</strong>: it saves a summary and then enters a fresh context together with its persistent memory. Identity, memory, and skills are stored independently in files, so work can continue even after the underlying model is replaced. This design combines a manager, short-lived workers, long-lived specialist members, and context compression.</p>",
+   "lines": [
+    395,
+    395
+   ],
+   "quote": true
+  }
+ ]
+}

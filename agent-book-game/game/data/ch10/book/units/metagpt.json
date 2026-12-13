@@ -1,0 +1,99 @@
+{
+ "id": "metagpt",
+ "heading": "MetaGPT and Artifact Handoffs",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>MetaGPT: Organizing artifact handoffs with SOPs.</strong> MetaGPT divides labor according to a software team's Standard Operating Procedures (SOPs). The product manager delivers a requirements document (PRD), the architect a design document, the engineers code, and the testers a test report. The next member can start work as soon as it receives the agreed material, and the previous member is spared from explaining the task over and over. The connections in Figure 10-9 show how these artifacts are handed off.<sup class=\"fn\" data-fn=\"metagpt-design\"></sup></p>",
+   "lines": [
+    463,
+    463
+   ],
+   "notes": [
+    "metagpt-design"
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-9.svg\" width=\"900\" height=\"893\" alt=\"Figure 10-9: MetaGPT Multi-Agent Collaboration Network\" loading=\"lazy\"><figcaption>Figure 10-9: MetaGPT Multi-Agent Collaboration Network</figcaption></figure>",
+   "lines": [
+    465,
+    465
+   ],
+   "w": 900,
+   "h": 893
+  },
+  {
+   "kind": "p",
+   "html": "<p>What information does each role need to fill in at handoff?</p>",
+   "lines": [
+    467,
+    467
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Product Manager Agent</strong> receives the requirements and drafts the PRD, specifying features, user stories, acceptance criteria, and priorities.</li></ul>",
+   "lines": [
+    469,
+    469
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Architect Agent</strong> reads the PRD, chooses the technology stack, divides the system into modules, and defines interfaces and data models, producing a design document.</li></ul>",
+   "lines": [
+    470,
+    470
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Project Manager Agent</strong> breaks the design down into tasks and file-level assignments, sorts out dependencies, and schedules the engineers to carry them out.</li></ul>",
+   "lines": [
+    471,
+    471
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Engineer Agents</strong> implement the modules according to the design and submit code; independent parts can be given to multiple instances.</li></ul>",
+   "lines": [
+    472,
+    472
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>QA Engineer Agent</strong> generates tests from the code and requirements, runs the checks, records issues, and produces a test report.</li></ul>",
+   "lines": [
+    473,
+    473
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When designing a handoff format for these roles, I recommend spelling out three things: the task and its acceptance criteria, the confirmed facts and constraints, and references to structured artifacts. With these, the recipient can obtain the material it needs, continue the work, and ask specific questions when information is missing.</p>",
+   "lines": [
+    475,
+    475
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>MetaGPT organizes information through a shared message pool and a subscription mechanism: roles publish messages, and other roles process the relevant inputs according to the message types they follow. Publishers and consumers are connected through artifact formats and message semantics, so each side can swap its model or adjust its internal implementation independently.</p>",
+   "lines": [
+    477,
+    477
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The SOP describes the dependencies among product requirements, architecture, and code, while message subscription describes how that work gets triggered. Fixed task dependencies can thus be driven forward by distributed events, and the two together make up the system's mode of collaboration. When designing dynamic feedback on top of this, paths can be added for a tester to clarify requirements with the product role or for an engineer to propose alternatives to the architect, with acceptance conditions and termination rules set for these interactions.</p>",
+   "lines": [
+    479,
+    479
+   ]
+  }
+ ]
+}

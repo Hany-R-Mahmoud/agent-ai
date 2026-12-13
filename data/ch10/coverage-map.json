@@ -1,0 +1,1451 @@
+{
+  "rule": "Required steps follow the book. Labs are optional and open outside the game.",
+  "unitCount": 50,
+  "stepCount": 81,
+  "requiredSteps": 75,
+  "linesCovered": "1-762",
+  "rooms": [
+    {
+      "id": "C10-room-contextdesk",
+      "nameKey": "room.C10-room-contextdesk",
+      "title": "Context Desk",
+      "steps": [
+        "C10-S001",
+        "C10-S010"
+      ],
+      "art": "ch10-contextdesk.webp"
+    },
+    {
+      "id": "C10-room-archive",
+      "nameKey": "room.C10-room-archive",
+      "title": "Archive Room",
+      "steps": [
+        "C10-S011",
+        "C10-S017"
+      ],
+      "art": "ch10-archive.webp"
+    },
+    {
+      "id": "C10-room-peerstudio",
+      "nameKey": "room.C10-room-peerstudio",
+      "title": "Peer Studio",
+      "steps": [
+        "C10-S018",
+        "C10-S025"
+      ],
+      "art": "ch10-peerstudio.webp"
+    },
+    {
+      "id": "C10-room-managerhall",
+      "nameKey": "room.C10-room-managerhall",
+      "title": "Manager Hall",
+      "steps": [
+        "C10-S026",
+        "C10-S039"
+      ],
+      "art": "ch10-managerhall.webp"
+    },
+    {
+      "id": "C10-room-meshpost",
+      "nameKey": "room.C10-room-meshpost",
+      "title": "Mesh Post",
+      "steps": [
+        "C10-S040",
+        "C10-S047"
+      ],
+      "art": "ch10-meshpost.webp"
+    },
+    {
+      "id": "C10-room-faultdesk",
+      "nameKey": "room.C10-room-faultdesk",
+      "title": "Fault Desk and Town Square",
+      "steps": [
+        "C10-S048",
+        "C10-S081"
+      ],
+      "art": "ch10-faultdesk.webp"
+    }
+  ],
+  "steps": [
+    {
+      "step": "C10-S001",
+      "type": "read",
+      "unit": "opening",
+      "lines": [
+        1,
+        14
+      ],
+      "required": true,
+      "room": "C10-room-contextdesk",
+      "rules": [
+        "C10-K01"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S002",
+      "type": "read",
+      "unit": "shared-context",
+      "lines": [
+        15,
+        32
+      ],
+      "required": true,
+      "room": "C10-room-contextdesk",
+      "rules": [
+        "C10-K02"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S003",
+      "type": "challenge",
+      "unit": "shared-context",
+      "lines": [
+        27,
+        31
+      ],
+      "required": true,
+      "room": "C10-room-contextdesk",
+      "rules": [
+        "C10-K02"
+      ],
+      "family": "sort-bins",
+      "challenge": "handoff-channel",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C10-S003-1",
+        "C10-S003-2"
+      ],
+      "replay": [
+        "C10-S003-2"
+      ]
+    },
+    {
+      "step": "C10-S004",
+      "type": "read",
+      "unit": "topology",
+      "lines": [
+        33,
+        44
+      ],
+      "required": true,
+      "room": "C10-room-contextdesk",
+      "rules": [
+        "C10-K03"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S005",
+      "type": "read",
+      "unit": "info-gain",
+      "lines": [
+        45,
+        66
+      ],
+      "required": true,
+      "room": "C10-room-contextdesk",
+      "rules": [
+        "C10-K04"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S006",
+      "type": "read",
+      "unit": "budget-cost",
+      "lines": [
+        67,
+        83
+      ],
+      "required": true,
+      "room": "C10-room-contextdesk",
+      "rules": [
+        "C10-K05"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S007",
+      "type": "read",
+      "unit": "shared-collab",
+      "lines": [
+        84,
+        100
+      ],
+      "required": true,
+      "room": "C10-room-contextdesk",
+      "rules": [
+        "C10-K06"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S008",
+      "type": "challenge",
+      "unit": "shared-collab",
+      "lines": [
+        94,
+        99
+      ],
+      "required": true,
+      "room": "C10-room-contextdesk",
+      "rules": [
+        "C10-K06"
+      ],
+      "family": "prefix-cache",
+      "challenge": "role-switch",
+      "tag": "prefix-cache",
+      "firstPass": [
+        "C10-S008-1",
+        "C10-S008-2"
+      ],
+      "replay": [
+        "C10-S008-2"
+      ]
+    },
+    {
+      "step": "C10-S009",
+      "type": "read",
+      "unit": "exp10-1",
+      "lines": [
+        101,
+        114
+      ],
+      "required": true,
+      "room": "C10-room-contextdesk",
+      "rules": [
+        "C10-K07"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S010",
+      "type": "lab",
+      "unit": "exp10-1",
+      "lines": [
+        101,
+        101
+      ],
+      "required": false,
+      "room": "C10-room-contextdesk",
+      "rules": [
+        "C10-K07"
+      ],
+      "lab": "multi-role-transfer",
+      "tag": "lab"
+    },
+    {
+      "step": "C10-S011",
+      "type": "read",
+      "unit": "no-shared",
+      "lines": [
+        115,
+        145
+      ],
+      "required": true,
+      "room": "C10-room-archive",
+      "rules": [
+        "C10-K08"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S012",
+      "type": "read",
+      "unit": "file-system",
+      "lines": [
+        146,
+        165
+      ],
+      "required": true,
+      "room": "C10-room-archive",
+      "rules": [
+        "C10-K09"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S013",
+      "type": "challenge",
+      "unit": "file-system",
+      "lines": [
+        152,
+        152
+      ],
+      "required": true,
+      "room": "C10-room-archive",
+      "rules": [
+        "C10-K09"
+      ],
+      "family": "delegate",
+      "challenge": "scratch-delegate",
+      "tag": "delegate",
+      "firstPass": [
+        "C10-S013-1",
+        "C10-S013-2"
+      ],
+      "replay": [
+        "C10-S013-2"
+      ]
+    },
+    {
+      "step": "C10-S014",
+      "type": "read",
+      "unit": "area-table",
+      "lines": [
+        166,
+        176
+      ],
+      "required": true,
+      "room": "C10-room-archive",
+      "rules": [
+        "C10-K10"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S015",
+      "type": "challenge",
+      "unit": "area-table",
+      "lines": [
+        168,
+        173
+      ],
+      "required": true,
+      "room": "C10-room-archive",
+      "rules": [
+        "C10-K10"
+      ],
+      "family": "sort-bins",
+      "challenge": "file-area",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C10-S015-1",
+        "C10-S015-2"
+      ],
+      "replay": [
+        "C10-S015-2"
+      ]
+    },
+    {
+      "step": "C10-S016",
+      "type": "read",
+      "unit": "control",
+      "lines": [
+        177,
+        197
+      ],
+      "required": true,
+      "room": "C10-room-archive",
+      "rules": [
+        "C10-K11"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S017",
+      "type": "read",
+      "unit": "termination",
+      "lines": [
+        198,
+        207
+      ],
+      "required": true,
+      "room": "C10-room-archive",
+      "rules": [
+        "C10-K12"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S018",
+      "type": "read",
+      "unit": "peer",
+      "lines": [
+        208,
+        229
+      ],
+      "required": true,
+      "room": "C10-room-peerstudio",
+      "rules": [
+        "C10-K13"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S019",
+      "type": "challenge",
+      "unit": "peer",
+      "lines": [
+        219,
+        225
+      ],
+      "required": true,
+      "room": "C10-room-peerstudio",
+      "rules": [
+        "C10-K13"
+      ],
+      "family": "run-loop",
+      "challenge": "loop-verify",
+      "tag": "run-loop",
+      "firstPass": [
+        "C10-S019-1",
+        "C10-S019-2"
+      ],
+      "replay": [
+        "C10-S019-2"
+      ]
+    },
+    {
+      "step": "C10-S020",
+      "type": "read",
+      "unit": "loopx",
+      "lines": [
+        230,
+        245
+      ],
+      "required": true,
+      "room": "C10-room-peerstudio",
+      "rules": [
+        "C10-K14"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S021",
+      "type": "read",
+      "unit": "proposer-reviewer",
+      "lines": [
+        246,
+        267
+      ],
+      "required": true,
+      "room": "C10-room-peerstudio",
+      "rules": [
+        "C10-K15"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S022",
+      "type": "challenge",
+      "unit": "proposer-reviewer",
+      "lines": [
+        259,
+        267
+      ],
+      "required": true,
+      "room": "C10-room-peerstudio",
+      "rules": [
+        "C10-K15"
+      ],
+      "family": "prompt-rules",
+      "challenge": "review-loop",
+      "tag": "prompt-rules",
+      "firstPass": [
+        "C10-S022-1",
+        "C10-S022-2"
+      ],
+      "replay": [
+        "C10-S022-2"
+      ]
+    },
+    {
+      "step": "C10-S023",
+      "type": "read",
+      "unit": "evidence-cases",
+      "lines": [
+        268,
+        279
+      ],
+      "required": true,
+      "room": "C10-room-peerstudio",
+      "rules": [
+        "C10-K16"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S024",
+      "type": "read",
+      "unit": "debate",
+      "lines": [
+        280,
+        289
+      ],
+      "required": true,
+      "room": "C10-room-peerstudio",
+      "rules": [
+        "C10-K17"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S025",
+      "type": "read",
+      "unit": "brainstorm-panel",
+      "lines": [
+        290,
+        306
+      ],
+      "required": true,
+      "room": "C10-room-peerstudio",
+      "rules": [
+        "C10-K18"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S026",
+      "type": "read",
+      "unit": "manager-intro",
+      "lines": [
+        307,
+        319
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K19"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S027",
+      "type": "read",
+      "unit": "decomposition",
+      "lines": [
+        320,
+        326
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K20"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S028",
+      "type": "challenge",
+      "unit": "decomposition",
+      "lines": [
+        311,
+        321
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K20"
+      ],
+      "family": "delegate",
+      "challenge": "brief-parts",
+      "tag": "delegate",
+      "firstPass": [
+        "C10-S028-1",
+        "C10-S028-2"
+      ],
+      "replay": [
+        "C10-S028-2"
+      ]
+    },
+    {
+      "step": "C10-S029",
+      "type": "read",
+      "unit": "first-result",
+      "lines": [
+        327,
+        350
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K21"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S030",
+      "type": "challenge",
+      "unit": "first-result",
+      "lines": [
+        327,
+        348
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K21"
+      ],
+      "family": "retry-ledger",
+      "challenge": "first-result",
+      "tag": "retry-ledger",
+      "firstPass": [
+        "C10-S030-1",
+        "C10-S030-2"
+      ],
+      "replay": [
+        "C10-S030-2"
+      ]
+    },
+    {
+      "step": "C10-S031",
+      "type": "read",
+      "unit": "sequential",
+      "lines": [
+        351,
+        355
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K22"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S032",
+      "type": "read",
+      "unit": "exp10-2",
+      "lines": [
+        356,
+        384
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K23"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S033",
+      "type": "lab",
+      "unit": "exp10-2",
+      "lines": [
+        356,
+        356
+      ],
+      "required": false,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K23"
+      ],
+      "lab": "book-translation",
+      "tag": "lab"
+    },
+    {
+      "step": "C10-S034",
+      "type": "read",
+      "unit": "parallel",
+      "lines": [
+        385,
+        396
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K24"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S035",
+      "type": "read",
+      "unit": "exp10-3",
+      "lines": [
+        397,
+        416
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K25"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S036",
+      "type": "lab",
+      "unit": "exp10-3",
+      "lines": [
+        397,
+        397
+      ],
+      "required": false,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K25"
+      ],
+      "lab": "autonomous-phone-registration",
+      "tag": "lab"
+    },
+    {
+      "step": "C10-S037",
+      "type": "read",
+      "unit": "exp10-4",
+      "lines": [
+        417,
+        446
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K26"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S038",
+      "type": "lab",
+      "unit": "exp10-4",
+      "lines": [
+        417,
+        417
+      ],
+      "required": false,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K26"
+      ],
+      "lab": "parallel-web-research",
+      "tag": "lab"
+    },
+    {
+      "step": "C10-S039",
+      "type": "read",
+      "unit": "workflow",
+      "lines": [
+        447,
+        454
+      ],
+      "required": true,
+      "room": "C10-room-managerhall",
+      "rules": [
+        "C10-K27"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S040",
+      "type": "read",
+      "unit": "decentralized",
+      "lines": [
+        455,
+        462
+      ],
+      "required": true,
+      "room": "C10-room-meshpost",
+      "rules": [
+        "C10-K28"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S041",
+      "type": "read",
+      "unit": "metagpt",
+      "lines": [
+        463,
+        482
+      ],
+      "required": true,
+      "room": "C10-room-meshpost",
+      "rules": [
+        "C10-K29"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S042",
+      "type": "read",
+      "unit": "groupchat-swarm",
+      "lines": [
+        483,
+        494
+      ],
+      "required": true,
+      "room": "C10-room-meshpost",
+      "rules": [
+        "C10-K30"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S043",
+      "type": "challenge",
+      "unit": "groupchat-swarm",
+      "lines": [
+        489,
+        491
+      ],
+      "required": true,
+      "room": "C10-room-meshpost",
+      "rules": [
+        "C10-K30"
+      ],
+      "family": "run-loop",
+      "challenge": "handoff-cap",
+      "tag": "run-loop",
+      "firstPass": [
+        "C10-S043-1",
+        "C10-S043-2"
+      ],
+      "replay": [
+        "C10-S043-2"
+      ]
+    },
+    {
+      "step": "C10-S044",
+      "type": "read",
+      "unit": "swarm-teams",
+      "lines": [
+        495,
+        508
+      ],
+      "required": true,
+      "room": "C10-room-meshpost",
+      "rules": [
+        "C10-K31"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S045",
+      "type": "read",
+      "unit": "a2a",
+      "lines": [
+        509,
+        522
+      ],
+      "required": true,
+      "room": "C10-room-meshpost",
+      "rules": [
+        "C10-K32"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S046",
+      "type": "challenge",
+      "unit": "a2a",
+      "lines": [
+        515,
+        519
+      ],
+      "required": true,
+      "room": "C10-room-meshpost",
+      "rules": [
+        "C10-K32"
+      ],
+      "family": "injection",
+      "challenge": "a2a-guard",
+      "tag": "injection",
+      "firstPass": [
+        "C10-S046-1",
+        "C10-S046-2"
+      ],
+      "replay": [
+        "C10-S046-2"
+      ]
+    },
+    {
+      "step": "C10-S047",
+      "type": "read",
+      "unit": "calendar",
+      "lines": [
+        523,
+        541
+      ],
+      "required": true,
+      "room": "C10-room-meshpost",
+      "rules": [
+        "C10-K33"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S048",
+      "type": "read",
+      "unit": "failure-intro",
+      "lines": [
+        542,
+        555
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K34"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S049",
+      "type": "read",
+      "unit": "mode1",
+      "lines": [
+        556,
+        567
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K35"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S050",
+      "type": "read",
+      "unit": "mode2",
+      "lines": [
+        568,
+        573
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K36"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S051",
+      "type": "challenge",
+      "unit": "mode2",
+      "lines": [
+        572,
+        572
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K36"
+      ],
+      "family": "delegate",
+      "challenge": "reply-parts",
+      "tag": "delegate",
+      "firstPass": [
+        "C10-S051-1",
+        "C10-S051-2"
+      ],
+      "replay": [
+        "C10-S051-2"
+      ]
+    },
+    {
+      "step": "C10-S052",
+      "type": "read",
+      "unit": "mode3",
+      "lines": [
+        574,
+        581
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K37"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S053",
+      "type": "read",
+      "unit": "mode4",
+      "lines": [
+        582,
+        589
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K38"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S054",
+      "type": "read",
+      "unit": "mode5",
+      "lines": [
+        590,
+        601
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K39"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S055",
+      "type": "challenge",
+      "unit": "mode5",
+      "lines": [
+        592,
+        594
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K39"
+      ],
+      "family": "run-loop",
+      "challenge": "runaway-rounds",
+      "tag": "run-loop",
+      "firstPass": [
+        "C10-S055-1",
+        "C10-S055-2"
+      ],
+      "replay": [
+        "C10-S055-2"
+      ]
+    },
+    {
+      "step": "C10-S056",
+      "type": "read",
+      "unit": "mode6",
+      "lines": [
+        602,
+        609
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K40"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S057",
+      "type": "challenge",
+      "unit": "mode6",
+      "lines": [
+        556,
+        608
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K40"
+      ],
+      "family": "sort-bins",
+      "challenge": "failure-mode",
+      "tag": "sort-bins",
+      "firstPass": [
+        "C10-S057-1",
+        "C10-S057-2"
+      ],
+      "replay": [
+        "C10-S057-2"
+      ]
+    },
+    {
+      "step": "C10-S058",
+      "type": "read",
+      "unit": "society",
+      "lines": [
+        610,
+        619
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K41"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S059",
+      "type": "read",
+      "unit": "ai-town",
+      "lines": [
+        620,
+        641
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K42"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S060",
+      "type": "read",
+      "unit": "exp10-5",
+      "lines": [
+        642,
+        652
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K43"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S061",
+      "type": "lab",
+      "unit": "exp10-5",
+      "lines": [
+        642,
+        642
+      ],
+      "required": false,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K43"
+      ],
+      "lab": "generative-agents",
+      "tag": "lab"
+    },
+    {
+      "step": "C10-S062",
+      "type": "read",
+      "unit": "agentopia",
+      "lines": [
+        653,
+        669
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K44"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S063",
+      "type": "read",
+      "unit": "moltbook",
+      "lines": [
+        670,
+        679
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K45"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S064",
+      "type": "read",
+      "unit": "vending",
+      "lines": [
+        680,
+        695
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K46"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S065",
+      "type": "read",
+      "unit": "economy",
+      "lines": [
+        696,
+        707
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K47"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S066",
+      "type": "challenge",
+      "unit": "economy",
+      "lines": [
+        698,
+        700
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K47"
+      ],
+      "family": "prompt-rules",
+      "challenge": "escrow-release",
+      "tag": "prompt-rules",
+      "firstPass": [
+        "C10-S066-1",
+        "C10-S066-2"
+      ],
+      "replay": [
+        "C10-S066-2"
+      ]
+    },
+    {
+      "step": "C10-S067",
+      "type": "read",
+      "unit": "werewolf",
+      "lines": [
+        708,
+        739
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K48"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S068",
+      "type": "lab",
+      "unit": "werewolf",
+      "lines": [
+        712,
+        712
+      ],
+      "required": false,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K48"
+      ],
+      "lab": "voice-werewolf",
+      "tag": "lab"
+    },
+    {
+      "step": "C10-S069",
+      "type": "read",
+      "unit": "summary",
+      "lines": [
+        740,
+        749
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K49"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S070",
+      "type": "read",
+      "unit": "questions",
+      "lines": [
+        750,
+        762
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K50"
+      ],
+      "tag": "read"
+    },
+    {
+      "step": "C10-S071",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        752,
+        752
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K06",
+        "C10-K07",
+        "C10-K13"
+      ],
+      "question": "C10-Q1",
+      "tag": "question"
+    },
+    {
+      "step": "C10-S072",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        753,
+        753
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K20",
+        "C10-K19",
+        "C10-K23"
+      ],
+      "question": "C10-Q2",
+      "tag": "question"
+    },
+    {
+      "step": "C10-S073",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        754,
+        754
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K28",
+        "C10-K38",
+        "C10-K11"
+      ],
+      "question": "C10-Q3",
+      "tag": "question"
+    },
+    {
+      "step": "C10-S074",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        755,
+        755
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K21",
+        "C10-K26",
+        "C10-K12"
+      ],
+      "question": "C10-Q4",
+      "tag": "question"
+    },
+    {
+      "step": "C10-S075",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        756,
+        756
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K35",
+        "C10-K09",
+        "C10-K10"
+      ],
+      "question": "C10-Q5",
+      "tag": "question"
+    },
+    {
+      "step": "C10-S076",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        757,
+        757
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K47",
+        "C10-K32",
+        "C10-K38"
+      ],
+      "question": "C10-Q6",
+      "tag": "question"
+    },
+    {
+      "step": "C10-S077",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        758,
+        758
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K47",
+        "C10-K49",
+        "C10-K40"
+      ],
+      "question": "C10-Q7",
+      "tag": "question"
+    },
+    {
+      "step": "C10-S078",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        759,
+        759
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K04",
+        "C10-K05",
+        "C10-K49"
+      ],
+      "question": "C10-Q8",
+      "tag": "question"
+    },
+    {
+      "step": "C10-S079",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        760,
+        760
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K37",
+        "C10-K17",
+        "C10-K41"
+      ],
+      "question": "C10-Q9",
+      "tag": "question"
+    },
+    {
+      "step": "C10-S080",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        761,
+        761
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K05",
+        "C10-K39",
+        "C10-K15"
+      ],
+      "question": "C10-Q10",
+      "tag": "question"
+    },
+    {
+      "step": "C10-S081",
+      "type": "question",
+      "unit": "questions",
+      "lines": [
+        762,
+        762
+      ],
+      "required": true,
+      "room": "C10-room-faultdesk",
+      "rules": [
+        "C10-K08",
+        "C10-K09",
+        "C10-K39"
+      ],
+      "question": "C10-Q11",
+      "tag": "question"
+    }
+  ]
+}

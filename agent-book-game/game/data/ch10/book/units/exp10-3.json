@@ -1,0 +1,116 @@
+{
+ "id": "exp10-3",
+ "heading": "Experiment 10-3: Phone and Computer Agents",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 10-3 ★★★: Autonomously Orchestrated Phone + Computer Agents</strong></p>",
+   "lines": [
+    397,
+    397
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment combines Computer Use and voice interaction from Chapter 6. The user provides a registration or flight-booking page; the Computer Agent opens the website, identifies the form, and then uses the Phone Agent to collect the fields currently missing, such as name, ID number, contact information, address, and preferences.</p>",
+   "lines": [
+    399,
+    399
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Roles and handoff.</strong> The Computer Agent operates the browser and is responsible for orchestrating this run; the Phone Agent talks with the user in real time through ASR, an LLM, and TTS, converting spoken answers into structured fields. The two communicate through point-to-point tools or a message bus, and each message contains the sender, receiver, type, and content. The Computer Agent can delegate the phone task directly, taking on the manager's responsibilities. When the user is willing to provide information by voice, the Phone Agent can keep asking, confirming, and re-asking, while the Computer Agent concentrates on the page state and on filling in fields.</p>",
+   "lines": [
+    401,
+    401
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Two run modes.</strong> In fixed mode, both Agents are started in advance, each maintaining its own run loop; this mode is used to check bidirectional communication and concurrent behavior. In autonomous mode, only the Computer Agent is started first, and the model decides, based on the page, the information already available, and the needs of the task, whether to call <code>initiate_phone_call_agent(purpose, required_info)</code>. The runtime then hands the task purpose, the fields to collect, and the format constraints to the Phone Agent, which uses the same communication mechanism once started.</p>",
+   "lines": [
+    403,
+    403
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Field-by-field flow.</strong> In Figure 10-7, the Phone Agent asks a question over WebRTC, extracts and validates the answer, sends <code>info_collected</code> once it has a valid value, and then asks about the next field. Meanwhile, the Computer Agent reads the page, fills in the previous field, and sends back <code>fill_error</code> or the new page state. Feedback about a format mismatch uses <code>format_invalid</code> to identify the field and the requirement, and the Phone Agent confirms or re-asks accordingly. In this way, &quot;ask about the next field&quot; and &quot;fill in the previous field&quot; can overlap.</p>",
+   "lines": [
+    405,
+    405
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Completion and exception handling.</strong> When the Phone Agent has collected all the fields, it sends <code>task_completed</code> to indicate that the information-collection subtask is finished. The Computer Agent goes on to check the required fields, the page's validation results, and submission authorization, and then completes the form. If the retry limit is exceeded, a page error occurs, or the user asks to stop, the task is paused with an explanation of the current progress; at the end, any peer still running is canceled, and the browser session, audio tracks, and call are closed. Real voice interaction with a person and form submission each require the user's consent and authorization, respectively.</p>",
+   "lines": [
+    407,
+    407
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-7.svg\" width=\"900\" height=\"1109\" alt=\"Figure 10-7: Phone and Computer Dual Agent Architecture\" loading=\"lazy\"><figcaption>Figure 10-7: Phone and Computer Dual Agent Architecture</figcaption></figure>",
+   "lines": [
+    409,
+    409
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 1109
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment Requirements:</strong></p>",
+   "lines": [
+    411,
+    411
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li>Implement two independent Agents with bidirectional structured communication.</li></ol>",
+   "lines": [
+    412,
+    412
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>Record timing in both fixed and autonomous modes, and examine the intervals in which asking and filling overlap.</li></ol>",
+   "lines": [
+    413,
+    413
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>Implement format validation, re-asking, page-error feedback, timeouts, and resource cleanup.</li></ol>",
+   "lines": [
+    414,
+    414
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>Compare the two modes in terms of launch decisions, latency, success rate, and resource consumption.</li></ol>",
+   "lines": [
+    415,
+    415
+   ],
+   "quote": true
+  }
+ ]
+}

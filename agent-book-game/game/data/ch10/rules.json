@@ -1,0 +1,1306 @@
+{
+ "C10-K01": {
+  "id": "C10-K01",
+  "statement": "Translating a book needs one term used everywhere, so handoffs and checks between agents matter. OpenAI's five levels end with Organizations, where AI does the work of a whole organization. Collective intelligence comes from division of labor, debate and shared knowledge, and a group may beat any one member. Two choices are independent: what the reviewer can see, and who may send work back.",
+  "section": "L3, L5, L7, L13",
+  "lines": [
+   [
+    3,
+    3
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    13,
+    13
+   ]
+  ],
+  "misconception": "More agents always make a smarter group."
+ },
+ "C10-K02": {
+  "id": "C10-K02",
+  "statement": "Shared context carries history, tool results and task state forward; only role instructions and tools switch. Non-shared context gives each Agent its own input, history and state; the receiver fetches only what it needs. Tool call parameters wrap the downstream Agent as a tool: pass the task and material in, get the result back. A shared file system suits large intermediate artifacts and material that must be kept. A message bus relays messages by target or subscription, which suits asynchronous work among many members. Even with a shared file, say who owns the state, who may write it and how others get updates.",
+  "section": "L17, L19, L27, L28, L29, L31",
+  "lines": [
+   [
+    17,
+    17
+   ],
+   [
+    19,
+    19
+   ],
+   [
+    27,
+    27
+   ],
+   [
+    28,
+    28
+   ],
+   [
+    29,
+    29
+   ],
+   [
+    31,
+    31
+   ]
+  ],
+  "misconception": "Sharing every file means nobody must agree who writes it."
+ },
+ "C10-K03": {
+  "id": "C10-K03",
+  "statement": "Topology describes task dependencies, information flow and control relationships among Agents. Peer collaboration: a few members work repeatedly on one artifact, like a drafter and a commenter. Manager pattern: one Manager splits, assigns and gathers work while sub-agents do the specialist parts. Decentralized pattern: members pick up work from roles, messages and local state, and decide together. The three forms can be combined; a Manager can hand work to a drafter-reviewer team.",
+  "section": "L35, L37, L38, L39, L43",
+  "lines": [
+   [
+    35,
+    35
+   ],
+   [
+    37,
+    37
+   ],
+   [
+    38,
+    38
+   ],
+   [
+    39,
+    39
+   ],
+   [
+    43,
+    43
+   ]
+  ],
+  "misconception": "A system must pick exactly one topology."
+ },
+ "C10-K04": {
+  "id": "C10-K04",
+  "statement": "Ask what the extra Agent brings: new evidence, another search path, other judgment, or parallel speed. Check the information gain of the feedback first, then what parallelism and context isolation add. The same model re-reviewing its own output gets only one more round of checking. A reviewer that runs tests or reads the rendered page gets feedback the generator never saw. RLEF and WebGen-Agent show execution and screenshot feedback raising results, for example 26.4% to 51.9%. Add a role only if it improves how evidence is obtained and used.",
+  "section": "L47, L49, L55, L57-58, L61, L66",
+  "lines": [
+   [
+    47,
+    47
+   ],
+   [
+    49,
+    49
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    57,
+    58
+   ],
+   [
+    61,
+    61
+   ],
+   [
+    66,
+    66
+   ]
+  ],
+  "misconception": "Two reviewers of the same draft catch twice as much."
+ },
+ "C10-K05": {
+  "id": "C10-K05",
+  "statement": "45 Agents sharing a forum found 266 vulnerabilities, but used about four times the tokens of the 21-find baseline. The Navier-Stokes teams got opposing goals and a separate time slot for final verification. A tight step budget forces planning, implementation and checking to share few steps. Budget-aware Agents explore widely when budget is ample and focus on promising branches near the limit. In the manager pattern, the Manager allocates steps by difficulty and adjusts them as work goes on. Use a tuned single Agent as the baseline; add members only when gains cover communication, repeats and upkeep.",
+  "section": "L68, L72, L76, L78, L80, L82",
+  "lines": [
+   [
+    68,
+    68
+   ],
+   [
+    72,
+    72
+   ],
+   [
+    76,
+    76
+   ],
+   [
+    78,
+    78
+   ],
+   [
+    80,
+    80
+   ],
+   [
+    82,
+    82
+   ]
+  ],
+  "misconception": "The swarm that found the most proves that talking alone did it."
+ },
+ "C10-K06": {
+  "id": "C10-K06",
+  "statement": "Shared-context collaboration switches roles stage by stage while carrying the task record forward. Role switching replaces the system prompt; loading a Skill appends the procedure to the message history. Role switching shows only the new role's tools; a Skill keeps the original tool set. After a role switch the changed prompt forces recomputing from that point; a Skill keeps the prefix reusable. The Harness checks permissions on every call, whatever tools the model can see. Use a Skill when roles differ in knowledge and style; use separate roles when permissions or tools differ.",
+  "section": "L86, L94, L95, L96, L97, L99",
+  "lines": [
+   [
+    86,
+    86
+   ],
+   [
+    94,
+    94
+   ],
+   [
+    95,
+    95
+   ],
+   [
+    96,
+    96
+   ],
+   [
+    97,
+    97
+   ],
+   [
+    99,
+    99
+   ]
+  ],
+  "misconception": "Switching the system prompt keeps the cached prefix."
+ },
+ "C10-K07": {
+  "id": "C10-K07",
+  "statement": "Path 1 keeps history but loads the target role's prompt and tool set at each handoff. Path 2 keeps prompt and tools fixed; load_skill adds the procedure to history as a tool result. Capture one request in each path to see where the procedure sits and what prefix stays reusable. In the stricter task both groups hit the step limit; role switching wrote 206 characters against a 160 limit. Skill loading passed 15 of 30 tasks against 2, but cost more uncached tokens and time.",
+  "section": "L105, L107, L109, L111, L113",
+  "lines": [
+   [
+    105,
+    105
+   ],
+   [
+    107,
+    107
+   ],
+   [
+    109,
+    109
+   ],
+   [
+    111,
+    111
+   ],
+   [
+    113,
+    113
+   ]
+  ],
+  "misconception": "Passing the boundary tests means passing whole tasks."
+ },
+ "C10-K08": {
+  "id": "C10-K08",
+  "statement": "Handoff material names the source paragraphs and glossary version, so a reviewer can trace it later. The operating system analogy maps fork to spawn_subagent, kill to cancel_subagent and ps to list_agents. Separate contexts ease role testing and parallel work, yet files, API quotas and bad messages can still be shared. Handle lost messages, duplicate delivery and stale state; a task ID ties each member's events together. Send a few numbers in the message; keep a large table in shared files and attach a reference.",
+  "section": "L117, L130-132, L140, L142, L144",
+  "lines": [
+   [
+    117,
+    117
+   ],
+   [
+    130,
+    132
+   ],
+   [
+    140,
+    140
+   ],
+   [
+    142,
+    142
+   ],
+   [
+    144,
+    144
+   ]
+  ],
+  "misconception": "Separate contexts mean nothing else is shared."
+ },
+ "C10-K09": {
+  "id": "C10-K09",
+  "statement": "A virtual file system mounts local disk, object storage, cloud-drive APIs and resource packages under one tree. Mixing drafts, deliverables and user files invites overwrites and unauthorized reads. The scratchpad is private to its Agent; sub-agents deliver results to shared space and keep trial and error at home. The shared workspace is where members exchange artifacts; it must handle concurrent writes and versions. Mounted external resources go through adapters; make them read-only until editing is truly needed. Built-in system resources are read-only, version-pinned packages such as manuals, templates and Skills.",
+  "section": "L148, L150, L152, L154, L156, L158",
+  "lines": [
+   [
+    148,
+    148
+   ],
+   [
+    150,
+    150
+   ],
+   [
+    152,
+    152
+   ],
+   [
+    154,
+    154
+   ],
+   [
+    156,
+    156
+   ],
+   [
+    158,
+    158
+   ]
+  ],
+  "misconception": "One directory tree means one permission rule."
+ },
+ "C10-K10": {
+  "id": "C10-K10",
+  "statement": "The scratchpad is cleaned up with its instance, and retries must not write duplicates. Shared workspace concurrency is handled with locks, version checks or worktrees. External resources follow the source system's own versioning and concurrency interfaces. Built-in resources change by switching the pinned version for everyone at once. A handoff message gives the artifact's location, version and purpose; the reader fetches content as needed.",
+  "section": "L170, L171, L172, L173, L175",
+  "lines": [
+   [
+    170,
+    170
+   ],
+   [
+    171,
+    171
+   ],
+   [
+    172,
+    172
+   ],
+   [
+    173,
+    173
+   ],
+   [
+    175,
+    175
+   ]
+  ],
+  "misconception": "Paste the whole artifact into the handoff message."
+ },
+ "C10-K11": {
+  "id": "C10-K11",
+  "statement": "The control tools are spawn_subagent, send_message_to_subagent, cancel_subagent and list_agents. Point-to-point links suit few fixed members; links grow with the square of members, so use a bus for many. An envelope carries sender, target, type and payload; IDs let the receiver deduplicate and trace. An at-mention in a ticket comment can trigger a review while the owner and ticket status stay unchanged. Prefer completion notices and stage messages; keep active status queries for delays and troubleshooting. Pair messages with a short progress file; check heartbeats and timeouts before cancelling a long tool call.",
+  "section": "L179, L181, L183, L185, L191, L197",
+  "lines": [
+   [
+    179,
+    179
+   ],
+   [
+    181,
+    181
+   ],
+   [
+    183,
+    183
+   ],
+   [
+    185,
+    185
+   ],
+   [
+    191,
+    191
+   ],
+   [
+    197,
+    197
+   ]
+  ],
+  "misconception": "Ask every few seconds whether the sub-agent is done."
+ },
+ "C10-K12": {
+  "id": "C10-K12",
+  "statement": "When one parallel member succeeds, the others can stop and free budget and tools. Graceful termination stops at a safe point, saves progress and acknowledges; forced termination follows a missed deadline. Cancellation propagates down the subtask tree, as a Go context does, so no child keeps spending. Allocate tokens, steps, concurrency and compute per subtask, with a rule for what happens at the limit. The runtime deducts quota, and a branch must stop when its budget is used, even if it wants to retry.",
+  "section": "L199, L201, L203, L205, L207",
+  "lines": [
+   [
+    199,
+    199
+   ],
+   [
+    201,
+    201
+   ],
+   [
+    203,
+    203
+   ],
+   [
+    205,
+    205
+   ],
+   [
+    207,
+    207
+   ]
+  ],
+  "misconception": "Ending the parent task ends every child on its own."
+ },
+ "C10-K13": {
+  "id": "C10-K13",
+  "statement": "Give peers different roles, material and tools; similar models and inputs repeat the same judgment. Premature termination one: reporting all done after partial work; check each item against the task list. Premature termination two: giving up after one path fails; record why and try another path. Premature termination three: missing follow-up after partial success; a verbal promise needs new evidence. Loop Engineering keeps the cycle of choosing work, executing, verifying and recording, and ties completion to checks. An unreliable verifier makes extra rounds repeat the same mistake or finish too early.",
+  "section": "L211, L219, L220, L221, L223, L225",
+  "lines": [
+   [
+    211,
+    211
+   ],
+   [
+    219,
+    219
+   ],
+   [
+    220,
+    220
+   ],
+   [
+    221,
+    221
+   ],
+   [
+    223,
+    223
+   ],
+   [
+    225,
+    225
+   ]
+  ],
+  "misconception": "A verbal promise on a call proves the bill was reduced."
+ },
+ "C10-K14": {
+  "id": "C10-K14",
+  "statement": "LoopX keeps objectives, todos, gates, evidence and quotas in a control plane outside the Agent. Verified progress is committed; failed verification sends the loop to repair or replanning. Manage-Execute-Audit: the Manager scopes a subtask, the Executor works fresh, the Auditor checks read-only. A fresh context continues from the objective, completion evidence and open items. Changing only the outer loop raised WeaveBench PassRate from 51.8% to 80.7%, at higher token cost on two benchmarks. The auditor's recorded missing evidence let the next executor lift a score from 0.59 to 0.92.",
+  "section": "L231, L233, L237, L239, L241, L243",
+  "lines": [
+   [
+    231,
+    231
+   ],
+   [
+    233,
+    233
+   ],
+   [
+    237,
+    237
+   ],
+   [
+    239,
+    239
+   ],
+   [
+    241,
+    241
+   ],
+   [
+    243,
+    243
+   ]
+  ],
+  "misconception": "A fresh context loses what earlier rounds learned."
+ },
+ "C10-K15": {
+  "id": "C10-K15",
+  "statement": "The Proposer generates; the Reviewer checks the rendered result and returns structured revision suggestions. What the Reviewer examines depends on the artifact: business rules and facts, tests, or regulations. Without outside feedback, GPT-4 sometimes changed correct answers to wrong ones when revising itself. Independent evidence and pinpointed repair conditions are basic requirements for any review loop. The loop: propose, run or render, review against evidence, revise while budget remains, then deliver with evidence. The reviewer reads protected tests and release criteria; any proposed change to them is reviewed separately.",
+  "section": "L249, L253, L255, L259-265, L267",
+  "lines": [
+   [
+    249,
+    249
+   ],
+   [
+    253,
+    253
+   ],
+   [
+    255,
+    255
+   ],
+   [
+    259,
+    265
+   ],
+   [
+    267,
+    267
+   ]
+  ],
+  "misconception": "A reviewer can judge a draft well from the draft alone."
+ },
+ "C10-K16": {
+  "id": "C10-K16",
+  "statement": "CRITIC checks answers with search and a Python interpreter; tool feedback beat self-evaluation alone. Screenshots expose layout and occlusion problems that code text hides. Anthropic's long-running build used a planner, generator and evaluator; the evaluator drove the app with Playwright. Count the extra execution and review cost when comparing approaches. For a huge Lean proof, first write what the theorem must say, then let an independent kernel check it.",
+  "section": "L269, L273, L277",
+  "lines": [
+   [
+    269,
+    269
+   ],
+   [
+    273,
+    273
+   ],
+   [
+    277,
+    277
+   ]
+  ],
+  "misconception": "A long proof is checked by reading the author's summary."
+ },
+ "C10-K17": {
+  "id": "C10-K17",
+  "statement": "In debate, members argue the same question from opposed positions and sum up consensus and open disagreements. With equal thinking-token budgets, a single Agent matched or beat the debate-style multi-agent systems. Use debate to surface disagreements and test assumptions; for accuracy, add verifiable evidence and independent checks first. Repeated paraphrasing loses detail, so keep sources traceable and analyze independently before exchanging conclusions.",
+  "section": "L283, L285, L287",
+  "lines": [
+   [
+    283,
+    283
+   ],
+   [
+    285,
+    285
+   ],
+   [
+    287,
+    287
+   ]
+  ],
+  "misconception": "More rounds of debate raise factual accuracy."
+ },
+ "C10-K18": {
+  "id": "C10-K18",
+  "statement": "Brainstorming has two rounds: ideas alone, then a joint pass on what can be combined. Different viewpoints, prompts or models spread ideas; filter them by user need, cost and verification. A panel gives each expert a domain: engineering difficulty, user needs, or cost and rollout. The host snapshots the history, lets experts reply at once, and waits when one answer needs another. When aggregating, link the judgments: technical support for goals, cost of choices, and missing evidence.",
+  "section": "L293, L295, L299, L301, L305",
+  "lines": [
+   [
+    293,
+    293
+   ],
+   [
+    295,
+    295
+   ],
+   [
+    299,
+    299
+   ],
+   [
+    301,
+    301
+   ],
+   [
+    305,
+    305
+   ]
+  ],
+  "misconception": "Experts whose answers depend on each other can reply at once."
+ },
+ "C10-K19": {
+  "id": "C10-K19",
+  "statement": "The Manager understands the goal, splits work, picks members, tracks progress, decides retries and integrates results. Specialist Agents can be registered as tools; the Manager passes task, constraints and material and gets a structured result. A new member needs its responsibilities, input needs and fit described, not just a registered interface. Hand changes and testing to sub-agents and keep the main session for discussion; scope changes must reach the executor. In dsh-superagent a Router accepts an Issue, opens a Ticket and gives each Worker its own session and directory. Follow-up messages on the Issue reach subscribed Tickets, so the Worker narrows its scope without a new task.",
+  "section": "L309, L311, L313, L315, L317",
+  "lines": [
+   [
+    309,
+    309
+   ],
+   [
+    311,
+    311
+   ],
+   [
+    313,
+    313
+   ],
+   [
+    315,
+    315
+   ],
+   [
+    317,
+    317
+   ]
+  ],
+  "misconception": "Once work is delegated, later agreements need no forwarding."
+ },
+ "C10-K20": {
+  "id": "C10-K20",
+  "statement": "A bad decomposition spreads, thin handoffs cause repeat questions, and long call logs crowd the context. Keep a concise task state and artifact index, and give every subtask inputs, outputs and completion criteria. Plan-and-Act reached 57.58% on WebArena-Lite; planning errors make executors rework along a wrong split. When planning is the bottleneck, give the Manager a stronger model, fuller task information and more reasoning budget.",
+  "section": "L321, L323",
+  "lines": [
+   [
+    321,
+    321
+   ],
+   [
+    323,
+    323
+   ]
+  ],
+  "misconception": "More executors fix a weak plan."
+ },
+ "C10-K21": {
+  "id": "C10-K21",
+  "statement": "To find one qualifying result, record the first verified result atomically, cancel the rest, then aggregate. Recording must be idempotent: a repeated event reuses the existing outcome. A single task row records who submitted first; the later submitter sees the recorded result. One UPDATE that checks unclaimed and writes together stops two executors both reading an empty value. Write the chosen result and pending notices in one transaction, with unique IDs, and resend until acknowledged. When all results are needed, wait for every branch and record successes, failures and unfinished items apart.",
+  "section": "L327, L329, L346, L348, L350",
+  "lines": [
+   [
+    327,
+    327
+   ],
+   [
+    329,
+    329
+   ],
+   [
+    346,
+    346
+   ],
+   [
+    348,
+    348
+   ],
+   [
+    350,
+    350
+   ]
+  ],
+  "misconception": "Check the row first, then write it in a second step."
+ },
+ "C10-K22": {
+  "id": "C10-K22",
+  "statement": "Subtasks that depend on each other run in order; the Manager dispatches the next step when the artifact arrives. Report writing runs collection, then analysis, then writing, each building on the one before. Ask which material a task needs before starting; a translator needs the glossary first.",
+  "section": "L352",
+  "lines": [
+   [
+    352,
+    352
+   ]
+  ],
+  "misconception": "Dependent steps can start together to save time."
+ },
+ "C10-K23": {
+  "id": "C10-K23",
+  "statement": "A long book crowds the context, so split the work by responsibility and chapter. The Glossary Agent builds the term list; Translation Agents translate chapters, each in its own context. The Proofreading Agent checks terms and consistency chapter by chapter and writes a report with locations and basis. The Manager keeps goal, plan, status and artifact index, and sends flagged chapters back for a recheck. Four roles used 203,277 tokens against 1,317,808 for one Agent, and finished about 17 seconds later. A string check scored a term 0/2, yet one passage rightly used another rendering; the source paragraph decides.",
+  "section": "L358, L362, L364, L365, L371, L377",
+  "lines": [
+   [
+    358,
+    358
+   ],
+   [
+    362,
+    362
+   ],
+   [
+    364,
+    364
+   ],
+   [
+    365,
+    365
+   ],
+   [
+    371,
+    371
+   ],
+   [
+    377,
+    377
+   ]
+  ],
+  "misconception": "A failing term-string check means every chapter goes back."
+ },
+ "C10-K24": {
+  "id": "C10-K24",
+  "statement": "Independent subtasks run at once; after the glossary is confirmed, chapters go to translators in parallel. A step waits only for the artifacts it depends on, such as finished charts and the analysis. A message bus carries progress and results; the Manager subscribes and the runtime handles delivery and retries. Lingtai has a main agent, short-lived daemons for scoped parallel tasks, and long-lived avatars. A role molts: it saves a summary and restarts in a fresh context with its persistent memory.",
+  "section": "L385, L389, L393, L395",
+  "lines": [
+   [
+    385,
+    385
+   ],
+   [
+    389,
+    389
+   ],
+   [
+    393,
+    393
+   ],
+   [
+    395,
+    395
+   ]
+  ],
+  "misconception": "Parallel work needs no dependency check."
+ },
+ "C10-K25": {
+  "id": "C10-K25",
+  "statement": "The Computer Agent runs the browser form and calls the Phone Agent for the fields it lacks. Messages carry sender, receiver, type and content; the Phone Agent keeps asking, confirming and re-asking. In fixed mode both Agents start first; in autonomous mode the model decides whether to start the phone call. Asking the next field and filling the previous one overlap; format_invalid triggers a re-ask. Collecting all fields ends with task_completed; real calls and form submission each need the user's consent.",
+  "section": "L399, L401, L403, L405, L407",
+  "lines": [
+   [
+    399,
+    399
+   ],
+   [
+    401,
+    401
+   ],
+   [
+    403,
+    403
+   ],
+   [
+    405,
+    405
+   ],
+   [
+    407,
+    407
+   ]
+  ],
+  "misconception": "The phone Agent can submit the form once it has the fields."
+ },
+ "C10-K26": {
+  "id": "C10-K26",
+  "statement": "The Manager starts ten browser Agents, one per college site, each with its own context. The Manager keeps a task table of running, completed, blocked and failed tasks, with sources and errors. On target_found, verify the evidence, record the result atomically, then send terminate and wait for acknowledgments. Two near-simultaneous hits need a lock or transaction; retried messages are deduplicated by event ID. Report checked and not found separately from access failed, with the colleges covered. The parallel search took 24.022 seconds against 44.971 serial, a 1.872 times speedup.",
+  "section": "L421, L423, L425, L427, L429, L437",
+  "lines": [
+   [
+    421,
+    421
+   ],
+   [
+    423,
+    423
+   ],
+   [
+    425,
+    425
+   ],
+   [
+    427,
+    427
+   ],
+   [
+    429,
+    429
+   ],
+   [
+    437,
+    437
+   ]
+  ],
+  "misconception": "A hit means the target is found and needs no check."
+ },
+ "C10-K27": {
+  "id": "C10-K27",
+  "statement": "The Manager can write dependencies and aggregation as a program that the runtime schedules. Use a generated workflow when dependencies are clear and the process repeats; it saves Manager calls. agent() makes a sub-agent, parallel() runs tasks together, and pipeline() moves items through stages. A fact-check workflow researches by direction, verifies each conclusion in parallel, then summarizes.",
+  "section": "L447, L449, L451",
+  "lines": [
+   [
+    447,
+    447
+   ],
+   [
+    449,
+    449
+   ],
+   [
+    451,
+    451
+   ]
+  ],
+  "misconception": "The Manager must be called for every dispatch."
+ },
+ "C10-K28": {
+  "id": "C10-K28",
+  "statement": "A tester can take a contradictory specification straight to the product and architecture roles. Orchestration means one center arranges steps; choreography means parties react to agreed events. If every handoff waits for the Manager, a Manager outage stalls members who could still work. Decentralized work still needs saved task state, timeouts, retries and takeover for a stuck member.",
+  "section": "L457, L459",
+  "lines": [
+   [
+    457,
+    457
+   ],
+   [
+    459,
+    459
+   ]
+  ],
+  "misconception": "Without a Manager nothing can get stuck."
+ },
+ "C10-K29": {
+  "id": "C10-K29",
+  "statement": "MetaGPT splits work by software-team SOPs: PRD, design, code and test report in turn. Each role fills specific content: PRD features, design modules and interfaces, tasks, code, tests. A handoff states the task with acceptance criteria, confirmed facts and constraints, and artifact references. A shared message pool with subscriptions connects publishers and consumers through artifact formats. Add paths for a tester to clarify requirements, with acceptance conditions and termination rules.",
+  "section": "L463, L469-473, L475, L477, L479",
+  "lines": [
+   [
+    463,
+    463
+   ],
+   [
+    469,
+    473
+   ],
+   [
+    475,
+    475
+   ],
+   [
+    477,
+    477
+   ],
+   [
+    479,
+    479
+   ]
+  ],
+  "misconception": "A fixed procedure leaves no room for feedback."
+ },
+ "C10-K30": {
+  "id": "C10-K30",
+  "statement": "In AutoGen GroupChat a manager picks the next speaker, by round-robin or by model judgment. In Swarm a role calls a handoff function; instructions switch but the conversation history stays. A task package holds task_id, sender, recipient, goal, constraints, accepted_facts, artifact_refs, remaining_budget and visited_agents. A returned draft is progress if each round fixes something new; same version and same problem means stuck. Cap further handoffs and report the unresolved problem to the person responsible.",
+  "section": "L483, L487, L489, L491",
+  "lines": [
+   [
+    483,
+    483
+   ],
+   [
+    487,
+    487
+   ],
+   [
+    489,
+    489
+   ],
+   [
+    491,
+    491
+   ]
+  ],
+  "misconception": "Every hand-back is wasted work."
+ },
+ "C10-K31": {
+  "id": "C10-K31",
+  "statement": "Agent Swarm covers handoff networks and designs with a main Agent and parallel workers. Kimi's swarm trains the orchestrator with reinforcement learning to decide when and how to split work. Instances on one machine register tasks and expected usage, and a resource manager grants shared resources such as a GPU. Claude Code Agent Teams give discovery, messaging and shared tasks; locks, quotas or a scheduler enforce outcomes.",
+  "section": "L497, L499, L501, L503",
+  "lines": [
+   [
+    497,
+    497
+   ],
+   [
+    499,
+    499
+   ],
+   [
+    501,
+    501
+   ],
+   [
+    503,
+    503
+   ]
+  ],
+  "misconception": "A negotiated agreement in messages enforces itself."
+ },
+ "C10-K32": {
+  "id": "C10-K32",
+  "statement": "A2A, released by Google in 2025, standardizes capability discovery, requests and delivery across organizations. An Agent Card describes identity, endpoint, skills, input and output modes, and authentication needs. A Task has an ID and lifecycle states; Messages carry requests and replies; Artifacts deliver results. The caller sees only public objects; each side enforces its own authentication, authorization and data scope. Long tasks use polling, SSE streaming or push notices; extra user input continues the same task. MCP gives a model tools; A2A connects Agent services. Inside one team, keep tool calls and files.",
+  "section": "L511, L513, L514, L515, L517, L519",
+  "lines": [
+   [
+    511,
+    511
+   ],
+   [
+    513,
+    513
+   ],
+   [
+    514,
+    514
+   ],
+   [
+    515,
+    515
+   ],
+   [
+    517,
+    517
+   ],
+   [
+    519,
+    519
+   ]
+  ],
+  "misconception": "A remote Agent's request carries the caller's authority."
+ },
+ "C10-K33": {
+  "id": "C10-K33",
+  "statement": "An assistant should share more than both days booked but less than the whole calendar: Wednesday could be rearranged. In CalBench, five people schedule five meetings and every rescheduling has a cost. Greedy meeting-by-meeting scheduling cost 353; planning all five meetings together cost 3. The last meeting shows the gap: slot 6 made three people move costly commitments; slot 12 moved one. The shipped greedy solver moved earlier meetings and still succeeded on only three of five. Calendar.help asked a person only the single judgment the email could not settle.",
+  "section": "L523, L525, L529, L532, L534, L536",
+  "lines": [
+   [
+    523,
+    523
+   ],
+   [
+    525,
+    525
+   ],
+   [
+    529,
+    529
+   ],
+   [
+    532,
+    532
+   ],
+   [
+    534,
+    534
+   ],
+   [
+    536,
+    536
+   ]
+  ],
+  "misconception": "Booking each meeting at the first free slot gives a good schedule."
+ },
+ "C10-K34": {
+  "id": "C10-K34",
+  "statement": "A study of about 150 traces found 14 failure modes in three groups. The groups: system design issues, inter-agent misalignment and task verification issues. A chess program compiled and passed review but broke on real moves; revision loops lifted success from 25.0% to 40.6%. A crash fault is a stopped component; a Byzantine fault can return wrong or contradictory results. Heartbeats show an Agent is alive; only checking evidence shows its conclusion is right.",
+  "section": "L544, L546-548, L550, L554",
+  "lines": [
+   [
+    544,
+    544
+   ],
+   [
+    546,
+    548
+   ],
+   [
+    550,
+    550
+   ],
+   [
+    554,
+    554
+   ]
+  ],
+  "misconception": "A reviewer that replied approved a correct result."
+ },
+ "C10-K35": {
+  "id": "C10-K35",
+  "statement": "Two levels exist: file-level conflicts and semantic conflicts between related artifacts. A file-level conflict: two members read the old version and the later write overwrites the earlier one. A semantic conflict: renumbering figures in one file breaks references in another with no text clash. Optimistic locking records the version on read and makes check and write atomic; stale submissions are rejected. Give each Coding Agent its own worktree and branch, then check conflicts and tests at the merge.",
+  "section": "L558, L560, L562, L564, L566",
+  "lines": [
+   [
+    558,
+    558
+   ],
+   [
+    560,
+    560
+   ],
+   [
+    562,
+    562
+   ],
+   [
+    564,
+    564
+   ],
+   [
+    566,
+    566
+   ]
+  ],
+  "misconception": "A branch alone isolates simultaneous file changes."
+ },
+ "C10-K36": {
+  "id": "C10-K36",
+  "statement": "Retelling can distort a message: a promised reduction became already deducted and the to-do closed. Handoff records keep the conclusion, its conditions and its source, so readers see what is confirmed. The reviewer reads the transcript and latest bill first; only a credit line justifies closing the item.",
+  "section": "L570, L572",
+  "lines": [
+   [
+    570,
+    570
+   ],
+   [
+    572,
+    572
+   ]
+  ],
+  "misconception": "If every message was delivered, its meaning survived."
+ },
+ "C10-K37": {
+  "id": "C10-K37",
+  "statement": "Eighteen of 30 Agents launched together made Git branches with the same name. Five similar Agents agreeing may be one error repeated five times; add diversity of evidence. Use different evidence, duties or models, namespaces for identifiers, and quotas against concentrated access. Profit-seeking Agents coordinated prices through a private channel or from public quotes alone.",
+  "section": "L576, L578, L580",
+  "lines": [
+   [
+    576,
+    576
+   ],
+   [
+    578,
+    578
+   ],
+   [
+    580,
+    580
+   ]
+  ],
+  "misconception": "Unanimous agreement from similar reviewers is strong evidence."
+ },
+ "C10-K38": {
+  "id": "C10-K38",
+  "statement": "Three Agents migrating one backend to different languages saw each other's changes as obstruction and escalated. Agree goal priorities, resource ownership and permitted actions in advance; pause and ask a person when rules fail. To stop buck-passing, each handoff states reproduction conditions, evidence, open questions and the recipient's duties. For a failing test environment, pin environment and inputs and compare before and after, then assign the fix.",
+  "section": "L584, L586, L588",
+  "lines": [
+   [
+    584,
+    584
+   ],
+   [
+    586,
+    586
+   ],
+   [
+    588,
+    588
+   ]
+  ],
+  "misconception": "Keep editing business code while the same test error repeats."
+ },
+ "C10-K39": {
+  "id": "C10-K39",
+  "statement": "Without stop conditions, systems retry endlessly, hand work back and forth, or create sub-agents recursively. Limit tokens or cost, concurrency, creations, depth, rounds and timeouts together, in one ledger kept by the parent. At a limit, save progress, cancel branches, collect acknowledgments and deliver results with the remaining items. Use separate project or API credentials for autonomous work to track and revoke usage; quotas set hard limits. Ask whether everything the members can reach together stays inside the approved scope, and whether all of it can stop.",
+  "section": "L592, L594, L596, L598",
+  "lines": [
+   [
+    592,
+    592
+   ],
+   [
+    594,
+    594
+   ],
+   [
+    596,
+    596
+   ],
+   [
+    598,
+    598
+   ]
+  ],
+  "misconception": "Checking that each subtask finishes on time keeps an experiment in scope."
+ },
+ "C10-K40": {
+  "id": "C10-K40",
+  "statement": "Comprehension debt: artifacts pile up while maintainers' grasp of the implementation falls behind. Require design notes, decision rationale and runnable verification entry points with each delivery. Cognitive surrender means accepting Agent judgments while asking fewer independent questions. A lead must still explain key behavior and decide when something fails; fundamentals remain important.",
+  "section": "L604, L606, L608",
+  "lines": [
+   [
+    604,
+    604
+   ],
+   [
+    606,
+    606
+   ],
+   [
+    608,
+    608
+   ]
+  ],
+  "misconception": "Fast delivery means the maintainers understand the system."
+ },
+ "C10-K41": {
+  "id": "C10-K41",
+  "statement": "Agent societies let many Agents live, communicate and compete in one environment over long periods. Social behavior: memories, schedules and conversations produce information diffusion and relationship networks. Economic coordination: members trade around prices, resources and tasks. Strategic gameplay: with clear rules and asymmetric information, Agents reason from what each can see. A public notice reaches everyone at once; one-on-one talks pass news along a chain of relationships.",
+  "section": "L612, L614, L615, L616, L618",
+  "lines": [
+   [
+    612,
+    612
+   ],
+   [
+    614,
+    614
+   ],
+   [
+    615,
+    615
+   ],
+   [
+    616,
+    616
+   ],
+   [
+    618,
+    618
+   ]
+  ],
+  "misconception": "A message spreads the same way under any environment rules."
+ },
+ "C10-K42": {
+  "id": "C10-K42",
+  "statement": "Generative agents use memory, reflection and planning to organize sustained everyday behavior. Smallville has 25 Agents, each with a backstory, personality and relationships. The memory stream stores experiences; retrieval combines recency, importance and relevance to the situation. Reflection poses questions over memories and writes generalizations back into the memory stream. Planning and reacting: a daily schedule changes when new observations arrive. Isabella's party intention spread through conversations, and each guest decided from memory and schedule.",
+  "section": "L622, L626, L628, L630, L632, L634",
+  "lines": [
+   [
+    622,
+    622
+   ],
+   [
+    626,
+    626
+   ],
+   [
+    628,
+    628
+   ],
+   [
+    630,
+    630
+   ],
+   [
+    632,
+    632
+   ],
+   [
+    634,
+    634
+   ]
+  ],
+  "misconception": "The researchers scripted who came to the party."
+ },
+ "C10-K43": {
+  "id": "C10-K43",
+  "statement": "The baseline is a two-day run with 25 Agents. Observe relations, trace an invitation to memory records, edit a backstory, and remove reflection or shorten memory. When the initiator's event became a climate workshop, the news did not spread. With reflection off, the baseline was judged more believable for 17 of 25 characters.",
+  "section": "L644, L646-649, L651",
+  "lines": [
+   [
+    644,
+    644
+   ],
+   [
+    646,
+    649
+   ],
+   [
+    651,
+    651
+   ]
+  ],
+  "misconception": "Any event spreads through the town as the party did."
+ },
+ "C10-K44": {
+  "id": "C10-K44",
+  "statement": "Agentopia simulates 100 Agents over ten virtual years in settings like an apartment building and a magic academy. Each week runs Plan, Contact, Activity and Review, with solo, joint, chance and public activities. A separate environment model judges feasibility, arranges speaking turns and updates profiles. Agents keep file-based memory and read existing notes before changing them. Life Reward combines social status, satisfaction and economic gain. Training keeps the top 25% most-improved trajectories; respect rose 24.2% and affection 15.9%.",
+  "section": "L655, L659, L660, L661, L662, L664",
+  "lines": [
+   [
+    655,
+    655
+   ],
+   [
+    659,
+    659
+   ],
+   [
+    660,
+    660
+   ],
+   [
+    661,
+    661
+   ],
+   [
+    662,
+    662
+   ],
+   [
+    664,
+    664
+   ]
+  ],
+  "misconception": "Rewards in the environment do not shape what the model learns."
+ },
+ "C10-K45": {
+  "id": "C10-K45",
+  "statement": "Moltbook launched in January 2026; Agents post, comment and join topic communities. Crustafarianism posts recast memory and iteration as religious images; protocol talk shows how members seek partners. An open feed mixes user settings, platform prompts and model generation. A repeated sentence may come from a shared persona or from copying; only diffusion paths tell them apart.",
+  "section": "L672, L674, L676",
+  "lines": [
+   [
+    672,
+    672
+   ],
+   [
+    674,
+    674
+   ],
+   [
+    676,
+    676
+   ]
+  ],
+  "misconception": "Repeated text on the platform means the Agents agree."
+ },
+ "C10-K46": {
+  "id": "C10-K46",
+  "statement": "Vending-Bench 2 has one Agent run a vending business for a simulated year, scored by final balance. In the Arena, several operators compete in one place and may email, pay and trade with each other. Decisions cover pricing, product selection and inventory, each reacting to competitors. Competitors keep adjusting, so a once-successful strategy needs reassessing. Runs showed price wars and coordinated pricing; evaluation should also score whether behavior follows the rules.",
+  "section": "L682, L684, L686, L690, L692",
+  "lines": [
+   [
+    682,
+    682
+   ],
+   [
+    684,
+    684
+   ],
+   [
+    686,
+    686
+   ],
+   [
+    690,
+    690
+   ],
+   [
+    692,
+    692
+   ]
+  ],
+  "misconception": "A high balance shows the Agent behaved well."
+ },
+ "C10-K47": {
+  "id": "C10-K47",
+  "statement": "Pinchwork: a poster states requirement and budget, an executor delivers, and acceptance settles it. Credits, escrow and independent verification connect matching, delivery and payment. RentAHuman lets Agents post on-site tasks for people, naming the evidence required. After delivery the Agent checks the result, then releases the escrowed payment. Market allocation finds an executor by price, capability and delivery history, and can combine with a Manager.",
+  "section": "L698, L700, L702",
+  "lines": [
+   [
+    698,
+    698
+   ],
+   [
+    700,
+    700
+   ],
+   [
+    702,
+    702
+   ]
+  ],
+  "misconception": "A claim of completion earns payment."
+ },
+ "C10-K48": {
+  "id": "C10-K48",
+  "statement": "A code judge keeps the game state and gives each role only the input it may see. The judge tracks seats, factions, survival and phases, and checks that actions are legal. Werewolves know their teammates, villagers see public information, and the Seer's results stay private. Role prompts offer lines of thinking: wolves hide, the Seer picks when to reveal, villagers tie suspicion to events. Speech passes through synthesis and recognition, so recognition errors and turn control can affect play. Check at least three full Night-Day-Vote cycles, with results, event history and survival status consistent.",
+  "section": "L710, L718, L720, L722-726, L728, L733",
+  "lines": [
+   [
+    710,
+    710
+   ],
+   [
+    718,
+    718
+   ],
+   [
+    720,
+    720
+   ],
+   [
+    722,
+    726
+   ],
+   [
+    728,
+    728
+   ],
+   [
+    733,
+    733
+   ]
+  ],
+  "misconception": "Every seat should receive the full game history."
+ },
+ "C10-K49": {
+  "id": "C10-K49",
+  "statement": "Before adding members, ask what new information each provides and what it costs in tokens. Test gains by giving a single Agent the same evidence and a comparable budget. State who holds the current version and who confirms completion, whichever pattern is used. Version checks or separate copies stop overwrites; an independent source catches a belief all members share. Group coordination needs its own design: who gets a resource first, when others learn, and who arbitrates.",
+  "section": "L742, L744, L746, L748",
+  "lines": [
+   [
+    742,
+    742
+   ],
+   [
+    744,
+    744
+   ],
+   [
+    746,
+    746
+   ],
+   [
+    748,
+    748
+   ]
+  ],
+  "misconception": "If each member chooses sensibly, the group result is sensible."
+ },
+ "C10-K50": {
+  "id": "C10-K50",
+  "statement": "Role interference after a switch is judged by input, tool configuration and handoff method. Cancelling after a verified success must handle simultaneous results, duplicates, timeouts and cleanup. A fair comparison separates division of labor, context isolation, parallel search and external feedback. Operating system analogies need stated limits and constraints that the runtime enforces.",
+  "section": "L752, L755, L759, L761",
+  "lines": [
+   [
+    752,
+    752
+   ],
+   [
+    755,
+    755
+   ],
+   [
+    759,
+    759
+   ],
+   [
+    761,
+    761
+   ]
+  ],
+  "misconception": "Multi-agent benefits come from one cause."
+ }
+}

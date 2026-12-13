@@ -1,0 +1,110 @@
+{
+  "chapter": "ch10",
+  "family": "retry-ledger",
+  "cases": [
+    {
+      "id": "C10-S030-1",
+      "tag": "retry-ledger",
+      "rules": [
+        "C10-K21"
+      ],
+      "ask": "Each notice reaches the branch in order. What does the log do with each one, and how many actions really run?",
+      "rule": "A notice resent after a lost acknowledgment carries its original ID, so the branch returns the first handling and does not act again. A notice with no ID is new. The same ID with a different payload is rejected. Every notice is recorded.",
+      "retentionHours": 168,
+      "story": "The Manager restarted before it saw acknowledgments, so it resent some cancel notices.",
+      "requests": [
+        {
+          "id": "r1",
+          "key": "evt-31",
+          "args": "cancel branch B",
+          "hour": 0
+        },
+        {
+          "id": "r2",
+          "key": "evt-31",
+          "args": "cancel branch B",
+          "hour": 0
+        },
+        {
+          "id": "r3",
+          "key": "evt-32",
+          "args": "cancel branch C",
+          "hour": 0
+        },
+        {
+          "id": "r4",
+          "key": null,
+          "args": "cancel branch C",
+          "hour": 1
+        },
+        {
+          "id": "r5",
+          "key": "evt-32",
+          "args": "cancel branch C",
+          "hour": 1
+        },
+        {
+          "id": "r6",
+          "key": "evt-33",
+          "args": "cancel branch D",
+          "hour": 2
+        }
+      ]
+    },
+    {
+      "id": "C10-S030-2",
+      "tag": "retry-ledger",
+      "rules": [
+        "C10-K21"
+      ],
+      "ask": "Each notice reaches the branch in order. What does the log do with each one, and how many actions really run?",
+      "rule": "A notice resent after a lost acknowledgment carries its original ID, so the branch returns the first handling and does not act again. A notice with no ID is new. The same ID with a different payload is rejected. Every notice is recorded.",
+      "retentionHours": 168,
+      "story": "Two searchers both reported a hit, and one event ID was reused for a different result.",
+      "requests": [
+        {
+          "id": "q1",
+          "key": "evt-41",
+          "args": "record winner A",
+          "hour": 0
+        },
+        {
+          "id": "q2",
+          "key": "evt-41",
+          "args": "record winner A",
+          "hour": 0
+        },
+        {
+          "id": "q3",
+          "key": "evt-41",
+          "args": "record winner B",
+          "hour": 1
+        },
+        {
+          "id": "q4",
+          "key": "evt-42",
+          "args": "terminate branch 3",
+          "hour": 1
+        },
+        {
+          "id": "q5",
+          "key": "evt-42",
+          "args": "terminate branch 3",
+          "hour": 2
+        },
+        {
+          "id": "q6",
+          "key": null,
+          "args": "terminate branch 3",
+          "hour": 2
+        },
+        {
+          "id": "q7",
+          "key": "evt-43",
+          "args": "terminate branch 4",
+          "hour": 3
+        }
+      ]
+    }
+  ]
+}

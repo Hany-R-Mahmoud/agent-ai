@@ -1,0 +1,40 @@
+{
+  "chapter": "ch10",
+  "family": "delegate",
+  "answers": [
+    {
+      "id": "C10-S013-1",
+      "decision": "sub_agent"
+    },
+    {
+      "id": "C10-S013-2",
+      "decision": "main_agent"
+    },
+    {
+      "id": "C10-S028-1",
+      "missing": [
+        "constraints",
+        "ambiguityHandling"
+      ]
+    },
+    {
+      "id": "C10-S028-2",
+      "missing": [
+        "returnFormat"
+      ]
+    },
+    {
+      "id": "C10-S051-1",
+      "missing": [
+        "unresolvedQuestions"
+      ]
+    },
+    {
+      "id": "C10-S051-2",
+      "missing": [
+        "evidenceLocations",
+        "unresolvedQuestions"
+      ]
+    }
+  ]
+}

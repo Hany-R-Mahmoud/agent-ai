@@ -1,0 +1,60 @@
+{
+ "id": "budget-cost",
+ "heading": "Swarms, Budgets and Costs",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Anthropic's 2026 security research provides a case of collaborative search: 45 Agents shared findings through a common forum, reviewed one another's work, and had the results arbitrated by an independent Agent. According to the report, the collaborative swarm consumed 27 million tokens and found 266 vulnerabilities; the independent parallel setup consumed 6.5 million tokens and found 21. The forum let members build on others' findings and see which directions someone was already working on. The collaborative group also used about four times as many tokens, so the gap between 266 and 21 reflects differences in both communication and computational investment.<sup class=\"fn\" data-fn=\"anthropic-multiagent-2026\"></sup></p>",
+   "lines": [
+    68,
+    68
+   ],
+   "notes": [
+    "anthropic-multiagent-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In mathematical research, how can several teams be made to explore genuinely different routes? The three-dimensional Navier–Stokes equations describe the motion of viscous fluids. Given smooth initial conditions, does the solution stay smooth forever? OpenAI assigned two opposing goals to different groups: some tried to prove smoothness, while others tried to construct a counterexample. Each group first explored on its own; the team then used Codex to pool intermediate results so that other groups could follow promising leads. The group that found the counterexample had about ten thousand Agents working concurrently. The team reported that about 88 hours passed from the launch of the first Agents to the discovery of the proof, and another 17 hours went into Lean formalization and verification. The counterexample carries an important condition: a fluid subject to a smooth external force can still develop a singularity in finite time. On this basis, the team gave counterexamples for statements C and D of the Clay Mathematics Institute problem description; without the external force, it would be a different problem. When designing this kind of search, first write down which results are sufficient to answer the original question, give competing conjectures to different groups, and set aside separate time for final verification.<sup class=\"fn\" data-fn=\"ch10-ns-search\"></sup></p>",
+   "lines": [
+    72,
+    72
+   ],
+   "notes": [
+    "ch10-ns-search"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>How does the step budget affect performance?</strong> Suppose a task allows 30 steps: the Agent has to fit planning, the core implementation, and essential verification into a tight schedule. With 300 steps, it has room to compare more approaches and to test and revise more thoroughly. To make good use of these resources, the Agent also needs to know its total and remaining budget, and plan the depth of its exploration accordingly.</p>",
+   "lines": [
+    76,
+    76
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Google studied this question in its 2025 paper <em>Budget-Aware Tool-Use Enables Effective Agent Scaling</em>: an Agent without budget awareness may quickly settle into shallow search, and even with more steps available, its performance struggles to improve further. In 2026, BAVT (Budget-Aware Value Tree Search) went further by combining value estimation with the remaining budget at each search step, adjusting the weight given to exploration and exploitation. When the budget is ample, the Agent can compare more directions; as it approaches the limit, it concentrates resources on the promising branches.</p>",
+   "lines": [
+    78,
+    78
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the manager pattern, this means the Manager should allocate steps according to task difficulty and adjust them as work progresses: deliver simple tasks quickly, reserve room for verification and revision in complex ones, and when blocked, first locate the cause before deciding whether to supply more information, increase the budget, or take a different path.</p>",
+   "lines": [
+    80,
+    80
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Parallel exploration can shorten wall-clock time, and repeated review can improve the artifact, but both increase model calls and communication overhead. I use a well-tuned single Agent as the baseline and expand collaboration only when the quality gains or time savings from additional members are large enough to cover the costs of communication, duplicated computation, and maintenance.</p>",
+   "lines": [
+    82,
+    82
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "decentralized",
+ "heading": "Decentralized Pattern",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>With a Manager available, why let members decide for themselves whom to turn to? Imagine a tester who receives a freshly written module and discovers that the product requirements and the interface specification interpret the same field in two different ways. The tester can take the contradiction straight to the product and architecture roles, have each explain its reasoning, and resume testing once the specification has been fixed. This is division of labor, and also a form of checks and balances. The engineer delivering a module, the architect consulting the product role, and the tester raising an objection can each initiate the next step. When frequent negotiation is needed, waiting for a Manager to relay every item holds up the work.</p>",
+   "lines": [
+    457,
+    457
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In microservices terminology, having one center arrange the steps is called <strong>orchestration</strong>, while having each party pick up the work on its own in response to agreed events is called <strong>choreography</strong>. There is also a practical difference: if every handoff has to wait for the Manager, then once its model service stops responding, the other members cannot get their next task even if they are still able to work. Decentralized coordination reduces this dependency; but if the member meant to take over is itself stuck in a tool call, persistently stored task state, timeouts, retries, and takeover mechanisms are still needed to let another member know where to pick up.</p>",
+   "lines": [
+    459,
+    459
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The three designs below each use a different handoff mechanism: subscribing to messages by artifact, selecting the next speaker in a group chat, or having the current member name whom to hand off to.</p>",
+   "lines": [
+    461,
+    461
+   ]
+  }
+ ]
+}

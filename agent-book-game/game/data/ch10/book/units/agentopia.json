@@ -1,0 +1,73 @@
+{
+ "id": "agentopia",
+ "heading": "Agentopia: A Decade-Long Life Simulation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Agentopia extends social simulation to ten years of virtual time. One hundred Agents, in world settings such as an apartment building, a magic academy, and a high school, pursue personal growth, develop relationships, and manage their careers and finances. The longer time span lets researchers observe changes in relationships, status, and life goals, and then use those experiences to train models.<sup class=\"fn\" data-fn=\"agentopia-2026\"></sup></p>",
+   "lines": [
+    655,
+    655
+   ],
+   "notes": [
+    "agentopia-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>It organizes the simulation through four designs.</p>",
+   "lines": [
+    657,
+    657
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Weekly progression.</strong> Each week passes through Plan, Contact (reaching out and negotiating schedules), Activity, and Review in turn. Activities can be solo, joint, chance encounters, or public. Joint activities are negotiated through invitations between members, and the environment also arranges chance encounters so that characters who have not yet met can make contact. Organizing activity by the week concentrates computation on social interaction and long-term decisions.</li></ul>",
+   "lines": [
+    659,
+    659
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Generative environment.</strong> A separate environment model judges whether actions are feasible, generates feedback, arranges speaking turns in multi-party conversations, and checks replies against role requirements. At year's end, it updates character profiles and handles matters such as job applications. The Agents' actions and the environment's rulings together drive changes in state.</li></ul>",
+   "lines": [
+    660,
+    660
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>File-based memory.</strong> Each Agent manages its personal notes and its understanding of acquaintances, choosing for itself what to keep, update, or discard. Existing records are read before being modified, which reduces losses from overwriting old information.</li></ul>",
+   "lines": [
+    661,
+    661
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Life Reward.</strong> Using the hierarchy of needs as a design prior, it combines social status, subjective satisfaction, and economic gain. Social status is computed as a weighted PageRank based on the affection and respect ratings of other members, taking mutually cherished relationships into account; satisfaction tracks emotional, material, social, and self-esteem dimensions, with penalties for remaining below a threshold for long periods; and economic gain is based on the change in net assets at year's end. Scores are generated on the environment side.</li></ul>",
+   "lines": [
+    662,
+    662
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For training, the researchers compute an advantage from the improvement in each Agent's Life Reward relative to its own past, select the trajectories of the 25% of Agents that improved most, and fine-tune through rejection sampling. The paper reports that after training, the respect and affection metrics obtained in the simulation rose by 24.2% and 15.9% respectively, and the downstream role-playing benchmark CoSER Test improved by 15.6%.</p>",
+   "lines": [
+    664,
+    664
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Simulated societies thus also become a data source for the experiential learning of Chapter 9. I value this direction's potential to keep supplying training data: changing roles, relationships, and task conditions generates new interaction experience. Because training samples are drawn from the characters whose Life Reward improved most, the scoring rules in the environment also determine which kinds of behavior the model learns most often. Whether the model can apply these behaviors in new scenarios can be tested on separate role-playing tasks.</p>",
+   "lines": [
+    666,
+    666
+   ]
+  }
+ ]
+}

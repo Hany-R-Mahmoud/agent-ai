@@ -1,0 +1,33 @@
+{
+ "id": "mode3",
+ "heading": "Failure Mode Three: Homogeneous Convergence",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Several members working independently may also make the same wrong choice. In Anthropic's experiment, 18 of 30 Agents launched at the same time created Git branches with the same name; different members in a writing task also came up with the same title.<sup class=\"fn\" data-fn=\"anthropic-multiagent-2026\"></sup> A shared model, similar inputs, and the same runtime framework make decisions correlated. The unanimous opinion of five similar Agents may simply be the same error repeated five times; when adding more reviewers, the diversity of evidence and analytical perspectives should be increased along with them.</p>",
+   "lines": [
+    576,
+    576
+   ],
+   "notes": [
+    "anthropic-multiagent-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Members can be given different evidence, responsibilities, or models, and namespaces can be used to isolate resource identifiers. Concurrency quotas and rate limits then control concentrated access, preventing large numbers of identical decisions from hitting shared services at the same time.</p>",
+   "lines": [
+    578,
+    578
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Bertrand pricing experiment in the same study shows another kind of convergence: profit-seeking Agents can coordinate prices through a private channel, and can also arrive at coordinated behavior from public price quotes alone.</p>",
+   "lines": [
+    580,
+    580
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "id": "peer",
+ "heading": "Peer Collaboration and Loop Engineering",
+ "blocks": [
+  {
+   "kind": "h",
+   "html": "<h3>Peer Collaboration Pattern: Mutual Checks and Iterative Improvement</h3>",
+   "lines": [
+    209,
+    209
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Peer collaboration usually involves two or three Agents exchanging views and revising an artifact around the same task. When designing it, first give the members different responsibilities, materials, and tools, let them judge independently, and then aggregate the results. For example, a generator focuses on implementation while a reviewer focuses on tests and user requirements, or members from different specialties each check the constraints of their own domain. The more similar the models, inputs, and workflows, the more likely the members are to repeat the same judgment, so differences in perspective and evidence must be designed in deliberately.<sup class=\"fn\" data-fn=\"anthropic-multiagent-2026\"></sup></p>",
+   "lines": [
+    211,
+    211
+   ],
+   "notes": [
+    "anthropic-multiagent-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For tasks that involve repeatedly improving the same artifact, I recommend starting with peer collaboration among two or three members. Once roles, handoff contents, and stop conditions are clear, a testable loop can be built, and little coordination work is needed early on.</p>",
+   "lines": [
+    213,
+    213
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Loop Engineering</h4>",
+   "lines": [
+    215,
+    215
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Peer collaboration can help with a common problem: <strong>premature termination</strong>. Taking programming and errands that an assistant runs with customer service on the user's behalf as examples, premature termination can be spotted in three kinds of records.</p>",
+   "lines": [
+    217,
+    217
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Claiming everything is done after only partial completion.</strong> A Coding Agent writes the code but skips the tests and deployment checks; a user asks an assistant to take care of two errands, and after finishing the first it reports that everything has been handled. Each item must be checked against the task list for evidence that it was completed.</li></ul>",
+   "lines": [
+    219,
+    219
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Giving up early after one path fails.</strong> A merchant may ask for documents to be submitted through a form instead, or for attachments to be sent to a designated email address. On receiving such a reply, the assistant can continue the errand through the channel the merchant accepts. The reason for the failure must be recorded, along with a judgment of which other paths are worth trying.</li></ul>",
+   "lines": [
+    220,
+    220
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Missing follow-up steps after partial success.</strong> If a merchant agrees to a refund but still requires the user to confirm it in the app, the assistant needs to explain this step and the conditions for completing it. Take a bill reduction: when the customer-service representative agrees verbally on the phone, the assistant can confirm to the user that this negotiation secured a commitment. The call record can prove what the representative said, but whether the later bill honors it requires new evidence. The reviewer should state separately what has been achieved, who still needs to do what, and which results cannot yet be seen.</li></ul>",
+   "lines": [
+    221,
+    221
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>All three problems require the completion criteria to be tied to checkable results. <strong>Loop Engineering</strong> is concerned with keeping an Agent cycling through &quot;determine the next piece of work—execute—verify—record progress,&quot; and deciding from the result whether to continue, wait, hand off, or finish. Engineers need to design the task source, the verification method, the persistent state, and the stop conditions. Human work expands accordingly: from writing prompts for a single call to designing loops that can keep a task moving. In June 2026, Addy Osmani used this name to discuss this set of practices and cited Boris Cherny's experience that the focus of the work is gradually shifting to designing the loops that drive Agents.<sup class=\"fn\" data-fn=\"loop-engineering-2026\"></sup></p>",
+   "lines": [
+    223,
+    223
+   ],
+   "notes": [
+    "loop-engineering-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>In loops like these, I believe the verifier is often the key bottleneck.</strong> If verification is unreliable, adding more rounds may simply lead the system to repeat the same kind of mistake or to declare completion too early. Test results, business state, and user confirmation each provide grounds for completion within their own scope; a failed verification becomes the input to the next round of revision.</p>",
+   "lines": [
+    225,
+    225
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Practice comes before naming. Before the name Loop Engineering caught on, my team and I were already using loops and verification at Pine AI to deal with premature termination. Proposer–Reviewer is one common way to organize such loops, discussed further below.</p>",
+   "lines": [
+    227,
+    227
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "exp10-1",
+ "heading": "Experiment 10-1: System Prompt or Skill",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 10-1 ★★: Multi-role switching in shared context—system prompt versus Skill</strong></p>",
+   "lines": [
+    101,
+    101
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Both paths use the same model, user task, tool implementations, role procedures, and shared history. The introductory demo asks the Agent to find China's new-energy vehicle sales for 2021–2023, calculate the compound annual growth rate (CAGR), and write an investor summary of no more than 120 Chinese characters.</p>",
+   "lines": [
+    103,
+    103
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Path 1: System-prompt switching.</strong> Set up five roles: <code>triage</code> (gathering requirements), <code>research</code>, <code>coding</code>, <code>data_analysis</code>, and <code>writing</code>. Triage is the entry point, and each role sees its own dedicated tools plus <code>transfer_to_agent</code>. On handoff, the history is kept, the target role's prompt and tool set are loaded, and execution continues.</p>",
+   "lines": [
+    105,
+    105
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Path 2: Loading a Skill.</strong> The system prompt and the full tool set stay fixed throughout the session. The model calls <code>load_skill(name)</code> to obtain the role procedure; the content is added to the shared history as a tool result, and the original prefix is preserved. The Harness checks every tool call against permission rules.</p>",
+   "lines": [
+    107,
+    107
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Both implementations read the same <code>SKILL.md</code>. Before and after one role handoff, capture one request sent to the model in each path, and look at which message the procedure appears in and which part of the prefix can still be reused. Then check the two summaries: are the sales sources credible? From the end of 2021 to the end of 2023 there are two growth periods—was the CAGR calculated correctly?</p>",
+   "lines": [
+    109,
+    109
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The formal comparison includes a stricter briefing task limited to 160 characters that must also keep two source URLs. Given the same eight steps, the role-switching group spent three calls counting characters, yet its draft still ran to 206 characters, and it also failed to use the calculation tool the task specified. The Skill-loading group calculated the growth rate from the sales of the first and last years and loaded the writing procedure only at the eighth step. By then it had passed through every role it needed to, but the user had still not received a summary. Both trajectories ended by hitting the step limit.</p>",
+   "lines": [
+    111,
+    111
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Running both implementations on the same 30 tasks and checking the deliverables programmatically, the Skill-loading group passed 15 and the system-prompt-switching group passed 2. Compared task by task, however, the former had 6,855 more uncached input tokens and took about 4.4 seconds longer (both are medians of paired differences). In this run the provider reported zero cached input tokens for both groups' requests. Both groups passed all six instruction-following boundary tests, yet their pass rates on complete tasks differed widely.</p>",
+   "lines": [
+    113,
+    113
+   ],
+   "quote": true
+  }
+ ]
+}

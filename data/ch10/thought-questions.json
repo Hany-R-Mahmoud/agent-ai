@@ -1,0 +1,745 @@
+{
+  "source": "book/reference-answers-ch10.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076 (questions at chapter10.md lines 752-762)",
+  "rule": "Save your own answer to reveal the reference answer.",
+  "questions": [
+    {
+      "id": "C10-Q1",
+      "stars": 2,
+      "question": "After a role switch, a code reviewer carries over the context of the requirements-analysis stage and keeps talking mostly about requirements. How can this kind of role interference be detected? How should the input, tool configuration, and handoff method be adjusted?",
+      "referenceAnswer": "Suppose the requirements analyst has just been discussing \"what prompt should appear when an empty file is imported,\" and the code change misses the empty-file branch. Look first at the model request right after the handoff: which version of the code did the reviewer receive, which tools, and what task? If it cannot read the change at all, supply the handoff material first. If it can, check whether it opened the relevant code, verified the interface and error handling, and pointed out the missing test. The mere appearance of \"empty file\" in the reply is weak evidence either way: it may be restating the requirement or reporting a defect.\n\nRun three controlled trials on the same change. The first keeps the full discussion; the second condenses the discussion into a handoff note stating the current responsibility, the requirement basis, and the items to check; the third opens a separate context and supplies only the code, requirements, and test material needed for review. Fix the model, tools, and budget, and compare which defects each group found, which requirement it missed, and how many calls it took. If the problem lies in the tool configuration, then adjust only the tools the reviewer sees, with permissions still checked by the Harness.",
+      "bookLine": 752,
+      "relatedUnits": [
+        "shared-collab",
+        "exp10-1",
+        "peer"
+      ],
+      "keyPoints": [
+        {
+          "text": "Look at the request right after the handoff: which code version, tools and task did the reviewer get?",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "If the reviewer cannot read the change, fix the handoff material first.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "The words empty file in a reply are weak evidence: they may restate a requirement or report a defect.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Run three trials: full discussion, a short handoff note, and a separate context with only code, requirements and tests.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "Fix model, tools and budget; compare defects found, requirements missed and calls used.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "If tools are the cause, change only the tools the reviewer sees; the Harness still checks permissions.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-Q2",
+      "stars": 2,
+      "question": "The Manager's task decomposition misses a dependency, causing several sub-agents to redo their work. How can the quality of a decomposition be evaluated, and how can problems in the plan be discovered and corrected during execution?",
+      "referenceAnswer": "The decomposition should list each subtask's inputs, outputs, dependencies, owner, and acceptance conditions, and be checked for coverage of the original requirements. Before execution, verify that the interfaces and resources are available and run small-scale trials on high-risk dependencies; during execution, use milestones and feedback from sub-agents to find missing conditions, update the plan version, and notify affected members. Evaluate planning quality by rework rate, blocking time, missed requirements, and the final outcome. Once the bottleneck is confirmed to be in decomposition, give the Manager a stronger model, complete task information, and enough reasoning budget first. A bad decomposition makes several executors redo work together, so simply adding executors rarely solves the problem.\n\nFor example, the translator has already translated three sections before the glossary is finalized. Add \"glossary version\" to the task inputs, find the passages that used the old version, and redo only the affected parts. In the next decomposition, let work that does not depend on the glossary go first, and give the translator an entry point where version changes are visible.",
+      "bookLine": 753,
+      "relatedUnits": [
+        "decomposition",
+        "manager-intro",
+        "exp10-2"
+      ],
+      "keyPoints": [
+        {
+          "text": "List each subtask's inputs, outputs, dependencies, owner and acceptance conditions, and check coverage of the requirements.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Before running, verify interfaces and resources and trial high-risk dependencies at small scale.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "During execution, use milestones and sub-agent feedback to update the plan version and tell affected members.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Measure planning by rework rate, blocking time, missed requirements and the final outcome.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "If decomposition is the bottleneck, strengthen the Manager first; adding executors rarely helps.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "text": "Add the glossary version to the task inputs and redo only the passages that used the old one.",
+          "lines": [
+            [
+              17,
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-Q3",
+      "stars": 2,
+      "question": "In decentralized collaboration, members may suffer from communication gaps, disputes over responsibilities, and goal conflicts. Choose two of these situations and design mechanisms that can locate the cause, move the handling forward, and bring the dispute to an end.",
+      "referenceAnswer": "Take collaboration between a translator and a proofreader. **Missed message.** The glossary has been updated to its third version, but the translator still notes the second version on submission. First check by task number whether the third-version notice was sent, then check whether the translator acknowledged receipt. If it must be resent, reuse the original notice number, so the translator processes it once even on receiving it twice. The omission is resolved only when the affected passages are revised and the proofreader has checked the submitted version.\n\n**Disputed responsibility.** The translator thinks the illustrator should change the outdated terms in the figures, while the illustrator thinks the translator should settle the names first. Both record the figure numbers, the terms currently in use, and the basis for the final wording in the same task record. As agreed in advance, the terminology owner settles the names, the illustrator updates the figures, and the proofreader checks that text and figures agree. If several rounds of back-and-forth still yield no new evidence, the designated owner makes the call.",
+      "bookLine": 754,
+      "relatedUnits": [
+        "decentralized",
+        "mode4",
+        "control"
+      ],
+      "keyPoints": [
+        {
+          "text": "For a missed message, check by task number whether it was sent, then whether it was acknowledged.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "Resend a notice under its original number so the translator handles it once even if it arrives twice.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "The omission is closed only after the affected passages are revised and the proofreader checks the version.",
+          "lines": [
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "text": "For disputed responsibility, record figure numbers, current terms and the basis in one task record.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Agree beforehand that the terminology owner decides names, the illustrator updates figures and the proofreader checks agreement.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "If rounds bring no new evidence, the designated owner makes the call.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-Q4",
+      "stars": 3,
+      "question": "A parallel search needs to find only one result that meets the criteria. Design a complete process for \"cancel the remaining branches after a verified success,\" handling two results arriving at the same time, duplicate messages, cancellation timeouts, and resource cleanup.",
+      "referenceAnswer": "Sub-agents return candidates with their sources; the Manager verifies the matching conditions first, then atomically moves the task from searching to selected. When two valid results arrive at the same time, only one completes the state transition; duplicate events read the already recorded outcome. When registering the selected result, write out the pending cancellation notices for the other branches and their derived tasks in the same transaction. The Manager tracks acknowledgments by notice number and resends after a restart, and each sub-agent identifies duplicate notices by number. On receiving a new notice, a member saves its progress at a safe point, releases locks, closes sessions, and returns an acknowledgment. Executions past the cancellation deadline are taken over for cleanup by the runtime. External operations already submitted still need their results queried, and finally the evidence for the selected result is summarized together with the terminal state of each branch.",
+      "bookLine": 755,
+      "relatedUnits": [
+        "first-result",
+        "exp10-4",
+        "termination"
+      ],
+      "keyPoints": [
+        {
+          "text": "Return candidates with their sources; the Manager verifies the matching conditions first.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Move the task from searching to selected in one atomic step; of two valid results only one wins.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Duplicate events read the outcome already recorded.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Write the cancellation notices in the same transaction as the selection, and resend them after a restart by notice number.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Members save progress at a safe point, release locks, close sessions and acknowledge; the runtime cleans up late ones.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Query the outcome of external operations already submitted, then summarize the evidence and each branch's final state.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-Q5",
+      "stars": 3,
+      "question": "Several Agents modify a book manuscript and its image numbering at the same time, and may also create duplicate files or mistakenly delete shared artifacts. How would you combine permissions, versions, working copies, semantic checks, and recovery mechanisms to manage the file system?",
+      "referenceAnswer": "Partition access into private workspaces, shared artifacts, external resources, and read-only system resources, and give each member its own namespace. File commits use atomic version checks; code and manuscript edits can be made in separate worktrees and merged centrally. A change in figure numbering is a cross-file semantic relationship, so the consistency of figures, captions, and references must be checked; directory locks can limit the scope modified at one time, while semantic correctness is still judged by the cross-reference checks. Keep version history, protected backups, and a way to restore, restrict permissions for bulk deletion, and verify the integrity of artifacts after recovery.",
+      "bookLine": 756,
+      "relatedUnits": [
+        "mode1",
+        "file-system",
+        "area-table"
+      ],
+      "keyPoints": [
+        {
+          "text": "Split access into private workspaces, shared artifacts, external resources and read-only system resources, with a namespace per member.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Commit files with atomic version checks, and edit manuscript and code in separate worktrees merged centrally.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Figure renumbering is a cross-file relationship, so check figures, captions and references together.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Directory locks limit what changes at once, but semantic correctness needs cross-reference checks.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Keep version history and protected backups, and restrict bulk deletion.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "After recovery, verify the integrity of the artifacts.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-Q6",
+      "stars": 3,
+      "question": "When an Agent delegates paid tasks through Pinchwork or RentAHuman, how should delivery quality be agreed on and checked? When the two parties dispute the acceptance result, how should review, payment, and appeals be organized?",
+      "referenceAnswer": "Before delegating, specify the deliverable, quality standard, evidence requirements, deadline, and budget. Code tasks can run tests, visual artifacts can be checked by rendering, and on-site tasks can rely on agreed photos, records, and human verification. Keep the acceptance criteria along with the results, and when a delivery fails, state the specific conditions for fixing it. Disputes go, as agreed in advance, to an independent reviewer or a human, with funds held in escrow and an appeal process to match. Reputation records should cover task type, quality of delivery, timeliness, and how disputes were resolved, so later delegations can weigh price against capability.",
+      "bookLine": 757,
+      "relatedUnits": [
+        "economy",
+        "a2a",
+        "mode4"
+      ],
+      "keyPoints": [
+        {
+          "text": "Before delegating, state the deliverable, quality standard, evidence, deadline and budget.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Check code by running tests, visuals by rendering, and on-site work by agreed photos, records or human checks.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Keep the acceptance criteria with the results and name the fix conditions when a delivery fails.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Send disputes to an independent reviewer or a person, with escrowed funds and an appeal process.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Reputation records cover task type, delivery quality, timeliness and how disputes ended.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-Q7",
+      "stars": 2,
+      "question": "Agents can delegate tasks to real people through marketplaces and payment interfaces. Besides on-site execution, what responsibilities can humans take on in goal setting, professional judgment, acceptance, and the allocation of accountability? Illustrate with an example.",
+      "referenceAnswer": "For example, when an Agent arranges an on-site property inspection, people can help determine what really needs checking, judge anomalies on site, explain what the footage does not cover, and then take part in acceptance and follow-up decisions. The delegating party is responsible for the scope of authorization and the budget, the executor is responsible for truthful recording and feedback, and people with the relevant qualifications make the professional judgments.",
+      "bookLine": 758,
+      "relatedUnits": [
+        "economy",
+        "summary",
+        "mode6"
+      ],
+      "keyPoints": [
+        {
+          "text": "Example: an Agent arranges a property inspection and people decide what really needs checking.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "People judge anomalies on site and explain what the footage does not cover.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "People take part in acceptance and follow-up decisions.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "The delegating party owns the authorization scope and budget.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "The executor must record and report truthfully.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "People with the right qualifications make the professional judgments.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-Q8",
+      "stars": 2,
+      "question": "The same model can either complete a task on its own or be organized into multiple roles. How would you design a controlled comparison to determine how much benefit comes from specialized division of labor, context isolation, parallel search, and external feedback respectively?",
+      "referenceAnswer": "Fix the task set, model, tools, and evaluation method, and give the single Agent and the multi-agent setup comparable budgets. Vary role specialization, context organization, concurrent execution, and feedback channels separately, and observe quality, wall-clock time, token usage, and error distribution. External feedback should also be offered to the single-Agent control, so that tool benefits are not all attributed to collaboration. For example, first fix the total token cap and the number of calls, and have the same set of workers run four paired conditions: one role with shared context, separate roles with shared context, one role with isolated context, and separate roles with isolated context. Comparing the first two shows the effect of role specialization; making the same comparison between the last two shows whether the benefit of specialization depends on context isolation. Under the chosen configuration, then compare serial and parallel execution, recording how long the user waited, how many tokens the system used in total, and what was lost in the handoffs.",
+      "bookLine": 759,
+      "relatedUnits": [
+        "info-gain",
+        "budget-cost",
+        "summary"
+      ],
+      "keyPoints": [
+        {
+          "text": "Fix task set, model, tools and evaluation method, and give both setups comparable budgets.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Vary role specialization, context organization, concurrency and feedback channels one at a time.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Watch quality, wall-clock time, token use and error distribution.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Give the single-Agent control the same external feedback, so tool gains are not credited to collaboration.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Run four paired conditions: one or separate roles, with shared or isolated context.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Then compare serial with parallel runs, recording waiting time, total tokens and what handoffs lost.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-Q9",
+      "stars": 3,
+      "question": "Drawing on the transparent minds of *The Three-Body Problem* and on the questions the paperclip thought experiment raises about goal setting, discuss information sharing, shared goals, and diversity of viewpoints in multi-agent systems. How can observable experiments be used to judge whether the scope of sharing and the stages of independent analysis are appropriate?",
+      "referenceAnswer": "Literary premises and thought experiments help frame the questions, while experimental judgment rests on information scope, goals, and behavioral metrics. Compare schemes such as sharing all conclusions immediately, analyzing independently and then aggregating, and sharing only raw evidence, while holding the task and budget constant. Observe differences among candidates, correlation of errors, final quality, and coordination cost, and check whether the shared goal omits any constraint. First have cross-reviewers read the raw evidence and form judgments independently, then let them consult earlier explanations as needed, so existing conclusions interfere less with the review.",
+      "bookLine": 760,
+      "relatedUnits": [
+        "mode3",
+        "debate",
+        "society"
+      ],
+      "keyPoints": [
+        {
+          "text": "Stories and thought experiments frame the question; judgment rests on information scope, goals and behavior metrics.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Compare sharing all conclusions at once, analyzing independently then aggregating, and sharing only raw evidence.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Hold task and budget constant while comparing candidate differences and error correlation.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Also measure final quality and coordination cost.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Check whether the shared goal leaves out any constraint.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        },
+        {
+          "text": "Let cross-reviewers read raw evidence and judge first, then consult earlier explanations.",
+          "lines": [
+            [
+              47,
+              47
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-Q10",
+      "stars": 3,
+      "question": "The same Coding Agent is given budgets of 30 steps and 300 steps. How should planning, implementation, verification, and revision be arranged in each case, and how should the strategy be adjusted according to the remaining budget and actual progress?",
+      "referenceAnswer": "Both budgets should keep basic planning and the necessary verification. With 30 steps, pin down the core requirements first, choose a shorter path, and leave room for checking results and handling errors; with 300 steps, add comparison of approaches, boundary tests, and independent review. The runtime tracks the total budget, remaining budget, completed items, and open problems, and uses milestones to decide whether to keep exploring, focus on revision, or ask for input. Budget allocation and actual consumption both go into the log, and strategy changes when several consecutive rounds make no progress, so that extra steps are not spent on repeated operations.",
+      "bookLine": 761,
+      "relatedUnits": [
+        "budget-cost",
+        "mode5",
+        "proposer-reviewer"
+      ],
+      "keyPoints": [
+        {
+          "text": "Both budgets keep basic planning and necessary verification.",
+          "lines": [
+            [
+              51,
+              51
+            ]
+          ]
+        },
+        {
+          "text": "With 30 steps, fix the core requirements, choose a shorter path and leave room for checking and errors.",
+          "lines": [
+            [
+              51,
+              51
+            ]
+          ]
+        },
+        {
+          "text": "With 300 steps, add approach comparison, boundary tests and independent review.",
+          "lines": [
+            [
+              51,
+              51
+            ]
+          ]
+        },
+        {
+          "text": "The runtime tracks total and remaining budget, finished items and open problems, and uses milestones to decide next moves.",
+          "lines": [
+            [
+              51,
+              51
+            ]
+          ]
+        },
+        {
+          "text": "Log the allocated and the actual budget.",
+          "lines": [
+            [
+              51,
+              51
+            ]
+          ]
+        },
+        {
+          "text": "Change strategy when several rounds make no progress, so steps are not spent repeating operations.",
+          "lines": [
+            [
+              51,
+              51
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10-Q11",
+      "stars": 2,
+      "question": "What design insights can virtual memory and paging, file permissions, deadlock detection, and scheduling algorithms each offer multi-agent systems? Explain the scope within which these analogies apply, and the constraints that the runtime must explicitly enforce.",
+      "referenceAnswer": "Paging suggests on-demand retrieval and hot/cold information management, file permissions suggest read-only mounts, tool authorization, and credential isolation, wait-for graphs help detect members waiting on one another, and scheduling algorithms can govern concurrency, priority, and resource quotas. Context summarization changes the representation of information, whereas memory paging usually preserves bytes exactly; task semantics depend on model judgment, while permissions and budgets should be enforced by the runtime. It is also important to distinguish a normal revision loop from deadlock or livelock with no progress, diagnosing with state, dependencies, and time.",
+      "bookLine": 762,
+      "relatedUnits": [
+        "no-shared",
+        "file-system",
+        "mode5"
+      ],
+      "keyPoints": [
+        {
+          "text": "Paging suggests on-demand retrieval and hot and cold information management.",
+          "lines": [
+            [
+              55,
+              55
+            ]
+          ]
+        },
+        {
+          "text": "File permissions suggest read-only mounts, tool authorization and credential isolation.",
+          "lines": [
+            [
+              55,
+              55
+            ]
+          ]
+        },
+        {
+          "text": "Wait-for graphs help detect members waiting on one another.",
+          "lines": [
+            [
+              55,
+              55
+            ]
+          ]
+        },
+        {
+          "text": "Scheduling algorithms can govern concurrency, priority and resource quotas.",
+          "lines": [
+            [
+              55,
+              55
+            ]
+          ]
+        },
+        {
+          "text": "Summarizing changes the form of information while paging keeps bytes exact; the runtime must enforce permissions and budgets.",
+          "lines": [
+            [
+              55,
+              55
+            ]
+          ]
+        },
+        {
+          "text": "Tell a normal revision loop from deadlock or livelock using state, dependencies and time.",
+          "lines": [
+            [
+              55,
+              55
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

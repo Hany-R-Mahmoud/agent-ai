@@ -389,6 +389,15 @@
       "check": {
         "kind": "play"
       }
+    },
+    {
+      "id": "R45",
+      "text": "Build Chapter 10, Multi-Agent Collaboration, as a book hall area with 50 reading units, 14 challenges, 11 written thought questions and 6 optional labs in book order, reusing the existing sort-bins, prefix-cache, delegate, run-loop, prompt-rules, retry-ledger and injection benches. Source: 10-agent-book-ch10/execution-prompt.md, section 1.",
+      "source": "user",
+      "quote": "أنا عايز أغطي محتويات الكتاب كُلّه",
+      "check": {
+        "kind": "play"
+      }
     }
   ],
   "ruleSources": [

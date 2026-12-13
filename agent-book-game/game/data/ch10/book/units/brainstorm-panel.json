@@ -1,0 +1,65 @@
+{
+ "id": "brainstorm-panel",
+ "heading": "Brainstorming and Panel of Experts",
+ "blocks": [
+  {
+   "kind": "h",
+   "html": "<h4>Brainstorming Pattern</h4>",
+   "lines": [
+    291,
+    291
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Brainstorming can be done in two rounds: first each member comes up with ideas alone, and then they discuss together which ideas can be combined. For example, Agent 1 proposes adding a social-sharing feature; Agent 2 builds on it by proposing automatically generated personalized sharing posters; and Agent 3 goes further by proposing user-customizable templates and a template marketplace.</p>",
+   "lines": [
+    293,
+    293
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To get members to come up with different ideas, they can be asked to start from the perspectives of users and of operators respectively, or be given different prompts or models. After the ideas are exchanged, the proposals are filtered by user needs, implementation cost, and verification results.</p>",
+   "lines": [
+    295,
+    295
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h4>Panel of Experts Pattern</h4>",
+   "lines": [
+    297,
+    297
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A panel of experts assigns specialized responsibilities around a cross-domain problem. For example, when evaluating a new product, an Engineer Agent analyzes implementation difficulty and technical dependencies, a Product Agent examines user needs and experience, and an Operations Agent estimates costs, resources, and the conditions for rollout.</p>",
+   "lines": [
+    299,
+    299
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In a LobeHub group chat, the host can broadcast the same product proposal to these three experts. The system first takes a snapshot of the group-chat history at that moment, then has the three members answer simultaneously, each with its own role configuration. All three replies are attached under the message that initiated the broadcast, making it easy to check later which question each one was answering. If Operations needs to base its cost estimate on the usage the Engineer has just estimated, the host has to wait until this round of replies has been written back and only then ask Operations to speak: if the two start writing at the same time, Operations does not yet have that number.<sup class=\"fn\" data-fn=\"ch10-lobehub\"></sup></p>",
+   "lines": [
+    301,
+    301
+   ],
+   "notes": [
+    "ch10-lobehub"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When aggregating, identify the connections among the judgments: what technical support a given experience goal requires, how much operating cost a technical choice adds, and which conditions still need external evidence.</p>",
+   "lines": [
+    305,
+    305
+   ]
+  }
+ ]
+}

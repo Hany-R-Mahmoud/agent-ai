@@ -1,0 +1,107 @@
+{
+ "id": "proposer-reviewer",
+ "heading": "The Proposer-Reviewer Paradigm",
+ "blocks": [
+  {
+   "kind": "h",
+   "html": "<h4>Proposer–Reviewer Paradigm</h4>",
+   "lines": [
+    247,
+    247
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Proposer–Reviewer assigns generating an artifact and checking the result to two separate roles. The PPT generation, video editing, and log visualization experiments in Chapter 5 used this design: the Proposer generates code, and the Reviewer examines the rendered result, checks its quality with the help of a vision model, and returns structured revision suggestions. In Figure 10-3, the revision suggestions must also go back to the proposer. Whether it can fix the next version based on them depends on how precisely the reviewer can pinpoint the problems.</p>",
+   "lines": [
+    249,
+    249
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch10/fig10-3.svg\" width=\"900\" height=\"823\" alt=\"Figure 10-3: Proposer–Reviewer Loop\" loading=\"lazy\"><figcaption>Figure 10-3: Proposer–Reviewer Loop</figcaption></figure>",
+   "lines": [
+    251,
+    251
+   ],
+   "w": 900,
+   "h": 823
+  },
+  {
+   "kind": "p",
+   "html": "<p>When the object under review changes, the evidence to examine changes too. Reviewing a customer-service reply means checking it against business rules and sources of fact; reviewing a code change means looking at tests and actual execution results; reviewing an operational plan means verifying the applicable regulations and preconditions.</p>",
+   "lines": [
+    253,
+    253
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Huang et al.'s ICLR 2024 paper &quot;Large Language Models Cannot Self-Correct Reasoning Yet&quot; found that, under the reasoning tasks and prompt settings it studied, GPT-4 revising its own answers without external feedback sometimes changed correct answers to incorrect ones, lowering overall accuracy. A self-correction survey in TACL further discusses how task conditions and the reliability of feedback affect the outcome of revision.<sup class=\"fn\" data-fn=\"self-correction-survey\"></sup> I therefore treat independent evidence and pinpointed repair conditions as basic requirements for a review loop. The reviewer should be able to read actual tests, environment state, or rendered results, and point out which requirement is not yet met and how the fix will be verified.</p>",
+   "lines": [
+    255,
+    255
+   ],
+   "notes": [
+    "self-correction-survey"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A complete loop can be organized in five steps:</p>",
+   "lines": [
+    259,
+    259
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li>The proposer writes a first version according to the task requirements, such as a reply or a piece of code.</li></ol>",
+   "lines": [
+    261,
+    261
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>The artifact is executed or rendered to obtain tests, business state, screenshots, or fact-checking results.</li></ol>",
+   "lines": [
+    262,
+    262
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>The reviewer checks the requirements against the evidence and either gives a pass or identifies where the problem is and what the fix must satisfy.</li></ol>",
+   "lines": [
+    263,
+    263
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>While budget remains, the proposer revises according to the feedback, and the artifact is executed and reviewed again; when a problem requires input or authorization, the loop moves to waiting or a handoff.</li></ol>",
+   "lines": [
+    264,
+    264
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>Once the release conditions are met, the version that passed review is delivered together with the verification evidence and the review conclusion; when the budget runs out, the progress and unresolved problems are preserved.</li></ol>",
+   "lines": [
+    265,
+    265
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The reviewer reads protected tests and release criteria; any changes to the criteria it proposes are reviewed separately.</p>",
+   "lines": [
+    267,
+    267
+   ]
+  }
+ ]
+}
