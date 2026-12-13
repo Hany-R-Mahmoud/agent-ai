@@ -373,3 +373,19 @@ Same list as Chapter 6.
 - `copy` fails on the Chapter 2 book sentence (D-29). Log: `.logs/ch67-e1-verify.log`.
 - Open from the Chapter 7 play (`docs/worker-notes/ch7-build.md`): the prefix-cache capsule overflows at 390 wide (Chapter 2 layout, see D-32), and the credits page text clips at the right edge at 390 (existing).
 - Chapter 7 room art still uses placeholders for all five rooms.
+
+## Chapter 8
+
+Chapter 8 adds five rooms, 88 steps (70 required), 12 challenges (sort-bins 3, cache-cost 4 with the new `rl-numbers` mode, prompt-rules 3 with the new `reward-check` and `first-break` modes, run-loop 2), 13 thought questions, 18 labs, and 18 figures. The new prompt-rules `reward-check` mode is generic and can be reused by Chapters 9 and 10.
+
+Results: zero data problems, checks 107/107, oracle 310/310, unit tests 481/481, journeys 65/65, spec lint pass, nine of ten suites pass with `copy` failing. No fix round. Build ID is `sha256:817a9c80c2441c5e1408f29b2c01d7c0c4bf329d061418e22fb9728063bdc559`. See [the Chapter 8 verification record](docs/verify/2026-12-13-ch8.md).
+
+### Not run: known result
+
+Same list as Chapter 6: `ux`, `dominance`, `groundTruth` (hang); `anim`, `art`, `world`, `render`, `feel`, `outcome` (fail by design); `spec` (needs a full-game review, owner request only).
+
+### Known problems
+
+- `copy` fails on the Chapter 2 book sentence (D-29). Log: `.logs/ch8-e1-verify.log`.
+- Open from the Chapter 8 play (`docs/worker-notes/ch8-build.md`): the room-end screen at 390 wide is blank above the card while the art is a placeholder (same as Chapter 7).
+- Chapter 8 room art still uses placeholders for all five rooms.
