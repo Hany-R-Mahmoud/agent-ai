@@ -1,0 +1,36 @@
+{
+ "id": "search-advice",
+ "heading": "Search Advice and Symbol Lookup",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>When building a Coding Agent's search capability, I recommend getting Grep, Glob, and range-based reading right first.</strong> The model can rewrite its queries based on search results and go on to open callers and tests, narrowing the scope step by step. These tools read the current workspace directly, avoiding the work of maintaining an embedding index and keeping it in sync with the code. Add a semantic index to improve recall only when large codebases are explored repeatedly and the entry point is hard to find from a functional description alone. Cursor once described its embedding-based codebase index publicly, and its later search documentation introduced a local Instant Grep index and exploratory sub-agents<sup class=\"fn\" data-fn=\"ch5-search\"></sup>. This evolution also shows that &quot;using a grep-style interface&quot; and &quot;whether to build an index&quot; are two separate design dimensions: the same retrieval interface can be backed by either scanning or an index.</p>",
+   "lines": [
+    296,
+    296
+   ],
+   "notes": [
+    "ch5-search"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Symbol-level definition and reference lookup.</strong> A language server can use syntax, scope, and type information to provide &quot;go to definition&quot; and &quot;find references.&quot; For example, if <code>authenticate</code> is defined on line 42 and called on line 189, the tool can return the relationship between the two and distinguish symbols of the same name in other scopes. Claude Code's code intelligence plugins are one way to connect this: they provide symbol navigation and post-edit diagnostics through the Language Server Protocol (LSP)<sup class=\"fn\" data-fn=\"ch5-lsp\"></sup>.</p>",
+   "lines": [
+    298,
+    298
+   ],
+   "notes": [
+    "ch5-lsp"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The effectiveness of symbol tools depends on language support, project configuration, and the state of analysis. The Agent can supplement them with text search to find strings, comments, or files the language server has not yet parsed.</p>",
+   "lines": [
+    300,
+    300
+   ]
+  }
+ ]
+}

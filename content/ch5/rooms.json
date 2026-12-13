@@ -1,0 +1,68 @@
+[
+  {
+    "id": "C5-room-workbench",
+    "nameKey": "room.C5-room-workbench",
+    "title": "Coding Workbench",
+    "steps": [
+      "C5-S001",
+      "C5-S016"
+    ],
+    "art": "ch5-workbench.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C5-room-toolbench",
+    "nameKey": "room.C5-room-toolbench",
+    "title": "Tool Bench",
+    "steps": [
+      "C5-S017",
+      "C5-S029"
+    ],
+    "art": "ch5-toolbench.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C5-room-vault",
+    "nameKey": "room.C5-room-vault",
+    "title": "Security Vault",
+    "steps": [
+      "C5-S030",
+      "C5-S035"
+    ],
+    "art": "ch5-vault.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C5-room-calculator",
+    "nameKey": "room.C5-room-calculator",
+    "title": "Calculation Room",
+    "steps": [
+      "C5-S036",
+      "C5-S044"
+    ],
+    "art": "ch5-calculator.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C5-room-studio",
+    "nameKey": "room.C5-room-studio",
+    "title": "Media Studio",
+    "steps": [
+      "C5-S045",
+      "C5-S059"
+    ],
+    "art": "ch5-studio.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C5-room-atelier",
+    "nameKey": "room.C5-room-atelier",
+    "title": "Interface Atelier",
+    "steps": [
+      "C5-S060",
+      "C5-S085"
+    ],
+    "art": "ch5-atelier.webp",
+    "placeholder": true
+  }
+]

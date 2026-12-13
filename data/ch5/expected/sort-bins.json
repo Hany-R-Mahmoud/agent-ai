@@ -1,0 +1,79 @@
+{
+  "chapter": "ch5",
+  "family": "sort-bins",
+  "answers": [
+    {
+      "id": "C5-S011-1",
+      "assignments": {
+        "card-1": "retry",
+        "card-2": "other",
+        "card-3": "fix",
+        "card-4": "authorize",
+        "card-5": "escalate",
+        "card-6": "retry",
+        "card-7": "escalate"
+      }
+    },
+    {
+      "id": "C5-S011-2",
+      "assignments": {
+        "card-1": "retry",
+        "card-2": "other",
+        "card-3": "fix",
+        "card-4": "authorize",
+        "card-5": "escalate",
+        "card-6": "retry",
+        "card-7": "retry"
+      }
+    },
+    {
+      "id": "C5-S029-1",
+      "assignments": {
+        "card-1": "many",
+        "card-2": "applied",
+        "card-3": "conflict",
+        "card-4": "none",
+        "card-5": "applied",
+        "card-6": "applied",
+        "card-7": "none"
+      }
+    },
+    {
+      "id": "C5-S029-2",
+      "assignments": {
+        "card-1": "applied",
+        "card-2": "many",
+        "card-3": "applied",
+        "card-4": "none",
+        "card-5": "conflict",
+        "card-6": "applied",
+        "card-7": "applied",
+        "card-8": "many"
+      }
+    },
+    {
+      "id": "C5-S053-1",
+      "assignments": {
+        "card-1": "code",
+        "card-2": "model",
+        "card-3": "code",
+        "card-4": "model",
+        "card-5": "both",
+        "card-6": "model",
+        "card-7": "code"
+      }
+    },
+    {
+      "id": "C5-S053-2",
+      "assignments": {
+        "card-1": "code",
+        "card-2": "model",
+        "card-3": "both",
+        "card-4": "code",
+        "card-5": "model",
+        "card-6": "code",
+        "card-7": "model"
+      }
+    }
+  ]
+}

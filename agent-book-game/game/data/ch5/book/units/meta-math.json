@@ -1,0 +1,117 @@
+{
+ "id": "meta-math",
+ "heading": "Code as a Thinking Tool: Computation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The preceding sections turned user requirements into code changes. Now look back at the sales spreadsheets from the start of the chapter: even if all the user ultimately needs is a report, the Agent can still write a program that unifies product identifiers, computes grouped statistics, and then recalculates the return rate for a single product from the original tables. First ask whether the user wants returns counted by item or by order. Suppose a product sold ten units across two orders, and only one order returned a single unit. Counted by item, the return rate is 1/10; counted by orders that had any return, it is 1/2. Both calculations run successfully; only by confirming the definition first can you know which number answers the user's question. A program written this way can also be rerun when the next period's data arrives. This &quot;generate, execute, verify&quot; loop also extends to content production, business-system integration, and Agent development.</p>",
+   "lines": [
+    381,
+    381
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Meta-capability.</strong> This book uses meta-capability to mean a capability that creates or composes other capabilities. Code generation can produce new tools, such as data-processing scripts and API call sequences; it can express new constraints, such as assertions and validation rules; and it can construct new forms of presentation, such as HTML forms, slide decks, and videos.</p>",
+   "lines": [
+    383,
+    383
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Start with the simplest case. Even when the only deliverable is the answer to a single problem, the model can write a short program to check its own working.</p>",
+   "lines": [
+    385,
+    385
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h3>Code as a Thinking Tool</h3>",
+   "lines": [
+    387,
+    387
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>For precise computation and formal constraints, I prefer to have the model write an executable expression and hand it to an interpreter or solver to compute.</strong> Generating an answer token by token is prone to transcription and arithmetic errors, and can also miss conditions; a program fixes these steps in place and can execute them repeatedly. Mathematical and logical tasks usually involve two stages: first translate the problem into relations and constraints, then solve for the result. An LLM can help understand the problem, propose a method, and write the program, while the interpreter or solver carries out the specified operations.</p>",
+   "lines": [
+    389,
+    389
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, a class has 40 students: 60% take math, 45% take physics, and 25% take both. To find the number who take only physics, subtract the number taking both from the number taking physics: 18 − 10 = 8. Mistakenly using the number taking math gives 24 − 10 = 14. The error occurs at the step of choosing what to subtract from.</p>",
+   "lines": [
+    391,
+    391
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Writing the quantities as meaningfully named variables lets you check each item in turn:</p>",
+   "lines": [
+    393,
+    393
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">math = 40 * 60 // 100       # 24 students take math\nphys = 40 * 45 // 100       # 18 take physics\nboth = 40 * 25 // 100       # 10 take both\nonly_phys = phys - both     # 8 take only physics</code></pre>",
+   "lines": [
+    395,
+    400
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Symbolic computation extends this division of labor further. It can keep exact forms such as <math><msqrt><mn>2</mn></msqrt></math> and transform expressions according to algebraic rules. Squaring it directly gives the integer 2. Rounding to 1.414 first and then squaring gives 1.999396. When a problem calls for exact simplification, keep the symbols; when it calls for reporting a measured value, evaluate to the specified precision at the end. In discussing the combination of LLMs with Wolfram|Alpha, Wolfram emphasized how language understanding and computational capability complement each other<sup class=\"fn\" data-fn=\"ch5-wolfram\"></sup>. An Agent can first turn a natural-language question into a Wolfram Language or Python expression, then call the computation system and continue reasoning with the result.</p>",
+   "lines": [
+    402,
+    402
+   ],
+   "notes": [
+    "ch5-wolfram"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Different tasks call for different tools. SymPy suits symbolic expressions, equations, and calculus; NumPy provides array and matrix operations; SciPy provides numerical optimization and other algorithms.</p>",
+   "lines": [
+    404,
+    404
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-3 ★★: Using Code to Assist Mathematical Problem Solving</strong></p>",
+   "lines": [
+    406,
+    406
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this experiment, the same Doubao model works through the 30 problems of AIME 2024, comparing direct reasoning with a Python-tool-assisted path. The tool environment provides SymPy, NumPy, and SciPy; the model can generate programs, read the execution results, and then give its final answer.</p>",
+   "lines": [
+    408,
+    408
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this run, direct reasoning answered 11 problems correctly and code assistance answered 16.</p>",
+   "lines": [
+    410,
+    410
+   ],
+   "quote": true
+  }
+ ]
+}

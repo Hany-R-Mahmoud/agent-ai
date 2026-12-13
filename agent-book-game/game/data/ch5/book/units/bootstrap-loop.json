@@ -1,0 +1,59 @@
+{
+ "id": "bootstrap-loop",
+ "heading": "Agents That Create Agents",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Code generation can also be used to develop Agents themselves. The creator receives the task requirements, generates or modifies the new Agent's prompts, tools, and run loop, and then checks the product through tests and real interaction. Figure 5-10 shows this bootstrapping loop: an existing implementation provides the starting point, task feedback drives the changes, and the verification results decide which changes can be kept.</p>",
+   "lines": [
+    792,
+    792
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-10.svg\" width=\"900\" height=\"783\" alt=\"Figure 5-10: Agent Bootstrapping Loop\" loading=\"lazy\"><figcaption>Figure 5-10: Agent Bootstrapping Loop</figcaption></figure>",
+   "lines": [
+    794,
+    794
+   ],
+   "w": 900,
+   "h": 783
+  },
+  {
+   "kind": "p",
+   "html": "<p>How do you tell whether a change improved general capability or merely happened to fit the problems just seen? Keep back a task that was never given to the creator. For example, develop a price-monitoring Agent using one store's data, then give it samples from another store while rerunning the original task.</p>",
+   "lines": [
+    796,
+    796
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Maintaining the Agent's runtime environment.</strong></p>",
+   "lines": [
+    798,
+    798
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A new Agent depends on configuration, credentials, session state, services, and a sandbox to run. OpenClaw's <code>doctor</code> command offers an example of a maintenance tool: it checks for problems such as legacy configuration migration, OAuth credential status, session locks, plugin installation, gateway health, and sandbox images, and either suggests fixes or performs the corresponding repairs<sup class=\"fn\" data-fn=\"ch5-doctor\"></sup>.</p>",
+   "lines": [
+    800,
+    800
+   ],
+   "notes": [
+    "ch5-doctor"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These deterministic checks can form the foundation of a self-maintenance process. The detection rules cover known failures, and the repair actions have well-defined inputs and expected results. When designing an Agent diagnostic process on top of this, unresolved problems can be handed to the model together with logs, configuration, and check results, asking it to state which configuration it intends to change and how; the execution layer checks permissions and the scope of the change, then runs health checks and regression tests. Configuration snapshots, change records, and a rollback entry point help the system resume work if a repair fails.</p>",
+   "lines": [
+    802,
+    802
+   ]
+  }
+ ]
+}

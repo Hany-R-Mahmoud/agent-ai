@@ -1,0 +1,38 @@
+{
+ "id": "rule-meaning",
+ "heading": "Rules in Code Need Exact Meanings",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Business rules can be built into the execution flow through code. For example, &quot;refundable within 7 days of purchase&quot; needs to be pinned down further: are those calendar days or business days, does the clock start at order placement, payment, or shipment, and is the boundary moment included? Only after the business owner confirms these meanings and they are written as conditions and test cases does the rule have a stable basis for enforcement.</p>",
+   "lines": [
+    430,
+    430
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, if the rule owner confirms &quot;no more than 168 hours have elapsed since payment,&quot; three adjacent test cases can be written: 167 hours 59 minutes after payment, exactly 168 hours, and 168 hours 1 minute. Subtract the payment time from the server-side request time, after first normalizing both timestamps to the same time base. Under this rule, the first two cases pass and the third is rejected. If the owner changes the rule to count calendar days in the payment location's time zone, both the existing test cases and the code must be rechecked.</p>",
+   "lines": [
+    432,
+    432
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Natural-language descriptions help the model understand the policy, explain the reasons to users, and look for other options within the authorized scope, such as checking whether rebooking is allowed. Codified validation checks the specific conditions before critical operations, and is suited to multi-condition combinations, time calculations, and cross-checks across data sources. The model can help generate the validation code, while the rule owner confirms its meaning through review and boundary test cases; when a rule is updated, the description, the implementation, and the tests are updated together.</p>",
+   "lines": [
+    434,
+    434
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The primary value of codified rules is to stop erroneous operations that would cause real losses.</strong> Canceling orders, transferring funds, and deleting data all change business state, and remediation after the fact can be costly. I recommend putting ground-truth validation directly into the execution interface, so that every submission passes through the same set of rules and the model cannot skip a separate checking tool. A separate query interface can still be used to explain the policy in advance; at execution time, the interface rereads the required facts, checks whether the state has changed, and manages subsequent operations with the transaction, idempotency, and compensation mechanisms introduced in Chapter 4.</p>",
+   "lines": [
+    436,
+    436
+   ]
+  }
+ ]
+}

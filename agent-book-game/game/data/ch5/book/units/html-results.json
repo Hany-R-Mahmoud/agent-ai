@@ -1,0 +1,62 @@
+{
+ "id": "html-results",
+ "heading": "Interactive HTML for Results",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Delivering interactive results in HTML.</strong></p>",
+   "lines": [
+    684,
+    684
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>For research deliverables that include data, demonstrations, and continually updated results, I prefer an HTML website.</strong> A long, linear Markdown report forces readers to keep hunting for context; an interactive web page can bring explanations, data, and demonstrations together behind a single entry point: readers look at the charts, filter the samples they are interested in, expand the details of a particular result, and then operate a demonstration to understand how the system behaves. The Agent can also update the page as the task progresses, so that it keeps a running record of the current results and evidence.</p>",
+   "lines": [
+    686,
+    686
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take my own research practice as an example: every research project has an interactive website, which serves both as a living document during the research and as the final deliverable, and the Agent keeps adding to it as the experiments progress. These websites do three main jobs.</p>",
+   "lines": [
+    688,
+    688
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The first is <strong>experiment data traceability</strong>. Pages link samples, prompts, model responses, and scores, supporting item-by-item inspection. For example, when one kind of response keeps getting low scores, you can follow the scoring records back to the original responses and prompts.</p>",
+   "lines": [
+    690,
+    690
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The second is <strong>training metric monitoring</strong>. I call the signals that reflect the internal state of training &quot;internal health metrics&quot;: training and validation loss, gradient norm, learning rate, and, in reinforcement learning, reward, KL divergence, policy entropy, and so on. A language model's performance at predicting a given text sequence can also be measured by perplexity. Like the physiological readings in a medical checkup, these curves can sometimes expose problems earlier than the final task score. Viewing them together with task accuracy helps pinpoint the stage at which non-convergence, gradient anomalies, or training degradation set in.</p>",
+   "lines": [
+    692,
+    692
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The third is <strong>demonstrating how the system works</strong>. When explaining how several modules fit together, a page can let readers change an input, inspect the intermediate state, and then compare the change in output with the experiment records.</p>",
+   "lines": [
+    694,
+    694
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When work runs for several hours, how does the user find time to step in? When I use a Coding Agent, I want a single spoken instruction to reach the Agent handling the work, want to be able to open the results at any moment, and want to be notified when a new version is ready or a question comes up that needs my decision. For example, two reports are being generated at once. The user opens the sales report, points at the second chart, and says, &quot;Redraw this one by net revenue.&quot; The interface should send the identifiers of the current report and chart along with the instruction. When the chart has been redrawn, the notification can open the new version directly; if &quot;net revenue&quot; has two usable definitions, the assistant should lay out both for the user to choose from.</p>",
+   "lines": [
+    696,
+    696
+   ]
+  }
+ ]
+}

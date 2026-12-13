@@ -1,0 +1,38 @@
+{
+ "id": "adapter",
+ "heading": "Code as a System Adapter",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>External services differ in their interfaces, authentication methods, and data formats. An Agent can read the documentation and sample responses, generate an HTTP client, configure authentication headers, parse the responses, and then convert upstream fields into the structure the downstream needs. Code here does the work of system adaptation, composing existing services into new task workflows.</p>",
+   "lines": [
+    621,
+    621
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, if the amount field read from a payment service is in fen (hundredths of a yuan) while the report displays yuan, successfully parsing the JSON shows only that the formats are compatible. A 25-yuan transaction is the integer 2500 upstream. Put that number straight into the report, and 25 yuan becomes 2,500 yuan.</p>",
+   "lines": [
+    623,
+    623
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An adapter needs explicit inputs and outputs, error handling, and a version range. Samples help the model understand the fields, while the interface contract and tests check missing values, pagination, error responses, and version changes. Credentials are managed by the execution environment, and the generated code uses authorized capabilities through controlled interfaces. Once verified, an adapter can be saved and reused, entering the modification process again when the format changes later.</p>",
+   "lines": [
+    625,
+    625
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Systems that offer only a graphical interface can be handled in a similar way. The Agent first completes the task through Computer Use, introduced in Chapter 6, and then turns the stable sequence of steps into an RPA tool. When interface controls, login state, or page flows change, the tool needs to detect the deviation and relocate its targets. Chapter 9 discusses further how to extract, verify, and reuse workflows from successful trajectories.</p>",
+   "lines": [
+    627,
+    627
+   ]
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "id": "sql-artifacts",
+ "heading": "SQL Queries and the Artifact Pattern",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Generating SQL queries.</strong></p>",
+   "lines": [
+    718,
+    718
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Users can pose database queries in natural language, and the Agent generates SQL based on the table schema and business definitions. <strong>When displaying a complete query result table, I prefer the Artifact pattern, letting the results go straight from the database into the interface.</strong> Having the model read a large table and restate it row by row increases token usage and waiting time and introduces transcription errors. The SQL is saved as an inspectable query artifact; when causes need analyzing or trends summarizing, only the necessary aggregate results are handed to the model.</p>",
+   "lines": [
+    720,
+    720
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 5-9, the user wants to see the number of active employees in each department, and the page can display the statistics table returned by the database directly. If the user then asks, &quot;How many more people does Marketing have than R&amp;D?&quot;, the model only needs to take the 9 and the 5 from the table to work out a difference of 4. If the follow-up is &quot;Was the gap the same last month?&quot;, the table on screen is no longer enough, and a new query has to be run against last month's reporting date.</p>",
+   "lines": [
+    722,
+    722
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-9.svg\" width=\"900\" height=\"978\" alt=\"Figure 5-9: SQL Query Agent Workflow\" loading=\"lazy\"><figcaption>Figure 5-9: SQL Query Agent Workflow</figcaption></figure>",
+   "lines": [
+    724,
+    724
+   ],
+   "w": 900,
+   "h": 978
+  },
+  {
+   "kind": "p",
+   "html": "<p>The execution service determines the accessible tables, columns, and rows from a trusted identity, uses a restricted database account, and validates the structure and operation type of the SQL. Query scenarios can be limited to approved read-only queries, with controls on function calls, time budget, number of returned rows, and data range; values entered by the user are passed in through parameter binding.</p>",
+   "lines": [
+    726,
+    726
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Agent can also generate visualization artifacts, such as a bar chart of the department totals. The execution service hands the query results to a controlled visualization runtime, and the interface displays only the permitted data and interactions.</p>",
+   "lines": [
+    728,
+    728
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-13 ★★: An ERP Agent with Natural-Language Interaction</strong></p>",
+   "lines": [
+    730,
+    730
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses employee and payroll queries in ERP (Enterprise Resource Planning) as an example of how to generate SQL from business questions and send the database results straight to the page. Two tables are created in PostgreSQL: the employee table contains employee ID, name, department, level, hire date, and termination date, where an empty termination date means the employee is still active; the salary table contains employee ID, pay date, and salary, with one record per employee per month.</p>",
+   "lines": [
+    732,
+    732
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Agent works through the following ten questions using these two tables:</p>",
+   "lines": [
+    734,
+    734
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li>What is the average employee tenure?</li></ol>",
+   "lines": [
+    736,
+    736
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>How many active employees does each department have?</li></ol>",
+   "lines": [
+    737,
+    737
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>Which department has the highest average employee level?</li></ol>",
+   "lines": [
+    738,
+    738
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>How many new employees joined each department this year and last year?</li></ol>",
+   "lines": [
+    739,
+    739
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>What was department A's average salary from March of the year before last to May of last year?</li></ol>",
+   "lines": [
+    740,
+    740
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li>Which had the higher average salary last year, department A or department B?</li></ol>",
+   "lines": [
+    741,
+    741
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"7\"><li>What is this year's average salary for employees at each level?</li></ol>",
+   "lines": [
+    742,
+    742
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"8\"><li>What was the average salary in the most recent month for employees with less than one year, one to two years, and two to three years of tenure?</li></ol>",
+   "lines": [
+    743,
+    743
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"9\"><li>Which 10 employees had the largest raises from last year to this year?</li></ol>",
+   "lines": [
+    744,
+    744
+   ],
+   "quote": true
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"10\"><li>Are there any unpaid wages (an employee who was active in a given month but has no pay record for it)?</li></ol>",
+   "lines": [
+    745,
+    745
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The metric definitions must be settled before querying. For example, tenure for active employees runs to the query reference date, and for departed employees to their termination date; &quot;average salary&quot; requires deciding whether to average over pay records or over employees; and the raise ranking must handle employees with no record last year.</p>",
+   "lines": [
+    747,
+    747
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This run generated and executed ten SQL queries, all of whose results matched an independent reference calculation, and the browser then rendered the tables directly. The model received the table schemas, the tasks, and the necessary execution feedback, while the database row data passed through the application to the interface.</p>",
+   "lines": [
+    749,
+    749
+   ],
+   "quote": true
+  }
+ ]
+}

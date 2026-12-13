@@ -353,6 +353,15 @@
       "check": {
         "kind": "play"
       }
+    },
+    {
+      "id": "R40",
+      "text": "Build Chapter 5, Coding Agents and General-Purpose Agents, as a book hall area with 48 reading units, 13 challenges, nine written thought questions and 15 optional labs in book order. Add the cancel-policy mode to the prompt-rules family. Source: 05-agent-book-ch5/execution-prompt.md, section 1.",
+      "source": "user",
+      "quote": "أنا عايز أغطي محتويات الكتاب كُلّه",
+      "check": {
+        "kind": "play"
+      }
     }
   ],
   "ruleSources": [

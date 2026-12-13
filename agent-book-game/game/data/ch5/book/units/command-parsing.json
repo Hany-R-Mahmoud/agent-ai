@@ -1,0 +1,38 @@
+{
+ "id": "command-parsing",
+ "heading": "Parsing Commands Before Running Them",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Parsing command structure and argument meaning.</strong></p>",
+   "lines": [
+    357,
+    357
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A shell command combines a program name, arguments, redirections, pipes, and subexpressions. Review should parse these structures and then identify the read, write, execute, and communication operations involved. <strong>A command blacklist is not enough to carry the final security decision.</strong> The same operation can be expressed through different argument combinations and indirect invocations; validation must understand the command structure and the purpose of each argument, and runtime permissions then constrain what is actually executed.</p>",
+   "lines": [
+    359,
+    359
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, a file-search tool may have an argument that runs a further operation on every match, and a download tool's output option determines where it writes. The validator needs to recognize &quot;which option takes the next argument as its value,&quot; trace what each argument is used for, and then check the target path, access permissions, and permitted operations. The review result can then be as specific as &quot;which files are read,&quot; &quot;which location is written,&quot; and &quot;which program is launched.&quot;</p>",
+   "lines": [
+    361,
+    361
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Variable expansion, dynamic scripts, and paths generated only at runtime defer part of the actual behavior until execution. For the parts that cannot be determined in advance, the Harness can require a more explicit form of invocation, send them for review, or execute them in a restricted environment. Model-assisted review provides contextual judgment, while deterministic access control constrains the actual effect. The Sidecar introduced in Chapter 4 can run in parallel with preparatory work, and operations with external effects are committed only after review passes.</p>",
+   "lines": [
+    363,
+    363
+   ]
+  }
+ ]
+}

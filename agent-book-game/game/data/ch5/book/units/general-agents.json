@@ -1,0 +1,145 @@
+{
+ "id": "general-agents",
+ "heading": "Case Study: From Manus to OpenClaw",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>General-purpose Agents such as Manus and OpenClaw can look up information, operate a computer, and run code within a single task. A single program often ties these pieces of work together: fetching data from an API, organizing search results, and turning them into charts and documents. The next time a similar task comes along, the same program can be reused.</p>",
+   "lines": [
+    41,
+    41
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, libraries can directly create and modify Word documents and PowerPoint presentations in the OOXML (Office Open XML) format; PDF reports can be rendered from Markdown, HTML, or LaTeX, and data analysis and visualization can be done in Python. Stable sequences of web operations can also be packaged as reusable scripts; Chapter 9 discusses further how to extract reusable steps from a single successful run.</p>",
+   "lines": [
+    43,
+    43
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When an operation already has a usable API or command-line interface, I prefer to call it from code.</strong> Structured parameters avoid the overhead of repeated screenshots, visual localization, and clicking, and scripts can be saved, tested, and reused. Computer Use widens the range of software an Agent can operate; turning the steps in it that already work and recur into code lowers cost and latency further. The file system in Figure 5-1 is what lets these calls connect: a data file saved by one call can become the input to the next analysis script.</p>",
+   "lines": [
+    45,
+    45
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-1.svg\" width=\"900\" height=\"837\" alt=\"Figure 5-1: The Coding Agent Core in the OpenClaw Architecture\" loading=\"lazy\"><figcaption>Figure 5-1: The Coding Agent Core in the OpenClaw Architecture</figcaption></figure>",
+   "lines": [
+    47,
+    47
+   ],
+   "w": 900,
+   "h": 837
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take &quot;analyze last quarter's sales data and produce a summary report&quot; as an example. The process breaks down into five steps:</p>",
+   "lines": [
+    49,
+    49
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Read memory</strong>: Retrieve the user's preferred PDF report format and the fact that the sales data lives in Google Sheets.</li></ol>",
+   "lines": [
+    51,
+    51
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Fetch data</strong>: Look up how to use the Google Sheets API and download the required sheets through an authorized interface.</li></ol>",
+   "lines": [
+    52,
+    52
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Write analysis code</strong>: Aggregate the sales data with pandas, produce charts with matplotlib, and check the metric definitions and results.</li></ol>",
+   "lines": [
+    53,
+    53
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Produce artifacts</strong>: Assemble the analysis and charts into a PDF, and keep the source data, intermediate results, and generating scripts so the report can be traced or updated.</li></ol>",
+   "lines": [
+    54,
+    54
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li><strong>Update memory</strong>: Record the confirmed data source and sheet identifier so the next task can find them.</li></ol>",
+   "lines": [
+    55,
+    55
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the same task were given to Qwen Work, the user could upload the detailed sales records directly and have it analyze the data and produce a visual report.<sup class=\"fn\" data-fn=\"ch5-qwenwork\"></sup> Suppose an order brings in 100 yuan and is later refunded 20 yuan; only 80 yuan should count toward quarterly net sales. If the chart in the report shows 100 yuan, following the chart back to the summary table and the raw records reveals which refund was missed.</p>",
+   "lines": [
+    57,
+    57
+   ],
+   "notes": [
+    "ch5-qwenwork"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The file system links these steps together: the result saved by one step can become the input to the next, and programs can read the same data repeatedly. If a task is interrupted, the Agent can also check its progress from the saved artifacts and carry on with the unfinished parts.</p>",
+   "lines": [
+    61,
+    61
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Intermediate results serve another purpose: when the user asks a related follow-up question, work can resume from the appropriate step. Microsoft Research's Data Formulator demonstrates this with national electricity-generation data. The original table records generation by energy source; the analyst first derives each country's renewable share year by year, then uses that to draw a ranking chart. To see how much a given country's share has risen, the rankings on the chart are not enough: they do not show how many percentage points separate the two years. Following the derivation history the interface keeps back to the share table, you can take the two years' values and subtract.<sup class=\"fn\" data-fn=\"ch5-data-formulator\"></sup></p>",
+   "lines": [
+    63,
+    63
+   ],
+   "notes": [
+    "ch5-data-formulator"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Storing memory, knowledge, and capabilities in files.</strong> OpenClaw's workspace uses Markdown files to hold several kinds of information: <code>MEMORY.md</code> records long-term facts and decisions, date-organized logs hold process information, <code>USER.md</code> can hold user preferences, and Skill files explain how to use a capability<sup class=\"fn\" data-fn=\"ch5-openclaw-files\"></sup>. <strong>For memory that humans and the Agent maintain together, I prefer files that can be read directly.</strong> Users can open a record and correct a wrong fact, and they can use Git to see where it came from, compare versions, and roll back. Keeping logs by date gives events a clear timeline; as the number of files grows, a search index can be added to speed up lookup.</p>",
+   "lines": [
+    67,
+    67
+   ],
+   "notes": [
+    "ch5-openclaw-files"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Agent's ability to write files also lets it accumulate task experience. For example, if a call to a bank reveals that identity verification requires the address of the branch where the account was opened, the Agent can record this along with the business it applies to, the source of the information, and when it happened. Once checked, such records can be organized into knowledge, operating instructions, or programs that later tasks can reuse. Chapter 9 discusses this process of continual evolution.</p>",
+   "lines": [
+    69,
+    69
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Which tasks are suited to having the Agent write its own programs?</strong> Open-ended research, content generation, and data processing regularly run into new input formats, interfaces, and artifact requirements, so code generation is well suited to be their execution core. Systems with more stable workflows, such as vertical customer service, can be organized around business state, domain tools, and dialogue strategy, using code for calculation, conversion, and rule checking. Both kinds of system can draw on Coding capability; the role it plays varies with the task.</p>",
+   "lines": [
+    73,
+    73
+   ]
+  }
+ ]
+}

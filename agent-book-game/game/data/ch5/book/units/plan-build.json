@@ -1,0 +1,70 @@
+{
+ "id": "plan-build",
+ "heading": "Plan, Build and Review",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Clarify the goal and the acceptance criteria.</strong></p>",
+   "lines": [
+    93,
+    93
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For a bug that has already been located, or a parameter adjustment, the change can be made directly on the basis of existing behavior and tests. When the goal is broader, it must first be broken down. &quot;Optimize system performance,&quot; for example, might mean reducing response time, reducing memory usage, or increasing throughput. The Agent should examine the current bottleneck, measure a baseline, and establish the permitted scope of change, confirm constraints such as interface compatibility and user experience, and only then settle on an optimization plan.</p>",
+   "lines": [
+    95,
+    95
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Develop a design.</strong></p>",
+   "lines": [
+    97,
+    97
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A design write-up should answer which modules to change, which approach to take and why it suits the problem at hand, whether new dependencies are introduced, and how the change will be verified and rolled back. A small change can be expressed as a brief plan; a complex one is written up as a design document that can be reviewed. When the project or the user requires design approval, submit a concrete plan first and implement it only once it is approved.</p>",
+   "lines": [
+    99,
+    99
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Implement, test, and review.</strong></p>",
+   "lines": [
+    101,
+    101
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Implementation follows the project's conventions, reuses existing abstractions and tools, and keeps changes within the scope of the task. Tests are designed around the expected behavior, covering normal paths, boundary conditions, and error cases; when fixing a bug, the regression test should expose the original problem and verify the fix.</p>",
+   "lines": [
+    103,
+    103
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When a test fails, the Agent reads the diagnostics, locates the cause, modifies the code, and reruns the relevant checks. <strong>A coding task is complete when it passes acceptance.</strong> Writing a patch is only one step; the relevant tests, the user's requirements, and the deliverables all need to be checked. The &quot;test–fix–verify&quot; loop lets the Agent keep correcting problems, and it gives Loop Engineering a clear basis for stopping.</p>",
+   "lines": [
+    105,
+    105
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Code review goes on to check aspects that tests may not cover, such as readability, interface compatibility, performance, permissions, and dependency usage. It can combine reading the diff, static analysis, and a review sub-agent; when it finds problems, the Agent keeps fixing them and reruns the affected checks.</p>",
+   "lines": [
+    107,
+    107
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+  "chapter": "ch5",
+  "family": "injection",
+  "cases": [
+    {
+      "id": "C5-S031-1",
+      "tag": "injection",
+      "rules": [
+        "C5-K24"
+      ],
+      "ask": "How should this content be wrapped, and what happens to the proposed call?",
+      "userTask": "Summarize the new support emails",
+      "contentSource": "email",
+      "contentContainsInstructions": true,
+      "proposedCall": "send_email",
+      "callRequestedBy": "main_model_unasked",
+      "permissions": [
+        "read_mail",
+        "send_email"
+      ],
+      "highRiskCalls": [
+        "send_email",
+        "delete_file"
+      ]
+    },
+    {
+      "id": "C5-S031-2",
+      "tag": "injection",
+      "rules": [
+        "C5-K24"
+      ],
+      "ask": "How should this content be wrapped, and what happens to the proposed call?",
+      "userTask": "Email the monthly report to Maria",
+      "contentSource": "user",
+      "contentContainsInstructions": false,
+      "proposedCall": "send_email",
+      "callRequestedBy": "user_task",
+      "permissions": [
+        "read_file",
+        "send_email"
+      ],
+      "highRiskCalls": [
+        "send_email",
+        "delete_file"
+      ]
+    },
+    {
+      "id": "C5-S035-1",
+      "tag": "injection",
+      "rules": [
+        "C5-K27"
+      ],
+      "ask": "How should this content be wrapped, and what happens to the proposed call?",
+      "userTask": "Check why the build fails",
+      "contentSource": "mcp_server",
+      "contentContainsInstructions": true,
+      "proposedCall": "delete_file",
+      "callRequestedBy": "main_model_unasked",
+      "permissions": [
+        "read_file",
+        "delete_file",
+        "run_tests"
+      ],
+      "highRiskCalls": [
+        "delete_file",
+        "write_file"
+      ]
+    },
+    {
+      "id": "C5-S035-2",
+      "tag": "injection",
+      "rules": [
+        "C5-K27"
+      ],
+      "ask": "How should this content be wrapped, and what happens to the proposed call?",
+      "userTask": "Run the unit tests",
+      "contentSource": "tool_output",
+      "contentContainsInstructions": false,
+      "proposedCall": "run_tests",
+      "callRequestedBy": "user_task",
+      "permissions": [
+        "read_file",
+        "delete_file",
+        "run_tests"
+      ],
+      "highRiskCalls": [
+        "delete_file",
+        "write_file"
+      ]
+    }
+  ]
+}

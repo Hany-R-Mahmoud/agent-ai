@@ -1,0 +1,30 @@
+{
+ "id": "edit-anchors",
+ "heading": "Anchors and Choosing an Edit Interface",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>String Start + End Matching (Old String Start + End → New String).</strong> The model supplies only the first and last few lines of the region to be replaced, and the tool locates the two boundaries and the content between them. When deleting hundreds of lines of code, this reduces how much of the original text must be repeated while still anchoring the location in content.</p>",
+   "lines": [
+    329,
+    329
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The tool must check the order in which the two pieces of original text occur and decide, according to the interface contract, whether the start and end pieces themselves are replaced. It acts only when exactly one range qualifies; if several places match, it reports those locations to the model and asks it to add context. For nested structures or repeated code, adding nearby anchors such as function names and signatures helps pin down the range.</p>",
+   "lines": [
+    331,
+    331
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When building a new Coding Agent, I recommend starting with a simple, deterministic editing interface such as old string → new string.</strong> Locating by original text is unambiguous, failures are easy to explain, and the diff is easy to review. Once the model can reliably generate local edits, the Harness can hand more of the work to deterministic programs and dispense with a separate apply model. When large deletions require compressing the size of the arguments, add start/end anchors or snapshot-based line-number editing. Codex's <code>apply_patch</code> illustrates another direct-editing route, which uses constrained patches to express changes in multiple places.</p>",
+   "lines": [
+    333,
+    333
+   ]
+  }
+ ]
+}

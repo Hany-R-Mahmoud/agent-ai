@@ -1,0 +1,158 @@
+{
+ "id": "proposer-reviewer",
+ "heading": "Proposer and Reviewer",
+ "blocks": [
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-5.svg\" width=\"900\" height=\"473\" alt=\"Figure 5-5: The Proposer–Reviewer Mechanism for PPT Generation\" loading=\"lazy\"><figcaption>Figure 5-5: The Proposer–Reviewer Mechanism for PPT Generation</figcaption></figure>",
+   "lines": [
+    538,
+    538
+   ],
+   "w": 900,
+   "h": 473
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>The Proposer</strong> reads the paper, plans the structure of the talk, writes the Slidev source, and revises pages based on feedback.</li></ul>",
+   "lines": [
+    540,
+    540
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>The Reviewer</strong> renders the pages with a tool, uses a vision model to check content density, readability, layout, and the correspondence between figures and text, and returns structured feedback containing the page number, issue type, severity, and a suggested fix.</li></ul>",
+   "lines": [
+    541,
+    541
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Feedback should guide revisions directly. For example: &quot;Page 3 has too many bullet points; split it into two pages, a method overview and the computation steps&quot;; &quot;The code font on page 7 is too small; increase it to 14 pt first, then check readability when projected.&quot; Factual errors and misread figures are fixed first, followed by layout and visual details.</p>",
+   "lines": [
+    543,
+    543
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A local edit also needs to say which object it applies to. Doubao Work in Feishu Slides lets users select a page element and then make an editing request through a floating toolbar.<sup class=\"fn\" data-fn=\"ch5-doubao-work\"></sup> Suppose a page has two text boxes: one holds an original interview quotation, the other a summary written by the presenter. The user selects the summary and asks to &quot;compress it to two lines.&quot; The selected text box limits the scope of the change: the summary can be rewritten, while the quotation beside it must keep the interviewee's exact words.</p>",
+   "lines": [
+    545,
+    545
+   ],
+   "notes": [
+    "ch5-doubao-work"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After the Proposer revises, the pages are re-rendered, and the Reviewer checks the new version and confirms whether the previous round's issues have been resolved. The loop has two kinds of exit condition: the explicit content and layout requirements are met, or the budget of rounds, time, and cost is used up, for example a maximum of five rounds of revision. At delivery, save the current version together with the issues still outstanding, to make later review easier.</p>",
+   "lines": [
+    549,
+    549
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This shares the Proposer–Reviewer pattern with the operation approval in Chapter 4. Operation approval mainly judges whether a particular action may be executed; content review improves an artifact through multiple rounds of feedback. Both require shared task requirements and locatable grounds for each judgment, with the Harness deciding the subsequent flow. Using models from different families can provide an additional review perspective.</p>",
+   "lines": [
+    551,
+    551
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>I value the advantage of a two-Agent division of labor for context management.</strong> Each role can keep the information it needs: in every round, the Reviewer receives the latest screenshots, the review criteria, and the necessary list of issues; the Proposer keeps the source code, the revision goals, and the structured text feedback. Page images stay in the Reviewer's context, while the main trajectory moves the revisions forward through short text feedback. Each round of review centers on the latest pages, which both reduces interference from historical screenshots and keeps the context from growing.</p>",
+   "lines": [
+    553,
+    553
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-6 ★★: Automatic PPT Generation from Papers</strong></p>",
+   "lines": [
+    555,
+    555
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment takes the PDF of &quot;Attention Is All You Need&quot; and generates a 20-slide Slidev deck. The Agent extracts the paper's structure and key points, uses three figures from the original paper with their sources recorded, and organizes the explanation slide by slide. After rendering, a vision model checks for text overflow, crowding, image size, readability, and layout, and the deck is revised according to the feedback.</p>",
+   "lines": [
+    557,
+    557
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The comparison is between single-Agent self-review and a Proposer–Reviewer division of labor, both using the same model. The single Agent keeps every past screenshot in one conversation, revises directly against a few short self-check items, and always runs the full number of rounds; in the division of labor, the Reviewer sees only the current screenshots each round, returns structured feedback under the full scoring rubric, and the loop stops once the review passes. In this run, both final decks scored 95 in the same scoring process, which uses the same model and prompt as the Reviewer. The peak input of the division-of-labor approach was about 24,000 tokens, versus about 93,000 tokens for the single-Agent approach that kept historical screenshots. The single Agent revised from screenshots 3 times while the division of labor passed in the first round, so the peak gap reflects both accumulated screenshots and the number of revisions. In two other complete runs with slightly different prompts, the division of labor again had the lower peak input, but scores and total usage showed no consistent winner.</p>",
+   "lines": [
+    559,
+    559
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The scoring also missed something. In both 95-point decks, the captions on all three original-figure slides were cut off by the bottom edge of the page or not visible at all, and the review did not report it. The image height limit plus the title exceeded the page height; the companion code now uses a lower limit.</p>",
+   "lines": [
+    561,
+    561
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-7 ★★: Automatic Generation of Paper Explanation Videos</strong></p>",
+   "lines": [
+    563,
+    563
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Building on the slides, the Agent can write a conversational narration for each page, explaining the objects, relationships, and conclusions in the figures, and then call TTS to synthesize the speech. The script and the pages are handed together to a visual reviewer, which checks whether the elements mentioned actually appear on screen and whether the descriptions match the charts.</p>",
+   "lines": [
+    565,
+    565
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>To make the video, the experiment reuses the generation pipeline from the previous section and picks an earlier 22-slide draft (v2). After 12 slides are extracted in order, the last frame of the video comes from slide 21 of the original draft. The scoring and usage comparison in the previous section used a later 20-slide draft (v9). With the slides chosen, Kimi generates the script, a Qwen vision model reviews the relationship between figures and text, and Fish Audio synthesizes the speech page by page. FFmpeg sets each page's display time from the actual duration of its audio segment and assembles an explanation video of about 8.6 minutes.</p>",
+   "lines": [
+    567,
+    567
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 5-6, the slides, script, and speech are combined into a video only at the very end. Some problems can only be heard at this step: whether a sentence is still unfinished when the slide changes, and whether sound and picture drift further apart as the video goes on.</p>",
+   "lines": [
+    569,
+    569
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-6.svg\" width=\"900\" height=\"983\" alt=\"Figure 5-6: End-to-End Pipeline from Paper to Explanation Video\" loading=\"lazy\"><figcaption>Figure 5-6: End-to-End Pipeline from Paper to Explanation Video</figcaption></figure>",
+   "lines": [
+    571,
+    571
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 983
+  }
+ ]
+}

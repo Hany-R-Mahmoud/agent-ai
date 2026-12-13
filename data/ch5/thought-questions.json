@@ -1,0 +1,618 @@
+{
+  "source": "book/reference-answers-ch5.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076 (questions at chapter5.md lines 844-852)",
+  "rule": "Save your own answer to reveal the reference answer.",
+  "questions": [
+    {
+      "id": "C5-Q1",
+      "stars": 2,
+      "question": "Design a sandbox for a Coding Agent that needs to read project files, install dependencies, and run tests. How would you configure file, network, process, and resource permissions? When the task needs broader permissions, how should the request be expressed, its scope checked, and a record kept?",
+      "referenceAnswer": "First list the access the task requires: the project's working copy is writable, reference material is read-only, and dependencies come from approved sources. Use an isolated execution environment to limit processes, running time, memory, and disk; credentials are held by a trusted service. When broadening permissions, state the target resource, operation, duration, and reason, and have the execution layer check and record the authorization. Validate the configuration with build, test, and resource-exhaustion cases.",
+      "bookLine": 844,
+      "relatedUnits": [
+        "sandbox",
+        "security-flow",
+        "command-parsing"
+      ],
+      "keyPoints": [
+        {
+          "text": "List the access the task needs: a writable working copy, read-only references and dependencies from approved sources.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Use an isolated execution environment that limits processes, running time, memory and disk.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Credentials are held by a trusted service.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "To broaden permissions, state the target resource, operation, duration and reason.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "The execution layer checks and records the authorization.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "Validate the setup with build, test and resource-exhaustion cases.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5-Q2",
+      "stars": 3,
+      "question": "When a creator generates and modifies Agents over many successive generations, framework defects and domain errors may gradually accumulate. How can reference versions, regression tests, behavioral evaluation, and rollback mechanisms be used to track such drift?",
+      "referenceAnswer": "Keep separate versions of the reference framework, each generation's artifacts, and the requirements, and record the provenance and changes of each generation. The regression set should cover message protocols, tool linkage, state recovery, and real domain tasks, with independent tasks held back to check generalization. It should include tasks that are hard enough and have verifiable results; simple examples easily mask defects that accumulate across generations. Compare success rates, costs, and failure types between old and new versions, release only after validation passes, and roll back to the most recent accepted version when a regression appears.\n\nFor example, pin the same small project to the same commit and have the initial version and the next-generation Agent each fix the same bug once. Even if the new version fixes the target bug, still run the existing tests and read both patches to see whether a special case for this one problem has been written into the general framework.",
+      "bookLine": 845,
+      "relatedUnits": [
+        "bootstrap-loop",
+        "reference-impl",
+        "design-principles"
+      ],
+      "keyPoints": [
+        {
+          "text": "Keep separate versions of the reference framework, each generation's artifacts and the requirements, with provenance.",
+          "lines": [
+            [
+              13,
+              13
+            ]
+          ]
+        },
+        {
+          "text": "The regression set covers message protocols, tool linkage, state recovery and real domain tasks.",
+          "lines": [
+            [
+              13,
+              13
+            ]
+          ]
+        },
+        {
+          "text": "Hold back independent tasks to check generalization.",
+          "lines": [
+            [
+              13,
+              13
+            ]
+          ]
+        },
+        {
+          "text": "Include hard, verifiable tasks; simple examples hide defects that accumulate across generations.",
+          "lines": [
+            [
+              13,
+              13
+            ]
+          ]
+        },
+        {
+          "text": "Compare success rate, cost and failure type; release after validation and roll back to the last accepted version.",
+          "lines": [
+            [
+              13,
+              13
+            ]
+          ]
+        },
+        {
+          "text": "Run the existing tests and read both patches to see whether a special case entered the framework.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5-Q3",
+      "stars": 2,
+      "question": "A change in log format may come from a normal upgrade or from a defect in the producer. What evidence should an adaptive parsing system keep, and on what conditions should it decide to add a new parser, report an anomaly, or pause processing?",
+      "referenceAnswer": "Keep the raw logs, the producer version, the change notes, and the old parser's results. First check field meanings, types, and values against the interface contract, then validate on normal and abnormal samples. Confirmed format upgrades go into parser iteration; changes with conflicting meanings, missing data, or unknown origin go into an issue report, and related processing is paused if necessary. A new parser and an alert record can coexist.",
+      "bookLine": 846,
+      "relatedUnits": [
+        "log-parsing",
+        "log-diagnosis",
+        "adapter"
+      ],
+      "keyPoints": [
+        {
+          "text": "Keep the raw logs, the producer version, the change notes and the old parser's results.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Check field meanings, types and values against the interface contract, then validate on normal and abnormal samples.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Confirmed format upgrades go into parser iteration.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Conflicting meanings, missing data or unknown origin go into an issue report.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "Pause related processing if necessary.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        },
+        {
+          "text": "A new parser and an alert record can coexist.",
+          "lines": [
+            [
+              19,
+              19
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5-Q4",
+      "stars": 2,
+      "question": "In a Proposer–Reviewer loop, the Reviewer considers a page's information density reasonable, but the user finds it crowded. How can user preferences be turned into examples, scoring criteria, and interactive feedback, and how can you check whether subsequent revisions meet them?",
+      "referenceAnswer": "Ask the user to label pages as acceptable or too crowded, and derive concrete standards for font size, white space, and information density. Review feedback should include page numbers and the location of each problem, and revisions should show the same page for easy comparison. Preference records include the user, the task, and the scope of application, and later tasks reference them by scope; spot reviews can reveal drift between the review standard and the user's experience.",
+      "bookLine": 847,
+      "relatedUnits": [
+        "proposer-reviewer",
+        "ppt-agent",
+        "html-results"
+      ],
+      "keyPoints": [
+        {
+          "text": "Ask the user to label pages as acceptable or too crowded.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Derive concrete standards for font size, white space and information density.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Review feedback gives page numbers and the location of each problem.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Revisions show the same page for easy comparison.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Preference records include user, task and scope, and later tasks reference them by scope.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "Spot reviews reveal drift between the review standard and the user's experience.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5-Q5",
+      "stars": 2,
+      "question": "A Coding Agent can update the knowledge base, architecture documentation, and project instructions, and can also turn sequences of operations into code. How can redundant or outdated rules be identified, and how should rules be given a scope of applicability, a verification method, and exit conditions? What accumulation and evaluation mechanisms are still needed to go from a single successful change to the continual evolution discussed in Chapter 9?",
+      "referenceAnswer": "Record each rule's source, scope, verification cases, and the time it was last checked. Merge duplicate rules, archive obsolete ones along with the version, and move stable, decidable requirements into linters, tests, or tool validation. For example, the original instructions require `pnpm test`. After one workspace migrates to a different package manager, first run the CI tests with the new command in a clean checkout, then replace that workspace's instructions; subprojects still using pnpm keep verifying with the original command. This gives the old rule an exit condition and a scope. Validate rule changes on historical tasks first, then check the gains on new tasks. Continual evolution further requires organizing the accumulation of runtime evidence, candidate changes, independent evaluation, release, and rollback into a long-term loop.",
+      "bookLine": 848,
+      "relatedUnits": [
+        "understand",
+        "general-agents",
+        "bootstrap-loop"
+      ],
+      "keyPoints": [
+        {
+          "text": "Record each rule's source, scope, verification cases and last-checked time.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Merge duplicate rules and archive obsolete ones with their version.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Move stable, decidable requirements into linters, tests or tool validation.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Example: after a workspace changes package manager, run CI with the new command in a clean checkout first.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Subprojects still on pnpm keep the old command, so the old rule has an exit condition and a scope.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "text": "Continual evolution needs evidence, candidate changes, independent evaluation, release and rollback as one loop.",
+          "lines": [
+            [
+              27,
+              27
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5-Q6",
+      "stars": 1,
+      "question": "Teams that are friendly to remote collaboration usually also make it easier for Agents to obtain work information. Examine the requirements, architecture, decision records, and acceptance criteria of a project you know well, list the documents most in need of filling in, and explain which specific tasks they would help an Agent complete.",
+      "referenceAnswer": "Use a new team member's first handover as a self-check: can they find the background of the requirements, the architectural relationships, how to build, where the tests start, and the acceptance conditions? Prioritize knowledge that affects current tasks, such as an explanation of a module's responsibilities, a record of a technical trade-off, or executable acceptance cases. Conventions passed on only by word of mouth rarely make it into an Agent's input, and decisions reached in everyday team discussion should also leave a searchable record. Assign document owners and update triggers, and maintain related material whenever the code changes.",
+      "bookLine": 849,
+      "relatedUnits": [
+        "understand",
+        "plan-build",
+        "deliver"
+      ],
+      "keyPoints": [
+        {
+          "text": "Use a new member's first handover as a self-check of background, architecture, build, tests and acceptance.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Prioritize knowledge that affects current tasks: module responsibilities, trade-off records and executable acceptance cases.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Conventions passed on by word of mouth rarely reach an Agent's input.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Decisions made in team discussion should leave a searchable record.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Assign document owners and update triggers.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "text": "Maintain related material whenever the code changes.",
+          "lines": [
+            [
+              31,
+              31
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5-Q7",
+      "stars": 3,
+      "question": "For an Agent that simultaneously accesses private data, processes untrusted content, communicates externally, and uses persistent memory, how would you arrange identity authorization, source labeling, data-flow checks, and review of memory writes? Use a normal business workflow to show where these checks sit.",
+      "referenceAnswer": "Take reading customer data and sending a service notification as an example: an identity service determines which customers may be accessed, customer data and external web pages are labeled with their respective sources, and the communication interface checks the recipient and which fields may be sent. After the task completes, memory writes are checked for source, necessity, sensitivity, and expiry. Data reads, outbound sends, and cross-session saves are recorded separately, making it easy to review anomalies and revoke stale authorizations.",
+      "bookLine": 850,
+      "relatedUnits": [
+        "security-flow",
+        "loyalty",
+        "permission-boundary"
+      ],
+      "keyPoints": [
+        {
+          "text": "Take reading customer data and sending a notice: an identity service decides which customers may be accessed.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Label customer data and external web pages with their sources.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "The communication interface checks the recipient and which fields may be sent.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "After the task, check memory writes for source, necessity, sensitivity and expiry.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Record data reads, outbound sends and cross-session saves separately.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        },
+        {
+          "text": "Separate records make anomalies easy to review and stale authorizations easy to revoke.",
+          "lines": [
+            [
+              35,
+              35
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5-Q8",
+      "stars": 2,
+      "question": "In the Artifact pattern for SQL and HTML, the model generates the artifact, the execution service handles the query or rendering, and the interface presents the results directly. Which information is suitable to hand back to the model for interpretation? How do you check query permissions, resource budgets, page isolation, and the consistency of the displayed results?",
+      "referenceAnswer": "A complete table can be presented directly by the execution service, saving the time and tokens the model would spend generating the data item by item and reducing transcription errors in the numbers. When summarization or a decision is needed, the model then reads aggregated results, anomalous rows, and field explanations on demand. Queries use a restricted account and structural validation that limit the accessible data, functions, and execution budget; pages render in an isolated environment, and declarative components still have their properties and actions checked. Compare results against reference queries and page values, then check units, dates, and how statistics are defined.",
+      "bookLine": 851,
+      "relatedUnits": [
+        "sql-artifacts",
+        "gui-protocols",
+        "html-results"
+      ],
+      "keyPoints": [
+        {
+          "text": "Present a complete table directly from the execution service, saving model time and tokens and avoiding transcription errors.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Hand the model aggregated results, anomalous rows and field explanations when it must summarize or decide.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Queries use a restricted account and structural validation that limit data, functions and execution budget.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Pages render in an isolated environment, and declarative components still have properties and actions checked.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Compare results against reference queries and page values.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        },
+        {
+          "text": "Check units, dates and how statistics are defined.",
+          "lines": [
+            [
+              39,
+              39
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5-Q9",
+      "stars": 2,
+      "question": "The tool validates rules against the business state in the database, while the parameter descriptions help the model prepare the call. Using reservation cancellation as an example, explain the respective roles of the natural-language policy, parameter examples, execution-layer validation, and boundary tests. When the policy changes, which of these need to be updated together?",
+      "referenceAnswer": "The natural-language policy tells the model which conditions to look up and lets it explain the outcome to the user. When the user changes plans, for example, the call passes `reservation_id` and `cancellation_reason=\"change_of_plan\"`; the model can also fill in `expected_has_insurance` to state its own judgment. The execution service verifies identity and authorization for the order, and makes its ruling using the reservation time, insurance, and flight-segment status from the database together with the server clock. If the model believes the trip is insured but the order record shows no insurance, the service records the discrepancy and still acts on the order's facts. Concurrent modifications between validation and submission must also be prevented from invalidating the ruling.\n\nFollowing the example policy in the chapter, first hold the other conditions fixed: economy class, no insurance, flight operating normally, no segments used. Cancellation exactly 24 hours after booking should be allowed; at 24 hours and one second it should be refused. Then change only the segment status: even if just two hours have passed, cancellation should be refused once any segment has been used. These three cases check the time boundary and the precedence of rules. When the policy changes, update the description, the execution code, the parameter examples, and the boundary tests together, and confirm which policy version applies to existing reservations.",
+      "bookLine": 852,
+      "relatedUnits": [
+        "rule-meaning",
+        "cancel-policy",
+        "permission-boundary"
+      ],
+      "keyPoints": [
+        {
+          "text": "The natural-language policy tells the model which conditions to look up and how to explain the outcome.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Parameter examples such as expected_has_insurance let the model state its own judgment.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "The execution service rules from database facts and the server clock; a mismatch is recorded, not obeyed.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Prevent concurrent changes between validation and submission from invalidating the ruling.",
+          "lines": [
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "text": "Boundary tests: exactly 24 hours is allowed, 24 hours and one second is refused, and any used segment refuses.",
+          "lines": [
+            [
+              45,
+              45
+            ]
+          ]
+        },
+        {
+          "text": "When the policy changes, update the description, execution code, parameter examples and boundary tests together.",
+          "lines": [
+            [
+              45,
+              45
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

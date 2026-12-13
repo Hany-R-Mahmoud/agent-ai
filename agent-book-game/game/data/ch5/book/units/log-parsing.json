@@ -1,0 +1,74 @@
+{
+ "id": "log-parsing",
+ "heading": "Adaptive Log Parsing",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Agent log parsing and visualization.</strong></p>",
+   "lines": [
+    629,
+    629
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A complex task may involve many model requests, tool executions, and sub-agent interactions. A log overview shows the relationships among steps, their status, and their duration; expanding an entry shows its specific inputs and outputs, helping the reader trace what happened at a given step. New fields, nested structures, and format versions all affect parsing and display.</p>",
+   "lines": [
+    631,
+    631
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Adaptive parsing handles these changes through a loop of &quot;detect the change, generate a parser, verify the result.&quot; When parsing fails, the system saves the raw sample, the error location, and the expected fields, then checks against the interface contract and the producer's version whether the change is expected. Only after confirming that it is a format upgrade does it have the Agent write a new parser. If the program that writes the log is at fault, it saves the raw log and reports the failure, so that a new parser does not treat the error as a normal format. Newly written code first runs in a restricted environment, where the fields and their meanings are checked before it is validated against normal samples, samples with missing fields, and regression cases in the old format. Once it passes, the new parser is registered with its version and the formats it applies to; failed samples are kept for tracing and retrying.</p>",
+   "lines": [
+    633,
+    633
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Parsing and display each have their own checks. Programs check timestamps, status, numeric types, and call associations; rendering in a browser checks that the page works, and a vision model helps check whether tables, timelines, and labels are clear. Hot updates keep the previous version and a rollback entry point, so that support for a new format can enter the running system gradually.</p>",
+   "lines": [
+    635,
+    635
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-10 ★★★: Adaptive Log Parsing System</strong></p>",
+   "lines": [
+    637,
+    637
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment first runs two log-producing processes, one emitting three lines in a pipe-delimited format and the other three in a nested-bracket format. The initial parser cannot handle these samples, so the system gives the samples, the error, and the required field names to the model and asks it to generate two parsing functions. An automatic test checks that every sample yields all required fields with non-empty values; once it passes, the parsers are hot-loaded and the logs that previously failed are parsed again.</p>",
+   "lines": [
+    639,
+    639
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The first format extracts <code>timestamp</code>, <code>level</code>, <code>module</code>, <code>step</code>, and <code>message</code>; the second also involves the tool name, duration, and status. In the run record, three logs of each type were parsed, and a newly created engine could also load the saved parsers and go on processing these 6 mixed lines. Generation, testing, and re-parsing all used the same lines, the test does not check field values, and no logs unseen by the model were tried, so this run does not show how much format variation the parsers can handle.</p>",
+   "lines": [
+    641,
+    641
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The parsing results are rendered by Chromium into a fixed-template table. Visual review checks whether the table is readable, has multiple rows, and shows parser names and structured fields; it gets neither the raw logs nor expected values, so it cannot check what each row says. In the run record, the pipe-format timestamps are 8 hours ahead of the bracket-format ones: the producing script wrote local time but ended it with Z, which marks UTC. Neither the automatic test nor the visual review caught this; the companion code now writes UTC.</p>",
+   "lines": [
+    643,
+    643
+   ],
+   "quote": true
+  }
+ ]
+}

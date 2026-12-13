@@ -1,0 +1,46 @@
+{
+ "id": "quadrants",
+ "heading": "Clear Goals and Automatic Verification",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Design the goal and the verification method together.</strong></p>",
+   "lines": [
+    128,
+    128
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Whether a task is clear and whether its results can be verified automatically jointly shape how an Agent works. Table 5-1 lists the four combinations and the engineering work each one needs. By clarifying requirements and adding examples and checks, a vague task can gradually be turned into an executable goal.</p>",
+   "lines": [
+    130,
+    130
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 5-1 Four Quadrants of Task Clarity and Verification Automation</p>",
+   "lines": [
+    132,
+    132
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th></th>\n<th>Results can be verified automatically</th>\n<th>Results require manual verification</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Clear goal</strong></td>\n<td>Fixing a bug that has a regression test: iterate on feedback</td>\n<td>Code refactoring: combine tests with architecture review</td>\n</tr>\n<tr>\n<td><strong>Vague goal</strong></td>\n<td>&quot;Improve code quality&quot;: first define quality goals beyond the linter</td>\n<td>&quot;Make the UI look better&quot;: clarify preferences with examples and comparisons</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    134,
+    137
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The verification infrastructure accumulated by software engineering is a major reason Coding Agents matured early.</strong> Compilers, type systems, test suites, and version control make errors locatable, changes checkable, and failures reversible, and together they naturally form a powerful Harness. This judgment also points other Agent scenarios to where they should invest: first push tasks into the &quot;clear goal, automatically verifiable results&quot; region. When acceptance depends on a person looking at each result, human review speed becomes the ceiling on throughput; when the goal is vague, even the fastest automation may keep optimizing the wrong metric.</p>",
+   "lines": [
+    139,
+    139
+   ]
+  }
+ ]
+}

@@ -517,6 +517,138 @@
         "scope": "private",
         "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped privately under LicenseRef-Owner-Authorized per Gate 4 feedback"
       }
+    },
+    {
+      "path": "book/ch5/fig5-1.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch5/fig5-2.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch5/fig5-3.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch5/fig5-4.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch5/fig5-5.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch5/fig5-6.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch5/fig5-7.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch5/fig5-8.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch5/fig5-9.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch5/fig5-10.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch5/fig5-11.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
     }
   ],
   "reuse": [

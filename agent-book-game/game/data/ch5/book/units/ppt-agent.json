@@ -1,0 +1,60 @@
+{
+ "id": "ppt-agent",
+ "heading": "PPT Generation Agent",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Presentations, technical reports, and interactive pages all involve two kinds of work: organizing content and presenting it visually. An Agent can first write the structure as code or markup and then call a rendering tool to produce a viewable artifact. HTML expresses page structure, for example, CSS controls layout and style, and JavaScript implements interactivity. The position and style of each element thus become modifiable parameters, making batch adjustment, regeneration, and version comparison easy.</p>",
+   "lines": [
+    524,
+    524
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Programmatic generation suits content that is structured and must be revised repeatedly. A GUI, in turn, offers a way to view the result directly and operate on parts of it; the two approaches can be used together.</p>",
+   "lines": [
+    526,
+    526
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>PPT generation Agent.</strong></p>",
+   "lines": [
+    528,
+    528
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An academic talk must organize a paper's problem, method, experiments, and conclusions into an explanation that unfolds page by page. An Agent can first plan the question each slide should answer, then choose the key points and figures, and finally generate the slide source code. Slidev takes Markdown as its content entry point and supports HTML and Vue components, which makes it well suited to organizing this process into an executable generation pipeline<sup class=\"fn\" data-fn=\"ch5-slidev\"></sup>.</p>",
+   "lines": [
+    530,
+    530
+   ],
+   "notes": [
+    "ch5-slidev"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the organizers provide a previous year's talk as a template, its page structure can be reused directly. PPTAgent first analyzes the purpose of each page in the reference deck, then picks suitable reference pages for the new outline and modifies the objects on each page with code. If the new talk needs to present experimental results, for example, it can pick a page that was originally designed to show two sets of results side by side and replace the figures and captions on it. This kind of reuse brings its own check: once both figures have been replaced with this year's results, might the paragraph beside them still be explaining last year's experiment? The version used in the paper edits text boxes by element and paragraph number. If only the figures were swapped, the old explanation would remain on the page.<sup class=\"fn\" data-fn=\"ch5-pptagent\"></sup></p>",
+   "lines": [
+    532,
+    532
+   ],
+   "notes": [
+    "ch5-pptagent"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Even with the right text and images in place, the layout can still go wrong. Add a two-line caption to a figure, for example, and the deck may compile while the text covers the chart's axis. In Figure 5-5, it is only by looking at the rendered screenshot that the reviewer can send this kind of comment back to the proposer responsible for layout.</p>",
+   "lines": [
+    536,
+    536
+   ]
+  }
+ ]
+}

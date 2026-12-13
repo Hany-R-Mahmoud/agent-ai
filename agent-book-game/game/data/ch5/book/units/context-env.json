@@ -1,0 +1,94 @@
+{
+ "id": "context-env",
+ "heading": "Context and Environment Information",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Fine-grained context management.</strong></p>",
+   "lines": [
+    244,
+    244
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A large codebase can enter the context gradually through layered retrieval: first locate the files, then read the relevant functions, and extend to callers and tests where necessary. Each read adds information in service of the current decision, so that the model can see code, constraints, and runtime feedback together.</p>",
+   "lines": [
+    246,
+    246
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The read tool should support returning a fragment by line range, such as lines 100 to 150, with each line prefixed by its actual line number in the file. The model can then cite &quot;line 142&quot; precisely, and later edit tools can use it to locate the change. The returned content should also state which file it came from and which range was read; once a file changes, edit locations need to be reconfirmed.</p>",
+   "lines": [
+    248,
+    248
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Compilation or testing can produce thousands of lines of output, which can be handled with the truncation and persistence mechanism from Chapter 4: return the beginning, the end, and the number of lines omitted, and save the complete output for retrieval on demand. Since errors may appear in the middle, the Agent can go on to search for error keywords or read the corresponding range.</p>",
+   "lines": [
+    250,
+    250
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Dynamic injection of environment information.</strong></p>",
+   "lines": [
+    252,
+    252
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In programming tasks, the Agent status bar from Chapter 2 can aggregate four kinds of information:</p>",
+   "lines": [
+    254,
+    254
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Current working directory</strong>: the base for resolving relative paths.</li></ul>",
+   "lines": [
+    256,
+    256
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Git branch</strong>: the development branch the current changes are on.</li></ul>",
+   "lines": [
+    257,
+    257
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Recent commit history</strong>: recent changes relevant to the task.</li></ul>",
+   "lines": [
+    258,
+    258
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Overview of staged and unstaged changes</strong>: distinguishing content ready to commit from modifications in the working tree.</li></ul>",
+   "lines": [
+    259,
+    259
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Harness can refresh this summary after operations that change these states and append it to the end of the context on the next model call. Information that changes less often, such as recent commits, can be updated on demand to reduce repeated queries and input volume. Keeping the front of the context stable helps reuse the prefix cache.</p>",
+   "lines": [
+    261,
+    261
+   ]
+  }
+ ]
+}

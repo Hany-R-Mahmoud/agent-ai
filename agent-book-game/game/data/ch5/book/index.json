@@ -1,0 +1,602 @@
+[
+ {
+  "id": "opening",
+  "heading": "Chapter opening",
+  "lines": [
+   1,
+   12
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "foundation",
+  "heading": "Coding as a Foundational Agent Capability",
+  "lines": [
+   13,
+   38
+  ],
+  "blocks": 13,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "general-agents",
+  "heading": "Case Study: From Manus to OpenClaw",
+  "lines": [
+   39,
+   74
+  ],
+  "blocks": 16,
+  "figures": [
+   "ch5/fig5-1.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch5-qwenwork",
+   "ch5-data-formulator",
+   "ch5-openclaw-files"
+  ]
+ },
+ {
+  "id": "understand",
+  "heading": "Understand the Project",
+  "lines": [
+   75,
+   92
+  ],
+  "blocks": 7,
+  "figures": [
+   "ch5/fig5-2.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch5-project-rules"
+  ]
+ },
+ {
+  "id": "plan-build",
+  "heading": "Plan, Build and Review",
+  "lines": [
+   93,
+   108
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "deliver",
+  "heading": "Deliver and Learn Model Habits",
+  "lines": [
+   109,
+   114
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "harness-areas",
+  "heading": "Harness Engineering for Coding Agents",
+  "lines": [
+   115,
+   127
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "quadrants",
+  "heading": "Clear Goals and Automatic Verification",
+  "lines": [
+   128,
+   140
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "design-principles",
+  "heading": "Design Principles from Engineering Cases",
+  "lines": [
+   141,
+   164
+  ],
+  "blocks": 12,
+  "figures": [],
+  "notes": [
+   "ch5-langchain-harness",
+   "ch5-long-harness"
+  ]
+ },
+ {
+  "id": "failure-layers",
+  "heading": "Failure and Error Recovery",
+  "lines": [
+   165,
+   181
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "monitoring-recovery",
+  "heading": "Monitor and Recover in Stages",
+  "lines": [
+   182,
+   199
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "takeover",
+  "heading": "Take Over an Unfinished Trajectory",
+  "lines": [
+   200,
+   223
+  ],
+  "blocks": 12,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "recovery-limits",
+  "heading": "Set Limits for Recovery Loops",
+  "lines": [
+   224,
+   229
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "parallel",
+  "heading": "Parallel Tool Calls and Cascading Abort",
+  "lines": [
+   230,
+   243
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "context-env",
+  "heading": "Context and Environment Information",
+  "lines": [
+   244,
+   262
+  ],
+  "blocks": 11,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "terminal-syntax",
+  "heading": "Terminal State and Syntax Feedback",
+  "lines": [
+   263,
+   276
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "search-basics",
+  "heading": "Search by Text and by File Name",
+  "lines": [
+   277,
+   288
+  ],
+  "blocks": 5,
+  "figures": [
+   "ch5/fig5-3.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "semantic",
+  "heading": "Semantic Code Search",
+  "lines": [
+   289,
+   295
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "search-advice",
+  "heading": "Search Advice and Symbol Lookup",
+  "lines": [
+   296,
+   304
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "ch5-search",
+   "ch5-lsp"
+  ]
+ },
+ {
+  "id": "edit-apply",
+  "heading": "Five Ways to Edit a File",
+  "lines": [
+   305,
+   314
+  ],
+  "blocks": 4,
+  "figures": [
+   "ch5/fig5-4.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch5-apply"
+  ]
+ },
+ {
+  "id": "edit-string",
+  "heading": "Old String to New String",
+  "lines": [
+   315,
+   320
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "ch5-direct-edit"
+  ]
+ },
+ {
+  "id": "edit-lines",
+  "heading": "Line Numbers and Editor Commands",
+  "lines": [
+   321,
+   328
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "edit-anchors",
+  "heading": "Anchors and Choosing an Edit Interface",
+  "lines": [
+   329,
+   338
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "security-flow",
+  "heading": "Security Starts with the Data Flow",
+  "lines": [
+   339,
+   348
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "ch5-trifecta",
+   "ch5-sandbox"
+  ]
+ },
+ {
+  "id": "sandbox",
+  "heading": "Sandbox Boundaries",
+  "lines": [
+   349,
+   356
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "command-parsing",
+  "heading": "Parsing Commands Before Running Them",
+  "lines": [
+   357,
+   364
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "loyalty",
+  "heading": "Whom the Agent Serves",
+  "lines": [
+   365,
+   378
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": [
+   "ch5-1"
+  ]
+ },
+ {
+  "id": "meta-math",
+  "heading": "Code as a Thinking Tool: Computation",
+  "lines": [
+   379,
+   411
+  ],
+  "blocks": 13,
+  "figures": [],
+  "notes": [
+   "ch5-wolfram"
+  ]
+ },
+ {
+  "id": "logic",
+  "heading": "Code as a Thinking Tool: Logic",
+  "lines": [
+   412,
+   427
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "rule-meaning",
+  "heading": "Rules in Code Need Exact Meanings",
+  "lines": [
+   428,
+   437
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "cancel-policy",
+  "heading": "Server Facts Decide the Cancellation",
+  "lines": [
+   438,
+   521
+  ],
+  "blocks": 13,
+  "figures": [],
+  "notes": [
+   "ch5-tau"
+  ]
+ },
+ {
+  "id": "ppt-agent",
+  "heading": "PPT Generation Agent",
+  "lines": [
+   522,
+   537
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "ch5-slidev",
+   "ch5-pptagent"
+  ]
+ },
+ {
+  "id": "proposer-reviewer",
+  "heading": "Proposer and Reviewer",
+  "lines": [
+   538,
+   574
+  ],
+  "blocks": 17,
+  "figures": [
+   "ch5/fig5-5.svg",
+   "ch5/fig5-6.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch5-doubao-work"
+  ]
+ },
+ {
+  "id": "video-editing",
+  "heading": "Video Editing Agent",
+  "lines": [
+   575,
+   592
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "parts-3d",
+  "heading": "3D and Industrial Parts",
+  "lines": [
+   593,
+   618
+  ],
+  "blocks": 12,
+  "figures": [],
+  "notes": [
+   "ch5-cad"
+  ]
+ },
+ {
+  "id": "adapter",
+  "heading": "Code as a System Adapter",
+  "lines": [
+   619,
+   628
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "log-parsing",
+  "heading": "Adaptive Log Parsing",
+  "lines": [
+   629,
+   644
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "log-diagnosis",
+  "heading": "Diagnosing Agent Logs",
+  "lines": [
+   645,
+   665
+  ],
+  "blocks": 10,
+  "figures": [
+   "ch5/fig5-7.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "gui-protocols",
+  "heading": "Generative UI and Its Protocols",
+  "lines": [
+   666,
+   683
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "ch5-ui-protocols"
+  ]
+ },
+ {
+  "id": "html-results",
+  "heading": "Interactive HTML for Results",
+  "lines": [
+   684,
+   697
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "clarify-intent",
+  "heading": "Clarifying Intent with Forms",
+  "lines": [
+   698,
+   717
+  ],
+  "blocks": 9,
+  "figures": [
+   "ch5/fig5-8.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "sql-artifacts",
+  "heading": "SQL Queries and the Artifact Pattern",
+  "lines": [
+   718,
+   750
+  ],
+  "blocks": 21,
+  "figures": [
+   "ch5/fig5-9.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "dynamic-software",
+  "heading": "Dynamically Generated Software",
+  "lines": [
+   751,
+   767
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": [
+   "ch5-imagine",
+   "ch5-hmr"
+  ]
+ },
+ {
+  "id": "permission-boundary",
+  "heading": "Permission Boundary Below Generated Code",
+  "lines": [
+   768,
+   789
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": [
+   "ch5-rls"
+  ]
+ },
+ {
+  "id": "bootstrap-loop",
+  "heading": "Agents That Create Agents",
+  "lines": [
+   790,
+   803
+  ],
+  "blocks": 6,
+  "figures": [
+   "ch5/fig5-10.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": [
+   "ch5-doctor"
+  ]
+ },
+ {
+  "id": "reference-impl",
+  "heading": "Reference Implementations",
+  "lines": [
+   804,
+   831
+  ],
+  "blocks": 14,
+  "figures": [
+   "ch5/fig5-11.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "summary",
+  "heading": "Chapter Summary",
+  "lines": [
+   832,
+   841
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "questions",
+  "heading": "Thought Questions",
+  "lines": [
+   842,
+   852
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": []
+ }
+]

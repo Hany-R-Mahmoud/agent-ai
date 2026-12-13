@@ -1,0 +1,110 @@
+{
+ "id": "takeover",
+ "heading": "Take Over an Unfinished Trajectory",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Take over an unfinished trajectory.</strong></p>",
+   "lines": [
+    200,
+    200
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When switching models, the confirmed task facts, tool results, and outstanding items must be handed to the receiving side. Message roles, tool-call formats, and reasoning fields differ from one interface to another, so the conversion should handle content and protocol state separately. Some services return readable reasoning content or summaries, and also return opaque fields meant for their own subsequent requests. These fields may be attached to reasoning blocks or to tool calls; which of them must be passed back verbatim in later requests is specified by the corresponding interface.</p>",
+   "lines": [
+    202,
+    202
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Systems that need to continue across vendors should store the business trajectory in a neutral format.</strong> That a model can read text produced by another vendor's model does not mean the target API will accept the original vendor's opaque protocol fields. Only by separating task facts from vendor protocols can takeover, evaluation replay, and training data all share the same record. A neutral record contains the task and messages, tool names and arguments, stable call identifiers, execution status, and results together with their sources. The vendor's raw responses are kept separately, for continuation on the same interface and for troubleshooting. When converting to a request for the target model, build a mapping of call IDs and keep results paired; readable summaries are passed as ordinary context with their source noted, while the original service's opaque fields stay in the raw record.</p>",
+   "lines": [
+    204,
+    204
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the target interface cannot express the old calls, the completed steps can be written up as an explicit task record, such as &quot;flights and lodging have been queried; next, get meal costs and the exchange rate,&quot; with the real results attached. The target model then produces new, valid calls. Once the receiving side starts working, the protocol fields it returns should be preserved as its own interface requires. Such neutral records can also serve the evaluation replays of Chapter 7, the training-sample construction of Chapter 8, and the experience extraction of Chapter 9.</p>",
+   "lines": [
+    206,
+    206
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-1 ★★★: Cross-Vendor Trajectory Handover</strong></p>",
+   "lines": [
+    208,
+    208
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this experiment, the Agent queries flights, lodging, meal costs, and exchange rates, then computes the total in Chinese yuan. After the first two tool calls, a script switches services at a preset breakpoint, simulating a takeover after the source service becomes unavailable; the receiving side carries on with the remaining steps. The experiment uses three models from Moonshot, Anthropic, and Google and compares six directed switching combinations.</p>",
+   "lines": [
+    210,
+    210
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The three treatments are: passing the original messages through with field mapping; converting the messages after deleting reasoning content and opaque fields; and saving task state in a neutral trajectory, then rebuilding the context for the target interface. The switch point is controlled by the script, and format errors on the receiving side are taken from actual service responses.</p>",
+   "lines": [
+    212,
+    212
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this run, the neutral trajectory completed the takeover and computed the correct total in all six combinations; the other two treatments succeeded in three and four, respectively. Because task progress was already saved in the tool results, none of the three groups made duplicate tool calls.</p>",
+   "lines": [
+    214,
+    214
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-2 ★★: Continuing After the Output Is Cut Off Halfway</strong></p>",
+   "lines": [
+    216,
+    216
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment truncates the stream at three points—during reasoning output, in the body text, and within tool arguments—and compares three approaches: resending the whole turn, continuing with the existing text as a prefix, and appending a continuation instruction. Because a tool call needs complete arguments before it executes, the truncated fragment is first saved in the run record, then re-parsed and validated after recovery.</p>",
+   "lines": [
+    218,
+    218
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>One concrete error appeared in a city argument: the model should have produced &quot;东京&quot; (Tokyo), but the break left only <code>{&quot;city&quot;:&quot;东</code>, and the continuation closed it as <code>{&quot;city&quot;:&quot;东&quot;}</code>, keeping just the first character. The JSON was valid; the city was still wrong.</p>",
+   "lines": [
+    220,
+    220
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this run's long-text test, prefix continuation reduced the number of subsequent output tokens; interruptions in arguments behaved differently: in three trials on Moonshot, prefix continuation never recovered the correct city.</p>",
+   "lines": [
+    222,
+    222
+   ],
+   "quote": true
+  }
+ ]
+}

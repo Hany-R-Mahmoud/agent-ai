@@ -1,0 +1,86 @@
+{
+ "id": "monitoring-recovery",
+ "heading": "Monitor and Recover in Stages",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Monitor both failure and progress.</strong></p>",
+   "lines": [
+    182,
+    182
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Harness can compute a call fingerprint from &quot;tool name + normalized arguments&quot; and combine it with results and task state to detect repetitive behavior. An identical call may be legitimate polling or a loop that makes no progress; telling them apart also requires looking at the wait condition, the external state, and how long the behavior has lasted. Each recovery path keeps its own failure counter, and a global budget constrains the task as a whole.</p>",
+   "lines": [
+    184,
+    184
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Streaming requests need separate settings for a connection timeout, a read-idle timeout, and an overall deadline. The connection timeout limits how long to wait while establishing the connection, the read-idle timeout limits the wait between two receipts of data, and the overall deadline bounds the entire request. When the connection is still open but no data has arrived for a long time, an idle watchdog can close the request and enter the recovery flow. <strong>Every long-lived connection needs liveness monitoring; a connection-establishment timeout alone is not enough.</strong> Timeout thresholds must take the model's output pattern into account: visible text, reasoning deltas, and heartbeats can all show whether a request is still in progress, and lengthy internal reasoning also lengthens the wait.</p>",
+   "lines": [
+    186,
+    186
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Context integrity checks revolve around pairing call IDs with results. When a result is missing, first query the execution record and restore the real result that was saved; when the execution state is unknown, record it explicitly as unknown and handle it with the idempotency and status-query mechanisms from Chapter 4.</p>",
+   "lines": [
+    188,
+    188
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Recover in stages, and report the current state.</strong></p>",
+   "lines": [
+    190,
+    190
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Back off and retry.</strong> For retryable errors, use exponential backoff with random jitter and honor the server's suggested wait time. Allocate separate retry budgets to the main task and to auxiliary tasks; background work such as title generation and input suggestions can be skipped after a failure so that it does not crowd out the main task's resources.</li></ol>",
+   "lines": [
+    192,
+    192
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Adjust or switch.</strong> When output hits the length limit, first check the cap the interface allows and the task budget, then decide whether to raise the cap, split the task, or continue the output. When a service remains unavailable, switch to a backup model, converting the messages, tool definitions, and model-specific fields before the switch.</li></ol>",
+   "lines": [
+    193,
+    193
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Report recovery progress.</strong> During automatic recovery, the interface can show &quot;retrying&quot; or &quot;switching services&quot; while each error is kept in the log. If recovery succeeds, the task continues; when the user needs to handle authorization, supply input, or decide the next step, explain the current progress, the reason for the failure, and what has already been tried.</li></ol>",
+   "lines": [
+    194,
+    194
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>A recovery strategy should help the task as a whole keep moving.</strong> Recoverable intermediate errors stay in the run record while the interface shows recovery progress; only after the recovery options are exhausted is the final failure reported to the user and to downstream systems. Downstream systems can thus distinguish &quot;retrying&quot; from &quot;the task has failed,&quot; avoiding premature compensation or duplicate submissions.</p>",
+   "lines": [
+    196,
+    196
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tool errors can enter the context as structured results. For example, return the missing tool name, the offending field, and its allowed values, so that the model can correct itself accordingly. Format conversions that the interface contract permits and whose meaning is unambiguous can be performed in code and logged; when the meaning of an argument is unclear, the model should regenerate it, so that the repair does not change the target of the operation.</p>",
+   "lines": [
+    198,
+    198
+   ]
+  }
+ ]
+}

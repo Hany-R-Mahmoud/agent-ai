@@ -1,0 +1,169 @@
+{
+  "chapter": "ch5",
+  "family": "prefix-cache",
+  "cases": [
+    {
+      "id": "C5-S019-1",
+      "tag": "prefix-cache",
+      "rules": [
+        "C5-K15"
+      ],
+      "ask": "The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?",
+      "story": "The Git status summary is refreshed by rewriting the status block near the top of the request.",
+      "blockSize": 1,
+      "previous": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "git-status",
+          "version": 1,
+          "tokens": 150
+        },
+        {
+          "id": "tool-defs",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "user-1",
+          "version": 1,
+          "tokens": 50
+        },
+        {
+          "id": "reply-1",
+          "version": 1,
+          "tokens": 800
+        },
+        {
+          "id": "user-2",
+          "version": 1,
+          "tokens": 60
+        }
+      ],
+      "next": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "git-status",
+          "version": 2,
+          "tokens": 160
+        },
+        {
+          "id": "tool-defs",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "user-1",
+          "version": 1,
+          "tokens": 50
+        },
+        {
+          "id": "reply-1",
+          "version": 1,
+          "tokens": 800
+        },
+        {
+          "id": "user-2",
+          "version": 1,
+          "tokens": 60
+        },
+        {
+          "id": "user-3",
+          "version": 1,
+          "tokens": 70
+        }
+      ]
+    },
+    {
+      "id": "C5-S019-2",
+      "tag": "prefix-cache",
+      "rules": [
+        "C5-K15"
+      ],
+      "ask": "The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?",
+      "story": "The refreshed status summary is added to the end of the request, after the history.",
+      "blockSize": 1,
+      "previous": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 1800
+        },
+        {
+          "id": "tool-defs",
+          "version": 1,
+          "tokens": 1400
+        },
+        {
+          "id": "user-1",
+          "version": 1,
+          "tokens": 40
+        },
+        {
+          "id": "reply-1",
+          "version": 1,
+          "tokens": 650
+        },
+        {
+          "id": "user-2",
+          "version": 1,
+          "tokens": 55
+        },
+        {
+          "id": "reply-2",
+          "version": 1,
+          "tokens": 700
+        }
+      ],
+      "next": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 1800
+        },
+        {
+          "id": "tool-defs",
+          "version": 1,
+          "tokens": 1400
+        },
+        {
+          "id": "user-1",
+          "version": 1,
+          "tokens": 40
+        },
+        {
+          "id": "reply-1",
+          "version": 1,
+          "tokens": 650
+        },
+        {
+          "id": "user-2",
+          "version": 1,
+          "tokens": 55
+        },
+        {
+          "id": "reply-2",
+          "version": 1,
+          "tokens": 700
+        },
+        {
+          "id": "git-status",
+          "version": 1,
+          "tokens": 170
+        },
+        {
+          "id": "user-3",
+          "version": 1,
+          "tokens": 65
+        }
+      ]
+    }
+  ]
+}

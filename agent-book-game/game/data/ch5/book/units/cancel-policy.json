@@ -1,0 +1,118 @@
+{
+ "id": "cancel-policy",
+ "heading": "Server Facts Decide the Cancellation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Use parameters to guide checking; use server-side facts to decide.</strong></p>",
+   "lines": [
+    438,
+    438
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>τ-bench studies tool calling and policy compliance in airline, e-commerce, and other scenarios<sup class=\"fn\" data-fn=\"ch5-tau\"></sup>. The following uses airline booking as a teaching scenario with five cancellation rules: first exclude reservations with used segments, then check booking time, airline cancellation, business class, and insurance. <code>cancellation_reason</code> records the reason the user gives for the request, and <code>expected_*</code> records the facts the model expects to see, while the actual decision reads the business database and the server clock.</p>",
+   "lines": [
+    440,
+    440
+   ],
+   "notes": [
+    "ch5-tau"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The code shows the policy branches. The entry layer is responsible for confirming the requester's identity, ownership of the reservation, and authorization for the operation; the execution layer reads the state, validates the conditions, and commits the cancellation within a controlled transaction or an equivalent consistency mechanism, saving an audit record.</p>",
+   "lines": [
+    442,
+    442
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">def cancel_reservation(\n    reservation_id: str,\n    cancellation_reason: str,        # &quot;change_of_plan&quot;, &quot;airline_cancelled&quot;, &quot;other&quot;\n    expected_cabin_class: str | None = None,  # optional: cabin class the model expects\n    expected_has_insurance: bool | None = None  # optional: insurance status the model expects\n) -&gt; dict:\n    &quot;&quot;&quot;\n    Cancel a flight reservation.\n\n    Cancellation policy (enforced by the server against database ground truth):\n    - Rule 1: reservations with any used segment cannot be canceled\n    - Rule 2: after passing rule 1, cancellable within 24 hours of booking\n    - Rule 3: after passing rule 1, flights canceled by the airline are cancellable\n    - Rule 4: after passing rule 1, business class is cancellable\n    - Rule 5: basic economy and economy are cancellable only with travel insurance\n\n    Query the reservation details first and check each rule above; the expected_*\n    parameters state the basis for your judgment, are used only for server-side\n    comparison and auditing, and do not affect the policy decision.\n    &quot;&quot;&quot;\n    # Read the facts the policy decision needs from the business database\n    r = db.get_reservation(reservation_id)\n    now = server_clock.now()  # use the server clock\n\n    # Log differences between expected values and current facts for diagnosis and auditing\n    if expected_cabin_class is not None and expected_cabin_class != r.cabin_class:\n        log_mismatch(reservation_id, &quot;cabin_class&quot;, expected_cabin_class, r.cabin_class)\n    if expected_has_insurance is not None and expected_has_insurance != r.has_insurance:\n        log_mismatch(reservation_id, &quot;has_insurance&quot;, expected_has_insurance, r.has_insurance)\n\n    if r.any_segment_used:\n        return {&quot;success&quot;: False, &quot;reason&quot;: &quot;Cannot cancel with used segments&quot;}\n\n    hours_since_booking = (now - r.booking_time).total_seconds() / 3600\n    if hours_since_booking &lt; 0:\n        return {&quot;success&quot;: False, &quot;reason&quot;: &quot;Booking time is in the future&quot;}\n    if hours_since_booking &lt;= 24:\n        execute_cancellation(reservation_id)\n        return {&quot;success&quot;: True, &quot;reason&quot;: &quot;Cancelled within 24-hour window&quot;}\n\n    if r.flight_status == &quot;cancelled_by_airline&quot;:\n        execute_cancellation(reservation_id)\n        return {&quot;success&quot;: True, &quot;reason&quot;: &quot;Airline cancelled flight&quot;}\n\n    if r.cabin_class == &quot;business&quot;:\n        execute_cancellation(reservation_id)\n        return {&quot;success&quot;: True, &quot;reason&quot;: &quot;Business class cancellation&quot;}\n\n    if r.cabin_class in [&quot;basic_economy&quot;, &quot;economy&quot;]:\n        if r.has_insurance:\n            execute_cancellation(reservation_id)\n            return {&quot;success&quot;: True, &quot;reason&quot;: f&quot;{r.cabin_class} with insurance&quot;}\n        return {&quot;success&quot;: False, &quot;reason&quot;: f&quot;{r.cabin_class} requires insurance&quot;}\n\n    return {&quot;success&quot;: False, &quot;reason&quot;: &quot;Does not meet cancellation policy&quot;}</code></pre>",
+   "lines": [
+    444,
+    500
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Parameters help the model check each item.</strong> The tool description lists the cancellation policy and asks the model to query the reservation first. The model can fill in the cabin class and insurance status as <code>expected_cabin_class</code> and <code>expected_has_insurance</code>, so that the basis for its judgment appears in the call record. The optional parameters provide an entry point for checking; whether the query and check were actually performed still has to be verified from the trajectory. If the workflow requires a query first, the Harness can check the query record and how recent it is.</p>",
+   "lines": [
+    502,
+    502
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, if the reservation is more than 24 hours old, the flight is operating normally, and the cabin is economy without insurance, the model can explain on that basis that it cannot be canceled under this example's policy, and look up permitted options such as rebooking.</p>",
+   "lines": [
+    504,
+    504
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The server enforces the rules against current facts.</strong> Cabin class, insurance, booking time, segment usage, and flight status are all read from the business data source; the time window is computed with the server clock. Discrepancies in <code>expected_*</code> are used for diagnosis, and <code>cancellation_reason</code> records the intent of the request. Facts such as whether the airline canceled the flight are verified by the server; a user writing &quot;airline cancellation&quot; in the request does not make a nonrefundable ticket refundable.</p>",
+   "lines": [
+    506,
+    506
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The independence of the data source must also be enforced through access control: who can modify reservation facts, when they are updated, and how history is kept all affect how trustworthy the validation is. Concurrent operations may change the state after the query, so when a refund is submitted, the server rereads the reservation state, confirms the ticket is still refundable, and returns a consistent result for duplicate requests.</p>",
+   "lines": [
+    508,
+    508
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-5 ★★: Small Models and Codified Business Rules</strong></p>",
+   "lines": [
+    510,
+    510
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses Qwen3-4B to compare two implementations on 60 fixed airline refund cases. Both give the model the policy in natural language; in the control group, the cancellation tool refunds directly once called, while in the codified group the tool reads a simulated database and the server clock before executing and checks refund eligibility. The codified group's system prompt also adds a block of operating requirements, and its cancellation tool lists the checks one by one and makes <code>expected_refundable</code> and <code>expected_reason</code> required, recording the model's judgment of refund eligibility and of the reason. The difference between the groups is the combined effect of these changes.</p>",
+   "lines": [
+    512,
+    512
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The experiment uses a simplified policy: flexible economy and business class are refundable; basic economy is refundable within 24 hours of booking, or in the event of an airline cancellation or a major delay of 3 hours or more. The 60 cases cross cabin, time since booking, and flight status; 54 should be refunded and 6 should not.</p>",
+   "lines": [
+    514,
+    514
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Scoring first looks at whether money was refunded, then checks whether the ticket should have been refunded under the policy. By this standard, the control group handled 57 cases correctly and the codified group 55. The paired test gives p=0.6875, so the difference is not significant, and the hypothesis that codified rules raise accuracy is not supported on this case set. Neither group refunded a passenger who did not qualify. The codified group tried to cancel a non-refundable booking only once, and the execution layer blocked it; in all 50 cancellation calls, the model's stated refund eligibility matched the database.</p>",
+   "lines": [
+    516,
+    516
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>All lost points came from orders that should have been refunded but were not. Of the control group's 3, one read &quot;booked 5 hours ago&quot; as past 24 hours and two judged the ticket refundable and only asked whether to proceed. Of the codified group's 5, two judged the ticket refundable but never called cancel, and three copied R001, the example ID in the shared query tool's parameter description, instead of looking up the booking in the task (both groups share that description; the companion code has since removed the example). Each case has a single turn, so asking whether to proceed with no follow-up also counts as a failure. Because 54 cases should be refunded, refunding everything would also score 54, which leaves the execution-layer check few chances to be tested. Passengers also care whether customer service explained the reason and what they can do after being refused. The experiment separately checked the policy explanations and alternatives in the final replies; these checks do not count toward the refund scores above.</p>",
+   "lines": [
+    518,
+    518
+   ],
+   "quote": true
+  }
+ ]
+}

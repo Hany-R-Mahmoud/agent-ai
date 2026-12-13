@@ -1,0 +1,46 @@
+{
+ "id": "opening",
+ "heading": "Chapter opening",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose a user hands you three sales spreadsheets containing order and return records and asks you to find the product with the highest return rate and write up the evidence in a report. For an Agent to take on an open-ended task like this, it first has to work out the column headers and units, write a program to merge the data, and then check outliers against the raw records. If the check reveals that the two tables name the same product differently, it has to go back and revise the program. The context, memory, knowledge bases, and tools introduced in the previous chapters each play a role in this back-and-forth. This chapter starts from programming tasks and gradually extends the same way of working to research, content creation, and data analysis.</p>",
+   "lines": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>My architectural judgment for general-purpose Agents that take on open-ended tasks is this: <strong>a Coding Agent as the execution core, and a file system as the workspace.</strong> A Coding Agent can write, modify, and run code; the file system holds code, data, memory, and intermediate results. Working together, they let the Agent write programs as the task requires and save the results as files for later steps to build on.</p>",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Code generation is a <strong>meta-capability</strong>: an Agent can use code to orchestrate existing tools, and it can also implement new tools for new needs. Code can also state rules and reasoning steps explicitly. For example, writing &quot;older than 18 and identity verified&quot; as <code>age &gt; 18 and verified</code> lets you check the rule against a few sets of inputs. Of two verified people, one aged 18 and one aged 19, only the latter should pass. If the 19-year-old applicant has not completed identity verification, the application should also be rejected.</p>",
+   "lines": [
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This chapter first introduces the basic tools of a Coding Agent and uses OpenClaw to show how code and a file system support general-purpose tasks, then turns to the workflow, the Harness, and concrete implementation. It then discusses six uses of code generation: thinking, business rules, multimedia, system adaptation, generative UI, and Agent bootstrapping.</p>",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h2>Coding Agent</h2>",
+   "lines": [
+    11,
+    11
+   ]
+  }
+ ]
+}

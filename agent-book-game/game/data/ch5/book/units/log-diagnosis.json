@@ -1,0 +1,93 @@
+{
+ "id": "log-diagnosis",
+ "heading": "Diagnosing Agent Logs",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Automatic analysis and problem diagnosis of Agent execution logs.</strong></p>",
+   "lines": [
+    645,
+    645
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once structured trajectories have been parsed, the Agent can compare the expected flow with the actual actions, drawing on architecture documents and the PRD (Product Requirements Document). For example: before issuing a refund, did the system check whether the order was refundable? After the inventory service timed out, did the program fall back to the cache as agreed?</p>",
+   "lines": [
+    647,
+    647
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A problem report can include the priority, the module, the symptom, the evidence, and suggested improvements. From it, the Agent can also generate regression tests that pin down the input corresponding to the problem and the acceptance conditions. The test framework replays requests or reads saved tool responses in a controlled environment and compares the behavior of the defective version with that of the fixed version. Operations that involve external writes use an isolated environment or substitute interfaces, keeping the scope of the replay's effects under control.</p>",
+   "lines": [
+    649,
+    649
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Assertions should correspond to the properties that need verifying. For example, a refund check appearing in the log shows only that the program ran the check. To know whether the money was refunded correctly, you also have to see whether the program checked before refunding, whether the check result permitted the refund, and what state the order ended up in.</p>",
+   "lines": [
+    651,
+    651
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once the diagnosis has been reviewed, the Agent can, with the appropriate authorization, create a GitHub Issue through MCP and suggest an owner by module. If a work item already exists for the same defect, the new evidence is merged into it.</p>",
+   "lines": [
+    653,
+    653
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-11 ★★★: Intelligent Diagnostic System for Production Logs</strong></p>",
+   "lines": [
+    655,
+    655
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment uses a local HTTP service to produce two business trajectories: one shows the system issuing a refund without checking whether the order was refundable, and the other shows it failing to fall back to the cache after an inventory query timed out. Drawing on the architecture document and the requirements specification, the model produces a problem report with references to trajectories and rounds, then generates three executable regression tests.</p>",
+   "lines": [
+    657,
+    657
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 5-7 places a diagnostic report between the trajectories and the regression tests. The report states that &quot;the system skipped the check and went straight to the refund.&quot; Go back to the trajectory for evidence: which step is missing from the call record? Then look at the tests: if this step is skipped again in the future, will the tests catch it?</p>",
+   "lines": [
+    659,
+    659
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-7.svg\" width=\"900\" height=\"837\" alt=\"Figure 5-7: Intelligent Production Log Diagnostic Pipeline\" loading=\"lazy\"><figcaption>Figure 5-7: Intelligent Production Log Diagnostic Pipeline</figcaption></figure>",
+   "lines": [
+    661,
+    661
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 837
+  },
+  {
+   "kind": "p",
+   "html": "<p>All three tests failed on the defective version and all passed on the fixed version. One of the tests only checks whether the program ever called the refund-check tool. Even if the program refunded the money first and only afterwards checked whether the order was refundable, this test would pass. The run record also keeps the receipt from GitHub MCP creating the work item, from which the corresponding ticket can be found once the diagnostic report has been handed to the developers.</p>",
+   "lines": [
+    663,
+    663
+   ],
+   "quote": true
+  }
+ ]
+}

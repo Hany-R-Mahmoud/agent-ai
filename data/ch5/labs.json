@@ -1,0 +1,216 @@
+{
+  "source": "chapter5/README.en.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+  "labs": [
+    {
+      "id": "provider-failover",
+      "title": "Provider Failover",
+      "unit": "takeover",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/provider-failover",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 208,
+      "stars": 3,
+      "sourceExperiments": [
+        "5-1",
+        "5-2"
+      ],
+      "description": "Hand a half-finished trajectory to another vendor and continue a cut-off stream."
+    },
+    {
+      "id": "code-for-math",
+      "title": "Code for Math",
+      "unit": "meta-math",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/code-for-math",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 406,
+      "stars": 2,
+      "sourceExperiments": [
+        "5-3"
+      ],
+      "description": "Compare plain reasoning with code-assisted reasoning on competition math."
+    },
+    {
+      "id": "code-for-logic",
+      "title": "Code for Logic",
+      "unit": "logic",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/code-for-logic",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 416,
+      "stars": 2,
+      "sourceExperiments": [
+        "5-4"
+      ],
+      "description": "Turn Knights and Knaves puzzles into constraints and call a solver."
+    },
+    {
+      "id": "small-model-codified-rules",
+      "title": "Small Model, Codified Rules",
+      "unit": "cancel-policy",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/small-model-codified-rules",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 510,
+      "stars": 2,
+      "sourceExperiments": [
+        "5-5"
+      ],
+      "description": "Move refund rules from the prompt into a checked cancellation tool."
+    },
+    {
+      "id": "paper-to-ppt",
+      "title": "Paper to Slides",
+      "unit": "proposer-reviewer",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/paper-to-ppt",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 555,
+      "stars": 2,
+      "sourceExperiments": [
+        "5-6"
+      ],
+      "description": "A Proposer writes slides and a Reviewer checks the rendered pages."
+    },
+    {
+      "id": "paper-to-video",
+      "title": "Paper to Video",
+      "unit": "proposer-reviewer",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/paper-to-video",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 563,
+      "stars": 2,
+      "sourceExperiments": [
+        "5-7"
+      ],
+      "description": "Add narration and speech to the slides and build an explanation video."
+    },
+    {
+      "id": "video-edit",
+      "title": "Video Edit",
+      "unit": "video-editing",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/video-edit",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 581,
+      "stars": 2,
+      "sourceExperiments": [
+        "5-8"
+      ],
+      "description": "Find a scene with coarse and fine frame sampling and cut it with a script."
+    },
+    {
+      "id": "cad-vs-diffusion",
+      "title": "CAD or Generative Model",
+      "unit": "parts-3d",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/cad-vs-diffusion",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 607,
+      "stars": 2,
+      "sourceExperiments": [
+        "5-9"
+      ],
+      "description": "Build the same flange by parametric code and by a generative model."
+    },
+    {
+      "id": "adaptive-log-parser",
+      "title": "Adaptive Log Parser",
+      "unit": "log-parsing",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/adaptive-log-parser",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 637,
+      "stars": 3,
+      "sourceExperiments": [
+        "5-10"
+      ],
+      "description": "Generate a new log parser from failed samples and hot-load it."
+    },
+    {
+      "id": "log-diagnosis",
+      "title": "Log Diagnosis",
+      "unit": "log-diagnosis",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/log-diagnosis",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 655,
+      "stars": 3,
+      "sourceExperiments": [
+        "5-11"
+      ],
+      "description": "Diagnose Agent logs, write regression tests and file an issue."
+    },
+    {
+      "id": "dynamic-form",
+      "title": "Dynamic Form",
+      "unit": "clarify-intent",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/dynamic-form",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 708,
+      "stars": 2,
+      "sourceExperiments": [
+        "5-12"
+      ],
+      "description": "Generate a form that collects the missing facts in one step."
+    },
+    {
+      "id": "erp-agent",
+      "title": "ERP Agent",
+      "unit": "sql-artifacts",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/erp-agent",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 730,
+      "stars": 2,
+      "sourceExperiments": [
+        "5-13"
+      ],
+      "description": "Turn business questions into SQL and show the table straight from the database."
+    },
+    {
+      "id": "conversational-ui",
+      "title": "Conversational UI",
+      "unit": "dynamic-software",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/conversational-ui",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 759,
+      "stars": 2,
+      "sourceExperiments": [
+        "5-14"
+      ],
+      "description": "Customize a React interface by chat, with hot module replacement."
+    },
+    {
+      "id": "permission-embedded-data-objects",
+      "title": "Permission-Embedded Data Objects",
+      "unit": "permission-boundary",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/permission-embedded-data-objects",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 780,
+      "stars": 3,
+      "sourceExperiments": [
+        "5-15"
+      ],
+      "description": "Keep permission and validation rules below generated application code."
+    },
+    {
+      "id": "agent-creator",
+      "title": "Agent Creator",
+      "unit": "reference-impl",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter5/agent-creator",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 817,
+      "stars": 3,
+      "sourceExperiments": [
+        "5-16"
+      ],
+      "description": "Compare creating an Agent from a reference implementation with writing one from scratch."
+    }
+  ]
+}

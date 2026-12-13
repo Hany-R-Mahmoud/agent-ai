@@ -1,0 +1,108 @@
+{
+ "id": "design-principles",
+ "heading": "Design Principles from Engineering Cases",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Distilling methods from engineering cases.</strong></p>",
+   "lines": [
+    141,
+    141
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Large-scale code migration is a good way to see how these components fit together. Migration rules and module relationships are written into the repository documentation, dependency constraints are enforced by static analysis, each batch of changes goes through tests and CI, and failures return locatable diagnostics. The Agent can therefore consult the migration requirements, get feedback after each batch of changes, and continue on that basis.</p>",
+   "lines": [
+    143,
+    143
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>LangChain's practice shows how to improve a Harness from failure trajectories: hold the model fixed, analyze at which step a task stalls or ends in error, then adjust the system prompt, tool middleware, self-verification loop, and reasoning budget. Chapter 1 already introduced its Terminal Bench 2.0 case; the focus here is the iterative method of &quot;record failures, propose changes, re-evaluate&quot;<sup class=\"fn\" data-fn=\"ch5-langchain-harness\"></sup>.</p>",
+   "lines": [
+    145,
+    145
+   ],
+   "notes": [
+    "ch5-langchain-harness"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Anthropic's approach to long tasks separates environment initialization from ongoing execution. An initializer Agent sets up the task list and working environment; subsequent Coding Agents work through the items one by one, saving code, test results, and progress. A new session reads these artifacts and carries on, reducing the information lost in handoffs across contexts<sup class=\"fn\" data-fn=\"ch5-long-harness\"></sup>.</p>",
+   "lines": [
+    147,
+    147
+   ],
+   "notes": [
+    "ch5-long-harness"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Turning experience into system design principles.</strong></p>",
+   "lines": [
+    152,
+    152
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Executable constraints take precedence over prompt guidance.</strong> Module dependencies, field types, and coding conventions can be verified with static analysis and CI; access permissions are enforced by the execution environment. Prompts and documentation explain the rules and the reasons for them, while checking mechanisms detect and block violations.</li></ol>",
+   "lines": [
+    154,
+    154
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Invest in automated verification first.</strong> Repetitive checking grows with the volume of tasks, and adding ever more human review becomes a scaling bottleneck. Tests, quality checks, and behavior monitoring take on this work, leaving human review to concentrate on trade-offs between goals and complex judgments.</li></ol>",
+   "lines": [
+    155,
+    155
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>The more timely and structured the feedback, the easier the correction.</strong> Error messages should include the relevant location, the failing condition, and the actual result, to help the model decide its next step. The status bar from Chapter 2 can aggregate the latest diagnostics, call counts, and task progress.</li></ol>",
+   "lines": [
+    156,
+    156
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Design a recovery path for every change.</strong> Git branches preserve code changes, sandboxes limit the impact of trial and error, and snapshots restore managed state; external API operations are handled with the idempotency, cancellation, and compensation mechanisms from Chapter 4.</li></ol>",
+   "lines": [
+    157,
+    157
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Check both the outcome and the process.</strong> When fixing a database fault, wiping the data and rebuilding may restore the service but violates data-retention requirements; when fixing a compilation error, deleting the relevant implementation may make it compile but loses the functionality. These examples show that acceptance must cover the business goal, and the execution process must be constrained as well. The Harness can check authorization and scope of impact for operations such as deleting production data or overwriting files, and invoke the independent review mechanism introduced in Chapter 4.</p>",
+   "lines": [
+    159,
+    159
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Training can also penalize violations that have already been identified. RLVP (Reinforcement Learning with Verified Penalty), discussed in Chapter 8, folds process constraints into the training feedback, guiding the model to respect execution requirements while pursuing outcomes. At runtime, permissions and review continuously bound the actions that can be executed; training feedback shapes how the model proposes actions in the first place.</p>",
+   "lines": [
+    161,
+    161
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Control fault propagation along dependencies.</strong> When three independent files are read in parallel and one of them does not exist, that item should return an error while the other reads keep their results. If a call depends on the output of a failed task, that dependency chain should be stopped or rescheduled. The Harness needs to decide the scope of cancellation from the relationships among tasks and report each item's status to the parent, so that independent work is not thrown away along with the failure. The implementation of parallel calls, streaming parsing, and cascading cancellation is discussed later.</p>",
+   "lines": [
+    163,
+    163
+   ]
+  }
+ ]
+}

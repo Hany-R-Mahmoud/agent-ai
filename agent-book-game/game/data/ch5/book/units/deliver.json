@@ -1,0 +1,30 @@
+{
+ "id": "deliver",
+ "heading": "Deliver and Learn Model Habits",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Synchronize documentation and deliver.</strong></p>",
+   "lines": [
+    109,
+    109
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>New modules, dependency changes, and changes to core behavior should all be reflected in the corresponding documentation. The delivery note should summarize the problem solved, the behavior changes, the verification results, and how to use the result, with rollback steps where necessary. Code, tests, and documentation together preserve the outcome of the task.</p>",
+   "lines": [
+    111,
+    111
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Different models also organize exploration and modification differently: some first read the implementation, callers, and tests broadly; others first inspect the most relevant files, try a small patch, and then use compiler or test feedback to keep narrowing down. <strong>I regard this rhythm of exploring and acting first and foremost as a behavioral policy the model has learned.</strong> If the rhythm stays similar after the Harness is changed, but changes markedly when the model is swapped within the same Harness, the difference points to the model itself. The Harness's prompts, tools, and budgets can amplify or suppress this tendency. Chapter 7 discusses how to evaluate these differences, and Chapter 8 discusses how post-training shapes behavioral policy.</p>",
+   "lines": [
+    113,
+    113
+   ]
+  }
+ ]
+}

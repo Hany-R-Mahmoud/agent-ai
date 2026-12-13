@@ -1,0 +1,48 @@
+{
+ "id": "search-basics",
+ "heading": "Search by Text and by File Name",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>If an error message contains &quot;amount field missing,&quot; you can search for the literal text first and then trace the callers from where the error is raised. If the user only says &quot;sorting is broken,&quot; searching for that phrase verbatim is of little value, because nothing in the code (no identifier, comment, or error message) is likely to contain those words. Instead, first locate the interface that displays the result, then follow the fields, call relationships, and test data back to the sorting logic. The four kinds of search tools in Figure 5-3 each exploit different clues; what the first search returns often determines which tool to switch to next.</p>",
+   "lines": [
+    279,
+    279
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-3.svg\" width=\"900\" height=\"568\" alt=\"Figure 5-3: Comparison of Coding Agent Search Tools\" loading=\"lazy\"><figcaption>Figure 5-3: Comparison of Coding Agent Search Tools</figcaption></figure>",
+   "lines": [
+    281,
+    281
+   ],
+   "w": 900,
+   "h": 568
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Regex content matching.</strong> grep and ripgrep find content by text pattern and suit tasks where function names, variable names, or error messages are known. For example, <code>def handle.*</code> matches lines of text containing that form of function definition. Combined with file-type and path filters, the search can be limited to Python files and exclude test directories, focusing the results on the relevant implementation.</p>",
+   "lines": [
+    283,
+    283
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Text matching corresponds directly to file content, so its results are easy to check. The query terms have to be connected to the way the code expresses things: when searching for &quot;user authentication,&quot; you can go on to try names such as <code>authenticate</code>, <code>login</code>, or <code>check_credentials</code>. When the model expands its queries based on the previous results, retrieval becomes a process of understanding while searching.</p>",
+   "lines": [
+    285,
+    285
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Filename pattern matching.</strong> glob finds files by path pattern: for example, <code>**/*.test.ts</code> finds TypeScript test files in every level of directory, and <code>src/components/**/Button.tsx</code> finds Button.tsx under the components directory. Path matching saves the work of reading file contents and is suited to getting a picture of the project's organization before choosing which files to open.</p>",
+   "lines": [
+    287,
+    287
+   ]
+  }
+ ]
+}

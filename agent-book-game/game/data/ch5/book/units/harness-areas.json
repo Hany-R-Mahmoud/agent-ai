@@ -1,0 +1,62 @@
+{
+ "id": "harness-areas",
+ "heading": "Harness Engineering for Coding Agents",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Chapter 1 described production implementations as <strong>Agent = Model + Harness</strong> and introduced the five functions of a Harness: context management, tool interfaces, constraints, verification, and correction. A Coding Agent can draw on software engineering's testing, static analysis, continuous integration, and version control to turn these functions into executable processes.</p>",
+   "lines": [
+    117,
+    117
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take the sorting defect from before. Leaving the failing input, the relevant function, and the failing output for the model is context management; allowing the model to read, modify, and run tests depends on tool interfaces and constraints. Checking the change against the same input is where verification begins; if the numbers are still sorted as characters, sending the actual and expected orders back together is what makes for usable correction feedback.</p>",
+   "lines": [
+    119,
+    119
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The model is responsible for understanding the problem and producing the plan and the code; the Harness supplies the information and interfaces the work requires, arranges the checks, and continues or recovers based on the results. In an engineering system, preparation covers four areas:</p>",
+   "lines": [
+    121,
+    121
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Acceptance baseline</strong>: Test suites, the CI pipeline, and review standards define what counts as done. CI, or continuous integration, is a pipeline that automatically runs agreed checks after each commit.</li></ul>",
+   "lines": [
+    123,
+    123
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Execution boundary</strong>: Clearly define module responsibilities, dependency rules, data access, and operation permissions.</li></ul>",
+   "lines": [
+    124,
+    124
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Feedback signals</strong>: Turn linter output, type-checking errors, and test results into diagnostics the model can locate, understand, and act on.</li></ul>",
+   "lines": [
+    125,
+    125
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Recovery means</strong>: Keep Git versions, workspace snapshots, and task state, and prepare corresponding recovery procedures for external changes.</li></ul>",
+   "lines": [
+    126,
+    126
+   ]
+  }
+ ]
+}

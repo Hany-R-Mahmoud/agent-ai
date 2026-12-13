@@ -1,0 +1,84 @@
+{
+ "id": "video-editing",
+ "heading": "Video Editing Agent",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Video editing Agent.</strong></p>",
+   "lines": [
+    575,
+    575
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Video-editing operations that can be expressed in a script should go through a programmatic interface first.</strong> Timelines, layers, subtitles, and audio tracks are spread across complex GUI panels, and repeatedly locating and dragging them adds latency and error; a programmatic interface can express operations directly in terms of time ranges, tracks, and effect parameters. Blender's Python API and FFmpeg can both organize part of the editing work into scripts that run repeatably.</p>",
+   "lines": [
+    577,
+    577
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Agent can first understand a request such as &quot;cut out the surfing part,&quot; then locate the target range in the footage and generate code for trimming, arranging, and audio processing. The Proposer is responsible for the editing plan and the script, and the Reviewer checks the rendered result; when it finds omissions, irrelevant segments, or subtitles blocking the picture, it reports the specific timestamps and issues back to the Proposer for revision. Keyframes are good for checking scenes and layout, but motion continuity and audio-video synchronization also require checking adjacent frames or continuous segments.</p>",
+   "lines": [
+    579,
+    579
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-8 ★★: API-Based Intelligent Video Editing</strong></p>",
+   "lines": [
+    581,
+    581
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment chains target localization, script generation, and effect review into one pipeline. First, the video reference, the target question, and the frame-sampling interval are handed to a video-analysis sub-agent, which processes the large number of frames and returns time ranges and its supporting evidence to the main Agent.</p>",
+   "lines": [
+    583,
+    583
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Localization takes two steps. The first samples one frame every 10 seconds to find the rough range of the target, for example &quot;surfing is at 40–110 seconds&quot;; the second samples one frame per second around the candidate range and its neighboring boundaries to pin down the start and end. A scene shorter than the coarse sampling interval may fall between two frames; you can sample more densely according to the target's duration, or look back at the footage between two sampled frames.</p>",
+   "lines": [
+    585,
+    585
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Once the range is fixed, the Proposer generates a Blender Python script that performs the trimming and any required subtitles, speed changes, and other operations. The Reviewer looks at the preview and points out boundaries and effects that need adjusting; only after the revisions pass is the full video rendered.</p>",
+   "lines": [
+    587,
+    587
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The footage actually edited was a shot of a big white rabbit walking alone across a meadow. Looking at one frame every 10 seconds, the model placed the range at 10 to 20 seconds. Cutting directly at the 10-second mark would lose the opening of the shot. So the program widened the window by 5 seconds on each side and looked at one frame per second between 5 and 25 seconds, narrowing the candidate range to 9 to 12 seconds. The Reviewer then noticed that the clip included some of the adjacent footage, and the revised range was 9.25 to 11.00 seconds. Against a human annotation of 9.08 to 11.20 seconds, the start was 0.17 seconds late and the end 0.20 seconds early, both within the required error of no more than 3 seconds.</p>",
+   "lines": [
+    589,
+    589
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Timecodes only check where the cut was made. If the same subtitles and slow motion are applied to a deliberately wrong segment, can the Reviewer still spot the error? The experiment first had it check a control clip from 0 to 3 seconds, then look at the revised render. The review covered the big white rabbit in the frame, the subtitles at the bottom, and the duration after the speed change.</p>",
+   "lines": [
+    591,
+    591
+   ],
+   "quote": true
+  }
+ ]
+}

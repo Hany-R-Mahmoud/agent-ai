@@ -1,0 +1,30 @@
+{
+  "chapter": "ch5",
+  "family": "delegate",
+  "cases": [
+    {
+      "id": "C5-S050-1",
+      "tag": "delegate",
+      "rules": [
+        "C5-K34",
+        "C5-K33"
+      ],
+      "ask": "Hand this to a sub-agent with its own context, or keep it in the main agent?",
+      "story": "Find when the surfing scene starts and ends in a ten-minute video. Sample one frame every 10 seconds, then one per second near the range.",
+      "clearDeliverable": true,
+      "muchIntermediateMaterial": true
+    },
+    {
+      "id": "C5-S050-2",
+      "tag": "delegate",
+      "rules": [
+        "C5-K34",
+        "C5-K33"
+      ],
+      "ask": "Hand this to a sub-agent with its own context, or keep it in the main agent?",
+      "story": "Decide whether the subtitle in one rendered preview frame blocks the picture.",
+      "clearDeliverable": true,
+      "muchIntermediateMaterial": false
+    }
+  ]
+}

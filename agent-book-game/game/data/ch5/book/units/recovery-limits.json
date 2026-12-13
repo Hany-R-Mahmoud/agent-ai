@@ -1,0 +1,30 @@
+{
+ "id": "recovery-limits",
+ "heading": "Set Limits for Recovery Loops",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Set termination conditions for recovery loops.</strong></p>",
+   "lines": [
+    224,
+    224
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Every recovery path needs a ceiling. For example, after repeated compaction failures, switch to a different context strategy; when a permission decision cannot be completed, hand it to a human; stop output continuation once it reaches its round or cost budget. <strong>Retry thresholds should be set from the distribution of recoveries observed in production.</strong> If the vast majority of transient failures have recovered within the first few attempts and further retries of the same kind succeed almost never, stop at that inflection point, so that futile calls do not keep consuming quota.</p>",
+   "lines": [
+    226,
+    226
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Recovery logic can itself fail again. For example, a context overflow triggers a stop hook, the hook asks the model to write a commit message, the context overflows again, and the hook fires once more. A reentrancy flag and a recursion-depth limit can break this chain; schedule error cleanup separately from auxiliary work that requires model calls, and give the latter its own budget. The task should also have global caps on iterations, time, and cost, so that every recovery path is bounded by the budget of the task as a whole.</p>",
+   "lines": [
+    228,
+    228
+   ]
+  }
+ ]
+}

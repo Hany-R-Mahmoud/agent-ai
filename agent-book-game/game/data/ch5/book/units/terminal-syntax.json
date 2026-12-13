@@ -1,0 +1,62 @@
+{
+ "id": "terminal-syntax",
+ "heading": "Terminal State and Syntax Feedback",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>State persistence in the command execution environment.</strong></p>",
+   "lines": [
+    263,
+    263
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Changing directories, activating virtual environments, setting environment variables, and starting background services all affect subsequent commands. After the Agent runs <code>cd</code> in a shell, the directory change carries over naturally only if subsequent commands keep using that session; when a command runs in a separate process, the working directory is determined by that new process's configuration. The environment variables produced by activating a virtual environment have the same session boundary.</p>",
+   "lines": [
+    265,
+    265
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>For interactive debugging and tasks that require long-running services, I recommend a persistent terminal by default.</strong> It preserves the working directory, environment variables, and session state, matching the developer habit of working continuously in the same terminal. The Harness assigns each session an identifier and tracks its working directory, running processes, and exit status, so that the model knows in which environment the next command will run. An alternative implementation has every command explicitly carry its working directory and environment configuration, maintaining consistency through reproducible configuration.</p>",
+   "lines": [
+    267,
+    267
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Parallel tasks should use separate sessions or explicit environment snapshots, so that a directory change in one task does not affect another. Clean up background processes together when a task ends; when resuming a task, check again whether the session is still alive. For example, if you come back the next day to continue running tests, the code and dependency manifest can be read back from the workspace, but a service process started in the terminal the day before must first be checked to see whether it is still running. These are exactly the two kinds of state that Chapter 4 distinguishes when estimating sandbox costs.</p>",
+   "lines": [
+    269,
+    269
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Immediate syntax feedback.</strong></p>",
+   "lines": [
+    271,
+    271
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After a file is written, the tool layer can automatically run the appropriate language's syntax checker or linter and hand the diagnostics to the model as the tool's return value. For example, when a bracket is missing, it returns the file, the line and column, and the type of error, and the model can fix it in the next round—feedback much like an IDE's instant annotations.</p>",
+   "lines": [
+    273,
+    273
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The scope of checks can widen with the change: first check the modified file, then run the tests for the affected module, and finally run regression checks as the delivery requirements demand. Lightweight checks help catch local problems early, while integration tests check cross-module behavior.</p>",
+   "lines": [
+    275,
+    275
+   ]
+  }
+ ]
+}

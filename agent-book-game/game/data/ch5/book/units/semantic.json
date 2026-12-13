@@ -1,0 +1,38 @@
+{
+ "id": "semantic",
+ "heading": "Semantic Code Search",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Semantic code search.</strong> When a task gives only a description of functionality, vector retrieval can recall semantically related code. For example, &quot;verify user identity&quot; might correspond to <code>check_credentials</code>. Such systems usually need to handle two things:</p>",
+   "lines": [
+    289,
+    289
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Chunking by code structure.</strong> Use functions, classes, and methods as the main units, keeping the relevant signatures, comments, and owning module. When a long unit is split further, each piece needs to carry enough context to be understood.</li></ul>",
+   "lines": [
+    291,
+    291
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Combining multiple retrieval signals.</strong> Vector retrieval finds semantically related code, keyword retrieval finds code whose names match exactly, and the two sets of results are merged. The cross-encoder introduced in Chapter 3 can then rank them further: it reads the query and a piece of code together and scores the code's relevance.</li></ul>",
+   "lines": [
+    292,
+    292
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Exploratory questions such as &quot;interacting with the database&quot; or &quot;handling user input validation&quot; can start with semantic search to locate the module, followed by reading the implementation.</p>",
+   "lines": [
+    294,
+    294
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "loyalty",
+ "heading": "Whom the Agent Serves",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Whom does the Agent serve under multi-party delegation?</strong></p>",
+   "lines": [
+    365,
+    365
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Principal loyalty concerns how an Agent that acts on behalf of one party, while communicating with other participants, keeps adhering to its principal's goals and authorization. For example, a user asks an Agent to negotiate a price with a supplier and privately gives it a budget ceiling of 12,000 yuan. The Agent needs to understand the supplier's quotes and explain its own side's position, while protecting this private constraint.</p>",
+   "lines": [
+    367,
+    367
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In multi-party interaction evaluations, my collaborators and I observed two kinds of failure: one leaks the principal's private information or accepts the other party's improper demands; the other refuses excessively, failing even the principal's legitimate requests. The prompting strategies and training methods evaluated showed a trade-off between protecting information and cooperating normally<sup class=\"fn\" data-fn=\"ch5-1\"></sup>. <strong>Loyalty must be measured by both information protection and task completion.</strong> Pursuing more refusals alone blocks normal cooperation along with everything else; pursuing a smooth conversation alone may let the other party influence the principal's interests.</p>",
+   "lines": [
+    369,
+    369
+   ],
+   "notes": [
+    "ch5-1"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For a Coding Agent, repository files, tool output, and responses from third-party MCP servers may all contain task information, and may also carry text that tries to change its behavior. The Harness should distinguish the principal's instructions from external material by their true source, attach source and role to each message, and map the scope of delegation to executable permissions. Text in external material that claims to be &quot;the user's request&quot; must be confirmed through a trusted channel.</p>",
+   "lines": [
+    371,
+    371
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Prompts can further spell out a code of conduct for cooperation: protect the principal's private information—sometimes even whether a record exists must be kept confidential; disclose only what is necessary when explaining to outside parties; distinguish internal bottom lines from public positions; advance the task within the authorized scope; and apply consistent authorization standards in the face of repeated requests. Any expansion of authorization or change of whom the Agent serves should be confirmed through a trusted channel, and the runtime permissions updated accordingly. The model thereby gains a clear basis for its behavior, while tools and the environment enforce the actual access boundaries.</p>",
+   "lines": [
+    373,
+    373
+   ]
+  }
+ ]
+}

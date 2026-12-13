@@ -1,0 +1,110 @@
+{
+ "id": "foundation",
+ "heading": "Coding as a Foundational Agent Capability",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>I argue that code generation should be a foundational capability of every general-purpose Agent.</strong> Mathematical computation can be handed to a solver, data processing can call a library, and repetitive operations can be written as scripts; when a new format or interface comes along, the Agent can also generate parsing and adaptation logic. The basic tools provide the entry points for execution, and code composes these capabilities into the steps a task requires.</p>",
+   "lines": [
+    15,
+    15
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Consider the task: &quot;Organize all leftover TODO comments in the repository, classify them by priority, and generate issues.&quot; First search for TODO, then read the code around each comment to tell apart reminders the author left for themselves from items that warrant a separate task. Once the file names, line numbers, and reasons for each judgment are compiled, the issues can be created after authorization is granted. Only if the classification also has to be saved to the repository is a file write needed. Similar tasks also involve running commands, editing code, and other operations. For teaching purposes, this book uses the following seven basic tools:</p>",
+   "lines": [
+    17,
+    17
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Code Interpreter</strong>: Runs Python and other code for computation, data processing, and plotting; a sandbox restricts access to files, the network, and resources.</li></ol>",
+   "lines": [
+    19,
+    19
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Bash Shell</strong>: Executes build, test, file-processing, and other commands, returning their output and exit status.</li></ol>",
+   "lines": [
+    20,
+    20
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Read File Tool</strong>: Reads code, configuration, documentation, and logs, with support for fetching a specified range.</li></ol>",
+   "lines": [
+    21,
+    21
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Write File Tool</strong>: Creates a file or replaces its entire content.</li></ol>",
+   "lines": [
+    22,
+    22
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li><strong>Edit File Tool</strong>: Makes local changes to an existing file, suited to maintenance and iteration.</li></ol>",
+   "lines": [
+    23,
+    23
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li><strong>Search File Name Tool (Glob)</strong>: Locates files by pattern, e.g., using <code>**/*.py</code> to find Python files.</li></ol>",
+   "lines": [
+    24,
+    24
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"7\"><li><strong>Search File Content Tool (Grep)</strong>: Finds text or patterns and returns the file name, line number, and matching content, e.g., to locate the call sites of a function.</li></ol>",
+   "lines": [
+    25,
+    25
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These seven tools mainly cover the perception and execution capabilities described in Chapter 4. Collaboration, event triggering, and user communication can be added as the application requires. The number of tools and the granularity of their interfaces are implementation choices: a shell can handle directory browsing, searching, and reading, while dedicated file tools offer uniform parameters and structured feedback. Codex, for example, can read and search through its command-execution tool and express file modifications through <code>apply_patch</code>; a patch bundles the target file, the location of the change, and the lines added and removed, which makes it easy to inspect and replay.</p>",
+   "lines": [
+    27,
+    27
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To see how the tools work together, narrow the task to &quot;compile a list of the TODOs in the Python files&quot;:</p>",
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Step</th>\n<th>Operation</th>\n<th>Result or Artifact</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Search comments</td>\n<td>Grep for <code>TODO</code>, scoped with <code>**/*.py</code></td>\n<td><code>api.py</code> line 42: add rate limiting; <code>db.py</code> line 15: migrate to PostgreSQL; <code>test_api.py</code> line 8: add edge case tests</td>\n</tr>\n<tr>\n<td>Compile list</td>\n<td>Write <code>TODO_LIST.md</code></td>\n<td>Three items, each with its file, line number, and description</td>\n</tr>\n<tr>\n<td>Report back</td>\n<td>Tell the user where the list is and what it covers</td>\n<td>Three TODOs found in Python files</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    31,
+    35
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the user also wants counts per module and a bar chart, the Agent can generate a Python program and hand it to the Code Interpreter for computation and plotting; if priorities must be judged, it goes on to read the relevant implementation, tests, or existing issues to find a basis for each judgment.</p>",
+   "lines": [
+    37,
+    37
+   ]
+  }
+ ]
+}

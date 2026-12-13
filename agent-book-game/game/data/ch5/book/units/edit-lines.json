@@ -1,0 +1,38 @@
+{
+ "id": "edit-lines",
+ "heading": "Line Numbers and Editor Commands",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Line Number Targeting (Old Line Numbers → New String).</strong> The model specifies deleting lines X through Y and inserting new text. When the read tool already provides actual line numbers, deleting a large block requires only the two end positions. But the meaning of a line number depends on the version of the file at read time, and an earlier edit may shift the positions that follow.</p>",
+   "lines": [
+    321,
+    321
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Batch edits can therefore all refer to the same initial snapshot, with the tool checking for overlapping ranges and applying them together; alternatively, edits can be made one at a time, rereading and relocating after each. The tool can also verify the file version or the expected content and return a conflict after a concurrent modification, preventing old line numbers from being applied to new file content.</p>",
+   "lines": [
+    323,
+    323
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Vim-like edit commands.</strong> Editor commands can express moving, copying, cutting, and pasting, which suits restructuring operations such as moving a function from one place to another. They depend on the current cursor, buffer, and command mode, and every step changes the baseline for the operations that follow.</p>",
+   "lines": [
+    325,
+    325
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The interaction habits of human editors need not become the default design for model tools.</strong> A human typically glances at the current state and then performs one small operation; a model can think for a longer stretch and produce dozens or even hundreds of lines of changes at once. Breaking such a batch of changes into a large number of cursor movements and mode switches raises the call cost and requires the model to predict how earlier commands affect the state. For code generation tasks, I therefore prefer interfaces that directly express the target and content of a change; when editor commands are used, the state baseline must be explicit and feedback returned promptly.</p>",
+   "lines": [
+    327,
+    327
+   ]
+  }
+ ]
+}

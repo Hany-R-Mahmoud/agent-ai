@@ -1,0 +1,1525 @@
+[
+ {
+  "step": "C5-S001",
+  "type": "read",
+  "unit": "opening",
+  "lines": [
+   1,
+   12
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K01"
+  ],
+  "tag": "read",
+  "heading": "Chapter opening"
+ },
+ {
+  "step": "C5-S002",
+  "type": "read",
+  "unit": "foundation",
+  "lines": [
+   13,
+   38
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K02"
+  ],
+  "tag": "read",
+  "heading": "Coding as a Foundational Agent Capability"
+ },
+ {
+  "step": "C5-S003",
+  "type": "read",
+  "unit": "general-agents",
+  "lines": [
+   39,
+   74
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K03"
+  ],
+  "tag": "read",
+  "heading": "Case Study: From Manus to OpenClaw"
+ },
+ {
+  "step": "C5-S004",
+  "type": "read",
+  "unit": "understand",
+  "lines": [
+   75,
+   92
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K04"
+  ],
+  "tag": "read",
+  "heading": "Understand the Project"
+ },
+ {
+  "step": "C5-S005",
+  "type": "read",
+  "unit": "plan-build",
+  "lines": [
+   93,
+   108
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K05"
+  ],
+  "tag": "read",
+  "heading": "Plan, Build and Review"
+ },
+ {
+  "step": "C5-S006",
+  "type": "read",
+  "unit": "deliver",
+  "lines": [
+   109,
+   114
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K06"
+  ],
+  "tag": "read",
+  "heading": "Deliver and Learn Model Habits"
+ },
+ {
+  "step": "C5-S007",
+  "type": "read",
+  "unit": "harness-areas",
+  "lines": [
+   115,
+   127
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K07"
+  ],
+  "tag": "read",
+  "heading": "Harness Engineering for Coding Agents"
+ },
+ {
+  "step": "C5-S008",
+  "type": "read",
+  "unit": "quadrants",
+  "lines": [
+   128,
+   140
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K08"
+  ],
+  "tag": "read",
+  "heading": "Clear Goals and Automatic Verification"
+ },
+ {
+  "step": "C5-S009",
+  "type": "read",
+  "unit": "design-principles",
+  "lines": [
+   141,
+   164
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K09"
+  ],
+  "tag": "read",
+  "heading": "Design Principles from Engineering Cases"
+ },
+ {
+  "step": "C5-S010",
+  "type": "read",
+  "unit": "failure-layers",
+  "lines": [
+   165,
+   181
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K10"
+  ],
+  "tag": "read",
+  "heading": "Failure and Error Recovery"
+ },
+ {
+  "step": "C5-S011",
+  "type": "challenge",
+  "unit": "failure-layers",
+  "lines": [
+   171,
+   180
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K10"
+  ],
+  "family": "sort-bins",
+  "challenge": "failure-handling",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C5-S011-1",
+   "C5-S011-2"
+  ],
+  "replay": [
+   "C5-S011-2"
+  ],
+  "heading": "Failure and Error Recovery"
+ },
+ {
+  "step": "C5-S012",
+  "type": "read",
+  "unit": "monitoring-recovery",
+  "lines": [
+   182,
+   199
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K11"
+  ],
+  "tag": "read",
+  "heading": "Monitor and Recover in Stages"
+ },
+ {
+  "step": "C5-S013",
+  "type": "read",
+  "unit": "takeover",
+  "lines": [
+   200,
+   223
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K12"
+  ],
+  "tag": "read",
+  "heading": "Take Over an Unfinished Trajectory"
+ },
+ {
+  "step": "C5-S014",
+  "type": "challenge",
+  "unit": "takeover",
+  "lines": [
+   188,
+   204
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K12"
+  ],
+  "family": "messages",
+  "challenge": "handover-pairing",
+  "tag": "messages",
+  "firstPass": [
+   "C5-S014-1",
+   "C5-S014-2"
+  ],
+  "replay": [
+   "C5-S014-2"
+  ],
+  "heading": "Take Over an Unfinished Trajectory"
+ },
+ {
+  "step": "C5-S015",
+  "type": "lab",
+  "unit": "takeover",
+  "lines": [
+   208,
+   208
+  ],
+  "required": false,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K12"
+  ],
+  "lab": "provider-failover",
+  "tag": "lab",
+  "heading": "Take Over an Unfinished Trajectory"
+ },
+ {
+  "step": "C5-S016",
+  "type": "read",
+  "unit": "recovery-limits",
+  "lines": [
+   224,
+   229
+  ],
+  "required": true,
+  "room": "C5-room-workbench",
+  "rules": [
+   "C5-K13"
+  ],
+  "tag": "read",
+  "heading": "Set Limits for Recovery Loops"
+ },
+ {
+  "step": "C5-S017",
+  "type": "read",
+  "unit": "parallel",
+  "lines": [
+   230,
+   243
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K14"
+  ],
+  "tag": "read",
+  "heading": "Parallel Tool Calls and Cascading Abort"
+ },
+ {
+  "step": "C5-S018",
+  "type": "read",
+  "unit": "context-env",
+  "lines": [
+   244,
+   262
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K15"
+  ],
+  "tag": "read",
+  "heading": "Context and Environment Information"
+ },
+ {
+  "step": "C5-S019",
+  "type": "challenge",
+  "unit": "context-env",
+  "lines": [
+   261,
+   261
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K15"
+  ],
+  "family": "prefix-cache",
+  "challenge": "status-refresh",
+  "tag": "prefix-cache",
+  "firstPass": [
+   "C5-S019-1",
+   "C5-S019-2"
+  ],
+  "replay": [
+   "C5-S019-2"
+  ],
+  "heading": "Context and Environment Information"
+ },
+ {
+  "step": "C5-S020",
+  "type": "read",
+  "unit": "terminal-syntax",
+  "lines": [
+   263,
+   276
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K16"
+  ],
+  "tag": "read",
+  "heading": "Terminal State and Syntax Feedback"
+ },
+ {
+  "step": "C5-S021",
+  "type": "read",
+  "unit": "search-basics",
+  "lines": [
+   277,
+   288
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K17"
+  ],
+  "tag": "read",
+  "heading": "Search by Text and by File Name"
+ },
+ {
+  "step": "C5-S022",
+  "type": "read",
+  "unit": "semantic",
+  "lines": [
+   289,
+   295
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K18"
+  ],
+  "tag": "read",
+  "heading": "Semantic Code Search"
+ },
+ {
+  "step": "C5-S023",
+  "type": "challenge",
+  "unit": "semantic",
+  "lines": [
+   291,
+   292
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K18"
+  ],
+  "family": "rank-list",
+  "challenge": "code-search-merge",
+  "tag": "rank-list",
+  "firstPass": [
+   "C5-S023-1",
+   "C5-S023-2"
+  ],
+  "replay": [
+   "C5-S023-2"
+  ],
+  "heading": "Semantic Code Search"
+ },
+ {
+  "step": "C5-S024",
+  "type": "read",
+  "unit": "search-advice",
+  "lines": [
+   296,
+   304
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K19"
+  ],
+  "tag": "read",
+  "heading": "Search Advice and Symbol Lookup"
+ },
+ {
+  "step": "C5-S025",
+  "type": "read",
+  "unit": "edit-apply",
+  "lines": [
+   305,
+   314
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K20"
+  ],
+  "tag": "read",
+  "heading": "Five Ways to Edit a File"
+ },
+ {
+  "step": "C5-S026",
+  "type": "read",
+  "unit": "edit-string",
+  "lines": [
+   315,
+   320
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K21"
+  ],
+  "tag": "read",
+  "heading": "Old String to New String"
+ },
+ {
+  "step": "C5-S027",
+  "type": "read",
+  "unit": "edit-lines",
+  "lines": [
+   321,
+   328
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K22"
+  ],
+  "tag": "read",
+  "heading": "Line Numbers and Editor Commands"
+ },
+ {
+  "step": "C5-S028",
+  "type": "read",
+  "unit": "edit-anchors",
+  "lines": [
+   329,
+   338
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K23"
+  ],
+  "tag": "read",
+  "heading": "Anchors and Choosing an Edit Interface"
+ },
+ {
+  "step": "C5-S029",
+  "type": "challenge",
+  "unit": "edit-anchors",
+  "lines": [
+   315,
+   331
+  ],
+  "required": true,
+  "room": "C5-room-toolbench",
+  "rules": [
+   "C5-K23",
+   "C5-K21",
+   "C5-K22"
+  ],
+  "family": "sort-bins",
+  "challenge": "edit-outcome",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C5-S029-1",
+   "C5-S029-2"
+  ],
+  "replay": [
+   "C5-S029-2"
+  ],
+  "heading": "Anchors and Choosing an Edit Interface"
+ },
+ {
+  "step": "C5-S030",
+  "type": "read",
+  "unit": "security-flow",
+  "lines": [
+   339,
+   348
+  ],
+  "required": true,
+  "room": "C5-room-vault",
+  "rules": [
+   "C5-K24"
+  ],
+  "tag": "read",
+  "heading": "Security Starts with the Data Flow"
+ },
+ {
+  "step": "C5-S031",
+  "type": "challenge",
+  "unit": "security-flow",
+  "lines": [
+   341,
+   343
+  ],
+  "required": true,
+  "room": "C5-room-vault",
+  "rules": [
+   "C5-K24"
+  ],
+  "family": "injection",
+  "challenge": "trifecta-gate",
+  "tag": "injection",
+  "firstPass": [
+   "C5-S031-1",
+   "C5-S031-2"
+  ],
+  "replay": [
+   "C5-S031-2"
+  ],
+  "heading": "Security Starts with the Data Flow"
+ },
+ {
+  "step": "C5-S032",
+  "type": "read",
+  "unit": "sandbox",
+  "lines": [
+   349,
+   356
+  ],
+  "required": true,
+  "room": "C5-room-vault",
+  "rules": [
+   "C5-K25"
+  ],
+  "tag": "read",
+  "heading": "Sandbox Boundaries"
+ },
+ {
+  "step": "C5-S033",
+  "type": "read",
+  "unit": "command-parsing",
+  "lines": [
+   357,
+   364
+  ],
+  "required": true,
+  "room": "C5-room-vault",
+  "rules": [
+   "C5-K26"
+  ],
+  "tag": "read",
+  "heading": "Parsing Commands Before Running Them"
+ },
+ {
+  "step": "C5-S034",
+  "type": "read",
+  "unit": "loyalty",
+  "lines": [
+   365,
+   378
+  ],
+  "required": true,
+  "room": "C5-room-vault",
+  "rules": [
+   "C5-K27"
+  ],
+  "tag": "read",
+  "heading": "Whom the Agent Serves"
+ },
+ {
+  "step": "C5-S035",
+  "type": "challenge",
+  "unit": "loyalty",
+  "lines": [
+   371,
+   373
+  ],
+  "required": true,
+  "room": "C5-room-vault",
+  "rules": [
+   "C5-K27"
+  ],
+  "family": "injection",
+  "challenge": "source-and-role",
+  "tag": "injection",
+  "firstPass": [
+   "C5-S035-1",
+   "C5-S035-2"
+  ],
+  "replay": [
+   "C5-S035-2"
+  ],
+  "heading": "Whom the Agent Serves"
+ },
+ {
+  "step": "C5-S036",
+  "type": "read",
+  "unit": "meta-math",
+  "lines": [
+   379,
+   411
+  ],
+  "required": true,
+  "room": "C5-room-calculator",
+  "rules": [
+   "C5-K28"
+  ],
+  "tag": "read",
+  "heading": "Code as a Thinking Tool: Computation"
+ },
+ {
+  "step": "C5-S037",
+  "type": "lab",
+  "unit": "meta-math",
+  "lines": [
+   406,
+   406
+  ],
+  "required": false,
+  "room": "C5-room-calculator",
+  "rules": [
+   "C5-K28"
+  ],
+  "lab": "code-for-math",
+  "tag": "lab",
+  "heading": "Code as a Thinking Tool: Computation"
+ },
+ {
+  "step": "C5-S038",
+  "type": "read",
+  "unit": "logic",
+  "lines": [
+   412,
+   427
+  ],
+  "required": true,
+  "room": "C5-room-calculator",
+  "rules": [
+   "C5-K29"
+  ],
+  "tag": "read",
+  "heading": "Code as a Thinking Tool: Logic"
+ },
+ {
+  "step": "C5-S039",
+  "type": "lab",
+  "unit": "logic",
+  "lines": [
+   416,
+   416
+  ],
+  "required": false,
+  "room": "C5-room-calculator",
+  "rules": [
+   "C5-K29"
+  ],
+  "lab": "code-for-logic",
+  "tag": "lab",
+  "heading": "Code as a Thinking Tool: Logic"
+ },
+ {
+  "step": "C5-S040",
+  "type": "read",
+  "unit": "rule-meaning",
+  "lines": [
+   428,
+   437
+  ],
+  "required": true,
+  "room": "C5-room-calculator",
+  "rules": [
+   "C5-K30"
+  ],
+  "tag": "read",
+  "heading": "Rules in Code Need Exact Meanings"
+ },
+ {
+  "step": "C5-S041",
+  "type": "read",
+  "unit": "cancel-policy",
+  "lines": [
+   438,
+   521
+  ],
+  "required": true,
+  "room": "C5-room-calculator",
+  "rules": [
+   "C5-K31"
+  ],
+  "tag": "read",
+  "heading": "Server Facts Decide the Cancellation"
+ },
+ {
+  "step": "C5-S042",
+  "type": "challenge",
+  "unit": "cancel-policy",
+  "lines": [
+   454,
+   506
+  ],
+  "required": true,
+  "room": "C5-room-calculator",
+  "rules": [
+   "C5-K31"
+  ],
+  "family": "prompt-rules",
+  "challenge": "cancel-policy",
+  "tag": "prompt-rules",
+  "firstPass": [
+   "C5-S042-1",
+   "C5-S042-2"
+  ],
+  "replay": [
+   "C5-S042-2"
+  ],
+  "heading": "Server Facts Decide the Cancellation"
+ },
+ {
+  "step": "C5-S043",
+  "type": "challenge",
+  "unit": "cancel-policy",
+  "lines": [
+   508,
+   508
+  ],
+  "required": true,
+  "room": "C5-room-calculator",
+  "rules": [
+   "C5-K31",
+   "C5-K30"
+  ],
+  "family": "retry-ledger",
+  "challenge": "refund-retry",
+  "tag": "retry-ledger",
+  "firstPass": [
+   "C5-S043-1",
+   "C5-S043-2"
+  ],
+  "replay": [
+   "C5-S043-2"
+  ],
+  "heading": "Server Facts Decide the Cancellation"
+ },
+ {
+  "step": "C5-S044",
+  "type": "lab",
+  "unit": "cancel-policy",
+  "lines": [
+   510,
+   510
+  ],
+  "required": false,
+  "room": "C5-room-calculator",
+  "rules": [
+   "C5-K31"
+  ],
+  "lab": "small-model-codified-rules",
+  "tag": "lab",
+  "heading": "Server Facts Decide the Cancellation"
+ },
+ {
+  "step": "C5-S045",
+  "type": "read",
+  "unit": "ppt-agent",
+  "lines": [
+   522,
+   537
+  ],
+  "required": true,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K32"
+  ],
+  "tag": "read",
+  "heading": "PPT Generation Agent"
+ },
+ {
+  "step": "C5-S046",
+  "type": "read",
+  "unit": "proposer-reviewer",
+  "lines": [
+   538,
+   574
+  ],
+  "required": true,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K33"
+  ],
+  "tag": "read",
+  "heading": "Proposer and Reviewer"
+ },
+ {
+  "step": "C5-S047",
+  "type": "lab",
+  "unit": "proposer-reviewer",
+  "lines": [
+   555,
+   555
+  ],
+  "required": false,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K33"
+  ],
+  "lab": "paper-to-ppt",
+  "tag": "lab",
+  "heading": "Proposer and Reviewer"
+ },
+ {
+  "step": "C5-S048",
+  "type": "lab",
+  "unit": "proposer-reviewer",
+  "lines": [
+   563,
+   563
+  ],
+  "required": false,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K33"
+  ],
+  "lab": "paper-to-video",
+  "tag": "lab",
+  "heading": "Proposer and Reviewer"
+ },
+ {
+  "step": "C5-S049",
+  "type": "read",
+  "unit": "video-editing",
+  "lines": [
+   575,
+   592
+  ],
+  "required": true,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K34"
+  ],
+  "tag": "read",
+  "heading": "Video Editing Agent"
+ },
+ {
+  "step": "C5-S050",
+  "type": "challenge",
+  "unit": "video-editing",
+  "lines": [
+   583,
+   583
+  ],
+  "required": true,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K34",
+   "C5-K33"
+  ],
+  "family": "delegate",
+  "challenge": "frame-analysis",
+  "tag": "delegate",
+  "firstPass": [
+   "C5-S050-1",
+   "C5-S050-2"
+  ],
+  "replay": [
+   "C5-S050-2"
+  ],
+  "heading": "Video Editing Agent"
+ },
+ {
+  "step": "C5-S051",
+  "type": "lab",
+  "unit": "video-editing",
+  "lines": [
+   581,
+   581
+  ],
+  "required": false,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K34"
+  ],
+  "lab": "video-edit",
+  "tag": "lab",
+  "heading": "Video Editing Agent"
+ },
+ {
+  "step": "C5-S052",
+  "type": "read",
+  "unit": "parts-3d",
+  "lines": [
+   593,
+   618
+  ],
+  "required": true,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K35"
+  ],
+  "tag": "read",
+  "heading": "3D and Industrial Parts"
+ },
+ {
+  "step": "C5-S053",
+  "type": "challenge",
+  "unit": "parts-3d",
+  "lines": [
+   595,
+   605
+  ],
+  "required": true,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K35"
+  ],
+  "family": "sort-bins",
+  "challenge": "generation-route",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C5-S053-1",
+   "C5-S053-2"
+  ],
+  "replay": [
+   "C5-S053-2"
+  ],
+  "heading": "3D and Industrial Parts"
+ },
+ {
+  "step": "C5-S054",
+  "type": "lab",
+  "unit": "parts-3d",
+  "lines": [
+   607,
+   607
+  ],
+  "required": false,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K35"
+  ],
+  "lab": "cad-vs-diffusion",
+  "tag": "lab",
+  "heading": "3D and Industrial Parts"
+ },
+ {
+  "step": "C5-S055",
+  "type": "read",
+  "unit": "adapter",
+  "lines": [
+   619,
+   628
+  ],
+  "required": true,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K36"
+  ],
+  "tag": "read",
+  "heading": "Code as a System Adapter"
+ },
+ {
+  "step": "C5-S056",
+  "type": "read",
+  "unit": "log-parsing",
+  "lines": [
+   629,
+   644
+  ],
+  "required": true,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K37"
+  ],
+  "tag": "read",
+  "heading": "Adaptive Log Parsing"
+ },
+ {
+  "step": "C5-S057",
+  "type": "lab",
+  "unit": "log-parsing",
+  "lines": [
+   637,
+   637
+  ],
+  "required": false,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K37"
+  ],
+  "lab": "adaptive-log-parser",
+  "tag": "lab",
+  "heading": "Adaptive Log Parsing"
+ },
+ {
+  "step": "C5-S058",
+  "type": "read",
+  "unit": "log-diagnosis",
+  "lines": [
+   645,
+   665
+  ],
+  "required": true,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K38"
+  ],
+  "tag": "read",
+  "heading": "Diagnosing Agent Logs"
+ },
+ {
+  "step": "C5-S059",
+  "type": "lab",
+  "unit": "log-diagnosis",
+  "lines": [
+   655,
+   655
+  ],
+  "required": false,
+  "room": "C5-room-studio",
+  "rules": [
+   "C5-K38"
+  ],
+  "lab": "log-diagnosis",
+  "tag": "lab",
+  "heading": "Diagnosing Agent Logs"
+ },
+ {
+  "step": "C5-S060",
+  "type": "read",
+  "unit": "gui-protocols",
+  "lines": [
+   666,
+   683
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K39"
+  ],
+  "tag": "read",
+  "heading": "Generative UI and Its Protocols"
+ },
+ {
+  "step": "C5-S061",
+  "type": "read",
+  "unit": "html-results",
+  "lines": [
+   684,
+   697
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K40"
+  ],
+  "tag": "read",
+  "heading": "Interactive HTML for Results"
+ },
+ {
+  "step": "C5-S062",
+  "type": "read",
+  "unit": "clarify-intent",
+  "lines": [
+   698,
+   717
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K41"
+  ],
+  "tag": "read",
+  "heading": "Clarifying Intent with Forms"
+ },
+ {
+  "step": "C5-S063",
+  "type": "lab",
+  "unit": "clarify-intent",
+  "lines": [
+   708,
+   708
+  ],
+  "required": false,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K41"
+  ],
+  "lab": "dynamic-form",
+  "tag": "lab",
+  "heading": "Clarifying Intent with Forms"
+ },
+ {
+  "step": "C5-S064",
+  "type": "read",
+  "unit": "sql-artifacts",
+  "lines": [
+   718,
+   750
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K42"
+  ],
+  "tag": "read",
+  "heading": "SQL Queries and the Artifact Pattern"
+ },
+ {
+  "step": "C5-S065",
+  "type": "lab",
+  "unit": "sql-artifacts",
+  "lines": [
+   730,
+   730
+  ],
+  "required": false,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K42"
+  ],
+  "lab": "erp-agent",
+  "tag": "lab",
+  "heading": "SQL Queries and the Artifact Pattern"
+ },
+ {
+  "step": "C5-S066",
+  "type": "read",
+  "unit": "dynamic-software",
+  "lines": [
+   751,
+   767
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K43"
+  ],
+  "tag": "read",
+  "heading": "Dynamically Generated Software"
+ },
+ {
+  "step": "C5-S067",
+  "type": "lab",
+  "unit": "dynamic-software",
+  "lines": [
+   759,
+   759
+  ],
+  "required": false,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K43"
+  ],
+  "lab": "conversational-ui",
+  "tag": "lab",
+  "heading": "Dynamically Generated Software"
+ },
+ {
+  "step": "C5-S068",
+  "type": "read",
+  "unit": "permission-boundary",
+  "lines": [
+   768,
+   789
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K44"
+  ],
+  "tag": "read",
+  "heading": "Permission Boundary Below Generated Code"
+ },
+ {
+  "step": "C5-S069",
+  "type": "lab",
+  "unit": "permission-boundary",
+  "lines": [
+   780,
+   780
+  ],
+  "required": false,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K44"
+  ],
+  "lab": "permission-embedded-data-objects",
+  "tag": "lab",
+  "heading": "Permission Boundary Below Generated Code"
+ },
+ {
+  "step": "C5-S070",
+  "type": "read",
+  "unit": "bootstrap-loop",
+  "lines": [
+   790,
+   803
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K45"
+  ],
+  "tag": "read",
+  "heading": "Agents That Create Agents"
+ },
+ {
+  "step": "C5-S071",
+  "type": "read",
+  "unit": "reference-impl",
+  "lines": [
+   804,
+   831
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K46"
+  ],
+  "tag": "read",
+  "heading": "Reference Implementations"
+ },
+ {
+  "step": "C5-S072",
+  "type": "challenge",
+  "unit": "reference-impl",
+  "lines": [
+   808,
+   808
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K46"
+  ],
+  "family": "messages",
+  "challenge": "generated-agent-protocol",
+  "tag": "messages",
+  "firstPass": [
+   "C5-S072-1",
+   "C5-S072-2"
+  ],
+  "replay": [
+   "C5-S072-2"
+  ],
+  "heading": "Reference Implementations"
+ },
+ {
+  "step": "C5-S073",
+  "type": "challenge",
+  "unit": "reference-impl",
+  "lines": [
+   808,
+   827
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K46"
+  ],
+  "family": "run-loop",
+  "challenge": "generated-agent-limits",
+  "tag": "run-loop",
+  "firstPass": [
+   "C5-S073-1",
+   "C5-S073-2"
+  ],
+  "replay": [
+   "C5-S073-2"
+  ],
+  "heading": "Reference Implementations"
+ },
+ {
+  "step": "C5-S074",
+  "type": "lab",
+  "unit": "reference-impl",
+  "lines": [
+   817,
+   817
+  ],
+  "required": false,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K46"
+  ],
+  "lab": "agent-creator",
+  "tag": "lab",
+  "heading": "Reference Implementations"
+ },
+ {
+  "step": "C5-S075",
+  "type": "read",
+  "unit": "summary",
+  "lines": [
+   832,
+   841
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K47"
+  ],
+  "tag": "read",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C5-S076",
+  "type": "read",
+  "unit": "questions",
+  "lines": [
+   842,
+   852
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K48"
+  ],
+  "tag": "read",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C5-S077",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   844,
+   844
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K25",
+   "C5-K24",
+   "C5-K26"
+  ],
+  "question": "C5-Q1",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C5-S078",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   845,
+   845
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K45",
+   "C5-K46",
+   "C5-K09"
+  ],
+  "question": "C5-Q2",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C5-S079",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   846,
+   846
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K37",
+   "C5-K38",
+   "C5-K36"
+  ],
+  "question": "C5-Q3",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C5-S080",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   847,
+   847
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K33",
+   "C5-K32",
+   "C5-K40"
+  ],
+  "question": "C5-Q4",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C5-S081",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   848,
+   848
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K04",
+   "C5-K03",
+   "C5-K45"
+  ],
+  "question": "C5-Q5",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C5-S082",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   849,
+   849
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K04",
+   "C5-K05",
+   "C5-K06"
+  ],
+  "question": "C5-Q6",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C5-S083",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   850,
+   850
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K24",
+   "C5-K27",
+   "C5-K44"
+  ],
+  "question": "C5-Q7",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C5-S084",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   851,
+   851
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K42",
+   "C5-K39",
+   "C5-K40"
+  ],
+  "question": "C5-Q8",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C5-S085",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   852,
+   852
+  ],
+  "required": true,
+  "room": "C5-room-atelier",
+  "rules": [
+   "C5-K30",
+   "C5-K31",
+   "C5-K44"
+  ],
+  "question": "C5-Q9",
+  "tag": "question",
+  "heading": "Thought Questions"
+ }
+]

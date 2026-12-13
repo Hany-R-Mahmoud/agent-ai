@@ -6,6 +6,7 @@ import { h } from '../dom.js';
 import { t } from '../../i18n.js';
 import { cards, check, isKnowledgeReview, REVIEW_FACTS, REVIEW_STEPS } from '../../engine/families/prompt-rules.js';
 import sop, { icon } from './prompt-rules-sop.js';
+import cancel from './prompt-rules-cancel.js';
 
 const KINDS = ['read', 'modify', 'retry'];
 const REVIEW_LABELS = {
@@ -23,19 +24,21 @@ const REVIEW_OUTCOMES = ['human_review', 'revise', 'fix_checks', 'publish'];
 const FACT_LABELS = ['Independent reviewer', 'Raw evidence supports the change', 'Review limit reached', 'Automated checks pass'];
 
 const isSop = (c) => 'file' in c; // part b's kind
+const isCancel = (c) => c.mode === 'cancel-policy'; // prompt-rules-cancel.js
 const scopeName = (scope) => t(`prules.scope.${scope}`);
 
 // rule-scope build = {applies: ruleId[], touched, copy: {scope, kind, externalSideEffects}}: the tray starts empty and unanswered (`touched` false: the engine gets
 // `applies: undefined`, so an untouched tray never wins a "no rule" draw; a move or the none:apply tap sets it), the copy starts as the real token
 // (an untouched copy is refused by the engine as `same`, so a probe on it burns no lamp). `held` = {card} while a rule card is in hand.
 // sop build = {endsAt, actions, copy} (see prompt-rules-sop.js).
-const init = (c) => (isKnowledgeReview(c) ? { steps: [], outcome: null } : isSop(c)
+const init = (c) => (isCancel(c) ? cancel.init(c) : isKnowledgeReview(c) ? { steps: [], outcome: null } : isSop(c)
   ? sop.init(c)
   : { applies: [], touched: false, copy: { scope: c.action.scope, kind: c.action.kind, externalSideEffects: Boolean(c.action.externalSideEffects) } });
-const engineBuild = ({ build }) => ('steps' in build ? build : 'applies' in build ? { applies: build.touched ? [...build.applies] : undefined, copy: { ...build.copy } } : sop.engineBuild({ build }));
+const engineBuild = ({ build }) => ('decisions' in build ? cancel.engineBuild({ build }) : 'steps' in build ? build : 'applies' in build ? { applies: build.touched ? [...build.applies] : undefined, copy: { ...build.copy } } : sop.engineBuild({ build }));
 
 function legal(ctx) {
   const { case: c, held } = ctx;
+  if (isCancel(c)) return cancel.legal(ctx);
   if (isKnowledgeReview(c)) return [
     ...REVIEW_STEPS.map((id) => ({ id: `review-step:${id}` })),
     ...REVIEW_OUTCOMES.map((id) => ({ id: `review-outcome:${id}` })),
@@ -49,6 +52,7 @@ function legal(ctx) {
 }
 
 function act(ctx, id) {
+  if (isCancel(ctx.case)) return cancel.act(ctx, id);
   if (isKnowledgeReview(ctx.case)) {
     const [kind, value] = id.split(':');
     const { build } = ctx;
@@ -102,6 +106,7 @@ const probeLines = (k) => (k.refused ? [t(`prules.refused.${k.refused}`)] : [t('
 
 // Ruling (`left` is an array): the tray's extra and missing cards, each named with K24; probe slip (`left` null): the lines above.
 export function effects({ case: c, build }, consequence, left = null) {
+  if (isCancel(c)) return cancel.effects({ case: c, build }, consequence, left);
   if (isKnowledgeReview(c)) {
     if (left === null) return [];
     const { answer } = check(c, build);
@@ -128,7 +133,7 @@ export default {
   tags,
   engineBuild,
   desk: (game) => desk(game),
-  maxProbes: ({ case: c }) => isKnowledgeReview(c) ? 0 : 1, // one what-if per case (concept): a copy of the action token, never the real one
+  maxProbes: ({ case: c }) => isKnowledgeReview(c) || isCancel(c) ? 0 : 1, // one what-if per case (concept): a copy of the action token, never the real one
   effects,
   after: (root, game) => after(root, game),
 };
@@ -147,6 +152,7 @@ function desk(game) {
   const c = s.case;
   const b = s.build;
   const held = s.held;
+  if (isCancel(c)) return cancel.desk(game);
   if (isKnowledgeReview(c)) {
     const button = (kind, id, selected) => h('button.pr-review-option', {
       type: 'button', 'data-ga-action': `review-${kind}:${id}`, 'data-pr': `review-${kind}:${id}`,

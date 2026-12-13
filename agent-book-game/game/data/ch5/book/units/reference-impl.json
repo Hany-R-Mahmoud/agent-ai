@@ -1,0 +1,126 @@
+{
+ "id": "reference-impl",
+ "heading": "Reference Implementations",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Carrying engineering experience in reference implementations.</strong></p>",
+   "lines": [
+    804,
+    804
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Creating a specialized Agent involves both domain logic and general-purpose infrastructure. When checking the generated result, start from four kinds of problems:</p>",
+   "lines": [
+    806,
+    806
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Context and run loop.</strong> Preserve the associations among roles, tool-call identifiers, and tool results, and check multi-turn state, termination conditions, budgets, and exception recovery. Structured messages make protocol relationships easier to maintain; a stable prefix creates the conditions for prompt caching.</li></ol>",
+   "lines": [
+    808,
+    808
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Tool interfaces.</strong> Tool descriptions explain purpose, applicable conditions, and usage boundaries, and parameters include types, meanings, and concrete examples. The execution layer goes on to validate arguments, identity, and business state.</li></ol>",
+   "lines": [
+    809,
+    809
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Model and API choice.</strong> Models tend to fall back on old models and old interfaces that appear frequently in their training data, so fluent code can still reflect outdated choices. Give the creator maintained selection material, or let it search the official documentation, to check model capabilities, interface versions, and calling conventions. Real calls after generation test whether the configuration actually works.</li></ol>",
+   "lines": [
+    810,
+    810
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Dependency and ecosystem compatibility.</strong> Check libraries' maintenance status, versions, and interface changes, and verify the assembled program with dependency installation, compilation checks, and tests.</li></ol>",
+   "lines": [
+    811,
+    811
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When creating a specialized Agent, I prefer to have the creator copy a validated reference implementation and then make domain-specific changes.</strong> Prompts can hardly enumerate every detail of message protocols, state management, and recovery mechanisms, but reference code can carry this engineering experience directly into the new system. Even a model that is good at programming may miss runtime conditions the task description does not spell out; reusing a framework reduces such repeated mistakes. The creator copies a suitable base framework, adjusts the system prompt to match the new role, adds or removes domain tools, modifies the business logic, and adds the corresponding tests. Message handling, call association, state management, and exit paths are provided by the framework, while domain changes are verified with new test cases.</p>",
+   "lines": [
+    813,
+    813
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the template is much faster, how do you rule out the explanation that it simply does fewer things? Below, two groups of creators deliver the same kind of Agent and face the same set of checks.</p>",
+   "lines": [
+    815,
+    815
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-16 ★★★: Develop an Agent That Can Create Agents</strong></p>",
+   "lines": [
+    817,
+    817
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Ask the same creator model to build a release-review Agent: after reading a set of deployment check records, it must reject the release and cite the basis whenever any mandatory check has not passed. Built from scratch, the model has to write the run loop, tool protocol, domain tools, command-line entry point, and tests. The template route first copies an Agent that can already check structured records, and the model only needs to fill in the domain specification: for example, which field holds the status, and which values mean &quot;passed&quot;? A creation script generates the system prompt, tool definitions, and documentation from the specification, and the existing Python tools read the specification to perform the checks. Both routes embody metaprogramming: using programs to generate or modify other programs.</p>",
+   "lines": [
+    819,
+    819
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 5-11, the two routes converge on the same set of acceptance conditions.</p>",
+   "lines": [
+    821,
+    821
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-11.svg\" width=\"900\" height=\"898\" alt=\"Figure 5-11: Pipeline of an Agent That Can Create Agents\" loading=\"lazy\"><figcaption>Figure 5-11: Pipeline of an Agent That Can Create Agents</figcaption></figure>",
+   "lines": [
+    823,
+    823
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 898
+  },
+  {
+   "kind": "p",
+   "html": "<p>The two routes use the same task requirements and acceptance conditions. First check the product's structure, compilation, and tests; then check the association between tool calls and results in the standard messages; finally run real model tasks and multi-turn interactions to verify context trimming, state management, and limits on the number of calls.</p>",
+   "lines": [
+    825,
+    825
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the saved Kimi K3 comparison, both groups passed 39/39 deterministic checks and also passed the real model tasks and the multi-turn state checks. The template route took 1,181 tokens and about 25 seconds to create the Agent; the from-scratch route took 381,814 tokens and about 90 minutes.</p>",
+   "lines": [
+    827,
+    827
+   ],
+   "quote": true
+  }
+ ]
+}

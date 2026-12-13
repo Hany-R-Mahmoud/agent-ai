@@ -1,0 +1,14 @@
+{
+  "chapter": "ch5",
+  "family": "delegate",
+  "answers": [
+    {
+      "id": "C5-S050-1",
+      "decision": "sub_agent"
+    },
+    {
+      "id": "C5-S050-2",
+      "decision": "main_agent"
+    }
+  ]
+}

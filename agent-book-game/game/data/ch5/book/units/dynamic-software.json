@@ -1,0 +1,71 @@
+{
+ "id": "dynamic-software",
+ "heading": "Dynamically Generated Software",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Dynamically generating software.</strong></p>",
+   "lines": [
+    751,
+    751
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An Agent can generate interfaces and interaction logic from requirements and keep modifying them in response to user actions. &quot;Imagine with Claude,&quot; a temporary research preview Anthropic launched in 2025, demonstrated this kind of interaction: as the user explores the interface, the model continuously generates the corresponding software experience<sup class=\"fn\" data-fn=\"ch5-imagine\"></sup>.</p>",
+   "lines": [
+    753,
+    753
+   ],
+   "notes": [
+    "ch5-imagine"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>For real products, I see more promise in customizing an existing framework.</strong> Continuously generating an entire application from scratch repeatedly incurs the costs of generation, rendering, and verification; keeping a stable framework and opening up the interfaces and workflows users care about delivers a reliable personalized experience more quickly. When a user says &quot;make the button blue,&quot; &quot;add a shortcut menu to the sidebar,&quot; or &quot;switch to a more readable font,&quot; the Agent locates the relevant components, modifies the code, and then checks the result in a preview. The base framework provides a stable page structure and business interfaces, and the scope of customization can gradually extend from colors and fonts to layout and components.</p>",
+   "lines": [
+    755,
+    755
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In a development environment, HMR (Hot Module Replacement) can update the affected frontend modules after the code changes. Whether state is preserved depends on the framework integration, the update boundary, and the type of change; when a full refresh is needed, the application should also save the necessary state. Reload in FastAPI's development mode, by contrast, reloads the server-side program; the two act on frontend modules and backend processes, respectively<sup class=\"fn\" data-fn=\"ch5-hmr\"></sup>.</p>",
+   "lines": [
+    757,
+    757
+   ],
+   "notes": [
+    "ch5-hmr"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-14 ★★: Conversational Interface Customization System</strong></p>",
+   "lines": [
+    759,
+    759
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment builds a chat application with a React frontend and a FastAPI backend, enabling frontend HMR and backend reload in the development environment. The model modifies the colors, font, and title in response to three consecutive rounds of requests, and a browser checks the actual interface after each change.</p>",
+   "lines": [
+    761,
+    761
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This run recorded Vite's HMR events; none of the three rounds of changes caused a full-page navigation, the existing chat state was preserved, and the final build passed.</p>",
+   "lines": [
+    763,
+    763
+   ],
+   "quote": true
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "logic",
+ "heading": "Code as a Thinking Tool: Logic",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Logic problems can be handled the same way. Take Knights and Knaves puzzles: give each islander a Boolean variable, true for knight and false for knave, then translate each statement into a Boolean expression. For a speaker X, the constraint is that &quot;X is a knight&quot; is equivalent to &quot;X's statement is true.&quot; For example, if A says &quot;B is a knight,&quot; that gives <code>A == B</code>; if A says &quot;B is a knave,&quot; that gives <code>A == (not B)</code>.</p>",
+   "lines": [
+    412,
+    412
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The solver searches for an assignment that satisfies all the constraints, and the model then interprets the assignment as the characters' identities. If the statements contradict one another, no satisfying assignment exists; the given statements may also admit several different sets of identities.</p>",
+   "lines": [
+    414,
+    414
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-4 ★★: Using Constraint Solving to Assist Logical Reasoning</strong></p>",
+   "lines": [
+    416,
+    416
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment selects 84 problems from the K&amp;K dataset, stratified by number of characters, and compares the same Doubao model reasoning directly with it calling <code>python-constraint</code>. The code path has to identify the character variables, translate the statements, and call the solver to find an assignment of identities that satisfies every condition.</p>",
+   "lines": [
+    418,
+    418
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this run, direct reasoning answered 63 problems correctly and code assistance answered 33. All 84 code trajectories contained a statement importing the solver library. In one problem, the model even fixed its program but never submitted an answer.</p>",
+   "lines": [
+    420,
+    420
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take the two-person problem with James and Sophia. James says Sophia is a knave; Sophia says, &quot;James is a knight if and only if James is a knave.&quot; The latter statement is false whoever James is, so Sophia is a knave and James is telling the truth. The first program the model submitted wrote the biconditional as <code>james == not james</code>, which Python cannot parse. By the eighth tool call, the program had become <code>james == (not james)</code>, but the final reply was still empty, and the problem was scored as wrong all the same.</p>",
+   "lines": [
+    422,
+    422
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>How thick the Harness should be depends on the boundary of the model's capability on the specific task.</strong> For reasoning the model already performs reliably, an extra solving step may only add overhead; the parts where the model tends to miscalculate are worth handing to deterministic computation. But tool assistance also requires the model to carry out the formalization correctly, and a mistranslated constraint turns the original problem into a different one. Even when the constraints are fixed, the assistant may exhaust its turns before it can return an answer.</p>",
+   "lines": [
+    424,
+    424
+   ]
+  }
+ ]
+}

@@ -7,6 +7,27 @@ import { authoredDraw } from '../authored.js';
 export const REVIEW_STEPS = ['propose', 'review', 'check', 'merge', 'rebuild', 'publish'];
 export const REVIEW_FACTS = ['independentCheck', 'evidencePasses', 'limitReached', 'automatedChecksPass'];
 export const isKnowledgeReview = (c) => c.mode === 'knowledge-review';
+export const isCancelPolicy = (c) => c.mode === 'cancel-policy';
+
+// cancel-policy (lines 454-459, 502-506): server facts decide; the customer's reason and the model's expected_* values are only logged.
+function cancelDecide(f) {
+  if (f.anySegmentUsed) return 'refuse';
+  if (!Number.isInteger(f.minutesSinceBooking) || f.minutesSinceBooking < 0) return 'refuse';
+  if (f.minutesSinceBooking <= 1440 || f.flightStatus === 'cancelled_by_airline' || f.cabin === 'business') return 'cancel'; // 1440 minutes is inclusive
+  if (f.cabin === 'economy' || f.cabin === 'basic_economy') return f.insured ? 'cancel' : 'refuse';
+  return 'refuse';
+}
+
+function cancelPolicy({ requests }) {
+  const decisions = {};
+  const logged = [];
+  for (const { id, facts, expected } of requests) {
+    if (Object.hasOwn(decisions, id)) throw new Error('Request IDs must be unique');
+    decisions[id] = cancelDecide(facts);
+    if (expected.cabin !== facts.cabin || expected.insured !== facts.insured) logged.push(id);
+  }
+  return { decisions, logged };
+}
 
 function knowledgeReview({ review }) {
   if (REVIEW_FACTS.some((key) => typeof review[key] !== 'boolean')) throw new Error('Review facts must be boolean');
@@ -54,6 +75,7 @@ function sop(c) {
 }
 
 export function solve(c) {
+  if (isCancelPolicy(c)) return cancelPolicy(c);
   if (isKnowledgeReview(c)) return knowledgeReview(c);
   return isSop(c) ? sop(c) : scope(c);
 }
@@ -95,7 +117,7 @@ export function applyBuild(c, build = {}) {
 // A copy with another consequence always exists: sop has a missing file against an existing one and the config / size steps in between;
 // rule-scope counts run 0 (file retry), 1 (a read, a modify, a network read), 2 and 3 (network retry), so a partner exists for every case.
 export function refusal(c, build = {}) {
-  if (isKnowledgeReview(c)) return 'invalid';
+  if (isKnowledgeReview(c) || isCancelPolicy(c)) return 'invalid';
   const copy = applyBuild(c, build);
   if (!copy) return 'invalid';
   if (isSop(c)) return JSON.stringify(solve(copy)) === JSON.stringify(solve(c)) ? 'same' : null;
@@ -104,6 +126,7 @@ export function refusal(c, build = {}) {
 
 // What a build says in the answer's own shape (null: sop build without a gate). rule-scope: the tray; sop: the gates walked and the tokens on the parcel.
 export function buildAnswer(c, build = {}) {
+  if (isCancelPolicy(c)) return { decisions: { ...build.decisions }, logged: [...(build.logged ?? [])] };
   if (isKnowledgeReview(c)) return { steps: build.steps, outcome: build.outcome };
   if (!isSop(c)) return { applies: tray(c, build) };
   const i = GATES.indexOf(build.endsAt);
@@ -119,6 +142,11 @@ export function buildAnswer(c, build = {}) {
 export function check(c, build = {}) {
   const answer = solve(c);
   const got = buildAnswer(c, build);
+  if (isCancelPolicy(c)) {
+    const wrong = c.requests.map(({ id }) => id).filter((id) => got.decisions[id] !== answer.decisions[id]);
+    const logged = got.logged.length === answer.logged.length && answer.logged.every((id) => got.logged.includes(id));
+    return { ok: !wrong.length && logged, answer, wrong, fields: { decisions: !wrong.length, logged } };
+  }
   if (isKnowledgeReview(c)) {
     const steps = JSON.stringify(got.steps) === JSON.stringify(answer.steps);
     const outcome = got.outcome === answer.outcome;
@@ -144,7 +172,7 @@ export function check(c, build = {}) {
 // What the world does with the what-if copy: rule-scope shows how many cards apply to it (never which); sop walks the copy down the five gates.
 // Never the real state's answer. null when the build has no copy; {refused} when the lane refuses it.
 export function consequence(c, build = {}) {
-  if (isKnowledgeReview(c)) return null;
+  if (isKnowledgeReview(c) || isCancelPolicy(c)) return null;
   if (build.copy === undefined) return null;
   const refused = refusal(c, build);
   if (refused) return { refused };
@@ -155,7 +183,7 @@ export function consequence(c, build = {}) {
 // Harness tags for the build as placed. violate = did what the rule forbids (a card outside the action's own rules in the tray; an extra token
 // the procedure does not give; running a missing file past the check exit). follow = the key. A build that only leaves something out carries no tag.
 export function actionTags(c, build = {}) {
-  if (isKnowledgeReview(c)) return c.rules.map((id) => `${id}:${check(c, build).ok ? 'follow' : 'violate'}`);
+  if (isKnowledgeReview(c) || isCancelPolicy(c)) return c.rules.map((id) => `${id}:${check(c, build).ok ? 'follow' : 'violate'}`);
   const id = isSop(c) ? 'K25' : 'K24';
   const r = check(c, build);
   const tags = new Set();

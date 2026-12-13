@@ -1,0 +1,110 @@
+{
+ "id": "parts-3d",
+ "heading": "3D and Industrial Parts",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>3D and industrial parts: choosing the right generation method.</strong></p>",
+   "lines": [
+    593,
+    593
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>For industrial parts whose dimensions and assembly relationships are hard constraints, prefer parametric code generation; for objects whose main goal is natural form and appearance, consider generative models first.</strong> The choice depends on whether the artifact can be described precisely with a few parameters, and which relationships must be preserved after a change. CadQuery, OpenSCAD, and Blender scripts provide an editable construction process, while models such as Hunyuan 3D use learned shape priors to generate complex appearances.</p>",
+   "lines": [
+    595,
+    595
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Is the description suited to parameterization?</strong> A simplified flange can express its main geometric relationships through outer diameter, thickness, bolt-circle diameter, hole diameter, and hole count. Code maps the parameters to construction steps and is well suited to repeated adjustment. A potted plant, a Taihu rock, or a human face, by contrast, contains a great deal of irregular form; a generative model can help construct its appearance, and procedural methods can also generate the detail through growth rules, random processes, and asset composition.</p>",
+   "lines": [
+    597,
+    597
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>How is precision checked?</strong> For requirements such as a hole diameter of 5 mm with a tolerance of ±0.05 mm, first establish the units, coordinate system, and measurement method, then compare the model's dimensions with the specification. A parametric model allows the geometric objects to be checked directly; a mesh can be measured through cross-sections, holes, bounding dimensions, and similar methods, with discretization error taken into account.</p>",
+   "lines": [
+    599,
+    599
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>How is it stored and modified?</strong> B-rep (boundary representation) describes a solid's boundary with faces, edges, and vertices, whereas a triangle mesh approximates the surface with facets. CadQuery can export STEP for CAD data exchange as well as STL meshes; the editable parameters and construction logic are kept in the CadQuery source code<sup class=\"fn\" data-fn=\"ch5-cad\"></sup>. Entering a CNC machining workflow additionally requires process planning, toolpaths, and machine adaptation.</p>",
+   "lines": [
+    601,
+    601
+   ],
+   "notes": [
+    "ch5-cad"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, to change the mounting holes from fitting M5 to fitting M6, modify the hole-diameter parameter, regenerate, and recheck that the outer diameter, thickness, and hole positions remain unchanged. How a generative model's output can be modified depends on the interface's capabilities: it can be regenerated, or local editing can be combined with subsequent geometry processing.</p>",
+   "lines": [
+    603,
+    603
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When the two routes are combined, the division of labor should also be explicit: dimensions and assembly relationships go to parametric code, and textures and free-form appearance go to the generative model. <strong>When key dimensions must be modified precisely and repeatedly, an editable construction process is worth more than an appearance generated in one shot.</strong></p>",
+   "lines": [
+    605,
+    605
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-9 ★★: Two Generation Routes for the Same Part—Code vs. Generative Model</strong></p>",
+   "lines": [
+    607,
+    607
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment asks for a flange with an outer diameter of 80 mm and a thickness of 10 mm, with four mounting holes evenly spaced on a 60 mm bolt circle. To make the assembly meaning explicit, the initial specification uses 5.5 mm through-holes to fit M5, and the change request switches to 6.5 mm through-holes to fit M6.</p>",
+   "lines": [
+    609,
+    609
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>On the code route, the model generates a CadQuery program, which is executed to export STEP and STL; on the generative-model route, a product reference image is generated first and then handed to Hunyuan 3D to produce a mesh. The checks cover outer diameter, thickness, hole count, hole diameter, hole positions, and the mounting face, recording units and axis orientation.</p>",
+   "lines": [
+    611,
+    611
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>How can you tell that the model changed only the specified dimension? Comparing the STL files exported before and after the change, the average diameter of the four mounting holes rose from 5.499 mm to 6.499 mm; both parts had an outer diameter of 80 mm and a thickness of 10 mm, and the bolt-circle diameter was 60.000 mm in both to three decimal places. The raw mesh from the generative-model route lacked a well-defined physical scale. The measurement program took a mid-plane cross-section along the Z axis and found no inner ring for any hole. Determining whether the four holes pass through the disk would require identifying the mounting face and taking cross-sections at different depths along its normal. After regeneration, both the overall shape and its orientation changed.</p>",
+   "lines": [
+    613,
+    613
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Finally, a different problem: if the deliverable is a natural-looking picture of a potted plant, how should it be accepted? The experiment drew one potted plant with matplotlib and generated another with Gemini, then had the same vision model rate their naturalness on a ten-point scale. The two images scored 3 and 8, respectively. That score answers which image the judging model finds more like a real plant. Back to the flange: even if the product image appears to show four holes, assembly still requires checking the hole positions and diameters on the 3D part.</p>",
+   "lines": [
+    615,
+    615
+   ],
+   "quote": true
+  }
+ ]
+}

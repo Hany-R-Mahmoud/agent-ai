@@ -1,0 +1,44 @@
+{
+  "chapter": "ch5",
+  "family": "run-loop",
+  "answers": [
+    {
+      "id": "C5-S073-1",
+      "modelCalls": 4,
+      "toolMessages": 5,
+      "totalMessages": 11,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ],
+      "outcome": "round_limit"
+    },
+    {
+      "id": "C5-S073-2",
+      "modelCalls": 3,
+      "toolMessages": 4,
+      "totalMessages": 9,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "tool",
+        "tool",
+        "assistant"
+      ],
+      "outcome": "answered"
+    }
+  ]
+}

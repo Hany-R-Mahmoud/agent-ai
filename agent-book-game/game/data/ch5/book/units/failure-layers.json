@@ -1,0 +1,46 @@
+{
+ "id": "failure-layers",
+ "heading": "Failure and Error Recovery",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A long task may lose its connection between two model requests, or it may execute a tool and then fail to save the result. If all the Harness knows is that &quot;the task failed,&quot; starting over may repeat operations that have already been performed. To recover the work, you first have to find where it was interrupted and confirm which results have been saved, and only then decide whether to retry, correct the call, resume from the breakpoint, or terminate.</p>",
+   "lines": [
+    167,
+    167
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The first question in recovery is: &quot;What evidence did the previous step leave behind?&quot; If the connection drops while reading a file, the read can usually just be repeated; if it drops after submitting a remote job, the remote side may already have accepted it. If a job identifier exists, query it first before deciding whether to resubmit. Recording &quot;request sent,&quot; &quot;remote side confirmed,&quot; and &quot;result saved&quot; as separate states is what gives recovery a starting point.</p>",
+   "lines": [
+    169,
+    169
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Choose the handling according to where the failure occurs.</strong></p>",
+   "lines": [
+    171,
+    171
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Layer</th>\n<th>Common Failures</th>\n<th>Handling Focus</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>API layer</td>\n<td>HTTP 429 rate limiting, service overload, timeouts, dropped connections, output hitting the length limit</td>\n<td>Check the cause of the error and the state of the request; back off and retry, or adjust the request</td>\n</tr>\n<tr>\n<td>Tool layer</td>\n<td>Nonexistent tool name, invalid arguments, execution exceptions, the same error returned repeatedly</td>\n<td>Return locatable diagnostics; correct the input or the execution conditions</td>\n</tr>\n<tr>\n<td>Context layer</td>\n<td>Window overflow, compaction failure, calls and results missing their pairing</td>\n<td>Adjust the input volume, restore the real record, check the message structure</td>\n</tr>\n<tr>\n<td>Control-flow layer</td>\n<td>Repeated operations without progress, recovery logic recursively triggering failures</td>\n<td>Count, limit the depth of recovery, and trigger termination or escalation</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    173,
+    178
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Rate limiting and temporary overload can be handled by waiting and retrying; invalid arguments require changing the arguments, insufficient permissions require dealing with authorization, and a nonexistent tool requires choosing a different capability. Mapping error types to specific recovery actions keeps the same request from failing over and over while nothing about its conditions has changed.</p>",
+   "lines": [
+    180,
+    180
+   ]
+  }
+ ]
+}

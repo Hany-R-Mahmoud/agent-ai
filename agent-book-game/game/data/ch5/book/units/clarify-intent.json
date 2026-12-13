@@ -1,0 +1,84 @@
+{
+ "id": "clarify-intent",
+ "heading": "Clarifying Intent with Forms",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Clarifying user intent.</strong></p>",
+   "lines": [
+    698,
+    698
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When a user says, &quot;I want to book a flight to Beijing,&quot; the destination is already clear, while the departure city, the date, and whether the trip is one-way or round-trip still have to be filled in. The Agent can gather these questions into a single conversational turn, or it can generate a form that presents the related conditions on one page.</p>",
+   "lines": [
+    700,
+    700
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The controls in a form correspond to different kinds of information: text boxes collect open-ended input, dropdown menus and radio buttons list the options, checkboxes allow multiple selections, and date pickers help with entering times. JavaScript can express cascading relationships—for example, showing the return date when &quot;round-trip&quot; is selected and checking that the return is not earlier than the departure. When a selection changes, fields that have become invalid must also be cleared or ignored.</p>",
+   "lines": [
+    702,
+    702
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Figure 5-8 is taken from a run of the experiment below. Follow this submission downstream: the four fields the browser returns do not include the destination, so how does the model know the traveler is going to Beijing?</p>",
+   "lines": [
+    704,
+    704
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-8.svg\" width=\"900\" height=\"753\" alt=\"Figure 5-8: From Flight Form to Complete Itinerary\" loading=\"lazy\"><figcaption>Figure 5-8: From Flight Form to Complete Itinerary</figcaption></figure>",
+   "lines": [
+    706,
+    706
+   ],
+   "w": 900,
+   "h": 753
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-12 ★★: Intent Clarification System with Dynamic Forms</strong></p>",
+   "lines": [
+    708,
+    708
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Starting from &quot;I want to book a flight to Beijing,&quot; this experiment has the model generate an HTML form: the departure city uses a text box, the departure date uses a date picker, the trip type offers one-way and round-trip options, and the return date appears when round-trip is selected.</p>",
+   "lines": [
+    710,
+    710
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The program hands the original request back to the model together with the form data. If only the submitted fields were kept, the destination would still be missing even with every control filled in correctly.</p>",
+   "lines": [
+    712,
+    712
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Try one more step with the same form: fill in the return date, then switch to one-way. The page hides the return-date input, yet the submitted JSON keeps both one-way and a return date of August 18. When the user switches to one-way, the client must also clear the now-invalid return date.</p>",
+   "lines": [
+    714,
+    714
+   ],
+   "quote": true
+  }
+ ]
+}

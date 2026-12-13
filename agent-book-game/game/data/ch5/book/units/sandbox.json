@@ -1,0 +1,46 @@
+{
+ "id": "sandbox",
+ "heading": "Sandbox Boundaries",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Bounding resources and communication in the sandbox.</strong></p>",
+   "lines": [
+    349,
+    349
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Network egress.</strong> This is the boundary in a code sandbox that is easily overlooked and should be put in place first. I recommend starting with external access closed by default and allowing package registries, documentation sites, and business APIs as the task requires. Allowlist entries should correspond to specific destinations and scopes of operation; for shared services, accounts, tenants, and resource ownership must also be considered. Network policy should cover the programs that tools launch and their child processes, and outbound data should additionally be checked against the authorized scope.</li></ul>",
+   "lines": [
+    351,
+    351
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>File system.</strong> The original source can be mounted read-only with a copy placed in a writable workspace; alternatively, a controlled editing interface can generate patches that are applied after review. Generated artifacts and intermediate files go in a separate directory, and credential files stay outside the sandbox. When access to an authenticated service is needed, a controlled interface provides the capability the task requires, rather than handing all of the host's credentials to the generated program.</li></ul>",
+   "lines": [
+    352,
+    352
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Resources and time.</strong> Set caps on CPU, memory, number of processes, disk space, and running time to limit the impact of infinite loops, runaway process counts, and continuous disk writes. When a limit is exceeded, return a structured status, such as &quot;execution exceeded 120 seconds and was terminated,&quot; along with the retained output and the cleanup results, so that the model can decide whether to narrow the task or change the implementation.</li></ul>",
+   "lines": [
+    353,
+    353
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These boundaries need to cover the entire execution chain. After a command is approved, the program it actually launches still runs within the same permission scope; background processes, helper tools, and external interfaces must also be brought under the corresponding controls.</p>",
+   "lines": [
+    355,
+    355
+   ]
+  }
+ ]
+}

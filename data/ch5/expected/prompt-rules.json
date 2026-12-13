@@ -1,0 +1,35 @@
+{
+  "chapter": "ch5",
+  "family": "prompt-rules",
+  "answers": [
+    {
+      "id": "C5-S042-1",
+      "decisions": {
+        "r1": "refuse",
+        "r2": "cancel",
+        "r3": "refuse",
+        "r4": "cancel",
+        "r5": "cancel",
+        "r6": "refuse"
+      },
+      "logged": [
+        "r4",
+        "r5"
+      ]
+    },
+    {
+      "id": "C5-S042-2",
+      "decisions": {
+        "s1": "cancel",
+        "s2": "cancel",
+        "s3": "refuse",
+        "s4": "refuse",
+        "s5": "cancel",
+        "s6": "cancel"
+      },
+      "logged": [
+        "s4"
+      ]
+    }
+  ]
+}

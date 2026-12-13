@@ -6,7 +6,7 @@
     {"id": "ch2", "number": 2, "title": "Context Engineering", "built": true, "dataFolder": "data/ch2/", "openingArt": "art/area-ch2.webp"},
     {"id": "ch3", "number": 3, "title": "User Memory and Knowledge Base", "built": true, "dataFolder": "data/ch3/", "openingArt": "art/area-ch3.webp"},
     {"id": "ch4", "number": 4, "title": "Tools", "built": true, "dataFolder": "data/ch4/", "openingArt": "art/area-ch4.webp"},
-    {"id": "ch5", "number": 5, "title": "Coding Agents and General-Purpose Agents", "built": false, "dataFolder": null, "openingArt": null},
+    {"id": "ch5", "number": 5, "title": "Coding Agents and General-Purpose Agents", "built": true, "dataFolder": "data/ch5/", "openingArt": "art/area-ch5.webp"},
     {"id": "ch6", "number": 6, "title": "Interaction: Expanding the Observation and Action Spaces", "built": false, "dataFolder": null, "openingArt": null},
     {"id": "ch7", "number": 7, "title": "Evaluating Agents", "built": false, "dataFolder": null, "openingArt": null},
     {"id": "ch8", "number": 8, "title": "Model Post-Training", "built": false, "dataFolder": null, "openingArt": null},

@@ -1,0 +1,63 @@
+{
+  "chapter": "ch5",
+  "family": "run-loop",
+  "cases": [
+    {
+      "id": "C5-S073-1",
+      "tag": "run-loop",
+      "rules": [
+        "C5-K46"
+      ],
+      "ask": "Run the loop on these scripted model replies. How many model calls, tool messages and total messages, and how does it end?",
+      "maxRounds": 4,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            "list_checks"
+          ]
+        },
+        {
+          "tool_calls": [
+            "read_check",
+            "read_check"
+          ]
+        },
+        {
+          "tool_calls": [
+            "read_check"
+          ]
+        },
+        {
+          "tool_calls": [
+            "read_check"
+          ]
+        },
+        "final"
+      ]
+    },
+    {
+      "id": "C5-S073-2",
+      "tag": "run-loop",
+      "rules": [
+        "C5-K46"
+      ],
+      "ask": "Run the loop on these scripted model replies. How many model calls, tool messages and total messages, and how does it end?",
+      "maxRounds": 6,
+      "modelReplies": [
+        {
+          "tool_calls": [
+            "list_checks"
+          ]
+        },
+        {
+          "tool_calls": [
+            "read_check",
+            "read_check",
+            "read_check"
+          ]
+        },
+        "final"
+      ]
+    }
+  ]
+}

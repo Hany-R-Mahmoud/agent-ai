@@ -3,11 +3,12 @@ import { mulberry32 } from '../rng.js';
 import { rules as firstChapter } from './sort-bins-ch1.js';
 import { rules as thirdChapter } from './sort-bins-ch3.js';
 import { rules as fourthChapter } from './sort-bins-ch4.js';
+import { rules as fifthChapter } from './sort-bins-ch5.js';
 
-const rules = { ...firstChapter, ...thirdChapter, ...fourthChapter };
+const rules = { ...firstChapter, ...thirdChapter, ...fourthChapter, ...fifthChapter };
 
 export function solve(c) {
-  const decide = c.rules.length === 1 && Object.hasOwn(rules, c.rules[0]) && rules[c.rules[0]];
+  const decide = Object.hasOwn(rules, c.rules.join(',')) && rules[c.rules.join(',')];
   if (!decide) throw new Error(`Unknown sort-bins rules: ${c.rules.join(', ')}`);
   const bins = new Set(c.bins.map(({ id }) => id));
   if (bins.size !== c.bins.length) throw new Error('Bin IDs must be unique');

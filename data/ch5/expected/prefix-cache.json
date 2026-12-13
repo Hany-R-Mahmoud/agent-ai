@@ -1,0 +1,20 @@
+{
+  "chapter": "ch5",
+  "family": "prefix-cache",
+  "answers": [
+    {
+      "id": "C5-S019-1",
+      "firstChangeAtToken": 2000,
+      "reusedTokens": 2000,
+      "recomputedTokens": 2640,
+      "newRequestTokens": 4640
+    },
+    {
+      "id": "C5-S019-2",
+      "firstChangeAtToken": 4645,
+      "reusedTokens": 4645,
+      "recomputedTokens": 235,
+      "newRequestTokens": 4880
+    }
+  ]
+}

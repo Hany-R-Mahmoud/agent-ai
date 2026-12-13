@@ -1,0 +1,73 @@
+{
+ "id": "gui-protocols",
+ "heading": "Generative UI and Its Protocols",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>If the user also wants to edit the material the Agent is working on, the interface can be built as a shared workbench for both of them. Take an itinerary: let the user see which stop the assistant is changing, take over an edit, and confirm or undo a given change. If the user has just moved the departure day to Friday, the assistant should continue working on this new itinerary. Only when both sides share the same visible state, and agree on who currently controls the field being edited, does it become possible to edit while watching.</p>",
+   "lines": [
+    668,
+    668
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Imagine a user comparing three travel options. While the destination is still undecided, conversation makes it easy to ask follow-up questions; once the destination is settled, letting the user pick dates and enter the number of travelers directly is easier than going back and forth over several passages of text; finally, to compare how the total price changes with the dates, a chart puts the differences right in front of them. When an Agent generates forms, charts, or application interfaces suited to the task so that the user can fill in, select, and operate directly, that is <strong>Generative UI</strong>.</p>",
+   "lines": [
+    670,
+    670
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Describing interfaces and interactions with protocols.</strong></p>",
+   "lines": [
+    672,
+    672
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>There are two routes to generating an interface: output code such as HTML and JavaScript and hand it to a controlled environment to execute; or output a declarative structure that client-side components render. The former makes custom layouts and interactions easy to implement; the latter limits the available capabilities to the components and actions the client provides.</p>",
+   "lines": [
+    674,
+    674
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A2UI (Agent-to-User Interface) uses declarative descriptions. The Agent generates structured messages expressing components, data bindings, and updates, and the client renders the interface with its own components<sup class=\"fn\" data-fn=\"ch5-ui-protocols\"></sup>. For example, an application can provide card, button, text field, and table components, and the Agent can use them to describe a table titled &quot;Sales Data&quot; with three rows and two columns. The component catalog can also be extended with capabilities such as charts and maps.</p>",
+   "lines": [
+    676,
+    676
+   ],
+   "notes": [
+    "ch5-ui-protocols"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>AG-UI (Agent–User Interaction) handles event interaction between the Agent and the frontend, carrying messages, tool calls, and state updates, and it can also carry A2UI interface messages. Combined, A2UI describes what to display, while AG-UI connects backend execution with frontend interaction.</p>",
+   "lines": [
+    678,
+    678
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The client can receive interface updates incrementally and display them on the web, mobile, or desktop through a suitable renderer. The client validates component properties, data bindings, and action requests, and the server continues to check business permissions; links, rich text, and data access within components each need their own handling rules as well.</p>",
+   "lines": [
+    680,
+    680
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When code is generated directly, dependencies, resource access, and execution permissions must be checked, and the generated interface must be isolated from the host application's sensitive state. Prompt injection in external material can influence the generation process, and the risk of script execution in the browser also depends on how the page is loaded and isolated.</p>",
+   "lines": [
+    682,
+    682
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "chapter": "ch5",
+  "family": "messages",
+  "answers": [
+    {
+      "id": "C5-S014-1",
+      "ready": false,
+      "defects": [
+        {
+          "index": 7,
+          "defect": "unknown_call_id"
+        },
+        {
+          "index": 8,
+          "defect": "missing_result"
+        }
+      ]
+    },
+    {
+      "id": "C5-S014-2",
+      "ready": false,
+      "defects": [
+        {
+          "index": 6,
+          "defect": "missing_result"
+        },
+        {
+          "index": 6,
+          "defect": "system_not_first"
+        }
+      ]
+    },
+    {
+      "id": "C5-S072-1",
+      "ready": false,
+      "defects": [
+        {
+          "index": 3,
+          "defect": "bad_arguments_not_reported"
+        },
+        {
+          "index": 6,
+          "defect": "id_swap"
+        }
+      ]
+    },
+    {
+      "id": "C5-S072-2",
+      "ready": false,
+      "defects": [
+        {
+          "index": 1,
+          "defect": "system_not_first"
+        },
+        {
+          "index": 6,
+          "defect": "missing_result"
+        }
+      ]
+    }
+  ]
+}

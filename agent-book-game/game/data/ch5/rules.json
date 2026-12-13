@@ -1,0 +1,1230 @@
+{
+ "C5-K01": {
+  "id": "C5-K01",
+  "statement": "A spreadsheet task needs a program to merge the data, then a check against the raw records. The chapter's judgment: a Coding Agent is the execution core and a file system is the workspace. Code generation is a meta-capability: it orchestrates tools, builds new ones and states rules. A rule written as code, such as age over 18 and verified, can be tested on sample inputs. The chapter covers six uses of code: thinking, business rules, media, adapters, interfaces and bootstrapping.",
+  "section": "L3, L5, L7, L9",
+  "lines": [
+   [
+    3,
+    3
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    9,
+    9
+   ]
+  ],
+  "misconception": "A Coding Agent only helps with programming tasks."
+ },
+ "C5-K02": {
+  "id": "C5-K02",
+  "statement": "Code generation should be a foundational capability of every general-purpose Agent. Code composes the basic tools into the steps a task needs. The book uses seven basic tools: interpreter, shell, read, write, edit, glob and grep. A file write is needed only when the result must be saved to the repository. Tool count and granularity are choices; a shell can browse, search and read. A patch bundles file, location and changed lines, so it is easy to inspect and replay.",
+  "section": "L15, L17, L27",
+  "lines": [
+   [
+    15,
+    15
+   ],
+   [
+    17,
+    17
+   ],
+   [
+    27,
+    27
+   ]
+  ],
+  "misconception": "Every coding task ends with a file write."
+ },
+ "C5-K03": {
+  "id": "C5-K03",
+  "statement": "When an API or command line exists, call it from code instead of using screenshots and clicks. Saved scripts can be tested and reused, and the file system links one call's output to the next. A report task runs five steps: read memory, fetch data, write analysis code, produce artifacts, update memory. Keeping source data and scripts lets you trace a chart showing 100 yuan back to a missed refund. Memory kept in readable files can be corrected by users and compared or rolled back with Git. Open-ended research and data work suits code generation; stable workflows use code for calculation and rule checks.",
+  "section": "L45, L49, L54-57, L67, L73",
+  "lines": [
+   [
+    45,
+    45
+   ],
+   [
+    49,
+    49
+   ],
+   [
+    54,
+    57
+   ],
+   [
+    67,
+    67
+   ],
+   [
+    73,
+    73
+   ]
+  ],
+  "misconception": "Clicking through screenshots is always better than calling an API from code."
+ },
+ "C5-K04": {
+  "id": "C5-K04",
+  "statement": "A bug walk-through: reproduce it, find where the amount became a string, fix it, rerun and test edge data. The Agent reads the docs, cross-checks code, callers and tests, and adds verified facts where docs are unclear. Instruction files such as AGENTS.md record build commands, code style and change boundaries. Instruction files hold project conventions, SOUL.md holds identity, and memory files hold later information. The Harness and runtime enforce execution permissions, not the instruction file. A good test: can a newcomer find the entry point, run tests and understand the change from the repository alone?",
+  "section": "L77, L83, L85, L87, L89",
+  "lines": [
+   [
+    77,
+    77
+   ],
+   [
+    83,
+    83
+   ],
+   [
+    85,
+    85
+   ],
+   [
+    87,
+    87
+   ],
+   [
+    89,
+    89
+   ]
+  ],
+  "misconception": "Permissions can be enforced by writing them in an instruction file."
+ },
+ "C5-K05": {
+  "id": "C5-K05",
+  "statement": "A broad goal like \"optimize performance\" needs a measured baseline, scope and constraints before a plan. A design says which modules change, why, which dependencies are new, and how to verify and roll back. When approval is required, submit a concrete plan first and implement only after approval. Tests cover normal paths, boundaries and errors; a bug fix needs a regression test that exposes the bug. A coding task is complete when it passes acceptance, not when the patch is written. Review checks readability, compatibility, performance, permissions and dependencies, using diffs, static analysis or a review sub-agent.",
+  "section": "L95, L99, L103, L105, L107",
+  "lines": [
+   [
+    95,
+    95
+   ],
+   [
+    99,
+    99
+   ],
+   [
+    103,
+    103
+   ],
+   [
+    105,
+    105
+   ],
+   [
+    107,
+    107
+   ]
+  ],
+  "misconception": "A coding task is finished once the patch is written."
+ },
+ "C5-K06": {
+  "id": "C5-K06",
+  "statement": "New modules, dependency changes and core behavior changes belong in the documentation. The delivery note gives the problem solved, behavior changes, verification results, usage and rollback steps. Models differ: some read broadly first, others try a small patch and narrow down with feedback. If the rhythm changes only when the model is swapped inside the same Harness, the model causes it.",
+  "section": "L111, L113",
+  "lines": [
+   [
+    111,
+    111
+   ],
+   [
+    113,
+    113
+   ]
+  ],
+  "misconception": "How a model explores is set only by the Harness."
+ },
+ "C5-K07": {
+  "id": "C5-K07",
+  "statement": "Agent = Model + Harness; software engineering turns the five Harness functions into executable processes. Failing input and output are context management; reading, editing and running need tool interfaces and constraints. Sending actual and expected orders together is usable correction feedback. The model plans and writes code; the Harness supplies information, arranges checks and recovers. The acceptance baseline is tests, CI and review standards that define done. Linter output, type errors and test results become diagnostics the model can act on.",
+  "section": "L117, L119, L121, L123, L125",
+  "lines": [
+   [
+    117,
+    117
+   ],
+   [
+    119,
+    119
+   ],
+   [
+    121,
+    121
+   ],
+   [
+    123,
+    123
+   ],
+   [
+    125,
+    125
+   ]
+  ],
+  "misconception": "The model alone is responsible for finishing the work."
+ },
+ "C5-K08": {
+  "id": "C5-K08",
+  "statement": "Task clarity and automatic verification give four quadrants, each needing different engineering work. Clarifying requirements and adding examples and checks turns a vague task into an executable goal. Compilers, types, tests and version control make errors locatable, changes checkable and failures reversible. Push tasks first into the \"clear goal, automatically verifiable results\" region. When people check each result, review speed caps throughput; with a vague goal, automation can chase the wrong metric.",
+  "section": "L130, L139",
+  "lines": [
+   [
+    130,
+    130
+   ],
+   [
+    139,
+    139
+   ]
+  ],
+  "misconception": "Fast automation helps even when the goal is vague."
+ },
+ "C5-K09": {
+  "id": "C5-K09",
+  "statement": "LangChain improves a Harness from failure trajectories: hold the model fixed, find the stalled step, adjust, re-evaluate. Executable constraints beat prompt guidance; prompts explain rules and checks block violations. Error messages should give the location, the failing condition and the actual result. Design a recovery path for every change: branches, sandboxes, snapshots, idempotency and compensation. Acceptance covers the process too: wiping data or deleting code can clear a fault but break requirements. When one parallel read fails, return its error, keep the other results and stop only dependent calls.",
+  "section": "L145, L154, L156, L157, L159, L163",
+  "lines": [
+   [
+    145,
+    145
+   ],
+   [
+    154,
+    154
+   ],
+   [
+    156,
+    156
+   ],
+   [
+    157,
+    157
+   ],
+   [
+    159,
+    159
+   ],
+   [
+    163,
+    163
+   ]
+  ],
+  "misconception": "A fix is good if the tests pass, whatever the process."
+ },
+ "C5-K10": {
+  "id": "C5-K10",
+  "statement": "Restarting after \"the task failed\" may repeat work already done, so find where it stopped first. Ask what evidence the last step left: reads can repeat, but a submitted remote job may already exist. With a job identifier, query it before deciding to resubmit. Record \"request sent\", \"remote confirmed\" and \"result saved\" as separate states. The API, tool, context and control-flow layers each have their own common failures and handling focus. Match error type to action: wait and retry, change arguments, handle authorization, or choose another tool.",
+  "section": "L167, L169, L175, L180",
+  "lines": [
+   [
+    167,
+    167
+   ],
+   [
+    169,
+    169
+   ],
+   [
+    175,
+    175
+   ],
+   [
+    180,
+    180
+   ]
+  ],
+  "misconception": "When a task fails, start over from the beginning."
+ },
+ "C5-K11": {
+  "id": "C5-K11",
+  "statement": "A call fingerprint of tool name and normalized arguments helps spot loops, but identical calls may be legitimate polling. Streaming needs a connection timeout, a read-idle timeout and an overall deadline. Pair call IDs with results; restore a missing result from the execution record, or mark it unknown. Retry with exponential backoff, jitter and the server's wait time, with separate budgets for main and auxiliary work. Keep recoverable errors in the run record and report final failure only after recovery options run out. Return structured tool errors with the field and allowed values; convert arguments in code only when the meaning is unambiguous.",
+  "section": "L184, L186, L188, L192, L196, L198",
+  "lines": [
+   [
+    184,
+    184
+   ],
+   [
+    186,
+    186
+   ],
+   [
+    188,
+    188
+   ],
+   [
+    192,
+    192
+   ],
+   [
+    196,
+    196
+   ],
+   [
+    198,
+    198
+   ]
+  ],
+  "misconception": "A connection timeout alone is enough to watch a long request."
+ },
+ "C5-K12": {
+  "id": "C5-K12",
+  "statement": "On a switch, hand over confirmed facts, tool results and open items; convert content and protocol state separately. Store the business trajectory in a neutral format, and keep vendor raw responses separately. When converting, map call IDs so results stay paired; pass summaries as ordinary context with their source. If the target cannot express old calls, write completed steps as a task record with real results attached. In Experiment 5-1 the neutral trajectory finished all six switches; the other two treatments finished three and four. In Experiment 5-2 a cut-off city argument closed into valid JSON that kept only one character.",
+  "section": "L202, L204, L206, L214, L220",
+  "lines": [
+   [
+    202,
+    202
+   ],
+   [
+    204,
+    204
+   ],
+   [
+    206,
+    206
+   ],
+   [
+    214,
+    214
+   ],
+   [
+    220,
+    220
+   ]
+  ],
+  "misconception": "A new model can resume from another vendor's raw protocol fields."
+ },
+ "C5-K13": {
+  "id": "C5-K13",
+  "statement": "Every recovery path needs a ceiling, such as a round or cost budget. Set retry thresholds from observed recoveries; stop where further retries almost never succeed. Recovery can fail again, for example a hook that overflows the context and fires itself. A reentrancy flag and a recursion-depth limit break that chain; cleanup gets its own budget. The whole task also has global caps on iterations, time and cost.",
+  "section": "L226, L228",
+  "lines": [
+   [
+    226,
+    226
+   ],
+   [
+    228,
+    228
+   ]
+  ],
+  "misconception": "Retry until the call succeeds."
+ },
+ "C5-K14": {
+  "id": "C5-K14",
+  "statement": "In one replay 8.1 seconds remained with a faster chip, and 7.5 of them were running tests. Once the interface confirms a call is fully emitted and validated, the Harness can run it while later calls arrive. Judge completeness from the call-completion event, not from JSON that happens to parse. Independent searches and reads run in parallel; reads that depend on search results wait. Two tools writing the same file conflict even when their inputs are independent. When a call fails, stop dependent work, keep independent results and report each item's status.",
+  "section": "L232, L238, L240, L242",
+  "lines": [
+   [
+    232,
+    232
+   ],
+   [
+    238,
+    238
+   ],
+   [
+    240,
+    240
+   ],
+   [
+    242,
+    242
+   ]
+  ],
+  "misconception": "Independent inputs mean two tools can safely edit the same file together."
+ },
+ "C5-K15": {
+  "id": "C5-K15",
+  "statement": "Layered retrieval locates files, reads the relevant functions, then extends to callers and tests. Reads return a line range with true line numbers and name the file and range. For huge output, return the beginning, the end and the omitted line count, and save the full output. The status bar can carry the working directory, Git branch, recent commits and staged and unstaged changes. After state-changing operations, refresh the summary and append it to the end of the context. A stable front of the context helps the prefix cache.",
+  "section": "L246, L248, L250, L254, L261",
+  "lines": [
+   [
+    246,
+    246
+   ],
+   [
+    248,
+    248
+   ],
+   [
+    250,
+    250
+   ],
+   [
+    254,
+    254
+   ],
+   [
+    261,
+    261
+   ]
+  ],
+  "misconception": "A refreshed status summary should replace the earlier block near the top."
+ },
+ "C5-K16": {
+  "id": "C5-K16",
+  "statement": "A cd or activated virtual environment carries over only if later commands use the same session. For debugging and long-running services, use a persistent terminal and give each session an ID. The alternative is for every command to carry its directory and environment, kept consistent by configuration. Parallel tasks use separate sessions; clean up background processes and recheck that sessions are alive on resume. After a file write, run a syntax checker and return the file, line, column and error type. Check the changed file first, then the module's tests, then the regression checks.",
+  "section": "L265, L267, L269, L273, L275",
+  "lines": [
+   [
+    265,
+    265
+   ],
+   [
+    267,
+    267
+   ],
+   [
+    269,
+    269
+   ],
+   [
+    273,
+    273
+   ],
+   [
+    275,
+    275
+   ]
+  ],
+  "misconception": "A directory change always carries over to the next command."
+ },
+ "C5-K17": {
+  "id": "C5-K17",
+  "statement": "A literal error message can be searched; a vague report like \"sorting is broken\" matches nothing in code. For vague reports, find the interface showing the result, then follow fields and calls back to the logic. grep and ripgrep find text patterns and suit known function names, variables or error messages. Connect query terms to the code's own words, such as authenticate, login or check_credentials. glob matches path patterns such as **/*.test.ts and shows project layout without reading contents.",
+  "section": "L279, L283, L285, L287",
+  "lines": [
+   [
+    279,
+    279
+   ],
+   [
+    283,
+    283
+   ],
+   [
+    285,
+    285
+   ],
+   [
+    287,
+    287
+   ]
+  ],
+  "misconception": "Searching the user's own words always finds the code."
+ },
+ "C5-K18": {
+  "id": "C5-K18",
+  "statement": "Semantic search recalls code from a description of its function, such as \"verify user identity\". Chunk by code structure: functions, classes and methods with their signature, comments and module. Combine vector retrieval with keyword retrieval, then merge the two result sets. A cross-encoder can rank merged results by reading the query and the code together. Exploratory questions can start with semantic search to find the module, then read the implementation.",
+  "section": "L289, L291, L292, L294",
+  "lines": [
+   [
+    289,
+    289
+   ],
+   [
+    291,
+    291
+   ],
+   [
+    292,
+    292
+   ],
+   [
+    294,
+    294
+   ]
+  ],
+  "misconception": "Vector search alone is enough for code retrieval."
+ },
+ "C5-K19": {
+  "id": "C5-K19",
+  "statement": "Get Grep, Glob and range reading right first; they read the workspace with no index to maintain. Add a semantic index only when large codebases are explored repeatedly and the entry point is hard to find. Using a grep-style interface and building an index are two separate design choices. A language server gives go-to-definition and find-references, and tells same-named symbols apart. Symbol tools depend on language support and configuration; supplement them with text search.",
+  "section": "L296, L298, L300",
+  "lines": [
+   [
+    296,
+    296
+   ],
+   [
+    298,
+    298
+   ],
+   [
+    300,
+    300
+   ]
+  ],
+  "misconception": "Every coding agent needs an embedding index."
+ },
+ "C5-K20": {
+  "id": "C5-K20",
+  "statement": "If someone adds a comment above, \"change line 28\" may point to a different line. Text that appears once in each of two functions may not name one place. The five schemes locate a change by line number, by original text, or by handing the merge to another model. Diff description plus an apply model splits proposing a change from applying it between two models. Checks focus on the merge result: similar fragments, omission markers and accidental rewrites.",
+  "section": "L307, L311, L313",
+  "lines": [
+   [
+    307,
+    307
+   ],
+   [
+    311,
+    311
+   ],
+   [
+    313,
+    313
+   ]
+  ],
+  "misconception": "Line numbers still point to the same place after the file changes."
+ },
+ "C5-K21": {
+  "id": "C5-K21",
+  "statement": "Old string to new string hands the anchor and replacement to a program, with no merge model. The tool can require a unique match; with none or many it returns locations so the model adds context. A bulk replacement needs an explicit parameter that states its scope. With timeout = 30 in two services and a unique-match rule, the file stays untouched. Retry using the section header and the setting line as the old string. Exact text is easy to review, but long old strings and small space or quote differences break matches.",
+  "section": "L315, L317, L319",
+  "lines": [
+   [
+    315,
+    315
+   ],
+   [
+    317,
+    317
+   ],
+   [
+    319,
+    319
+   ]
+  ],
+  "misconception": "If the old text matches twice, the tool replaces the first match."
+ },
+ "C5-K22": {
+  "id": "C5-K22",
+  "statement": "Line-number edits need only two end positions, but a line's meaning depends on the version read. Batch line edits can share one snapshot, with overlapping ranges checked and applied together. Or edit one at a time and reread; verify the file version and return a conflict if it changed. Vim-like commands suit moving code but depend on cursor, buffer and mode, and each step shifts the baseline. Human editing habits need not be the default; prefer interfaces that state the target and content directly.",
+  "section": "L321, L323, L325, L327",
+  "lines": [
+   [
+    321,
+    321
+   ],
+   [
+    323,
+    323
+   ],
+   [
+    325,
+    325
+   ],
+   [
+    327,
+    327
+   ]
+  ],
+  "misconception": "Editor-style commands are the best interface for model edits."
+ },
+ "C5-K23": {
+  "id": "C5-K23",
+  "statement": "With start and end matching, the model gives a block's first and last lines and the tool finds the range. The tool checks the order of the two pieces and acts only when exactly one range qualifies. If several places match, it reports them; function names and signatures help pin down nested code. For a new Coding Agent, start with a simple, deterministic interface such as old string to new string. Add start and end anchors or snapshot line numbers only when large deletions need shorter arguments. Codex's apply_patch is another route, using constrained patches for changes in several places.",
+  "section": "L329, L331, L333",
+  "lines": [
+   [
+    329,
+    329
+   ],
+   [
+    331,
+    331
+   ],
+   [
+    333,
+    333
+   ]
+  ],
+  "misconception": "Start and end anchors may replace whichever range matches first."
+ },
+ "C5-K24": {
+  "id": "C5-K24",
+  "statement": "Follow the data flow: what enters the context, what the model may request, and what approves and executes it. The lethal trifecta is private data, untrusted content and external communication together. Reading, understanding and sending need separate authorization boundaries, or injected instructions can leak data. Persistent memory amplifies injection, so memory writes record source, scope and confirmation status. A wrong memory record must be locatable, correctable and retractable. Context marks sources, the execution layer validates operations, and the data layer limits reads and writes by identity.",
+  "section": "L341, L343, L345, L347",
+  "lines": [
+   [
+    341,
+    341
+   ],
+   [
+    343,
+    343
+   ],
+   [
+    345,
+    345
+   ],
+   [
+    347,
+    347
+   ]
+  ],
+  "misconception": "Reading, understanding and sending need no separate authorization."
+ },
+ "C5-K25": {
+  "id": "C5-K25",
+  "statement": "Network egress is easily overlooked: close it by default and allow registries, docs and APIs per task. Allowlist entries name specific destinations and scopes; policy covers child processes and checks outbound data. Mount source read-only with a writable copy, or apply reviewed patches; keep credentials outside the sandbox. Give a controlled interface for authenticated services instead of the host's credentials. Cap CPU, memory, processes, disk and time; on a breach return a structured status with output and cleanup results. Boundaries cover the whole chain: launched programs, background processes and helper tools.",
+  "section": "L351, L352, L353, L355",
+  "lines": [
+   [
+    351,
+    351
+   ],
+   [
+    352,
+    352
+   ],
+   [
+    353,
+    353
+   ],
+   [
+    355,
+    355
+   ]
+  ],
+  "misconception": "Network access can be opened first and tightened later."
+ },
+ "C5-K26": {
+  "id": "C5-K26",
+  "statement": "Parse a command into program, arguments, redirections and pipes, then find its read, write, execute and network actions. A command blacklist is not enough for the final security decision. The validator must know which option takes the next argument and what each argument is used for. The result can say which files are read, which location is written and which program is launched. Variable expansion and runtime paths defer behavior: require explicit forms, review them or run them restricted. Model review adds judgment, access control limits the real effect, and external effects commit only after review.",
+  "section": "L359, L361, L363",
+  "lines": [
+   [
+    359,
+    359
+   ],
+   [
+    361,
+    361
+   ],
+   [
+    363,
+    363
+   ]
+  ],
+  "misconception": "A command blacklist is enough to decide safety."
+ },
+ "C5-K27": {
+  "id": "C5-K27",
+  "statement": "Principal loyalty means acting for one party while talking to others, keeping to that party's goals and authorization. Two failures: leaking private information or yielding to improper demands, and refusing legitimate requests. Measure loyalty by information protection and task completion together. Repository files, tool output and third-party MCP replies may carry text that tries to change behavior. Attach true source and role to each message; text claiming to be the user's request needs a trusted channel. Expanding authorization or changing whom the Agent serves is confirmed through a trusted channel, then permissions update.",
+  "section": "L367, L369, L371, L373",
+  "lines": [
+   [
+    367,
+    367
+   ],
+   [
+    369,
+    369
+   ],
+   [
+    371,
+    371
+   ],
+   [
+    373,
+    373
+   ]
+  ],
+  "misconception": "Refusing more requests makes an Agent more loyal."
+ },
+ "C5-K28": {
+  "id": "C5-K28",
+  "statement": "The same return data gives 1/10 by item or 1/2 by order; confirm the definition first. The loop is generate, execute, verify, and the program can be rerun on the next period's data. A meta-capability creates or composes other capabilities: new tools, new constraints and new forms of presentation. Hand precise computation to an interpreter or solver; token-by-token answers risk arithmetic errors and missed conditions. Of 40 students, only physics is 18 minus 10, which is 8; subtracting the math count gives a wrong 14. Keep exact symbols for simplification and evaluate at the end; rounding root 2 first squares to 1.999396.",
+  "section": "L381, L383, L389, L391, L402",
+  "lines": [
+   [
+    381,
+    381
+   ],
+   [
+    383,
+    383
+   ],
+   [
+    389,
+    389
+   ],
+   [
+    391,
+    391
+   ],
+   [
+    402,
+    402
+   ]
+  ],
+  "misconception": "If a program runs and gives a number, the number is right."
+ },
+ "C5-K29": {
+  "id": "C5-K29",
+  "statement": "Give each islander a Boolean variable and translate each statement into a constraint such as A == B. The solver finds assignments that satisfy all constraints; contradictions give none and some puzzles have several. In Experiment 5-4 direct reasoning solved 63 of 84 puzzles and code assistance only 33. A biconditional written as james == not james could not be parsed; the eighth try gave no answer. How thick the Harness should be depends on the model's reliability on the task; hand off only what it miscalculates. A mistranslated constraint changes the problem, and the helper may run out of turns before answering.",
+  "section": "L412, L414, L420, L422, L424",
+  "lines": [
+   [
+    412,
+    412
+   ],
+   [
+    414,
+    414
+   ],
+   [
+    420,
+    420
+   ],
+   [
+    422,
+    422
+   ],
+   [
+    424,
+    424
+   ]
+  ],
+  "misconception": "Calling a solver always raises accuracy."
+ },
+ "C5-K30": {
+  "id": "C5-K30",
+  "statement": "\"Refundable within 7 days\" needs exact meanings: calendar or business days, the start event, and the boundary. Test 167 hours 59 minutes, exactly 168 hours and 168 hours 1 minute: two pass, one is rejected. If the owner changes the rule, the existing tests and the code must be rechecked. Natural language helps explain and find alternatives; code validates the conditions before critical operations. Put ground-truth validation in the execution interface so every submission passes the same rules. At execution, reread the facts, check for state changes, and use transactions, idempotency and compensation.",
+  "section": "L430, L432, L434, L436",
+  "lines": [
+   [
+    430,
+    430
+   ],
+   [
+    432,
+    432
+   ],
+   [
+    434,
+    434
+   ],
+   [
+    436,
+    436
+   ]
+  ],
+  "misconception": "Policy text alone is enough to stop wrong operations."
+ },
+ "C5-K31": {
+  "id": "C5-K31",
+  "statement": "The airline example has five cancellation rules; the decision reads the business database and the server clock. Check rule 1 first: a used segment blocks cancellation. Then 24 hours, airline cancellation, business class, insured economy. The optional expected_ parameters put the model's basis in the call record but do not change the decision. The server verifies facts such as airline cancellation; writing that reason does not make a ticket refundable. Control who can change reservation facts; on submission reread the state and return one result for duplicate requests. In Experiment 5-5 the control group got 57 of 60 right and the codified group 55; not significant.",
+  "section": "L440, L454-459, L502, L506, L508, L516",
+  "lines": [
+   [
+    440,
+    440
+   ],
+   [
+    454,
+    459
+   ],
+   [
+    502,
+    502
+   ],
+   [
+    506,
+    506
+   ],
+   [
+    508,
+    508
+   ],
+   [
+    516,
+    516
+   ]
+  ],
+  "misconception": "The customer's stated reason or the model's expected values decide the cancellation."
+ },
+ "C5-K32": {
+  "id": "C5-K32",
+  "statement": "Write structure as code or markup, then render it; position and style become parameters. Programmatic generation suits structured, repeatedly revised content; a GUI can still inspect and edit parts. Plan the question each slide answers, pick key points and figures, then generate Slidev source. PPTAgent reuses a reference deck by analyzing page purposes and editing objects with code. After swapping figures, the paragraph beside them may still explain last year's experiment. A deck can compile while a caption covers the chart axis; only the rendered screenshot shows it.",
+  "section": "L524, L526, L530, L532, L536",
+  "lines": [
+   [
+    524,
+    524
+   ],
+   [
+    526,
+    526
+   ],
+   [
+    530,
+    530
+   ],
+   [
+    532,
+    532
+   ],
+   [
+    536,
+    536
+   ]
+  ],
+  "misconception": "If the text and images are right, the layout is right."
+ },
+ "C5-K33": {
+  "id": "C5-K33",
+  "statement": "The Proposer plans and writes the source and revises; the Reviewer renders pages and checks them with a vision model. Reviewer feedback gives page number, issue type, severity and a suggested fix. Fix factual errors and misread figures first, then layout and visual details. A selected object limits an edit: compress the summary box and keep the interviewee's quotation verbatim. The loop ends when requirements are met or a budget runs out, for example five rounds. Each role keeps what it needs: screenshots stay with the Reviewer and short text feedback moves the Proposer.",
+  "section": "L540-541, L541, L543, L545, L549, L553",
+  "lines": [
+   [
+    540,
+    541
+   ],
+   [
+    541,
+    541
+   ],
+   [
+    543,
+    543
+   ],
+   [
+    545,
+    545
+   ],
+   [
+    549,
+    549
+   ],
+   [
+    553,
+    553
+   ]
+  ],
+  "misconception": "A reviewer that keeps every past screenshot works best."
+ },
+ "C5-K34": {
+  "id": "C5-K34",
+  "statement": "Edits a script can express go through a programmatic interface first, by time range, track and effect. The Proposer writes the plan and script; the Reviewer checks the render and reports timestamps and issues. Keyframes check scenes and layout; motion and sync need adjacent frames or continuous segments. A video-analysis sub-agent processes the many frames and returns time ranges with supporting evidence. Localize in two passes: one frame per 10 seconds, then one per second near the candidate range. Timecodes only check where the cut was made; the Reviewer also checks frame content, subtitles and duration.",
+  "section": "L577, L579, L583, L585, L591",
+  "lines": [
+   [
+    577,
+    577
+   ],
+   [
+    579,
+    579
+   ],
+   [
+    583,
+    583
+   ],
+   [
+    585,
+    585
+   ],
+   [
+    591,
+    591
+   ]
+  ],
+  "misconception": "A matching timecode proves the edit is right."
+ },
+ "C5-K35": {
+  "id": "C5-K35",
+  "statement": "Prefer parametric code for parts with hard dimensions; consider generative models first for natural form. A flange is described by a few parameters; a potted plant or a human face has irregular form. Check precision by fixing units, coordinates and measurement, then compare the model with the specification. B-rep describes a solid by faces, edges and vertices; CadQuery keeps editable parameters in its source. Split a combined job: dimensions to parametric code, textures and free-form appearance to the generative model. In Experiment 5-9 changing M5 to M6 moved the hole diameter from 5.499 to 6.499 mm and nothing else.",
+  "section": "L595, L597, L599, L601, L605, L613",
+  "lines": [
+   [
+    595,
+    595
+   ],
+   [
+    597,
+    597
+   ],
+   [
+    599,
+    599
+   ],
+   [
+    601,
+    601
+   ],
+   [
+    605,
+    605
+   ],
+   [
+    613,
+    613
+   ]
+  ],
+  "misconception": "A good-looking generated mesh means the dimensions are right."
+ },
+ "C5-K36": {
+  "id": "C5-K36",
+  "statement": "Code reads docs and samples, builds a client and authentication, parses responses and converts fields for downstream use. A payment of 2500 fen is 25 yuan; pasted into a yuan report it becomes 2,500. An adapter needs explicit inputs, outputs, error handling and a version range. Tests cover missing values, pagination, error responses and version changes; credentials stay with the environment. For graphical-only systems, finish the task with Computer Use, then turn the stable steps into an RPA tool. The tool must detect when controls, login state or page flow change and relocate its targets.",
+  "section": "L621, L623, L625, L627",
+  "lines": [
+   [
+    621,
+    621
+   ],
+   [
+    623,
+    623
+   ],
+   [
+    625,
+    625
+   ],
+   [
+    627,
+    627
+   ]
+  ],
+  "misconception": "If the JSON parses, the data is correct."
+ },
+ "C5-K37": {
+  "id": "C5-K37",
+  "statement": "A log overview shows steps, status and duration; expanding an entry shows its inputs and outputs. Adaptive parsing detects the change, generates a parser and verifies the result. On failure, save the raw sample, error location and expected fields, then check the producer's version and contract. Write a new parser only for a confirmed format upgrade; if the producer is faulty, save the raw log. New code runs restricted, then is tested on normal, missing-field and old-format samples before registration with a version. The pipe-format times ran 8 hours ahead because the script wrote local time ending in Z; no check caught it.",
+  "section": "L631, L633, L643",
+  "lines": [
+   [
+    631,
+    631
+   ],
+   [
+    633,
+    633
+   ],
+   [
+    643,
+    643
+   ]
+  ],
+  "misconception": "Any format change should get a new parser."
+ },
+ "C5-K38": {
+  "id": "C5-K38",
+  "statement": "Compare the expected flow with the actual actions, using architecture documents and the PRD. A problem report holds priority, module, symptom, evidence and a suggested fix, and can lead to regression tests. Replay in an isolated environment or with substitute interfaces when operations write externally. Assertions must match the property: check order, whether the result allowed the refund, and the final order state. With authorization, create the GitHub Issue through MCP and merge new evidence into an existing item. One generated test only checks that the refund-check tool was called, so it passes even if the check came after.",
+  "section": "L647, L649, L651, L653, L663",
+  "lines": [
+   [
+    647,
+    647
+   ],
+   [
+    649,
+    649
+   ],
+   [
+    651,
+    651
+   ],
+   [
+    653,
+    653
+   ],
+   [
+    663,
+    663
+   ]
+  ],
+  "misconception": "A test that sees the check ran proves the check came first."
+ },
+ "C5-K39": {
+  "id": "C5-K39",
+  "statement": "Generative UI means the Agent builds forms, charts or interfaces so the user can fill in and operate them directly. Two routes: output code for a controlled environment, or a declarative structure the client renders with its own components. A2UI describes components, data bindings and updates, and the client renders them with its own components. AG-UI carries messages, tool calls and state updates, and can carry A2UI messages. The client validates properties, bindings and actions, and the server still checks business permissions. Generated code must have its dependencies and access checked and be isolated from the host's sensitive state.",
+  "section": "L670, L674, L676, L678, L680, L682",
+  "lines": [
+   [
+    670,
+    670
+   ],
+   [
+    674,
+    674
+   ],
+   [
+    676,
+    676
+   ],
+   [
+    678,
+    678
+   ],
+   [
+    680,
+    680
+   ],
+   [
+    682,
+    682
+   ]
+  ],
+  "misconception": "Generated interfaces should always be raw HTML and JavaScript."
+ },
+ "C5-K40": {
+  "id": "C5-K40",
+  "statement": "For research with data and demos, prefer an interactive HTML site that gathers explanations, data and demonstrations. The sites do three jobs: data traceability, training monitoring and system demonstrations. Traceability links samples, prompts, responses and scores, so a low-scoring response can be traced to its source. Internal health metrics such as loss, gradient norm, reward and KL divergence can reveal problems before final scores. A demonstration lets readers change an input and inspect intermediate state against the experiment records. The interface sends the current report and chart IDs with a spoken instruction; two definitions are offered as a choice.",
+  "section": "L686, L688, L690, L692, L694, L696",
+  "lines": [
+   [
+    686,
+    686
+   ],
+   [
+    688,
+    688
+   ],
+   [
+    690,
+    690
+   ],
+   [
+    692,
+    692
+   ],
+   [
+    694,
+    694
+   ],
+   [
+    696,
+    696
+   ]
+  ],
+  "misconception": "A long Markdown report is the best research deliverable."
+ },
+ "C5-K41": {
+  "id": "C5-K41",
+  "statement": "From \"book a flight to Beijing\", the missing departure city, date and trip type can be asked in one form. Controls fit the information: text for open input, menus for options, checkboxes for several, date pickers for dates. Cascading logic shows the return date for round trips and checks it is not before departure. The four returned fields do not include the destination. Hand the original request back with the form data, or the destination is missing. Switching to one-way hides the return date but the JSON keeps it, so the client must clear it.",
+  "section": "L700, L702, L704, L712, L714",
+  "lines": [
+   [
+    700,
+    700
+   ],
+   [
+    702,
+    702
+   ],
+   [
+    704,
+    704
+   ],
+   [
+    712,
+    712
+   ],
+   [
+    714,
+    714
+   ]
+  ],
+  "misconception": "The submitted form fields alone are enough for the model."
+ },
+ "C5-K42": {
+  "id": "C5-K42",
+  "statement": "Show full query results through the Artifact pattern: results go from database to interface, not through the model. The SQL is saved as an inspectable artifact, and only needed aggregates go to the model. From on-screen counts 9 and 5 a difference of 4 needs no query; \"last month\" needs a new query. The service uses a trusted identity, a restricted account and validated read-only SQL, with limits on time and rows. User values enter through parameter binding. Settle metric definitions first: tenure end date, averaging over records or employees, and missing records.",
+  "section": "L720, L722, L726, L747",
+  "lines": [
+   [
+    720,
+    720
+   ],
+   [
+    722,
+    722
+   ],
+   [
+    726,
+    726
+   ],
+   [
+    747,
+    747
+   ]
+  ],
+  "misconception": "The model should read a result table and restate it."
+ },
+ "C5-K43": {
+  "id": "C5-K43",
+  "statement": "Imagine with Claude generated a software experience continuously as the user explored. For real products, customize an existing framework; whole-app generation repeats generation, rendering and verification costs. The Agent locates components, edits code and checks a preview; scope widens from colors and fonts to layout. HMR updates frontend modules while FastAPI reload restarts server code; state survival depends on the framework. In Experiment 5-14 three rounds of changes caused no full-page navigation and kept the chat state.",
+  "section": "L753, L755, L757, L763",
+  "lines": [
+   [
+    753,
+    753
+   ],
+   [
+    755,
+    755
+   ],
+   [
+    757,
+    757
+   ],
+   [
+    763,
+    763
+   ]
+  ],
+  "misconception": "Generating a whole new app each time is the best way to personalize."
+ },
+ "C5-K44": {
+  "id": "C5-K44",
+  "statement": "The easier business code is to rewrite, the lower the permission boundary should sit, in a stable data-access layer. Even if generated code has errors, the trusted layer enforces constraints with row-level security, validators and controlled views. Every operation carries a trusted access context of user, tenant, role or Agent identity, set by the authentication service. The application connects with a policy-constrained role and cannot modify access policies. Permissions and integrity differ: state machines, salary ranges and reference checks still run after access is granted. The recruiting test checks a valid update, an invalid transition, a salary outside the range, and another tenant.",
+  "section": "L770, L772, L774, L776, L778, L784",
+  "lines": [
+   [
+    770,
+    770
+   ],
+   [
+    772,
+    772
+   ],
+   [
+    774,
+    774
+   ],
+   [
+    776,
+    776
+   ],
+   [
+    778,
+    778
+   ],
+   [
+    784,
+    784
+   ]
+  ],
+  "misconception": "Authorization checks can stay in generated business code."
+ },
+ "C5-K45": {
+  "id": "C5-K45",
+  "statement": "The creator generates or changes a new Agent's prompts, tools and run loop, then tests it with real interaction. Keep back a task never given to the creator, such as another store's data, to test general capability. OpenClaw's doctor checks configuration, credentials, session locks, plugins, gateway and sandbox images. Deterministic checks form the base of self-maintenance; unresolved problems go to the model with logs and results. The execution layer checks permissions and scope, then runs health checks; snapshots and rollback help if a repair fails.",
+  "section": "L792, L796, L800, L802",
+  "lines": [
+   [
+    792,
+    792
+   ],
+   [
+    796,
+    796
+   ],
+   [
+    800,
+    800
+   ],
+   [
+    802,
+    802
+   ]
+  ],
+  "misconception": "A change that fixes the latest problems proves general improvement."
+ },
+ "C5-K46": {
+  "id": "C5-K46",
+  "statement": "Check the context and run loop: roles, call IDs and results stay associated; state, termination, budgets and recovery work. Tool interfaces state purpose, conditions and boundaries; parameters give types, meanings and examples. Models fall back on old models and interfaces from training data, so check official docs and make real calls. Check library maintenance, versions and interface changes; verify with installation, compilation and tests. Prefer copying a validated reference implementation, then changing the domain parts. In the saved comparison both routes passed 39 of 39 checks; the template took 1,181 tokens, scratch 381,814.",
+  "section": "L808, L809, L810, L811, L813, L827",
+  "lines": [
+   [
+    808,
+    808
+   ],
+   [
+    809,
+    809
+   ],
+   [
+    810,
+    810
+   ],
+   [
+    811,
+    811
+   ],
+   [
+    813,
+    813
+   ],
+   [
+    827,
+    827
+   ]
+  ],
+  "misconception": "A model that codes well needs no reference code."
+ },
+ "C5-K47": {
+  "id": "C5-K47",
+  "statement": "Coding Agents matured early because type systems, tests, version control and debuggers already existed. Ask three questions: how errors are detected, how to recover to a known state, and when a person takes over. After a dropped refund call, check the account first, or recovery can become a second refund. Code checks different things: whether a solution meets conditions, a refund follows policy, a parser reads missed fields. For documents, video or geometry, check the rendered artifact; for forms and queries, check the permissions behind them. For a generated Agent, reuse a validated framework, then check protocol, state and real task results.",
+  "section": "L834, L836, L838",
+  "lines": [
+   [
+    834,
+    834
+   ],
+   [
+    836,
+    836
+   ],
+   [
+    838,
+    838
+   ]
+  ],
+  "misconception": "After a failure, always retry the call."
+ },
+ "C5-K48": {
+  "id": "C5-K48",
+  "statement": "Question 1 asks for a sandbox design covering file, network, process and resource permissions and wider access requests. Question 2 asks how framework defects and domain errors build up when a creator rewrites Agents over generations. Question 3 asks what evidence an adaptive parser keeps and when it adds a parser, reports or pauses. Question 4 turns a user's \"too crowded\" into examples, scoring criteria and interactive feedback. Question 8 asks what to hand back to the model in the SQL and HTML artifact pattern. Question 9 asks how policy text, parameter examples, validation and boundary tests change together.",
+  "section": "L844, L845, L846, L847, L851, L852",
+  "lines": [
+   [
+    844,
+    844
+   ],
+   [
+    845,
+    845
+   ],
+   [
+    846,
+    846
+   ],
+   [
+    847,
+    847
+   ],
+   [
+    851,
+    851
+   ],
+   [
+    852,
+    852
+   ]
+  ],
+  "misconception": "Each question has one expected layout of answer."
+ }
+}

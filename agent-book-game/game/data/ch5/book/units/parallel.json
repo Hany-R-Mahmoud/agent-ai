@@ -1,0 +1,54 @@
+{
+ "id": "parallel",
+ "heading": "Parallel Tool Calls and Cascading Abort",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Start by using the execution record of a single fix for a failing test to estimate which segment is worth optimizing. In my talk &quot;The Road to JARVIS&quot; in Porto in November 2026, a replay of the same session was used to compare different inference speeds: at the latency of the production models of the time, the total came to 24.2 seconds; holding tool time constant and substituting an estimated inference speed for a specialized chip not yet manufactured, the total came to about 8.1 seconds. Of that, 7.5 seconds were spent running tests. Even if the remaining roughly 0.6 seconds of model time were eliminated, the Agent would still have to wait for the tests to finish.</p>",
+   "lines": [
+    232,
+    232
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Within those 7.5 seconds, which work can proceed at the same time? That depends on the dependencies among the tool calls.</p>",
+   "lines": [
+    234,
+    234
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Parallel tool calls, streaming execution, and cascading abort.</strong></p>",
+   "lines": [
+    236,
+    236
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Searching code, reading configuration, and checking logs can often proceed independently. When the model generates these calls in a single response, the Harness can overlap call generation with tool execution: once the interface confirms that the first call has been fully emitted and its arguments and permissions pass validation, the Harness schedules it immediately while continuing to receive the subsequent calls. Completeness should be judged from the interface's call-completion event, not merely from JSON that happens to parse for the moment, to avoid executing prematurely.</p>",
+   "lines": [
+    238,
+    238
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Independent calls can run in parallel. For example, the Agent can search for a function name while reading a configuration file, and decide how to make the change once both results are back. A file read that can only be determined from the search results goes into a later step. The scheduler must also recognize shared state: if two tools modify the same file at the same time, they will produce a write conflict even though their inputs are independent.</p>",
+   "lines": [
+    240,
+    240
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Tool definitions can declare their concurrency support, the resources they access, and how they are canceled; a teaching implementation can schedule any tool that makes no declaration serially. When a call fails, stop the subsequent work that depends on its result, keep the results of independent calls, and return the status of each item to the parent. When canceling a task that has already started, also record whether the cancellation took effect, along with any file changes or external operations that have already occurred.</p>",
+   "lines": [
+    242,
+    242
+   ]
+  }
+ ]
+}

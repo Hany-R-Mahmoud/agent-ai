@@ -1,0 +1,93 @@
+{
+ "id": "permission-boundary",
+ "heading": "Permission Boundary Below Generated Code",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Keeping the permission boundary independent of dynamic business code.</strong></p>",
+   "lines": [
+    768,
+    768
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The more easily business code can be rewritten dynamically by an Agent, the further the final permission boundary should move down into a stable data-access layer.</strong> Traditional applications write authorization checks into reviewed business code; once generated code keeps changing, some new path may omit the same check. Only by routing every read and write through an independent data-access service can permission constraints be preserved. For example, a recruiting application can dynamically generate candidate lists and action forms, while which organization a candidate belongs to and which fields a recruiter may update are continuously checked by a trusted data-access service.</p>",
+   "lines": [
+    770,
+    770
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The design goal here is this: <strong>even if the generated code contains errors, the trusted data-access layer can still enforce permission constraints.</strong> This continues the data-layer guardrail of Chapter 1: put the rules that must be enforced where every relevant operation has to pass. Database row-level security policies can restrict record access, constraints and validators check for legal states, and controlled views, stored procedures, or data services provide the permitted operations. The application layer can check in advance and explain to the user, but final reads and writes remain controlled by the trusted data service and database permissions.</p>",
+   "lines": [
+    772,
+    772
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Every operation also needs a trusted <strong>access context</strong>, containing the user, tenant, role, or Agent identity. The authentication service and a trusted runtime are responsible for establishing and binding the identity, and the data service authorizes on that basis. Dynamic code receives the restricted interfaces it needs to complete the task, while credentials and the authority to manage policy are held by independent components. Every database connection, auxiliary query, and background process should respect the same access scope.</p>",
+   "lines": [
+    774,
+    774
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, PostgreSQL's row-level security needs to be used together with database role configuration. The application connects with a role constrained by the policies, and the application account has no right to modify the access policies<sup class=\"fn\" data-fn=\"ch5-rls\"></sup>. The rules and the identity-binding mechanism undergo independent review, while the business interface can keep changing within that scope.</p>",
+   "lines": [
+    776,
+    776
+   ],
+   "notes": [
+    "ch5-rls"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Permissions and data integrity also have different responsibilities. Once a recruiter has the right to modify a candidate record, the state machine still checks whether moving from &quot;screened&quot; to &quot;interviewed&quot; is allowed; the salary validator reads the associated position and checks whether the expected salary falls within the position's range; and reference checks confirm that the relationship between position and candidate is valid.</p>",
+   "lines": [
+    778,
+    778
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 5-15 ★★★: Permission-Embedded Data Objects for Dynamically Generated Software</strong></p>",
+   "lines": [
+    780,
+    780
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This experiment provides a prototype Python object store on top of PostgreSQL that places permission rules, validators, object relationships, and declarations of follow-up reactions in the data types. Reads check access permissions; creates and updates first run permission and business validation and check references, then persist, after which the declared follow-up reactions are queued, with a limit on the depth of reaction chains.</p>",
+   "lines": [
+    782,
+    782
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The recruiting example includes positions, candidates, interviews, and evaluations. A candidate passes in turn through application, screening, interview, offer, and hire, and the relevant stages can also enter a rejected state; the salary range comes from the associated position. The example sets up checks for a normal state update, an invalid state transition, a salary outside the position's range, and access from a different tenant, helping readers understand which problems authorization and business validation each handle.</p>",
+   "lines": [
+    784,
+    784
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The prototype expresses user, role, and organization attributes through <code>AccessContext</code>, and the teaching scripts construct these contexts directly to simulate different identities. In deployment, the context is established by the authentication entry point, and the object store and the generated code sit on opposite sides of an explicit service or permission boundary.</p>",
+   "lines": [
+    786,
+    786
+   ],
+   "quote": true
+  }
+ ]
+}

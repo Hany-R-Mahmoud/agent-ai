@@ -1,0 +1,38 @@
+{
+ "id": "summary",
+ "heading": "Chapter Summary",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>One easily overlooked reason Coding Agents matured early is that software engineering already had type systems, test suites, version control, and debugging tools.</strong> When code is changed wrongly, tests can often point to which set of inputs produced an unexpected result; try a different fix, and the original input can be used again. To carry this experience over to other tasks, ask three concrete questions first: how are errors detected, how do you recover to a known state, and when must you stop and ask a person to take over? If a refund call drops its connection midway, for example, the Harness should check the account before deciding whether to retry; otherwise, recovering from one failure may turn into a second refund.</p>",
+   "lines": [
+    834,
+    834
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Code can also turn a single judgment into something reusable. Enumeration in a math problem and constraints in a logic puzzle can be handed to a program to check item by item; a refund rule can be written as validation at the execution entry point, so that the server reads the order's real state before deciding whether to let it through. When a log format changes, the parser can be revised and the samples that failed this time kept as regression tests. Code can run in all three settings, but the criteria differ: whether a solution satisfies the problem's conditions, whether a refund complies with the policy, and whether the new parser can read the fields that were previously missed.</p>",
+   "lines": [
+    836,
+    836
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When the deliverable is a document, a video, or a geometric model, you also have to check the rendering, whether sound and picture are in sync, or whether the dimensions are accurate, and have a reviewer look over the actual artifact. When the deliverable is a form, a query, or a visualization, besides checking whether users can understand and operate it, you have to check whether the execution service behind it fetches data according to permissions. If what the code generates is another Agent, I prefer to reuse a validated framework first, generate the domain tools and business logic, and then check the calling protocol, cross-turn state, and actual task results. The tools, validators, and tests accumulated this way can be picked up again by the next task.</p>",
+   "lines": [
+    838,
+    838
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Code lets a task be executed repeatedly, but the environment does not necessarily wait for it to finish. While a query is still running, the user may already have changed their mind. Chapter 6 discusses how such changes enter an interaction that is already under way.</p>",
+   "lines": [
+    840,
+    840
+   ]
+  }
+ ]
+}

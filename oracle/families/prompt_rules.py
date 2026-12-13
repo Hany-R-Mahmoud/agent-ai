@@ -1,4 +1,4 @@
-"""prompt-rules: K24 (rule scope) and K25 (procedure with exits)."""
+"""prompt-rules: K24 (rule scope), K25 (procedure with exits), knowledge-review and cancel-policy (Chapter 5 rule, lines 454-459 and 502-506)."""
 
 
 def _scope(case):
@@ -60,7 +60,36 @@ def _authored(case):
     return {"steps": steps, "outcome": outcome}
 
 
+def _cancel_decide(facts):
+    # Order: used segment refuses; 24 hours (1440 minutes, inclusive) cancels; airline cancellation; business; economy only with insurance.
+    if facts["anySegmentUsed"]:
+        return "refuse"
+    minutes = facts["minutesSinceBooking"]
+    if type(minutes) is not int or minutes < 0:
+        return "refuse"
+    if minutes <= 1440 or facts["flightStatus"] == "cancelled_by_airline" or facts["cabin"] == "business":
+        return "cancel"
+    if facts["cabin"] in ("economy", "basic_economy"):
+        return "cancel" if facts["insured"] else "refuse"
+    return "refuse"
+
+
+def _cancel_policy(case):
+    # The customer's reason and the model's expected_* values never change the decision; a mismatch with the facts is only logged.
+    decisions, logged = {}, []
+    for request in case["requests"]:
+        request_id, facts, expected = request["id"], request["facts"], request["expected"]
+        if request_id in decisions:
+            raise ValueError("Request IDs must be unique")
+        decisions[request_id] = _cancel_decide(facts)
+        if expected["cabin"] != facts["cabin"] or expected["insured"] != facts["insured"]:
+            logged.append(request_id)
+    return {"decisions": decisions, "logged": logged}
+
+
 def solve(case, ctx):
+    if case.get("mode") == "cancel-policy":
+        return _cancel_policy(case)
     if case.get("mode") == "knowledge-review":
         return _authored(case)
     return _sop(case) if "file" in case else _scope(case)

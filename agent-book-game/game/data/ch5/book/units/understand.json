@@ -1,0 +1,67 @@
+{
+ "id": "understand",
+ "heading": "Understand the Project",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Walk through Figure 5-2 with a small defect. A user reports that &quot;when sorting by total price, 100 yuan comes before 20 yuan.&quot; First find an input that reproduces the problem, then follow the data to see where the amount became a string. After fixing the comparison logic, rerun the original input and check that data with decimals and equal amounts still sorts correctly.</p>",
+   "lines": [
+    77,
+    77
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-2.svg\" width=\"900\" height=\"890\" alt=\"Figure 5-2: Coding Agent Workflow\" loading=\"lazy\"><figcaption>Figure 5-2: Coding Agent Workflow</figcaption></figure>",
+   "lines": [
+    79,
+    79
+   ],
+   "w": 900,
+   "h": 890
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Understand the project and fill in the documentation.</strong></p>",
+   "lines": [
+    81,
+    81
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>On receiving a task, the Agent first reads the project documentation, then cross-checks the implementation, its callers, and the tests to find out what a change will affect. If the documentation does not make clear what the relevant modules are responsible for, which core abstractions they use, how they fit together, or how to test them, the Agent adds what it has verified from the code so that whoever picks up the work next can look it up.</p>",
+   "lines": [
+    83,
+    83
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Project instruction files</strong> put common conventions where the Agent can easily find them. <code>CLAUDE.md</code>, <code>AGENTS.md</code>, and Cursor project rules can record build commands, code style, and change boundaries, for example &quot;run the tests with <code>pnpm test</code>,&quot; &quot;declare concrete types for variables and avoid <code>any</code>,&quot; and &quot;database migration changes require a separate review.&quot; Each host loads this content by directory, configuration, or applicability conditions; Cursor's earlier <code>.cursorrules</code> was an implementation of the same idea<sup class=\"fn\" data-fn=\"ch5-project-rules\"></sup>.</p>",
+   "lines": [
+    85,
+    85
+   ],
+   "notes": [
+    "ch5-project-rules"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Instruction files and OpenClaw's <code>SOUL.md</code> and <code>MEMORY.md</code> each have their own focus: the former describe working conventions within a project, <code>SOUL.md</code> describes the Agent's identity and behavior, and memory files keep information for later tasks to use. Stable, concise instructions help keep the context prefix consistent; loading directory rules on demand keeps the input for the current task under control. Execution permissions are enforced by the Harness and the runtime environment.</p>",
+   "lines": [
+    87,
+    87
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Chapter 2 suggested that teams friendly to remote collaboration also find it easier to bring Agents in. At the level of a code repository, this means writing decisions into design documents, putting task background into issues and PRs, and distilling internal experience into a developer guide. A practical test question: <strong>can a remote newcomer, relying only on the repository and the documentation, find the entry point to a task, run the tests, and understand what the change requires?</strong></p>",
+   "lines": [
+    89,
+    89
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "provider-failover": {
+  "stars": 3,
+  "line": 208
+ },
+ "code-for-math": {
+  "stars": 2,
+  "line": 406
+ },
+ "code-for-logic": {
+  "stars": 2,
+  "line": 416
+ },
+ "small-model-codified-rules": {
+  "stars": 2,
+  "line": 510
+ },
+ "paper-to-ppt": {
+  "stars": 2,
+  "line": 555
+ },
+ "paper-to-video": {
+  "stars": 2,
+  "line": 563
+ },
+ "video-edit": {
+  "stars": 2,
+  "line": 581
+ },
+ "cad-vs-diffusion": {
+  "stars": 2,
+  "line": 607
+ },
+ "adaptive-log-parser": {
+  "stars": 3,
+  "line": 637
+ },
+ "log-diagnosis": {
+  "stars": 3,
+  "line": 655
+ },
+ "dynamic-form": {
+  "stars": 2,
+  "line": 708
+ },
+ "erp-agent": {
+  "stars": 2,
+  "line": 730
+ },
+ "conversational-ui": {
+  "stars": 2,
+  "line": 759
+ },
+ "permission-embedded-data-objects": {
+  "stars": 3,
+  "line": 780
+ },
+ "agent-creator": {
+  "stars": 3,
+  "line": 817
+ }
+}

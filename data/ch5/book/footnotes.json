@@ -1,0 +1,98 @@
+{
+  "ch5-qwenwork": {
+    "line": 59,
+    "text": "Qwen Work Help Center, \"Introduction to Qwen Work,\" which describes uploading data files, analyzing data, and generating visual reports."
+  },
+  "ch5-data-formulator": {
+    "line": 65,
+    "text": "Microsoft Research, the energy-analysis example in Data Formulator and the implementation in version 0.7.0 that links charts to data tables."
+  },
+  "ch5-openclaw-files": {
+    "line": 71,
+    "text": "OpenClaw, *Agent workspace* and *Memory overview*, which describe the workspace, file-based memory, and the retrieval mechanism."
+  },
+  "ch5-project-rules": {
+    "line": 91,
+    "text": "Anthropic, *How Claude remembers your project*; Cursor, Rules, which describe project instructions and rules loaded by scope."
+  },
+  "ch5-langchain-harness": {
+    "line": 149,
+    "text": "LangChain, *Improving Deep Agents with harness engineering*, February 17, 2026."
+  },
+  "ch5-long-harness": {
+    "line": 150,
+    "text": "Anthropic, *Effective harnesses for long-running agents*, November 26, 2025."
+  },
+  "ch5-search": {
+    "line": 302,
+    "text": "Cursor, *Securely indexing large codebases* and Search, which describe, respectively, the embedding index approach and the later local search mechanism."
+  },
+  "ch5-lsp": {
+    "line": 303,
+    "text": "Anthropic, *Code intelligence plugins*, which describes providing definitions, references, and real-time diagnostics through LSP."
+  },
+  "ch5-direct-edit": {
+    "line": 335,
+    "text": "Anthropic, *Tools reference*, Edit tool; Cursor, 0.50 changelog, May 15, 2025, describing the introduction of Search & Replace; the 1.3 changelog also records optimizations to Search & Replace and Apply."
+  },
+  "ch5-apply": {
+    "line": 337,
+    "text": "Cursor, *Editing Files at 1000 Tokens per Second*, which describes a dedicated model that applies change descriptions to the original file."
+  },
+  "ch5-trifecta": {
+    "line": 375,
+    "text": "Simon Willison, *The lethal trifecta for AI agents: private data, untrusted content, and external communication*, June 16, 2025."
+  },
+  "ch5-sandbox": {
+    "line": 376,
+    "text": "Anthropic, *Making Claude Code more secure and autonomous with sandboxing* and *How we contain Claude across products*, which describe file-system, network, and product isolation boundaries."
+  },
+  "ch5-1": {
+    "line": 377,
+    "text": "Li, Bojie and Noah Shi, *Whose Side Is Your Agent On? Multi-Party Principal Loyalty in LLM Agents*, 2026."
+  },
+  "ch5-wolfram": {
+    "line": 426,
+    "text": "Stephen Wolfram, *Wolfram|Alpha as the Way to Bring Computational Knowledge Superpowers to ChatGPT*, January 2023."
+  },
+  "ch5-tau": {
+    "line": 520,
+    "text": "Sierra Research, τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, which provides policies, tools, and interaction tasks for airline and e-commerce scenarios."
+  },
+  "ch5-pptagent": {
+    "line": 534,
+    "text": "Zheng et al., the PPTAgent paper, EMNLP 2025. The paper's accompanying code implements the paragraph-level editing interface in `pptagent/apis.py`."
+  },
+  "ch5-doubao-work": {
+    "line": 547,
+    "text": "Feishu Help Center, \"Using Doubao Work in Slides.\""
+  },
+  "ch5-slidev": {
+    "line": 573,
+    "text": "Slidev, *Getting Started*, which describes generating, presenting, and exporting slide decks based on Markdown and web technologies."
+  },
+  "ch5-cad": {
+    "line": 617,
+    "text": "CadQuery, *Importing and Exporting Files*, which describes formats such as STEP and STL and explains that the complete parametric information is kept in the CadQuery Python source."
+  },
+  "ch5-ui-protocols": {
+    "line": 716,
+    "text": "The official A2UI documentation and *AG-UI Overview*, which describe, respectively, declarative interface descriptions and event interaction between the Agent and the frontend."
+  },
+  "ch5-imagine": {
+    "line": 765,
+    "text": "Anthropic, *Introducing Claude Sonnet 4.5*, which introduces Imagine with Claude, the temporary research preview released alongside the model."
+  },
+  "ch5-hmr": {
+    "line": 766,
+    "text": "*Vite HMR API* and *FastAPI CLI*, which describe, respectively, frontend hot updates and automatic reloading of the development server."
+  },
+  "ch5-rls": {
+    "line": 788,
+    "text": "PostgreSQL, *Row Security Policies*, which describes configuring row-level security policies by role and operation and their scope of application."
+  },
+  "ch5-doctor": {
+    "line": 830,
+    "text": "OpenClaw, Doctor, which describes configuration and state checks, migration, and repair."
+  }
+}

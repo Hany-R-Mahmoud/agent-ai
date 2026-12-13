@@ -1,0 +1,43 @@
+{
+ "id": "edit-apply",
+ "heading": "Five Ways to Edit a File",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose that after the model has read a file, someone else happens to add a comment line at the top. Do &quot;change line 28&quot; and &quot;replace this uniquely occurring text&quot; still point to the same place? What if the text appears once in each of two functions? The five editing schemes in Figure 5-4 locate changes in different ways: some rely on line numbers, some on the original text, and one hands the merging to another model.</p>",
+   "lines": [
+    307,
+    307
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch5/fig5-4.svg\" width=\"900\" height=\"764\" alt=\"Figure 5-4: Comparison of Five File Editing Schemes\" loading=\"lazy\"><figcaption>Figure 5-4: Comparison of Five File Editing Schemes</figcaption></figure>",
+   "lines": [
+    309,
+    309
+   ],
+   "w": 900,
+   "h": 764
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Diff description + Apply Model.</strong> The main model states its intent and provides code fragments—for example, an add/remove description similar to a Git diff, or a code skeleton that uses omission markers to skip unmodified parts. A dedicated apply model then combines this with the original file to produce the complete modified content. Cursor's early Fast Apply is the representative of this approach<sup class=\"fn\" data-fn=\"ch5-apply\"></sup>. It splits &quot;proposing a change&quot; and &quot;applying a change&quot; between two models. As base models have become better at generating precise local edits, simpler alternatives to this two-model pipeline have emerged.</p>",
+   "lines": [
+    311,
+    311
+   ],
+   "notes": [
+    "ch5-apply"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This division of labor lets the main model concentrate on expressing code logic while the apply model merges the local changes into the file. Correspondingly, the checks focus on the merge result: multiple similar fragments can make the location ambiguous, omission markers can be misinterpreted, and unmodified regions can be rewritten by accident.</p>",
+   "lines": [
+    313,
+    313
+   ]
+  }
+ ]
+}

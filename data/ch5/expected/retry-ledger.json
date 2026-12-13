@@ -1,0 +1,30 @@
+{
+  "chapter": "ch5",
+  "family": "retry-ledger",
+  "answers": [
+    {
+      "id": "C5-S043-1",
+      "outcomes": {
+        "r1": "created",
+        "r2": "replayed",
+        "r3": "created",
+        "r4": "rejected",
+        "r5": "replayed",
+        "r6": "created"
+      },
+      "orders": 3
+    },
+    {
+      "id": "C5-S043-2",
+      "outcomes": {
+        "q1": "created",
+        "q2": "replayed",
+        "q3": "replayed",
+        "q4": "created",
+        "q5": "created",
+        "q6": "rejected"
+      },
+      "orders": 3
+    }
+  ]
+}

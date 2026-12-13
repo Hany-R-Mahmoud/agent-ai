@@ -1,0 +1,44 @@
+{
+ "id": "security-flow",
+ "heading": "Security Starts with the Data Flow",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A Coding Agent can read a project, modify files, run programs, and possibly reach external services over the network. When designing permissions, follow the data flow and check three questions: what content enters the context, what operations the model can request, and what mechanism ultimately approves and executes those operations.</p>",
+   "lines": [
+    341,
+    341
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Simon Willison summarized one class of prompt-injection risk as the &quot;lethal trifecta&quot;: access to private data, exposure to untrusted content, and the ability to communicate externally<sup class=\"fn\" data-fn=\"ch5-trifecta\"></sup>. For example, an assistant that can read private files, processes external email, and can send messages needs clear authorization boundaries between reading, understanding, and sending. Once instructions in external content are treated as the user's requests, they can drive unauthorized transfers of data.</p>",
+   "lines": [
+    343,
+    343
+   ],
+   "notes": [
+    "ch5-trifecta"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Beyond these three dimensions, I also recommend checking a fourth: <strong>persistent memory amplifies the impact of prompt injection</strong>. If external content enters long-term memory, its influence can cross sessions and resurface in later tasks. Memory writes should therefore record their source, scope of applicability, and confirmation status, and these attributes should be preserved on read. The trustworthiness of text stored in <code>MEMORY.md</code> still depends on how it came to be there. When an erroneous record is discovered, it must be possible to locate, correct, and retract the related content.</p>",
+   "lines": [
+    345,
+    345
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The three-layer guardrails from Chapter 1 each take on a task here: the context layer marks the source of information and behavioral requirements, the execution layer validates operations and authorization, and the data layer restricts resource reads and writes by trusted identity. Claude Code's sandbox constrains command execution through file-system and network boundaries, and Cowork likewise runs local tasks in an isolated environment<sup class=\"fn\" data-fn=\"ch5-sandbox\"></sup>. The following paragraphs develop these mechanisms further.</p>",
+   "lines": [
+    347,
+    347
+   ],
+   "notes": [
+    "ch5-sandbox"
+   ]
+  }
+ ]
+}

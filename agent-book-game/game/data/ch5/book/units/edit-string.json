@@ -1,0 +1,33 @@
+{
+ "id": "edit-string",
+ "heading": "Old String to New String",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Old String → New String.</strong> Claude Code's Edit tool uses exact string replacement; Cursor introduced Search &amp; Replace in version 0.50 in May 2025, first for long-file edits with Anthropic models<sup class=\"fn\" data-fn=\"ch5-direct-edit\"></sup>. This route hands the locating anchor and the replacement content directly to a program to execute, removing the need to call a model again in a merge stage. The model supplies <code>old_string</code> and <code>new_string</code>, and the tool finds the original text in the file and replaces it. The interface can require that the original text be unique for a single replacement; when there is no match or there are multiple matches, it returns the locations and diagnostics so that the model can add context. When a bulk replacement is needed, an explicit parameter expresses the scope.</p>",
+   "lines": [
+    315,
+    315
+   ],
+   "notes": [
+    "ch5-direct-edit"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, suppose two services in a configuration file both have <code>timeout = 30</code>, and you only want to change the download service's timeout to 60 seconds. If the tool requires a unique match, supplying only <code>timeout = 30</code> yields two matches, and the file should be left untouched. The next request uses the download service's section header together with the setting line as the old string, and the new string keeps the header and changes only the value.</p>",
+   "lines": [
+    317,
+    317
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Content matching is intuitive and easy to review. When calling the tool, the model must output the complete old string: deleting a large block of code makes the argument very long, and small differences in spaces, line breaks, and quotation marks can break the match. The Unicode curly-quote case in Chapter 4 shows how this kind of failure arises during argument passing.</p>",
+   "lines": [
+    319,
+    319
+   ]
+  }
+ ]
+}
