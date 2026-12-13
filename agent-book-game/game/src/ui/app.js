@@ -190,7 +190,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       const heading = h('h2', { tabindex: -1 }, title);
       root.replaceChildren(h('main.screen', null,
         h('header.bar.chapter-navigation', null, hallButton()),
-        h('article.sheet.compact.opening', { 'aria-label': title },
+        h('article.sheet.compact.opening.roomend', { 'aria-label': title },
           h('div.opentext', null, heading,
             h('div.cardrow', null,
               h('button.pill.fwd', { type: 'button', onclick: () => { completedRoom = null; render(); } }, t('roomOpen.continue')))))));

@@ -4,7 +4,7 @@
 /* Credits: a sheet on its own screen */
 .sheet.credits > header { height: auto; min-height: 64px; padding: 8px 12px 8px 24px; gap: 12px; border-bottom: var(--bw) solid var(--line-soft); }
 .sheet.credits h1 { font-size: var(--fs-xl); line-height: 1.1; letter-spacing: -.02em; }
-.crbody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 24px 24px; display: grid; gap: 16px; align-content: start; }
+.crbody { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; overscroll-behavior: contain; padding: 16px 24px 24px; display: grid; gap: 16px; align-content: start; }
 .crbody small { display: block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-soft); }
 .crbody h2 { font-size: var(--fs-lg); line-height: 1.15; margin-bottom: 8px; }
 .crbody h3 { font-size: var(--fs-md); line-height: 1.2; margin-bottom: 6px; }
@@ -51,3 +51,7 @@
   .endcard { animation: pop var(--dur-slow) var(--ease-bounce) both; }
 }
 .crfigs { margin: 0; padding-left: 1.2em; }
+/* Room-end card (no art on this screen): on a phone it sits under the header, not at the foot of an empty screen */
+@media (max-width: 600px) {
+  .sheet.compact.roomend { top: 64px; bottom: auto; left: 12px; right: 12px; border-radius: var(--r-lg); border-bottom: var(--bw) solid var(--fg); }
+}
