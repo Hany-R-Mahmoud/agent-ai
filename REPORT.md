@@ -325,3 +325,19 @@ The data build reported zero problems and the service worker precached 388 files
 
 - `onboarding` and `copy` fail with the same message: after Continue, no new labelled prompt appears beside the confirmation. Deterministic on rerun; it passed at Chapter 3 E1. No Chapter 4 change touches the opening; cause not isolated. Logs: `.logs/ch4-e1-verify.log`, `.logs/ch4-e1-verify-onb.log`.
 - Chapter 4 room art still uses placeholders for all four rooms.
+
+## Chapter 5
+
+Chapter 5 adds six rooms, 85 steps (70 required), 13 challenges (sort-bins 3, messages 2, injection 2, prefix-cache, rank-list, prompt-rules (new `cancel-policy` mode), retry-ledger, delegate, run-loop), nine thought questions, 15 labs, and 11 figures.
+
+The data build reported zero problems and the service worker precached 470 files. File checks passed 93/93, the oracle matched 234/234, unit tests passed 469/469, and browser journeys passed 65/65 with no fix round. Spec lint passed. The Game-Anything run of ten suites finished with nine passes and one failure (`copy`). Build ID is `sha256:2d958cb46e82443565b57055207c3c75bd7e6da1d2a8c3c90084a8fa10d40976`. See [the Chapter 5 verification record](docs/verify/2026-12-13-ch5.md).
+
+### Not run: known result
+
+`ux`, `dominance`, and `groundTruth` hang on this game. `anim`, `art`, `world`, `render`, `feel`, and `outcome` fail by design. `spec` needs an independent full-game review.
+
+### Known problems
+
+- `copy` fails on a Chapter 2 book sentence over 25 words (D-29); book text stays verbatim. `onboarding` passes. Log: `.logs/ch5-e1-verify.log`.
+- Open from the Chapter 5 play (`docs/worker-notes/ch5-build.md`): the prefix-cache capsule overflows at 390 wide (Chapter 2 layout), the messages pin ring is covered by a slip tag at 1280 (Chapter 2 bench), and rank-list actions `rank:E:2` have no clickable element in the play tool.
+- Chapter 5 room art still uses placeholders for all six rooms.

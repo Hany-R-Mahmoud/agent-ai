@@ -83,6 +83,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 | D-28 | **Open 2026-12-12**: Chapter 3 E1 `launch` passed with a package layout warning for non-game files. | `.logs/ch3-e1-verify.log` | Carry forward. |
 | D-29 | **Closed 2026-12-13 for `onboarding`**: the first prompt sits on the Book tab while Done is locked (R4). `copy` now reads the opened book text and flags a Chapter 2 book sentence over 25 words ("Chapter 1 compared context to an Agent's ..."); book text stays verbatim, so it stays open as a known result. | `docs/worker-notes/d29-onboarding.md` | Owner may decide. |
 | D-30 | **Open 2026-12-13**: Chapter 4 room art still placeholders (4 rooms). | `PROGRESS.md` Chapter 4 entry | Owner generates the images. |
+| D-31 | **Open 2026-12-13**: Chapter 5 room art still placeholders (6 rooms). | `docs/verify/2026-12-13-ch5.md` | Owner generates the images. |
+| D-32 | **Open 2026-12-13**: Chapter 5 play findings in Chapter 2 benches: prefix-cache capsule overflows at 390 wide; messages pin ring covered by a slip tag at 1280; rank-list `rank:E:2` not clickable in the play tool. | `docs/worker-notes/ch5-build.md` | Owner decision. |
 
 ## Prompt findings
 | # | Spec section | Prompt says | Data needs | Built |
@@ -119,10 +121,10 @@ Chapter 3 run (owner: "execute", 2026-12-12; execution prompt `prompts/library/c
 
 Chapters 4 to 10 queue (owner, 2026-12-13: "ابدأ تنفذ في الsections اللي بعد كده بالترتيب in queue من 4 لغاية 10"; placeholders for art; lead Opus 5.5 high; executor Sonnet 5.5 through the Agent tool from Chapter 4; Sol or Antigravity only when needed or for a second opinion). Packages `prompts/library/collections/ai-agent-book-games/0N-agent-book-chN/`. Generic briefs: `docs/briefs/book-stage-a.md`, `book-stage-cd.md`, `book-stage-e.md`. Per chapter: A (package), C+D (build and play every room), E (checks once), commit `Chapter N closed`.
 - [x] Chapter 4 closed 2026-12-13: A (9 challenges, 6 families, new retry-ledger), C+D (every room played at both sizes), E (check 90/90, oracle 208/208, units 466/467 then fixed, journeys 63/65 then J11 7/7 after the fix, lint pass, verify 8/10: `onboarding` and `copy` fail with 'no new labelled prompt after Continue', D-29, likely from the R4 reading change; fix next). Build sha256:e49eff81d303360d5da0f0001e9821aa56de44ba33c231c62615cc55371e5a68.
-- [ ] Chapter 5: A done (6 rooms, 85 steps, 13 challenges in 9 families, new prompt-rules mode cancel-policy; check 26/26). C built (3cb739e); play running with a new reusable `tools/play-chapter.mjs`.
-- [ ] Chapter 6: A done (5 rooms, 94 steps, 13 challenges in 6 families; new modes cache-cost `latency`, run-loop `act-verify`; check 26/26).
+- [x] Chapter 5 closed 2026-12-13: A (6 rooms, 85 steps, 13 challenges in 9 families, new prompt-rules mode cancel-policy), C+D (all 13 benches, room ends and chapter end played at both sizes with the new `tools/play-chapter.mjs`; injection stamps fixed), E (check 93/93, oracle 234/234, units 469/469, journeys 65/65, lint pass, verify 9/10: `copy` D-29 on Chapter 2 book text). Build sha256:2d958cb46e82443565b57055207c3c75bd7e6da1d2a8c3c90084a8fa10d40976.
+- [ ] Chapter 6: A done (5 rooms, 94 steps, 13 challenges in 6 families; new modes cache-cost `latency`, run-loop `act-verify`; check 26/26). C+D build running.
 - [ ] Chapter 7: A done after one variety round (5 rooms, 97 steps, 13 challenges: sort-bins 3, cache-cost `eval-stats` 4 (new mode), prefix-cache 2, prompt-rules 2, retry-ledger 1, run-loop 1; check 26/26).
 - [ ] Chapter 8: A done (5 rooms, 88 steps, 12 challenges: sort-bins 3, cache-cost `rl-numbers` 4 (new), prompt-rules 3 (new modes `reward-check`, `first-break`), run-loop 2; check 24/24).
-- [ ] Chapter 9
-- [ ] Chapter 10
+- [ ] Chapter 9: A done (5 rooms, 65 steps, 12 challenges in 8 families, no new modes; needs ch6-8 modes; check 24/24).
+- [ ] Chapter 10: A done (6 rooms, 81 steps, 14 challenges in 7 families, no new modes; needs act-verify and reward-check; check 28/28)
   - E1 verification and reporting complete. Results are in `docs/verify/2026-12-12-ch3.md`.
