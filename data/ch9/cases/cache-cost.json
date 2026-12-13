@@ -1,0 +1,194 @@
+{
+  "chapter": "ch9",
+  "family": "cache-cost",
+  "cases": [
+    {
+      "id": "C9-S014-1",
+      "tag": "cache-cost",
+      "rules": [
+        "C9-K10"
+      ],
+      "mode": "eval-stats",
+      "kind": "paired",
+      "ask": "Which tasks are gains and which are losses? What are the two pass rates and the net change in whole percent?",
+      "rule": "Each task is run once under A and once under B. A task is a gain when only B passes and a loss when only A passes. The net change is B's pass rate minus A's, in whole percent.",
+      "story": "A is the original policy and B adds the second set of induced rules, on ten held-out tasks.",
+      "tasks": [
+        {
+          "id": "t1",
+          "text": "Fix a SIM setting: A passed, B passed.",
+          "facts": {
+            "a": 1,
+            "b": 1
+          }
+        },
+        {
+          "id": "t2",
+          "text": "Check mobile data: A passed, B passed.",
+          "facts": {
+            "a": 1,
+            "b": 1
+          }
+        },
+        {
+          "id": "t3",
+          "text": "Reset an APN: A failed, B passed.",
+          "facts": {
+            "a": 0,
+            "b": 1
+          }
+        },
+        {
+          "id": "t4",
+          "text": "Refuel data plan: A failed, B failed.",
+          "facts": {
+            "a": 0,
+            "b": 0
+          }
+        },
+        {
+          "id": "t5",
+          "text": "Check roaming: A passed, B passed.",
+          "facts": {
+            "a": 1,
+            "b": 1
+          }
+        },
+        {
+          "id": "t6",
+          "text": "Turn off airplane mode: A failed, B passed.",
+          "facts": {
+            "a": 0,
+            "b": 1
+          }
+        },
+        {
+          "id": "t7",
+          "text": "Check a payment: A passed, B passed.",
+          "facts": {
+            "a": 1,
+            "b": 1
+          }
+        },
+        {
+          "id": "t8",
+          "text": "Ask for a number: A failed, B failed.",
+          "facts": {
+            "a": 0,
+            "b": 0
+          }
+        },
+        {
+          "id": "t9",
+          "text": "Test a speed: A failed, B passed.",
+          "facts": {
+            "a": 0,
+            "b": 1
+          }
+        },
+        {
+          "id": "t10",
+          "text": "Restart the line: A passed, B passed.",
+          "facts": {
+            "a": 1,
+            "b": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "C9-S014-2",
+      "tag": "cache-cost",
+      "rules": [
+        "C9-K10"
+      ],
+      "mode": "eval-stats",
+      "kind": "paired",
+      "ask": "Which tasks are gains and which are losses? What are the two pass rates and the net change in whole percent?",
+      "rule": "Each task is run once under A and once under B. A task is a gain when only B passes and a loss when only A passes. The net change is B's pass rate minus A's, in whole percent.",
+      "story": "A is a plain policy and B adds a hand-tuned patch, on ten other held-out tasks.",
+      "tasks": [
+        {
+          "id": "t1",
+          "text": "Add a bag: A passed, B passed.",
+          "facts": {
+            "a": 1,
+            "b": 1
+          }
+        },
+        {
+          "id": "t2",
+          "text": "Refund a fare: A failed, B passed.",
+          "facts": {
+            "a": 0,
+            "b": 1
+          }
+        },
+        {
+          "id": "t3",
+          "text": "Waive a change fee: A passed, B failed.",
+          "facts": {
+            "a": 1,
+            "b": 0
+          }
+        },
+        {
+          "id": "t4",
+          "text": "Check a seat: A passed, B passed.",
+          "facts": {
+            "a": 1,
+            "b": 1
+          }
+        },
+        {
+          "id": "t5",
+          "text": "Explain a baggage rule: A failed, B passed.",
+          "facts": {
+            "a": 0,
+            "b": 1
+          }
+        },
+        {
+          "id": "t6",
+          "text": "Change a flight: A failed, B failed.",
+          "facts": {
+            "a": 0,
+            "b": 0
+          }
+        },
+        {
+          "id": "t7",
+          "text": "Rename a guest: A passed, B passed.",
+          "facts": {
+            "a": 1,
+            "b": 1
+          }
+        },
+        {
+          "id": "t8",
+          "text": "Find a hotel: A failed, B passed.",
+          "facts": {
+            "a": 0,
+            "b": 1
+          }
+        },
+        {
+          "id": "t9",
+          "text": "Cancel a trip: A passed, B failed.",
+          "facts": {
+            "a": 1,
+            "b": 0
+          }
+        },
+        {
+          "id": "t10",
+          "text": "Request a receipt: A failed, B failed.",
+          "facts": {
+            "a": 0,
+            "b": 0
+          }
+        }
+      ]
+    }
+  ]
+}

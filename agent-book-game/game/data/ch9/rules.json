@@ -1,0 +1,862 @@
+{
+ "C9-K01": {
+  "id": "C9-K01",
+  "statement": "Learning from experience turns outcomes into capabilities: record, find the cause, devise a fix, verify on new tasks. Retrieval recalls what happened; comparing runs, generalizing and verifying form practices the Agent can reuse. Almost no one marks each step right or wrong, so the system must decide which feedback to trust. Unverified feedback written into a rule or training data spreads a wrong attribution to later tasks. Continual evolution updates the whole Agent from experience across four carriers: knowledge, instructions, programs and model parameters. Build a verifiable learning system around the model first; every update passes regression evaluation and release checks.",
+  "section": "L3, L7, L9, L11, L13",
+  "lines": [
+   [
+    3,
+    3
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    9,
+    9
+   ],
+   [
+    11,
+    11
+   ],
+   [
+    13,
+    13
+   ]
+  ],
+  "misconception": "Storing and retrieving old runs is the same as learning from them."
+ },
+ "C9-K02": {
+  "id": "C9-K02",
+  "statement": "A refund reply needs three checks: the money refunded, whether the action was compliant, and what the user can tell. Outcome verification checks what changed in the environment; build it first, because the order record shows what to examine. Process verification checks that actions followed the rules, such as protected test files left alone and a refund truly submitted. Quality verification checks whether the deliverable meets the user's needs, using a rubric set in advance and a judge model.",
+  "section": "L21, L25, L27, L29",
+  "lines": [
+   [
+    21,
+    21
+   ],
+   [
+    25,
+    25
+   ],
+   [
+    27,
+    27
+   ],
+   [
+    29,
+    29
+   ]
+  ],
+  "misconception": "One overall check of the final reply is enough."
+ },
+ "C9-K03": {
+  "id": "C9-K03",
+  "statement": "Table 9-1 turns the three layers into seven dimensions, from task outcome to compliant alternatives. Promise-action consistency compares what the reply claimed with the execution records. A compliant alternative means a permitted option was found when the original plan was blocked. Evaluation output holds four things: overall status, a verdict per dimension, the evidence location and an error type. Dimensions with too little evidence are marked pending and sent for more checks or human review. \"Refund failed\" is too thin; naming the turn where it broke lets you propose separate fixes.",
+  "section": "L31, L41, L43, L45, L47",
+  "lines": [
+   [
+    31,
+    31
+   ],
+   [
+    41,
+    41
+   ],
+   [
+    43,
+    43
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    47,
+    47
+   ]
+  ],
+  "misconception": "A score plus a one-line verdict tells you what to fix."
+ },
+ "C9-K04": {
+  "id": "C9-K04",
+  "statement": "Compare an overall score with per-dimension verdicts, evidence and confidence on the same customer-service trajectories. 52 of 56 judgments matched expert labels, about 92.9 percent; three of the four misses involved one flight change. In the flight change the reply claimed success, yet the order stayed confirmed and the log held no change call. The promise check looked for a refund call, but the user wanted a flight change. The same symptom can start in different places: preference not stored, old preference retrieved, or the new budget ignored.",
+  "section": "L51, L57, L59, L61",
+  "lines": [
+   [
+    51,
+    51
+   ],
+   [
+    57,
+    57
+   ],
+   [
+    59,
+    59
+   ],
+   [
+    61,
+    61
+   ]
+  ],
+  "misconception": "A high agreement rate with expert labels means the verifier is right everywhere."
+ },
+ "C9-K05": {
+  "id": "C9-K05",
+  "statement": "Decide where to change first: an outdated guideline in a report points to the stored version before the instructions. The experience knowledge base suits facts, exceptions and sources; it updates fast but depends on retrieval quality. Prompts and Skills carry decision principles that weigh context and exceptions; watch growing length and conflicting instructions. Programs and Harness hold parsable procedures, checks, permissions and hard constraints; they are testable but cost maintenance. Model parameters suit perception, style and implicit decisions, and cost data preparation, training and forgetting. Split one improvement into several updates: facts to knowledge, enforceable limits to programs, judgment to Skills, perception to training.",
+  "section": "L65, L75, L76, L77, L78, L80",
+  "lines": [
+   [
+    65,
+    65
+   ],
+   [
+    75,
+    75
+   ],
+   [
+    76,
+    76
+   ],
+   [
+    77,
+    77
+   ],
+   [
+    78,
+    78
+   ],
+   [
+    80,
+    80
+   ]
+  ],
+  "misconception": "Every failure is fixed by editing the prompt."
+ },
+ "C9-K06": {
+  "id": "C9-K06",
+  "statement": "One booking leaves a fact tied to an airline and source, and a practice such as checking the deadline first. When a fact goes stale, replace only that fact; the checking practice still works. Do not copy the full record; imitating a detour after a timeout can turn a one-off fault into a habit. Store three layers: raw trajectories, per-run analyses with draft lessons, and formal experience documents verified across tasks. A formal document lists scenarios, strategy, prohibited practices, exceptions, sources and the latest verification time. Test the advice \"switch tools on a timeout\" against a second case where retrying the same tool worked.",
+  "section": "L84, L86, L88, L90",
+  "lines": [
+   [
+    84,
+    84
+   ],
+   [
+    86,
+    86
+   ],
+   [
+    88,
+    88
+   ],
+   [
+    90,
+    90
+   ]
+  ],
+  "misconception": "Copy the whole booking record into the knowledge base."
+ },
+ "C9-K07": {
+  "id": "C9-K07",
+  "statement": "Compare positive and negative examples of one lesson: same tool version, a skipped step, or different booking conditions. Keep raw trajectories with pinned task and tool versions, then write an analysis for each run. Aggregate by task family and list the trajectories that support and contradict each lesson. Write the lessons with enough evidence as draft knowledge entries. Test drafts on new tasks not used in distillation to see whether later performance improves. Reflexion drafts causal hypotheses; outcomes verify them, comparison sets conditions and new tasks check transfer.",
+  "section": "L94, L96-97, L98, L99, L100, L104",
+  "lines": [
+   [
+    94,
+    94
+   ],
+   [
+    96,
+    97
+   ],
+   [
+    98,
+    98
+   ],
+   [
+    99,
+    99
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    104,
+    104
+   ]
+  ],
+  "misconception": "Write a lesson from one success and ship it."
+ },
+ "C9-K08": {
+  "id": "C9-K08",
+  "statement": "The user accepted 1,250 yuan against a 1,200 budget, and three later quotes were also 1,250. For a rushed meeting, the user says book as usual; the assistant books and reports the fare. On a family trip with \"ask first over 1,200\", the assistant offers the 1,250 option and checks nearby dates. When the user says the earlier purchase was a hurry, keep both records and write the new business-travel preference. One correction updates the current task and that user's preferences; only many independent cases justify changing the shared Skill. Collect training cases only when budgets and preferences were all loaded and the model still judges poorly on rephrased requests.",
+  "section": "L112, L114, L115, L116, L118",
+  "lines": [
+   [
+    112,
+    112
+   ],
+   [
+    114,
+    114
+   ],
+   [
+    115,
+    115
+   ],
+   [
+    116,
+    116
+   ],
+   [
+    118,
+    118
+   ]
+  ],
+  "misconception": "One accepted price is the user's new budget."
+ },
+ "C9-K09": {
+  "id": "C9-K09",
+  "statement": "Write an instruction when the Agent keeps erring at one step despite right material and a one-sentence fix. Documents give reference, the prompt sets cross-task behavior, a Skill loads a local procedure, the Harness enforces hard limits. Prompt learning writes a reminder after a problem; DSPy, OPRO and GEPA rewrite instructions and compare versions offline. For production prefer a minimal diff with provenance: triggering cases, reason for change and the previous version. Inbox Zero's dry-run tool reruns the judgment on the original email and shows matching rules without touching the mailbox. Retest with a genuine newsletter to confirm the change kept the existing classification boundary.",
+  "section": "L122, L124, L126, L128",
+  "lines": [
+   [
+    122,
+    122
+   ],
+   [
+    124,
+    124
+   ],
+   [
+    126,
+    126
+   ],
+   [
+    128,
+    128
+   ]
+  ],
+  "misconception": "Any fix belongs in the system prompt."
+ },
+ "C9-K10": {
+  "id": "C9-K10",
+  "statement": "On 20 derivation tasks a weaker model passed one: 17 called transfer-to-human and two hit the step limit. Passes on 114 new tasks: policy alone 14, first rules 20, second rules 22; the second kept all 14. Input material shapes the rules: seeing separate tool lists for Agent and user produced rules naming who performs each step. Check induced rules against policy and outcomes: \"escalate after three failures\" taught premature escalation, so all 114 tasks escalated. The passing run asked the user for the phone number and had the user reinsert the SIM card. Six of the seven newly solved tasks still escalated, so \"did not escalate\" is a poor pass criterion.",
+  "section": "L134, L136, L138, L140, L142",
+  "lines": [
+   [
+    134,
+    134
+   ],
+   [
+    136,
+    136
+   ],
+   [
+    138,
+    138
+   ],
+   [
+    140,
+    140
+   ],
+   [
+    142,
+    142
+   ]
+  ],
+  "misconception": "More induced rules always help, even one that escalates early."
+ },
+ "C9-K11": {
+  "id": "C9-K11",
+  "statement": "Keep derivation and transfer sets separate; the three arms differ only in the policy file, with a fixed user simulator. Tasks with an escalation: 104 in the baseline versus 111 in the second version, counting each task once. Mistaken user-tool calls fell from 1,049 to 163; calls with an empty argument fell from 904 to 174. Each strategy ran once per task, and calls with no arguments at all were not counted.",
+  "section": "L146, L148",
+  "lines": [
+   [
+    146,
+    146
+   ],
+   [
+    148,
+    148
+   ]
+  ],
+  "misconception": "Fewer escalations alone show better rules."
+ },
+ "C9-K12": {
+  "id": "C9-K12",
+  "statement": "A fee dispute stays with the Agent; only a human request or a safety case transfers. Analyze premature escalations by rule compliance, task resolution and compliant alternatives, then write a prompt patch with provenance. All three versions passed five capability checks; on five premature-escalation tasks they passed 0, 2 and 4. The automatic version fixed a discounted-fare refund and excess baggage, and the program allowed a limited trial. One pass was debatable: the passenger asked about a 200-yuan change fee, yet the judge accepted a tax-refund suggestion.",
+  "section": "L150, L154, L156, L158",
+  "lines": [
+   [
+    150,
+    150
+   ],
+   [
+    154,
+    154
+   ],
+   [
+    156,
+    156
+   ],
+   [
+    158,
+    158
+   ]
+  ],
+  "misconception": "A judge pass means the passenger's question was answered."
+ },
+ "C9-K13": {
+  "id": "C9-K13",
+  "statement": "A clarification Skill balances the benefit of asking against the cost of interrupting the user. Ask too little and rework follows; ask too much and a simple change becomes an interview. Small, low-risk, reversible changes proceed with stated assumptions; architecture, data, permissions or interfaces get a few questions at once. Log questions, Spec versions, user edits and rework to see which conditions were missed or which questions did not matter. Repeated misses on legacy login add a condition to the Skill; many delayed typo fixes narrow its trigger. The Skill guides understanding and planning; the Harness blocks unauthorized high-risk writes, protected-branch edits and skipped releases.",
+  "section": "L162, L164, L166, L168, L170, L172",
+  "lines": [
+   [
+    162,
+    162
+   ],
+   [
+    164,
+    164
+   ],
+   [
+    166,
+    166
+   ],
+   [
+    168,
+    168
+   ],
+   [
+    170,
+    170
+   ],
+   [
+    172,
+    172
+   ]
+  ],
+  "misconception": "Ask many questions every time to be safe."
+ },
+ "C9-K14": {
+  "id": "C9-K14",
+  "statement": "Design the comparison yourself, starting with a typo fix and an enterprise sign-in task on the same page. Try three procedures on each task: execute directly, clarify then execute, or confirm a Spec then execute. Record user answers, Spec edits, delivery results and rework, and turn them into local updates to the Skill.",
+  "section": "L176",
+  "lines": [
+   [
+    176,
+    176
+   ]
+  ],
+  "misconception": "One procedure fits every task."
+ },
+ "C9-K15": {
+  "id": "C9-K15",
+  "statement": "Convert stable, repeatable, verifiable operations into programs so later tasks skip rereading instructions and re-deciding each step. After one exploration of sending an email, only recipient and content change, so the steps replay like a macro. Replace the recipient, subject and body with variables and keep the stable actions. Add state checks before acting, after acting, and at the end by reading the real page or backend state. After a failed replay, check what already completed and query send status first, so an email is not sent twice. PreAct reports an 8.5 to 13 times speedup on repeated tasks; the browser's own waiting remains.",
+  "section": "L188, L192, L197, L198, L201, L203",
+  "lines": [
+   [
+    188,
+    188
+   ],
+   [
+    192,
+    192
+   ],
+   [
+    197,
+    197
+   ],
+   [
+    198,
+    198
+   ],
+   [
+    201,
+    201
+   ],
+   [
+    203,
+    203
+   ]
+  ],
+  "misconception": "Replay from the start after any failure."
+ },
+ "C9-K16": {
+  "id": "C9-K16",
+  "statement": "Generate a parameterized workflow with state checks from a successful trajectory and compare it with exploring from scratch. Then change the page, or build a state where the click works but the task is never submitted. Exploration made 4 model calls and the replay 0; time was about 5.31 against 4.45 seconds. A check of only \"the click was performed\" reported success falsely for both faults; the post-submission check caught both.",
+  "section": "L207, L209",
+  "lines": [
+   [
+    207,
+    207
+   ],
+   [
+    209,
+    209
+   ]
+  ],
+  "misconception": "A performed click proves the task was submitted."
+ },
+ "C9-K17": {
+  "id": "C9-K17",
+  "statement": "Modify code on an isolated branch; run static, unit, security, failure-replay and old-task checks before canary release. Git worktrees and Pull Requests carry the process; the Harness protects main, requires review and checks release artifacts. Each change states its failure evidence, root cause, patch, errors to correct, correct behavior kept, and tests for both. Give the drafting model successful trajectories and rejected proposals so it neither breaks correct behavior nor repeats ineffective ideas. In Alita the Agent lacked subtitle reading, found and tested a transcript library, wrapped it as a tool and answered.",
+  "section": "L211, L213, L215, L217, L219",
+  "lines": [
+   [
+    211,
+    211
+   ],
+   [
+    213,
+    213
+   ],
+   [
+    215,
+    215
+   ],
+   [
+    217,
+    217
+   ],
+   [
+    219,
+    219
+   ]
+  ],
+  "misconception": "Give the model only failure cases when drafting a patch."
+ },
+ "C9-K18": {
+  "id": "C9-K18",
+  "statement": "For a tool called again after a non-retryable error, compare a prompt reminder with a programmatic retry policy. If error types and retry conditions are precise, write the rule into the program so every call follows it. The updating Agent submits a patch in an isolated version; external tests and the release process decide adoption. Validators, acceptance cases and the stable version sit under separate permissions; the rollback record keeps before-and-after evidence.",
+  "section": "L223, L225",
+  "lines": [
+   [
+    223,
+    223
+   ],
+   [
+    225,
+    225
+   ]
+  ],
+  "misconception": "A prompt reminder is as reliable as a programmatic rule."
+ },
+ "C9-K19": {
+  "id": "C9-K19",
+  "statement": "Business verification components may change with business code; the mechanism that decides release stays under independent permissions. A new check must cover the target risk while letting normal, authorized tasks proceed. Take missing-confirmation cases from user corrections and reviews, and draft a rule that checks authorization before a tool call. Test one group of unconfirmed high-risk operations for misses and one group of authorized operations for wrong blocks. The writing Agent may change only agreed components; acceptance cases, approval rules and the stable backup stay protected.",
+  "section": "L227, L231, L233",
+  "lines": [
+   [
+    227,
+    227
+   ],
+   [
+    231,
+    231
+   ],
+   [
+    233,
+    233
+   ]
+  ],
+  "misconception": "The Agent that writes a check can also change its release rules."
+ },
+ "C9-K20": {
+  "id": "C9-K20",
+  "statement": "Because every part is a plugin, replacing one at runtime must clean up old resources and keep dependents working. Temporal composability covers undoing a removed component's effects; spatial composability covers declared dependencies. A replaced plugin's old listener must go, or events run twice; if a model service drops, dependents pause. Revertible effects store an inverse operation for cleanup; reactive coeffects let components follow their environment. Composability decides whether a system can keep accepting self-modification, since a correct patch must still load and unload. Changed tool definitions or prompt fragments can shorten the part of later requests shared with the cached prefix.",
+  "section": "L241, L243, L245, L249, L251, L255",
+  "lines": [
+   [
+    241,
+    241
+   ],
+   [
+    243,
+    243
+   ],
+   [
+    245,
+    245
+   ],
+   [
+    249,
+    249
+   ],
+   [
+    251,
+    251
+   ],
+   [
+    255,
+    255
+   ]
+  ],
+  "misconception": "Replacing a plugin needs no cleanup of the old one."
+ },
+ "C9-K21": {
+  "id": "C9-K21",
+  "statement": "Visual patterns, speech prosody, style and long-horizon habits are hard to write as rules, so turn experience into training material. One task may need several carriers: a parser for boundaries, a Skill for principles and training for scope judgment. Chapter 8 plugs in: verified demonstrations go to SFT, explicit preferences form paired data, reliable rewards support RL. Replay held-out tasks twice, once with normal instruction retrieval and once with the instructions given directly. If direct instructions help, check retrieval first; collect diverse demonstrations only when the model still errs with instructions supplied.",
+  "section": "L263, L265, L267, L269",
+  "lines": [
+   [
+    263,
+    263
+   ],
+   [
+    265,
+    265
+   ],
+   [
+    267,
+    267
+   ],
+   [
+    269,
+    269
+   ]
+  ],
+  "misconception": "Every lesson should go into model parameters."
+ },
+ "C9-K22": {
+  "id": "C9-K22",
+  "statement": "Where experience is stored differs from which layer to fix; an exception deleted at every reorganization means fixing the method. Local updates are the default; rewriting a whole document repeatedly can erase a rare exception or over-broaden a principle. ACE keeps entries with stable identifiers and merges incremental changes by deterministic logic, so each lesson stays traceable. MCE has an inner loop building task context and an outer loop adjusting search, selection, filtering and formatting. AFlow searches code graphs of LLM calls; Meta-Harness has a Coding Agent edit how information is stored and presented. RSIGym controls what changes: training data only, Harness only, or both, so a gain has a clear source.",
+  "section": "L273, L275, L277, L279, L281",
+  "lines": [
+   [
+    273,
+    273
+   ],
+   [
+    275,
+    275
+   ],
+   [
+    277,
+    277
+   ],
+   [
+    279,
+    279
+   ],
+   [
+    281,
+    281
+   ]
+  ],
+  "misconception": "Rewrite the whole document each time for a clean result."
+ },
+ "C9-K23": {
+  "id": "C9-K23",
+  "statement": "A search strategy decides where to continue, when to branch, how many Workers to use and when to stop. Dream-RSI saves each discovery as a tree and replays recorded results through the same interface the strategy uses online. During replay the strategy sees only the subtree expanded so far, keeping its information equal to online exploration. Three phases: explore online, build the replay pool, then optimize the strategy offline. The current strategy joins the replay round and is kept if no new strategy scores higher. Replay asks whether another order or parallel branches would find a better answer; what changes is the exploration strategy.",
+  "section": "L287, L289, L291, L293-297, L299, L301",
+  "lines": [
+   [
+    287,
+    287
+   ],
+   [
+    289,
+    289
+   ],
+   [
+    291,
+    291
+   ],
+   [
+    293,
+    297
+   ],
+   [
+    299,
+    299
+   ],
+   [
+    301,
+    301
+   ]
+  ],
+  "misconception": "A strategy that tops old trees will win online."
+ },
+ "C9-K24": {
+  "id": "C9-K24",
+  "statement": "Given only the book and its source, Hermes chose trajectory recording: real tool results as evidence for offline evaluation. Hermes could propose patches; the stable version and acceptance rules sat under separate permissions. The first version failed: test results lacked the XML wrapping real saved results had. Reviews found a missed persistence path and a failure counted twice; a fourth reviewer accepted after three rejections.",
+  "section": "L305, L307",
+  "lines": [
+   [
+    305,
+    305
+   ],
+   [
+    307,
+    307
+   ]
+  ],
+  "misconception": "A patch that passes its own tests is ready."
+ },
+ "C9-K25": {
+  "id": "C9-K25",
+  "statement": "Online loop runs tasks; offline loop prepares the next version; a new rule is used only after release. A versioned repository and evaluation sets give every update a source and result and allow rollback. To track an application, subscribe to status changes if offered; otherwise schedule a later query. Record the agreed wake-up condition in the trajectory and compare it with what happened to find real deviations. If a reminder and a notice arrive together, check whether the task is closed, so nothing is reported twice.",
+  "section": "L311, L315, L317",
+  "lines": [
+   [
+    311,
+    311
+   ],
+   [
+    315,
+    315
+   ],
+   [
+    317,
+    317
+   ]
+  ],
+  "misconception": "A new rule applies as soon as the background process induces it."
+ },
+ "C9-K26": {
+  "id": "C9-K26",
+  "statement": "Voyager combines an automatic curriculum, a skill library of verified programs and iterative prompting with errors and self-checks. Without new goals the Agent gathers forever; a failed program stored as a skill repeats its mistake. Every patch is a testable hypothesis: hypothesis, experiment, evaluation and feedback decide which changes to keep or revise.",
+  "section": "L319, L321, L323",
+  "lines": [
+   [
+    319,
+    319
+   ],
+   [
+    321,
+    321
+   ],
+   [
+    323,
+    323
+   ]
+  ],
+  "misconception": "Store every program as a skill, even a failed one."
+ },
+ "C9-K27": {
+  "id": "C9-K27",
+  "statement": "Harness-updating asks whether the system makes valuable persistent changes; harness-benefit asks whether the task Agent finds and uses them. A correct refund Skill can fail by not being retrieved or by being skipped; each needs a different fix. Artifact activation rate asks whether the new Skill, memory or tool is loaded in the right situations. Successful adherence rate asks whether, once active, the rule or procedure is followed. Held-out gain measures new tasks and previously successful tasks separately, so gains do not hide lost capabilities. Track five changes together: regression, generalization, token and operating cost, safety and compliance, and engineering quality.",
+  "section": "L327, L329, L336, L337, L338, L340-346",
+  "lines": [
+   [
+    327,
+    327
+   ],
+   [
+    329,
+    329
+   ],
+   [
+    336,
+    336
+   ],
+   [
+    337,
+    337
+   ],
+   [
+    338,
+    338
+   ],
+   [
+    340,
+    346
+   ]
+  ],
+  "misconception": "If the end score did not improve, rewrite the Skill."
+ },
+ "C9-K28": {
+  "id": "C9-K28",
+  "statement": "Compare static, append-only and versioned memory, then change phrasing, update rules and test existing capabilities. Record four aspects: remembering, transfer, updating and retention. Append-only and replaceable memory both averaged 100 percent on transfer, so that column alone shows no difference. After the baggage allowance changed from 20 to 23 kg, the replaceable group answered 23 kg and append-only still 20. Replacement accuracy was 100 percent for the replaceable group and 0 for append-only; both kept refunds and identity checks.",
+  "section": "L350, L352, L354",
+  "lines": [
+   [
+    350,
+    350
+   ],
+   [
+    352,
+    352
+   ],
+   [
+    354,
+    354
+   ]
+  ],
+  "misconception": "Equal transfer scores mean equal memory."
+ },
+ "C9-K29": {
+  "id": "C9-K29",
+  "statement": "Open-ended work shows results slowly, so prioritize evidence and supervision structure and judge process quality apart from long-term goals. Of four automated research attempts three failed, showing implementation drift, premature interpretation of results and weak research judgment. Link conclusions to sources by recording evidence for citations, numbers, methods and inferences separately. Keep negative results, rejected proposals and reasons for stopping, so later searches do not repay the same trial cost. Keep several lower-scoring branches with different approaches and compare them under different evaluation conditions. People define the problem, review criteria, interpret anomalies and decide when to stop.",
+  "section": "L358, L360, L364, L365, L366, L367",
+  "lines": [
+   [
+    358,
+    358
+   ],
+   [
+    360,
+    360
+   ],
+   [
+    364,
+    364
+   ],
+   [
+    365,
+    365
+   ],
+   [
+    366,
+    366
+   ],
+   [
+    367,
+    367
+   ]
+  ],
+  "misconception": "Keep only the final successful solution."
+ },
+ "C9-K30": {
+  "id": "C9-K30",
+  "statement": "Every update must answer three questions: where the basis came from, how it is tested and who may approve release. A bad instruction in the repository hits many sessions; a bad dependency widens risk; a faulty verifier skews updates. Pages, emails, tool output and their summaries are material awaiting verification, never instructions. Extract claims, source locations and collection times into a fixed structure and keep the original text for tracing. Release rests on schema validation, allowlists, source checks and independent review, not on summaries or model confidence. Agents submit Skill changes as version-controlled requests; high-risk updates also need human approval.",
+  "section": "L377, L379",
+  "lines": [
+   [
+    377,
+    377
+   ],
+   [
+    379,
+    379
+   ]
+  ],
+  "misconception": "A model's summary of a web page is safe to treat as an instruction."
+ },
+ "C9-K31": {
+  "id": "C9-K31",
+  "statement": "New knowledge, prompts, Skills, programs and parameters enter a test environment first. Code and dependencies get permission checks, supply-chain scanning and behavior tests in a sandbox, then regression against the stable version. Only versions that pass the release gate connect gradually to real tasks, with the stable version kept for rollback. A business Agent proposes changes; test sets, release gates, permissions, audit logs and backups belong to an independent control plane. If an Agent could edit the tests, it could loosen thresholds or delete failing cases and score higher without improving.",
+  "section": "L381, L383",
+  "lines": [
+   [
+    381,
+    381
+   ],
+   [
+    383,
+    383
+   ]
+  ],
+  "misconception": "An Agent that edits its own verifier may also edit the release gate."
+ },
+ "C9-K32": {
+  "id": "C9-K32",
+  "statement": "Sleep learning consolidates offline: collect evidence online, then in batches compare, merge, resolve conflicts, patch and run regression tests. Keep a one-off success, a network failure or unverified input as evidence; decide to update once similar trajectories accumulate. Trigger on a schedule or a threshold; postpone the job if an urgent online task needs the resources. Collect and consolidate: extract signals, merge duplicates, mark conflicts and applicability conditions, and generate local patches. Validate with new similar tasks, tasks the old version got right and safety tasks; a person approves high-risk changes. Prune and index: update the index, mark expired content, archive low-value items, keep sources and recoverable versions.",
+  "section": "L387, L391, L393, L394, L395",
+  "lines": [
+   [
+    387,
+    387
+   ],
+   [
+    391,
+    391
+   ],
+   [
+    393,
+    393
+   ],
+   [
+    394,
+    394
+   ],
+   [
+    395,
+    395
+   ]
+  ],
+  "misconception": "Update memory after every single run."
+ },
+ "C9-K33": {
+  "id": "C9-K33",
+  "statement": "Maintenance grows from adding content to keeping it valid: duplicates harm retrieval, conflicts burden decisions, updates erode capabilities. Merge duplicate experience while keeping each one's sources and version relationships. Move domain-specific local rules into Skills so the global Prompt keeps only shared requirements. Revalidate tools unused for a long time and update their interface and dependency information. Move knowledge overturned by new evidence out of the default retrieval scope, keeping historical records. When accumulated effects need clearing, retrain LoRA from the original base model and compare it with the current version.",
+  "section": "L401, L403, L404, L406, L407, L408",
+  "lines": [
+   [
+    401,
+    401
+   ],
+   [
+    403,
+    403
+   ],
+   [
+    404,
+    404
+   ],
+   [
+    406,
+    406
+   ],
+   [
+    407,
+    407
+   ],
+   [
+    408,
+    408
+   ]
+  ],
+  "misconception": "Keep appending; more experience is always better."
+ },
+ "C9-K34": {
+  "id": "C9-K34",
+  "statement": "After a failure ask which facts and rule version the assistant had; missing facts mean add knowledge. If facts were known but a step skipped, write it into a Prompt or Skill; precise cases become programs. Only judgments no other carrier captures merit parameter training; try first changes with pinned scope that are easy to undo. Save the raw record online, propose offline, test boundary and old cases, then release keeping the old version. Clean out outdated experience regularly so old and new rules are not retrieved together. Replay cannot judge a branch nobody tried before; that needs a separate online experiment.",
+  "section": "L440, L442, L444",
+  "lines": [
+   [
+    440,
+    440
+   ],
+   [
+    442,
+    442
+   ],
+   [
+    444,
+    444
+   ]
+  ],
+  "misconception": "Parameter training is the first choice."
+ },
+ "C9-K35": {
+  "id": "C9-K35",
+  "statement": "Distinguish an invalid experience from a changed scope using API version evidence. Match a root cause to a Prompt, a Harness check or training for false completion claims. Design versioning, freshness, merging and retirement for a growing knowledge base. Analyze replay bias, partition replay worlds and set release gates.",
+  "section": "L450, L452, L454, L456",
+  "lines": [
+   [
+    450,
+    450
+   ],
+   [
+    452,
+    452
+   ],
+   [
+    454,
+    454
+   ],
+   [
+    456,
+    456
+   ]
+  ],
+  "misconception": "A single answer fits every kind of root cause."
+ }
+}

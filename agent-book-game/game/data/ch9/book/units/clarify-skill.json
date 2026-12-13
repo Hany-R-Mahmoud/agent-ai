@@ -1,0 +1,54 @@
+{
+ "id": "clarify-skill",
+ "heading": "Example 2: A Requirement-Clarification Skill",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>An existing requirement-clarification Skill can specify when to ask questions, which questions to ask, and when to start executing. As user feedback accumulates, the system needs to adjust these conditions so that the benefit of clarifying matches the cost of the interruption.</p>",
+   "lines": [
+    162,
+    162
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, when a user says &quot;change the login page to support enterprise sign-in,&quot; several things may need settling before implementation: the identity provider, the fallback path, compatibility for existing users, and the rollout scope. Fixing a typo, by contrast, can usually be done directly. Ask too little, and key choices are left until after delivery, causing rework; ask too much, and even a simple change drags out into a lengthy interview. The Skill should choose a procedure according to ambiguity, risk, and the cost of rework.</p>",
+   "lines": [
+    164,
+    164
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An initial procedure can be organized as follows. For small, low-risk, easily reversible changes, state the necessary assumptions and proceed. When architecture, data, permissions, public interfaces, or wide-reaching changes are involved, ask a small number of questions, all at once, that would change the plan. Then produce a short Spec or Plan listing goals, non-goals, trade-offs, assumptions, and acceptance criteria. Once the items that need confirmation have been answered, continue executing; if a premise changes during execution, identify the affected decisions and confirm them again.</p>",
+   "lines": [
+    166,
+    166
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To improve this procedure, record the task, the clarifying questions, Spec versions, user edits, delivery results, and rework. When a user says &quot;this isn't what I had in mind,&quot; check which conditions were missed; when a user says &quot;you're asking too many questions,&quot; check whether the answers to those questions would have affected the plan.</p>",
+   "lines": [
+    168,
+    168
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When several authentication tasks repeatedly miss the requirement for compatibility with the legacy login, a condition can be added to the Skill: &quot;confirm the identity provider, fallback path, and compatibility scope.&quot; When a large number of typo fixes are delayed by questions, the trigger for the clarification procedure should be narrowed.</p>",
+   "lines": [
+    170,
+    170
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This also shows the division of labor between Skill and Harness. The Skill guides the model to understand context, ask questions, and organize the plan; the Harness, following project rules, blocks operations when a high-risk write lacks the required authorization, a protected branch is modified directly, or the release process is skipped. Judgments about the content of the requirements are still made by the model together with the user's input. Verified conversation trajectories can also become the training data introduced in Chapter 8.</p>",
+   "lines": [
+    172,
+    172
+   ]
+  }
+ ]
+}

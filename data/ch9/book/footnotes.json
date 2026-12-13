@@ -1,0 +1,118 @@
+{
+  "reflexion-2023": {
+    "line": 106,
+    "text": "Shinn, N., et al. *Reflexion: Language Agents with Verbal Reinforcement Learning.* arXiv:2303.11366, 2023."
+  },
+  "gaia-2023": {
+    "line": 108,
+    "text": "Mialon, G., et al. *GAIA: a benchmark for General AI Assistants.* arXiv:2311.12983, 2023."
+  },
+  "aworld-2025": {
+    "line": 110,
+    "text": "Yu, C., et al. *AWorld: Orchestrating the Training Recipe for Agentic AI.* arXiv:2508.20404, 2025."
+  },
+  "ch9-inboxzero": {
+    "line": 130,
+    "text": "The Inbox Zero project's `test-rules-on-email-tool.ts` implements the tool that dry-runs rules against a specified email."
+  },
+  "dspy-2023": {
+    "line": 178,
+    "text": "Khattab, O., et al. *DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines.* arXiv:2310.03714, 2023."
+  },
+  "opro-2023": {
+    "line": 180,
+    "text": "Yang, C., et al. *Large Language Models as Optimizers.* arXiv:2309.03409, 2023."
+  },
+  "gepa-2025": {
+    "line": 182,
+    "text": "Agrawal, L., et al. *GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.* arXiv:2507.19457, 2025."
+  },
+  "karpathy-system-prompt-learning": {
+    "line": 184,
+    "text": "Karpathy, A. “We’re missing (at least one) major paradigm for LLM learning … system prompt learning?” X, May 11, 2025."
+  },
+  "preact": {
+    "line": 235,
+    "text": "Li, Bojie. *PreAct: Computer-Using Agents that Get Faster on Repeated Tasks.* arXiv:2606.17929, 2026."
+  },
+  "alita-2025": {
+    "line": 237,
+    "text": "Qiu, J., et al. *Alita: Generalist Agent Enabling Scalable Agentic Reasoning with Minimal Predefinition and Maximal Self-Evolution.* arXiv:2505.20286, 2025."
+  },
+  "dsh-2026": {
+    "line": 257,
+    "text": "DeepSeek AI, *DeepSeek Harness*, 2026. The plugin composition is described in the architecture notes; the division of labor between the dynamic runner and persistent plugins is described in the extension notes. The project was released in August 2026; this section discusses its plugin-based design during the developer-preview stage."
+  },
+  "cordis-2026": {
+    "line": 259,
+    "text": "Shi, Yifan, Wei Zhang, and Tianyi Cui. *A Programming Paradigm for Spatiotemporal Composability*, 2026, arXiv:2608.25512."
+  },
+  "ch9-rsigym": {
+    "line": 285,
+    "text": "Evolvent AI lists the evaluation methods of the services and the three improvement directions in the RSIGym project description."
+  },
+  "ch1-discovery-loop": {
+    "line": 325,
+    "text": "Discovery Loop's founding team includes Jeff Dean, Sanjay Ghemawat, Quoc Le, and Oriol Vinyals. Its official description proposes automating the complete experimental loop; an investor announcement on August 5, 2026, described its status as a public-benefit corporation and its focus on parallel experimentation."
+  },
+  "ch9-infra-writing": {
+    "line": 371,
+    "text": "ai-infra-book, the companion project of *AI Infra in Depth*, keeps its calculation tools, configurations, and tests in the `calculations/` directory."
+  },
+  "claude-code-memory": {
+    "line": 410,
+    "text": "Anthropic, “How Claude remembers your project”, 2026."
+  },
+  "hermes-memory": {
+    "line": 412,
+    "text": "Nous Research, *Hermes Agent Documentation: Persistent Memory, Skills System, and Curator*, 2026."
+  },
+  "voyager-2023": {
+    "line": 414,
+    "text": "Wang, G., et al. *Voyager: An Open-Ended Embodied Agent with Large Language Models.* arXiv:2305.16291, 2023."
+  },
+  "weng-harness-2026": {
+    "line": 416,
+    "text": "Weng, Lilian. “Harness Engineering for Self-Improvement.” *Lil’Log*, 2026."
+  },
+  "ace-2026": {
+    "line": 418,
+    "text": "Zhang, Qizheng, et al. *Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models.* ICLR 2026. arXiv:2510.04618."
+  },
+  "mce-2026": {
+    "line": 420,
+    "text": "Ye, Haoran, et al. *Meta Context Engineering via Agentic Skill Evolution.* arXiv:2601.21557, 2026."
+  },
+  "aflow-2025": {
+    "line": 422,
+    "text": "Zhang, Jiayi, et al. *AFlow: Automating Agentic Workflow Generation.* ICLR 2025. arXiv:2410.10762."
+  },
+  "meta-harness-2026": {
+    "line": 424,
+    "text": "Lee, Yoonho, et al. *Meta-Harness: End-to-End Optimization of Model Harnesses.* arXiv:2603.28052, 2026."
+  },
+  "dream-rsi-2026": {
+    "line": 426,
+    "text": "Zheng, T., et al. *Dream-RSI: Recursive Self-Improvement through Evolving Worlds.* arXiv:2609.14858, 2026."
+  },
+  "ahe-2026": {
+    "line": 428,
+    "text": "Lin, Jiahang, et al. *Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses.* arXiv:2604.25850, 2026."
+  },
+  "self-harness-2026": {
+    "line": 430,
+    "text": "Zhang, Hangfan, et al. *Self-Harness: Harnesses That Improve Themselves.* arXiv:2606.09498, 2026."
+  },
+  "harness-benefit-2026": {
+    "line": 432,
+    "text": "Lin, Minhua, et al. *Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents.* arXiv:2605.30621, 2026."
+  },
+  "llm-scientists-2026": {
+    "line": 434,
+    "text": "Trehan, Dhruv and Paras Chopra. *Why LLMs Aren't Scientists Yet: Lessons from Four Autonomous Research Attempts.* arXiv:2601.03315, 2026."
+  },
+  "scientistone-2026": {
+    "line": 436,
+    "text": "Meng, et al. *ScientistOne: Towards Human-Level Autonomous Research via Chain-of-Evidence.* arXiv:2605.26340, 2026."
+  }
+}

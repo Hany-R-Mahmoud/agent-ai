@@ -6,8 +6,9 @@ from families.sort_bins_ch5 import RULES as FIFTH_CHAPTER
 from families.sort_bins_ch6 import RULES as SIXTH_CHAPTER
 from families.sort_bins_ch7 import RULES as SEVENTH_CHAPTER
 from families.sort_bins_ch8 import RULES as EIGHTH_CHAPTER
+from families.sort_bins_ch9 import RULES as NINTH_CHAPTER
 
-RULES = {**FIRST_CHAPTER, **THIRD_CHAPTER, **FOURTH_CHAPTER, **FIFTH_CHAPTER, **SIXTH_CHAPTER, **SEVENTH_CHAPTER, **EIGHTH_CHAPTER}
+RULES = {**FIRST_CHAPTER, **THIRD_CHAPTER, **FOURTH_CHAPTER, **FIFTH_CHAPTER, **SIXTH_CHAPTER, **SEVENTH_CHAPTER, **EIGHTH_CHAPTER, **NINTH_CHAPTER}
 
 
 def solve(case, ctx):

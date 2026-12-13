@@ -9,15 +9,15 @@ const catalog = readJson(join(root, 'agent-book-game/game/data/chapters.json'));
 test('catalog lists all ten chapters in order and rejects invalid paths and duplicate IDs', () => {
   assert.equal(validateCatalog(catalog), catalog);
   assert.deepEqual(catalog.chapters.map((e) => e.id), Array.from({ length: 10 }, (_, i) => `ch${i + 1}`));
-  assert.deepEqual(chapterInputs().map(({ entry }) => entry.id), ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8']);
-  assert.throws(() => chapterInputs('ch9'), /unbuilt chapter/);
+  assert.deepEqual(chapterInputs().map(({ entry }) => entry.id), ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9']);
+  assert.throws(() => chapterInputs('ch10'), /unbuilt chapter/);
   for (const [index, change] of [
     [1, { id: 'ch1' }],
     [1, { number: 3 }],
     [0, { dataFolder: 'data/../ch1/' }],
     [0, { openingArt: 'art/../../local.webp' }],
     [0, { openingArt: 'art/%2e%2e/local.webp' }],
-    [8, { openingArt: 'art/unbuilt.webp' }],
+    [9, { openingArt: 'art/unbuilt.webp' }],
   ]) {
     const invalid = structuredClone(catalog);
     Object.assign(invalid.chapters[index], change);
@@ -26,7 +26,7 @@ test('catalog lists all ten chapters in order and rejects invalid paths and dupl
 });
 
 test('summaries list the required steps of built chapters in order', () => {
-  const totals = { ch1: [40, 35], ch2: [83, 73], ch3: [58, 44], ch4: [53, 47], ch5: [85, 70], ch6: [94, 80], ch7: [97, 84], ch8: [88, 70] };
+  const totals = { ch1: [40, 35], ch2: [83, 73], ch3: [58, 44], ch4: [53, 47], ch5: [85, 70], ch6: [94, 80], ch7: [97, 84], ch8: [88, 70], ch9: [65, 54] };
   for (const { entry, outDir } of chapterInputs()) {
     const steps = readJson(join(outDir, 'steps.json'));
     const { requiredSteps } = readJson(join(outDir, 'summary.json'));
@@ -147,6 +147,24 @@ test('Chapter 8 ships five rooms and 12 challenges in four families, and every e
   const counts = {};
   for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) counts[step.family] = (counts[step.family] ?? 0) + 1;
   assert.deepEqual(counts, { 'sort-bins': 3, 'cache-cost': 4, 'prompt-rules': 3, 'run-loop': 2 });
+  const ctx = { load: (path) => readJson(join(dataRoot, path)) };
+  for (const family of Object.keys(counts)) {
+    const { cases } = ctx.load(`cases/${family}.json`);
+    const { answers } = ctx.load(`expected/${family}.json`);
+    for (const { id, ...answer } of answers) assert.deepEqual(families[family].solve(cases.find((c) => c.id === id), ctx), answer, id);
+  }
+});
+
+test('Chapter 9 ships five rooms and 12 challenges in eight families, and every engine matches its key', () => {
+  const [{ entry, outDir, dataRoot }] = chapterInputs('ch9');
+  const output = (file) => readJson(join(outDir, file));
+  assert.equal(entry.openingArt, 'art/area-ch9.webp');
+  assert.equal(output('book/index.json').length, 35);
+  assert.equal(output('rooms.json').length, 5);
+  assert.ok(output('rooms.json').every((room) => room.placeholder));
+  const counts = {};
+  for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) counts[step.family] = (counts[step.family] ?? 0) + 1;
+  assert.deepEqual(counts, { 'sort-bins': 3, 'prompt-rules': 2, 'cache-cost': 1, 'retry-ledger': 2, 'run-loop': 1, 'prefix-cache': 1, skills: 1, injection: 1 });
   const ctx = { load: (path) => readJson(join(dataRoot, path)) };
   for (const family of Object.keys(counts)) {
     const { cases } = ctx.load(`cases/${family}.json`);

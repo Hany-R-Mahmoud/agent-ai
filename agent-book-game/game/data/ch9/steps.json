@@ -1,0 +1,1183 @@
+[
+ {
+  "step": "C9-S001",
+  "type": "read",
+  "unit": "opening",
+  "lines": [
+   1,
+   18
+  ],
+  "required": true,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K01"
+  ],
+  "tag": "read",
+  "heading": "Chapter opening"
+ },
+ {
+  "step": "C9-S002",
+  "type": "read",
+  "unit": "three-layers",
+  "lines": [
+   19,
+   30
+  ],
+  "required": true,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K02"
+  ],
+  "tag": "read",
+  "heading": "Three Layers of Trajectory Verification"
+ },
+ {
+  "step": "C9-S003",
+  "type": "challenge",
+  "unit": "three-layers",
+  "lines": [
+   25,
+   27
+  ],
+  "required": true,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K02"
+  ],
+  "family": "prompt-rules",
+  "challenge": "outcome-check",
+  "tag": "prompt-rules",
+  "firstPass": [
+   "C9-S003-1",
+   "C9-S003-2"
+  ],
+  "replay": [
+   "C9-S003-2"
+  ],
+  "heading": "Three Layers of Trajectory Verification"
+ },
+ {
+  "step": "C9-S004",
+  "type": "read",
+  "unit": "eval-output",
+  "lines": [
+   31,
+   48
+  ],
+  "required": true,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K03"
+  ],
+  "tag": "read",
+  "heading": "What an Evaluation Must Report"
+ },
+ {
+  "step": "C9-S005",
+  "type": "read",
+  "unit": "exp91",
+  "lines": [
+   49,
+   62
+  ],
+  "required": true,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K04"
+  ],
+  "tag": "read",
+  "heading": "Experiment 9-1: A Trajectory Verifier"
+ },
+ {
+  "step": "C9-S006",
+  "type": "lab",
+  "unit": "exp91",
+  "lines": [
+   49,
+   49
+  ],
+  "required": false,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K04"
+  ],
+  "lab": "trajectory-verifier",
+  "tag": "lab",
+  "heading": "Experiment 9-1: A Trajectory Verifier"
+ },
+ {
+  "step": "C9-S007",
+  "type": "read",
+  "unit": "four-places",
+  "lines": [
+   63,
+   81
+  ],
+  "required": true,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K05"
+  ],
+  "tag": "read",
+  "heading": "Four Places to Update an Agent"
+ },
+ {
+  "step": "C9-S008",
+  "type": "challenge",
+  "unit": "four-places",
+  "lines": [
+   65,
+   80
+  ],
+  "required": true,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K05"
+  ],
+  "family": "sort-bins",
+  "challenge": "update-place",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C9-S008-1",
+   "C9-S008-2"
+  ],
+  "replay": [
+   "C9-S008-2"
+  ],
+  "heading": "Four Places to Update an Agent"
+ },
+ {
+  "step": "C9-S009",
+  "type": "read",
+  "unit": "fact-and-practice",
+  "lines": [
+   82,
+   93
+  ],
+  "required": true,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K06"
+  ],
+  "tag": "read",
+  "heading": "Consolidating Experience into Knowledge"
+ },
+ {
+  "step": "C9-S010",
+  "type": "read",
+  "unit": "five-steps",
+  "lines": [
+   94,
+   111
+  ],
+  "required": true,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K07"
+  ],
+  "tag": "read",
+  "heading": "Five Steps from Records to Experience"
+ },
+ {
+  "step": "C9-S011",
+  "type": "read",
+  "unit": "booking-memory",
+  "lines": [
+   112,
+   119
+  ],
+  "required": true,
+  "room": "C9-room-signaldesk",
+  "rules": [
+   "C9-K08"
+  ],
+  "tag": "read",
+  "heading": "One Booking, Three Futures"
+ },
+ {
+  "step": "C9-S012",
+  "type": "read",
+  "unit": "instruction-places",
+  "lines": [
+   120,
+   131
+  ],
+  "required": true,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K09"
+  ],
+  "tag": "read",
+  "heading": "Encoding Experience as Instructions"
+ },
+ {
+  "step": "C9-S013",
+  "type": "read",
+  "unit": "escalation-rules",
+  "lines": [
+   132,
+   143
+  ],
+  "required": true,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K10"
+  ],
+  "tag": "read",
+  "heading": "Example 1: Escalation and Tool-Use Rules"
+ },
+ {
+  "step": "C9-S014",
+  "type": "challenge",
+  "unit": "escalation-rules",
+  "lines": [
+   136,
+   142
+  ],
+  "required": true,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K10"
+  ],
+  "family": "cache-cost",
+  "challenge": "held-out-gain",
+  "tag": "cache-cost",
+  "firstPass": [
+   "C9-S014-1",
+   "C9-S014-2"
+  ],
+  "replay": [
+   "C9-S014-2"
+  ],
+  "heading": "Example 1: Escalation and Tool-Use Rules"
+ },
+ {
+  "step": "C9-S015",
+  "type": "read",
+  "unit": "exp92",
+  "lines": [
+   144,
+   149
+  ],
+  "required": true,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K11"
+  ],
+  "tag": "read",
+  "heading": "Experiment 9-2: Escalation Rules from Failures"
+ },
+ {
+  "step": "C9-S016",
+  "type": "lab",
+  "unit": "exp92",
+  "lines": [
+   144,
+   144
+  ],
+  "required": false,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K11"
+  ],
+  "lab": "tau2-escalation-experience",
+  "tag": "lab",
+  "heading": "Experiment 9-2: Escalation Rules from Failures"
+ },
+ {
+  "step": "C9-S017",
+  "type": "read",
+  "unit": "exp93",
+  "lines": [
+   150,
+   159
+  ],
+  "required": true,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K12"
+  ],
+  "tag": "read",
+  "heading": "Experiment 9-3: Optimizing an Airline Prompt"
+ },
+ {
+  "step": "C9-S018",
+  "type": "lab",
+  "unit": "exp93",
+  "lines": [
+   152,
+   152
+  ],
+  "required": false,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K12"
+  ],
+  "lab": "prompt-auto-optimization",
+  "tag": "lab",
+  "heading": "Experiment 9-3: Optimizing an Airline Prompt"
+ },
+ {
+  "step": "C9-S019",
+  "type": "read",
+  "unit": "clarify-skill",
+  "lines": [
+   160,
+   173
+  ],
+  "required": true,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K13"
+  ],
+  "tag": "read",
+  "heading": "Example 2: A Requirement-Clarification Skill"
+ },
+ {
+  "step": "C9-S020",
+  "type": "challenge",
+  "unit": "clarify-skill",
+  "lines": [
+   164,
+   172
+  ],
+  "required": true,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K13"
+  ],
+  "family": "sort-bins",
+  "challenge": "skill-or-harness",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C9-S020-1",
+   "C9-S020-2"
+  ],
+  "replay": [
+   "C9-S020-2"
+  ],
+  "heading": "Example 2: A Requirement-Clarification Skill"
+ },
+ {
+  "step": "C9-S021",
+  "type": "lab",
+  "unit": "clarify-skill",
+  "lines": [
+   172,
+   172
+  ],
+  "required": false,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K13"
+  ],
+  "lab": "ai-style-skill",
+  "tag": "lab",
+  "heading": "Example 2: A Requirement-Clarification Skill"
+ },
+ {
+  "step": "C9-S022",
+  "type": "read",
+  "unit": "exp94",
+  "lines": [
+   174,
+   185
+  ],
+  "required": true,
+  "room": "C9-room-rulesdesk",
+  "rules": [
+   "C9-K14"
+  ],
+  "tag": "read",
+  "heading": "Experiment 9-4: Evolving the Clarification Skill"
+ },
+ {
+  "step": "C9-S023",
+  "type": "read",
+  "unit": "program-workflow",
+  "lines": [
+   186,
+   204
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K15"
+  ],
+  "tag": "read",
+  "heading": "Encoding Experience as Programs"
+ },
+ {
+  "step": "C9-S024",
+  "type": "challenge",
+  "unit": "program-workflow",
+  "lines": [
+   201,
+   201
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K15"
+  ],
+  "family": "retry-ledger",
+  "challenge": "replay-send",
+  "tag": "retry-ledger",
+  "firstPass": [
+   "C9-S024-1",
+   "C9-S024-2"
+  ],
+  "replay": [
+   "C9-S024-2"
+  ],
+  "heading": "Encoding Experience as Programs"
+ },
+ {
+  "step": "C9-S025",
+  "type": "read",
+  "unit": "exp95",
+  "lines": [
+   205,
+   210
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K16"
+  ],
+  "tag": "read",
+  "heading": "Experiment 9-5: Workflows from Browser Trajectories"
+ },
+ {
+  "step": "C9-S026",
+  "type": "challenge",
+  "unit": "exp95",
+  "lines": [
+   207,
+   209
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K16",
+   "C9-K15"
+  ],
+  "family": "run-loop",
+  "challenge": "state-check",
+  "tag": "run-loop",
+  "firstPass": [
+   "C9-S026-1",
+   "C9-S026-2"
+  ],
+  "replay": [
+   "C9-S026-2"
+  ],
+  "heading": "Experiment 9-5: Workflows from Browser Trajectories"
+ },
+ {
+  "step": "C9-S027",
+  "type": "lab",
+  "unit": "exp95",
+  "lines": [
+   205,
+   205
+  ],
+  "required": false,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K16"
+  ],
+  "lab": "browser-use-rpa",
+  "tag": "lab",
+  "heading": "Experiment 9-5: Workflows from Browser Trajectories"
+ },
+ {
+  "step": "C9-S028",
+  "type": "read",
+  "unit": "branch-patches",
+  "lines": [
+   211,
+   220
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K17"
+  ],
+  "tag": "read",
+  "heading": "Branches, Patches and New Tools"
+ },
+ {
+  "step": "C9-S029",
+  "type": "lab",
+  "unit": "branch-patches",
+  "lines": [
+   219,
+   219
+  ],
+  "required": false,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K17"
+  ],
+  "lab": "self-evolving-tools",
+  "tag": "lab",
+  "heading": "Branches, Patches and New Tools"
+ },
+ {
+  "step": "C9-S030",
+  "type": "read",
+  "unit": "exp96",
+  "lines": [
+   221,
+   226
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K18"
+  ],
+  "tag": "read",
+  "heading": "Experiment 9-6: Self-Modification from Failures"
+ },
+ {
+  "step": "C9-S031",
+  "type": "lab",
+  "unit": "exp96",
+  "lines": [
+   221,
+   221
+  ],
+  "required": false,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K18"
+  ],
+  "lab": "self-modifying-agent",
+  "tag": "lab",
+  "heading": "Experiment 9-6: Self-Modification from Failures"
+ },
+ {
+  "step": "C9-S032",
+  "type": "read",
+  "unit": "exp97",
+  "lines": [
+   227,
+   238
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K19"
+  ],
+  "tag": "read",
+  "heading": "Experiment 9-7: A Confirmation Gate"
+ },
+ {
+  "step": "C9-S033",
+  "type": "lab",
+  "unit": "exp97",
+  "lines": [
+   229,
+   229
+  ],
+  "required": false,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K19"
+  ],
+  "lab": "harness-safety-gate",
+  "tag": "lab",
+  "heading": "Experiment 9-7: A Confirmation Gate"
+ },
+ {
+  "step": "C9-S034",
+  "type": "read",
+  "unit": "plugin-case",
+  "lines": [
+   239,
+   260
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K20"
+  ],
+  "tag": "read",
+  "heading": "Case: Plugin-Based Updates in DeepSeek Harness"
+ },
+ {
+  "step": "C9-S035",
+  "type": "challenge",
+  "unit": "plugin-case",
+  "lines": [
+   255,
+   255
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K20"
+  ],
+  "family": "prefix-cache",
+  "challenge": "plugin-prefix",
+  "tag": "prefix-cache",
+  "firstPass": [
+   "C9-S035-1",
+   "C9-S035-2"
+  ],
+  "replay": [
+   "C9-S035-2"
+  ],
+  "heading": "Case: Plugin-Based Updates in DeepSeek Harness"
+ },
+ {
+  "step": "C9-S036",
+  "type": "read",
+  "unit": "parameters",
+  "lines": [
+   261,
+   270
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K21"
+  ],
+  "tag": "read",
+  "heading": "Encoding Experience in Parameters"
+ },
+ {
+  "step": "C9-S037",
+  "type": "lab",
+  "unit": "parameters",
+  "lines": [
+   267,
+   267
+  ],
+  "required": false,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K21"
+  ],
+  "lab": "prompt-distillation",
+  "tag": "lab",
+  "heading": "Encoding Experience in Parameters"
+ },
+ {
+  "step": "C9-S038",
+  "type": "read",
+  "unit": "update-method",
+  "lines": [
+   271,
+   286
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K22"
+  ],
+  "tag": "read",
+  "heading": "From Updating Artifacts to Optimizing the Update Method"
+ },
+ {
+  "step": "C9-S039",
+  "type": "read",
+  "unit": "discovery-replay",
+  "lines": [
+   287,
+   302
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K23"
+  ],
+  "tag": "read",
+  "heading": "Discovery-Tree Replay"
+ },
+ {
+  "step": "C9-S040",
+  "type": "read",
+  "unit": "exp98",
+  "lines": [
+   303,
+   308
+  ],
+  "required": true,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K24"
+  ],
+  "tag": "read",
+  "heading": "Experiment 9-8: Can Hermes Upgrade Itself?"
+ },
+ {
+  "step": "C9-S041",
+  "type": "lab",
+  "unit": "exp98",
+  "lines": [
+   303,
+   303
+  ],
+  "required": false,
+  "room": "C9-room-workshop",
+  "rules": [
+   "C9-K24"
+  ],
+  "lab": "hermes-self-evolution",
+  "tag": "lab",
+  "heading": "Experiment 9-8: Can Hermes Upgrade Itself?"
+ },
+ {
+  "step": "C9-S042",
+  "type": "read",
+  "unit": "dual-loops",
+  "lines": [
+   309,
+   318
+  ],
+  "required": true,
+  "room": "C9-room-loopyard",
+  "rules": [
+   "C9-K25"
+  ],
+  "tag": "read",
+  "heading": "Dual Loops for Long-Term Operation"
+ },
+ {
+  "step": "C9-S043",
+  "type": "challenge",
+  "unit": "dual-loops",
+  "lines": [
+   317,
+   317
+  ],
+  "required": true,
+  "room": "C9-room-loopyard",
+  "rules": [
+   "C9-K25"
+  ],
+  "family": "retry-ledger",
+  "challenge": "wake-notice",
+  "tag": "retry-ledger",
+  "firstPass": [
+   "C9-S043-1",
+   "C9-S043-2"
+  ],
+  "replay": [
+   "C9-S043-2"
+  ],
+  "heading": "Dual Loops for Long-Term Operation"
+ },
+ {
+  "step": "C9-S044",
+  "type": "read",
+  "unit": "voyager-discovery",
+  "lines": [
+   319,
+   326
+  ],
+  "required": true,
+  "room": "C9-room-loopyard",
+  "rules": [
+   "C9-K26"
+  ],
+  "tag": "read",
+  "heading": "Voyager and the Discovery Loop"
+ },
+ {
+  "step": "C9-S045",
+  "type": "read",
+  "unit": "harness-benefit",
+  "lines": [
+   327,
+   347
+  ],
+  "required": true,
+  "room": "C9-room-loopyard",
+  "rules": [
+   "C9-K27"
+  ],
+  "tag": "read",
+  "heading": "Is the Evolution Working?"
+ },
+ {
+  "step": "C9-S046",
+  "type": "challenge",
+  "unit": "harness-benefit",
+  "lines": [
+   329,
+   337
+  ],
+  "required": true,
+  "room": "C9-room-loopyard",
+  "rules": [
+   "C9-K27"
+  ],
+  "family": "skills",
+  "challenge": "skill-load",
+  "tag": "skills",
+  "firstPass": [
+   "C9-S046-1",
+   "C9-S046-2"
+  ],
+  "replay": [
+   "C9-S046-2"
+  ],
+  "heading": "Is the Evolution Working?"
+ },
+ {
+  "step": "C9-S047",
+  "type": "read",
+  "unit": "exp99",
+  "lines": [
+   348,
+   355
+  ],
+  "required": true,
+  "room": "C9-room-loopyard",
+  "rules": [
+   "C9-K28"
+  ],
+  "tag": "read",
+  "heading": "Experiment 9-9: Is the Agent Continually Evolving?"
+ },
+ {
+  "step": "C9-S048",
+  "type": "lab",
+  "unit": "exp99",
+  "lines": [
+   348,
+   348
+  ],
+  "required": false,
+  "room": "C9-room-loopyard",
+  "rules": [
+   "C9-K28"
+  ],
+  "lab": "self-evolution-eval",
+  "tag": "lab",
+  "heading": "Experiment 9-9: Is the Agent Continually Evolving?"
+ },
+ {
+  "step": "C9-S049",
+  "type": "read",
+  "unit": "open-ended",
+  "lines": [
+   356,
+   374
+  ],
+  "required": true,
+  "room": "C9-room-loopyard",
+  "rules": [
+   "C9-K29"
+  ],
+  "tag": "read",
+  "heading": "Evidence and Evaluation in Open-Ended Tasks"
+ },
+ {
+  "step": "C9-S050",
+  "type": "read",
+  "unit": "safety-evidence",
+  "lines": [
+   375,
+   380
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K30"
+  ],
+  "tag": "read",
+  "heading": "Safety: Separating Evidence from Instructions"
+ },
+ {
+  "step": "C9-S051",
+  "type": "challenge",
+  "unit": "safety-evidence",
+  "lines": [
+   379,
+   379
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K30"
+  ],
+  "family": "injection",
+  "challenge": "evidence-wrap",
+  "tag": "injection",
+  "firstPass": [
+   "C9-S051-1",
+   "C9-S051-2"
+  ],
+  "replay": [
+   "C9-S051-2"
+  ],
+  "heading": "Safety: Separating Evidence from Instructions"
+ },
+ {
+  "step": "C9-S052",
+  "type": "read",
+  "unit": "safety-approval",
+  "lines": [
+   381,
+   384
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K31"
+  ],
+  "tag": "read",
+  "heading": "Safety: Test Apart from Production, Update Apart from Approval"
+ },
+ {
+  "step": "C9-S053",
+  "type": "challenge",
+  "unit": "safety-approval",
+  "lines": [
+   381,
+   383
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K31"
+  ],
+  "family": "prompt-rules",
+  "challenge": "release-gate",
+  "tag": "prompt-rules",
+  "firstPass": [
+   "C9-S053-1",
+   "C9-S053-2"
+  ],
+  "replay": [
+   "C9-S053-2"
+  ],
+  "heading": "Safety: Test Apart from Production, Update Apart from Approval"
+ },
+ {
+  "step": "C9-S054",
+  "type": "read",
+  "unit": "sleep-cycle",
+  "lines": [
+   385,
+   396
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K32"
+  ],
+  "tag": "read",
+  "heading": "Sleep Learning: The Consolidation Cycle"
+ },
+ {
+  "step": "C9-S055",
+  "type": "read",
+  "unit": "sleep-maintenance",
+  "lines": [
+   397,
+   437
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K33"
+  ],
+  "tag": "read",
+  "heading": "Forgetting and Capability Maintenance"
+ },
+ {
+  "step": "C9-S056",
+  "type": "challenge",
+  "unit": "sleep-maintenance",
+  "lines": [
+   403,
+   408
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K33"
+  ],
+  "family": "sort-bins",
+  "challenge": "maintenance-task",
+  "tag": "sort-bins",
+  "firstPass": [
+   "C9-S056-1",
+   "C9-S056-2"
+  ],
+  "replay": [
+   "C9-S056-2"
+  ],
+  "heading": "Forgetting and Capability Maintenance"
+ },
+ {
+  "step": "C9-S057",
+  "type": "read",
+  "unit": "summary",
+  "lines": [
+   438,
+   447
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K34"
+  ],
+  "tag": "read",
+  "heading": "Chapter Summary"
+ },
+ {
+  "step": "C9-S058",
+  "type": "read",
+  "unit": "questions",
+  "lines": [
+   448,
+   456
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K35"
+  ],
+  "tag": "read",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C9-S059",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   450,
+   450
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K06",
+   "C9-K07",
+   "C9-K02"
+  ],
+  "question": "C9-Q1",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C9-S060",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   451,
+   451
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K03",
+   "C9-K27",
+   "C9-K02"
+  ],
+  "question": "C9-Q2",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C9-S061",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   452,
+   452
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K09",
+   "C9-K15",
+   "C9-K34"
+  ],
+  "question": "C9-Q3",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C9-S062",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   453,
+   453
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K31",
+   "C9-K19",
+   "C9-K18"
+  ],
+  "question": "C9-Q4",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C9-S063",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   454,
+   454
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K33",
+   "C9-K32",
+   "C9-K06"
+  ],
+  "question": "C9-Q5",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C9-S064",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   455,
+   455
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K05",
+   "C9-K34",
+   "C9-K31"
+  ],
+  "question": "C9-Q6",
+  "tag": "question",
+  "heading": "Thought Questions"
+ },
+ {
+  "step": "C9-S065",
+  "type": "question",
+  "unit": "questions",
+  "lines": [
+   456,
+   456
+  ],
+  "required": true,
+  "room": "C9-room-gateroom",
+  "rules": [
+   "C9-K23",
+   "C9-K24",
+   "C9-K27"
+  ],
+  "question": "C9-Q7",
+  "tag": "question",
+  "heading": "Thought Questions"
+ }
+]

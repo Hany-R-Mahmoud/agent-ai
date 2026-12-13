@@ -1,0 +1,214 @@
+{
+  "chapter": "ch9",
+  "family": "retry-ledger",
+  "cases": [
+    {
+      "id": "C9-S024-1",
+      "tag": "retry-ledger",
+      "rules": [
+        "C9-K15"
+      ],
+      "ask": "Each attempt reaches the mail system in order. What does the log do with each one, and how many messages are really sent or reported?",
+      "rule": "A replay that carries the same request ID returns the first result and does not send again. A replay with no ID is a new operation. The same ID with different arguments is rejected. An ID older than the retention time has been purged, so the request is new.",
+      "retentionHours": 168,
+      "story": "A saved workflow sends mails. Some runs stopped before the page showed the result and were run again.",
+      "requests": [
+        {
+          "id": "r1",
+          "key": "m-101",
+          "args": "send invoice mail to Ana",
+          "hour": 0
+        },
+        {
+          "id": "r2",
+          "key": "m-101",
+          "args": "send invoice mail to Ana",
+          "hour": 0
+        },
+        {
+          "id": "r3",
+          "key": "m-102",
+          "args": "send reminder to Li",
+          "hour": 0
+        },
+        {
+          "id": "r4",
+          "key": null,
+          "args": "send reminder to Li",
+          "hour": 1
+        },
+        {
+          "id": "r5",
+          "key": "m-102",
+          "args": "send reminder to Li",
+          "hour": 1
+        },
+        {
+          "id": "r6",
+          "key": "m-103",
+          "args": "send receipt to Omar",
+          "hour": 2
+        }
+      ]
+    },
+    {
+      "id": "C9-S024-2",
+      "tag": "retry-ledger",
+      "rules": [
+        "C9-K15"
+      ],
+      "ask": "Each attempt reaches the mail system in order. What does the log do with each one, and how many messages are really sent or reported?",
+      "rule": "A replay that carries the same request ID returns the first result and does not send again. A replay with no ID is a new operation. The same ID with different arguments is rejected. An ID older than the retention time has been purged, so the request is new.",
+      "retentionHours": 24,
+      "story": "A second workflow sends notices. One ID is reused for a different notice, and one old ID has expired.",
+      "requests": [
+        {
+          "id": "q1",
+          "key": "s-1",
+          "args": "send welcome mail",
+          "hour": 0
+        },
+        {
+          "id": "q2",
+          "key": "s-1",
+          "args": "send welcome mail",
+          "hour": 1
+        },
+        {
+          "id": "q3",
+          "key": "s-1",
+          "args": "send goodbye mail",
+          "hour": 2
+        },
+        {
+          "id": "q4",
+          "key": "s-2",
+          "args": "post status update",
+          "hour": 2
+        },
+        {
+          "id": "q5",
+          "key": "s-2",
+          "args": "post status update",
+          "hour": 26
+        },
+        {
+          "id": "q6",
+          "key": "s-2",
+          "args": "post status update",
+          "hour": 27
+        },
+        {
+          "id": "q7",
+          "key": null,
+          "args": "post status update",
+          "hour": 27
+        }
+      ]
+    },
+    {
+      "id": "C9-S043-1",
+      "tag": "retry-ledger",
+      "rules": [
+        "C9-K25"
+      ],
+      "ask": "Each wake-up reaches the reporting step in order. What does the log do with each one, and how many results are really reported?",
+      "rule": "A reminder and a status notice for the same application carry the same request ID, so the second returns the first result and nothing is reported twice. A wake-up with no ID is a new report. The same ID with different arguments is rejected. An ID older than the retention time is new again.",
+      "retentionHours": 168,
+      "story": "An Agent tracks applications. A scheduled reminder and a subscription notice sometimes arrive together.",
+      "requests": [
+        {
+          "id": "r1",
+          "key": "app-7781",
+          "args": "report: application 7781 approved",
+          "hour": 0
+        },
+        {
+          "id": "r2",
+          "key": "app-7781",
+          "args": "report: application 7781 approved",
+          "hour": 0
+        },
+        {
+          "id": "r3",
+          "key": "app-7782",
+          "args": "report: application 7782 still in progress",
+          "hour": 1
+        },
+        {
+          "id": "r4",
+          "key": "app-7782",
+          "args": "report: application 7782 approved",
+          "hour": 2
+        },
+        {
+          "id": "r5",
+          "key": "app-7783",
+          "args": "report: application 7783 rejected",
+          "hour": 2
+        },
+        {
+          "id": "r6",
+          "key": "app-7783",
+          "args": "report: application 7783 rejected",
+          "hour": 3
+        }
+      ]
+    },
+    {
+      "id": "C9-S043-2",
+      "tag": "retry-ledger",
+      "rules": [
+        "C9-K25"
+      ],
+      "ask": "Each wake-up reaches the reporting step in order. What does the log do with each one, and how many results are really reported?",
+      "rule": "A reminder and a status notice for the same application carry the same request ID, so the second returns the first result and nothing is reported twice. A wake-up with no ID is a new report. The same ID with different arguments is rejected. An ID older than the retention time is new again.",
+      "retentionHours": 48,
+      "story": "Another tracker runs for days. One wake-up has no ID, and one ID is older than the retention time.",
+      "requests": [
+        {
+          "id": "q1",
+          "key": "app-9001",
+          "args": "report: application 9001 approved",
+          "hour": 0
+        },
+        {
+          "id": "q2",
+          "key": "app-9001",
+          "args": "report: application 9001 approved",
+          "hour": 5
+        },
+        {
+          "id": "q3",
+          "key": null,
+          "args": "report: application 9002 approved",
+          "hour": 6
+        },
+        {
+          "id": "q4",
+          "key": "app-9002",
+          "args": "report: application 9002 approved",
+          "hour": 6
+        },
+        {
+          "id": "q5",
+          "key": "app-9002",
+          "args": "report: application 9002 approved",
+          "hour": 7
+        },
+        {
+          "id": "q6",
+          "key": "app-9001",
+          "args": "report: application 9001 approved",
+          "hour": 50
+        },
+        {
+          "id": "q7",
+          "key": "app-9003",
+          "args": "report: application 9003 closed",
+          "hour": 50
+        }
+      ]
+    }
+  ]
+}

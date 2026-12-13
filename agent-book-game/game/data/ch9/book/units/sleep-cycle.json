@@ -1,0 +1,62 @@
+{
+ "id": "sleep-cycle",
+ "heading": "Sleep Learning: The Consolidation Cycle",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>&quot;Sleep learning&quot; borrows the metaphor of consolidating experience during sleep to describe an Agent's offline consolidation process. During online operation, the Agent completes the current task and appends raw evidence; a background learning process, during idle periods or once trigger conditions are met, reads the new experiences in a batch, compares new and old conclusions, merges duplicates, resolves conflicts, writes up the necessary changes as patches, and runs regression tests. I recommend separating collection from organization: a one-off success, a network failure, or unverified input is first kept as evidence awaiting analysis, and the decision whether to update is made only after similar trajectories have accumulated. Batch processing makes stable patterns easier to identify and can take advantage of idle compute and low-cost models suited to organizing tasks.</p>",
+   "lines": [
+    387,
+    387
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A typical cycle has five steps:</p>",
+   "lines": [
+    389,
+    389
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Trigger.</strong> When the scheduled time arrives, or the number of new trajectories, storage use, or error frequency reaches a threshold, queue the consolidation job. Before starting, check whether a more urgent online task is waiting for the same resources; if so, postpone the consolidation.</li></ol>",
+   "lines": [
+    391,
+    391
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Inspect existing capabilities.</strong> Read the formal knowledge, Prompt, and Skill directories and their versions, and confirm the existing capabilities and the modification permissions of each component.</li></ol>",
+   "lines": [
+    392,
+    392
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Collect and consolidate.</strong> Extract new signals from recently evaluated trajectories, merge duplicate content, mark conflicts and applicability conditions, and generate local patches.</li></ol>",
+   "lines": [
+    393,
+    393
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Validate and approve.</strong> Have the new and old versions each handle three kinds of tasks: new tasks similar to the original cases, tasks the old version already got right, and tasks involving safety restrictions. High-risk changes are approved by a person.</li></ol>",
+   "lines": [
+    394,
+    394
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li><strong>Prune and index.</strong> Update the retrieval index, set a status for expired content, archive or delete low-value content, and keep sources and recoverable versions.</li></ol>",
+   "lines": [
+    395,
+    395
+   ]
+  }
+ ]
+}

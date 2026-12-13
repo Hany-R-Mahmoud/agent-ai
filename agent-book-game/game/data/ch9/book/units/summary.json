@@ -1,0 +1,38 @@
+{
+ "id": "summary",
+ "heading": "Chapter Summary",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A failed trajectory tells us where to look. To decide what to change, we also need to know which facts the assistant had at the time and which version of the rules it used. If facts were missing, add knowledge; if it knew the facts but kept skipping the same step, write that step into a Prompt or Skill; if the conditions and the outcome can be described precisely, hand the job to a program. Only judgments that are hard to capture in any of these ways are worth considering for parameter training. I tend to try first the changes whose scope of impact can be pinned down and that are easy to undo.</p>",
+   "lines": [
+    440,
+    440
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How does a correction made in a single conversation become a capability of the next version of the Agent? Online operation first saves the raw record, and offline analysis then proposes a change. Independent boundary cases check whether errors of the same kind have decreased, and tasks that were previously solved check whether existing capabilities have been preserved. This is the role of <strong>experiment and feedback</strong> in the discovery loop of Chapter 1. Changes that pass verification are then released, with the previous version kept for rollback; outdated experience is cleaned out regularly so that old and new rules are not retrieved at the same time.</p>",
+   "lines": [
+    442,
+    442
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Even &quot;how to explore&quot; can be changed. Historical discovery trees record the branches tried at the time and their results, and can be used to compare strategies of digging deeper, switching to another branch, and reallocating the budget. Once a strategy under test heads down a branch that no one tried in the past, replay has no result to judge it by, and a separate online experiment is needed. The easier a task's results are to check, the better suited it is to frequent modification of this kind. In research and strategic planning, whether a problem is worth pursuing and what counts as progress still have to be judged by people.</p>",
+   "lines": [
+    444,
+    444
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If finding problems, proposing changes, and reviewing results are assigned to different Agents, a new difficulty arises: how does the reviewer know that the material it sees is exactly the version the proposer based its change on? The next chapter begins with the task of having several people translate a technical book.</p>",
+   "lines": [
+    446,
+    446
+   ]
+  }
+ ]
+}

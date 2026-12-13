@@ -1,0 +1,57 @@
+[
+  {
+    "id": "C9-room-signaldesk",
+    "nameKey": "room.C9-room-signaldesk",
+    "title": "Signal Desk",
+    "steps": [
+      "C9-S001",
+      "C9-S011"
+    ],
+    "art": "ch9-signaldesk.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C9-room-rulesdesk",
+    "nameKey": "room.C9-room-rulesdesk",
+    "title": "Rules Desk",
+    "steps": [
+      "C9-S012",
+      "C9-S022"
+    ],
+    "art": "ch9-rulesdesk.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C9-room-workshop",
+    "nameKey": "room.C9-room-workshop",
+    "title": "Workshop",
+    "steps": [
+      "C9-S023",
+      "C9-S041"
+    ],
+    "art": "ch9-workshop.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C9-room-loopyard",
+    "nameKey": "room.C9-room-loopyard",
+    "title": "Loop Yard",
+    "steps": [
+      "C9-S042",
+      "C9-S049"
+    ],
+    "art": "ch9-loopyard.webp",
+    "placeholder": true
+  },
+  {
+    "id": "C9-room-gateroom",
+    "nameKey": "room.C9-room-gateroom",
+    "title": "Gate Room",
+    "steps": [
+      "C9-S050",
+      "C9-S065"
+    ],
+    "art": "ch9-gateroom.webp",
+    "placeholder": true
+  }
+]

@@ -1,0 +1,33 @@
+{
+ "id": "exp92",
+ "heading": "Experiment 9-2: Escalation Rules from Failures",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 9-2 ★★: Deriving Escalation and Tool-Use Rules from τ²-bench Failure Trajectories</strong></p>",
+   "lines": [
+    144,
+    144
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Reuse the telecom environment from Chapter 7, keeping the derivation set and the transfer set separate. First run a weaker model to collect failed trajectories, then have a model generate rules and append them to the original policy. Compare the original version with the two evolved versions on the transfer set; the three arms differ only in the policy file, and the user simulator is held constant.</p>",
+   "lines": [
+    146,
+    146
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the baseline, 104 tasks involved an escalation, versus 111 in the second version; a task counts as soon as it escalates once. Mistaken calls to user-side tools are counted per call and fall from 1,049 to 163. Another metric counts calls in which at least one argument is an empty string; it falls from 904 to 174. Calls made with no arguments at all are not counted by this metric. Each strategy was run only once on each task.</p>",
+   "lines": [
+    148,
+    148
+   ],
+   "quote": true
+  }
+ ]
+}

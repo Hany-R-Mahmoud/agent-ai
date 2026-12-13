@@ -1,0 +1,82 @@
+{
+ "id": "plugin-case",
+ "heading": "Case: Plugin-Based Updates in DeepSeek Harness",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>DeepSeek Harness (<code>dsh</code>) uses an &quot;everything is a plugin&quot; architecture, with Cordis providing the composition mechanism underneath.<sup class=\"fn\" data-fn=\"dsh-2026\"></sup> Model adapters, tool registries, session logs, and the Agent's main loop can all be configured and replaced as plugins. Continual evolution therefore raises a concrete software problem: when a component changes at runtime, how do we clean up its old resources and keep the other components that depend on it working correctly?</p>",
+   "lines": [
+    241,
+    241
+   ],
+   "notes": [
+    "dsh-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Cordis splits this problem into two dimensions. <strong>Temporal composability</strong> concerns recovery after a component is removed: resource allocations, event registrations, and context modifications each need a corresponding undo procedure. <strong>Spatial composability</strong> concerns dependencies: a component declares which services it needs, and the runtime coordinates its activation and deactivation as those dependencies appear, disappear, or change.<sup class=\"fn\" data-fn=\"cordis-2026\"></sup></p>",
+   "lines": [
+    243,
+    243
+   ],
+   "notes": [
+    "cordis-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, a tool plugin registers an event listener and also depends on a model service. When the plugin is replaced, the old listener must be removed so that a single event is not handled twice; when the model service is temporarily unavailable, the dependent component must stop the related work and be reactivated once the service recovers. The first problem concerns the lifecycle of resources and side effects; the second concerns the lifecycle of dependencies.</p>",
+   "lines": [
+    245,
+    245
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Without a unified mechanism, each component has to handle loading, unloading, and dependency changes on its own, and even a local replacement can break its callers. If every update requires restarting the whole process, it also interrupts tasks in progress and adds the work of recovering state.</p>",
+   "lines": [
+    247,
+    247
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Cordis uses <strong>revertible effects</strong> to describe context transformations that carry an inverse operation, which the runtime stores and executes for cleanup; it uses <strong>reactive coeffects</strong> to describe a component's requirements on its environment, coordinating component state as the context changes. A unified context mechanism further coordinates the interactions among multiple components running interleaved.<sup class=\"fn\" data-fn=\"cordis-2026\"></sup></p>",
+   "lines": [
+    249,
+    249
+   ],
+   "notes": [
+    "cordis-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This design reduces the need for a full restart on every local update. In my view, composability directly determines whether a system can keep accepting self-modification: after the model writes a correct patch, the runtime must still load and unload components, coordinate dependencies, and resume tasks.</p>",
+   "lines": [
+    251,
+    251
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Plugins also need to work together with permissions and the release process. The <code>dsh</code> dynamic runner manages in-process plugins along with their versions, startup, shutdown, and authorization, while persistent plugins are maintained through a dedicated installation-management process.<sup class=\"fn\" data-fn=\"dsh-2026\"></sup></p>",
+   "lines": [
+    253,
+    253
+   ],
+   "notes": [
+    "dsh-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Plugin updates also affect the cost of context. When tool definitions or prompt fragments change, the portion of subsequent requests shared with an existing cached prefix may become shorter.</p>",
+   "lines": [
+    255,
+    255
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "exp99",
+ "heading": "Experiment 9-9: Is the Agent Continually Evolving?",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 9-9 ★★★: Evaluating Whether an Agent Is Continually Evolving</strong></p>",
+   "lines": [
+    348,
+    348
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Compare static memory, append-only memory, and versioned memory that supports replacement and retirement. First let the Agent receive feedback on a set of tasks, then in turn change the task phrasing, update the rules, and test existing capabilities.</p>",
+   "lines": [
+    350,
+    350
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Record performance on four aspects—remembering, transfer, updating, and retention: whether new tasks can use relevant experience, whether the new version is adopted after a rule changes, and whether old tasks can still be completed.</p>",
+   "lines": [
+    352,
+    352
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>These experiments ran three seeds for each of the three memory schemes, each run working through 14 tasks in sequence, for a total of 126 model calls. The append-only and replaceable groups both averaged 100% accuracy on the transfer tasks. Looking only at that column, one would conclude that the two approaches are no different. When the baggage allowance changed from 20 kg to 23 kg, both groups answered wrong the first time they were asked about the new allowance. After receiving that feedback, the replaceable group rewrote the rule and answered 23 kg the second time; the append-only group still answered 20 kg. As a result, the replaceable group got only half of the two rule-change questions right, yet reached 100% when later checked on whether the new rule had superseded the old one, while the append-only group's replacement accuracy was 0. Refunds and identity verification kept their old rules, and both groups retained 100% of those existing capabilities.</p>",
+   "lines": [
+    354,
+    354
+   ],
+   "quote": true
+  }
+ ]
+}

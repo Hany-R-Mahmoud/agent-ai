@@ -1,0 +1,153 @@
+{
+ "source": "chapter9/README.en.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+ "labs": [
+  {
+   "id": "trajectory-verifier",
+   "title": "Trajectory Verifier",
+   "unit": "exp91",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter9/trajectory-verifier",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 49,
+   "stars": 2,
+   "sourceExperiments": [
+    "9-1"
+   ],
+   "description": "Score customer-service trajectories on outcome, process and quality, with evidence and a confidence level for each verdict."
+  },
+  {
+   "id": "tau2-escalation-experience",
+   "title": "Escalation Rule Derivation",
+   "unit": "exp92",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter9/tau2-escalation-experience",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 144,
+   "stars": 2,
+   "sourceExperiments": [
+    "9-2"
+   ],
+   "description": "Derive escalation and tool-use rules from 19 failed telecom trajectories and compare three policies on 114 held-out tasks."
+  },
+  {
+   "id": "prompt-auto-optimization",
+   "title": "Prompt Patch Optimizer",
+   "unit": "exp93",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter9/prompt-auto-optimization",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 152,
+   "stars": 2,
+   "sourceExperiments": [
+    "9-3"
+   ],
+   "description": "Generate minimal prompt patches from failed trajectories and control release with a boundary set and a retention set."
+  },
+  {
+   "id": "browser-use-rpa",
+   "title": "Browser Workflow Compiler",
+   "unit": "exp95",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter9/browser-use-rpa",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 205,
+   "stars": 3,
+   "sourceExperiments": [
+    "9-5"
+   ],
+   "description": "Compile browser trajectories into workflows with state predicates and verify them by reset and replay."
+  },
+  {
+   "id": "self-modifying-agent",
+   "title": "Self-Modifying Agent",
+   "unit": "exp96",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter9/self-modifying-agent",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 221,
+   "stars": 3,
+   "sourceExperiments": [
+    "9-6"
+   ],
+   "description": "Let repeated failures trigger retry and circuit-breaker patches with regression tests, canary rollout and rollback."
+  },
+  {
+   "id": "harness-safety-gate",
+   "title": "Confirmation Gate",
+   "unit": "exp97",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter9/harness-safety-gate",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 229,
+   "stars": 2,
+   "sourceExperiments": [
+    "9-7"
+   ],
+   "description": "Evolve a confirmation gate for high-risk operations from user corrections and audits."
+  },
+  {
+   "id": "hermes-self-evolution",
+   "title": "Hermes Self-Evolution",
+   "unit": "exp98",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter9/hermes-self-evolution",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 303,
+   "stars": 3,
+   "sourceExperiments": [
+    "9-8"
+   ],
+   "description": "Follow a run where Hermes reads the book and its own source, then improves itself through repeated review rounds."
+  },
+  {
+   "id": "self-evolution-eval",
+   "title": "Evolution Evaluation",
+   "unit": "exp99",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter9/self-evolution-eval",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 348,
+   "stars": 3,
+   "sourceExperiments": [
+    "9-9"
+   ],
+   "description": "Measure learning, transfer, rule change and retention for static, append-only and versioned memory."
+  },
+  {
+   "id": "self-evolving-tools",
+   "title": "Self-Evolving Tools",
+   "unit": "branch-patches",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter9/self-evolving-tools",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 219,
+   "stars": 0,
+   "sourceExperiments": [],
+   "description": "See an Alita-style Agent find, wrap and reuse a new tool when a task needs one."
+  },
+  {
+   "id": "ai-style-skill",
+   "title": "Writing Style Skill",
+   "unit": "clarify-skill",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter9/ai-style-skill",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 172,
+   "stars": 0,
+   "sourceExperiments": [],
+   "description": "Read a supplementary writing Skill that keeps a style across tasks."
+  },
+  {
+   "id": "prompt-distillation",
+   "title": "Prompt Distillation",
+   "unit": "parameters",
+   "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter8/prompt-distillation",
+   "optional": true,
+   "runsOutsideTheGame": true,
+   "bookLine": 267,
+   "stars": 0,
+   "sourceExperiments": [],
+   "description": "Turn a long prompt into model behavior with training, a Chapter 8 project that parameter updates build on."
+  }
+ ]
+}

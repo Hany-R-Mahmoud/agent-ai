@@ -1,0 +1,34 @@
+{
+  "chapter": "ch9",
+  "family": "run-loop",
+  "answers": [
+    {
+      "id": "C9-S026-1",
+      "completed": false,
+      "calls": 12,
+      "stoppedBy": null,
+      "final": {
+        "recipient": "done",
+        "subject": "done",
+        "body": "start",
+        "attachment": "done",
+        "cc": "done",
+        "signature": "done"
+      }
+    },
+    {
+      "id": "C9-S026-2",
+      "completed": true,
+      "calls": 15,
+      "stoppedBy": null,
+      "final": {
+        "recipient": "done",
+        "subject": "done",
+        "body": "done",
+        "attachment": "done",
+        "cc": "done",
+        "signature": "done"
+      }
+    }
+  ]
+}

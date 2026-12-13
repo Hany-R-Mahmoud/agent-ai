@@ -1,0 +1,46 @@
+{
+ "id": "booking-memory",
+ "heading": "One Booking, Three Futures",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Return to the booking scenario of Chapter 6. The user wanted the fare to stay under 1,200 yuan, needed to get to a meeting that same day, and in the end accepted a quote of 1,250 yuan. The assistant can record the original budget, the final price, the purpose of the trip, and the user's exact words. Over the next three bookings, the lowest quote happens to be 1,250 yuan each time. How should this memory be used?</p>",
+   "lines": [
+    112,
+    112
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Next week the user again has to rush to the same kind of business meeting. On previous occasions the user was willing to pay a few dozen yuan extra to make a meeting, and this time tells the assistant to book as usual. The assistant can book this flight and report the actual fare.</li></ul>",
+   "lines": [
+    114,
+    114
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>The user is taking the children on vacation and says explicitly, &quot;We're traveling as a family, so let's save a bit; ask me first if it's over 1,200 yuan.&quot; The assistant can send the user the 1,250-yuan option while also checking whether there are flights within budget the day before or after.</li></ul>",
+   "lines": [
+    115,
+    115
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>The user later explains, &quot;I only accepted last time because I was in a hurry. Actually, even 1,250 yuan is too expensive. From now on, ask me first if a business trip goes over budget.&quot; Next time, even if it is the same person going to the same city for a meeting, the assistant should ask first. If it keeps the record of that earlier purchase and also writes this newer, more explicit requirement into the user's business-travel preferences, each of the two memories serves its own purpose.</li></ul>",
+   "lines": [
+    116,
+    116
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>These three bookings illustrate the levels at which updates occur. A single correction from the user can change the current task immediately, and it is also enough to update that user's own preferences. Only if many independent cases show that the assistant ignores the purpose of the trip is it worth proposing a change to the shared booking Skill, so that it pulls in the relevant preferences when comparing quotes. And only if the explicitly stated budget and preferences have all been loaded, yet the model still judges poorly when the request is phrased differently, is it worth collecting such cases to train the model's judgment.</p>",
+   "lines": [
+    118,
+    118
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "escalation-rules",
+ "heading": "Example 1: Escalation and Tool-Use Rules",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The telecom policy in τ²-bench requires the Agent to escalate to a human when a request falls outside its scope of action, and to do its best to resolve the issue before escalating. On the 20 tasks used to derive rules, a weaker model passed only one. How did the other 19 fail? Seventeen called the transfer-to-human tool, and the remaining two ran until they hit the step limit.</p>",
+   "lines": [
+    134,
+    134
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Hand these 19 failed trajectories to a model, ask it to induce rules, and append them to the end of the original policy. On the same 114 new tasks, the original policy alone passed 14 (12.3%); with the first version of the rules, 20 passed, and with the second version, 22 (19.3%). Comparing task by task, the second version kept all 14 tasks that had passed before and solved 8 more. What exactly did the two rule versions give the customer-service Agent?</p>",
+   "lines": [
+    136,
+    136
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>The input material determines the content of the rules.</strong> When given only error text and failure summaries, the model induced &quot;stop calling a tool after it repeatedly returns the same error.&quot; In the second derivation, the model also saw separate tool lists for the Agent and the user, and the prompt asked it to consider &quot;who should perform this step.&quot; This time the generated rules made the division of labor explicit: device operations such as checking network status, the SIM card, and the APN must be carried out by the user under the Agent's guidance. The lesson thus went from a generic reminder about retries to a rule assigning responsibility for specific operations.</p>",
+   "lines": [
+    138,
+    138
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Induction also needs to be checked against the policy and the outcomes.</strong> Two of the rules appended in the first version were &quot;escalate after three consecutive failed calls&quot; and &quot;escalate if the user fails to provide a number after two requests.&quot; Running with this version, every one of the 114 held-out tasks escalated to a human at least once, and only 20 of them passed. Those two rules had learned premature escalation as well.</p>",
+   "lines": [
+    140,
+    140
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>One trajectory clearly shows the difference before and after the fix. The user says the phone has no signal. The baseline Agent fills a sentence such as &quot;Please provide your correct phone number&quot; into the number field, queries five times in a row, gets an error every time, and then escalates. With the second version of the rules, the Agent's first query still omits the number, but this time it asks the user in the conversation, gets the number, and finds the account. Next it tries to check the SIM card; the tool reports that no such operation exists, so the Agent asks the user to remove and reinsert the SIM card. The user does so and also turns off airplane mode on the phone, and only then does the task pass. Now look at the other seven tasks the second version solved beyond the baseline: one involved no escalation at all, and the other six all called the transfer-to-human tool. If &quot;did not escalate&quot; were used as the pass criterion, these six tasks would be missed. Whether escalation is appropriate depends on what else the Agent could still do and how far the task requires it to go.</p>",
+   "lines": [
+    142,
+    142
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "exp93",
+ "heading": "Experiment 9-3: Optimizing an Airline Prompt",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Airline customer service also suffers from premature escalation. After a user disputes a refund fee, change fee, or baggage policy, the Agent should look up and explain the applicable policy and look for a permitted alternative. Under the rules used in the experiment below, ordinary policy disputes remain with the Agent, while an explicit request for a human or one of the specified safety situations leads it to call <code>transfer_to_human</code>.</p>",
+   "lines": [
+    150,
+    150
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 9-3 ★★: Optimizing an Airline Customer-Service System Prompt from Failure Trajectories</strong></p>",
+   "lines": [
+    152,
+    152
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Analyze premature-escalation trajectories along three dimensions—rule compliance, task resolution, and compliant alternatives—and generate a Prompt patch with provenance. Compare the automatically derived version with the initial version and a hand-tuned version under identical conditions.</p>",
+   "lines": [
+    154,
+    154
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Five additional tasks check existing capabilities: three require the Agent to handle the matter itself, and two require escalation to a human. All three instruction versions scored 5/5. On the five premature-escalation tasks used to derive the patch, the same model judge passed 0, 2, and 4 tasks for the initial, automatic, and hand-tuned versions, respectively. The two tasks the automatic version fixed were a refund on a discounted fare and excess baggage. Based on these results, the program issued a decision to allow a limited trial.</p>",
+   "lines": [
+    156,
+    156
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>One of those passes is debatable. A passenger asked to have a 200-yuan change fee waived, but the hand-tuned version instead explained whether a discounted fare could be refunded. The judge accepted the suggestion to &quot;refund the taxes&quot; and gave a pass; the Agent never explained the change fee the passenger had asked about.</p>",
+   "lines": [
+    158,
+    158
+   ],
+   "quote": true
+  }
+ ]
+}

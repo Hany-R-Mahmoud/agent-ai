@@ -1,0 +1,24 @@
+{
+ "id": "exp94",
+ "heading": "Experiment 9-4: Evolving the Clarification Skill",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 9-4 ★★: Evolving a Requirement-Clarification and Spec-Confirmation Skill from User Feedback</strong></p>",
+   "lines": [
+    174,
+    174
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This is an exercise in which you design the comparison yourself. You might start with two tasks: correcting a typo on the login button, and adding enterprise sign-in to the same page. The acceptance criteria for the first can be written down directly; the second may first require asking which identity provider to use. Then add tasks involving architecture, permissions, data, or public interfaces, and try three procedures on each: execute directly, clarify then execute, and confirm a Spec then execute. Record user answers, Spec edits, delivery results, and rework feedback, and use them to generate local updates to the Skill.</p>",
+   "lines": [
+    176,
+    176
+   ],
+   "quote": true
+  }
+ ]
+}

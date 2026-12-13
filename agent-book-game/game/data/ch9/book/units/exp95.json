@@ -1,0 +1,33 @@
+{
+ "id": "exp95",
+ "heading": "Experiment 9-5: Workflows from Browser Trajectories",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 9-5 ★★★: Generating Verifiable Workflows from Browser Trajectories</strong></p>",
+   "lines": [
+    205,
+    205
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Generate a workflow with parameters and state checks from a successful trajectory, and compare it with a baseline that explores from scratch every time on completion rate, model calls, and elapsed time. Then change the page structure, or construct a state in which the click succeeds but the task is never submitted, and check whether the program detects the invalidation and falls back.</p>",
+   "lines": [
+    207,
+    207
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In this experiment on a local mail site, the initial exploration made 4 model calls and the parameterized replay made 0, taking about 5.31 seconds and 4.45 seconds, respectively. The replay also ran into two kinds of faults: in one, the server refused to send because the body was empty; in the other, the request was accepted but the message was never saved. The version that checked only &quot;the click was performed&quot; reported success falsely both times, while the version that checked the post-submission state identified both failures.</p>",
+   "lines": [
+    209,
+    209
+   ],
+   "quote": true
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "opening",
+ "heading": "Chapter opening",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>An Agent can complete an unfamiliar, complex task on its first attempt and yet, after handling many similar tasks, keep repeating the same mistake. For it to keep improving through everyday work the way a new employee does, the system must turn operational experience into capabilities it can use later: record the outcome, find the cause of the problem, devise a fix, and then verify that the fix works on new tasks. <strong>In my view, learning from experience and evolving continually is becoming one of the most important capabilities an Agent can have.</strong> It calls for engineering work in application systems, and it also deserves to be a research priority for the next generation of models.</p>",
+   "lines": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A deployed model normally keeps its parameters unchanged after an inference. The in-context learning, state maintenance, and compression of Chapter 2 help it adjust within the current task; the memory and knowledge bases of Chapter 3 let information persist across tasks. Learning from experience goes one step further and requires comparing many runs: which steps the successful trajectories share, what the failed ones are missing, and which tool versions and task conditions a given practice applies to.</p>",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose the system has stored a hundred booking trajectories. It can retrieve any one of those episodes on demand. But to arrive at a lesson such as &quot;check the special-meal deadline before booking,&quot; it must compare why some bookings succeeded and others failed, check the airline and timing conditions, and then test the practice on new tasks. Recording and retrieval let an Agent recall what happened; comparison, generalization, and verification help it form practices it can reuse. Only through this kind of accumulation does an Agent gradually move from being clever to being proficient.</p>",
+   "lines": [
+    7,
+    7
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Continual learning</strong> studies how a system can keep learning from new tasks and new data while retaining the capabilities it already has. Agents bring this problem into everyday interaction: feedback comes from users, tools, and the environment, and user satisfaction, task completion, and procedural compliance may point to different conclusions. In my view, a central difficulty of continual learning for Agents is that in everyday work almost no one marks each step as right or wrong, so the system must decide for itself which feedback to trust. Once unverified feedback is written into a rule or used for training, a wrong attribution affects later tasks. Such errors also persist: a misrecorded preference affects the next booking, and training a model on wrong feedback can make it fail even tasks it used to get right.</p>",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This book uses <strong>continual evolution</strong> to describe the process by which an entire Agent system updates itself from experience, across four carriers: knowledge, instructions, programs, and model parameters. Periodic training of the foundation model supplies general capabilities; the Agent's experience updates handle specific business rules, tool changes, and local strategies. These local changes happen constantly, and waiting for the next round of foundation-model training is often too slow for the business.</p>",
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>At this stage, I advocate building a verifiable learning system around the model first: let experience that can be stated explicitly shape later behavior through knowledge, instructions, and programs, and send material suited to parameter learning into post-training. Every update first goes through regression evaluation on a new version, and only after it passes release checks do later tasks use that version.</p>",
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The earlier chapters have already introduced the main components of this system: Chapter 2 organizes task state, Chapter 3 stores and retrieves knowledge, Chapter 5 creates tools and modifies systems through code, Chapter 7 evaluates outcomes, and Chapter 8 updates model parameters. Figure 9-1 connects these components. The episode in which a special meal was missed is evaluated and becomes a rule that will be applied at the next booking.</p>",
+   "lines": [
+    15,
+    15
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch9/fig9-1.svg\" width=\"900\" height=\"758\" alt=\"Figure 9-1: Overall Loop of Continual Agent Evolution\" loading=\"lazy\"><figcaption>Figure 9-1: Overall Loop of Continual Agent Evolution</figcaption></figure>",
+   "lines": [
+    17,
+    17
+   ],
+   "w": 900,
+   "h": 758
+  }
+ ]
+}

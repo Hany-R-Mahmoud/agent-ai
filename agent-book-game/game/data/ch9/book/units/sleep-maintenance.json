@@ -1,0 +1,84 @@
+{
+ "id": "sleep-maintenance",
+ "heading": "Forgetting and Capability Maintenance",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Claude Code maintains a short memory index, <code>MEMORY.md</code>, for each project, along with detail files split by topic. At the start of a session it loads the beginning of the index up to a length limit, and reads topic files when details are needed. When the index nears its capacity limit, moving details into the corresponding topics and merging duplicate entries lets the limited context keep holding the most useful information. Its automatic memory accumulates mainly through work during sessions, illustrating how layered loading and active organization work together.<sup class=\"fn\" data-fn=\"claude-code-memory\"></sup></p>",
+   "lines": [
+    397,
+    397
+   ],
+   "notes": [
+    "claude-code-memory"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Hermes divides long-term information among several carriers: <code>MEMORY.md</code>, which records the environment and conventions; <code>USER.md</code>, which stores user preferences (each of the two files has a capacity limit); SQLite/FTS5-based search over past sessions; Skills loaded on demand; and optional external memory services. Session search returns the original messages, so later analysis retains a traceable basis. Tasks involving complex tool operations, error recovery, or user corrections can supply material for reviewing Skills; whether writes require approval is controlled by the runtime configuration. A separate Curator manages the usage, staleness, and archival status of Skills: fixed rules prune invalid content, and optional model-based merging handles rewriting and deduplication. A snapshot is saved before content is merged, and archived content can be restored, making it easy to undo an inappropriate consolidation.<sup class=\"fn\" data-fn=\"hermes-memory\"></sup></p>",
+   "lines": [
+    399,
+    399
+   ],
+   "notes": [
+    "hermes-memory"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>As experience accumulates, maintenance work gradually expands from &quot;adding content&quot; to &quot;keeping content valid.&quot; Duplicate documents interfere with retrieval, conflicting rules increase the burden of decision-making, and repeated parameter updates can erode existing capabilities. I therefore regard merging, retirement, and revalidation as routine work in continual evolution. Only appending experience makes the burden of retrieval and instruction following grow along with it, gradually canceling out the gains from learning. Offline consolidation can be put into practice as six tasks:</p>",
+   "lines": [
+    401,
+    401
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Merge duplicate experience, keeping the sources and version relationships of each.</li></ul>",
+   "lines": [
+    403,
+    403
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Move domain-specific local rules into the corresponding Skills, so that the global Prompt concentrates on shared requirements.</li></ul>",
+   "lines": [
+    404,
+    404
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Organize the structure of Prompts and Skills so that trigger conditions, steps, and completion criteria are easy to find.</li></ul>",
+   "lines": [
+    405,
+    405
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Revalidate tools that have gone unused for a long time, and update their interface and dependency information.</li></ul>",
+   "lines": [
+    406,
+    406
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Move knowledge overturned by new evidence out of the default retrieval scope, keeping the necessary historical records.</li></ul>",
+   "lines": [
+    407,
+    407
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li>Maintain parameter versions according to regression results; when accumulated effects need to be cleared out, retrain LoRA from the original base model and compare it with the existing version.</li></ul>",
+   "lines": [
+    408,
+    408
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "update-method",
+ "heading": "From Updating Artifacts to Optimizing the Update Method",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When one refund policy changes, updating the corresponding entry in the knowledge base is enough. But if the same exception gets deleted every time the knowledge base is reorganized, what needs fixing is the method for organizing entries. Knowledge, instructions, programs, and parameters tell us where experience is stored; which layer to fix depends on where in the process the error occurs. Sometimes only one memory needs changing; at other times the change belongs in the steps that construct context, the entire workflow, the Harness, or even the optimizer that drafts the modifications.<sup class=\"fn\" data-fn=\"weng-harness-2026\"></sup></p>",
+   "lines": [
+    273,
+    273
+   ],
+   "notes": [
+    "weng-harness-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>I treat local updates as the default choice: adding one rule to a prompt or one exception to an experience document makes it easy to check the impact and roll back. As entries accumulate, the management method also needs to improve so that the details of existing experience are preserved. For example, when an entire document is rewritten again and again, a rare but important exception may gradually disappear, and several conditions may be compressed into an overly broad principle. Agentic Context Engineering (ACE) organizes context as entries with stable identifiers; generation, reflection, and curation modules propose incremental changes, which deterministic logic then merges and deduplicates.<sup class=\"fn\" data-fn=\"ace-2026\"></sup> This lets each lesson and its source be maintained entry by entry.</p>",
+   "lines": [
+    275,
+    275
+   ],
+   "notes": [
+    "ace-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Meta Context Engineering (MCE) goes further and separates content updates from updates to the management method, placing them in two loops. The inner loop constructs the task context under the existing method; the outer loop adjusts operations such as search, selection, filtering, and formatting based on execution and verification results.<sup class=\"fn\" data-fn=\"mce-2026\"></sup> For instance, the inner loop selects material for the current task, while the outer loop compares different material-selection strategies and keeps the version that performs better on later tasks.</p>",
+   "lines": [
+    277,
+    277
+   ],
+   "notes": [
+    "mce-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Workflows and the Harness can also become objects of optimization. AFlow represents multiple LLM calls and their control flow as a code graph and searches over combinations using execution feedback.<sup class=\"fn\" data-fn=\"aflow-2025\"></sup> Meta-Harness has a Coding Agent combine source code, scores, and trajectories to modify the implementation of how information is stored, retrieved, and presented.<sup class=\"fn\" data-fn=\"meta-harness-2026\"></sup> The code-generation capability of Chapter 5 thus enters a search process of repeated evaluation: only by comparing what each version changed and how it scored can we decide which version to continue from in the next round.</p>",
+   "lines": [
+    279,
+    279
+   ],
+   "notes": [
+    "aflow-2025",
+    "meta-harness-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To pin down where an improvement actually came from, the research environment must first allow you to change just one layer. When I have had Agents set up training environments themselves, they often spent their time matching CUDA and PyTorch versions, and multiple tasks contended for the same GPU. RSIGym turns training, inference, trajectory sampling, evaluation, and sandboxing into reusable services, so that research Agents can refocus on experimental design. It provides three controlled conditions: when only training data is changed, the training setup and Harness are fixed; when only the Harness is changed, the model weights are fixed; and in joint improvement, both can be adjusted under the same initial model and evaluation protocol.<sup class=\"fn\" data-fn=\"ch9-rsigym\"></sup></p>",
+   "lines": [
+    281,
+    281
+   ],
+   "notes": [
+    "ch9-rsigym"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, the assistant first changes directory in the terminal, but the second command cannot find the files in that directory. If the two calls each started their own shell, changing the Harness so that they share a single session preserves the working directory, and the model weights need not be touched.</p>",
+   "lines": [
+    283,
+    283
+   ]
+  }
+ ]
+}

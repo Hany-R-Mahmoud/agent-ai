@@ -1,0 +1,47 @@
+{
+ "id": "instruction-places",
+ "heading": "Encoding Experience as Instructions",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>If the assistant keeps going wrong at the same step even when handed the right material every time, and an experienced person could describe in one sentence how to make the judgment, it is worth trying to write an instruction. Experience documents are reference material for the assistant; the system Prompt expresses behavioral requirements that hold across tasks; a Skill loads a local procedure for a particular domain or tool; and hard constraints such as permissions are enforced by the Harness. Placing a change in the right location determines which future tasks it will affect.</p>",
+   "lines": [
+    122,
+    122
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Andrej Karpathy uses the term <strong>System Prompt Learning</strong> to describe one way of updating from experience: after the model runs into a problem, it writes down a reminder for future tasks.<sup class=\"fn\" data-fn=\"karpathy-system-prompt-learning\"></sup> DSPy<sup class=\"fn\" data-fn=\"dspy-2023\"></sup> optimizes instructions and examples on a development set, OPRO<sup class=\"fn\" data-fn=\"opro-2023\"></sup> drafts new prompts from previously tried prompts and their scores, and GEPA<sup class=\"fn\" data-fn=\"gepa-2025\"></sup> uses trajectory feedback to propose and filter prompt changes. All of these methods rewrite instructions based on run results and then compare the new and old versions on development tasks, which makes them well suited to offline batch optimization.</p>",
+   "lines": [
+    124,
+    124
+   ],
+   "notes": [
+    "karpathy-system-prompt-learning",
+    "dspy-2023",
+    "opro-2023",
+    "gepa-2025"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For production updates, I prefer a minimal diff with provenance that retains the triggering cases, the reason for the change, and the previous version. A local patch disturbs existing rules less and makes it easy to withdraw a single change if performance regresses.</p>",
+   "lines": [
+    126,
+    126
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How do we know a new instruction has really fixed the earlier mistake? Suppose a user points to a misfiled message and says, &quot;This is a client replying to me. Why was it filed as a newsletter too?&quot; The open-source email assistant Inbox Zero provides a dry-run tool for this. After the rules are revised, the assistant can fetch the original message by its email ID, rerun the judgment with the rules currently enabled for that account, and see which rules would match, why, and what label it would apply or which folder it would move the message to. This step only shows the intended actions: the mailbox stays as it is, and no reply draft is generated.<sup class=\"fn\" data-fn=\"ch9-inboxzero\"></sup> Now try again with a genuine newsletter: the client's message stays in the inbox and the newsletter is still filed as usual. Together, the two messages show whether the change has preserved the existing classification boundary.</p>",
+   "lines": [
+    128,
+    128
+   ],
+   "notes": [
+    "ch9-inboxzero"
+   ]
+  }
+ ]
+}

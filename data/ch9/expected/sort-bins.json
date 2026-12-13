@@ -1,0 +1,78 @@
+{
+  "chapter": "ch9",
+  "family": "sort-bins",
+  "answers": [
+    {
+      "id": "C9-S008-1",
+      "assignments": {
+        "card-1": "knowledge",
+        "card-2": "knowledge",
+        "card-3": "prompt",
+        "card-4": "program",
+        "card-5": "program",
+        "card-6": "params",
+        "card-7": "prompt"
+      }
+    },
+    {
+      "id": "C9-S008-2",
+      "assignments": {
+        "card-1": "knowledge",
+        "card-2": "knowledge",
+        "card-3": "prompt",
+        "card-4": "program",
+        "card-5": "params",
+        "card-6": "prompt",
+        "card-7": "program"
+      }
+    },
+    {
+      "id": "C9-S020-1",
+      "assignments": {
+        "card-1": "skill",
+        "card-2": "skill",
+        "card-3": "harness",
+        "card-4": "harness",
+        "card-5": "model",
+        "card-6": "harness",
+        "card-7": "skill"
+      }
+    },
+    {
+      "id": "C9-S020-2",
+      "assignments": {
+        "card-1": "skill",
+        "card-2": "harness",
+        "card-3": "harness",
+        "card-4": "model",
+        "card-5": "skill",
+        "card-6": "model",
+        "card-7": "harness"
+      }
+    },
+    {
+      "id": "C9-S056-1",
+      "assignments": {
+        "card-1": "merge",
+        "card-2": "move",
+        "card-3": "revalidate",
+        "card-4": "retire",
+        "card-5": "retrain",
+        "card-6": "merge",
+        "card-7": "retire"
+      }
+    },
+    {
+      "id": "C9-S056-2",
+      "assignments": {
+        "card-1": "merge",
+        "card-2": "move",
+        "card-3": "revalidate",
+        "card-4": "retire",
+        "card-5": "retrain",
+        "card-6": "move",
+        "card-7": "revalidate"
+      }
+    }
+  ]
+}

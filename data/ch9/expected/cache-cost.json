@@ -1,0 +1,33 @@
+{
+  "chapter": "ch9",
+  "family": "cache-cost",
+  "answers": [
+    {
+      "id": "C9-S014-1",
+      "gains": [
+        "t3",
+        "t6",
+        "t9"
+      ],
+      "losses": [],
+      "rateAPct": 50,
+      "rateBPct": 80,
+      "netPct": 30
+    },
+    {
+      "id": "C9-S014-2",
+      "gains": [
+        "t2",
+        "t5",
+        "t8"
+      ],
+      "losses": [
+        "t3",
+        "t9"
+      ],
+      "rateAPct": 50,
+      "rateBPct": 60,
+      "netPct": 10
+    }
+  ]
+}

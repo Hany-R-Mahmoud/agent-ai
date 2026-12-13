@@ -1,0 +1,38 @@
+{
+ "id": "parameters",
+ "heading": "Encoding Experience in Parameters",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Knowledge, instructions, and programs are good at carrying information and rules that can be stated explicitly. Visual patterns in medical images, natural speech prosody, language style, and long-horizon decision habits also depend on representations that the model learns from large numbers of samples. For capabilities like these, which are hard to write down fully as rules, I turn the relevant experience into training material and use parameter updates to form reusable recognition and decision patterns. Adding a few more written reminders rarely covers how such capabilities vary.</p>",
+   "lines": [
+    263,
+    263
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A single task may also need several carriers at once. In editing Chinese quotation marks, a parser recognizes the syntactic boundaries of the document, a Skill explains the editing principles and exceptions, and parameter training improves judgments about scope across tasks. Distribution shifts in images caused by new equipment can be handled with LoRA or other fine-tuning methods, and language style can be updated through periodic preference training. The stability of a task affects how often and how expensively it is updated; the way a capability is itself represented determines which method to try first.</p>",
+   "lines": [
+    265,
+    265
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The training methods introduced in Chapter 8 plug directly into the loop of this chapter: verified demonstrations go into SFT, explicit preferences form paired data, and repeatable interactions with reliable rewards support RL.</p>",
+   "lines": [
+    267,
+    267
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How do we decide whether a lesson should move from instructions into parameters? Take a batch of tasks held out for testing and replay them twice: the first time, let the system retrieve and load instructions as usual; the second time, give the relevant instructions to the model directly. If the second run is clearly better, first check whether the system selected the wrong instructions or failed to load ones it should have. Only if the instructions were provided and the model still repeatedly makes the same wrong judgment under different phrasings is there reason to collect diverse demonstrations and test whether parameter training improves transfer. The two replays separate &quot;could not find the experience&quot; from &quot;could not apply the experience.&quot;</p>",
+   "lines": [
+    269,
+    269
+   ]
+  }
+ ]
+}

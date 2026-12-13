@@ -1,0 +1,48 @@
+{
+ "id": "three-layers",
+ "heading": "Three Layers of Trajectory Verification",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Which trajectories are worth learning from? If a customer-service Agent tells a user &quot;your refund has been processed,&quot; we first need to check how much money was actually refunded and whether the operation was compliant, and then whether the user could tell from that reply when the money would arrive. Figure 9-2 places these three checks side by side. They draw on the order record, the action log, and the Agent's exact words, respectively.</p>",
+   "lines": [
+    21,
+    21
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch9/fig9-2.svg\" width=\"900\" height=\"867\" alt=\"Figure 9-2: Three-Layer Trajectory Verification from Environmental Outcomes to an LLM Rubric\" loading=\"lazy\"><figcaption>Figure 9-2: Three-Layer Trajectory Verification from Environmental Outcomes to an LLM Rubric</figcaption></figure>",
+   "lines": [
+    23,
+    23
+   ],
+   "w": 900,
+   "h": 867
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Outcome verification checks what changed in the environment.</strong> A Coding Agent can run tests, type checks, and performance benchmarks; a refund Agent can query the order status and the actual refund amount. I usually build this layer first. If the model claims a full refund but the account shows only a partial one, it is the order record that tells you which operation to go back and examine.</p>",
+   "lines": [
+    25,
+    25
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Process verification checks whether the actions followed the task rules.</strong> After the tests pass, we still need to check whether protected test files were modified; when the Agent tells a user &quot;the refund will arrive within seven days,&quot; we still need to confirm that the refund was actually submitted and that the time frame has a basis. Permission tables, structured policies, and action records can be checked by programs; clauses that require interpreting context are judged together with the corresponding evidence.</p>",
+   "lines": [
+    27,
+    27
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Quality verification checks whether the deliverable meets the user's needs.</strong> Whether the customer-service reply is clear, whether an alternative fits the user's goal, and whether a research report captures the key evidence all affect the final result. Here we can use the LLM-as-a-Judge approach from Chapter 7: define a Rubric in advance and have the judge model give a score, a rationale, and evidence for each item.</p>",
+   "lines": [
+    29,
+    29
+   ]
+  }
+ ]
+}
