@@ -1,0 +1,36 @@
+{
+ "id": "contamination",
+ "heading": "Preventing Data Contamination",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Multi-source composition and purpose-built attachments.</strong> If a model can find the question and a ready-made answer in search results, how much retrieval and reasoning does one correct answer really demonstrate? GAIA uses multi-step lookup and purpose-built attachments to reduce that opportunity. For example, identify an astronaut from an astronomical image taken on a certain date, then look up the astronaut group they belong to, compare the time in orbit of its members, and finally output the surname and the number of minutes as specified. Semicolons, rounding, and thousands separators are all part of the answer convention. Purpose-made PDFs, audio, and images add further combinations of inputs. Public questions may end up in training material, so a separate set of items should be held back for evaluation only, with a record of which items have already been used for training.<sup class=\"fn\" data-fn=\"ch7-gaia-design\"></sup></p>",
+   "lines": [
+    225,
+    225
+   ],
+   "notes": [
+    "ch7-gaia-design"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Parameterized instances.</strong> AndroidWorld provides initialization, execution checks, and cleanup logic for tasks and generates different instances through parameters.<sup class=\"fn\" data-fn=\"ch7-androidworld-design\"></sup> For example, &quot;change the phone number for contact <code>[CONTACT_NAME]</code> to <code>[NEW_PHONE]</code>&quot; can vary the contact and the number while keeping the operational goal the same. Varying parameters checks whether the model acts on the current task; fixing some parameters and varying the rest also makes it easy to study the effect of a particular factor.</p>",
+   "lines": [
+    227,
+    227
+   ],
+   "notes": [
+    "ch7-androidworld-design"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Canary identifiers.</strong> Benchmark files can embed unique canary GUIDs that help uncover signs of data being copied or mixed into other corpora. Terminal-Bench's task files use this kind of marker. When judging a leak, also check whether the model has seen the identifier in the current context or in retrieval results, and combine that with data provenance tracing; finding a marker can trigger an investigation, but attributing training data requires further evidence.</p>",
+   "lines": [
+    229,
+    229
+   ]
+  }
+ ]
+}

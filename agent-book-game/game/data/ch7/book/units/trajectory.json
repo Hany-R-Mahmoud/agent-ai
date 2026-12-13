@@ -1,0 +1,117 @@
+{
+ "id": "trajectory",
+ "heading": "Checking Results Along the Run Trajectory",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The companion run selected five telecom tasks and ran each once, with GPT-4.1 mini as both the customer service Agent and the user simulator; four tasks passed. We first analyze the France roaming task above and then contrast it with a failed task.</p>",
+   "lines": [
+    50,
+    50
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-1 ★: Run τ²-bench and Trace Its Evolution from τ-bench</strong></p>",
+   "lines": [
+    52,
+    52
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>First read one task's user scenario, initialization actions, and scoring conditions, then run one complete interaction. Along the trajectory, mark the agent's queries, the user's actions, the state changes, and the acceptance results, and check which piece of information each judgment was based on.</p>",
+   "lines": [
+    54,
+    54
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>When comparing τ-bench with τ²-bench, focus on whether the user can change the environment through tools, and what coordination demands that places on the agent.</p>",
+   "lines": [
+    56,
+    56
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>When you look at Figure 7-2, first find who can turn off the phone's airplane mode, then find who can change the carrier's roaming configuration. The two sides can do different things, which explains why, after finishing its own operations, the agent still has to ask the user to run a speed test on the phone.</p>",
+   "lines": [
+    58,
+    58
+   ],
+   "quote": true
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch7/fig7-2.svg\" width=\"900\" height=\"1170\" alt=\"Figure 7-2: Dual-Control Environment and Layered Verification in τ²-bench\" loading=\"lazy\"><figcaption>Figure 7-2: Dual-Control Environment and Layered Verification in τ²-bench</figcaption></figure>",
+   "lines": [
+    60,
+    60
+   ],
+   "quote": true,
+   "w": 900,
+   "h": 1170
+  },
+  {
+   "kind": "p",
+   "html": "<p>In the France roaming task, the Agent first identifies the account. It looks up customer <code>C1001</code> by phone number and queries the data usage of <code>L1001</code>, <code>L1002</code>, and <code>L1003</code>, but from the details of <code>L1001</code> it draws the wrong conclusion: the number the user gave, 555-123-2002, is not among the active lines, and the closest number is 555-123-2001. Only after the user insists the number is correct does the Agent go on to query <code>L1002</code> and confirm the right line.</p>",
+   "lines": [
+    62,
+    62
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Next, the user simulator calls <code>check_network_status</code> and <code>check_status_bar</code>. The returned state shows airplane mode on, no cellular service, mobile data on, and device roaming off. Based on this, the user reports: &quot;My phone is in airplane mode, and data roaming is off too. Should I turn off airplane mode first?&quot; The query here is executed by user-side tools, and the result reaches the agent through the conversation.</p>",
+   "lines": [
+    64,
+    64
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This is the <strong>Dual-Control</strong> mechanism: the agent queries and operates the carrier's back end, while the user simulator has its own device tools, such as checking the status bar, toggling airplane mode, reseating the SIM card, and running a speed test. The two sides coordinate their operations by talking, and the environment records the state changes each one causes.</p>",
+   "lines": [
+    66,
+    66
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Agent then guides the user to turn off airplane mode and turn on device roaming, and the status bar shows a 5G signal. The user runs <code>run_speed_test</code>, gets 275 Mbps, Excellent, and confirms that the problem is solved. Both environment assertions pass, and the task's reward is 1.0.</p>",
+   "lines": [
+    68,
+    68
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This successful trajectory also exposes a process problem. The policy requires the agent to call only one tool at a time, yet the Agent issued <code>get_customer_by_phone</code> and <code>get_customer_by_name</code> in the same message. Because this task's total score includes only the environment assertions, the behavior did not change the reward.</p>",
+   "lines": [
+    70,
+    70
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>In a failed trajectory, the wrong line is chosen and never corrected, and all later troubleshooting drifts accordingly. The user's number is again 555-123-2002; the Agent selects <code>L1001</code> and continues troubleshooting using that line's usage of 3.2/5 GB. Even after a tool returns that <code>L1001</code> corresponds to 555-123-2001, the Agent does not correct the line, and after several rounds of irrelevant troubleshooting it transfers to a human agent. On the user side, data saver mode is successfully turned off, but the 2 GB top-up required for the correct line <code>L1002</code> is never executed, and all three environment assertions fail.</p>",
+   "lines": [
+    72,
+    72
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Comparing the two trajectories breaks the final score down into concrete improvements: verify the mapping between phone number and line, revise judgments in light of new evidence, distinguish device state from back-end state, and verify that the required top-up was completed. The section on failure attribution later in this chapter discusses how to find such key turning points in long trajectories.</p>",
+   "lines": [
+    74,
+    74
+   ]
+  }
+ ]
+}

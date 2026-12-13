@@ -1,0 +1,30 @@
+{
+ "id": "hypotheses",
+ "heading": "From Data to Hypotheses",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Round one, H1, added navigation hints for the Wi-Fi settings and a requirement to check the final state. The success rate stayed at 25%, which indicates that this set of hints did not increase the number of successes on these four tasks.</p>",
+   "lines": [
+    721,
+    721
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Round two, H5, replaced an accessibility channel that is incompatible on API 35 with the UIAutomator element tree, and all four tasks succeeded, at a clearly higher token cost. Round three, H5C, removed redundant container nodes that are invisible, have no text, and are not actionable from the full element tree, to see which information could be trimmed.</p>",
+   "lines": [
+    723,
+    723
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Each round held the model, task parameters, seeds, step limit, and emulator conditions constant, and alternated the order in which runs were scheduled.</p>",
+   "lines": [
+    725,
+    725
+   ]
+  }
+ ]
+}

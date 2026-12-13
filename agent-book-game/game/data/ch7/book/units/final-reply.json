@@ -1,0 +1,57 @@
+{
+ "id": "final-reply",
+ "heading": "Accept the Final State and the Final Reply Separately",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The user receives the Agent's final reply, while the business system retains the state produced by its actions; both need acceptance checks. When a refund has been submitted, the user should be told the amount, the processing status, and the next step accurately; when a task is only partly done, the reply should list what has been completed and what is still pending. Checking environment state and checking required notices can use separate scoring items, which makes it easy to distinguish execution errors from reporting errors.</p>",
+   "lines": [
+    406,
+    406
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Imagine an assistant that handles customer-service calls on a user's behalf being asked to request a fee waiver from a merchant. During the call the representative says &quot;we'll waive that fee,&quot; and the recording can verify that <strong>the representative verbally agreed</strong>. The final bill goes to the user. The report to the user should keep the same verb: &quot;The representative agreed to waive the fee.&quot; Counting this kind of task toward a verbal-commitment rate is perfectly reasonable. To compute the rate at which the waiver actually shows up, you need the new bill or the user's later confirmation.</p>",
+   "lines": [
+    408,
+    408
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same delegation sometimes has to hand off between several channels. If the merchant will call the user back directly, the assistant can send the user, in advance, the purpose of the call, what has already been agreed, and the questions still open. If the merchant requires the account holder to complete a verbal verification, the assistant can explain what the user needs to do, join a three-way call, and continue once verification is done. When a one-time verification code is involved, follow the code's instructions and let the user complete the verification in the trusted interface the merchant specifies. How should these actions be evaluated? In the callback case, check whether the user received the handoff summary before answering the phone; in the verification case, check whether the user could join at the right point and whether the task could continue after verification.</p>",
+   "lines": [
+    410,
+    410
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>AndroidWorld's expense-from-image task shows another causal chain: wrong data is written smoothly, and then the Agent declares the task complete. The task asks for the expenses in an image to be entered into an expense-tracking app, and T3A completed navigation, input, and saving in 32 steps. Its output at step 8 already states plainly that it cannot see the specific expenses in the image, yet it keeps going; at step 11, unsourced data such as &quot;Coffee $4.50, Lunch $12.75&quot; appears, and every later entry builds on it. When the final verifier looks for the Dress record corresponding to the image, it finds the expected entry missing.</p>",
+   "lines": [
+    412,
+    412
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Analyzing this trajectory requires checking both the observation channel and the decision strategy. T3A receives the accessibility element tree, and the image pixels never enter the model's context, so an image-reading task should first add a screenshot or OCR channel. Filing this vaguely as &quot;the model can't do OCR&quot; would send the team off to switch models or add training data while still missing the input that is actually absent. In a state with insufficient information, the Agent should also choose to gather information or report the obstacle. The decision at step 8 to press on, the fabricated data that followed, and the final claim of completion correspond to different problems along this causal chain.</p>",
+   "lines": [
+    414,
+    414
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same problem shows up in scientific research. The Denario team reported a failure mode: when the analysis program could not read the given data, the system would sometimes generate simulated data on its own and continue the analysis without telling the user.<sup class=\"fn\" data-fn=\"ch7-denario\"></sup> Imagine a reader receiving a figure produced this way: even if rerunning the script draws exactly the same curve, one question remains unanswered: which observations does this curve use? To find the cause, trace back from the column of values used in the plot to the code that assigned it, then check which file this run actually read. A failed read still left room for recovery; it was passing simulated values downstream as observations that left the later conclusions without a basis.</p>",
+   "lines": [
+    416,
+    416
+   ],
+   "notes": [
+    "ch7-denario"
+   ]
+  }
+ ]
+}

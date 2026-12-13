@@ -1,0 +1,57 @@
+{
+ "id": "ab-testing",
+ "heading": "A/B Testing: Mechanism and Business Goal",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A/B testing assigns eligible users, sessions, or tasks to different versions and compares the actual run results. Decide on the randomization unit first, then keep configuration consistent within that unit, so that the same user or a series of consecutive tasks does not flip between experimental conditions.</p>",
+   "lines": [
+    777,
+    777
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Set up multiple variants.</strong> Besides the original and the new approach, you can design changes of different strength. For a plan length, for example, set a control and three progressively tighter constraints, and observe how constraint strength affects behavior.</p>",
+   "lines": [
+    779,
+    779
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Separate mechanism metrics from goal metrics.</strong> Plan file length shows whether &quot;shorter plans&quot; took effect, while session-level cost measures the final benefit. A shorter plan may reduce output in that turn but also lead to more revisions and checks. An experiment should record plan length, subsequent rework, total tokens, and task success rate together, and judge value from the outcome of the whole task.</p>",
+   "lines": [
+    781,
+    781
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Set guardrail metrics.</strong> When cost improves, task success rate, user satisfaction, and the critical error rate still have to meet what was agreed. Write down acceptable variation and stopping conditions in advance, and stop expanding or roll back when the experiment reaches a boundary.</p>",
+   "lines": [
+    783,
+    783
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>What would users have done anyway?</strong> Recall the shopping experiment from Chapter 1. None of the ten recommended products appealed to the shopper at first. She browsed Taobao herself and ended up buying one of the ten. Looking only at the order, the recommendation seems accurate; looking only at her initial reaction, all ten seem like misses. To understand what the recommendation actually helped with, ask her to recall: &quot;What did you see later that changed your mind?&quot;</p>",
+   "lines": [
+    785,
+    785
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Bill negotiation is another matter. Some people are willing to accept a reduction but not to spend an hour on the phone for it. Sampling only among people who have already called would miss those who would apply only if someone did it for them. You can assign groups before users decide whether to apply: one group can use the delegate, the other follows the original process. With the total number of eligible users as the denominator for both groups, count how many applied and how many ultimately confirmed that the fee was reduced. The gap in application rates between the groups helps estimate how many more people the delegate moved to take the first step; the gap in realized reductions shows how many of those actually got one. As for generating slides, some people make one to present to others, while others use the exercise to understand a topic. Ask about the purpose before designing the evaluation; for the second group, you can ask them to close the slides and explain in their own words what they did not understand before.<sup class=\"fn\" data-fn=\"ch7-porto\"></sup></p>",
+   "lines": [
+    787,
+    787
+   ],
+   "notes": [
+    "ch7-porto"
+   ]
+  }
+ ]
+}

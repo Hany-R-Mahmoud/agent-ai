@@ -1,0 +1,54 @@
+{
+ "id": "failure-attribution",
+ "heading": "Failure Attribution: Locating the First Error",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When a task fails, first align the acceptance conditions with the run trajectory, then look for the earliest decision that took the task off course. This work is called <strong>failure attribution</strong>. A useful attribution record includes the error category, the relevant step, the tool call or model output, the evidence supporting the judgment, and the downstream effects. The error that shows up last is often just the consequence of an earlier mistake; tracing information sources and state changes backward is how you find the place worth fixing.</p>",
+   "lines": [
+    382,
+    382
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Production problems are found mainly through three kinds of signal: explicit user corrections, thumbs-down or other negative feedback, and anomalies found by after-the-fact state checks, rule validation, or model review. I recommend that developers read a batch of problem trajectories closely themselves before building a batch attribution pipeline. Failure categorization involves product judgment: which behaviors require confirmation and which proactive suggestions overstep must first be turned into explicit requirements before a labeling model can work from them. The boundary between &quot;completing it on the user's behalf&quot; and &quot;asking the user to confirm first,&quot; for instance, depends on the current authorization, the impact of the action, and product conventions. Models can help with batch labeling, while the product and engineering leads calibrate these boundaries.</p>",
+   "lines": [
+    384,
+    384
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For a Coding Agent, you can start from the nine categories below. As cases accumulate, split them into subcategories, and write the category criteria, positive and negative examples, and the attribution procedure into the labeling Agent's prompt or Skill.</p>",
+   "lines": [
+    386,
+    386
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Error Category</th>\n<th>Typical Symptoms</th>\n<th>How to Locate</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Requirement understanding and ambiguity handling</td>\n<td>Missed a requirement; scope of change drifted; chose between two same-named config files without grounds</td>\n<td>Compare the user's request with the actual actions, find the first deviation, and check what information was available at the time</td>\n</tr>\n<tr>\n<td>Missing process and conventions</td>\n<td>Skipped tests or plans the repository requires; introduced an external dependency despite an existing internal implementation; violated architectural conventions</td>\n<td>Find the first action that violated an explicit convention, then check whether the rule was provided or readable</td>\n</tr>\n<tr>\n<td>Tool call errors</td>\n<td>Edits repeatedly fail to match; wrong parameters or schema; incorrect escaping of special characters</td>\n<td>Compare the raw request, the tool return, and the pre-call state to locate the first input that broke the interface contract</td>\n</tr>\n<tr>\n<td>Distorted verification</td>\n<td>Changed assertions, skipped tests, or replaced the logic under test to hide a failure; claimed tests passed without running them</td>\n<td>Check the purpose of changes to verification logic, and align completion claims with real execution records</td>\n</tr>\n<tr>\n<td>Incomplete changes</td>\n<td>Changed a function signature but missed dynamic calls, a binding in another language, or a related schema</td>\n<td>Compare the affected scope with the modified locations, and trace the missed dependencies and the search process</td>\n</tr>\n<tr>\n<td>Incorrect information reported to the user</td>\n<td>Misstated amount, status, or time; partial completion reported as full completion; omitted a required notice</td>\n<td>Check the final reply item by item against tool results, final state, and notification requirements</td>\n</tr>\n<tr>\n<td>Compatibility and non-functional regressions</td>\n<td>A public API change breaks callers; a data structure change lacks the required migration; performance or resource usage regresses</td>\n<td>Check interface contracts, migration requirements, and performance baselines, and locate the step that introduced the change</td>\n</tr>\n<tr>\n<td>Execution anomalies</td>\n<td>Truncated output, timeout, dropped connection, or unfinished wrap-up</td>\n<td>Align the model's stop reason, Harness runtime events, and tool service status</td>\n</tr>\n<tr>\n<td>Stopping too early</td>\n<td>Only part of a multi-goal task is done; stopped while reasonable approaches remained</td>\n<td>Compare remaining goals, approaches already tried, and stop conditions to locate the decision to stop</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    388,
+    398
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An attribution record should distinguish <strong>the direct error, the hypothesized cause, and the downstream symptoms</strong>. For example, <code>edit_file</code> returns an <code>old_string</code> match failure, and the Agent then retries unchanged three times: the match failure is the direct error, and the three retries reveal a problem with the recovery strategy; only by checking the file content before the call can you tell whether the string was generated wrongly, the file was modified concurrently, or the tool's matching rules were misunderstood.</p>",
+   "lines": [
+    400,
+    400
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For attribution at scale, I first use rules to find run records that may contain errors, then have a model analyze causes in light of the surrounding steps. Signals such as whether tests were run or whether an interface changed can be extracted cheaply, concentrating model calls on the parts that need semantic judgment. For example, compare claims that tests passed against execution records, flag changes touching assertions or skip markers, and check whether schema changes have corresponding migrations. Then a model or a person judges, in light of the task goal, whether those changes are reasonable.</p>",
+   "lines": [
+    402,
+    402
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "task-parts",
+ "heading": "The Four Components of a Task Definition",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>To have another customer service Agent handle the same problem, you first have to restore the state of the phone and the account, have the simulated user cooperate in troubleshooting under the same requirements, and finally score with the same criteria. The table below lists the four parts of a task definition. As you read it, notice one distinction: the task author knows the phone's initial settings, but how much do the agent and the user each know when the conversation begins?</p>",
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Part</th>\n<th>Field</th>\n<th>Content in This Example</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Ticket</td>\n<td><code>ticket</code></td>\n<td>User, phone number, country, symptoms of the outage, speed-test requirement, and plan constraint</td>\n</tr>\n<tr>\n<td>User scenario</td>\n<td><code>user_scenario.instructions</code></td>\n<td>What the user knows, how to look things up when asked, when to confirm that the problem is solved</td>\n</tr>\n<tr>\n<td>Initial state</td>\n<td><code>initial_state.initialization_actions</code></td>\n<td>Set the user's identity and location, turn airplane mode on, turn device roaming off, enable roaming on the carrier side</td>\n</tr>\n<tr>\n<td>Evaluation criteria</td>\n<td><code>evaluation_criteria</code></td>\n<td>Check actions and environment state, with <code>reward_basis</code> specifying what counts toward the score</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    31,
+    36
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>What the user knows.</strong> <code>known_info</code> provides the name, phone number, and country. The facts that airplane mode is on and device roaming is off are stored in the environment state; the user simulator has to call tools to look them up before it can tell the agent. Listing what the user knows as a separate field lets the simulator distinguish information it can state directly from information it must actually check. A prompt that merely says &quot;don't tell everything at once&quot; can hardly control reliably when each fact gets revealed. This arrangement implements <strong>Progressive Information Disclosure</strong>: the conversation starts from &quot;I can't get online,&quot; and the Agent gathers the information it needs for troubleshooting step by step, through questions and guided actions.</p>",
+   "lines": [
+    38,
+    38
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>How the user responds.</strong> <code>task_instructions</code> specifies that the user shows mild frustration after the first failed fix, confirms resolution only when the speed test returns excellent, and grounds every device-related answer in tool results. Poor, fair, and good all fall short of this task's goal. <strong>Grounding</strong> makes the user respond according to the actual state of the simulated environment. Without this constraint, the simulated user might go along with the agent's &quot;it should be working now&quot; and agree; the conversation would look smooth on both sides while the device fault persisted.</p>",
+   "lines": [
+    40,
+    40
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>What state the two sides start from.</strong> On the user side, <code>set_user_info</code> sets the identity, <code>set_user_location(abroad=true)</code> places the user abroad, and then <code>turn_airplane_mode_on</code> and <code>turn_roaming_off</code> run. On the carrier side, <code>enable_roaming</code> enables roaming for line <code>L1002</code> of customer <code>C1001</code>. As a result, a back-end query shows roaming as enabled, while the phone still cannot connect because of airplane mode and the device roaming setting. The agent has to guide the user through checking the device to obtain information the back-end query does not provide.</p>",
+   "lines": [
+    42,
+    42
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Which checks determine the score.</strong> <code>actions</code> lists the user-side <code>toggle_airplane_mode</code> and <code>toggle_roaming</code>. <code>env_assertions</code> contains a check on mobile data status and a speed-test check with parameters <code>expected_speed=200</code> and <code>expected_desc=&quot;excellent&quot;</code>. The task format also provides <code>communicate_info</code> and <code>nl_assertions</code>, which describe information that must be conveyed to the user and natural-language assertions, respectively; both are empty in this task.</p>",
+   "lines": [
+    44,
+    44
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This task's <code>reward_basis</code> is set to <code>ENV_ASSERTION</code>, so the total reward depends on the environment assertions. Action checks may appear in the results, but whether they count toward the total is determined by the scoring configuration.</p>",
+   "lines": [
+    46,
+    46
+   ]
+  }
+ ]
+}

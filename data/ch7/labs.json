@@ -1,0 +1,187 @@
+{
+  "source": "chapter7/README.en.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+  "labs": [
+    {
+      "id": "tau2-bench-eval",
+      "title": "Telecom Task Campaign",
+      "unit": "trajectory",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/tau2-bench-eval",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 52,
+      "stars": 1,
+      "sourceExperiments": [
+        "7-1"
+      ],
+      "description": "Read a pinned five-task telecom run, its trajectories and the analysis of the wrong-line failure."
+    },
+    {
+      "id": "experiment-7-2-human-benchmark",
+      "title": "Benchmark Tasks by Hand",
+      "unit": "quality-control",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/experiment-7-2-human-benchmark",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 247,
+      "stars": 1,
+      "sourceExperiments": [
+        "7-2"
+      ],
+      "description": "Do easy, medium and hard tasks from six benchmarks yourself and compare with saved Codex runs."
+    },
+    {
+      "id": "user-memory-evaluation",
+      "title": "Rubric Memory Scoring",
+      "unit": "judge-scale",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter3/user-memory-evaluation",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 321,
+      "stars": 2,
+      "sourceExperiments": [
+        "7-3"
+      ],
+      "description": "Score memory answers on four levels with evidence and a hallucination veto."
+    },
+    {
+      "id": "user-memory-system-evaluation",
+      "title": "Memory System Comparison",
+      "unit": "judge-scale",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/user-memory-system-evaluation",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 331,
+      "stars": 2,
+      "sourceExperiments": [
+        "7-4",
+        "7-12"
+      ],
+      "description": "Run 60 questions across cards, RAG and a hybrid, then the 24-configuration selection matrix."
+    },
+    {
+      "id": "tts-quality-eval",
+      "title": "Speech Quality Judging",
+      "unit": "multimodal-judge",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/tts-quality-eval",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 366,
+      "stars": 2,
+      "sourceExperiments": [
+        "7-5"
+      ],
+      "description": "Synthesize hard texts with several voices and have an audio-capable judge score each dimension."
+    },
+    {
+      "id": "android-world",
+      "title": "Failure Attribution Notes",
+      "unit": "attribution-practice",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/android-world",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 420,
+      "stars": 2,
+      "sourceExperiments": [
+        "7-6",
+        "7-13"
+      ],
+      "description": "Read the T3A failure analysis and the Wi-Fi improvement notes behind attribution and the three rounds."
+    },
+    {
+      "id": "user-memory-policy-eval",
+      "title": "Prefix Policy Checks",
+      "unit": "prefix-lab",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/user-memory-policy-eval",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 485,
+      "stars": 2,
+      "sourceExperiments": [
+        "7-7"
+      ],
+      "description": "Run 11 trajectory-prefix bad cases across three memory encodings with deterministic checks."
+    },
+    {
+      "id": "elo-leaderboard",
+      "title": "Elo Leaderboard",
+      "unit": "elo-lab",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/elo-leaderboard",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 521,
+      "stars": 2,
+      "sourceExperiments": [
+        "7-8"
+      ],
+      "description": "Build an Elo leaderboard from pairwise votes and compare it with batch fitting."
+    },
+    {
+      "id": "model-action-threshold",
+      "title": "Action Threshold Runs",
+      "unit": "behavior",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/model-action-threshold",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 569,
+      "stars": 2,
+      "sourceExperiments": [
+        "7-9"
+      ],
+      "description": "Compare two models from first read to first edit in one fixed coding Harness."
+    },
+    {
+      "id": "agent-cost-analysis",
+      "title": "Eight-Turn Cost Breakdown",
+      "unit": "cost-lab",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/agent-cost-analysis",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 612,
+      "stars": 1,
+      "sourceExperiments": [
+        "7-10"
+      ],
+      "description": "Trace a refund workflow and find the cost of each call, with and without caching and compression."
+    },
+    {
+      "id": "model-benchmark",
+      "title": "Model Benchmark Harness",
+      "unit": "bench-lab",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/model-benchmark",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 624,
+      "stars": 2,
+      "sourceExperiments": [
+        "7-11"
+      ],
+      "description": "Measure speed, tail latency, availability and rate limits across providers."
+    },
+    {
+      "id": "openvla-robotwin2-eval",
+      "title": "Action Chunk Evaluation",
+      "unit": "embodied-lab",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/openvla-robotwin2-eval",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 833,
+      "stars": 2,
+      "sourceExperiments": [
+        "7-14"
+      ],
+      "description": "Run a robot policy with one action or 25 actions between observations and compare results."
+    },
+    {
+      "id": "public-health-reporting-eval",
+      "title": "Reporting Agent Checks",
+      "unit": "automated",
+      "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076/chapter7/public-health-reporting-eval",
+      "optional": true,
+      "runsOutsideTheGame": true,
+      "bookLine": 275,
+      "stars": 0,
+      "sourceExperiments": [],
+      "description": "Score a reporting agent's tool calls, calculations, citations and unsupported claims on synthetic data."
+    }
+  ]
+}

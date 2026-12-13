@@ -1,0 +1,54 @@
+{
+ "id": "ablation",
+ "heading": "From External to Internal Evaluation: Ablation Infrastructure",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>We have covered evaluation environments, datasets, and report analysis. Bringing these methods into product development requires further capabilities for configuration control, experiment grouping, version tracking, and data collection. That way every change to a model, prompt, or Harness can be tied to explicit experimental conditions and run results.</p>",
+   "lines": [
+    763,
+    763
+   ]
+  },
+  {
+   "kind": "h",
+   "html": "<h3>Ablation Infrastructure: Comparing the Contribution of Each Feature</h3>",
+   "lines": [
+    765,
+    765
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An <strong>ablation study</strong> turns a component off or swaps it out and observes how the system's behavior changes. For an Agent, you can control thinking budget, context compression, automatic memory, and background tasks separately, or disable a set of features to establish a simpler engineering baseline.</p>",
+   "lines": [
+    767,
+    767
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A single ablation helps determine a feature's marginal contribution, and combined ablations reveal dependencies. Compressing history, for example, may lower input cost but also affect cache hits; the benefit of automatic memory may also vary with the context budget.</p>",
+   "lines": [
+    769,
+    769
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Configuration should be fixed before the component reads it. If a module saves its configuration as a constant at load time, the configuration must be injected before loading; if a component supports runtime configuration, a snapshot can be fixed when a task or session is created.</p>",
+   "lines": [
+    771,
+    771
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Redoing ablations before model upgrades and major releases surfaces &quot;feature debt&quot;: a feature once added to cover a model's weakness may still add calls, latency, and maintenance even though the new model handles that case on its own.</p>",
+   "lines": [
+    773,
+    773
+   ]
+  }
+ ]
+}

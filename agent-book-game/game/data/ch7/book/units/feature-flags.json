@@ -1,0 +1,30 @@
+{
+ "id": "feature-flags",
+ "heading": "Two-Layer Feature Flag System",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>I recommend bringing feature flags into the architecture from the earliest product stage.</strong> They serve experiments, gradual rollout, and incident response at the same time, letting the team compare major features independently and restore the original configuration promptly when a regression appears. Build-time and runtime flags serve different purposes.</p>",
+   "lines": [
+    793,
+    793
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Build-time flags</strong> determine which components go into the artifact. For internal-only features, the corresponding modules can be excluded from external builds, and you should check that dependencies and resources are removed along with them.</p>",
+   "lines": [
+    795,
+    795
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Runtime flags</strong> determine which features the current user or task uses. Configuration can be delivered by the server, cached on the client, and grouped through an experimentation platform such as GrowthBook. Imagine a flag controlling whether task progress is displayed, and the grouping service happens to be unresponsive when the user opens the assistant. I would rather start with the last configuration cached locally that is still valid and refresh in the background; on first launch or after the cache expires, use the preset default. The user opens the assistant and can start working.</p>",
+   "lines": [
+    797,
+    797
+   ]
+  }
+ ]
+}

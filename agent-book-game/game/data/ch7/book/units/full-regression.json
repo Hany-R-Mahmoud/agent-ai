@@ -1,0 +1,85 @@
+{
+ "id": "full-regression",
+ "heading": "Continuous Iteration: A Local Improvement in the Full Regression",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The last step in Figure 7-8 is to return to the standard Pixel 6, API 33 environment and run each of the 116 tasks five times. The team set three goals for the full comparison: hold the success rate, keep token usage within 75% of the control, and keep elapsed time within 1.5 times the control. To test these three goals, both the trimmed tree and the full tree have to run on the same model and the same batch of tasks.</p>",
+   "lines": [
+    743,
+    743
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The companion project later ran 580 tests of the trimmed-tree configuration with a local Qwen2.5-7B. In 77 runs, the app state received full marks; under a stricter success condition that also requires the Agent to report the task as complete, 26 runs (about 4.48%) met both. Sometimes the model had already accomplished the task but failed to wrap it up in time.</p>",
+   "lines": [
+    745,
+    745
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-13 ★★★: Evaluation and Improvement on AndroidWorld</strong></p>",
+   "lines": [
+    747,
+    747
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Starting from the historical report and the paired results for H1, H5, and H5C, work through the following process.</p>",
+   "lines": [
+    749,
+    749
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 1: Use per-task results and capability labels to locate the failure clusters, then read the trajectories to separate environment, observation, decision, execution, and acceptance problems.</p>",
+   "lines": [
+    751,
+    751
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 2: Trace from surface symptoms to workflow conditions and system mechanisms, propose an improvement hypothesis, and state the expected change, the metrics, and the capabilities that might degrade.</p>",
+   "lines": [
+    753,
+    753
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 3: Each round, hold the other conditions fixed and compare one specific change, recording success rate, tokens, latency, and failure types together.</p>",
+   "lines": [
+    755,
+    755
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 4: Based on the results, keep, adjust, or abandon the change; when quality improves and cost rises, analyze which tasks justify enabling it.</p>",
+   "lines": [
+    757,
+    757
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 5: Bring the local improvement into a full regression on the standard environment. Check the quality and cost goals with the 116-task, 5-seed plan, and then decide the release scope and the rollback conditions.</p>",
+   "lines": [
+    759,
+    759
+   ],
+   "quote": true
+  }
+ ]
+}

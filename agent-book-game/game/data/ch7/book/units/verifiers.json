@@ -1,0 +1,93 @@
+{
+ "id": "verifiers",
+ "heading": "Verifiers",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>A verifier connects a task goal to evidence that can be checked. A code task needs to run tests, a desktop task needs to read app or file state, and an information retrieval task needs to check the answer and its source. <strong>Acceptance should rest on independently obtained evidence.</strong> An Agent may produce a complete report claiming that every step is done, but the verifier still has to run the artifact, read the state, or check the source. The completion report serves to locate what should be checked; the score comes from those checks.</p>",
+   "lines": [
+    189,
+    189
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Imagine a user opening a payment app and asking an assistant to &quot;approve every payment request from my roommate this month.&quot; Suppose there are three pending requests: the roommate's from this month, this roommate's from last month, and a colleague's from this month. The first should be approved and the other two should stay pending. Checking only the first would give full marks even to an assistant that approved all three; checking only the last two would let an assistant that did nothing at all pass. AppWorld poses this problem in a simulated payment app. When designing the verifier, first use the pre-operation data to delimit the batch of requests the user authorized, then check whether all of them were approved, and finally work backward from the post-operation records: which other requests did the assistant touch?<sup class=\"fn\" data-fn=\"ch7-appworld-scope\"></sup></p>",
+   "lines": [
+    191,
+    191
+   ],
+   "notes": [
+    "ch7-appworld-scope"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Scientific search can also produce an artifact that is easy to verify. FunSearch wants as many points as possible in an eight-dimensional space, where each coordinate can only be 0, 1, or 2 and arithmetic is modulo 3, such that no three of the chosen points are collinear. The researchers write the program skeleton that selects points one at a time and have the model propose a function that ranks candidate points; the score is the size of the legal point set actually constructed. When the paper was published, existing constructions could select 496 points, and the new program delivered a list of 512.<sup class=\"fn\" data-fn=\"ch7-funsearch-cap\"></sup></p>",
+   "lines": [
+    195,
+    195
+   ],
+   "notes": [
+    "ch7-funsearch-cap"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>You can download just the list and check this result independently. First confirm that it contains 512 distinct eight-dimensional vectors, each coordinate within the allowed range. Then pick any two distinct points <math><mrow><mi>a</mi><mo separator=\"true\">,</mo><mi>b</mi></mrow></math>: the line through them has only three points, and the third is <math><mrow><mi>c</mi><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">−</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo></mo><mspace width=\"0.4444em\"></mspace><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mpadded lspace=\"0\"><mi>mod</mi></mpadded><mspace width=\"0.3333em\"></mspace><mn>3</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow></math>. In two dimensions, for example, <math><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>0,0</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> and <math><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>1,2</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> give a third point of <math><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>2,1</mn><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>. Apply the same operation coordinate by coordinate in eight dimensions, and over all 130,816 distinct pairs in the list, none of the resulting third points appears in the list. That is enough to prove that at least 512 points can be selected. Proving that 513 is impossible would additionally require an upper-bound argument.</p>",
+   "lines": [
+    197,
+    197
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>SWE-bench's two kinds of test check the fix and the regression separately.</strong> <code>FAIL_TO_PASS</code> tests fail before the fix and should pass after it; <code>PASS_TO_PASS</code> tests passed before and should keep passing. The former checks the specified problem, and the latter checks whether behavior covered by existing tests is preserved.<sup class=\"fn\" data-fn=\"ch7-swe-verified\"></sup></p>",
+   "lines": [
+    201,
+    201
+   ],
+   "notes": [
+    "ch7-swe-verified"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>OSWorld checks application artifacts with execution-based verification.</strong> The original version provides 134 execution-based evaluation functions that read files, application data, or system state in combination with the task configuration.<sup class=\"fn\" data-fn=\"ch7-osworld-design\"></sup> To ask for a spreadsheet edit, for instance, it can check the specified cells and formulas; to ask for a browser setting change, it can read the relevant configuration.</p>",
+   "lines": [
+    203,
+    203
+   ],
+   "notes": [
+    "ch7-osworld-design"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Terminal-Bench accepts engineering tasks based on what runs.</strong> Its case of building a Linux kernel chains together source modifications, compilation, an initramfs, and a QEMU boot; Linux 6.9, a custom <code>printk</code> in <code>start_kernel</code>, and a message in the boot log all provide concrete checkpoints.</p>",
+   "lines": [
+    205,
+    205
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Chapter 5 discussed reconciling sales against orders. If the assistant hands over a quarterly report covering twenty channels, where do you start checking? Tencent's WorkBuddy Bench has a public reconciliation task. Both worksheets hold channel data: settlement amounts are read period over period, against the previous quarter, while collected amounts are read year over year, against the same quarter last year. Even if both base periods are filled in as the previous quarter, the headers and the channel count can still be completely correct. Take &quot;Jinxiu Life Hall&quot; in the settlement sheet: after removing duplicate rows and records missing a quarter from the details, and aggregating by channel and quarter, you can compute that total transaction value rose from 1,569,231.00 to 1,787,311.03, a difference of 218,080.03. The scoring program checks channel coverage in both sheets and then spot-checks the values for two specified channels. The coverage check in this task spans all twenty channels, while the value check covers only the two that were sampled.<sup class=\"fn\" data-fn=\"ch7-workbuddy-office\"></sup></p>",
+   "lines": [
+    207,
+    207
+   ],
+   "notes": [
+    "ch7-workbuddy-office"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A time-sensitive task can test the verifier itself. Suppose a user asks to be alerted when the price of a particular hotel drops below 950. The price is 1000 at 10:00, drops to 900 at 10:10, and returns to 1000 at 10:15. An alert sent at 10:12 with the room type and a booking link still leaves the user time to book. Sending one &quot;the price has not dropped&quot; message a day and missing exactly those five minutes means the task is not completed even after a week of continuous running. Scoring should record the number of qualifying windows, the number of timely alerts within those windows, and the number of times the user was disturbed when nothing changed. If the evaluator also saved only one quote per day, the missed windows cannot even be counted. To test for missed alerts, first prepare a complete price replay with timestamps, then let the system under test poll at its own frequency.</p>",
+   "lines": [
+    211,
+    211
+   ]
+  }
+ ]
+}

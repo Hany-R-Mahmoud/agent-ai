@@ -1,0 +1,30 @@
+{
+ "id": "prompt-sensitivity",
+ "heading": "Prompt Sensitivity Assessment",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The system prompt helps determine the Agent's behavior and should be version-controlled alongside the code. Beyond the template itself, you also need to record the final text after dynamic expansion: the tool list, task rules, environment information, and user configuration can all change the actual input.</p>",
+   "lines": [
+    801,
+    801
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>One practical design is to provide a dedicated rendering entry point: given a code version, configuration, and environment snapshot, it produces the final system prompt. With dynamic fields such as time passed in as explicit inputs, the same set of inputs yields a consistent result. Once versioned snapshots are saved, you can identify which change altered which part of the prompt.</p>",
+   "lines": [
+    803,
+    803
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>My recommendation is to manage prompt changes the way you manage code changes: every modification runs the corresponding regression.</strong> For templates with a broad reach, you can go further and vary paragraph order or wording to measure the system's sensitivity to how it is expressed, then choose the version that behaves most stably.</p>",
+   "lines": [
+    805,
+    805
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "sim-envs",
+ "heading": "Digital and Embodied Environments",
+ "blocks": [
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch7/fig7-9.svg\" width=\"900\" height=\"818\" alt=\"Figure 7-9: Evaluation Environments for Digital Business and Robotic Manipulation\" loading=\"lazy\"><figcaption>Figure 7-9: Evaluation Environments for Digital Business and Robotic Manipulation</figcaption></figure>",
+   "lines": [
+    825,
+    825
+   ],
+   "w": 900,
+   "h": 818
+  },
+  {
+   "kind": "p",
+   "html": "<p>A <strong>digital environment</strong> can place tool services, file systems, and application state inside a controlled execution environment. AWorld's GAIA tool-environment case provides 26 MCP servers and 126 tool functions and uses distributed scheduling; in that case, execution time dropped from 7,695 seconds serially to 525 seconds, roughly a 14.6× speedup.</p>",
+   "lines": [
+    827,
+    827
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An <strong>embodied environment</strong> must also simulate physical state and the control process. RoboTwin2 builds on a physics engine to provide dual-arm manipulation tasks and can randomize object position, orientation, appearance, and other environment parameters. The model generates actions from camera images and robot state, and the environment executes them and returns new observations. Policies that use <strong>action chunking</strong> output several subsequent actions at once, which are then executed under the control protocol with observations updated in between; the mechanism is covered in Chapter 6.</p>",
+   "lines": [
+    829,
+    829
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>OSWorld's virtual-machine snapshots and AndroidWorld's application-state initialization also serve repeatable interaction. Digital and embodied environments can combine the isolated-execution mechanisms from Chapter 4 with the independent identity and human-handoff designs from Chapter 6: manage compute resources, file access, external permissions, and any necessary authentication separately, and choose a shared file system or a dedicated instance according to the task.</p>",
+   "lines": [
+    831,
+    831
+   ]
+  }
+ ]
+}

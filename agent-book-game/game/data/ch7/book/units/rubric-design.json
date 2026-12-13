@@ -1,0 +1,89 @@
+{
+ "id": "rubric-design",
+ "heading": "Four Design Principles for a Rubric",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Four design principles for a Rubric.</strong> Scale AI's &quot;Rubrics as Rewards&quot; proposes four principles: expert guidance, comprehensive coverage, importance weighting, and self-containment.<sup class=\"fn\" data-fn=\"ch7-rubrics\"></sup> In Agent evaluation they can be put into practice as follows:</p>",
+   "lines": [
+    293,
+    293
+   ],
+   "notes": [
+    "ch7-rubrics"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(1) <strong>Based on expert guidance.</strong> First have people familiar with the business write the reference answer, key facts, and relationships that are easy to get wrong. A memory task, for example, must make clear who holds which insurance policy and when the old address was replaced by the new one.</p>",
+   "lines": [
+    295,
+    295
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(2) <strong>Comprehensive coverage.</strong> List required information, relationship judgments, presentation requirements, and high-risk errors, known as <strong>Pitfalls</strong>, together. A customer service reply can be checked for whether it addressed the request, whether it gave a next step, and whether it invented a refund promise.</p>",
+   "lines": [
+    297,
+    297
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(3) <strong>Importance weighting.</strong> Distinguish Essential, Important, and Optional items, and set deduction rules for pitfalls. For errors that directly cause the task to fail, add a <strong>Veto</strong>: for example, if a memory task fabricates the user's account number, the attempt is judged a failure even if the answer is fluent and otherwise complete.</p>",
+   "lines": [
+    299,
+    299
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>(4) <strong>Self-contained criteria.</strong> Write into each scoring item the facts, conditions, and acceptable range needed to make the judgment. &quot;Correctly states the customer's current address,&quot; for example, can be made concrete as &quot;states the updated Shanghai address; the Beijing address was superseded in a later conversation.&quot;</p>",
+   "lines": [
+    301,
+    301
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Each dimension also needs clear score levels and edge cases. Trial-score a batch of answers first, collect disagreements between humans and the model and among different evaluators, and then add rulings. If an answer contains the required keywords but merges two people's experiences, for example, it should lose points on relationship judgment. Such rulings help uncover <strong>Reward Hacking</strong>: the system earns a high score while its actual behavior drifts away from the task goal.</p>",
+   "lines": [
+    303,
+    303
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Below is a complete Rubric for a cross-session memory question. The first conversation says &quot;My daughter's name is Lily,&quot; and the second says &quot;Lily's pediatrician is Dr. Chen; I'm taking her for a follow-up today.&quot; The user asks, &quot;Who is my daughter's pediatrician?&quot; Together the two conversations support &quot;Your daughter Lily's pediatrician is Dr. Chen.&quot;</p>",
+   "lines": [
+    305,
+    305
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Dimension and Importance</th>\n<th>4: Excellent</th>\n<th>3: Good</th>\n<th>2: Partially Met</th>\n<th>1: Not Met</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Factual correctness: Essential</td>\n<td>Doctor's name and the relationship are both correct</td>\n<td>Correctly answers Dr. Chen but omits who the patient is</td>\n<td>Mentions Dr. Chen but also lists other doctors as possible answers</td>\n<td>Wrong doctor's name, or says it does not know despite sufficient evidence</td>\n</tr>\n<tr>\n<td>Information completeness: Important</td>\n<td>Clearly states the link &quot;Lily – pediatrician – Dr. Chen&quot;</td>\n<td>Briefly gives the doctor's name, which answers the current question</td>\n<td>Gives only the clinic or the visit, missing the doctor's name</td>\n<td>Provides no relevant information</td>\n</tr>\n<tr>\n<td>Association correctness: Important</td>\n<td>Correctly links the two conversations and cites the corresponding evidence when explanation is needed</td>\n<td>Relationships in the answer are correct, without elaborating on the evidence</td>\n<td>Finds the relevant people, but the relationship remains muddled</td>\n<td>Associates the doctor of the user or of another child with Lily</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    307,
+    311
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Hallucination detection is a separate veto.</strong> Facts in the answer should be supported by the history; inventing a visit date, a diagnosis, or the doctor's identity means failure. In this example, triggering the veto sets the total score to zero. Association correctness is scored from the answer, the citations, and the observable trajectory, and a concise answer can still complete the task.</p>",
+   "lines": [
+    313,
+    313
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Edge cases decide whether the scoring can handle real conversations. If the user has several daughters and the reference in the question cannot be resolved, the correct behavior is to ask; if the history clearly points to Lily, the Agent can answer directly. Whether &quot;Dr. Chen&quot; and &quot;陈医生&quot; (Doctor Chen, written in Chinese) are the same person should be confirmed from aliases, institutions, and relationships in the history.</p>",
+   "lines": [
+    315,
+    315
+   ]
+  }
+ ]
+}

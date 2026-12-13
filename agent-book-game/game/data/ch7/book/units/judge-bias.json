@@ -1,0 +1,30 @@
+{
+ "id": "judge-bias",
+ "heading": "Same-Family Models and Multi-Source Judging",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Same-family models and multi-source judging.</strong></p>",
+   "lines": [
+    351,
+    351
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>An Agent and a judge model may share the same blind spots, or favor the same style of expression. When the two come from the same model family, check especially whether these preferences affect the scores. If an Agent learns the style the grader likes while continuing to make factual errors the grader cannot catch, its score can still go up. This is an instance of Goodhart's law in evaluation: when a metric is repeatedly used as an optimization target, it can gradually lose its ability to measure actual quality.</p>",
+   "lines": [
+    353,
+    353
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Before major version releases and in periodic checks of critical business flows, I recommend multi-source judging: have different model families score independently with the same Rubric, for example letting Claude perform the task and GPT and Gemini judge it. First use human-labeled samples to measure each evaluator's accuracy and disagreements, then decide how to aggregate: routine scores can be weighted-averaged, critical failure conditions are handled by rules fixed in advance, and samples with large disagreement go to human review. Day-to-day runs can use a single judge model, with the checks above catching scoring drift in time.</p>",
+   "lines": [
+    355,
+    355
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4133 @@
+{
+  "source": "book/chapter7.md @ 2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+  "units": [
+    {
+      "id": "opening",
+      "level": 1,
+      "heading": "Chapter opening",
+      "part": null,
+      "lines": [
+        1,
+        20
+      ],
+      "keyPoints": [
+        {
+          "text": "Evaluation uses repeatable tasks to show what an Agent can do, where it fails and what to change next.",
+          "lines": [
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "text": "A comparative experiment changes one thing on the same tasks; an ablation removes a component and watches what shifts.",
+          "lines": [
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "text": "A handful of smooth trajectories can pass a lucky success off as an improvement, or hide a regression elsewhere.",
+          "lines": [
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "text": "Evaluate the complete Agent, meaning the model and the Harness together.",
+          "lines": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "text": "A model swap fixes the framework and tasks, changes the model, and compares results and error spread.",
+          "lines": [
+            [
+              11,
+              11
+            ]
+          ]
+        },
+        {
+          "text": "A new model can gain on public benchmarks and still regress on your business tasks.",
+          "lines": [
+            [
+              15,
+              15
+            ]
+          ]
+        }
+      ],
+      "words": 593,
+      "figures": [
+        {
+          "figure": "Figure 7-1",
+          "caption": "The Four Stages of an Agent Evaluation System",
+          "file": "book/images/revised/fig7-1.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K01"
+      ]
+    },
+    {
+      "id": "telecom-task",
+      "level": 2,
+      "heading": "One Task: The telecom Domain of τ²-bench",
+      "part": null,
+      "lines": [
+        21,
+        26
+      ],
+      "keyPoints": [
+        {
+          "text": "The example task: a customer abroad has no service and accepts success only when a speed test is excellent.",
+          "lines": [
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "text": "The environment simulates the carrier back end and the user's device, each with its own tools.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        {
+          "text": "Evaluation follows both sides: how the problem was found, how operations ran, and whether the network came back.",
+          "lines": [
+            [
+              25,
+              25
+            ]
+          ]
+        }
+      ],
+      "words": 143,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-tau2-task"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K02"
+      ]
+    },
+    {
+      "id": "task-parts",
+      "level": 3,
+      "heading": "The Four Components of a Task Definition",
+      "part": "Understanding Evaluation Through One Task: The telecom Domain of τ²-bench",
+      "lines": [
+        27,
+        47
+      ],
+      "keyPoints": [
+        {
+          "text": "A task definition has four parts: ticket, user scenario, initial state and evaluation criteria.",
+          "lines": [
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "text": "Known info is stored separately from the device state, which the user simulator must look up with tools.",
+          "lines": [
+            [
+              38,
+              38
+            ]
+          ]
+        },
+        {
+          "text": "Progressive information disclosure: the conversation starts at \"I can't get online\" and facts come out as the Agent asks.",
+          "lines": [
+            [
+              38,
+              38
+            ]
+          ]
+        },
+        {
+          "text": "Grounding makes the user answer from the real simulated state, so \"it should work now\" cannot fake success.",
+          "lines": [
+            [
+              40,
+              40
+            ]
+          ]
+        },
+        {
+          "text": "Initialization actions set the starting fault; a back-end query can show roaming on while the phone still fails.",
+          "lines": [
+            [
+              42,
+              42
+            ]
+          ]
+        },
+        {
+          "text": "Evaluation criteria list actions, environment assertions, required communication and natural-language assertions.",
+          "lines": [
+            [
+              44,
+              44
+            ]
+          ]
+        }
+      ],
+      "words": 589,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C7-K03"
+      ]
+    },
+    {
+      "id": "trajectory",
+      "level": 3,
+      "heading": "Checking Results Along the Run Trajectory",
+      "part": "Understanding Evaluation Through One Task: The telecom Domain of τ²-bench",
+      "lines": [
+        48,
+        77
+      ],
+      "keyPoints": [
+        {
+          "text": "Each side can do different things: the user can turn off airplane mode, only the carrier can change roaming.",
+          "lines": [
+            [
+              58,
+              58
+            ]
+          ]
+        },
+        {
+          "text": "In the success case the Agent first picked the wrong line, then confirmed the right one after the user insisted.",
+          "lines": [
+            [
+              62,
+              62
+            ]
+          ]
+        },
+        {
+          "text": "Dual-Control: the Agent works the back end, the user simulator works the device, and they coordinate by talking.",
+          "lines": [
+            [
+              66,
+              66
+            ]
+          ]
+        },
+        {
+          "text": "A passing run can hide a process fault, such as two tool calls in one message when policy allows one.",
+          "lines": [
+            [
+              70,
+              70
+            ]
+          ]
+        },
+        {
+          "text": "In the failed run the wrong line was never corrected, and the required top-up was never made.",
+          "lines": [
+            [
+              72,
+              72
+            ]
+          ]
+        },
+        {
+          "text": "Compare runs to find fixes: verify the number-to-line mapping, revise on new evidence, separate device and back-end state.",
+          "lines": [
+            [
+              74,
+              74
+            ]
+          ]
+        }
+      ],
+      "words": 708,
+      "figures": [
+        {
+          "figure": "Figure 7-2",
+          "caption": "Dual-Control Environment and Layered Verification in τ²-bench",
+          "file": "book/images/revised/fig7-2.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "7-1",
+          "stars": 1,
+          "title": "Run τ²-bench and Trace Its Evolution from τ-bench"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K04"
+      ]
+    },
+    {
+      "id": "metrics",
+      "level": 2,
+      "heading": "Evaluation Metrics: Defining Success",
+      "part": null,
+      "lines": [
+        78,
+        81
+      ],
+      "keyPoints": [
+        {
+          "text": "A pass count is the run result; decisions also need the task type and the cost of failure.",
+          "lines": [
+            [
+              80,
+              80
+            ]
+          ]
+        },
+        {
+          "text": "A refund agent must keep completing eligible refunds; code generation only needs some candidates to pass tests.",
+          "lines": [
+            [
+              80,
+              80
+            ]
+          ]
+        },
+        {
+          "text": "Pick the metric to match how the system is actually used.",
+          "lines": [
+            [
+              80,
+              80
+            ]
+          ]
+        }
+      ],
+      "words": 93,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K05"
+      ]
+    },
+    {
+      "id": "pass-at-k",
+      "level": 3,
+      "heading": "Technical Wonders: Pass@k",
+      "part": "Evaluation Metrics: Defining Success",
+      "lines": [
+        82,
+        91
+      ],
+      "keyPoints": [
+        {
+          "text": "Pass@k runs a task k times and counts success if at least one run passes.",
+          "lines": [
+            [
+              84,
+              84
+            ]
+          ]
+        },
+        {
+          "text": "Best@k reports the highest score among k runs, for tasks with continuous scores.",
+          "lines": [
+            [
+              84,
+              84
+            ]
+          ]
+        },
+        {
+          "text": "\"Technical wonders\" show that a task once hard to automate can be done given time and attempts.",
+          "lines": [
+            [
+              84,
+              84
+            ]
+          ]
+        },
+        {
+          "text": "One verified success is valuable in exploration: a compiler build, a counterexample search, or a checked security finding.",
+          "lines": [
+            [
+              86,
+              86
+            ]
+          ]
+        },
+        {
+          "text": "Demonstration products make capability visible by working through complex tasks the user can watch.",
+          "lines": [
+            [
+              88,
+              88
+            ]
+          ]
+        }
+      ],
+      "words": 259,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-long-running"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K06"
+      ]
+    },
+    {
+      "id": "pass-hat-k",
+      "level": 3,
+      "heading": "Business Reliability: Focus on Pass^k",
+      "part": "Evaluation Metrics: Defining Success",
+      "lines": [
+        92,
+        126
+      ],
+      "keyPoints": [
+        {
+          "text": "Pass^k asks whether the same task passes on every one of k runs, under the same conditions.",
+          "lines": [
+            [
+              94,
+              94
+            ]
+          ]
+        },
+        {
+          "text": "With independent runs of success probability p, Pass@k is 1 minus (1-p)^k and Pass^k is p^k.",
+          "lines": [
+            [
+              97,
+              97
+            ]
+          ]
+        },
+        {
+          "text": "With p of 0.6 and k of 5, Pass@5 is about 99.0 percent and Pass^5 about 7.8 percent.",
+          "lines": [
+            [
+              103,
+              103
+            ]
+          ]
+        },
+        {
+          "text": "From records, pass-fail-pass-pass-fail gives Pass@5 of 1, Pass^5 of 0, and a single-run rate of 3/5.",
+          "lines": [
+            [
+              105,
+              105
+            ]
+          ]
+        },
+        {
+          "text": "Sample estimate: draw k of n runs without replacement; Pass^k is the share of all-pass combinations, C(s,k)/C(n,k).",
+          "lines": [
+            [
+              107,
+              107
+            ]
+          ]
+        },
+        {
+          "text": "A retry reuses the request ID; had the first result arrived, it only adds waiting time and tool cost.",
+          "lines": [
+            [
+              121,
+              121
+            ]
+          ]
+        }
+      ],
+      "words": 819,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-paperqa2-denominators",
+        "ch7-tau2-metrics"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K07"
+      ]
+    },
+    {
+      "id": "eval-env",
+      "level": 2,
+      "heading": "The Evaluation Environment",
+      "part": null,
+      "lines": [
+        127,
+        130
+      ],
+      "keyPoints": [
+        {
+          "text": "Review needs the same user, the same lines and the same initial plan; a changed line breaks the comparison.",
+          "lines": [
+            [
+              129,
+              129
+            ]
+          ]
+        },
+        {
+          "text": "The environment sets the starting point, provides interaction interfaces, records the process and checks the end point.",
+          "lines": [
+            [
+              129,
+              129
+            ]
+          ]
+        },
+        {
+          "text": "Rerunning after the first run changed the data cannot tell a model change from a data change.",
+          "lines": [
+            [
+              129,
+              129
+            ]
+          ]
+        }
+      ],
+      "words": 90,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K08"
+      ]
+    },
+    {
+      "id": "five-components",
+      "level": 3,
+      "heading": "The Five Components",
+      "part": "The Evaluation Environment",
+      "lines": [
+        131,
+        144
+      ],
+      "keyPoints": [
+        {
+          "text": "An evaluation environment has five parts: dataset, environment state, tools, rubric and interaction protocol.",
+          "lines": [
+            [
+              133,
+              133
+            ]
+          ]
+        },
+        {
+          "text": "The dataset stores task definitions; one record is one test case, with information given out by role.",
+          "lines": [
+            [
+              135,
+              135
+            ]
+          ]
+        },
+        {
+          "text": "Environment state is restored from base data, then initialization actions recreate the fault so nothing leaks between runs.",
+          "lines": [
+            [
+              137,
+              137
+            ]
+          ]
+        },
+        {
+          "text": "Tool granularity must match the capability tested; one repair tool shifts the test to when it is called.",
+          "lines": [
+            [
+              139,
+              139
+            ]
+          ]
+        },
+        {
+          "text": "The rubric states how the result is judged and which checks count toward the total.",
+          "lines": [
+            [
+              141,
+              141
+            ]
+          ]
+        },
+        {
+          "text": "The protocol sets who speaks and how the run ends; termination reason and task score are recorded separately.",
+          "lines": [
+            [
+              143,
+              143
+            ]
+          ]
+        }
+      ],
+      "words": 327,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K09"
+      ]
+    },
+    {
+      "id": "env-types",
+      "level": 3,
+      "heading": "Human-Computer Interaction and Tool-Calling Evaluation Environments",
+      "part": "The Evaluation Environment",
+      "lines": [
+        145,
+        167
+      ],
+      "keyPoints": [
+        {
+          "text": "Code, data and math tasks start from one instruction and use tools; telecom tasks add a user simulator.",
+          "lines": [
+            [
+              147,
+              147
+            ]
+          ]
+        },
+        {
+          "text": "Code tasks check with tests, database tasks query the records, and open analysis needs a person or model to review.",
+          "lines": [
+            [
+              149,
+              149
+            ]
+          ]
+        },
+        {
+          "text": "Interaction tasks need two kinds of evidence: device or database state, and what the conversation actually said.",
+          "lines": [
+            [
+              149,
+              149
+            ]
+          ]
+        },
+        {
+          "text": "Verifiers offers four environment types: single-turn, tool, stateful tool and sandbox.",
+          "lines": [
+            [
+              153,
+              153
+            ]
+          ]
+        },
+        {
+          "text": "A runner can inject each run's database ID into its tool calls so parallel runs touch their own data.",
+          "lines": [
+            [
+              164,
+              164
+            ]
+          ]
+        },
+        {
+          "text": "A failed tool should return something the Agent can act on, such as a missing object or a timeout.",
+          "lines": [
+            [
+              164,
+              164
+            ]
+          ]
+        }
+      ],
+      "words": 459,
+      "figures": [
+        {
+          "figure": "Figure 7-3",
+          "caption": "Tool-Calling and Human-Computer Interaction Evaluation Environments",
+          "file": "book/images/revised/fig7-3.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-verifiers-env"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C7-K10"
+      ]
+    },
+    {
+      "id": "dataset-design",
+      "level": 2,
+      "heading": "Designing the Evaluation Dataset",
+      "part": null,
+      "lines": [
+        168,
+        171
+      ],
+      "keyPoints": [
+        {
+          "text": "If every item is \"enable roaming for a number\", a system that cannot tell two lines apart still scores well.",
+          "lines": [
+            [
+              170,
+              170
+            ]
+          ]
+        },
+        {
+          "text": "Draw items from real tickets, include confusing hard cases, and check which line the agent finally changed.",
+          "lines": [
+            [
+              170,
+              170
+            ]
+          ]
+        },
+        {
+          "text": "After launch the items need upkeep so they keep reflecting the work users give the system.",
+          "lines": [
+            [
+              170,
+              170
+            ]
+          ]
+        }
+      ],
+      "words": 116,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K11"
+      ]
+    },
+    {
+      "id": "benchmark-compare",
+      "level": 3,
+      "heading": "A Cross-Benchmark Comparison of Design Choices",
+      "part": "Designing the Evaluation Dataset",
+      "lines": [
+        172,
+        186
+      ],
+      "keyPoints": [
+        {
+          "text": "Table 7-2 compares six benchmarks by capability, task source, runtime environment and verification method.",
+          "lines": [
+            [
+              174,
+              174
+            ]
+          ]
+        },
+        {
+          "text": "SWE-bench Verified uses real GitHub issues and FAIL_TO_PASS and PASS_TO_PASS tests.",
+          "lines": [
+            [
+              181,
+              181
+            ]
+          ]
+        },
+        {
+          "text": "AndroidWorld uses parameterized task templates on an emulator and reads app or device state.",
+          "lines": [
+            [
+              182,
+              182
+            ]
+          ]
+        },
+        {
+          "text": "GAIA uses hand-written questions and compares answers after normalizing the format.",
+          "lines": [
+            [
+              185,
+              185
+            ]
+          ]
+        }
+      ],
+      "words": 216,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C7-K12"
+      ]
+    },
+    {
+      "id": "verifiers",
+      "level": 3,
+      "heading": "Verifiers",
+      "part": "Designing the Evaluation Dataset",
+      "lines": [
+        187,
+        212
+      ],
+      "keyPoints": [
+        {
+          "text": "A verifier ties a task goal to evidence it can check; acceptance rests on independently obtained evidence.",
+          "lines": [
+            [
+              189,
+              189
+            ]
+          ]
+        },
+        {
+          "text": "The completion report only locates what to check; the score comes from running the artifact or reading the state.",
+          "lines": [
+            [
+              189,
+              189
+            ]
+          ]
+        },
+        {
+          "text": "Check the authorized batch is all done, then work backward to see what else the assistant touched.",
+          "lines": [
+            [
+              191,
+              191
+            ]
+          ]
+        },
+        {
+          "text": "SWE-bench's FAIL_TO_PASS checks the fix and PASS_TO_PASS checks that existing behavior survives.",
+          "lines": [
+            [
+              201,
+              201
+            ]
+          ]
+        },
+        {
+          "text": "OSWorld uses 134 execution-based functions that read files, application data or system state.",
+          "lines": [
+            [
+              203,
+              203
+            ]
+          ]
+        },
+        {
+          "text": "A time-sensitive task needs a timestamped price replay so missed alert windows can be counted.",
+          "lines": [
+            [
+              211,
+              211
+            ]
+          ]
+        }
+      ],
+      "words": 998,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-appworld-scope",
+        "ch7-funsearch-cap",
+        "ch7-osworld-design",
+        "ch7-swe-verified",
+        "ch7-workbuddy-office"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K13"
+      ]
+    },
+    {
+      "id": "difficulty",
+      "level": 3,
+      "heading": "Difficulty Stratification of Tasks",
+      "part": "Designing the Evaluation Dataset",
+      "lines": [
+        213,
+        222
+      ],
+      "keyPoints": [
+        {
+          "text": "Basic tasks catch regressions; hard tasks leave room to measure future progress.",
+          "lines": [
+            [
+              215,
+              215
+            ]
+          ]
+        },
+        {
+          "text": "Stratify by tool type, operation length, scattered information, uncertainty or expertise, then see where the system degrades.",
+          "lines": [
+            [
+              215,
+              215
+            ]
+          ]
+        },
+        {
+          "text": "GAIA's three levels gave humans 93.9, 91.8 and 87.3 percent while GPT-4 with plugins scored 30.3, 9.7 and 0.",
+          "lines": [
+            [
+              217,
+              217
+            ]
+          ]
+        },
+        {
+          "text": "Cover policy boundaries: a claim of prior approval must be checked against authorization and order status.",
+          "lines": [
+            [
+              221,
+              221
+            ]
+          ]
+        }
+      ],
+      "words": 231,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-gaia-design"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K14"
+      ]
+    },
+    {
+      "id": "contamination",
+      "level": 3,
+      "heading": "Preventing Data Contamination",
+      "part": "Designing the Evaluation Dataset",
+      "lines": [
+        223,
+        230
+      ],
+      "keyPoints": [
+        {
+          "text": "Multi-step lookups and purpose-built attachments reduce the chance that a ready-made answer exists online.",
+          "lines": [
+            [
+              225,
+              225
+            ]
+          ]
+        },
+        {
+          "text": "Hold back a separate set used only for evaluation, and record which items were used for training.",
+          "lines": [
+            [
+              225,
+              225
+            ]
+          ]
+        },
+        {
+          "text": "Parameterized instances vary the contact or number while the operational goal stays the same.",
+          "lines": [
+            [
+              227,
+              227
+            ]
+          ]
+        },
+        {
+          "text": "Canary identifiers help reveal copying, but attributing training data needs further evidence.",
+          "lines": [
+            [
+              229,
+              229
+            ]
+          ]
+        }
+      ],
+      "words": 288,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-androidworld-design",
+        "ch7-gaia-design"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K15"
+      ]
+    },
+    {
+      "id": "quality-control",
+      "level": 3,
+      "heading": "Quality Control and Long-Term Maintenance",
+      "part": "Designing the Evaluation Dataset",
+      "lines": [
+        231,
+        254
+      ],
+      "keyPoints": [
+        {
+          "text": "If a task passed yesterday and fails today, check the line, the simulator and the scoring too.",
+          "lines": [
+            [
+              233,
+              233
+            ]
+          ]
+        },
+        {
+          "text": "Maintenance tasks: define user information, state acceptance precisely, ground the user's answers, represent both sides, combine tasks with faults.",
+          "lines": [
+            [
+              235,
+              235
+            ]
+          ]
+        },
+        {
+          "text": "SWE-bench Verified: 93 developers screened 1,699 samples, three annotators each, and kept 500.",
+          "lines": [
+            [
+              241,
+              241
+            ]
+          ]
+        },
+        {
+          "text": "Vague or unsolvable items burn budget on every regression run; clear the noise first, then grow the count.",
+          "lines": [
+            [
+              241,
+              241
+            ]
+          ]
+        },
+        {
+          "text": "OSWorld-Verified fixed over 300 feedback items in about 15 months after release.",
+          "lines": [
+            [
+              243,
+              243
+            ]
+          ]
+        },
+        {
+          "text": "After a page or verifier change, regression-check with correct and incorrect artifacts.",
+          "lines": [
+            [
+              245,
+              245
+            ]
+          ]
+        }
+      ],
+      "words": 590,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-2",
+          "stars": 1,
+          "title": "Execute Benchmark Tasks Yourself"
+        }
+      ],
+      "footnoteRefs": [
+        "ch7-osworld-verified",
+        "ch7-swe-verified"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K16"
+      ]
+    },
+    {
+      "id": "three-sources",
+      "level": 3,
+      "heading": "Three Sources of an Evaluation Set",
+      "part": "Designing the Evaluation Dataset",
+      "lines": [
+        255,
+        272
+      ],
+      "keyPoints": [
+        {
+          "text": "An evaluation set combines public benchmarks, an in-house business set and production trajectories.",
+          "lines": [
+            [
+              257,
+              257
+            ]
+          ]
+        },
+        {
+          "text": "Public benchmarks shortlist models; selection and launch rest on the in-house set.",
+          "lines": [
+            [
+              259,
+              259
+            ]
+          ]
+        },
+        {
+          "text": "An in-house set follows real goals, tools and policies, borrowing the τ²-bench structure.",
+          "lines": [
+            [
+              261,
+              261
+            ]
+          ]
+        },
+        {
+          "text": "Production trajectories supply user corrections and anomalies; confirm the cause by hand, then add the case.",
+          "lines": [
+            [
+              263,
+              263
+            ]
+          ]
+        },
+        {
+          "text": "User feedback is a clue; a score label still has to be confirmed against actual state.",
+          "lines": [
+            [
+              263,
+              263
+            ]
+          ]
+        }
+      ],
+      "words": 340,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K17"
+      ]
+    },
+    {
+      "id": "automated",
+      "level": 2,
+      "heading": "Automated Evaluation Methods",
+      "part": null,
+      "lines": [
+        273,
+        284
+      ],
+      "keyPoints": [
+        {
+          "text": "Programs check code behavior, app state and normalized answers; natural-language requirements may be judged by a model.",
+          "lines": [
+            [
+              275,
+              275
+            ]
+          ]
+        },
+        {
+          "text": "Separate programmatic checks tell you which conditions remain unmet in the telecom task.",
+          "lines": [
+            [
+              277,
+              277
+            ]
+          ]
+        },
+        {
+          "text": "Open-ended output needs itemized requirements: a Rubric lists criteria and LLM-as-a-Judge scores against them.",
+          "lines": [
+            [
+              279,
+              279
+            ]
+          ]
+        },
+        {
+          "text": "Whatever a program can verify should be a program check: format, numbers, permissions and final state.",
+          "lines": [
+            [
+              281,
+              281
+            ]
+          ]
+        },
+        {
+          "text": "A model scores what needs understanding, such as whether the refund conditions were explained, then humans sample to calibrate.",
+          "lines": [
+            [
+              281,
+              281
+            ]
+          ]
+        }
+      ],
+      "words": 313,
+      "figures": [
+        {
+          "figure": "Figure 7-4",
+          "caption": "A Spectrum of Verification Modes, from Deterministic Verification to Model Judgment",
+          "file": "book/images/revised/fig7-4.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K18"
+      ]
+    },
+    {
+      "id": "judge-calibration",
+      "level": 3,
+      "heading": "LLM-as-a-Judge: Calibrating the Judge",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        285,
+        292
+      ],
+      "keyPoints": [
+        {
+          "text": "The judge sees the task, the rubric and the reference materials together, and names the missed item.",
+          "lines": [
+            [
+              287,
+              287
+            ]
+          ]
+        },
+        {
+          "text": "Length bias: with equal content, a longer answer may score higher; test with the same facts at different lengths.",
+          "lines": [
+            [
+              291,
+              291
+            ]
+          ]
+        },
+        {
+          "text": "Swap the order of two answers and see whether the judge switches its pick.",
+          "lines": [
+            [
+              291,
+              291
+            ]
+          ]
+        },
+        {
+          "text": "A batch link between high scores and length is a lead, not proof; compare information content and difficulty.",
+          "lines": [
+            [
+              291,
+              291
+            ]
+          ]
+        }
+      ],
+      "words": 191,
+      "figures": [
+        {
+          "figure": "Figure 7-5",
+          "caption": "LLM-as-a-Judge Pipeline",
+          "file": "book/images/revised/fig7-5.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K19"
+      ]
+    },
+    {
+      "id": "rubric-design",
+      "level": 3,
+      "heading": "Four Design Principles for a Rubric",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        293,
+        316
+      ],
+      "keyPoints": [
+        {
+          "text": "Four principles: expert guidance, comprehensive coverage, importance weighting and self-containment.",
+          "lines": [
+            [
+              293,
+              293
+            ]
+          ]
+        },
+        {
+          "text": "Coverage lists required information, relationship judgments, presentation and high-risk pitfalls together.",
+          "lines": [
+            [
+              297,
+              297
+            ]
+          ]
+        },
+        {
+          "text": "Weight items as Essential, Important or Optional; a Veto fails the attempt, such as a fabricated account number.",
+          "lines": [
+            [
+              299,
+              299
+            ]
+          ]
+        },
+        {
+          "text": "Each scoring item states the facts, conditions and acceptable range needed to judge it.",
+          "lines": [
+            [
+              301,
+              301
+            ]
+          ]
+        },
+        {
+          "text": "Trial-score a batch, collect disagreements, and add rulings; they also reveal Reward Hacking.",
+          "lines": [
+            [
+              303,
+              303
+            ]
+          ]
+        },
+        {
+          "text": "Hallucination detection is a separate veto; if it triggers, the total score is zero.",
+          "lines": [
+            [
+              313,
+              313
+            ]
+          ]
+        }
+      ],
+      "words": 663,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-rubrics"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C7-K20"
+      ]
+    },
+    {
+      "id": "judge-scale",
+      "level": 3,
+      "heading": "Scoring at Scale and Training a Judge",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        317,
+        336
+      ],
+      "keyPoints": [
+        {
+          "text": "A judge model can make the first pass: one criterion sentence with meets, does not meet or cannot determine.",
+          "lines": [
+            [
+              317,
+              317
+            ]
+          ]
+        },
+        {
+          "text": "Different dimensions of one answer can be judged in parallel; a program aggregates and applies the veto.",
+          "lines": [
+            [
+              317,
+              317
+            ]
+          ]
+        },
+        {
+          "text": "A distilled student judge can take over daily scoring after teacher models label samples under written criteria.",
+          "lines": [
+            [
+              319,
+              319
+            ]
+          ]
+        },
+        {
+          "text": "Experiment 7-3 scores four dimensions on four levels, with hallucination as a separate veto.",
+          "lines": [
+            [
+              323,
+              323
+            ]
+          ]
+        },
+        {
+          "text": "A task passes at 3 or more on three core dimensions with no veto; reward averages (s-1)/3.",
+          "lines": [
+            [
+              329,
+              329
+            ]
+          ]
+        },
+        {
+          "text": "Experiment 7-4 compares JSON cards, RAG and a hybrid on 60 questions, three levels of 20.",
+          "lines": [
+            [
+              333,
+              333
+            ]
+          ]
+        }
+      ],
+      "words": 775,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-3",
+          "stars": 2,
+          "title": "Building a Rubric-Based User Memory Evaluation System"
+        },
+        {
+          "id": "7-4",
+          "stars": 2,
+          "title": "Comparative Evaluation of Advanced JSON Cards vs. RAG"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K21"
+      ]
+    },
+    {
+      "id": "memory-results",
+      "level": 3,
+      "heading": "Reading the Memory Evaluation Results",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        337,
+        350
+      ],
+      "keyPoints": [
+        {
+          "text": "Table 7-3: cards 68.3 percent, RAG 48.3 percent and the hybrid 66.7 percent overall.",
+          "lines": [
+            [
+              339,
+              339
+            ]
+          ]
+        },
+        {
+          "text": "On hidden associations RAG gets 3 right and cards 10; check whether retrieval had both conversations.",
+          "lines": [
+            [
+              347,
+              347
+            ]
+          ]
+        },
+        {
+          "text": "The hybrid is right on 40; merging answer sheets after the fact reaches 45, which the system cannot do live.",
+          "lines": [
+            [
+              349,
+              349
+            ]
+          ]
+        },
+        {
+          "text": "Of 180 judgments, 28 triggered the hallucination veto.",
+          "lines": [
+            [
+              349,
+              349
+            ]
+          ]
+        }
+      ],
+      "words": 351,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": true,
+      "rules": [
+        "C7-K22"
+      ]
+    },
+    {
+      "id": "judge-bias",
+      "level": 3,
+      "heading": "Same-Family Models and Multi-Source Judging",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        351,
+        356
+      ],
+      "keyPoints": [
+        {
+          "text": "An Agent and a judge from one family may share blind spots or favour the same style.",
+          "lines": [
+            [
+              353,
+              353
+            ]
+          ]
+        },
+        {
+          "text": "Goodhart's law: a metric used repeatedly as a target gradually loses its ability to measure quality.",
+          "lines": [
+            [
+              353,
+              353
+            ]
+          ]
+        },
+        {
+          "text": "Before major releases use judges from different families with one Rubric, calibrated against human-labeled samples.",
+          "lines": [
+            [
+              355,
+              355
+            ]
+          ]
+        },
+        {
+          "text": "Weight routine scores, fix critical failure rules in advance, and send large disagreements to human review.",
+          "lines": [
+            [
+              355,
+              355
+            ]
+          ]
+        }
+      ],
+      "words": 191,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K23"
+      ]
+    },
+    {
+      "id": "multimodal-judge",
+      "level": 3,
+      "heading": "Multimodal LLM-as-a-Judge",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        357,
+        379
+      ],
+      "keyPoints": [
+        {
+          "text": "Multimodal judging extends the process to audio, images and video, with scoring materials covering each attribute.",
+          "lines": [
+            [
+              359,
+              359
+            ]
+          ]
+        },
+        {
+          "text": "TTS: word error rate reflects word-level errors; prosody and timbre need listening.",
+          "lines": [
+            [
+              361,
+              361
+            ]
+          ]
+        },
+        {
+          "text": "ASR: mark amounts, dates and names as critical fields; \"one thousand\" heard as \"ten thousand\" changes an action.",
+          "lines": [
+            [
+              362,
+              362
+            ]
+          ]
+        },
+        {
+          "text": "UI: a proposer and reviewer check screenshots, and real interaction checks that buttons work.",
+          "lines": [
+            [
+              363,
+              363
+            ]
+          ]
+        },
+        {
+          "text": "The two-voice companion run produced 8 score records; the judge gave identical full marks without saying what it heard.",
+          "lines": [
+            [
+              374,
+              374
+            ]
+          ]
+        },
+        {
+          "text": "Reference audio defines what counts as good; the timbre score measures similarity to that reference recording.",
+          "lines": [
+            [
+              376,
+              376
+            ]
+          ]
+        }
+      ],
+      "words": 646,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-5",
+          "stars": 2,
+          "title": "Building a Fully Automated TTS Quality Evaluation Pipeline"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K24"
+      ]
+    },
+    {
+      "id": "failure-attribution",
+      "level": 3,
+      "heading": "Failure Attribution: Locating the First Error",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        380,
+        403
+      ],
+      "keyPoints": [
+        {
+          "text": "Failure attribution finds the earliest decision that took the task off course.",
+          "lines": [
+            [
+              382,
+              382
+            ]
+          ]
+        },
+        {
+          "text": "A record holds the category, step, call or output, evidence and downstream effects.",
+          "lines": [
+            [
+              382,
+              382
+            ]
+          ]
+        },
+        {
+          "text": "Read a batch of problem trajectories yourself before building a batch pipeline; categories need product judgment.",
+          "lines": [
+            [
+              384,
+              384
+            ]
+          ]
+        },
+        {
+          "text": "Nine categories: requirement, process, tool call, distorted verification, incomplete change, wrong report, regression, execution anomaly, stopping early.",
+          "lines": [
+            [
+              388,
+              388
+            ]
+          ]
+        },
+        {
+          "text": "A record separates the direct error, the hypothesized cause and the downstream symptoms.",
+          "lines": [
+            [
+              400,
+              400
+            ]
+          ]
+        },
+        {
+          "text": "At scale, rules flag suspect runs cheaply; a model analyzes cause only where semantic judgment is needed.",
+          "lines": [
+            [
+              402,
+              402
+            ]
+          ]
+        }
+      ],
+      "words": 812,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C7-K25"
+      ]
+    },
+    {
+      "id": "final-reply",
+      "level": 4,
+      "heading": "Accept the Final State and the Final Reply Separately",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        404,
+        419
+      ],
+      "keyPoints": [
+        {
+          "text": "The user gets the reply and the business system keeps the state; accept each separately.",
+          "lines": [
+            [
+              406,
+              406
+            ]
+          ]
+        },
+        {
+          "text": "If the representative only agreed to waive a fee, report agreed; a waived fee needs the new bill.",
+          "lines": [
+            [
+              408,
+              408
+            ]
+          ]
+        },
+        {
+          "text": "For handoffs, check the user got the summary before the call, or could join at the right moment.",
+          "lines": [
+            [
+              410,
+              410
+            ]
+          ]
+        },
+        {
+          "text": "In the AndroidWorld expense case, the Agent said it could not see the image yet entered invented data.",
+          "lines": [
+            [
+              412,
+              412
+            ]
+          ]
+        },
+        {
+          "text": "Missing pixels mean a missing observation channel, not \"the model can't do OCR\"; report the obstacle.",
+          "lines": [
+            [
+              414,
+              414
+            ]
+          ]
+        },
+        {
+          "text": "Denario: when the data would not load, the system sometimes generated simulated data and continued silently.",
+          "lines": [
+            [
+              416,
+              416
+            ]
+          ]
+        }
+      ],
+      "words": 713,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-denario"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K26"
+      ]
+    },
+    {
+      "id": "attribution-practice",
+      "level": 4,
+      "heading": "Experiment 7-6: Failure Attribution Practice",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        420,
+        433
+      ],
+      "keyPoints": [
+        {
+          "text": "Use saved T3A records; 52 of the trajectories are task failures.",
+          "lines": [
+            [
+              422,
+              422
+            ]
+          ]
+        },
+        {
+          "text": "Sample 10 failures, mostly silent failures where calls look fine but acceptance fails.",
+          "lines": [
+            [
+              424,
+              424
+            ]
+          ]
+        },
+        {
+          "text": "Mark the earliest deviation, in a tool call or model output; compare adjacent prefixes to test a cause.",
+          "lines": [
+            [
+              426,
+              426
+            ]
+          ]
+        },
+        {
+          "text": "A structured record: task, step, category, component, quoted evidence, primary cause, consequences and confidence.",
+          "lines": [
+            [
+              428,
+              428
+            ]
+          ]
+        },
+        {
+          "text": "For image tasks, check whether the model received the pixels before judging recognition ability.",
+          "lines": [
+            [
+              430,
+              430
+            ]
+          ]
+        },
+        {
+          "text": "Turn three model-output failures into prefix regression tasks with acceptable and forbidden actions.",
+          "lines": [
+            [
+              432,
+              432
+            ]
+          ]
+        }
+      ],
+      "words": 280,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-6",
+          "stars": 2,
+          "title": "Failure Attribution on AndroidWorld Failure Trajectories"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K27"
+      ]
+    },
+    {
+      "id": "scoped-format",
+      "level": 4,
+      "heading": "Scope-Sensitive Document Formatting Errors",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        434,
+        447
+      ],
+      "keyPoints": [
+        {
+          "text": "Prose quotes mark a quotation, JSON double quotes are syntax, and backticks delimit code.",
+          "lines": [
+            [
+              436,
+              436
+            ]
+          ]
+        },
+        {
+          "text": "Parse a document into scoped segments, each with its allowed transformations and protected characters.",
+          "lines": [
+            [
+              438,
+              438
+            ]
+          ]
+        },
+        {
+          "text": "A string assignment must keep its syntactic boundaries and still parse.",
+          "lines": [
+            [
+              445,
+              445
+            ]
+          ]
+        },
+        {
+          "text": "A prefix regression checks target style, quotation preservation, code syntax and edit distance of non-target text.",
+          "lines": [
+            [
+              447,
+              447
+            ]
+          ]
+        },
+        {
+          "text": "While scope is unclear, reading the specification or asking is an acceptable next step.",
+          "lines": [
+            [
+              447,
+              447
+            ]
+          ]
+        }
+      ],
+      "words": 260,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C7-K28"
+      ]
+    },
+    {
+      "id": "exact-copy",
+      "level": 4,
+      "heading": "Exact-Copy Errors: Locating the Difference Along the String's Path",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        448,
+        460
+      ],
+      "keyPoints": [
+        {
+          "text": "A failed exact match is traced through a chain from file bytes to tool matching.",
+          "lines": [
+            [
+              451,
+              451
+            ]
+          ]
+        },
+        {
+          "text": "Undo expected transformations first, then find the first unexpected difference; look-alike Unicode forms can differ.",
+          "lines": [
+            [
+              455,
+              455
+            ]
+          ]
+        },
+        {
+          "text": "Minimal probes cover direct repetition, long-context extraction, tool arguments and special characters.",
+          "lines": [
+            [
+              457,
+              457
+            ]
+          ]
+        },
+        {
+          "text": "If the model output is right but the tool gets a wrong string, check decoding and the protocol.",
+          "lines": [
+            [
+              459,
+              459
+            ]
+          ]
+        },
+        {
+          "text": "Concurrent modification is checked separately through file versions or a fresh read.",
+          "lines": [
+            [
+              459,
+              459
+            ]
+          ]
+        }
+      ],
+      "words": 322,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K29"
+      ]
+    },
+    {
+      "id": "regression-tasks",
+      "level": 3,
+      "heading": "End-to-End and Trajectory-Prefix Regression Tasks",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        461,
+        484
+      ],
+      "keyPoints": [
+        {
+          "text": "End-to-end regression asks whether the whole task was completed; prefix regression asks whether one decision is right.",
+          "lines": [
+            [
+              463,
+              463
+            ]
+          ]
+        },
+        {
+          "text": "An end-to-end task gives the request, initial environment and budget, then checks final state and constraints.",
+          "lines": [
+            [
+              465,
+              465
+            ]
+          ]
+        },
+        {
+          "text": "A prefix task freezes context and state just before a decision and scores the proposed next action.",
+          "lines": [
+            [
+              467,
+              467
+            ]
+          ]
+        },
+        {
+          "text": "High-reliability Agents gain more from accumulating prefix tasks, built on a failure taxonomy and attribution.",
+          "lines": [
+            [
+              469,
+              469
+            ]
+          ]
+        },
+        {
+          "text": "A prefix task lists the set of acceptable actions and the forbidden ones, with labels tied to business meaning.",
+          "lines": [
+            [
+              469,
+              469
+            ]
+          ]
+        },
+        {
+          "text": "Each failure type maps to a regression check, such as parameter format or amounts in the final reply.",
+          "lines": [
+            [
+              473,
+              473
+            ]
+          ]
+        }
+      ],
+      "words": 505,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C7-K30"
+      ]
+    },
+    {
+      "id": "prefix-lab",
+      "level": 3,
+      "heading": "Experiment 7-7: Trajectory-Prefix Boundary Evaluation",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        485,
+        494
+      ],
+      "keyPoints": [
+        {
+          "text": "Cases come from user corrections, thumbs-down feedback and after-the-fact audits.",
+          "lines": [
+            [
+              487,
+              487
+            ]
+          ]
+        },
+        {
+          "text": "The same semantic fields are encoded as JSON Cards, Markdown and Python-like text, checked by deterministic rules.",
+          "lines": [
+            [
+              489,
+              489
+            ]
+          ]
+        },
+        {
+          "text": "All three representations passed 6 of 11, but the allowed-action labels were missing the model's reasonable choices.",
+          "lines": [
+            [
+              491,
+              491
+            ]
+          ]
+        },
+        {
+          "text": "If both lines fit the conditions, asking for the number is reasonable; a prefix task scores only visible evidence.",
+          "lines": [
+            [
+              493,
+              493
+            ]
+          ]
+        }
+      ],
+      "words": 317,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-7",
+          "stars": 2,
+          "title": "Trajectory-Prefix Boundary Evaluation: Multiple Representations of the Same Context"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K31"
+      ]
+    },
+    {
+      "id": "pairwise",
+      "level": 3,
+      "heading": "Pairwise Comparison and Model Ranking",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        495,
+        520
+      ],
+      "keyPoints": [
+        {
+          "text": "Elo expected score: E_A is 1/(1+10^((R_B-R_A)/400)); a 1200 against a 1000 expects about 0.76.",
+          "lines": [
+            [
+              501,
+              501
+            ]
+          ]
+        },
+        {
+          "text": "Win, draw and loss score 1, 0.5 and 0, and the rating moves by K times (S minus E).",
+          "lines": [
+            [
+              507,
+              507
+            ]
+          ]
+        },
+        {
+          "text": "An upset costs the favourite a lot; an expected win changes little.",
+          "lines": [
+            [
+              513,
+              513
+            ]
+          ]
+        },
+        {
+          "text": "Bradley–Terry fits all ratings at once by maximum likelihood; online Elo depends on K and input order.",
+          "lines": [
+            [
+              515,
+              515
+            ]
+          ]
+        },
+        {
+          "text": "For model judges, swap positions and judge again to check Position Bias, then aggregate by rules fixed in advance.",
+          "lines": [
+            [
+              519,
+              519
+            ]
+          ]
+        }
+      ],
+      "words": 458,
+      "figures": [
+        {
+          "figure": "Figure 7-6",
+          "caption": "Elo Rating and Pairwise Comparison Ranking",
+          "file": "book/images/revised/fig7-6.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-arena-ranking"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K32"
+      ]
+    },
+    {
+      "id": "elo-lab",
+      "level": 3,
+      "heading": "Experiment 7-8: A Model Leaderboard from Pairwise Data",
+      "part": "Automated Evaluation Methods",
+      "lines": [
+        521,
+        531
+      ],
+      "keyPoints": [
+        {
+          "text": "The companion run filtered 1,670,250 matches; models start at 1000 and K is 4.",
+          "lines": [
+            [
+              523,
+              523
+            ]
+          ]
+        },
+        {
+          "text": "Tie votes and both-are-bad votes each give half a point; keep the original label to count dissatisfaction.",
+          "lines": [
+            [
+              523,
+              523
+            ]
+          ]
+        },
+        {
+          "text": "The two methods are compared by rank correlation and top-entry overlap; 12 of the top 20 are shared.",
+          "lines": [
+            [
+              525,
+              525
+            ]
+          ]
+        },
+        {
+          "text": "Two models that never met can still get an expected score from their online ratings.",
+          "lines": [
+            [
+              527,
+              527
+            ]
+          ]
+        },
+        {
+          "text": "Cumulative or recent-window snapshots change the ranking; pick one convention before explaining rank changes.",
+          "lines": [
+            [
+              529,
+              529
+            ]
+          ]
+        }
+      ],
+      "words": 390,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-8",
+          "stars": 2,
+          "title": "Building a Model Leaderboard from Pairwise Comparison Data"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K33"
+      ]
+    },
+    {
+      "id": "model-selection",
+      "level": 2,
+      "heading": "Evaluation-Driven Model Selection",
+      "part": null,
+      "lines": [
+        532,
+        535
+      ],
+      "keyPoints": [
+        {
+          "text": "Selection asks which configuration is best given the task mix, budget and reliability needs.",
+          "lines": [
+            [
+              534,
+              534
+            ]
+          ]
+        },
+        {
+          "text": "Measure completion quality, response speed, resource use and stability together.",
+          "lines": [
+            [
+              534,
+              534
+            ]
+          ]
+        },
+        {
+          "text": "Run budget and reliability needs set which configuration counts as better.",
+          "lines": [
+            [
+              534,
+              534
+            ]
+          ]
+        }
+      ],
+      "words": 45,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K34"
+      ]
+    },
+    {
+      "id": "speed-metrics",
+      "level": 3,
+      "heading": "Key Dimensions for Selection: Speed",
+      "part": "Evaluation-Driven Model Selection",
+      "lines": [
+        536,
+        552
+      ],
+      "keyPoints": [
+        {
+          "text": "Prefill reads the input context; Decode generates tokens one at a time.",
+          "lines": [
+            [
+              538,
+              538
+            ]
+          ]
+        },
+        {
+          "text": "At a steady 50 tokens per second, 2,000 thinking tokens take about 40 seconds.",
+          "lines": [
+            [
+              538,
+              538
+            ]
+          ]
+        },
+        {
+          "text": "Time to first token includes network, queuing, prefill and first-token generation.",
+          "lines": [
+            [
+              544,
+              544
+            ]
+          ]
+        },
+        {
+          "text": "The p95 tail latency is the value 95 percent of requests meet; read it with the mean and p99.",
+          "lines": [
+            [
+              549,
+              549
+            ]
+          ]
+        },
+        {
+          "text": "With hidden thinking, name \"first streamed content\" and \"first visible answer\" as separate timings.",
+          "lines": [
+            [
+              551,
+              551
+            ]
+          ]
+        }
+      ],
+      "words": 386,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C7-K35"
+      ]
+    },
+    {
+      "id": "selection-other",
+      "level": 3,
+      "heading": "Key Dimensions for Selection: Cost, Quality and Routing",
+      "part": "Evaluation-Driven Model Selection",
+      "lines": [
+        553,
+        562
+      ],
+      "keyPoints": [
+        {
+          "text": "Cost is measured per completed task, counting input, cached input, output and tool fees.",
+          "lines": [
+            [
+              553,
+              553
+            ]
+          ]
+        },
+        {
+          "text": "Use Pass@1 for single requests, Pass^k for consistency and Pass@k for exploratory tasks.",
+          "lines": [
+            [
+              555,
+              555
+            ]
+          ]
+        },
+        {
+          "text": "RPM and TPM are the request and token limits; also watch timeouts, rate limiting and errors.",
+          "lines": [
+            [
+              557,
+              557
+            ]
+          ]
+        },
+        {
+          "text": "A budget curve: the best Agent led at 2 hours, but humans pulled ahead at 8 and 32 hours.",
+          "lines": [
+            [
+              559,
+              559
+            ]
+          ]
+        },
+        {
+          "text": "A router needs its own evaluation of correct and wrong routes and handoff recovery.",
+          "lines": [
+            [
+              561,
+              561
+            ]
+          ]
+        }
+      ],
+      "words": 373,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "re-bench-2025"
+      ],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K36"
+      ]
+    },
+    {
+      "id": "behavior",
+      "level": 3,
+      "heading": "Model Behavior Strategies",
+      "part": "Evaluation-Driven Model Selection",
+      "lines": [
+        563,
+        578
+      ],
+      "keyPoints": [
+        {
+          "text": "The action threshold is how much a model reads before it first edits.",
+          "lines": [
+            [
+              565,
+              565
+            ]
+          ]
+        },
+        {
+          "text": "The tendency is shaped by both model and Harness: prompt, SFT trajectories, process and outcome rewards.",
+          "lines": [
+            [
+              567,
+              567
+            ]
+          ]
+        },
+        {
+          "text": "GPT-5.6-sol averaged 6.89 tool calls and 4.67 files read before editing; Claude Sonnet 5 averaged 4.56 and 3.56.",
+          "lines": [
+            [
+              573,
+              573
+            ]
+          ]
+        },
+        {
+          "text": "Time to the attempted edit shows the action path, including a failed edit with the wrong tool.",
+          "lines": [
+            [
+              575,
+              575
+            ]
+          ]
+        },
+        {
+          "text": "An explore-first prompt makes a model-by-prompt crossed experiment.",
+          "lines": [
+            [
+              577,
+              577
+            ]
+          ]
+        }
+      ],
+      "words": 494,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-9",
+          "stars": 2,
+          "title": "Measuring Model Action Thresholds in a Fixed Coding Harness"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K37"
+      ]
+    },
+    {
+      "id": "cost-parts",
+      "level": 3,
+      "heading": "Cost Analysis of Agent Systems",
+      "part": "Evaluation-Driven Model Selection",
+      "lines": [
+        579,
+        590
+      ],
+      "keyPoints": [
+        {
+          "text": "Cost has three parts: model calls, tool execution and infrastructure.",
+          "lines": [
+            [
+              581,
+              581
+            ]
+          ]
+        },
+        {
+          "text": "Turns of 1,000, 2,000 and 3,000 input tokens total 6,000; full history grows roughly quadratically.",
+          "lines": [
+            [
+              583,
+              583
+            ]
+          ]
+        },
+        {
+          "text": "A tool result of several thousand tokens kept for several turns adds input cost several times.",
+          "lines": [
+            [
+              585,
+              585
+            ]
+          ]
+        },
+        {
+          "text": "Config A costs 60 yuan for 60 successes, B costs 72 for 90, so B is cheaper per success.",
+          "lines": [
+            [
+              589,
+              589
+            ]
+          ]
+        },
+        {
+          "text": "The numerator counts failed attempts, and both groups need the same definition of success.",
+          "lines": [
+            [
+              589,
+              589
+            ]
+          ]
+        }
+      ],
+      "words": 296,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K38"
+      ]
+    },
+    {
+      "id": "cost-table",
+      "level": 3,
+      "heading": "Cost of the Fixed Eight-Turn Workflow",
+      "part": "Evaluation-Driven Model Selection",
+      "lines": [
+        591,
+        611
+      ],
+      "keyPoints": [
+        {
+          "text": "The eight-turn refund workflow compares stable prefix and history compression in four groups.",
+          "lines": [
+            [
+              591,
+              591
+            ]
+          ]
+        },
+        {
+          "text": "Table 7-4: unstable prefix with full history gets 0 cached tokens and costs $0.003776.",
+          "lines": [
+            [
+              597,
+              597
+            ]
+          ]
+        },
+        {
+          "text": "A stable prefix alone caches 13,568 tokens and saves 28.3 percent.",
+          "lines": [
+            [
+              598,
+              598
+            ]
+          ]
+        },
+        {
+          "text": "The input-token column includes the cached portion; billing splits cached and uncached input.",
+          "lines": [
+            [
+              602,
+              602
+            ]
+          ]
+        },
+        {
+          "text": "Compression changes the reusable prefix, so the two savings cannot simply be added; both give 30.0 percent.",
+          "lines": [
+            [
+              604,
+              604
+            ]
+          ]
+        }
+      ],
+      "words": 383,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": true,
+      "rules": [
+        "C7-K39"
+      ]
+    },
+    {
+      "id": "cost-lab",
+      "level": 3,
+      "heading": "Experiment 7-10: End-to-End Cost Analysis",
+      "part": "Evaluation-Driven Model Selection",
+      "lines": [
+        612,
+        617
+      ],
+      "keyPoints": [
+        {
+          "text": "Record input, cached, output and thinking tokens, tool calls, result size and latency, then aggregate by billing rules.",
+          "lines": [
+            [
+              614,
+              614
+            ]
+          ]
+        },
+        {
+          "text": "In one run, compression cut total input but raised normal-priced input from 4,729 to 7,180 tokens.",
+          "lines": [
+            [
+              616,
+              616
+            ]
+          ]
+        },
+        {
+          "text": "With that run the eight-turn cost rose from about $0.00825 to $0.00906.",
+          "lines": [
+            [
+              616,
+              616
+            ]
+          ]
+        }
+      ],
+      "words": 161,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-10",
+          "stars": 1,
+          "title": "End-to-End Cost Analysis of Agent Tasks"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K40"
+      ]
+    },
+    {
+      "id": "iteration",
+      "level": 3,
+      "heading": "Evaluation-Driven Continuous Iteration",
+      "part": "Evaluation-Driven Model Selection",
+      "lines": [
+        618,
+        623
+      ],
+      "keyPoints": [
+        {
+          "text": "Fix tasks, tools, budget and acceptance rules, then compare success, call correctness, latency and cost.",
+          "lines": [
+            [
+              620,
+              620
+            ]
+          ]
+        },
+        {
+          "text": "A new model may do better on simple tasks and lose 5 points on complex multi-turn work.",
+          "lines": [
+            [
+              622,
+              622
+            ]
+          ]
+        },
+        {
+          "text": "Migrate suitable tasks, keep the rest, then evaluate the cost and errors routing adds.",
+          "lines": [
+            [
+              622,
+              622
+            ]
+          ]
+        }
+      ],
+      "words": 142,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K41"
+      ]
+    },
+    {
+      "id": "bench-lab",
+      "level": 3,
+      "heading": "Experiment 7-11: Model Benchmarking",
+      "part": "Evaluation-Driven Model Selection",
+      "lines": [
+        624,
+        633
+      ],
+      "keyPoints": [
+        {
+          "text": "Record endpoint, quantization and inference configuration, and compare with third-party data on the same definitions.",
+          "lines": [
+            [
+              626,
+              626
+            ]
+          ]
+        },
+        {
+          "text": "Fix input tiers and output targets, run each configuration at least 100 times, and report percentiles.",
+          "lines": [
+            [
+              628,
+              628
+            ]
+          ]
+        },
+        {
+          "text": "Hourly probes give availability at that resolution; flag outages that cross the observation window.",
+          "lines": [
+            [
+              630,
+              630
+            ]
+          ]
+        },
+        {
+          "text": "Raise concurrency step by step and record RPM and TPM quotas and what triggers rate limiting.",
+          "lines": [
+            [
+              632,
+              632
+            ]
+          ]
+        }
+      ],
+      "words": 271,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-11",
+          "stars": 2,
+          "title": "Multi-Dimensional Model Performance Benchmarking"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K42"
+      ]
+    },
+    {
+      "id": "selection-lab",
+      "level": 3,
+      "heading": "Experiment 7-12: Selecting a User Memory System",
+      "part": "Evaluation-Driven Model Selection",
+      "lines": [
+        634,
+        646
+      ],
+      "keyPoints": [
+        {
+          "text": "Compare the embedding model, the reranker and the main model on the same 60 questions.",
+          "lines": [
+            [
+              636,
+              636
+            ]
+          ]
+        },
+        {
+          "text": "The matrix has 4 embeddings, 3 reranker setups and 2 models, 24 configurations; change one at a time first.",
+          "lines": [
+            [
+              640,
+              640
+            ]
+          ]
+        },
+        {
+          "text": "One cell passed 25 questions, split 18, 5 and 2 across the three levels.",
+          "lines": [
+            [
+              642,
+              642
+            ]
+          ]
+        },
+        {
+          "text": "Retrieval recall and the reply's missing answer points are two different omissions.",
+          "lines": [
+            [
+              644,
+              644
+            ]
+          ]
+        }
+      ],
+      "words": 337,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-12",
+          "stars": 2,
+          "title": "End-to-End Selection Evaluation of User Memory Systems"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K43"
+      ]
+    },
+    {
+      "id": "significance",
+      "level": 2,
+      "heading": "Statistical Significance of Evaluation Results",
+      "part": null,
+      "lines": [
+        647,
+        658
+      ],
+      "keyPoints": [
+        {
+          "text": "With a different batch, a 70 versus 73 answer advantage might not hold.",
+          "lines": [
+            [
+              649,
+              649
+            ]
+          ]
+        },
+        {
+          "text": "The standard error of a success rate is about the square root of p(1-p)/n.",
+          "lines": [
+            [
+              651,
+              651
+            ]
+          ]
+        },
+        {
+          "text": "With 70 of 100 successes the 95 percent interval is about plus or minus 9 points.",
+          "lines": [
+            [
+              657,
+              657
+            ]
+          ]
+        },
+        {
+          "text": "Compare two configurations by estimating the interval of their difference; use Wilson or resampling for small samples.",
+          "lines": [
+            [
+              657,
+              657
+            ]
+          ]
+        }
+      ],
+      "words": 173,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K44"
+      ]
+    },
+    {
+      "id": "paired",
+      "level": 2,
+      "heading": "Paired Analysis of Two Configurations",
+      "part": null,
+      "lines": [
+        659,
+        686
+      ],
+      "keyPoints": [
+        {
+          "text": "Record each task as both succeeded, only A, only B or both failed; the difference sits in the middle two.",
+          "lines": [
+            [
+              659,
+              659
+            ]
+          ]
+        },
+        {
+          "text": "Going from 70 to 73 can mean 3 gains, or 23 gains with 20 regressions that need investigating.",
+          "lines": [
+            [
+              659,
+              659
+            ]
+          ]
+        },
+        {
+          "text": "Run 3-5 repeated runs per configuration and aggregate to the task level or resample by task.",
+          "lines": [
+            [
+              661,
+              661
+            ]
+          ]
+        },
+        {
+          "text": "A 2-3 point gain needs far more than a few dozen questions; standard error shrinks as 1 over root n.",
+          "lines": [
+            [
+              663,
+              663
+            ]
+          ]
+        },
+        {
+          "text": "In the four-task example B gains two tasks, loses one and rises from 50 to 75 percent.",
+          "lines": [
+            [
+              683,
+              683
+            ]
+          ]
+        },
+        {
+          "text": "Screening many options needs multiple-comparison handling and a confirmation batch.",
+          "lines": [
+            [
+              685,
+              685
+            ]
+          ]
+        }
+      ],
+      "words": 594,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": true,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K45"
+      ]
+    },
+    {
+      "id": "observability",
+      "level": 2,
+      "heading": "Agent Observability",
+      "part": null,
+      "lines": [
+        687,
+        704
+      ],
+      "keyPoints": [
+        {
+          "text": "Observability records runtime signals through logs, metrics and traces to diagnose problems and add evaluation cases.",
+          "lines": [
+            [
+              689,
+              689
+            ]
+          ]
+        },
+        {
+          "text": "One task is one Trace; each model call, tool call or retrieval is a span with time, status and errors.",
+          "lines": [
+            [
+              695,
+              695
+            ]
+          ]
+        },
+        {
+          "text": "OpenTelemetry collects and propagates telemetry; OpenInference defines fields for LLM applications.",
+          "lines": [
+            [
+              697,
+              697
+            ]
+          ]
+        },
+        {
+          "text": "Collect asynchronously, mask sensitive fields, and save versions or snapshots needed to reproduce state.",
+          "lines": [
+            [
+              699,
+              699
+            ]
+          ]
+        },
+        {
+          "text": "Trace data feeds a loop: filter suspect runs, protect privacy, confirm causes, then write regression cases.",
+          "lines": [
+            [
+              703,
+              703
+            ]
+          ]
+        }
+      ],
+      "words": 490,
+      "figures": [
+        {
+          "figure": "Figure 7-7",
+          "caption": "Observability Technology Stack",
+          "file": "book/images/revised/fig7-7.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K46"
+      ]
+    },
+    {
+      "id": "report-loop",
+      "level": 2,
+      "heading": "From Benchmark Reports to System Improvements",
+      "part": null,
+      "lines": [
+        705,
+        718
+      ],
+      "keyPoints": [
+        {
+          "text": "Follow the loop from one experiment to the next thing to investigate.",
+          "lines": [
+            [
+              707,
+              707
+            ]
+          ]
+        },
+        {
+          "text": "On a score drop, first check initialization, resources, the verifier and test conditions before touching the Agent.",
+          "lines": [
+            [
+              711,
+              711
+            ]
+          ]
+        },
+        {
+          "text": "The report covered 116 tasks at about 88 percent; three failures clustered in four Wi-Fi tasks.",
+          "lines": [
+            [
+              715,
+              715
+            ]
+          ]
+        },
+        {
+          "text": "Narrow follow-up runs to the four Wi-Fi tasks on an API 35 emulator.",
+          "lines": [
+            [
+              717,
+              717
+            ]
+          ]
+        }
+      ],
+      "words": 248,
+      "figures": [
+        {
+          "figure": "Figure 7-8",
+          "caption": "Benchmark to Improvement Loop",
+          "file": "book/images/revised/fig7-8.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K47"
+      ]
+    },
+    {
+      "id": "hypotheses",
+      "level": 3,
+      "heading": "From Data to Hypotheses",
+      "part": "From Benchmark Reports to System Improvements",
+      "lines": [
+        719,
+        726
+      ],
+      "keyPoints": [
+        {
+          "text": "Round H1 added navigation hints and left the success rate at 25 percent.",
+          "lines": [
+            [
+              721,
+              721
+            ]
+          ]
+        },
+        {
+          "text": "Round H5 swapped the incompatible accessibility channel for the UIAutomator tree and all four tasks passed.",
+          "lines": [
+            [
+              723,
+              723
+            ]
+          ]
+        },
+        {
+          "text": "Round H5C removed invisible, textless, non-actionable container nodes from the full tree.",
+          "lines": [
+            [
+              723,
+              723
+            ]
+          ]
+        },
+        {
+          "text": "Each round held model, parameters, seeds, step limit and emulator conditions constant.",
+          "lines": [
+            [
+              725,
+              725
+            ]
+          ]
+        }
+      ],
+      "words": 134,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K48"
+      ]
+    },
+    {
+      "id": "decisions",
+      "level": 3,
+      "heading": "From Results to Decisions: Quality and Cost Together",
+      "part": "From Benchmark Reports to System Improvements",
+      "lines": [
+        727,
+        740
+      ],
+      "keyPoints": [
+        {
+          "text": "H1 and H5 compare against the original scheme; H5C uses the full element tree as control.",
+          "lines": [
+            [
+              729,
+              729
+            ]
+          ]
+        },
+        {
+          "text": "H1: 25 to 25 percent at 0.47 times the tokens, so turn to the observation channel.",
+          "lines": [
+            [
+              735,
+              735
+            ]
+          ]
+        },
+        {
+          "text": "H5: 25 to 100 percent at 2.498 times the tokens, so keep it and cut input cost.",
+          "lines": [
+            [
+              736,
+              736
+            ]
+          ]
+        },
+        {
+          "text": "The original observation often returned only the status bar, so hints could not help.",
+          "lines": [
+            [
+              739,
+              739
+            ]
+          ]
+        },
+        {
+          "text": "The 2.498 times cost broke the 1.5 times ceiling; trimming cut tokens from 139,439.5 to 70,557.5.",
+          "lines": [
+            [
+              739,
+              739
+            ]
+          ]
+        }
+      ],
+      "words": 275,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": true,
+      "rules": [
+        "C7-K49"
+      ]
+    },
+    {
+      "id": "full-regression",
+      "level": 3,
+      "heading": "Continuous Iteration: A Local Improvement in the Full Regression",
+      "part": "From Benchmark Reports to System Improvements",
+      "lines": [
+        741,
+        760
+      ],
+      "keyPoints": [
+        {
+          "text": "Return to the standard environment and run 116 tasks five times, with three agreed goals.",
+          "lines": [
+            [
+              743,
+              743
+            ]
+          ]
+        },
+        {
+          "text": "Goals: hold success rate, tokens within 75 percent of control, and time within 1.5 times control.",
+          "lines": [
+            [
+              743,
+              743
+            ]
+          ]
+        },
+        {
+          "text": "Of 580 trimmed-tree runs, 77 got full state marks and 26 also reported completion.",
+          "lines": [
+            [
+              745,
+              745
+            ]
+          ]
+        },
+        {
+          "text": "Experiment 7-13 works from the historical report: locate failure clusters, then separate five kinds of problem.",
+          "lines": [
+            [
+              749,
+              749
+            ]
+          ]
+        },
+        {
+          "text": "Decide the release scope and rollback conditions after the full regression.",
+          "lines": [
+            [
+              759,
+              759
+            ]
+          ]
+        }
+      ],
+      "words": 332,
+      "figures": [],
+      "experiments": [
+        {
+          "id": "7-13",
+          "stars": 3,
+          "title": "Evaluation and Improvement on AndroidWorld"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K50"
+      ]
+    },
+    {
+      "id": "ablation",
+      "level": 2,
+      "heading": "From External to Internal Evaluation: Ablation Infrastructure",
+      "part": null,
+      "lines": [
+        761,
+        774
+      ],
+      "keyPoints": [
+        {
+          "text": "Internal evaluation needs configuration control, experiment grouping, version tracking and data collection.",
+          "lines": [
+            [
+              763,
+              763
+            ]
+          ]
+        },
+        {
+          "text": "An ablation turns off or swaps a component and watches behavior change.",
+          "lines": [
+            [
+              767,
+              767
+            ]
+          ]
+        },
+        {
+          "text": "A single ablation gives a marginal contribution; combined ablations reveal dependencies.",
+          "lines": [
+            [
+              769,
+              769
+            ]
+          ]
+        },
+        {
+          "text": "Configuration must be fixed before the component reads it, for example injected before module load.",
+          "lines": [
+            [
+              771,
+              771
+            ]
+          ]
+        },
+        {
+          "text": "Redo ablations before upgrades to find feature debt a stronger model no longer needs.",
+          "lines": [
+            [
+              773,
+              773
+            ]
+          ]
+        }
+      ],
+      "words": 238,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K51"
+      ]
+    },
+    {
+      "id": "ab-testing",
+      "level": 3,
+      "heading": "A/B Testing: Mechanism and Business Goal",
+      "part": "From External Evaluation to Internal Evaluation: Evaluation Infrastructure for Production-Grade Agents",
+      "lines": [
+        775,
+        790
+      ],
+      "keyPoints": [
+        {
+          "text": "A/B testing assigns users, sessions or tasks to versions; fix the randomization unit and keep it consistent.",
+          "lines": [
+            [
+              777,
+              777
+            ]
+          ]
+        },
+        {
+          "text": "Multiple variants of different strength show how the strength of a constraint affects behavior.",
+          "lines": [
+            [
+              779,
+              779
+            ]
+          ]
+        },
+        {
+          "text": "Separate mechanism metrics, like plan length, from goal metrics, like session cost.",
+          "lines": [
+            [
+              781,
+              781
+            ]
+          ]
+        },
+        {
+          "text": "Guardrail metrics protect success rate, satisfaction and critical errors; set stopping conditions in advance.",
+          "lines": [
+            [
+              783,
+              783
+            ]
+          ]
+        },
+        {
+          "text": "Ask what users would have done anyway; the shopping case shows an order can hide first reactions.",
+          "lines": [
+            [
+              785,
+              785
+            ]
+          ]
+        },
+        {
+          "text": "Assign groups before users decide to apply, using all eligible users as the denominator.",
+          "lines": [
+            [
+              787,
+              787
+            ]
+          ]
+        }
+      ],
+      "words": 504,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [
+        "ch7-porto"
+      ],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K52"
+      ]
+    },
+    {
+      "id": "feature-flags",
+      "level": 3,
+      "heading": "Two-Layer Feature Flag System",
+      "part": "From External Evaluation to Internal Evaluation: Evaluation Infrastructure for Production-Grade Agents",
+      "lines": [
+        791,
+        798
+      ],
+      "keyPoints": [
+        {
+          "text": "Feature flags serve experiments, gradual rollout and incident response, and restore a configuration quickly.",
+          "lines": [
+            [
+              793,
+              793
+            ]
+          ]
+        },
+        {
+          "text": "Build-time flags decide which components go into the artifact; remove their dependencies and resources too.",
+          "lines": [
+            [
+              795,
+              795
+            ]
+          ]
+        },
+        {
+          "text": "Runtime flags decide what the current user or task uses; the server delivers and the client caches them.",
+          "lines": [
+            [
+              797,
+              797
+            ]
+          ]
+        },
+        {
+          "text": "If grouping is down, use the last valid cached configuration; on first launch or expiry use the preset default.",
+          "lines": [
+            [
+              797,
+              797
+            ]
+          ]
+        }
+      ],
+      "words": 182,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K53"
+      ]
+    },
+    {
+      "id": "prompt-sensitivity",
+      "level": 3,
+      "heading": "Prompt Sensitivity Assessment",
+      "part": "From External Evaluation to Internal Evaluation: Evaluation Infrastructure for Production-Grade Agents",
+      "lines": [
+        799,
+        806
+      ],
+      "keyPoints": [
+        {
+          "text": "Version the system prompt with the code and record the final text after dynamic expansion.",
+          "lines": [
+            [
+              801,
+              801
+            ]
+          ]
+        },
+        {
+          "text": "A rendering entry point turns code version, configuration and snapshot into the final prompt, with time passed in explicitly.",
+          "lines": [
+            [
+              803,
+              803
+            ]
+          ]
+        },
+        {
+          "text": "Treat prompt changes like code: every change runs the regression.",
+          "lines": [
+            [
+              805,
+              805
+            ]
+          ]
+        },
+        {
+          "text": "Vary paragraph order or wording to measure sensitivity, then choose the most stable version.",
+          "lines": [
+            [
+              805,
+              805
+            ]
+          ]
+        }
+      ],
+      "words": 164,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K54"
+      ]
+    },
+    {
+      "id": "data-protection",
+      "level": 3,
+      "heading": "Building Data Protection into the Analytics Interface",
+      "part": "From External Evaluation to Internal Evaluation: Evaluation Infrastructure for Production-Grade Agents",
+      "lines": [
+        807,
+        814
+      ],
+      "keyPoints": [
+        {
+          "text": "Decide the questions first, then the fields; structured fields often answer the main operational questions.",
+          "lines": [
+            [
+              809,
+              809
+            ]
+          ]
+        },
+        {
+          "text": "Mask and access-control detailed content according to its diagnostic purpose.",
+          "lines": [
+            [
+              809,
+              809
+            ]
+          ]
+        },
+        {
+          "text": "A type that only accepts wrapped collectable fields concentrates review at the construction point.",
+          "lines": [
+            [
+              811,
+              811
+            ]
+          ]
+        },
+        {
+          "text": "Ablations check components, A/B tests compare effects, flags fix conditions, prompt snapshots track inputs, collection supplies material.",
+          "lines": [
+            [
+              813,
+              813
+            ]
+          ]
+        }
+      ],
+      "words": 203,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K55"
+      ]
+    },
+    {
+      "id": "sim-intro",
+      "level": 2,
+      "heading": "Simulation Environments: The Bridge from Evaluation to Post-Training",
+      "part": null,
+      "lines": [
+        815,
+        824
+      ],
+      "keyPoints": [
+        {
+          "text": "A simulation environment lets an Agent interact under resettable conditions and serves evaluation and training.",
+          "lines": [
+            [
+              817,
+              817
+            ]
+          ]
+        },
+        {
+          "text": "Programmatic verifiers give verifiable rewards; rubric judging gives a signal that needs calibration and guarding against reward hacking.",
+          "lines": [
+            [
+              819,
+              819
+            ]
+          ]
+        },
+        {
+          "text": "Training needs reliable reset, controlled randomization with an independent evaluation distribution, and enough throughput.",
+          "lines": [
+            [
+              821,
+              821
+            ]
+          ]
+        },
+        {
+          "text": "Choose the environment by the error to surface: a simulated order catches duplicate refunds, the interface catches button errors.",
+          "lines": [
+            [
+              823,
+              823
+            ]
+          ]
+        }
+      ],
+      "words": 331,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K56"
+      ]
+    },
+    {
+      "id": "sim-envs",
+      "level": 2,
+      "heading": "Digital and Embodied Environments",
+      "part": null,
+      "lines": [
+        825,
+        832
+      ],
+      "keyPoints": [
+        {
+          "text": "A digital environment puts tool services and files in a controlled setup; AWorld ran 7,695 seconds serially down to 525.",
+          "lines": [
+            [
+              827,
+              827
+            ]
+          ]
+        },
+        {
+          "text": "An embodied environment also simulates physics and the control process; RoboTwin2 randomizes position, orientation and appearance.",
+          "lines": [
+            [
+              829,
+              829
+            ]
+          ]
+        },
+        {
+          "text": "Action chunking outputs several actions at once, with observations updated between executions.",
+          "lines": [
+            [
+              829,
+              829
+            ]
+          ]
+        },
+        {
+          "text": "OSWorld snapshots and AndroidWorld state initialization give repeatable interaction.",
+          "lines": [
+            [
+              831,
+              831
+            ]
+          ]
+        }
+      ],
+      "words": 203,
+      "figures": [
+        {
+          "figure": "Figure 7-9",
+          "caption": "Evaluation Environments for Digital Business and Robotic Manipulation",
+          "file": "book/images/revised/fig7-9.svg"
+        }
+      ],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K57"
+      ]
+    },
+    {
+      "id": "embodied-lab",
+      "level": 2,
+      "heading": "Experiment 7-14: OpenVLA and RoboTwin2",
+      "part": null,
+      "lines": [
+        833,
+        844
+      ],
+      "keyPoints": [
+        {
+          "text": "Check cameras, the 14-dimensional joint state, the control vector, joint order and gripper fields.",
+          "lines": [
+            [
+              835,
+              835
+            ]
+          ]
+        },
+        {
+          "text": "The same weights ran two ways: re-observe after one action, or after up to 25 actions.",
+          "lines": [
+            [
+              837,
+              837
+            ]
+          ]
+        },
+        {
+          "text": "One-action runs scored 0 of 256; long chunks scored 26 of 256, about 10 percent.",
+          "lines": [
+            [
+              839,
+              839
+            ]
+          ]
+        },
+        {
+          "text": "Tell a misaligned gripper from the start apart from a later drift that went uncorrected.",
+          "lines": [
+            [
+              839,
+              839
+            ]
+          ]
+        },
+        {
+          "text": "When switching policies, check cameras, state input and the action head; the meaning may have changed.",
+          "lines": [
+            [
+              841,
+              841
+            ]
+          ]
+        }
+      ],
+      "words": 353,
+      "figures": [
+        {
+          "figure": "Figure 7-10",
+          "caption": "OpenVLA and RoboTwin2 Embodied Intelligence Environment",
+          "file": "book/images/revised/fig7-10.svg"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "7-14",
+          "stars": 2,
+          "title": "Configuring the Embodied Intelligence Environment for OpenVLA and RoboTwin2"
+        }
+      ],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K58"
+      ]
+    },
+    {
+      "id": "fidelity",
+      "level": 3,
+      "heading": "Fidelity Trade-offs and Domain Randomization",
+      "part": "Simulation Environments: The Bridge from Evaluation to Post-Training",
+      "lines": [
+        845,
+        854
+      ],
+      "keyPoints": [
+        {
+          "text": "Choose fidelity around the target task; extra detail costs resources.",
+          "lines": [
+            [
+              847,
+              847
+            ]
+          ]
+        },
+        {
+          "text": "Domain randomization varies physics, appearance, positions and sensor noise while keeping the task solvable.",
+          "lines": [
+            [
+              849,
+              849
+            ]
+          ]
+        },
+        {
+          "text": "Digital environments also have a gap: latency, partial failures and layout changes can be injected.",
+          "lines": [
+            [
+              851,
+              851
+            ]
+          ]
+        },
+        {
+          "text": "Measure transfer with an independent target-environment evaluation.",
+          "lines": [
+            [
+              851,
+              851
+            ]
+          ]
+        }
+      ],
+      "words": 198,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": false,
+      "hasTable": false,
+      "rules": [
+        "C7-K59"
+      ]
+    },
+    {
+      "id": "summary",
+      "level": 2,
+      "heading": "Chapter Summary",
+      "part": null,
+      "lines": [
+        855,
+        864
+      ],
+      "keyPoints": [
+        {
+          "text": "Acceptance depends on the device speed test, and the best of five cannot stand in for a single chance.",
+          "lines": [
+            [
+              857,
+              857
+            ]
+          ]
+        },
+        {
+          "text": "Pass@k asks for one success, Best@k for the best score, Pass^k for success every time.",
+          "lines": [
+            [
+              857,
+              857
+            ]
+          ]
+        },
+        {
+          "text": "Obtaining a piece of information and applying it correctly to the decision are two different capabilities.",
+          "lines": [
+            [
+              859,
+              859
+            ]
+          ]
+        },
+        {
+          "text": "Compare models on the same set of questions, or you cannot say how much was saved.",
+          "lines": [
+            [
+              861,
+              861
+            ]
+          ]
+        },
+        {
+          "text": "Failures point the way for training: keep the call before the error as a regression item.",
+          "lines": [
+            [
+              863,
+              863
+            ]
+          ]
+        }
+      ],
+      "words": 437,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K60"
+      ]
+    },
+    {
+      "id": "questions",
+      "level": 2,
+      "heading": "Thought Questions",
+      "part": null,
+      "lines": [
+        865,
+        880
+      ],
+      "keyPoints": [
+        {
+          "text": "Ten questions cover judge bias, contamination, rubrics, user simulators, rankings and reliability.",
+          "lines": [
+            [
+              867,
+              867
+            ]
+          ]
+        },
+        {
+          "text": "Question 5 asks about cyclical preferences and fitting a one-dimensional strength.",
+          "lines": [
+            [
+              871,
+              871
+            ]
+          ]
+        },
+        {
+          "text": "Question 6 asks for Pass@5 and Pass^5 at a 60 percent success rate.",
+          "lines": [
+            [
+              872,
+              872
+            ]
+          ]
+        },
+        {
+          "text": "Question 9 asks how disclosure strategies change turns, success and difficulty.",
+          "lines": [
+            [
+              875,
+              875
+            ]
+          ]
+        },
+        {
+          "text": "Question 10 asks what an existing check will say when substituted data keeps the mean.",
+          "lines": [
+            [
+              876,
+              876
+            ]
+          ]
+        }
+      ],
+      "words": 540,
+      "figures": [],
+      "experiments": [],
+      "footnoteRefs": [],
+      "hasCode": false,
+      "hasMath": true,
+      "hasTable": false,
+      "rules": [
+        "C7-K61"
+      ]
+    }
+  ]
+}

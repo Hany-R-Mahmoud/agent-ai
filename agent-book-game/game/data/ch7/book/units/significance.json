@@ -1,0 +1,38 @@
+{
+ "id": "significance",
+ "heading": "Statistical Significance of Evaluation Results",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Two configurations answer 70 and 73 questions correctly in the same report. With a different batch of questions next time, would that three-question advantage still be there? Evaluation covers only a finite set of tasks, and Agent runs are also random. First estimate how much a single success rate fluctuates, then compare the difference using how the two configurations performed on the same questions.</p>",
+   "lines": [
+    649,
+    649
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>If the <math><mi>n</mi></math> tasks are treated as independent samples, each recording one success or failure, and the measured success rate is <math><mover><mi>p</mi><mo stretchy=\"false\" class=\"chr-med wbk-med-acc\" scriptlevel=\"0\">ˆ</mo></mover></math>, its standard error can be roughly estimated as:</p>",
+   "lines": [
+    651,
+    651
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><mpadded lspace=\"0\"><mi>SE</mi></mpadded><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mover><mi>p</mi><mo stretchy=\"false\" class=\"chr-med wbk-med-acc\" scriptlevel=\"0\">ˆ</mo></mover><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mo>≈</mo><msqrt><mfrac><mrow><mover><mi>p</mi><mo stretchy=\"false\" class=\"chr-med wbk-med-acc\" scriptlevel=\"0\">ˆ</mo></mover><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mover><mi>p</mi><mo stretchy=\"false\" class=\"chr-med wbk-med-acc\" scriptlevel=\"0\">ˆ</mo></mover><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow></mrow><mi>n</mi></mfrac></msqrt></mrow></math>",
+   "lines": [
+    653,
+    655
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, with 70 successes out of 100 cases, the normal-approximation 95% confidence interval is about <math><mrow><mn>70</mn><mi>%</mi><mo>±</mo><mn>9</mn></mrow></math> percentage points. This interval expresses the precision of a single group's success-rate estimate; comparing old and new models requires estimating the interval of the difference between the two groups directly. With small samples or success rates near 0 or 1, use a Wilson interval or an appropriate resampling method.</p>",
+   "lines": [
+    657,
+    657
+   ]
+  }
+ ]
+}

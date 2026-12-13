@@ -3,6 +3,8 @@
 Costs are in normal-input-token units and left unrounded (plain float math, so a port matches exactly).
 """
 
+from families.cache_cost_eval import solve as solve_eval
+
 
 from families.cache_cost_latency import solve as solve_latency
 
@@ -10,6 +12,8 @@ from families.cache_cost_latency import solve as solve_latency
 def solve(case, ctx):
     if case.get("mode") == "latency":
         return solve_latency(case, ctx)
+    if case.get("mode") == "eval-stats":
+        return solve_eval(case, ctx)
     prefix = case["prefixTokens"]
     ttl = case["timeToLiveMinutes"]
     written_at = None

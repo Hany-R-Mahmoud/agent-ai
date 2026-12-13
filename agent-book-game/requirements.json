@@ -371,6 +371,15 @@
       "check": {
         "kind": "play"
       }
+    },
+    {
+      "id": "R42",
+      "text": "Build Chapter 7, Evaluating Agents, as a book hall area with 61 reading units, 13 challenges, ten written thought questions and 13 optional labs in book order. Add the eval-stats mode to the cache-cost family. Source: 07-agent-book-ch7/execution-prompt.md, section 1.",
+      "source": "user",
+      "quote": "أنا عايز أغطي محتويات الكتاب كُلّه",
+      "check": {
+        "kind": "play"
+      }
     }
   ],
   "ruleSources": [

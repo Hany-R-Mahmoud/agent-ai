@@ -1,0 +1,46 @@
+{
+ "id": "memory-results",
+ "heading": "Reading the Memory Evaluation Results",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Table 7-3 uses the historical summary from this experiment. Each level has 20 questions, so a difference of 5 percentage points in the table is a difference of one question.</p>",
+   "lines": [
+    337,
+    337
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 7-3 Per-Level Success Rates of Three User Memory Systems</p>",
+   "lines": [
+    339,
+    339
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>System</th>\n<th class=\"book-align-right\">Basic Recall</th>\n<th class=\"book-align-right\">Multi-Session Disambiguation</th>\n<th class=\"book-align-right\">Hidden Cross-Session Association</th>\n<th class=\"book-align-right\">Overall</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Advanced JSON Cards</td>\n<td class=\"book-align-right\">95%</td>\n<td class=\"book-align-right\">60%</td>\n<td class=\"book-align-right\">50%</td>\n<td class=\"book-align-right\">68.3% (41/60)</td>\n</tr>\n<tr>\n<td>RAG</td>\n<td class=\"book-align-right\">90%</td>\n<td class=\"book-align-right\">40%</td>\n<td class=\"book-align-right\">15%</td>\n<td class=\"book-align-right\">48.3% (29/60)</td>\n</tr>\n<tr>\n<td>Hybrid system</td>\n<td class=\"book-align-right\">80%</td>\n<td class=\"book-align-right\">70%</td>\n<td class=\"book-align-right\">50%</td>\n<td class=\"book-align-right\">66.7% (40/60)</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    341,
+    345
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Start with pure RAG. On basic recall it answers 18 questions correctly, against 19 for the card approach; on hidden cross-session associations, pure RAG gets only 3 right, while the card approach gets 10. To find where this seven-question gap comes from, take a question RAG got wrong and check whether the retrieval results include both conversations needed to make the connection. If both are there, check which two people or which two events the answer linked together. The success rate alone cannot tell whether the materials were incomplete or whether the model read them and still linked the wrong things.</p>",
+   "lines": [
+    347,
+    347
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Does combining two memory mechanisms naturally yield the strengths of both?</strong> On multi-session disambiguation, the hybrid system answers 14 questions correctly, more than the card approach's 12 and pure RAG's 8. But the historical summary also records two groups of questions worth looking at separately: on 3 questions only the hybrid system was right, and on 8 others at least one single approach was right while the hybrid system was wrong. Counting this way, <math><mrow><mn>40</mn><mo>−</mo><mn>3</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>45</mn></mrow></math> questions can be answered correctly by at least one single approach, while the hybrid system as actually run got 40 right. The 45 is a reference obtained by merging two answer sheets after the fact; for the system to achieve that score on its own, it still has to solve the problem of choosing which memory to use while answering. Another 28 of the 180 judgments triggered the hallucination veto.</p>",
+   "lines": [
+    349,
+    349
+   ]
+  }
+ ]
+}

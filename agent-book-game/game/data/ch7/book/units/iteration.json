@@ -1,0 +1,22 @@
+{
+ "id": "iteration",
+ "heading": "Evaluation-Driven Continuous Iteration",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>An evaluation set turns model switching into an engineering decision you can make again and again. Suppose the system currently uses Claude and the team wants to evaluate a newly released Gemini: fix the tasks, tools, budget, and acceptance rules first, then compare success rate, call correctness, latency, and cost.</p>",
+   "lines": [
+    620,
+    620
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Results often differ by task. A new model might, for example, be cheaper and more successful on simple tasks but lose 5 percentage points of success on complex multi-turn orchestration. After confirming the effect with repeated runs and an interval on the difference, you can migrate the suitable tasks to the new model, keep the rest on the original configuration, and then evaluate the cost and errors that routing adds. The next section explains how to judge whether an observed difference is strong enough to support a decision.</p>",
+   "lines": [
+    622,
+    622
+   ]
+  }
+ ]
+}

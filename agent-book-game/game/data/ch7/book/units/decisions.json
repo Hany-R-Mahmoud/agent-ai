@@ -1,0 +1,38 @@
+{
+ "id": "decisions",
+ "heading": "From Results to Decisions: Quality and Cost Together",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Table 7-5 summarizes the results of the four tasks in each round. H1 and H5 each compare against the original observation scheme, while H5C uses the full UIAutomator element tree as its control.</p>",
+   "lines": [
+    729,
+    729
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 7-5 Three Rounds of Experiments on the AndroidWorld Wi-Fi Subset</p>",
+   "lines": [
+    731,
+    731
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Experiment</th>\n<th>Change</th>\n<th class=\"book-align-right\">Control → Treatment Success Rate</th>\n<th class=\"book-align-right\">Treatment / Control Tokens</th>\n<th>Follow-Up Decision</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>H1</td>\n<td>Added navigation hints</td>\n<td class=\"book-align-right\">25%→25%</td>\n<td class=\"book-align-right\">0.47×</td>\n<td>Turn to inspecting the observation channel</td>\n</tr>\n<tr>\n<td>H5</td>\n<td>Switched to the UIAutomator element tree</td>\n<td class=\"book-align-right\">25%→100%</td>\n<td class=\"book-align-right\">2.498×</td>\n<td>Keep the effective observation, keep reducing input cost</td>\n</tr>\n<tr>\n<td>H5C</td>\n<td>Trimmed the UIAutomator element tree</td>\n<td class=\"book-align-right\">100%→100%</td>\n<td class=\"book-align-right\">0.506×</td>\n<td>Expand to a wider task set for regression</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    733,
+    737
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Why fix observation first? On failure, the program had already opened the Internet panel, but the original interface often returned only the status bar. No matter how carefully the model read the navigation hints, it still could not find the controls on the settings page, because they never reached its observation. With the full element tree, all four tasks succeeded, but average token usage reached 2.498 times the control, above the 1.5× ceiling set for that round. The next round therefore kept the controls' text, state, and executable actions and tried removing empty containers. In this paired comparison, all four tasks passed both before and after trimming, and average usage fell from 139,439.5 to 70,557.5 tokens. The 0.506 in the table is the ratio of these two numbers.</p>",
+   "lines": [
+    739,
+    739
+   ]
+  }
+ ]
+}

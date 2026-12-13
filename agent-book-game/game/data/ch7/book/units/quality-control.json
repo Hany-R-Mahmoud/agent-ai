@@ -1,0 +1,120 @@
+{
+ "id": "quality-control",
+ "heading": "Quality Control and Long-Term Maintenance",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose the same telecom task passed yesterday and failed today. Beyond checking what changed in the Agent, you also need to answer: did the initial line change? Is the user simulator still cooperating under the same rules? Are the scoring conditions still measuring the same goal? Following a run from start, through interaction, to end point, five maintenance tasks emerge.</p>",
+   "lines": [
+    233,
+    233
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Define the scope of user information.</strong> Separate <code>known_info</code> from the behavioral requirements so that the query and clarification steps start from a clear information base.</li></ol>",
+   "lines": [
+    235,
+    235
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>State the acceptance conditions precisely.</strong> Turn &quot;the network is restored&quot; into mobile data status, speed-test value, and rating, and check the effect the task actually requires.</li></ol>",
+   "lines": [
+    236,
+    236
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Constrain what the simulated user's responses rest on.</strong> Device state comes from tool returns, while emotion and patience rules organize the interaction.</li></ol>",
+   "lines": [
+    237,
+    237
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Represent both sides' operations.</strong> User and agent each change the environment, and later decisions obtain new state information through the available tools or through conversation.</li></ol>",
+   "lines": [
+    238,
+    238
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li><strong>Combine tasks with faults.</strong> Vary fault combinations and task parameters under explicit generation rules, then check that each instance is solvable and that its initial state matches the task definition.</li></ol>",
+   "lines": [
+    239,
+    239
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>SWE-bench Verified shows how manual screening works before release.</strong> The project invited 93 developers with Python experience to annotate 1,699 randomly drawn samples, focusing on whether the issue description was adequate, whether the tests would reject reasonable solutions, and how difficult the fix would be; each sample was checked independently by three annotators. The released Verified set contains 500 samples.<sup class=\"fn\" data-fn=\"ch7-swe-verified\"></sup> Publishing the screening rules together with the difficulty distribution lets users judge which capability requirements survive when the task set shrinks. Agent tasks often require many rounds of model calls and environment operations, and vague or unsolvable items burn budget again on every regression run. I recommend clearing out this kind of noise first and expanding the task count afterward; a small, high-quality evaluation set is better suited to frequent runs and easier to explain failures from.</p>",
+   "lines": [
+    241,
+    241
+   ],
+   "notes": [
+    "ch7-swe-verified"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>OSWorld-Verified shows maintenance after release.</strong> About 15 months after the initial release, the project collected and fixed more than 300 pieces of feedback, involving roughly ten people working intensively for two months.<sup class=\"fn\" data-fn=\"ch7-osworld-verified\"></sup></p>",
+   "lines": [
+    243,
+    243
+   ],
+   "notes": [
+    "ch7-osworld-verified"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When a web page's structure changes, for instance, state extraction has to be updated; before a document task starts, the app must be confirmed as loaded, the file open, and the cursor at the specified position; after a verification condition changes, the correct and incorrect artifacts must be used to regression-check it.</p>",
+   "lines": [
+    245,
+    245
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-2 ★: Execute Benchmark Tasks Yourself</strong></p>",
+   "lines": [
+    247,
+    247
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Pick tasks from GAIA, AndroidWorld, SWE-bench Verified, Terminal-Bench, OSWorld-Verified, and τ²-bench, choosing one easy, one medium, and one hard item from each according to that benchmark's difficulty definition. Complete each task yourself first, then check the official score; record the path you took, the ambiguities you ran into, and the final artifact.</p>",
+   "lines": [
+    249,
+    249
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The companion materials keep 18 cases of Codex working through these six benchmarks, which you can use to compare against your own approach. Among them, GAIA's atomic-distance question produced a disagreement with the grader over rounding format; on AndroidWorld's multiplication question, the page still did not reach the required success state after the model computed 840. The τ²-bench cases use a local model to simulate the hidden user. Thirteen of the 18 cases passed.</p>",
+   "lines": [
+    251,
+    251
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Afterward, analyze: did the question allow several reasonable interpretations, did the verifier cover them, and once a correct intermediate result was obtained, what further operations were needed to pass acceptance?</p>",
+   "lines": [
+    253,
+    253
+   ],
+   "quote": true
+  }
+ ]
+}

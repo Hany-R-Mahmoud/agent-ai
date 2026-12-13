@@ -1,0 +1,38 @@
+{
+ "id": "sim-intro",
+ "heading": "Simulation Environments: The Bridge from Evaluation to Post-Training",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>An evaluation environment provides tasks, interaction interfaces, and acceptance. To go further and be used for training, the same mechanisms must also support repeated sampling, feedback generation, and trajectory accumulation. A <strong>simulation environment</strong> lets an Agent interact under resettable conditions through a controlled environment model or execution system; it can serve both evaluation and training.</p>",
+   "lines": [
+    817,
+    817
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>On the evaluation side, verifiers and Rubrics can help construct training rewards. Programmatic verifiers check tests, state, and constraints, and are well suited to providing <strong>verifiable rewards</strong>; Rubric-based model judging provides the corresponding evaluation signal, though its biases must be calibrated and reward hacking guarded against. <strong>RLVR (Reinforcement Learning with Verifiable Rewards)</strong> refers to reinforcement learning with verifiable rewards; the training methods are covered in Chapter 8.</p>",
+   "lines": [
+    819,
+    819
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Training brings three engineering requirements to the fore. The first is reliable <strong>reset</strong>: each episode, meaning one complete interaction from initial state to termination, should rebuild the environment with the specified parameters and clear the side effects of the previous round. The second is controlled randomization: train on different task instances while keeping an independent evaluation distribution. The third is sufficient throughput: as the scale of interaction grows, environment parallelism, model scheduling, and per-instance overhead together determine training speed. Feedback can be given at individual steps or computed once at the end of an episode, depending on the task and the training algorithm.</p>",
+   "lines": [
+    821,
+    821
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When choosing an evaluation environment, first ask which kind of error you want to surface. In the refund task on the left of Figure 7-9, a simulated order is enough to catch duplicate refunds; if the mistake happens when the refund button is clicked, the Agent also has to operate the app interface. The grasping task on the right depends on a different kind of detail: what happens to the cup when the gripper touches it? In simulation you can vary the cup's position repeatedly, and finally test on the real robot whether those practice runs transfer.</p>",
+   "lines": [
+    823,
+    823
+   ]
+  }
+ ]
+}

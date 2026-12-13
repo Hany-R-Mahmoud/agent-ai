@@ -1,0 +1,38 @@
+{
+ "id": "summary",
+ "heading": "Chapter Summary",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>If both the customer service agent and the user say &quot;it's fixed,&quot; does that make the task a success? Return to the roaming fault at the start of the chapter: acceptance depends on whether the speed test on the user's device reaches the agreed excellent. And if the product gives the user only one chance to have the problem handled, the best of five attempts cannot stand in for the first. When <math><mi>k</mi></math> attempts are allowed, three questions must also be kept apart: at least one success (Pass@k), the best score any single attempt can reach (Best@k), or success every time (Pass^k). Only once the criterion is chosen do you know which tasks to take from public benchmarks, an in-house business set, and production trajectories, which results can be checked by a program, and which need item-by-item Rubric judgment calibrated by people.</p>",
+   "lines": [
+    857,
+    857
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Even after some questions are scored, the answers still need to be read. The user used to prefer brief explanations, but this time explicitly asked for the full migration steps. Stopping the trajectory just before the assistant decides lets you ask it separately what it would do next. It chose to write the complete explanation, yet the scorer failed it because the decision label was not in the allowed set. <strong>Obtaining a piece of information and correctly applying it to the current decision are two different capabilities.</strong> A trajectory prefix can establish whether it used the wrong memory, and it can also reveal which reasonable behavior the scoring rules missed; how good the delivered explanation actually is, only a full task run will show.</p>",
+   "lines": [
+    859,
+    859
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When comparing two models or two Harnesses, also ask: are they working on the same set of questions? AndroidWorld's four Wi-Fi tasks passed both before and after trimming the interface tree, with average token usage nearly halved. After expanding to the full task set, if only the trimmed-tree group left records, you could compute its own quality, latency, and cost, but you could not work out how much it saved relative to the full tree.</p>",
+   "lines": [
+    861,
+    861
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Failures also point the way for the next round of training. If a customer service agent can always find the order but repeatedly fills in the same tool argument wrong, you can keep the call from just before the error as a regression item, then collect correct demonstrations for similar situations. Chapter 8 goes on to ask how these materials can be used to improve the model, and which independent tasks a new version should be accepted against. Chapter 9 then discusses how to make such changes and verification part of everyday work.</p>",
+   "lines": [
+    863,
+    863
+   ]
+  }
+ ]
+}

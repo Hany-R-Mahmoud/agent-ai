@@ -1,0 +1,62 @@
+{
+ "id": "paired",
+ "heading": "Paired Analysis of Two Configurations",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When comparing two configurations on the same batch of tasks, prefer <strong>paired analysis</strong>. Record for each task whether &quot;both succeeded, only A succeeded, only B succeeded, or both failed&quot;; the difference shows up mainly in the two middle categories. With one binary result per task, McNemar's test can compare the discordant pairs; alternatively, a paired bootstrap over tasks can estimate an interval for the mean difference. Go back to the 100 questions from the beginning. Suppose B kept all 70 questions A originally got right and got 3 more right; the next step could be to see what those 3 have in common. Another possibility is that B improved on 23 questions but got 20 previously correct ones wrong. Both reports say the rate went from 70% to 73%, but the second one has 20 regressed questions worth investigating one by one. Estimating how reliable those three percentage points are also requires these per-question results.</p>",
+   "lines": [
+    659,
+    659
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Repeated runs are used to observe the model's own variability. Arrange 3–5 independent runs for each configuration, keeping task instances, environment parameters, budget, and acceptance rules the same; when the service supports seeds, record them, keeping in mind that the same seed value on different models is a separate sampling setting for each. Multiple runs of one task share a common background, so in statistics you can first aggregate to the task level, or use resampling clustered by task, rather than treating them all as unrelated new tasks.</p>",
+   "lines": [
+    661,
+    661
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The concrete procedure is: fix the tasks and conditions, run both configurations on each task, save the paired results, aggregate the per-task differences, and then estimate the overall difference and its interval. When the expected gain is only 2–3 percentage points, a few dozen questions are usually not enough to estimate it precisely; under the independent-sampling approximation, the standard error shrinks with sample size as <math><mrow><mn>1</mn><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow></math>.</p>",
+   "lines": [
+    663,
+    663
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The four tasks below demonstrate the paired computation. The dictionary keys record the task and the seed, and the values are the results under the same acceptance rule (1 means success). The tasks are, in order: look up an order, change the address, check the delivery, and change the time slot. The data are constructed for demonstration and can be run directly in Python.</p>",
+   "lines": [
+    665,
+    665
+   ]
+  },
+  {
+   "kind": "code",
+   "html": "<pre><code class=\"language-python\">a = {(&quot;查订单&quot;, 7): 1, (&quot;换地址&quot;, 7): 1,\n     (&quot;查配送&quot;, 7): 0, (&quot;改时段&quot;, 7): 0}\nb = {(&quot;查订单&quot;, 7): 1, (&quot;换地址&quot;, 7): 0,\n     (&quot;查配送&quot;, 7): 1, (&quot;改时段&quot;, 7): 1}\n\nif a.keys() != b.keys():\n    raise ValueError(&quot;两个配置需要覆盖相同的任务和种子&quot;)\n\nchanges = {key: b[key] - a[key] for key in a}\ngains = [task for (task, seed), diff in changes.items() if diff == 1]\nlosses = [task for (task, seed), diff in changes.items() if diff == -1]\nprint(gains, losses)\nprint(f&quot;{sum(changes.values()) / len(changes):+.0%}&quot;)</code></pre>",
+   "lines": [
+    667,
+    681
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>After running it, B newly passes &quot;check the delivery&quot; (查配送) and &quot;change the time slot&quot; (改时段) and regresses on &quot;change the address&quot; (换地址), a net gain of one task: the overall success rate rises from 50% to 75%, a difference of 25 percentage points. Looking only at the total would miss the regression on &quot;change the address.&quot;</p>",
+   "lines": [
+    683,
+    683
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When screening many models, prompts, and parameters at once, you also need to handle <strong>multiple comparisons</strong>. You can specify the primary metric and the comparisons in advance, adjust the significance threshold, or retest the winning configuration on a separate batch of questions that took no part in the screening. The final decision weighs the size of the difference, the statistical uncertainty, and business value together: is the cost saving large enough, have critical failures increased, and does the result hold consistently on the target task distribution?</p>",
+   "lines": [
+    685,
+    685
+   ]
+  }
+ ]
+}

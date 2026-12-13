@@ -1,0 +1,30 @@
+{
+ "id": "benchmark-compare",
+ "heading": "A Cross-Benchmark Comparison of Design Choices",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Table 7-2 places six benchmarks side by side along capability, task source, runtime environment, and verification method.</p>",
+   "lines": [
+    174,
+    174
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 7-2 Key Design Choices of Several Agent Benchmarks</p>",
+   "lines": [
+    176,
+    176
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Benchmark</th>\n<th>Capability Under Test</th>\n<th>Task Source and Organization</th>\n<th>Runtime Environment</th>\n<th>Verification Method</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>τ²-bench</td>\n<td>Customer service interaction and tool use</td>\n<td>Domain tasks paired with faults</td>\n<td>User simulator, device, and business database</td>\n<td>Itemized checks scored by <code>reward_basis</code></td>\n</tr>\n<tr>\n<td>SWE-bench Verified</td>\n<td>Fixing code issues</td>\n<td>Real GitHub issues, manually screened</td>\n<td>Code repository and test environment</td>\n<td><code>FAIL_TO_PASS</code> and <code>PASS_TO_PASS</code> tests</td>\n</tr>\n<tr>\n<td>AndroidWorld</td>\n<td>Operating Android apps</td>\n<td>Parameterized task templates</td>\n<td>Android emulator running real apps</td>\n<td>Reading device, file, or app-internal state</td>\n</tr>\n<tr>\n<td>OSWorld</td>\n<td>Desktop and cross-application operations</td>\n<td>Real usage scenarios with configured starting points</td>\n<td>Virtual machines and desktop applications</td>\n<td>Checks on task execution state and artifacts</td>\n</tr>\n<tr>\n<td>Terminal-Bench</td>\n<td>Engineering tasks in a terminal</td>\n<td>Hand-designed tasks and tests</td>\n<td>A container with the task's dependencies</td>\n<td>Files, program execution, and test results</td>\n</tr>\n<tr>\n<td>GAIA</td>\n<td>Information handling by a general assistant</td>\n<td>Hand-written questions, some with attachments</td>\n<td>Web, files, and auxiliary tools</td>\n<td>Comparison after normalizing answer format</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    178,
+    185
+   ]
+  }
+ ]
+}

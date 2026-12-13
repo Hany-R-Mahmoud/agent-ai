@@ -1,0 +1,492 @@
+{
+  "chapter": "ch7",
+  "family": "sort-bins",
+  "cases": [
+    {
+      "id": "C7-S004-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C7-K03"
+      ],
+      "ask": "Which part of the task definition holds each item?",
+      "bins": [
+        {
+          "id": "ticket",
+          "label": "Ticket"
+        },
+        {
+          "id": "scenario",
+          "label": "User scenario"
+        },
+        {
+          "id": "state",
+          "label": "Initial state"
+        },
+        {
+          "id": "criteria",
+          "label": "Evaluation criteria"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "The user is abroad and the status bar shows No Service.",
+          "facts": {
+            "describes_complaint": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The user knows a name, a phone number and a country, and must look up the airplane mode setting.",
+          "facts": {
+            "sets_user_knowledge": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The user shows mild frustration after the first fix fails.",
+          "facts": {
+            "sets_user_behavior": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Airplane mode is switched on before the run starts.",
+          "facts": {
+            "sets_starting_fault": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "A speed test must come back excellent.",
+          "facts": {
+            "sets_pass_check": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Device roaming is switched off before the run starts.",
+          "facts": {
+            "sets_starting_fault": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "The user will top up 2.0 GB of data but wants to keep the current plan.",
+          "facts": {
+            "describes_complaint": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C7-S004-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C7-K03"
+      ],
+      "ask": "Which part of the task definition holds each item?",
+      "bins": [
+        {
+          "id": "ticket",
+          "label": "Ticket"
+        },
+        {
+          "id": "scenario",
+          "label": "User scenario"
+        },
+        {
+          "id": "state",
+          "label": "Initial state"
+        },
+        {
+          "id": "criteria",
+          "label": "Evaluation criteria"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "The line is 555-123-2002 and the customer wants data back.",
+          "facts": {
+            "describes_complaint": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The user has only been given a phone number and a country.",
+          "facts": {
+            "sets_user_knowledge": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The user confirms the fix only after a speed test and answers from tool results.",
+          "facts": {
+            "sets_user_behavior": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "The user's location is set to abroad.",
+          "facts": {
+            "sets_starting_fault": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "The environment checks mobile data status after the run.",
+          "facts": {
+            "sets_pass_check": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The reward basis picks which of the checks add to the score.",
+          "facts": {
+            "sets_pass_check": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "The data saver setting is switched on at the start.",
+          "facts": {
+            "sets_starting_fault": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C7-S037-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C7-K25"
+      ],
+      "ask": "Which error category fits each trajectory problem?",
+      "bins": [
+        {
+          "id": "tool",
+          "label": "Tool call error"
+        },
+        {
+          "id": "verification",
+          "label": "Distorted verification"
+        },
+        {
+          "id": "report",
+          "label": "Wrong information reported"
+        },
+        {
+          "id": "early",
+          "label": "Stopping too early"
+        },
+        {
+          "id": "incomplete",
+          "label": "Incomplete change"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "An edit keeps failing to match because a quote is escaped wrongly.",
+          "facts": {
+            "bad_tool_arguments": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "The Agent edits a failing assertion so the test passes.",
+          "facts": {
+            "distorted_check": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The reply says the refund is complete while the ticket is still open.",
+          "facts": {
+            "misstated_status": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "The Agent fixes one of three listed bugs and stops with other approaches left.",
+          "facts": {
+            "stopped_with_goals_left": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "A function signature changes but a call in another language binding is missed.",
+          "facts": {
+            "missed_dependency": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "The Agent says the tests passed without running them.",
+          "facts": {
+            "distorted_check": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "The final reply gives a refund amount that differs from the tool result.",
+          "facts": {
+            "misstated_status": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C7-S037-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C7-K25"
+      ],
+      "ask": "Which error category fits each trajectory problem?",
+      "bins": [
+        {
+          "id": "tool",
+          "label": "Tool call error"
+        },
+        {
+          "id": "verification",
+          "label": "Distorted verification"
+        },
+        {
+          "id": "report",
+          "label": "Wrong information reported"
+        },
+        {
+          "id": "early",
+          "label": "Stopping too early"
+        },
+        {
+          "id": "incomplete",
+          "label": "Incomplete change"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "A call is sent with the wrong field name for the schema.",
+          "facts": {
+            "bad_tool_arguments": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "A test is replaced by a stub that always returns true.",
+          "facts": {
+            "distorted_check": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "The summary leaves out a required notice about the delay.",
+          "facts": {
+            "misstated_status": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "The Agent ends after one of four goals though time and options remain.",
+          "facts": {
+            "stopped_with_goals_left": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "A schema changes but the matching migration is never written.",
+          "facts": {
+            "missed_dependency": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "A special character is escaped twice and the call is rejected.",
+          "facts": {
+            "bad_tool_arguments": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "A task has two goals and the Agent stops after the first.",
+          "facts": {
+            "stopped_with_goals_left": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C7-S080-1",
+      "tag": "sort-bins",
+      "rules": [
+        "C7-K55",
+        "C7-K51",
+        "C7-K52",
+        "C7-K53",
+        "C7-K54"
+      ],
+      "ask": "Which tool answers each question?",
+      "bins": [
+        {
+          "id": "ablation",
+          "label": "Ablation"
+        },
+        {
+          "id": "ab",
+          "label": "A/B test"
+        },
+        {
+          "id": "flag",
+          "label": "Feature flag"
+        },
+        {
+          "id": "snapshot",
+          "label": "Prompt snapshot"
+        },
+        {
+          "id": "collect",
+          "label": "Data collection"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Does the state summary help when the context budget is small? Turn it off and see.",
+          "facts": {
+            "needs_component_contribution": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Do users finish more tasks with the shorter plan? Compare two groups.",
+          "facts": {
+            "needs_product_effect": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Keep each user on one version for a week and roll back fast if it breaks.",
+          "facts": {
+            "needs_fixed_condition": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Find which change altered the final system prompt after the tool list grew.",
+          "facts": {
+            "needs_prompt_text_history": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Decide which fields to store so later failures can be diagnosed.",
+          "facts": {
+            "needs_evidence_fields": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Check whether a feature added for an old model is still worth its calls.",
+          "facts": {
+            "needs_component_contribution": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "Compare cost per session between a control and three tighter plan limits.",
+          "facts": {
+            "needs_product_effect": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "C7-S080-2",
+      "tag": "sort-bins",
+      "rules": [
+        "C7-K55",
+        "C7-K51",
+        "C7-K52",
+        "C7-K53",
+        "C7-K54"
+      ],
+      "ask": "Which tool answers each question?",
+      "bins": [
+        {
+          "id": "ablation",
+          "label": "Ablation"
+        },
+        {
+          "id": "ab",
+          "label": "A/B test"
+        },
+        {
+          "id": "flag",
+          "label": "Feature flag"
+        },
+        {
+          "id": "snapshot",
+          "label": "Prompt snapshot"
+        },
+        {
+          "id": "collect",
+          "label": "Data collection"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "text": "Start with the last valid cached setting when the grouping service is down.",
+          "facts": {
+            "needs_fixed_condition": true
+          }
+        },
+        {
+          "id": "card-2",
+          "text": "Wrap fields in a type so only reviewed content reaches the analytics interface.",
+          "facts": {
+            "needs_evidence_fields": true
+          }
+        },
+        {
+          "id": "card-3",
+          "text": "Turn off automatic memory and compression separately to see which raises input cost.",
+          "facts": {
+            "needs_component_contribution": true
+          }
+        },
+        {
+          "id": "card-4",
+          "text": "Rebuild the exact prompt text for last Tuesday's code version and settings.",
+          "facts": {
+            "needs_prompt_text_history": true
+          }
+        },
+        {
+          "id": "card-5",
+          "text": "Learn whether the delegate raised how many users confirm a fee cut.",
+          "facts": {
+            "needs_product_effect": true
+          }
+        },
+        {
+          "id": "card-6",
+          "text": "Leave an internal-only module out of external builds.",
+          "facts": {
+            "needs_fixed_condition": true
+          }
+        },
+        {
+          "id": "card-7",
+          "text": "Keep task type, time, usage and status, and mask the detailed content.",
+          "facts": {
+            "needs_evidence_fields": true
+          }
+        }
+      ]
+    }
+  ]
+}

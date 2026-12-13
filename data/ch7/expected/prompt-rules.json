@@ -1,0 +1,51 @@
+{
+  "chapter": "ch7",
+  "family": "prompt-rules",
+  "answers": [
+    {
+      "id": "C7-S018-1",
+      "decisions": {
+        "r1": "refuse",
+        "r2": "cancel",
+        "r3": "cancel",
+        "r4": "cancel",
+        "r5": "refuse",
+        "r6": "cancel"
+      },
+      "logged": [
+        "r3"
+      ]
+    },
+    {
+      "id": "C7-S018-2",
+      "decisions": {
+        "q1": "cancel",
+        "q2": "refuse",
+        "q3": "cancel",
+        "q4": "refuse",
+        "q5": "cancel",
+        "q6": "cancel",
+        "q7": "cancel"
+      },
+      "logged": [
+        "q6"
+      ]
+    },
+    {
+      "id": "C7-S026-1",
+      "steps": [
+        "propose",
+        "review"
+      ],
+      "outcome": "revise"
+    },
+    {
+      "id": "C7-S026-2",
+      "steps": [
+        "propose",
+        "review"
+      ],
+      "outcome": "human_review"
+    }
+  ]
+}

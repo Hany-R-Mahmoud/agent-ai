@@ -1,0 +1,69 @@
+{
+ "id": "attribution-practice",
+ "heading": "Experiment 7-6: Failure Attribution Practice",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-6 ★★: Failure Attribution on AndroidWorld Failure Trajectories</strong></p>",
+   "lines": [
+    420,
+    420
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Use saved T3A run records to practice offline attribution. The materials include step-by-step actions, explanations, summaries, and final verification results, and 52 of the trajectories are task failures. Complete the following five steps.</p>",
+   "lines": [
+    422,
+    422
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 1: Sample 10 failed trajectories, focusing on silent failures, where tool calls look normal but final acceptance fails, and include cases with visible errors for comparison. The companion annotations chose 9 silent failures and 1 trajectory with a visible error.</p>",
+   "lines": [
+    424,
+    424
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 2: Check the factual basis step by step, mark the earliest deviation from the task, and note whether it occurred in a tool call or in model output. For cases with uncertain causes, compare adjacent trajectory prefixes; when the state is recoverable, take over from different prefixes or replace a step to test the causal hypothesis. If the task can still be rescued after a given prefix, the error may be recoverable; the location of the first error is still determined by aligning facts and actions.</p>",
+   "lines": [
+    426,
+    426
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 3: Write a structured attribution record containing the task name, step number, error category, the model or system component involved, quoted evidence, primary cause and consequences, and confidence.</p>",
+   "lines": [
+    428,
+    428
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 4: Compare against the existing attribution notes, recording disagreements and the evidence supporting each judgment. For image transcription tasks, for example, first check whether the model received the pixels before discussing recognition ability.</p>",
+   "lines": [
+    430,
+    430
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Step 5: Pick 3 trajectories whose first error occurred in model output, capture the context and state just before that error, write down acceptable and forbidden actions, and turn them into prefix regression tasks.</p>",
+   "lines": [
+    432,
+    432
+   ],
+   "quote": true
+  }
+ ]
+}

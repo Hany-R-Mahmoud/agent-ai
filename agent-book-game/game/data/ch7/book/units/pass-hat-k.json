@@ -1,0 +1,108 @@
+{
+ "id": "pass-hat-k",
+ "heading": "Business Reliability: Focus on Pass^k",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Business processes usually require correct delivery on every run. <strong>Pass^k</strong> measures whether the same task, run <math><mi>k</mi></math> times, passes every time; it can be read as &quot;pass power k.&quot; A task's pass condition can cover the final result, policy compliance, and permission constraints together, and every run is checked against the same conditions.</p>",
+   "lines": [
+    94,
+    94
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Assuming the runs are independent and each has the same single-run success probability <math><mi>p</mi></math>:</p>",
+   "lines": [
+    96,
+    96
+   ]
+  },
+  {
+   "kind": "math",
+   "html": "<math display=\"block\" class=\"tml-display\"><mrow><mrow><mrow><mi mathvariant=\"normal\">P</mi><mspace></mspace></mrow><mrow><mi mathvariant=\"normal\">a</mi><mspace></mspace></mrow><mrow><mi mathvariant=\"normal\">s</mi><mspace></mspace></mrow><mrow><mi mathvariant=\"normal\">s</mi><mspace></mspace></mrow><mi>@</mi><mrow><mi mathvariant=\"normal\">k</mi><mspace></mspace></mrow></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo fence=\"true\" form=\"prefix\" stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo fence=\"true\" form=\"postfix\" stretchy=\"false\">)</mo></mrow><mi>k</mi></msup><mo separator=\"true\">,</mo><mspace width=\"2em\"></mspace><msup><mpadded lspace=\"0\"><mi>Pass</mi></mpadded><mi>k</mi></msup><mo>=</mo><msup><mi>p</mi><mi class=\"tml-med-pad\">k</mi></msup><mi>.</mi></mrow></math>",
+   "lines": [
+    98,
+    101
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, with <math><mrow><mi>p</mi><mo>=</mo><mn>0.6</mn></mrow></math> and <math><mrow><mi>k</mi><mo>=</mo><mn>5</mn></mrow></math>, Pass@5 is about 99.0% while Pass^5 is about 7.8%. The first means that among five attempts you can usually find one success; the second means the probability of all five succeeding is still very low.</p>",
+   "lines": [
+    103,
+    103
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When reading a set of actual results, you can set the formula aside at first. Suppose the five runs of one task go &quot;pass, fail, pass, pass, fail.&quot; For this set, Pass@5 is recorded as 1, Pass^5 as 0, and the single-run success rate is estimated at 3/5. The 99.0% and 7.8% above answer a different question: if each run is known to succeed with probability 0.6, and you repeat the five-run set many times, how many sets meet each standard?</p>",
+   "lines": [
+    105,
+    105
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The same records can also answer a question that is easier to check: if you pick two of those five runs, what fraction of pairs pass? Think of each run as a card and draw two without replacement; there are ten possible pairs. Only the pair made of the two failure cards fails both times, so nine pairs contain at least one success, and the sample estimate of Pass@2 is 9/10. The three success cards form three pairs among themselves, so the sample estimate of Pass^2 is 3/10. τ²-bench counts all-pass combinations per task in exactly this way: if a task is run <math><mi>n</mi></math> times with <math><mi>s</mi></math> successes and <math><mi>k</mi></math> runs are chosen, the share of all-pass combinations is <math><mrow><mrow><mo fence=\"true\">(</mo><mfrac linethickness=\"0px\"><mi>s</mi><mi>k</mi></mfrac><mo fence=\"true\">)</mo></mrow><mi>/</mi><mrow><mo fence=\"true\">(</mo><mfrac linethickness=\"0px\"><mi>n</mi><mi>k</mi></mfrac><mo fence=\"true\">)</mo></mrow></mrow></math>, where <math><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi></mrow></math>.<sup class=\"fn\" data-fn=\"ch7-tau2-metrics\"></sup></p>",
+   "lines": [
+    107,
+    107
+   ],
+   "notes": [
+    "ch7-tau2-metrics"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Now reread the 4/5 from Experiment 7-1. Those five trajectories belong to five different tasks; each task has only one card, so not a single pair can be formed. To estimate Pass^2 for these tasks, you need to add independent runs for each task, compute per task, and then aggregate. Simply squaring 0.8 implicitly assumes that every task has the same success probability on every run and that attempts are independent.</p>",
+   "lines": [
+    109,
+    109
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The unit of measurement must stay consistent in these calculations. Five samples of the same task measure that task's repeated performance; five consecutive different tasks in production are also affected by task difficulty and traffic mix. When tasks have different success probabilities, compute each task's repeated-success metric first and then aggregate by task weight. Shared state, caches, or a common fault can also make runs correlated.</p>",
+   "lines": [
+    113,
+    113
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>When &quot;insufficient information&quot; is an allowed answer, which denominator should you use?</strong> Imagine a literature assistant given 100 questions. It answers 80, of which 68 are correct. A reader who relies on the answers it gives cares about 68/80, or 85%; someone who needs the whole batch handled also cares about 68/100, or 68%. The other 20 questions need more evidence or must be handed to a person.</p>",
+   "lines": [
+    115,
+    115
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>On the 248 LitQA2 literature questions, PaperQA2 can choose &quot;insufficient information.&quot; The paper reports the average of three runs: when the system gives a substantive answer, it is correct 85.2% of the time; counted over all questions, it is correct 66.0% of the time, and it chooses insufficient information on another 21.9%. The corresponding two accuracies for nine human respondents are 73.8% and 67.7%. The paper reports the first difference as significant and the second as not statistically significant.<sup class=\"fn\" data-fn=\"ch7-paperqa2-denominators\"></sup></p>",
+   "lines": [
+    117,
+    117
+   ],
+   "notes": [
+    "ch7-paperqa2-denominators"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Two trajectories with the same final state can differ in cost. Take a billing lookup: A returns the correct amount with one query. B queries twice before giving the same answer. Both queries carry the same request ID and the first one timed out, which shows that the retry helped B recover the task. If the first result had actually been delivered, the second query would simply have added waiting time and tool cost.</p>",
+   "lines": [
+    121,
+    121
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When a run involves writes or other external effects, restore the prescribed initial state before each trial, perform the operations in a test environment, and record every attempt. If the product allows retries after failure, include the number of retries, the recovery steps, and the execution cost in the process evaluation; keep the original failure records so that single-run performance can be distinguished from the result after recovery.</p>",
+   "lines": [
+    123,
+    123
+   ]
+  }
+ ]
+}

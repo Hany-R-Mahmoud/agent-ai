@@ -1,0 +1,60 @@
+{
+ "id": "embodied-lab",
+ "heading": "Experiment 7-14: OpenVLA and RoboTwin2",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-14 ★★: Configuring the Embodied Intelligence Environment for OpenVLA and RoboTwin2</strong></p>",
+   "lines": [
+    833,
+    833
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Read the architecture and interface documentation for OpenVLA and SimpleVLA-RL to understand how visual encoding, language conditioning, and action output connect. Configure RoboTwin2 and pin down the policy and robot interface in use: with three RGB views and a 14-dimensional joint state for both arms as the observation configuration, and a matching 14-dimensional joint control vector as the action, check the joint order, gripper fields, and normalization item by item.</p>",
+   "lines": [
+    835,
+    835
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Study the object randomization and spatial constraints of the <code>move_can_pot</code> task, and configure a pretrained or adapted policy that matches these inputs and outputs. Fix the task conditions and record success rate, completion time, and failure types. The companion experiment uses the same policy weights and predicts 25 actions each time. One group re-observes after executing only the first action, while the other executes up to 25 actions from the predicted sequence before re-observing. This changes only how actions are executed, so both groups share the same model, task, and random seed.</p>",
+   "lines": [
+    837,
+    837
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Each group ran 128 in-distribution and 128 out-of-distribution tests. The single-action group did not succeed at all; the long-sequence group succeeded 26 times, 13 in each kind of test. Long sequences win on this task, yet still reach only about a 10% success rate. When reviewing failed videos, first tell two situations apart: was the gripper misaligned from the start, or were the first few actions correct but the object drifted later without a timely correction? The former calls for checking the initial observation and action prediction; only the latter relates directly to when re-observation happens.</p>",
+   "lines": [
+    839,
+    839
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>In Figure 7-10, the policy computes actions from camera images and robot state, and an adaptation layer passes them to the simulator. The policy only sees the consequences of an action once the next frame returns. When switching policies, check the number of cameras, the state input, and the action head one by one. Even if the program runs, the meaning of an action may already have changed.</p>",
+   "lines": [
+    841,
+    841
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch7/fig7-10.svg\" width=\"900\" height=\"1058\" alt=\"Figure 7-10: OpenVLA and RoboTwin2 Embodied Intelligence Environment\" loading=\"lazy\"><figcaption>Figure 7-10: OpenVLA and RoboTwin2 Embodied Intelligence Environment</figcaption></figure>",
+   "lines": [
+    843,
+    843
+   ],
+   "w": 900,
+   "h": 1058
+  }
+ ]
+}

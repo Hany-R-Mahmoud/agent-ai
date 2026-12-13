@@ -1,0 +1,114 @@
+{
+ "id": "multimodal-judge",
+ "heading": "Multimodal LLM-as-a-Judge",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Multimodal LLM-as-a-judge.</strong></p>",
+   "lines": [
+    357,
+    357
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Multimodal judging extends the same process to audio, images, and video. The scoring materials need to cover the attributes being judged:</p>",
+   "lines": [
+    359,
+    359
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>TTS evaluation</strong>: check reading accuracy, naturalness, emotional expression, and timbre consistency. Word error rate (WER) mainly reflects word-level errors in the recognized text; prosody and timbre require listening to the audio.</li></ul>",
+   "lines": [
+    361,
+    361
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>ASR evaluation</strong>: judge the impact of recognition errors in light of the task. For example, &quot;transfer one thousand&quot; recognized as &quot;ten thousand&quot; changes an action parameter, so amounts, dates, and names can be designated as critical fields; errors in ordinary words should also be judged in context.</li></ul>",
+   "lines": [
+    362,
+    362
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>UI evaluation</strong>: use a proposer–reviewer pattern to review screenshots for text overflow, contrast, and button placement, and use real interaction to check whether buttons work. This applies the review mechanism from Chapter 5 to evaluating generated results.</li></ul>",
+   "lines": [
+    363,
+    363
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Video editing evaluation</strong>: use keyframes to check picture content and effects, and continuous clips around cut points to check in and out points, transitions, and audio-video sync. The sampling range follows from what is being evaluated.</li></ul>",
+   "lines": [
+    364,
+    364
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-5 ★★: Building a Fully Automated TTS Quality Evaluation Pipeline</strong></p>",
+   "lines": [
+    366,
+    366
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Design a four-dimension Rubric. Accuracy checks omissions, misreadings, and additions; naturalness checks pauses, stress, fluency, and prosody; emotional expression checks fit with the text's context and the specified style; timbre consistency compares reference speech with synthesized speech when a target speaker is given. Emotion scoring should come with examples and should judge expressions such as questions, emphasis, and sadness according to the language's conventions.</p>",
+   "lines": [
+    368,
+    368
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The test corpus covers single sentences and long paragraphs; news, stories, and dialogue; neutral, excited, and sad tones; and numbers, proper nouns, Chinese characters with multiple readings, and dialect words. The generation module can connect to services such as OpenAI, ElevenLabs, Fish Audio, MiniMax, and Doubao. The judging module hands the original text, the synthesized speech under review, the Rubric, and any reference audio the task needs to a model that accepts audio directly, which scores each dimension and explains its reasoning.</p>",
+   "lines": [
+    370,
+    370
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Aggregate the results by service, corpus type, and scoring dimension, and pull high-scoring, low-scoring, and high-disagreement samples for human blind listening.</p>",
+   "lines": [
+    372,
+    372
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The companion experiment took four kinds of sample (numbers, characters with multiple readings, long sentences, and an excited tone) for each of two TTS configurations, had Voxtral listen and judge directly, and produced 8 score records. On a five-point scale, both configurations scored 5.00 for accuracy and 4.00 for naturalness; Fish Audio averaged 4.00 and 3.00 on emotional expression and timbre consistency, and OpenAI 3.75 and 2.75. Both 0.25-point gaps come from the number item: the other three items scored identically on all four dimensions. Take the multiple-reading item: the source text ends with &quot;还得还清所有欠款&quot; (&quot;still has to pay off all the debts&quot;), where the two instances of &quot;还&quot; should be read hái and huán respectively. The judge gave both recordings full marks for accuracy, with identical reasoning, but never said character by character what it actually heard.</p>",
+   "lines": [
+    374,
+    374
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The experiment also shows how reference audio shapes what is being evaluated. The reference audio in the records came from Fish S1, so the timbre score measures how much the synthesized speech sounds like that reference recording. When comparing general-purpose TTS, report reading, naturalness, and style separately; when comparing voice cloning, have every approach imitate the same target speaker and calibrate the similarity scores with human blind listening. Reference materials also define &quot;what counts as good&quot;: a reference answer specifies what should be said, and a reference image or recording supplies the visual or acoustic features to compare against.</p>",
+   "lines": [
+    376,
+    376
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A hand-written Rubric quickly establishes diagnostic dimensions. As evaluation scales up, you can also train a dedicated <strong>generative reward model</strong> to do the scoring; Chapter 8 discusses the training methods. Next, we connect itemized scores to run trajectories to find specific steps that can be fixed.</p>",
+   "lines": [
+    378,
+    378
+   ]
+  }
+ ]
+}

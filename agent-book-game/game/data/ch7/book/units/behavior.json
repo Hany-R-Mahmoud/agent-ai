@@ -1,0 +1,67 @@
+{
+ "id": "behavior",
+ "heading": "Model Behavior Strategies",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Given the same task, different models may take different paths of action. A typical difference among Coding Agents is the <strong>action threshold</strong>: some models read widely through the repository before starting to edit, while others make a patch from local information first and fill in their understanding through tests. The former spend more time exploring, while the latter rely more on fast feedback to correct local judgments.</p>",
+   "lines": [
+    565,
+    565
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This tendency is shaped jointly by the model and the Harness. The system prompt can require checking the rules first, running tests first, or limiting the scope of exploration; post-training also influences a model's default way of acting. SFT trajectories demonstrate when to read and when to edit, process rewards evaluate specific tool paths, and outcome rewards reinforce the combinations of behavior in successful trajectories. Observing these habits requires treating intermediate behavior as an object of evaluation.</p>",
+   "lines": [
+    567,
+    567
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 7-9 ★★: Measuring Model Action Thresholds in a Fixed Coding Harness</strong></p>",
+   "lines": [
+    569,
+    569
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Give GPT-5.6-sol and Claude Sonnet 5 the same system prompt, tool schema, task repositories, test commands, and maximum number of turns, and call both through the same compatible service endpoint. A neutral prompt lets each model decide the order of exploration and editing. Three small codebases cover, respectively, a local bug, cross-module identity normalization, and a cache fix sensitive to a public contract. Each model runs each task independently three times, for 18 trajectories in total.</p>",
+   "lines": [
+    571,
+    571
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Record the tool calls, number of distinct files read, and elapsed time before the first attempted edit, then check the first tested patch, the final tests, rework, and total cost. In the summary, GPT-5.6-sol averaged 6.89 tool calls and 4.67 files read before its first attempted edit, versus 4.56 calls and 3.56 files for Claude Sonnet 5; on the cross-module task the numbers of files read were close, at 7.00 and 6.67. Both models' first tested patches and final tests passed, and when the first edit tool returned, an average of 15.01 and 14.48 seconds had elapsed, respectively. The runner records time when the tool returns, so these two figures also include the time the tool took to process the first edit request.</p>",
+   "lines": [
+    573,
+    573
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Why time up to the &quot;attempted edit&quot;? Look at Claude Sonnet 5's second run on the cache-fix task: it searched once and read two files, then tried to modify an existing file with a tool that can only create new files. The tool rejected the request. It switched to the text-replacement tool to change the code, and the first test run then passed.</p>",
+   "lines": [
+    575,
+    575
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>This comparison shows differences in action paths under fixed conditions. Adding an &quot;explore first&quot; prompt condition would form a &quot;model × prompt strategy&quot; crossed experiment: compare models under the same prompt, and compare prompts for the same model. Record exploration count, parallel tool calls, and model latency separately, and judge the value of extra reading or early editing in light of final quality.</p>",
+   "lines": [
+    577,
+    577
+   ],
+   "quote": true
+  }
+ ]
+}

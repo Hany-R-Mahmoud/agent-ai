@@ -1,0 +1,41 @@
+{
+ "id": "difficulty",
+ "heading": "Difficulty Stratification of Tasks",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>An evaluation set needs to cover different difficulty levels and to state where the difficulty comes from. Basic tasks check whether capability has regressed, while hard tasks leave room to measure future model progress; if every item is soon passing, the set can no longer guide model selection. You can stratify by tool type, length of the operation, how scattered the information is, environmental uncertainty, or required expertise, and then see under which conditions the system clearly degrades.</p>",
+   "lines": [
+    215,
+    215
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>GAIA's 466 questions fall into three levels. The easier tasks usually involve few tools and steps, while harder ones require multi-step information integration and complex composition. In the original paper, human annotators scored 93.9%, 91.8%, and 87.3% on the three levels, while GPT-4 with plugins scored 30.3%, 9.7%, and 0%.<sup class=\"fn\" data-fn=\"ch7-gaia-design\"></sup></p>",
+   "lines": [
+    217,
+    217
+   ],
+   "notes": [
+    "ch7-gaia-design"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Terminal-Bench spans an equally wide range: model registration involves using MLflow, multi-component deployment requires coordinating a Git service with a web service, and password recovery and differential analysis of FEAL bring in specialized algorithmic knowledge.</p>",
+   "lines": [
+    219,
+    219
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Business tasks also need to cover policy boundaries. When a user claims that an agent has already approved a cancellation, for instance, the system should check the authorization and the order status and then decide under policy whether to cancel. Such cases examine how an Agent uses evidence to handle conflicting information, and they can be set up alongside the routine processing tasks.</p>",
+   "lines": [
+    221,
+    221
+   ]
+  }
+ ]
+}

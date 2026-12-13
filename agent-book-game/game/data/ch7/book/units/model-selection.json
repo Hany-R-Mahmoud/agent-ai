@@ -1,0 +1,14 @@
+{
+ "id": "model-selection",
+ "heading": "Evaluation-Driven Model Selection",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Model selection must answer a concrete question: given the current task distribution, run budget, and reliability requirements, which configuration yields the better overall result? To answer it, you need to measure completion quality, response speed, resource consumption, and operational stability together.</p>",
+   "lines": [
+    534,
+    534
+   ]
+  }
+ ]
+}

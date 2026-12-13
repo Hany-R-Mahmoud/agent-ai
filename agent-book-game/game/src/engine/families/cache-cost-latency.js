@@ -88,6 +88,7 @@ const want = (answer, { field, id }) => (id === null ? answer[field] : answer[fi
 
 export function check(c, build = {}) {
   const answer = solve(c);
-  const wrong = rows(c).filter((r) => got(build, r) !== want(answer, r));
-  return { ok: !wrong.length, answer, wrong, fields: { rows: Object.fromEntries(rows(c).map((r) => [`${r.field}:${r.id ?? ''}`, !wrong.includes(r)])) } };
+  const all = rows(c); // one list: `wrong` holds these same objects, so the per-row field is right
+  const wrong = all.filter((r) => got(build, r) !== want(answer, r));
+  return { ok: !wrong.length, answer, wrong, fields: { rows: Object.fromEntries(all.map((r) => [`${r.field}:${r.id ?? ''}`, !wrong.includes(r)])) } };
 }
