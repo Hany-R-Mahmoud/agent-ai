@@ -1,0 +1,62 @@
+{
+ "id": "questions",
+ "heading": "Thought Questions",
+ "blocks": [
+  {
+   "kind": "li",
+   "html": "<ol><li>★★ An experience document is supported by three successful trajectories and one failed trajectory, and the failure occurred on a newer API version. How would you distinguish between the experience having become invalid and its applicability conditions having changed?</li></ol>",
+   "lines": [
+    450,
+    450
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>★★ A customer-service Agent's satisfaction and its rate of rule violations rise at the same time. How should learning signals be combined, and what guardrail metrics should be set for release?</li></ol>",
+   "lines": [
+    451,
+    451
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>★★★ An Agent often claims that an operation has been completed, while the tool records show it has not been executed. How would you choose among a Prompt, a Harness check, or parameter training based on the root cause?</li></ol>",
+   "lines": [
+    452,
+    452
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>★★★ An Agent needs to modify tools and business verification components, while the control plane that approves its own updates is maintained by an independent module. How would you divide permissions, code, and tests between the two sides?</li></ol>",
+   "lines": [
+    453,
+    453
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>★★ As the experience knowledge base grows, retrieval errors and rule conflicts appear. How would you design mechanisms for versioning, freshness, merging, and retirement?</li></ol>",
+   "lines": [
+    454,
+    454
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li>★★★ Design a continual-evolution scheme for medical customer service, explaining the division of labor among model parameters, knowledge, Skills, and code-level constraints, as well as the verification and release process for each kind of update.</li></ol>",
+   "lines": [
+    455,
+    455
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"7\"><li>★★★ An exploration policy scores highest on every old discovery tree, yet degrades in the next round of online exploration. How would you analyze bias from the limited support of the replay data, randomness, and evaluation overfitting, and use the analysis to partition the replay worlds and set release gates?</li></ol>",
+   "lines": [
+    456,
+    456
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "safety-evidence",
+ "heading": "Safety: Separating Evidence from Instructions",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Long-term capabilities are used again and again in later tasks, so every update must answer three questions: where the basis for the change came from, how the new version is tested, and who has the authority to approve its release. A wrong instruction from a web page that enters the experience repository affects many sessions; an external dependency that enters a commonly used tool widens the blast radius; and a defect in a verifier affects the judgment of a whole series of updates. Three boundaries can be built along the lines of information, versions, and permissions.</p>",
+   "lines": [
+    377,
+    377
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The first boundary is <strong>separating evidence from instructions</strong>. Web pages, emails, tool output, and summaries of them are all treated as material awaiting verification. The system extracts claims, source locations, and collection times into a fixed structure and keeps the source and original text, so that reviewers can trace every lesson. Summaries and model confidence help organize the material, but rewritten text may still retain erroneous claims or malicious instructions from the original. The basis for release must therefore come from schema validation, allowlists, source checks, and independent review. The Agent submits newly written or modified Skills through version-controlled change requests; reviewers check the content and behavior against the evidence, and high-risk updates also go through human approval.</p>",
+   "lines": [
+    379,
+    379
+   ]
+  }
+ ]
+}

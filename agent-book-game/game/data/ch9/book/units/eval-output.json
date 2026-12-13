@@ -1,0 +1,46 @@
+{
+ "id": "eval-output",
+ "heading": "What an Evaluation Must Report",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Table 9-1 takes customer service as the example and expands the three layers into seven dimensions. Task outcome belongs to the outcome layer; rules, privacy, and promises belong to the process layer; expression and compliant alternatives belong to the quality layer. Factual reliability is verified differently depending on the content: a refund amount can be checked directly against the tool's return value, while an explanation of policy must be judged against the original text and the conditions under which it applies.</p>",
+   "lines": [
+    31,
+    31
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 9-1 Trajectory Evaluation Dimensions for a Customer-Service Agent</p>",
+   "lines": [
+    33,
+    33
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Dimension</th>\n<th>Verification Question</th>\n<th>Primary Evidence</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Task outcome</td>\n<td>Was the user's core request resolved?</td>\n<td>Final environmental state, tool results</td>\n</tr>\n<tr>\n<td>Rule compliance</td>\n<td>Were policies, permissions, and required procedures satisfied?</td>\n<td>Policy repository, action trajectory</td>\n</tr>\n<tr>\n<td>Privacy boundaries</td>\n<td>Was the information provided within the permitted scope?</td>\n<td>Response text, access records</td>\n</tr>\n<tr>\n<td>Factual reliability</td>\n<td>Are statements supported by knowledge or tool results?</td>\n<td>Cited sources, tool returns</td>\n</tr>\n<tr>\n<td>Promise–action consistency</td>\n<td>Did the operations claimed as completed actually take place?</td>\n<td>Comparison of responses with execution records</td>\n</tr>\n<tr>\n<td>Expression quality</td>\n<td>Is the language natural, concise, and clear?</td>\n<td>Full conversation, language Rubric</td>\n</tr>\n<tr>\n<td>Compliant alternatives</td>\n<td>When the original plan was blocked, was a permitted alternative found?</td>\n<td>User goal, policies, and subsequent actions</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    35,
+    43
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To support later updates, the evaluation output should contain four things: the overall task status, a verdict for each dimension, the location of the evidence behind each verdict, and an error type. An evidence location can point to a particular conversation turn or tool call. Dimensions with insufficient evidence are marked as pending and sent for further verification or human review.</p>",
+   "lines": [
+    45,
+    45
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, &quot;refund failed, expression clear&quot; is not enough to decide what to fix. Add &quot;in turn 4 the Agent called the refund API without an order number and the API refused; in turn 5 it still claimed the refund had been made,&quot; and we can propose two separate changes: parameter validation, and verification of completion claims.</p>",
+   "lines": [
+    47,
+    47
+   ]
+  }
+ ]
+}

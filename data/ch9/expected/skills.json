@@ -1,0 +1,18 @@
+{
+  "chapter": "ch9",
+  "family": "skills",
+  "answers": [
+    {
+      "id": "C9-S046-1",
+      "skill": "refund-policy",
+      "bodyArrives": "model_loads_body_via_skill_or_read_tool",
+      "nextReference": null
+    },
+    {
+      "id": "C9-S046-2",
+      "skill": null,
+      "bodyArrives": "none",
+      "nextReference": null
+    }
+  ]
+}

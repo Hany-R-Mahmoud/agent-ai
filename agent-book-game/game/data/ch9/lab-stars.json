@@ -1,0 +1,34 @@
+{
+ "trajectory-verifier": {
+  "stars": 2,
+  "line": 49
+ },
+ "tau2-escalation-experience": {
+  "stars": 2,
+  "line": 144
+ },
+ "prompt-auto-optimization": {
+  "stars": 2,
+  "line": 152
+ },
+ "browser-use-rpa": {
+  "stars": 3,
+  "line": 205
+ },
+ "self-modifying-agent": {
+  "stars": 3,
+  "line": 221
+ },
+ "harness-safety-gate": {
+  "stars": 2,
+  "line": 229
+ },
+ "hermes-self-evolution": {
+  "stars": 3,
+  "line": 303
+ },
+ "self-evolution-eval": {
+  "stars": 3,
+  "line": 348
+ }
+}

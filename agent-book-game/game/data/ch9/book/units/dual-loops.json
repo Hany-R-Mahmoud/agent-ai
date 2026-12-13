@@ -1,0 +1,40 @@
+{
+ "id": "dual-loops",
+ "heading": "Dual Loops for Long-Term Operation",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Suppose a task the user delegated is still in progress when a background process happens to induce a new rule from old cases. When should the new rule start being used? Figure 9-5 separates the online loop that executes tasks from the offline loop that prepares the next version. Only after the new rule has passed verification and been released can later tasks use it. A versioned experience repository and evaluation sets connect the two sides, so that every update has a source and a result and can be rolled back to an earlier version.</p>",
+   "lines": [
+    311,
+    311
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch9/fig9-5.svg\" width=\"900\" height=\"900\" alt=\"Figure 9-5: Dual Loops for Online Execution and Offline Evolution\" loading=\"lazy\"><figcaption>Figure 9-5: Dual Loops for Online Execution and Offline Evolution</figcaption></figure>",
+   "lines": [
+    313,
+    313
+   ],
+   "w": 900,
+   "h": 900
+  },
+  {
+   "kind": "p",
+   "html": "<p>Suppose a user asks the Agent to track an application. The first query returns &quot;in progress.&quot; The two arrows on the left of Figure 9-5 indicate the moment at which work should resume. If the service offers status-change subscriptions, the Agent can register one and resume the task when the notice arrives. If there is no subscription and the only option is to poll, the model can set a scheduled task for itself based on the processing time frame, and when the time comes, query again with the application number and the previous status. If the application is still in progress, it schedules the next check; if there is a result, it reports to the user and stops tracking.</p>",
+   "lines": [
+    315,
+    315
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How can this wait be used for offline learning? Record in the trajectory the wake-up condition agreed on at the time, and then compare it with what actually happened. If the subscription stayed valid and the application had not changed, waiting quietly was consistent with the plan. Only when a scheduled task came due without a query being made, or the result had arrived and the Agent kept querying anyway, is there a concrete deviation to attribute. Even if a reminder and a subscription notice happen to arrive at the same time, the Agent should first check whether the task has already been closed, so that it does not report the same result to the user twice.</p>",
+   "lines": [
+    317,
+    317
+   ]
+  }
+ ]
+}

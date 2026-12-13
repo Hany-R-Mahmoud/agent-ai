@@ -1,0 +1,87 @@
+{
+ "id": "open-ended",
+ "heading": "Evidence and Evaluation in Open-Ended Tasks",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Code tests, tool results, and business state can provide feedback fairly quickly. Research, strategic planning, and product design often take much longer to show results, and also require judging the value of the problem, the quality of the solution, and maintainability. A pipeline can complete retrieval, coding, and writing without a hitch and still produce a result that does not answer a question worth studying, or that lacks valid baselines and new evidence. When designing an evolution loop, I prioritize improving the structure of evidence and supervision, evaluating how well the process was carried out separately from these long-term goals.</p>",
+   "lines": [
+    358,
+    358
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Trehan and Chopra documented four attempts at automated research that went from a research idea to a paper; three failed during implementation or evaluation, and one completed the entire pipeline.<sup class=\"fn\" data-fn=\"llm-scientists-2026\"></sup> These cases expose three concrete problems: <strong>implementation drift</strong>, in which the code gradually departs from the original hypothesis; <strong>premature interpretation of results</strong>, in which noise is taken for a finding while failures and negative results do not receive equal attention; and <strong>insufficient research judgment</strong>, in which choices of baselines, investigation of anomalies, and decisions about when to stop lack a sound basis.</p>",
+   "lines": [
+    360,
+    360
+   ],
+   "notes": [
+    "llm-scientists-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The structure of evidence and supervision for such tasks can be improved in four ways.</p>",
+   "lines": [
+    362,
+    362
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Link conclusions to sources.</strong> Record the evidence for citations, numbers, methods, and inferences separately. ScientistOne's Chain-of-Evidence design connects claims to auditable sources, making it possible to trace from the manuscript back to experiments or materials.<sup class=\"fn\" data-fn=\"scientistone-2026\"></sup></li></ul>",
+   "lines": [
+    364,
+    364
+   ],
+   "notes": [
+    "scientistone-2026"
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Keep negative results.</strong> Archive failed experiments, rejected proposals, and the reasons for stopping. If only the final successful solution is kept, later searches cannot see which paths have already been ruled out and easily pay the same cost of trial and error again.</li></ul>",
+   "lines": [
+    365,
+    365
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Explore different ideas in parallel.</strong> Besides the current high-scoring solution, keep several branches that score lower for now but take different approaches, and compare how they perform under different evaluation conditions. That way, even if one answer template scores high easily, the team still has a chance to test other ideas.</li></ul>",
+   "lines": [
+    366,
+    366
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Make the human's research responsibilities explicit.</strong> People take part in defining the problem, reviewing evaluation criteria, interpreting anomalous results, and deciding when to stop, forming a division of labor with the Agent's implementation, execution, and organization of material.</li></ul>",
+   "lines": [
+    367,
+    367
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When I was writing <em>AI Infra in Depth</em>, I ran into situations where the work was done but the draft still did not explain things clearly. Early on, when I simply handed the assistant an outline, it could fill an entire chapter, but the result lacked the details worth explaining. Later, I first had it look up papers and official chip specifications, read the matrix shapes from the model architectures, write performance-calculation tools based on those inputs, and then revise the outline together with me. This gave the review two handles: for a performance figure, I could follow the configuration back to its inputs and rerun the calculation; for a passage explaining an architecture, I had to ask whether the figure helped readers understand why the designers chose that design. Even when the formulas are entirely correct, a passage that picks the wrong point of comparison still has to be rewritten. The first kind of feedback can become an automated check; for the second, the author's annotations should be kept so that the next draft has a concrete basis for judgment.<sup class=\"fn\" data-fn=\"ch9-infra-writing\"></sup></p>",
+   "lines": [
+    369,
+    369
+   ],
+   "notes": [
+    "ch9-infra-writing"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, a writing assistant shortens an opening section in response to reader comments. The evaluator can give the old and new versions, anonymized, of the same manuscript under the same length requirement to target readers, ask each group to restate the core question, and have them mark the paragraphs that supported their understanding. If the group that read the new version cannot say why the author raised the question, the paragraphs marked by the two groups help locate the key premise that was cut.</p>",
+   "lines": [
+    373,
+    373
+   ]
+  }
+ ]
+}

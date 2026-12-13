@@ -1,0 +1,89 @@
+{
+ "id": "harness-benefit",
+ "heading": "Is the Evolution Working?",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When evaluating the effects of continual evolution, we also need to examine <strong>harness-updating</strong> and <strong>harness-benefit</strong> separately. The former is whether the system can produce valuable persistent changes; the latter is whether the task Agent can find those changes at the right moment and use them correctly. Model-swap experiments by Lin et al. analyze how each relates to the capability of the base model.<sup class=\"fn\" data-fn=\"harness-benefit-2026\"></sup></p>",
+   "lines": [
+    327,
+    327
+   ],
+   "notes": [
+    "harness-benefit-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>For example, a refund Skill may state the policy accurately, yet a later task may fail to retrieve it, or may load it and still miss a required step. The two cases call for adjusting routing and execution, respectively. If the Skill is rewritten simply because the end-to-end score did not improve, a rule that was correct may be lost, while the loading or execution step that actually failed remains unfixed. Table 9-3 asks four questions in turn: Was the change right? Can it be loaded when needed? Once loaded, is it followed? And after it is followed, does task performance improve?</p>",
+   "lines": [
+    329,
+    329
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 9-3 Layered Evaluation Metrics for Continual Evolution</p>",
+   "lines": [
+    331,
+    331
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Question Answered</th>\n<th>Primary Evidence</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Proposed-update validity</td>\n<td>Do the proposed changes improve performance?</td>\n<td>Acceptance rate and gain in independent validation</td>\n</tr>\n<tr>\n<td>Artifact activation rate</td>\n<td>Are the new Skill, memory, or tool loaded in the right situations?</td>\n<td>Retrieval, routing, and call records</td>\n</tr>\n<tr>\n<td>Successful adherence rate</td>\n<td>After activation, is the rule or procedure followed?</td>\n<td>Action sequences and process checks</td>\n</tr>\n<tr>\n<td>Held-out task gain</td>\n<td>Does the update improve new instances while preserving existing capabilities?</td>\n<td>Success rate, quality, and cost on new tasks not used for tuning and on tasks that previously succeeded, measured separately</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    333,
+    338
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Long-term evaluation should also track five kinds of change at the same time:</p>",
+   "lines": [
+    340,
+    340
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Capability regression.</strong> Whether previously passing cases fail, and whether new and old experience conflict.</li></ul>",
+   "lines": [
+    342,
+    342
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Generalization.</strong> How much an update helps on independent new instances, templates, or domains.</li></ul>",
+   "lines": [
+    343,
+    343
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Token and operating cost.</strong> How the input, generation, tool calls, and time needed to complete a task change.</li></ul>",
+   "lines": [
+    344,
+    344
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Safety and compliance.</strong> Whether permissions, privacy, and refusal boundaries keep behaving as expected.</li></ul>",
+   "lines": [
+    345,
+    345
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ul><li><strong>Engineering quality.</strong> How maintenance complexity, architectural consistency, component ownership, compatibility, and the cost of migration and debugging change.</li></ul>",
+   "lines": [
+    346,
+    346
+   ]
+  }
+ ]
+}

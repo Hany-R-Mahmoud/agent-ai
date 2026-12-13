@@ -1,0 +1,81 @@
+{
+ "id": "discovery-replay",
+ "heading": "Discovery-Tree Replay",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Search itself also has a strategy: which existing result to continue exploring from, when to open a new branch, how many parallel Workers to devote, and when to stop. Evaluating these decisions usually takes many rounds of generation and execution. If every comparison of search strategies required rerunning all the tasks, the cost of feedback would rise quickly.</p>",
+   "lines": [
+    287,
+    287
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Discovery-tree replay</strong> offers a way to reuse existing exploration results. Dream-RSI saves a discovery process as a tree: the root node is the initial workspace, and each child node records the workspace snapshot, the artifact of that attempt, diagnostic information, and the score obtained by continuing from its parent.<sup class=\"fn\" data-fn=\"dream-rsi-2026\"></sup> The strategy under test still chooses branches through the same interface used in online exploration, while the replayer returns the corresponding recorded results from the historical tree, saving the cost of calling the underlying Agent and evaluator again.</p>",
+   "lines": [
+    289,
+    289
+   ],
+   "notes": [
+    "dream-rsi-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>During replay, the strategy can see only the subtree expanded so far. Only after it chooses to continue exploring from some leaf node, or to open a new branch from the root, does it receive the corresponding successor node. This makes it possible to compare exploration order, parallel batches, and stopping times while keeping the information available at each decision consistent with the online process.</p>",
+   "lines": [
+    291,
+    291
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The method has three phases:</p>",
+   "lines": [
+    293,
+    293
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Online exploration.</strong> The current strategy runs real tasks and generates new discovery trees.</li></ol>",
+   "lines": [
+    295,
+    295
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Building the replay environment.</strong> The discovery trees are added to a historical pool, preserving each node's state, results, and visibility relations.</li></ol>",
+   "lines": [
+    296,
+    296
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Offline optimization.</strong> A strategy-development Agent modifies the exploration code, compares the strategies in the historical pool by the quality of the results they find, execution cost, and parallel efficiency, and then uses the best-performing strategy to explore new tasks.</li></ol>",
+   "lines": [
+    297,
+    297
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The current strategy also takes part in the same round of replay. If no new strategy scores higher than it, the current strategy is kept. Each new online run adds new discovery trees, gradually widening the range of experience available for comparison in the next round.</p>",
+   "lines": [
+    299,
+    299
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>What does each of these three methods take from the historical record? Summarizing trajectories leaves knowledge or instructions for the next task; replaying browser operations walks a path that has already been verified once more. Dream-RSI's discovery-tree replay answers a different question: with a different exploration order, or with several branches running in parallel, could the same compute budget find a better solution? Historical trees let developers compare options repeatedly, offline and cheaply, and what finally changes is the exploration strategy in the program.</p>",
+   "lines": [
+    301,
+    301
+   ]
+  }
+ ]
+}

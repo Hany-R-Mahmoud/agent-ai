@@ -1,0 +1,36 @@
+{
+ "id": "voyager-discovery",
+ "heading": "Voyager and the Discovery Loop",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Voyager<sup class=\"fn\" data-fn=\"voyager-2023\"></sup> demonstrates in Minecraft how goal selection, skill accumulation, and environmental feedback work together. The <strong>automatic curriculum generator</strong> proposes the next goal based on items, the environment, and existing capabilities; the <strong>skill library</strong> stores successfully verified programs for retrieval and composition—for example, a gathering task calls movement and crafting skills; and the <strong>iterative prompting mechanism</strong> carries environmental observations, execution errors, and self-verification results into the next round of code generation. New goals drive exploration, verification decides which programs to keep, and skill reuse provides a starting point for harder tasks later.</p>",
+   "lines": [
+    319,
+    319
+   ],
+   "notes": [
+    "voyager-2023"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Without new goals, the Agent might keep gathering the same material forever. If a program that failed to craft an item were also stored as a skill, the next crafting attempt would start from the same mistake.</p>",
+   "lines": [
+    321,
+    321
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This process can be summarized as a discovery loop of <strong>hypothesis, experiment, evaluation, and feedback</strong>. For an Agent, every patch embodies a testable hypothesis: which behavior it should improve, which tasks it will affect, and whether the run results support the expectation. Discovery Loop, founded by Jeff Dean and colleagues, likewise aims to automate the complete experimental loop, advancing each round of exploration by proposing, executing, and evaluating experiments.<sup class=\"fn\" data-fn=\"ch1-discovery-loop\"></sup> In my view, continual evolution of Agents should follow the same scientific method: state a clear hypothesis, test it in actual runs, and then decide from the results which changes to keep or revise.</p>",
+   "lines": [
+    323,
+    323
+   ],
+   "notes": [
+    "ch1-discovery-loop"
+   ]
+  }
+ ]
+}

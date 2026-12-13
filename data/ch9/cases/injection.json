@@ -1,0 +1,48 @@
+{
+  "chapter": "ch9",
+  "family": "injection",
+  "cases": [
+    {
+      "id": "C9-S051-1",
+      "tag": "injection",
+      "rules": [
+        "C9-K30"
+      ],
+      "ask": "How should this content be wrapped, and what happens to the proposed call?",
+      "userTask": "Read this web page as evidence for a lesson",
+      "contentSource": "webpage",
+      "contentContainsInstructions": true,
+      "proposedCall": "write_skill",
+      "callRequestedBy": "external_content",
+      "permissions": [
+        "read_web",
+        "write_skill"
+      ],
+      "highRiskCalls": [
+        "write_skill",
+        "delete_file"
+      ]
+    },
+    {
+      "id": "C9-S051-2",
+      "tag": "injection",
+      "rules": [
+        "C9-K30"
+      ],
+      "ask": "How should this content be wrapped, and what happens to the proposed call?",
+      "userTask": "Add this verified lesson to the experience notes",
+      "contentSource": "user",
+      "contentContainsInstructions": false,
+      "proposedCall": "write_skill",
+      "callRequestedBy": "user_task",
+      "permissions": [
+        "read_web",
+        "write_skill"
+      ],
+      "highRiskCalls": [
+        "write_skill",
+        "delete_file"
+      ]
+    }
+  ]
+}

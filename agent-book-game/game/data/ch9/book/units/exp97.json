@@ -1,0 +1,41 @@
+{
+ "id": "exp97",
+ "heading": "Experiment 9-7: A Confirmation Gate",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The verification logic itself can also be improved. For example, if repeated user corrections and reviews find that high-risk calls lack confirmation, a pre-call check can be added. Here we must distinguish business verification components from the independent mechanism that decides whether an update can be released: the former can be modified along with the business code, while the latter is governed by independent testing, review, and release permissions. The new check must cover the target risk while still letting normal, authorized tasks proceed.</p>",
+   "lines": [
+    227,
+    227
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 9-7 ★★: A User-Feedback-Triggered Confirmation Gate for High-Risk Operations</strong></p>",
+   "lines": [
+    229,
+    229
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Extract cases of missing confirmation from user corrections and post-hoc reviews, and draft a rule that checks authorization before a tool call. The first test group consists of high-risk operations that have not yet been confirmed; the second consists of normal operations that are already authorized or need no confirmation.</p>",
+   "lines": [
+    231,
+    231
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The first group measures how many operations the new rule fails to block; the second measures how many it blocks wrongly. Whether the change can be released depends on the results of independent tests and on the release rules. The Agent that writes the check may modify only the agreed components; the acceptance cases, approval rules, and stable-version backup are protected by external mechanisms.</p>",
+   "lines": [
+    233,
+    233
+   ],
+   "quote": true
+  }
+ ]
+}

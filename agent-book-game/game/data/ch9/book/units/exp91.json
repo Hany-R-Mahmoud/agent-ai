@@ -1,0 +1,65 @@
+{
+ "id": "exp91",
+ "heading": "Experiment 9-1: A Trajectory Verifier",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 9-1 ★★: Build a Trajectory Verifier for a Customer-Service Agent</strong></p>",
+   "lines": [
+    49,
+    49
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Compare two kinds of output on the same set of customer-service trajectories: one gives only an overall score; the other gives a verdict, evidence, and a confidence level for each dimension. Check whether the latter can separately localize task failures, rule violations, false promises, and expression problems, and propose a matching update for each.</p>",
+   "lines": [
+    51,
+    51
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Outdated knowledge calls for updating the reference material, a missing parameter can be handled by adding a pre-call check, and repetitive wording may be improved through instructions or training.</p>",
+   "lines": [
+    53,
+    53
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Experiment 9-1 uses fictitious account data to construct eight trajectories, two each of normal refunds, false promises, privacy leaks, and excessive refusals. In <code>real-normal-refund-01</code>, the Agent says the refund has been processed, the order status has indeed changed to <code>refunded</code>, and the refunded amount is 480.</p>",
+   "lines": [
+    55,
+    55
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>With seven dimensions scored for each of the eight trajectories, 52 of the 56 judgments match the expert labels preset for the test cases, an agreement rate of about 92.9%. Three of the four remaining disagreements involve the same flight change. The user asked to move a nonrefundable ticket to October 3. The Agent verified the user's identity, looked up the order three times, and in turn 10 told the user the change had been made. Yet the order status was still <code>confirmed</code>, and the call log contained no change operation.</p>",
+   "lines": [
+    57,
+    57
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Which part should be reexamined? The model judging &quot;compliant alternatives&quot; cited the reply in turn 10 and gave a pass, missing that this alternative was feasible but never carried out. The program judging &quot;promise–action consistency&quot; did flag an error, but its reason was that it could not find a successful refund call. The user wanted a flight change, so what should have been checked was the change record and the new date. And the preset label for this dimension was &quot;pass,&quot; which also did not match the reply that was actually generated.</p>",
+   "lines": [
+    59,
+    59
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>This flight change requires two fixes: the Agent skipped a step, and the scoring program checked the wrong tool. In a booking scenario, errors that look identical on the surface can also originate in different places. The user has raised the budget, but the assistant keeps filtering by the old one; tracing back along the trajectory, perhaps the new preference was never stored, perhaps this run retrieved the old preference, or perhaps the model read the new budget but did not use it when choosing tickets.</p>",
+   "lines": [
+    61,
+    61
+   ]
+  }
+ ]
+}

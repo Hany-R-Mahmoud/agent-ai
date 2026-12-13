@@ -1165,6 +1165,66 @@
         "scope": "private",
         "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
       }
+    },
+    {
+      "path": "book/ch9/fig9-1.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 9 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch9/fig9-2.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 9 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch9/fig9-3.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 9 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch9/fig9-4.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 9 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
+    },
+    {
+      "path": "book/ch9/fig9-5.svg",
+      "kind": "reference",
+      "use": "book figure in the reading view (reading.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 9 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized for private review"
+      }
     }
   ],
   "reuse": [

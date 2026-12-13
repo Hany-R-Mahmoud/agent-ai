@@ -1,0 +1,442 @@
+[
+ {
+  "id": "opening",
+  "heading": "Chapter opening",
+  "lines": [
+   1,
+   18
+  ],
+  "blocks": 8,
+  "figures": [
+   "ch9/fig9-1.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "three-layers",
+  "heading": "Three Layers of Trajectory Verification",
+  "lines": [
+   19,
+   30
+  ],
+  "blocks": 5,
+  "figures": [
+   "ch9/fig9-2.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "eval-output",
+  "heading": "What an Evaluation Must Report",
+  "lines": [
+   31,
+   48
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "exp91",
+  "heading": "Experiment 9-1: A Trajectory Verifier",
+  "lines": [
+   49,
+   62
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "four-places",
+  "heading": "Four Places to Update an Agent",
+  "lines": [
+   63,
+   81
+  ],
+  "blocks": 6,
+  "figures": [
+   "ch9/fig9-3.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "fact-and-practice",
+  "heading": "Consolidating Experience into Knowledge",
+  "lines": [
+   82,
+   93
+  ],
+  "blocks": 5,
+  "figures": [
+   "ch9/fig9-4.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "five-steps",
+  "heading": "Five Steps from Records to Experience",
+  "lines": [
+   94,
+   111
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "gaia-2023",
+   "aworld-2025",
+   "reflexion-2023"
+  ]
+ },
+ {
+  "id": "booking-memory",
+  "heading": "One Booking, Three Futures",
+  "lines": [
+   112,
+   119
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "instruction-places",
+  "heading": "Encoding Experience as Instructions",
+  "lines": [
+   120,
+   131
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": [
+   "karpathy-system-prompt-learning",
+   "dspy-2023",
+   "opro-2023",
+   "gepa-2025",
+   "ch9-inboxzero"
+  ]
+ },
+ {
+  "id": "escalation-rules",
+  "heading": "Example 1: Escalation and Tool-Use Rules",
+  "lines": [
+   132,
+   143
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "exp92",
+  "heading": "Experiment 9-2: Escalation Rules from Failures",
+  "lines": [
+   144,
+   149
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "exp93",
+  "heading": "Experiment 9-3: Optimizing an Airline Prompt",
+  "lines": [
+   150,
+   159
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "clarify-skill",
+  "heading": "Example 2: A Requirement-Clarification Skill",
+  "lines": [
+   160,
+   173
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "exp94",
+  "heading": "Experiment 9-4: Evolving the Clarification Skill",
+  "lines": [
+   174,
+   185
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "program-workflow",
+  "heading": "Encoding Experience as Programs",
+  "lines": [
+   186,
+   204
+  ],
+  "blocks": 11,
+  "figures": [],
+  "notes": [
+   "preact"
+  ]
+ },
+ {
+  "id": "exp95",
+  "heading": "Experiment 9-5: Workflows from Browser Trajectories",
+  "lines": [
+   205,
+   210
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "branch-patches",
+  "heading": "Branches, Patches and New Tools",
+  "lines": [
+   211,
+   220
+  ],
+  "blocks": 5,
+  "figures": [],
+  "notes": [
+   "ahe-2026",
+   "self-harness-2026",
+   "alita-2025"
+  ]
+ },
+ {
+  "id": "exp96",
+  "heading": "Experiment 9-6: Self-Modification from Failures",
+  "lines": [
+   221,
+   226
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "exp97",
+  "heading": "Experiment 9-7: A Confirmation Gate",
+  "lines": [
+   227,
+   238
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "plugin-case",
+  "heading": "Case: Plugin-Based Updates in DeepSeek Harness",
+  "lines": [
+   239,
+   260
+  ],
+  "blocks": 8,
+  "figures": [],
+  "notes": [
+   "dsh-2026",
+   "cordis-2026"
+  ]
+ },
+ {
+  "id": "parameters",
+  "heading": "Encoding Experience in Parameters",
+  "lines": [
+   261,
+   270
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "update-method",
+  "heading": "From Updating Artifacts to Optimizing the Update Method",
+  "lines": [
+   271,
+   286
+  ],
+  "blocks": 6,
+  "figures": [],
+  "notes": [
+   "weng-harness-2026",
+   "ace-2026",
+   "mce-2026",
+   "aflow-2025",
+   "meta-harness-2026",
+   "ch9-rsigym"
+  ]
+ },
+ {
+  "id": "discovery-replay",
+  "heading": "Discovery-Tree Replay",
+  "lines": [
+   287,
+   302
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "dream-rsi-2026"
+  ]
+ },
+ {
+  "id": "exp98",
+  "heading": "Experiment 9-8: Can Hermes Upgrade Itself?",
+  "lines": [
+   303,
+   308
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "dual-loops",
+  "heading": "Dual Loops for Long-Term Operation",
+  "lines": [
+   309,
+   318
+  ],
+  "blocks": 4,
+  "figures": [
+   "ch9/fig9-5.svg"
+  ],
+  "figureCredit": "Bojie Li, AI Agent book, Apache-2.0 (2531d2b58129fb6d625ddcb6f924e068b8fcd076)",
+  "notes": []
+ },
+ {
+  "id": "voyager-discovery",
+  "heading": "Voyager and the Discovery Loop",
+  "lines": [
+   319,
+   326
+  ],
+  "blocks": 3,
+  "figures": [],
+  "notes": [
+   "voyager-2023",
+   "ch1-discovery-loop"
+  ]
+ },
+ {
+  "id": "harness-benefit",
+  "heading": "Is the Evolution Working?",
+  "lines": [
+   327,
+   347
+  ],
+  "blocks": 10,
+  "figures": [],
+  "notes": [
+   "harness-benefit-2026"
+  ]
+ },
+ {
+  "id": "exp99",
+  "heading": "Experiment 9-9: Is the Agent Continually Evolving?",
+  "lines": [
+   348,
+   355
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "open-ended",
+  "heading": "Evidence and Evaluation in Open-Ended Tasks",
+  "lines": [
+   356,
+   374
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "llm-scientists-2026",
+   "scientistone-2026",
+   "ch9-infra-writing"
+  ]
+ },
+ {
+  "id": "safety-evidence",
+  "heading": "Safety: Separating Evidence from Instructions",
+  "lines": [
+   375,
+   380
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "safety-approval",
+  "heading": "Safety: Test Apart from Production, Update Apart from Approval",
+  "lines": [
+   381,
+   384
+  ],
+  "blocks": 2,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sleep-cycle",
+  "heading": "Sleep Learning: The Consolidation Cycle",
+  "lines": [
+   385,
+   396
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "sleep-maintenance",
+  "heading": "Forgetting and Capability Maintenance",
+  "lines": [
+   397,
+   437
+  ],
+  "blocks": 9,
+  "figures": [],
+  "notes": [
+   "claude-code-memory",
+   "hermes-memory"
+  ]
+ },
+ {
+  "id": "summary",
+  "heading": "Chapter Summary",
+  "lines": [
+   438,
+   447
+  ],
+  "blocks": 4,
+  "figures": [],
+  "notes": []
+ },
+ {
+  "id": "questions",
+  "heading": "Thought Questions",
+  "lines": [
+   448,
+   456
+  ],
+  "blocks": 7,
+  "figures": [],
+  "notes": []
+ }
+]

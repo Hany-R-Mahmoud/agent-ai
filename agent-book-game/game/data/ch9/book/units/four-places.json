@@ -1,0 +1,56 @@
+{
+ "id": "four-places",
+ "heading": "Four Places to Update an Agent",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Once a problem is found, we still have to decide where to make the change. Take the medical-imaging Agent in Figure 9-3. If a report cites an outdated version of a guideline, first check which version is stored in the knowledge base. If the guideline is correct but the report does not state its source, go back and examine the instructions for writing reports. Both reports may be rejected, but the places to look when revising them are different.</p>",
+   "lines": [
+    65,
+    65
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch9/fig9-3.svg\" width=\"900\" height=\"607\" alt=\"Figure 9-3: Four Places to Update a Medical-Imaging Agent\" loading=\"lazy\"><figcaption>Figure 9-3: Four Places to Update a Medical-Imaging Agent</figcaption></figure>",
+   "lines": [
+    67,
+    67
+   ],
+   "w": 900,
+   "h": 607
+  },
+  {
+   "kind": "p",
+   "html": "<p>A customer-service system also uses all four methods at once. A trained model composes the language, the knowledge base stores the company's policies, a Skill explains how to handle exceptions, and server-side code validates permissions and amounts. Table 9-2 lists the costs and limitations to weigh when choosing an update method.</p>",
+   "lines": [
+    69,
+    69
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Table 9-2 Applicable Boundaries of Four Continual Evolution Methods</p>",
+   "lines": [
+    71,
+    71
+   ]
+  },
+  {
+   "kind": "table",
+   "html": "<table>\n<thead>\n<tr>\n<th>Update Method</th>\n<th>Suitable Content</th>\n<th>Engineering Advantages</th>\n<th>Problems to Handle</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Experience knowledge base</td>\n<td>Facts, experience, exceptions, and sources</td>\n<td>Fast updates, traceable, retrievable on demand</td>\n<td>Retrieval quality, applicability conditions, and whether the model applies it correctly</td>\n</tr>\n<tr>\n<td>Prompt and Skill</td>\n<td>Decision principles that must take context, exceptions, and priorities into account</td>\n<td>Interpretable, easy to modify locally</td>\n<td>Growing length, conflicting instructions, and adherence</td>\n</tr>\n<tr>\n<td>Programs and Harness</td>\n<td>Parsable procedures, executable checks, permissions, and hard constraints</td>\n<td>Testable, stable execution</td>\n<td>Development and maintenance, interface compatibility, and exception handling</td>\n</tr>\n<tr>\n<td>Model parameters</td>\n<td>Perception, generation style, and implicit decision patterns</td>\n<td>Reuses learned patterns, reduces repeated context</td>\n<td>Data preparation, training cost, generalization, and forgetting</td>\n</tr>\n</tbody>\n</table>",
+   "lines": [
+    73,
+    78
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>A single improvement can be split into several updates. I put policy facts in the knowledge base first and put precisely enforceable constraints such as permission checks in programs; principles that require understanding context and exceptions are expressed as Skills, and high-dimensional perception and implicit strategies are improved through training.</p>",
+   "lines": [
+    80,
+    80
+   ]
+  }
+ ]
+}

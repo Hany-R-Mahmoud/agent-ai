@@ -389,6 +389,15 @@
       "check": {
         "kind": "play"
       }
+    },
+    {
+      "id": "R44",
+      "text": "Build Chapter 9, Continual Evolution of Agents, as a book hall area with 35 reading units, 12 challenges, 7 written thought questions and 11 optional labs in book order, using the existing sort-bins, prompt-rules, cache-cost, retry-ledger, run-loop, prefix-cache, skills and injection families. Source: 09-agent-book-ch9/execution-prompt.md, section 1.",
+      "source": "user",
+      "quote": "أنا عايز أغطي محتويات الكتاب كُلّه",
+      "check": {
+        "kind": "play"
+      }
     }
   ],
   "ruleSources": [

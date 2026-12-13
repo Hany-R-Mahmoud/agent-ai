@@ -1,0 +1,22 @@
+{
+ "id": "safety-approval",
+ "heading": "Safety: Test Apart from Production, Update Apart from Approval",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>The second boundary is <strong>separating the test environment from production</strong>. Newly written knowledge entries, revised prompts and Skills, and new programs and model parameters all go into the test environment first. Code and external dependencies undergo permission checks, supply-chain scanning, and behavioral testing in a restricted sandbox, followed by regression comparison against the stable version. Only versions that pass the release gate are gradually connected to real tasks, and the stable version is kept for rollback if something goes wrong.</p>",
+   "lines": [
+    381,
+    381
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The third boundary is <strong>separating update authority from approval authority</strong>. A business Agent may propose changes to knowledge, tools, Skills, and business verification components. The test sets, release gates, permission configuration, audit logs, and stable-version backups used to approve these changes are maintained by an independent control plane. Even if a business Agent modifies its own verification program, it has no authority to relax the release criteria or approve the rollout. If a business Agent could also modify the tests, it could achieve higher scores by loosening thresholds or deleting failing cases without improving its actual capabilities.</p>",
+   "lines": [
+    383,
+    383
+   ]
+  }
+ ]
+}

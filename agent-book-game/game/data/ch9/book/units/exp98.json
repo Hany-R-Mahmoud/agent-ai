@@ -1,0 +1,33 @@
+{
+ "id": "exp98",
+ "heading": "Experiment 9-8: Can Hermes Upgrade Itself?",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 9-8 ★★★: Give Hermes This Book: Can It Upgrade Itself?</strong></p>",
+   "lines": [
+    303,
+    303
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>A reader, Grace, posed a question: if Hermes is given no list of improvements, only the ten chapters of this book and its own source code, what will it choose to change? In this run, Hermes chose trajectory recording. It wanted to turn the results that tools actually return into verifiable evidence for the next round of offline evaluation. It could propose patches, while the stable version and the acceptance rules were protected by separate permissions.</p>",
+   "lines": [
+    305,
+    305
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>Why was the first version rejected? The tool results used in the tests had a different format from what was actually saved. Real results were wrapped in XML tags, so the tests passed but the parser could not read this evidence. Hermes received the feedback and made the fix in the same session; later reviews found a missed persistence path and a case in which a single failure could be counted twice. After three rounds of rejection, a fourth independent reviewer accepted the patch, which at the time had not yet been merged into Hermes.</p>",
+   "lines": [
+    307,
+    307
+   ],
+   "quote": true
+  }
+ ]
+}

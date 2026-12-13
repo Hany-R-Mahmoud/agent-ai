@@ -1,0 +1,48 @@
+{
+ "id": "fact-and-practice",
+ "heading": "Consolidating Experience into Knowledge",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Even a single booking can leave behind two levels of information. One is &quot;this airline requires special meals to be reserved twenty-four hours in advance&quot;; the other is &quot;check the special-meal deadline before booking, so you do not discover after payment that the request cannot be met.&quot; The first should be stored together with the airline, the routes it applies to, and the source of the policy. Another airline's deadline may differ, but &quot;check the deadline for this flight first&quot; still transfers. When the fact goes out of date, only the specific deadline needs replacing, and the next booking can still use the checking practice. Both can be stored with the storage, indexing, and retrieval methods of Chapter 3.</p>",
+   "lines": [
+    84,
+    84
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Deriving such a lesson from one booking can be cheap, but the full booking record should not be copied as is. The record contains the raw policy text returned by tools, along with the detours the Agent took over several attempts. Suppose a query timed out and the result was found only after switching to another tool: imitating that run could turn a one-off fault into a reason to switch tools.</p>",
+   "lines": [
+    86,
+    86
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Material can be stored in three layers: <strong>raw trajectories</strong> preserve the complete operational evidence, <strong>per-run analyses</strong> record the causes of success or failure along with draft lessons, and <strong>formal experience documents</strong> consolidate practices verified across tasks. Raw trajectories are stored by version, while analyses and knowledge are revised as new evidence arrives. A formal document states the applicable scenarios, recommended strategy, prohibited practices, exceptions, sources, and the most recent verification time, so that it is easy to retrieve and check later.</p>",
+   "lines": [
+    88,
+    88
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>User as Code in Chapter 3 first appends facts to a log and then periodically rebuilds the user model. Here, too, recording is kept separate from organizing. Return to the query from a moment ago. Suppose another query also timed out, but retrying the original tool succeeded. Does the advice &quot;switch tools on a timeout&quot; still hold? Figure 9-4 shows how the two records can be used to draft a more targeted recommendation, which is then tested on other queries.</p>",
+   "lines": [
+    90,
+    90
+   ]
+  },
+  {
+   "kind": "figure",
+   "html": "<figure><img src=\"assets/book/ch9/fig9-4.svg\" width=\"900\" height=\"932\" alt=\"Figure 9-4: From Evaluated Trajectories to Experience Knowledge Documents\" loading=\"lazy\"><figcaption>Figure 9-4: From Evaluated Trajectories to Experience Knowledge Documents</figcaption></figure>",
+   "lines": [
+    92,
+    92
+   ],
+   "w": 900,
+   "h": 932
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "id": "program-workflow",
+ "heading": "Encoding Experience as Programs",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>Operations that are stable, repetitive, and verifiable can be written up as workflows, tools, or Harness code based on operational experience. I recommend converting such operations into programs first: once the model has explored a workable path, later tasks can reuse it and avoid the overhead of rereading instructions, interpreting the page, and deciding on the next step every time. Chapter 5 introduced the capabilities of reading and writing files, running tests, and generating tools; this section applies them to an update process of &quot;failure diagnosis → code change → regression verification.&quot;</p>",
+   "lines": [
+    188,
+    188
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Changes can land at different layers. At the operation layer, they produce parameterized workflows or API adapters; at the control layer, they adjust tool routing, retries, circuit breaking, and context compression; at the verification layer, they add parameter checks, state assertions, and regression cases; and at the architecture layer, they adjust the flow of information among planning, execution, and the Reviewer.</p>",
+   "lines": [
+    190,
+    190
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Take sending an email. The first time, a multimodal Agent uses observation and action to find controls such as compose, recipient, subject, body, and send. The next task usually changes only the recipient and the content, so the operating procedure can be reused like a spreadsheet macro. The system converts the exploration trajectory into a program and records its parameters, state checks, and the versions it applies to.</p>",
+   "lines": [
+    192,
+    192
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>The lifecycle of a browser workflow can be divided into six steps:</p>",
+   "lines": [
+    194,
+    194
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li><strong>Capture the trajectory.</strong> Record navigation, clicks, text entry, and drop-down selections, and save action parameters, page URLs, and locator information such as XPath and CSS. This information is used later to find the elements again.</li></ol>",
+   "lines": [
+    196,
+    196
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li><strong>Extract parameters.</strong> Replace the specific recipient, subject, and body with variables such as <code>{recipient}</code>, <code>{subject}</code>, and <code>{content}</code>, keeping the stable actions. For example, the <code>test@example.com</code> entered the first time becomes one value of the recipient parameter.</li></ol>",
+   "lines": [
+    197,
+    197
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li><strong>Add state checks.</strong> Before acting, confirm that the button is visible and the required fields are filled in; after acting, check how the page changed; when the task ends, read the real page or backend state to confirm that the email was sent.</li></ol>",
+   "lines": [
+    198,
+    198
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li><strong>Replay independently.</strong> Restore the sandbox account or test site to a fresh initial state, run the program end to end, and check the conditions at each step as well as the final result.</li></ol>",
+   "lines": [
+    199,
+    199
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li><strong>Match new tasks.</strong> Find the workflow in the capability library by intent and keywords, extract this run's parameters, and hand it to Playwright to execute. The program handles waiting for elements and checking state, so a normal replay can skip step-by-step LLM calls.</li></ol>",
+   "lines": [
+    200,
+    200
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"6\"><li><strong>Handle invalidation.</strong> When an element locator stops working, a state check fails, the API schema changes, or the final result is abnormal, stop the current replay, first verify which operations have already completed, and then let the full Agent pipeline explore again from the current state, writing the newly working steps into a script. If an email has been sent but the page has not yet shown the result, query the sending status first, so that replaying from the beginning does not send the email twice.</li></ol>",
+   "lines": [
+    201,
+    201
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>How much time this saves depends on how much of the original time was spent on model judgments. PreAct's experiments on repeated tasks report an end-to-end speedup of 8.5 to 13 times; the local email example below eliminates all model calls, but the browser itself still has to wait for the page to respond.<sup class=\"fn\" data-fn=\"preact\"></sup></p>",
+   "lines": [
+    203,
+    203
+   ],
+   "notes": [
+    "preact"
+   ]
+  }
+ ]
+}

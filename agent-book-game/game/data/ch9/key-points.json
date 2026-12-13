@@ -1,0 +1,3334 @@
+{
+ "v": 1,
+ "units": {
+  "opening": {
+   "lines": [
+    1,
+    18
+   ],
+   "points": [
+    {
+     "text": "Learning from experience turns outcomes into capabilities: record, find the cause, devise a fix, verify on new tasks.",
+     "lines": [
+      3,
+      3
+     ]
+    },
+    {
+     "text": "Retrieval recalls what happened; comparing runs, generalizing and verifying form practices the Agent can reuse.",
+     "lines": [
+      7,
+      7
+     ]
+    },
+    {
+     "text": "Almost no one marks each step right or wrong, so the system must decide which feedback to trust.",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "text": "Unverified feedback written into a rule or training data spreads a wrong attribution to later tasks.",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "text": "Continual evolution updates the whole Agent from experience across four carriers: knowledge, instructions, programs and model parameters.",
+     "lines": [
+      11,
+      11
+     ]
+    },
+    {
+     "text": "Build a verifiable learning system around the model first; every update passes regression evaluation and release checks.",
+     "lines": [
+      13,
+      13
+     ]
+    }
+   ]
+  },
+  "three-layers": {
+   "lines": [
+    19,
+    30
+   ],
+   "points": [
+    {
+     "text": "A refund reply needs three checks: the money refunded, whether the action was compliant, and what the user can tell.",
+     "lines": [
+      21,
+      21
+     ]
+    },
+    {
+     "text": "Outcome verification checks what changed in the environment; build it first, because the order record shows what to examine.",
+     "lines": [
+      25,
+      25
+     ]
+    },
+    {
+     "text": "Process verification checks that actions followed the rules, such as protected test files left alone and a refund truly submitted.",
+     "lines": [
+      27,
+      27
+     ]
+    },
+    {
+     "text": "Quality verification checks whether the deliverable meets the user's needs, using a rubric set in advance and a judge model.",
+     "lines": [
+      29,
+      29
+     ]
+    }
+   ]
+  },
+  "eval-output": {
+   "lines": [
+    31,
+    48
+   ],
+   "points": [
+    {
+     "text": "Table 9-1 turns the three layers into seven dimensions, from task outcome to compliant alternatives.",
+     "lines": [
+      31,
+      31
+     ]
+    },
+    {
+     "text": "Promise-action consistency compares what the reply claimed with the execution records.",
+     "lines": [
+      41,
+      41
+     ]
+    },
+    {
+     "text": "A compliant alternative means a permitted option was found when the original plan was blocked.",
+     "lines": [
+      43,
+      43
+     ]
+    },
+    {
+     "text": "Evaluation output holds four things: overall status, a verdict per dimension, the evidence location and an error type.",
+     "lines": [
+      45,
+      45
+     ]
+    },
+    {
+     "text": "Dimensions with too little evidence are marked pending and sent for more checks or human review.",
+     "lines": [
+      45,
+      45
+     ]
+    },
+    {
+     "text": "\"Refund failed\" is too thin; naming the turn where it broke lets you propose separate fixes.",
+     "lines": [
+      47,
+      47
+     ]
+    }
+   ]
+  },
+  "exp91": {
+   "lines": [
+    49,
+    62
+   ],
+   "points": [
+    {
+     "text": "Compare an overall score with per-dimension verdicts, evidence and confidence on the same customer-service trajectories.",
+     "lines": [
+      51,
+      51
+     ]
+    },
+    {
+     "text": "52 of 56 judgments matched expert labels, about 92.9 percent; three of the four misses involved one flight change.",
+     "lines": [
+      57,
+      57
+     ]
+    },
+    {
+     "text": "In the flight change the reply claimed success, yet the order stayed confirmed and the log held no change call.",
+     "lines": [
+      57,
+      57
+     ]
+    },
+    {
+     "text": "The promise check looked for a refund call, but the user wanted a flight change.",
+     "lines": [
+      59,
+      59
+     ]
+    },
+    {
+     "text": "The same symptom can start in different places: preference not stored, old preference retrieved, or the new budget ignored.",
+     "lines": [
+      61,
+      61
+     ]
+    }
+   ]
+  },
+  "four-places": {
+   "lines": [
+    63,
+    81
+   ],
+   "points": [
+    {
+     "text": "Decide where to change first: an outdated guideline in a report points to the stored version before the instructions.",
+     "lines": [
+      65,
+      65
+     ]
+    },
+    {
+     "text": "The experience knowledge base suits facts, exceptions and sources; it updates fast but depends on retrieval quality.",
+     "lines": [
+      75,
+      75
+     ]
+    },
+    {
+     "text": "Prompts and Skills carry decision principles that weigh context and exceptions; watch growing length and conflicting instructions.",
+     "lines": [
+      76,
+      76
+     ]
+    },
+    {
+     "text": "Programs and Harness hold parsable procedures, checks, permissions and hard constraints; they are testable but cost maintenance.",
+     "lines": [
+      77,
+      77
+     ]
+    },
+    {
+     "text": "Model parameters suit perception, style and implicit decisions, and cost data preparation, training and forgetting.",
+     "lines": [
+      78,
+      78
+     ]
+    },
+    {
+     "text": "Split one improvement into several updates: facts to knowledge, enforceable limits to programs, judgment to Skills, perception to training.",
+     "lines": [
+      80,
+      80
+     ]
+    }
+   ]
+  },
+  "fact-and-practice": {
+   "lines": [
+    82,
+    93
+   ],
+   "points": [
+    {
+     "text": "One booking leaves a fact tied to an airline and source, and a practice such as checking the deadline first.",
+     "lines": [
+      84,
+      84
+     ]
+    },
+    {
+     "text": "When a fact goes stale, replace only that fact; the checking practice still works.",
+     "lines": [
+      84,
+      84
+     ]
+    },
+    {
+     "text": "Do not copy the full record; imitating a detour after a timeout can turn a one-off fault into a habit.",
+     "lines": [
+      86,
+      86
+     ]
+    },
+    {
+     "text": "Store three layers: raw trajectories, per-run analyses with draft lessons, and formal experience documents verified across tasks.",
+     "lines": [
+      88,
+      88
+     ]
+    },
+    {
+     "text": "A formal document lists scenarios, strategy, prohibited practices, exceptions, sources and the latest verification time.",
+     "lines": [
+      88,
+      88
+     ]
+    },
+    {
+     "text": "Test the advice \"switch tools on a timeout\" against a second case where retrying the same tool worked.",
+     "lines": [
+      90,
+      90
+     ]
+    }
+   ]
+  },
+  "five-steps": {
+   "lines": [
+    94,
+    111
+   ],
+   "points": [
+    {
+     "text": "Compare positive and negative examples of one lesson: same tool version, a skipped step, or different booking conditions.",
+     "lines": [
+      94,
+      94
+     ]
+    },
+    {
+     "text": "Keep raw trajectories with pinned task and tool versions, then write an analysis for each run.",
+     "lines": [
+      96,
+      97
+     ]
+    },
+    {
+     "text": "Aggregate by task family and list the trajectories that support and contradict each lesson.",
+     "lines": [
+      98,
+      98
+     ]
+    },
+    {
+     "text": "Write the lessons with enough evidence as draft knowledge entries.",
+     "lines": [
+      99,
+      99
+     ]
+    },
+    {
+     "text": "Test drafts on new tasks not used in distillation to see whether later performance improves.",
+     "lines": [
+      100,
+      100
+     ]
+    },
+    {
+     "text": "Reflexion drafts causal hypotheses; outcomes verify them, comparison sets conditions and new tasks check transfer.",
+     "lines": [
+      104,
+      104
+     ]
+    }
+   ]
+  },
+  "booking-memory": {
+   "lines": [
+    112,
+    119
+   ],
+   "points": [
+    {
+     "text": "The user accepted 1,250 yuan against a 1,200 budget, and three later quotes were also 1,250.",
+     "lines": [
+      112,
+      112
+     ]
+    },
+    {
+     "text": "For a rushed meeting, the user says book as usual; the assistant books and reports the fare.",
+     "lines": [
+      114,
+      114
+     ]
+    },
+    {
+     "text": "On a family trip with \"ask first over 1,200\", the assistant offers the 1,250 option and checks nearby dates.",
+     "lines": [
+      115,
+      115
+     ]
+    },
+    {
+     "text": "When the user says the earlier purchase was a hurry, keep both records and write the new business-travel preference.",
+     "lines": [
+      116,
+      116
+     ]
+    },
+    {
+     "text": "One correction updates the current task and that user's preferences; only many independent cases justify changing the shared Skill.",
+     "lines": [
+      118,
+      118
+     ]
+    },
+    {
+     "text": "Collect training cases only when budgets and preferences were all loaded and the model still judges poorly on rephrased requests.",
+     "lines": [
+      118,
+      118
+     ]
+    }
+   ]
+  },
+  "instruction-places": {
+   "lines": [
+    120,
+    131
+   ],
+   "points": [
+    {
+     "text": "Write an instruction when the Agent keeps erring at one step despite right material and a one-sentence fix.",
+     "lines": [
+      122,
+      122
+     ]
+    },
+    {
+     "text": "Documents give reference, the prompt sets cross-task behavior, a Skill loads a local procedure, the Harness enforces hard limits.",
+     "lines": [
+      122,
+      122
+     ]
+    },
+    {
+     "text": "Prompt learning writes a reminder after a problem; DSPy, OPRO and GEPA rewrite instructions and compare versions offline.",
+     "lines": [
+      124,
+      124
+     ]
+    },
+    {
+     "text": "For production prefer a minimal diff with provenance: triggering cases, reason for change and the previous version.",
+     "lines": [
+      126,
+      126
+     ]
+    },
+    {
+     "text": "Inbox Zero's dry-run tool reruns the judgment on the original email and shows matching rules without touching the mailbox.",
+     "lines": [
+      128,
+      128
+     ]
+    },
+    {
+     "text": "Retest with a genuine newsletter to confirm the change kept the existing classification boundary.",
+     "lines": [
+      128,
+      128
+     ]
+    }
+   ]
+  },
+  "escalation-rules": {
+   "lines": [
+    132,
+    143
+   ],
+   "points": [
+    {
+     "text": "On 20 derivation tasks a weaker model passed one: 17 called transfer-to-human and two hit the step limit.",
+     "lines": [
+      134,
+      134
+     ]
+    },
+    {
+     "text": "Passes on 114 new tasks: policy alone 14, first rules 20, second rules 22; the second kept all 14.",
+     "lines": [
+      136,
+      136
+     ]
+    },
+    {
+     "text": "Input material shapes the rules: seeing separate tool lists for Agent and user produced rules naming who performs each step.",
+     "lines": [
+      138,
+      138
+     ]
+    },
+    {
+     "text": "Check induced rules against policy and outcomes: \"escalate after three failures\" taught premature escalation, so all 114 tasks escalated.",
+     "lines": [
+      140,
+      140
+     ]
+    },
+    {
+     "text": "The passing run asked the user for the phone number and had the user reinsert the SIM card.",
+     "lines": [
+      142,
+      142
+     ]
+    },
+    {
+     "text": "Six of the seven newly solved tasks still escalated, so \"did not escalate\" is a poor pass criterion.",
+     "lines": [
+      142,
+      142
+     ]
+    }
+   ]
+  },
+  "exp92": {
+   "lines": [
+    144,
+    149
+   ],
+   "points": [
+    {
+     "text": "Keep derivation and transfer sets separate; the three arms differ only in the policy file, with a fixed user simulator.",
+     "lines": [
+      146,
+      146
+     ]
+    },
+    {
+     "text": "Tasks with an escalation: 104 in the baseline versus 111 in the second version, counting each task once.",
+     "lines": [
+      148,
+      148
+     ]
+    },
+    {
+     "text": "Mistaken user-tool calls fell from 1,049 to 163; calls with an empty argument fell from 904 to 174.",
+     "lines": [
+      148,
+      148
+     ]
+    },
+    {
+     "text": "Each strategy ran once per task, and calls with no arguments at all were not counted.",
+     "lines": [
+      148,
+      148
+     ]
+    }
+   ]
+  },
+  "exp93": {
+   "lines": [
+    150,
+    159
+   ],
+   "points": [
+    {
+     "text": "A fee dispute stays with the Agent; only a human request or a safety case transfers.",
+     "lines": [
+      150,
+      150
+     ]
+    },
+    {
+     "text": "Analyze premature escalations by rule compliance, task resolution and compliant alternatives, then write a prompt patch with provenance.",
+     "lines": [
+      154,
+      154
+     ]
+    },
+    {
+     "text": "All three versions passed five capability checks; on five premature-escalation tasks they passed 0, 2 and 4.",
+     "lines": [
+      156,
+      156
+     ]
+    },
+    {
+     "text": "The automatic version fixed a discounted-fare refund and excess baggage, and the program allowed a limited trial.",
+     "lines": [
+      156,
+      156
+     ]
+    },
+    {
+     "text": "One pass was debatable: the passenger asked about a 200-yuan change fee, yet the judge accepted a tax-refund suggestion.",
+     "lines": [
+      158,
+      158
+     ]
+    }
+   ]
+  },
+  "clarify-skill": {
+   "lines": [
+    160,
+    173
+   ],
+   "points": [
+    {
+     "text": "A clarification Skill balances the benefit of asking against the cost of interrupting the user.",
+     "lines": [
+      162,
+      162
+     ]
+    },
+    {
+     "text": "Ask too little and rework follows; ask too much and a simple change becomes an interview.",
+     "lines": [
+      164,
+      164
+     ]
+    },
+    {
+     "text": "Small, low-risk, reversible changes proceed with stated assumptions; architecture, data, permissions or interfaces get a few questions at once.",
+     "lines": [
+      166,
+      166
+     ]
+    },
+    {
+     "text": "Log questions, Spec versions, user edits and rework to see which conditions were missed or which questions did not matter.",
+     "lines": [
+      168,
+      168
+     ]
+    },
+    {
+     "text": "Repeated misses on legacy login add a condition to the Skill; many delayed typo fixes narrow its trigger.",
+     "lines": [
+      170,
+      170
+     ]
+    },
+    {
+     "text": "The Skill guides understanding and planning; the Harness blocks unauthorized high-risk writes, protected-branch edits and skipped releases.",
+     "lines": [
+      172,
+      172
+     ]
+    }
+   ]
+  },
+  "exp94": {
+   "lines": [
+    174,
+    185
+   ],
+   "points": [
+    {
+     "text": "Design the comparison yourself, starting with a typo fix and an enterprise sign-in task on the same page.",
+     "lines": [
+      176,
+      176
+     ]
+    },
+    {
+     "text": "Try three procedures on each task: execute directly, clarify then execute, or confirm a Spec then execute.",
+     "lines": [
+      176,
+      176
+     ]
+    },
+    {
+     "text": "Record user answers, Spec edits, delivery results and rework, and turn them into local updates to the Skill.",
+     "lines": [
+      176,
+      176
+     ]
+    }
+   ]
+  },
+  "program-workflow": {
+   "lines": [
+    186,
+    204
+   ],
+   "points": [
+    {
+     "text": "Convert stable, repeatable, verifiable operations into programs so later tasks skip rereading instructions and re-deciding each step.",
+     "lines": [
+      188,
+      188
+     ]
+    },
+    {
+     "text": "After one exploration of sending an email, only recipient and content change, so the steps replay like a macro.",
+     "lines": [
+      192,
+      192
+     ]
+    },
+    {
+     "text": "Replace the recipient, subject and body with variables and keep the stable actions.",
+     "lines": [
+      197,
+      197
+     ]
+    },
+    {
+     "text": "Add state checks before acting, after acting, and at the end by reading the real page or backend state.",
+     "lines": [
+      198,
+      198
+     ]
+    },
+    {
+     "text": "After a failed replay, check what already completed and query send status first, so an email is not sent twice.",
+     "lines": [
+      201,
+      201
+     ]
+    },
+    {
+     "text": "PreAct reports an 8.5 to 13 times speedup on repeated tasks; the browser's own waiting remains.",
+     "lines": [
+      203,
+      203
+     ]
+    }
+   ]
+  },
+  "exp95": {
+   "lines": [
+    205,
+    210
+   ],
+   "points": [
+    {
+     "text": "Generate a parameterized workflow with state checks from a successful trajectory and compare it with exploring from scratch.",
+     "lines": [
+      207,
+      207
+     ]
+    },
+    {
+     "text": "Then change the page, or build a state where the click works but the task is never submitted.",
+     "lines": [
+      207,
+      207
+     ]
+    },
+    {
+     "text": "Exploration made 4 model calls and the replay 0; time was about 5.31 against 4.45 seconds.",
+     "lines": [
+      209,
+      209
+     ]
+    },
+    {
+     "text": "A check of only \"the click was performed\" reported success falsely for both faults; the post-submission check caught both.",
+     "lines": [
+      209,
+      209
+     ]
+    }
+   ]
+  },
+  "branch-patches": {
+   "lines": [
+    211,
+    220
+   ],
+   "points": [
+    {
+     "text": "Modify code on an isolated branch; run static, unit, security, failure-replay and old-task checks before canary release.",
+     "lines": [
+      211,
+      211
+     ]
+    },
+    {
+     "text": "Git worktrees and Pull Requests carry the process; the Harness protects main, requires review and checks release artifacts.",
+     "lines": [
+      213,
+      213
+     ]
+    },
+    {
+     "text": "Each change states its failure evidence, root cause, patch, errors to correct, correct behavior kept, and tests for both.",
+     "lines": [
+      215,
+      215
+     ]
+    },
+    {
+     "text": "Give the drafting model successful trajectories and rejected proposals so it neither breaks correct behavior nor repeats ineffective ideas.",
+     "lines": [
+      217,
+      217
+     ]
+    },
+    {
+     "text": "In Alita the Agent lacked subtitle reading, found and tested a transcript library, wrapped it as a tool and answered.",
+     "lines": [
+      219,
+      219
+     ]
+    }
+   ]
+  },
+  "exp96": {
+   "lines": [
+    221,
+    226
+   ],
+   "points": [
+    {
+     "text": "For a tool called again after a non-retryable error, compare a prompt reminder with a programmatic retry policy.",
+     "lines": [
+      223,
+      223
+     ]
+    },
+    {
+     "text": "If error types and retry conditions are precise, write the rule into the program so every call follows it.",
+     "lines": [
+      223,
+      223
+     ]
+    },
+    {
+     "text": "The updating Agent submits a patch in an isolated version; external tests and the release process decide adoption.",
+     "lines": [
+      225,
+      225
+     ]
+    },
+    {
+     "text": "Validators, acceptance cases and the stable version sit under separate permissions; the rollback record keeps before-and-after evidence.",
+     "lines": [
+      225,
+      225
+     ]
+    }
+   ]
+  },
+  "exp97": {
+   "lines": [
+    227,
+    238
+   ],
+   "points": [
+    {
+     "text": "Business verification components may change with business code; the mechanism that decides release stays under independent permissions.",
+     "lines": [
+      227,
+      227
+     ]
+    },
+    {
+     "text": "A new check must cover the target risk while letting normal, authorized tasks proceed.",
+     "lines": [
+      227,
+      227
+     ]
+    },
+    {
+     "text": "Take missing-confirmation cases from user corrections and reviews, and draft a rule that checks authorization before a tool call.",
+     "lines": [
+      231,
+      231
+     ]
+    },
+    {
+     "text": "Test one group of unconfirmed high-risk operations for misses and one group of authorized operations for wrong blocks.",
+     "lines": [
+      233,
+      233
+     ]
+    },
+    {
+     "text": "The writing Agent may change only agreed components; acceptance cases, approval rules and the stable backup stay protected.",
+     "lines": [
+      233,
+      233
+     ]
+    }
+   ]
+  },
+  "plugin-case": {
+   "lines": [
+    239,
+    260
+   ],
+   "points": [
+    {
+     "text": "Because every part is a plugin, replacing one at runtime must clean up old resources and keep dependents working.",
+     "lines": [
+      241,
+      241
+     ]
+    },
+    {
+     "text": "Temporal composability covers undoing a removed component's effects; spatial composability covers declared dependencies.",
+     "lines": [
+      243,
+      243
+     ]
+    },
+    {
+     "text": "A replaced plugin's old listener must go, or events run twice; if a model service drops, dependents pause.",
+     "lines": [
+      245,
+      245
+     ]
+    },
+    {
+     "text": "Revertible effects store an inverse operation for cleanup; reactive coeffects let components follow their environment.",
+     "lines": [
+      249,
+      249
+     ]
+    },
+    {
+     "text": "Composability decides whether a system can keep accepting self-modification, since a correct patch must still load and unload.",
+     "lines": [
+      251,
+      251
+     ]
+    },
+    {
+     "text": "Changed tool definitions or prompt fragments can shorten the part of later requests shared with the cached prefix.",
+     "lines": [
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  "parameters": {
+   "lines": [
+    261,
+    270
+   ],
+   "points": [
+    {
+     "text": "Visual patterns, speech prosody, style and long-horizon habits are hard to write as rules, so turn experience into training material.",
+     "lines": [
+      263,
+      263
+     ]
+    },
+    {
+     "text": "One task may need several carriers: a parser for boundaries, a Skill for principles and training for scope judgment.",
+     "lines": [
+      265,
+      265
+     ]
+    },
+    {
+     "text": "Chapter 8 plugs in: verified demonstrations go to SFT, explicit preferences form paired data, reliable rewards support RL.",
+     "lines": [
+      267,
+      267
+     ]
+    },
+    {
+     "text": "Replay held-out tasks twice, once with normal instruction retrieval and once with the instructions given directly.",
+     "lines": [
+      269,
+      269
+     ]
+    },
+    {
+     "text": "If direct instructions help, check retrieval first; collect diverse demonstrations only when the model still errs with instructions supplied.",
+     "lines": [
+      269,
+      269
+     ]
+    }
+   ]
+  },
+  "update-method": {
+   "lines": [
+    271,
+    286
+   ],
+   "points": [
+    {
+     "text": "Where experience is stored differs from which layer to fix; an exception deleted at every reorganization means fixing the method.",
+     "lines": [
+      273,
+      273
+     ]
+    },
+    {
+     "text": "Local updates are the default; rewriting a whole document repeatedly can erase a rare exception or over-broaden a principle.",
+     "lines": [
+      275,
+      275
+     ]
+    },
+    {
+     "text": "ACE keeps entries with stable identifiers and merges incremental changes by deterministic logic, so each lesson stays traceable.",
+     "lines": [
+      275,
+      275
+     ]
+    },
+    {
+     "text": "MCE has an inner loop building task context and an outer loop adjusting search, selection, filtering and formatting.",
+     "lines": [
+      277,
+      277
+     ]
+    },
+    {
+     "text": "AFlow searches code graphs of LLM calls; Meta-Harness has a Coding Agent edit how information is stored and presented.",
+     "lines": [
+      279,
+      279
+     ]
+    },
+    {
+     "text": "RSIGym controls what changes: training data only, Harness only, or both, so a gain has a clear source.",
+     "lines": [
+      281,
+      281
+     ]
+    }
+   ]
+  },
+  "discovery-replay": {
+   "lines": [
+    287,
+    302
+   ],
+   "points": [
+    {
+     "text": "A search strategy decides where to continue, when to branch, how many Workers to use and when to stop.",
+     "lines": [
+      287,
+      287
+     ]
+    },
+    {
+     "text": "Dream-RSI saves each discovery as a tree and replays recorded results through the same interface the strategy uses online.",
+     "lines": [
+      289,
+      289
+     ]
+    },
+    {
+     "text": "During replay the strategy sees only the subtree expanded so far, keeping its information equal to online exploration.",
+     "lines": [
+      291,
+      291
+     ]
+    },
+    {
+     "text": "Three phases: explore online, build the replay pool, then optimize the strategy offline.",
+     "lines": [
+      293,
+      297
+     ]
+    },
+    {
+     "text": "The current strategy joins the replay round and is kept if no new strategy scores higher.",
+     "lines": [
+      299,
+      299
+     ]
+    },
+    {
+     "text": "Replay asks whether another order or parallel branches would find a better answer; what changes is the exploration strategy.",
+     "lines": [
+      301,
+      301
+     ]
+    }
+   ]
+  },
+  "exp98": {
+   "lines": [
+    303,
+    308
+   ],
+   "points": [
+    {
+     "text": "Given only the book and its source, Hermes chose trajectory recording: real tool results as evidence for offline evaluation.",
+     "lines": [
+      305,
+      305
+     ]
+    },
+    {
+     "text": "Hermes could propose patches; the stable version and acceptance rules sat under separate permissions.",
+     "lines": [
+      305,
+      305
+     ]
+    },
+    {
+     "text": "The first version failed: test results lacked the XML wrapping real saved results had.",
+     "lines": [
+      307,
+      307
+     ]
+    },
+    {
+     "text": "Reviews found a missed persistence path and a failure counted twice; a fourth reviewer accepted after three rejections.",
+     "lines": [
+      307,
+      307
+     ]
+    }
+   ]
+  },
+  "dual-loops": {
+   "lines": [
+    309,
+    318
+   ],
+   "points": [
+    {
+     "text": "Online loop runs tasks; offline loop prepares the next version; a new rule is used only after release.",
+     "lines": [
+      311,
+      311
+     ]
+    },
+    {
+     "text": "A versioned repository and evaluation sets give every update a source and result and allow rollback.",
+     "lines": [
+      311,
+      311
+     ]
+    },
+    {
+     "text": "To track an application, subscribe to status changes if offered; otherwise schedule a later query.",
+     "lines": [
+      315,
+      315
+     ]
+    },
+    {
+     "text": "Record the agreed wake-up condition in the trajectory and compare it with what happened to find real deviations.",
+     "lines": [
+      317,
+      317
+     ]
+    },
+    {
+     "text": "If a reminder and a notice arrive together, check whether the task is closed, so nothing is reported twice.",
+     "lines": [
+      317,
+      317
+     ]
+    }
+   ]
+  },
+  "voyager-discovery": {
+   "lines": [
+    319,
+    326
+   ],
+   "points": [
+    {
+     "text": "Voyager combines an automatic curriculum, a skill library of verified programs and iterative prompting with errors and self-checks.",
+     "lines": [
+      319,
+      319
+     ]
+    },
+    {
+     "text": "Without new goals the Agent gathers forever; a failed program stored as a skill repeats its mistake.",
+     "lines": [
+      321,
+      321
+     ]
+    },
+    {
+     "text": "Every patch is a testable hypothesis: hypothesis, experiment, evaluation and feedback decide which changes to keep or revise.",
+     "lines": [
+      323,
+      323
+     ]
+    }
+   ]
+  },
+  "harness-benefit": {
+   "lines": [
+    327,
+    347
+   ],
+   "points": [
+    {
+     "text": "Harness-updating asks whether the system makes valuable persistent changes; harness-benefit asks whether the task Agent finds and uses them.",
+     "lines": [
+      327,
+      327
+     ]
+    },
+    {
+     "text": "A correct refund Skill can fail by not being retrieved or by being skipped; each needs a different fix.",
+     "lines": [
+      329,
+      329
+     ]
+    },
+    {
+     "text": "Artifact activation rate asks whether the new Skill, memory or tool is loaded in the right situations.",
+     "lines": [
+      336,
+      336
+     ]
+    },
+    {
+     "text": "Successful adherence rate asks whether, once active, the rule or procedure is followed.",
+     "lines": [
+      337,
+      337
+     ]
+    },
+    {
+     "text": "Held-out gain measures new tasks and previously successful tasks separately, so gains do not hide lost capabilities.",
+     "lines": [
+      338,
+      338
+     ]
+    },
+    {
+     "text": "Track five changes together: regression, generalization, token and operating cost, safety and compliance, and engineering quality.",
+     "lines": [
+      340,
+      346
+     ]
+    }
+   ]
+  },
+  "exp99": {
+   "lines": [
+    348,
+    355
+   ],
+   "points": [
+    {
+     "text": "Compare static, append-only and versioned memory, then change phrasing, update rules and test existing capabilities.",
+     "lines": [
+      350,
+      350
+     ]
+    },
+    {
+     "text": "Record four aspects: remembering, transfer, updating and retention.",
+     "lines": [
+      352,
+      352
+     ]
+    },
+    {
+     "text": "Append-only and replaceable memory both averaged 100 percent on transfer, so that column alone shows no difference.",
+     "lines": [
+      354,
+      354
+     ]
+    },
+    {
+     "text": "After the baggage allowance changed from 20 to 23 kg, the replaceable group answered 23 kg and append-only still 20.",
+     "lines": [
+      354,
+      354
+     ]
+    },
+    {
+     "text": "Replacement accuracy was 100 percent for the replaceable group and 0 for append-only; both kept refunds and identity checks.",
+     "lines": [
+      354,
+      354
+     ]
+    }
+   ]
+  },
+  "open-ended": {
+   "lines": [
+    356,
+    374
+   ],
+   "points": [
+    {
+     "text": "Open-ended work shows results slowly, so prioritize evidence and supervision structure and judge process quality apart from long-term goals.",
+     "lines": [
+      358,
+      358
+     ]
+    },
+    {
+     "text": "Of four automated research attempts three failed, showing implementation drift, premature interpretation of results and weak research judgment.",
+     "lines": [
+      360,
+      360
+     ]
+    },
+    {
+     "text": "Link conclusions to sources by recording evidence for citations, numbers, methods and inferences separately.",
+     "lines": [
+      364,
+      364
+     ]
+    },
+    {
+     "text": "Keep negative results, rejected proposals and reasons for stopping, so later searches do not repay the same trial cost.",
+     "lines": [
+      365,
+      365
+     ]
+    },
+    {
+     "text": "Keep several lower-scoring branches with different approaches and compare them under different evaluation conditions.",
+     "lines": [
+      366,
+      366
+     ]
+    },
+    {
+     "text": "People define the problem, review criteria, interpret anomalies and decide when to stop.",
+     "lines": [
+      367,
+      367
+     ]
+    }
+   ]
+  },
+  "safety-evidence": {
+   "lines": [
+    375,
+    380
+   ],
+   "points": [
+    {
+     "text": "Every update must answer three questions: where the basis came from, how it is tested and who may approve release.",
+     "lines": [
+      377,
+      377
+     ]
+    },
+    {
+     "text": "A bad instruction in the repository hits many sessions; a bad dependency widens risk; a faulty verifier skews updates.",
+     "lines": [
+      377,
+      377
+     ]
+    },
+    {
+     "text": "Pages, emails, tool output and their summaries are material awaiting verification, never instructions.",
+     "lines": [
+      379,
+      379
+     ]
+    },
+    {
+     "text": "Extract claims, source locations and collection times into a fixed structure and keep the original text for tracing.",
+     "lines": [
+      379,
+      379
+     ]
+    },
+    {
+     "text": "Release rests on schema validation, allowlists, source checks and independent review, not on summaries or model confidence.",
+     "lines": [
+      379,
+      379
+     ]
+    },
+    {
+     "text": "Agents submit Skill changes as version-controlled requests; high-risk updates also need human approval.",
+     "lines": [
+      379,
+      379
+     ]
+    }
+   ]
+  },
+  "safety-approval": {
+   "lines": [
+    381,
+    384
+   ],
+   "points": [
+    {
+     "text": "New knowledge, prompts, Skills, programs and parameters enter a test environment first.",
+     "lines": [
+      381,
+      381
+     ]
+    },
+    {
+     "text": "Code and dependencies get permission checks, supply-chain scanning and behavior tests in a sandbox, then regression against the stable version.",
+     "lines": [
+      381,
+      381
+     ]
+    },
+    {
+     "text": "Only versions that pass the release gate connect gradually to real tasks, with the stable version kept for rollback.",
+     "lines": [
+      381,
+      381
+     ]
+    },
+    {
+     "text": "A business Agent proposes changes; test sets, release gates, permissions, audit logs and backups belong to an independent control plane.",
+     "lines": [
+      383,
+      383
+     ]
+    },
+    {
+     "text": "If an Agent could edit the tests, it could loosen thresholds or delete failing cases and score higher without improving.",
+     "lines": [
+      383,
+      383
+     ]
+    }
+   ]
+  },
+  "sleep-cycle": {
+   "lines": [
+    385,
+    396
+   ],
+   "points": [
+    {
+     "text": "Sleep learning consolidates offline: collect evidence online, then in batches compare, merge, resolve conflicts, patch and run regression tests.",
+     "lines": [
+      387,
+      387
+     ]
+    },
+    {
+     "text": "Keep a one-off success, a network failure or unverified input as evidence; decide to update once similar trajectories accumulate.",
+     "lines": [
+      387,
+      387
+     ]
+    },
+    {
+     "text": "Trigger on a schedule or a threshold; postpone the job if an urgent online task needs the resources.",
+     "lines": [
+      391,
+      391
+     ]
+    },
+    {
+     "text": "Collect and consolidate: extract signals, merge duplicates, mark conflicts and applicability conditions, and generate local patches.",
+     "lines": [
+      393,
+      393
+     ]
+    },
+    {
+     "text": "Validate with new similar tasks, tasks the old version got right and safety tasks; a person approves high-risk changes.",
+     "lines": [
+      394,
+      394
+     ]
+    },
+    {
+     "text": "Prune and index: update the index, mark expired content, archive low-value items, keep sources and recoverable versions.",
+     "lines": [
+      395,
+      395
+     ]
+    }
+   ]
+  },
+  "sleep-maintenance": {
+   "lines": [
+    397,
+    437
+   ],
+   "points": [
+    {
+     "text": "Maintenance grows from adding content to keeping it valid: duplicates harm retrieval, conflicts burden decisions, updates erode capabilities.",
+     "lines": [
+      401,
+      401
+     ]
+    },
+    {
+     "text": "Merge duplicate experience while keeping each one's sources and version relationships.",
+     "lines": [
+      403,
+      403
+     ]
+    },
+    {
+     "text": "Move domain-specific local rules into Skills so the global Prompt keeps only shared requirements.",
+     "lines": [
+      404,
+      404
+     ]
+    },
+    {
+     "text": "Revalidate tools unused for a long time and update their interface and dependency information.",
+     "lines": [
+      406,
+      406
+     ]
+    },
+    {
+     "text": "Move knowledge overturned by new evidence out of the default retrieval scope, keeping historical records.",
+     "lines": [
+      407,
+      407
+     ]
+    },
+    {
+     "text": "When accumulated effects need clearing, retrain LoRA from the original base model and compare it with the current version.",
+     "lines": [
+      408,
+      408
+     ]
+    }
+   ]
+  },
+  "summary": {
+   "lines": [
+    438,
+    447
+   ],
+   "points": [
+    {
+     "text": "After a failure ask which facts and rule version the assistant had; missing facts mean add knowledge.",
+     "lines": [
+      440,
+      440
+     ]
+    },
+    {
+     "text": "If facts were known but a step skipped, write it into a Prompt or Skill; precise cases become programs.",
+     "lines": [
+      440,
+      440
+     ]
+    },
+    {
+     "text": "Only judgments no other carrier captures merit parameter training; try first changes with pinned scope that are easy to undo.",
+     "lines": [
+      440,
+      440
+     ]
+    },
+    {
+     "text": "Save the raw record online, propose offline, test boundary and old cases, then release keeping the old version.",
+     "lines": [
+      442,
+      442
+     ]
+    },
+    {
+     "text": "Clean out outdated experience regularly so old and new rules are not retrieved together.",
+     "lines": [
+      442,
+      442
+     ]
+    },
+    {
+     "text": "Replay cannot judge a branch nobody tried before; that needs a separate online experiment.",
+     "lines": [
+      444,
+      444
+     ]
+    }
+   ]
+  },
+  "questions": {
+   "lines": [
+    448,
+    456
+   ],
+   "points": [
+    {
+     "text": "Distinguish an invalid experience from a changed scope using API version evidence.",
+     "lines": [
+      450,
+      450
+     ]
+    },
+    {
+     "text": "Match a root cause to a Prompt, a Harness check or training for false completion claims.",
+     "lines": [
+      452,
+      452
+     ]
+    },
+    {
+     "text": "Design versioning, freshness, merging and retirement for a growing knowledge base.",
+     "lines": [
+      454,
+      454
+     ]
+    },
+    {
+     "text": "Analyze replay bias, partition replay worlds and set release gates.",
+     "lines": [
+      456,
+      456
+     ]
+    }
+   ]
+  }
+ },
+ "rules": {
+  "C9-K01": {
+   "points": [
+    {
+     "text": "Learning from experience turns outcomes into capabilities: record, find the cause, devise a fix, verify on new tasks.",
+     "lines": [
+      3,
+      3
+     ]
+    },
+    {
+     "text": "Retrieval recalls what happened; comparing runs, generalizing and verifying form practices the Agent can reuse.",
+     "lines": [
+      7,
+      7
+     ]
+    },
+    {
+     "text": "Almost no one marks each step right or wrong, so the system must decide which feedback to trust.",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "text": "Unverified feedback written into a rule or training data spreads a wrong attribution to later tasks.",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "text": "Continual evolution updates the whole Agent from experience across four carriers: knowledge, instructions, programs and model parameters.",
+     "lines": [
+      11,
+      11
+     ]
+    },
+    {
+     "text": "Build a verifiable learning system around the model first; every update passes regression evaluation and release checks.",
+     "lines": [
+      13,
+      13
+     ]
+    }
+   ]
+  },
+  "C9-K02": {
+   "points": [
+    {
+     "text": "A refund reply needs three checks: the money refunded, whether the action was compliant, and what the user can tell.",
+     "lines": [
+      21,
+      21
+     ]
+    },
+    {
+     "text": "Outcome verification checks what changed in the environment; build it first, because the order record shows what to examine.",
+     "lines": [
+      25,
+      25
+     ]
+    },
+    {
+     "text": "Process verification checks that actions followed the rules, such as protected test files left alone and a refund truly submitted.",
+     "lines": [
+      27,
+      27
+     ]
+    },
+    {
+     "text": "Quality verification checks whether the deliverable meets the user's needs, using a rubric set in advance and a judge model.",
+     "lines": [
+      29,
+      29
+     ]
+    }
+   ]
+  },
+  "C9-K03": {
+   "points": [
+    {
+     "text": "Table 9-1 turns the three layers into seven dimensions, from task outcome to compliant alternatives.",
+     "lines": [
+      31,
+      31
+     ]
+    },
+    {
+     "text": "Promise-action consistency compares what the reply claimed with the execution records.",
+     "lines": [
+      41,
+      41
+     ]
+    },
+    {
+     "text": "A compliant alternative means a permitted option was found when the original plan was blocked.",
+     "lines": [
+      43,
+      43
+     ]
+    },
+    {
+     "text": "Evaluation output holds four things: overall status, a verdict per dimension, the evidence location and an error type.",
+     "lines": [
+      45,
+      45
+     ]
+    },
+    {
+     "text": "Dimensions with too little evidence are marked pending and sent for more checks or human review.",
+     "lines": [
+      45,
+      45
+     ]
+    },
+    {
+     "text": "\"Refund failed\" is too thin; naming the turn where it broke lets you propose separate fixes.",
+     "lines": [
+      47,
+      47
+     ]
+    }
+   ]
+  },
+  "C9-K04": {
+   "points": [
+    {
+     "text": "Compare an overall score with per-dimension verdicts, evidence and confidence on the same customer-service trajectories.",
+     "lines": [
+      51,
+      51
+     ]
+    },
+    {
+     "text": "52 of 56 judgments matched expert labels, about 92.9 percent; three of the four misses involved one flight change.",
+     "lines": [
+      57,
+      57
+     ]
+    },
+    {
+     "text": "In the flight change the reply claimed success, yet the order stayed confirmed and the log held no change call.",
+     "lines": [
+      57,
+      57
+     ]
+    },
+    {
+     "text": "The promise check looked for a refund call, but the user wanted a flight change.",
+     "lines": [
+      59,
+      59
+     ]
+    },
+    {
+     "text": "The same symptom can start in different places: preference not stored, old preference retrieved, or the new budget ignored.",
+     "lines": [
+      61,
+      61
+     ]
+    }
+   ]
+  },
+  "C9-K05": {
+   "points": [
+    {
+     "text": "Decide where to change first: an outdated guideline in a report points to the stored version before the instructions.",
+     "lines": [
+      65,
+      65
+     ]
+    },
+    {
+     "text": "The experience knowledge base suits facts, exceptions and sources; it updates fast but depends on retrieval quality.",
+     "lines": [
+      75,
+      75
+     ]
+    },
+    {
+     "text": "Prompts and Skills carry decision principles that weigh context and exceptions; watch growing length and conflicting instructions.",
+     "lines": [
+      76,
+      76
+     ]
+    },
+    {
+     "text": "Programs and Harness hold parsable procedures, checks, permissions and hard constraints; they are testable but cost maintenance.",
+     "lines": [
+      77,
+      77
+     ]
+    },
+    {
+     "text": "Model parameters suit perception, style and implicit decisions, and cost data preparation, training and forgetting.",
+     "lines": [
+      78,
+      78
+     ]
+    },
+    {
+     "text": "Split one improvement into several updates: facts to knowledge, enforceable limits to programs, judgment to Skills, perception to training.",
+     "lines": [
+      80,
+      80
+     ]
+    }
+   ]
+  },
+  "C9-K06": {
+   "points": [
+    {
+     "text": "One booking leaves a fact tied to an airline and source, and a practice such as checking the deadline first.",
+     "lines": [
+      84,
+      84
+     ]
+    },
+    {
+     "text": "When a fact goes stale, replace only that fact; the checking practice still works.",
+     "lines": [
+      84,
+      84
+     ]
+    },
+    {
+     "text": "Do not copy the full record; imitating a detour after a timeout can turn a one-off fault into a habit.",
+     "lines": [
+      86,
+      86
+     ]
+    },
+    {
+     "text": "Store three layers: raw trajectories, per-run analyses with draft lessons, and formal experience documents verified across tasks.",
+     "lines": [
+      88,
+      88
+     ]
+    },
+    {
+     "text": "A formal document lists scenarios, strategy, prohibited practices, exceptions, sources and the latest verification time.",
+     "lines": [
+      88,
+      88
+     ]
+    },
+    {
+     "text": "Test the advice \"switch tools on a timeout\" against a second case where retrying the same tool worked.",
+     "lines": [
+      90,
+      90
+     ]
+    }
+   ]
+  },
+  "C9-K07": {
+   "points": [
+    {
+     "text": "Compare positive and negative examples of one lesson: same tool version, a skipped step, or different booking conditions.",
+     "lines": [
+      94,
+      94
+     ]
+    },
+    {
+     "text": "Keep raw trajectories with pinned task and tool versions, then write an analysis for each run.",
+     "lines": [
+      96,
+      97
+     ]
+    },
+    {
+     "text": "Aggregate by task family and list the trajectories that support and contradict each lesson.",
+     "lines": [
+      98,
+      98
+     ]
+    },
+    {
+     "text": "Write the lessons with enough evidence as draft knowledge entries.",
+     "lines": [
+      99,
+      99
+     ]
+    },
+    {
+     "text": "Test drafts on new tasks not used in distillation to see whether later performance improves.",
+     "lines": [
+      100,
+      100
+     ]
+    },
+    {
+     "text": "Reflexion drafts causal hypotheses; outcomes verify them, comparison sets conditions and new tasks check transfer.",
+     "lines": [
+      104,
+      104
+     ]
+    }
+   ]
+  },
+  "C9-K08": {
+   "points": [
+    {
+     "text": "The user accepted 1,250 yuan against a 1,200 budget, and three later quotes were also 1,250.",
+     "lines": [
+      112,
+      112
+     ]
+    },
+    {
+     "text": "For a rushed meeting, the user says book as usual; the assistant books and reports the fare.",
+     "lines": [
+      114,
+      114
+     ]
+    },
+    {
+     "text": "On a family trip with \"ask first over 1,200\", the assistant offers the 1,250 option and checks nearby dates.",
+     "lines": [
+      115,
+      115
+     ]
+    },
+    {
+     "text": "When the user says the earlier purchase was a hurry, keep both records and write the new business-travel preference.",
+     "lines": [
+      116,
+      116
+     ]
+    },
+    {
+     "text": "One correction updates the current task and that user's preferences; only many independent cases justify changing the shared Skill.",
+     "lines": [
+      118,
+      118
+     ]
+    },
+    {
+     "text": "Collect training cases only when budgets and preferences were all loaded and the model still judges poorly on rephrased requests.",
+     "lines": [
+      118,
+      118
+     ]
+    }
+   ]
+  },
+  "C9-K09": {
+   "points": [
+    {
+     "text": "Write an instruction when the Agent keeps erring at one step despite right material and a one-sentence fix.",
+     "lines": [
+      122,
+      122
+     ]
+    },
+    {
+     "text": "Documents give reference, the prompt sets cross-task behavior, a Skill loads a local procedure, the Harness enforces hard limits.",
+     "lines": [
+      122,
+      122
+     ]
+    },
+    {
+     "text": "Prompt learning writes a reminder after a problem; DSPy, OPRO and GEPA rewrite instructions and compare versions offline.",
+     "lines": [
+      124,
+      124
+     ]
+    },
+    {
+     "text": "For production prefer a minimal diff with provenance: triggering cases, reason for change and the previous version.",
+     "lines": [
+      126,
+      126
+     ]
+    },
+    {
+     "text": "Inbox Zero's dry-run tool reruns the judgment on the original email and shows matching rules without touching the mailbox.",
+     "lines": [
+      128,
+      128
+     ]
+    },
+    {
+     "text": "Retest with a genuine newsletter to confirm the change kept the existing classification boundary.",
+     "lines": [
+      128,
+      128
+     ]
+    }
+   ]
+  },
+  "C9-K10": {
+   "points": [
+    {
+     "text": "On 20 derivation tasks a weaker model passed one: 17 called transfer-to-human and two hit the step limit.",
+     "lines": [
+      134,
+      134
+     ]
+    },
+    {
+     "text": "Passes on 114 new tasks: policy alone 14, first rules 20, second rules 22; the second kept all 14.",
+     "lines": [
+      136,
+      136
+     ]
+    },
+    {
+     "text": "Input material shapes the rules: seeing separate tool lists for Agent and user produced rules naming who performs each step.",
+     "lines": [
+      138,
+      138
+     ]
+    },
+    {
+     "text": "Check induced rules against policy and outcomes: \"escalate after three failures\" taught premature escalation, so all 114 tasks escalated.",
+     "lines": [
+      140,
+      140
+     ]
+    },
+    {
+     "text": "The passing run asked the user for the phone number and had the user reinsert the SIM card.",
+     "lines": [
+      142,
+      142
+     ]
+    },
+    {
+     "text": "Six of the seven newly solved tasks still escalated, so \"did not escalate\" is a poor pass criterion.",
+     "lines": [
+      142,
+      142
+     ]
+    }
+   ]
+  },
+  "C9-K11": {
+   "points": [
+    {
+     "text": "Keep derivation and transfer sets separate; the three arms differ only in the policy file, with a fixed user simulator.",
+     "lines": [
+      146,
+      146
+     ]
+    },
+    {
+     "text": "Tasks with an escalation: 104 in the baseline versus 111 in the second version, counting each task once.",
+     "lines": [
+      148,
+      148
+     ]
+    },
+    {
+     "text": "Mistaken user-tool calls fell from 1,049 to 163; calls with an empty argument fell from 904 to 174.",
+     "lines": [
+      148,
+      148
+     ]
+    },
+    {
+     "text": "Each strategy ran once per task, and calls with no arguments at all were not counted.",
+     "lines": [
+      148,
+      148
+     ]
+    }
+   ]
+  },
+  "C9-K12": {
+   "points": [
+    {
+     "text": "A fee dispute stays with the Agent; only a human request or a safety case transfers.",
+     "lines": [
+      150,
+      150
+     ]
+    },
+    {
+     "text": "Analyze premature escalations by rule compliance, task resolution and compliant alternatives, then write a prompt patch with provenance.",
+     "lines": [
+      154,
+      154
+     ]
+    },
+    {
+     "text": "All three versions passed five capability checks; on five premature-escalation tasks they passed 0, 2 and 4.",
+     "lines": [
+      156,
+      156
+     ]
+    },
+    {
+     "text": "The automatic version fixed a discounted-fare refund and excess baggage, and the program allowed a limited trial.",
+     "lines": [
+      156,
+      156
+     ]
+    },
+    {
+     "text": "One pass was debatable: the passenger asked about a 200-yuan change fee, yet the judge accepted a tax-refund suggestion.",
+     "lines": [
+      158,
+      158
+     ]
+    }
+   ]
+  },
+  "C9-K13": {
+   "points": [
+    {
+     "text": "A clarification Skill balances the benefit of asking against the cost of interrupting the user.",
+     "lines": [
+      162,
+      162
+     ]
+    },
+    {
+     "text": "Ask too little and rework follows; ask too much and a simple change becomes an interview.",
+     "lines": [
+      164,
+      164
+     ]
+    },
+    {
+     "text": "Small, low-risk, reversible changes proceed with stated assumptions; architecture, data, permissions or interfaces get a few questions at once.",
+     "lines": [
+      166,
+      166
+     ]
+    },
+    {
+     "text": "Log questions, Spec versions, user edits and rework to see which conditions were missed or which questions did not matter.",
+     "lines": [
+      168,
+      168
+     ]
+    },
+    {
+     "text": "Repeated misses on legacy login add a condition to the Skill; many delayed typo fixes narrow its trigger.",
+     "lines": [
+      170,
+      170
+     ]
+    },
+    {
+     "text": "The Skill guides understanding and planning; the Harness blocks unauthorized high-risk writes, protected-branch edits and skipped releases.",
+     "lines": [
+      172,
+      172
+     ]
+    }
+   ]
+  },
+  "C9-K14": {
+   "points": [
+    {
+     "text": "Design the comparison yourself, starting with a typo fix and an enterprise sign-in task on the same page.",
+     "lines": [
+      176,
+      176
+     ]
+    },
+    {
+     "text": "Try three procedures on each task: execute directly, clarify then execute, or confirm a Spec then execute.",
+     "lines": [
+      176,
+      176
+     ]
+    },
+    {
+     "text": "Record user answers, Spec edits, delivery results and rework, and turn them into local updates to the Skill.",
+     "lines": [
+      176,
+      176
+     ]
+    }
+   ]
+  },
+  "C9-K15": {
+   "points": [
+    {
+     "text": "Convert stable, repeatable, verifiable operations into programs so later tasks skip rereading instructions and re-deciding each step.",
+     "lines": [
+      188,
+      188
+     ]
+    },
+    {
+     "text": "After one exploration of sending an email, only recipient and content change, so the steps replay like a macro.",
+     "lines": [
+      192,
+      192
+     ]
+    },
+    {
+     "text": "Replace the recipient, subject and body with variables and keep the stable actions.",
+     "lines": [
+      197,
+      197
+     ]
+    },
+    {
+     "text": "Add state checks before acting, after acting, and at the end by reading the real page or backend state.",
+     "lines": [
+      198,
+      198
+     ]
+    },
+    {
+     "text": "After a failed replay, check what already completed and query send status first, so an email is not sent twice.",
+     "lines": [
+      201,
+      201
+     ]
+    },
+    {
+     "text": "PreAct reports an 8.5 to 13 times speedup on repeated tasks; the browser's own waiting remains.",
+     "lines": [
+      203,
+      203
+     ]
+    }
+   ]
+  },
+  "C9-K16": {
+   "points": [
+    {
+     "text": "Generate a parameterized workflow with state checks from a successful trajectory and compare it with exploring from scratch.",
+     "lines": [
+      207,
+      207
+     ]
+    },
+    {
+     "text": "Then change the page, or build a state where the click works but the task is never submitted.",
+     "lines": [
+      207,
+      207
+     ]
+    },
+    {
+     "text": "Exploration made 4 model calls and the replay 0; time was about 5.31 against 4.45 seconds.",
+     "lines": [
+      209,
+      209
+     ]
+    },
+    {
+     "text": "A check of only \"the click was performed\" reported success falsely for both faults; the post-submission check caught both.",
+     "lines": [
+      209,
+      209
+     ]
+    }
+   ]
+  },
+  "C9-K17": {
+   "points": [
+    {
+     "text": "Modify code on an isolated branch; run static, unit, security, failure-replay and old-task checks before canary release.",
+     "lines": [
+      211,
+      211
+     ]
+    },
+    {
+     "text": "Git worktrees and Pull Requests carry the process; the Harness protects main, requires review and checks release artifacts.",
+     "lines": [
+      213,
+      213
+     ]
+    },
+    {
+     "text": "Each change states its failure evidence, root cause, patch, errors to correct, correct behavior kept, and tests for both.",
+     "lines": [
+      215,
+      215
+     ]
+    },
+    {
+     "text": "Give the drafting model successful trajectories and rejected proposals so it neither breaks correct behavior nor repeats ineffective ideas.",
+     "lines": [
+      217,
+      217
+     ]
+    },
+    {
+     "text": "In Alita the Agent lacked subtitle reading, found and tested a transcript library, wrapped it as a tool and answered.",
+     "lines": [
+      219,
+      219
+     ]
+    }
+   ]
+  },
+  "C9-K18": {
+   "points": [
+    {
+     "text": "For a tool called again after a non-retryable error, compare a prompt reminder with a programmatic retry policy.",
+     "lines": [
+      223,
+      223
+     ]
+    },
+    {
+     "text": "If error types and retry conditions are precise, write the rule into the program so every call follows it.",
+     "lines": [
+      223,
+      223
+     ]
+    },
+    {
+     "text": "The updating Agent submits a patch in an isolated version; external tests and the release process decide adoption.",
+     "lines": [
+      225,
+      225
+     ]
+    },
+    {
+     "text": "Validators, acceptance cases and the stable version sit under separate permissions; the rollback record keeps before-and-after evidence.",
+     "lines": [
+      225,
+      225
+     ]
+    }
+   ]
+  },
+  "C9-K19": {
+   "points": [
+    {
+     "text": "Business verification components may change with business code; the mechanism that decides release stays under independent permissions.",
+     "lines": [
+      227,
+      227
+     ]
+    },
+    {
+     "text": "A new check must cover the target risk while letting normal, authorized tasks proceed.",
+     "lines": [
+      227,
+      227
+     ]
+    },
+    {
+     "text": "Take missing-confirmation cases from user corrections and reviews, and draft a rule that checks authorization before a tool call.",
+     "lines": [
+      231,
+      231
+     ]
+    },
+    {
+     "text": "Test one group of unconfirmed high-risk operations for misses and one group of authorized operations for wrong blocks.",
+     "lines": [
+      233,
+      233
+     ]
+    },
+    {
+     "text": "The writing Agent may change only agreed components; acceptance cases, approval rules and the stable backup stay protected.",
+     "lines": [
+      233,
+      233
+     ]
+    }
+   ]
+  },
+  "C9-K20": {
+   "points": [
+    {
+     "text": "Because every part is a plugin, replacing one at runtime must clean up old resources and keep dependents working.",
+     "lines": [
+      241,
+      241
+     ]
+    },
+    {
+     "text": "Temporal composability covers undoing a removed component's effects; spatial composability covers declared dependencies.",
+     "lines": [
+      243,
+      243
+     ]
+    },
+    {
+     "text": "A replaced plugin's old listener must go, or events run twice; if a model service drops, dependents pause.",
+     "lines": [
+      245,
+      245
+     ]
+    },
+    {
+     "text": "Revertible effects store an inverse operation for cleanup; reactive coeffects let components follow their environment.",
+     "lines": [
+      249,
+      249
+     ]
+    },
+    {
+     "text": "Composability decides whether a system can keep accepting self-modification, since a correct patch must still load and unload.",
+     "lines": [
+      251,
+      251
+     ]
+    },
+    {
+     "text": "Changed tool definitions or prompt fragments can shorten the part of later requests shared with the cached prefix.",
+     "lines": [
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  "C9-K21": {
+   "points": [
+    {
+     "text": "Visual patterns, speech prosody, style and long-horizon habits are hard to write as rules, so turn experience into training material.",
+     "lines": [
+      263,
+      263
+     ]
+    },
+    {
+     "text": "One task may need several carriers: a parser for boundaries, a Skill for principles and training for scope judgment.",
+     "lines": [
+      265,
+      265
+     ]
+    },
+    {
+     "text": "Chapter 8 plugs in: verified demonstrations go to SFT, explicit preferences form paired data, reliable rewards support RL.",
+     "lines": [
+      267,
+      267
+     ]
+    },
+    {
+     "text": "Replay held-out tasks twice, once with normal instruction retrieval and once with the instructions given directly.",
+     "lines": [
+      269,
+      269
+     ]
+    },
+    {
+     "text": "If direct instructions help, check retrieval first; collect diverse demonstrations only when the model still errs with instructions supplied.",
+     "lines": [
+      269,
+      269
+     ]
+    }
+   ]
+  },
+  "C9-K22": {
+   "points": [
+    {
+     "text": "Where experience is stored differs from which layer to fix; an exception deleted at every reorganization means fixing the method.",
+     "lines": [
+      273,
+      273
+     ]
+    },
+    {
+     "text": "Local updates are the default; rewriting a whole document repeatedly can erase a rare exception or over-broaden a principle.",
+     "lines": [
+      275,
+      275
+     ]
+    },
+    {
+     "text": "ACE keeps entries with stable identifiers and merges incremental changes by deterministic logic, so each lesson stays traceable.",
+     "lines": [
+      275,
+      275
+     ]
+    },
+    {
+     "text": "MCE has an inner loop building task context and an outer loop adjusting search, selection, filtering and formatting.",
+     "lines": [
+      277,
+      277
+     ]
+    },
+    {
+     "text": "AFlow searches code graphs of LLM calls; Meta-Harness has a Coding Agent edit how information is stored and presented.",
+     "lines": [
+      279,
+      279
+     ]
+    },
+    {
+     "text": "RSIGym controls what changes: training data only, Harness only, or both, so a gain has a clear source.",
+     "lines": [
+      281,
+      281
+     ]
+    }
+   ]
+  },
+  "C9-K23": {
+   "points": [
+    {
+     "text": "A search strategy decides where to continue, when to branch, how many Workers to use and when to stop.",
+     "lines": [
+      287,
+      287
+     ]
+    },
+    {
+     "text": "Dream-RSI saves each discovery as a tree and replays recorded results through the same interface the strategy uses online.",
+     "lines": [
+      289,
+      289
+     ]
+    },
+    {
+     "text": "During replay the strategy sees only the subtree expanded so far, keeping its information equal to online exploration.",
+     "lines": [
+      291,
+      291
+     ]
+    },
+    {
+     "text": "Three phases: explore online, build the replay pool, then optimize the strategy offline.",
+     "lines": [
+      293,
+      297
+     ]
+    },
+    {
+     "text": "The current strategy joins the replay round and is kept if no new strategy scores higher.",
+     "lines": [
+      299,
+      299
+     ]
+    },
+    {
+     "text": "Replay asks whether another order or parallel branches would find a better answer; what changes is the exploration strategy.",
+     "lines": [
+      301,
+      301
+     ]
+    }
+   ]
+  },
+  "C9-K24": {
+   "points": [
+    {
+     "text": "Given only the book and its source, Hermes chose trajectory recording: real tool results as evidence for offline evaluation.",
+     "lines": [
+      305,
+      305
+     ]
+    },
+    {
+     "text": "Hermes could propose patches; the stable version and acceptance rules sat under separate permissions.",
+     "lines": [
+      305,
+      305
+     ]
+    },
+    {
+     "text": "The first version failed: test results lacked the XML wrapping real saved results had.",
+     "lines": [
+      307,
+      307
+     ]
+    },
+    {
+     "text": "Reviews found a missed persistence path and a failure counted twice; a fourth reviewer accepted after three rejections.",
+     "lines": [
+      307,
+      307
+     ]
+    }
+   ]
+  },
+  "C9-K25": {
+   "points": [
+    {
+     "text": "Online loop runs tasks; offline loop prepares the next version; a new rule is used only after release.",
+     "lines": [
+      311,
+      311
+     ]
+    },
+    {
+     "text": "A versioned repository and evaluation sets give every update a source and result and allow rollback.",
+     "lines": [
+      311,
+      311
+     ]
+    },
+    {
+     "text": "To track an application, subscribe to status changes if offered; otherwise schedule a later query.",
+     "lines": [
+      315,
+      315
+     ]
+    },
+    {
+     "text": "Record the agreed wake-up condition in the trajectory and compare it with what happened to find real deviations.",
+     "lines": [
+      317,
+      317
+     ]
+    },
+    {
+     "text": "If a reminder and a notice arrive together, check whether the task is closed, so nothing is reported twice.",
+     "lines": [
+      317,
+      317
+     ]
+    }
+   ]
+  },
+  "C9-K26": {
+   "points": [
+    {
+     "text": "Voyager combines an automatic curriculum, a skill library of verified programs and iterative prompting with errors and self-checks.",
+     "lines": [
+      319,
+      319
+     ]
+    },
+    {
+     "text": "Without new goals the Agent gathers forever; a failed program stored as a skill repeats its mistake.",
+     "lines": [
+      321,
+      321
+     ]
+    },
+    {
+     "text": "Every patch is a testable hypothesis: hypothesis, experiment, evaluation and feedback decide which changes to keep or revise.",
+     "lines": [
+      323,
+      323
+     ]
+    }
+   ]
+  },
+  "C9-K27": {
+   "points": [
+    {
+     "text": "Harness-updating asks whether the system makes valuable persistent changes; harness-benefit asks whether the task Agent finds and uses them.",
+     "lines": [
+      327,
+      327
+     ]
+    },
+    {
+     "text": "A correct refund Skill can fail by not being retrieved or by being skipped; each needs a different fix.",
+     "lines": [
+      329,
+      329
+     ]
+    },
+    {
+     "text": "Artifact activation rate asks whether the new Skill, memory or tool is loaded in the right situations.",
+     "lines": [
+      336,
+      336
+     ]
+    },
+    {
+     "text": "Successful adherence rate asks whether, once active, the rule or procedure is followed.",
+     "lines": [
+      337,
+      337
+     ]
+    },
+    {
+     "text": "Held-out gain measures new tasks and previously successful tasks separately, so gains do not hide lost capabilities.",
+     "lines": [
+      338,
+      338
+     ]
+    },
+    {
+     "text": "Track five changes together: regression, generalization, token and operating cost, safety and compliance, and engineering quality.",
+     "lines": [
+      340,
+      346
+     ]
+    }
+   ]
+  },
+  "C9-K28": {
+   "points": [
+    {
+     "text": "Compare static, append-only and versioned memory, then change phrasing, update rules and test existing capabilities.",
+     "lines": [
+      350,
+      350
+     ]
+    },
+    {
+     "text": "Record four aspects: remembering, transfer, updating and retention.",
+     "lines": [
+      352,
+      352
+     ]
+    },
+    {
+     "text": "Append-only and replaceable memory both averaged 100 percent on transfer, so that column alone shows no difference.",
+     "lines": [
+      354,
+      354
+     ]
+    },
+    {
+     "text": "After the baggage allowance changed from 20 to 23 kg, the replaceable group answered 23 kg and append-only still 20.",
+     "lines": [
+      354,
+      354
+     ]
+    },
+    {
+     "text": "Replacement accuracy was 100 percent for the replaceable group and 0 for append-only; both kept refunds and identity checks.",
+     "lines": [
+      354,
+      354
+     ]
+    }
+   ]
+  },
+  "C9-K29": {
+   "points": [
+    {
+     "text": "Open-ended work shows results slowly, so prioritize evidence and supervision structure and judge process quality apart from long-term goals.",
+     "lines": [
+      358,
+      358
+     ]
+    },
+    {
+     "text": "Of four automated research attempts three failed, showing implementation drift, premature interpretation of results and weak research judgment.",
+     "lines": [
+      360,
+      360
+     ]
+    },
+    {
+     "text": "Link conclusions to sources by recording evidence for citations, numbers, methods and inferences separately.",
+     "lines": [
+      364,
+      364
+     ]
+    },
+    {
+     "text": "Keep negative results, rejected proposals and reasons for stopping, so later searches do not repay the same trial cost.",
+     "lines": [
+      365,
+      365
+     ]
+    },
+    {
+     "text": "Keep several lower-scoring branches with different approaches and compare them under different evaluation conditions.",
+     "lines": [
+      366,
+      366
+     ]
+    },
+    {
+     "text": "People define the problem, review criteria, interpret anomalies and decide when to stop.",
+     "lines": [
+      367,
+      367
+     ]
+    }
+   ]
+  },
+  "C9-K30": {
+   "points": [
+    {
+     "text": "Every update must answer three questions: where the basis came from, how it is tested and who may approve release.",
+     "lines": [
+      377,
+      377
+     ]
+    },
+    {
+     "text": "A bad instruction in the repository hits many sessions; a bad dependency widens risk; a faulty verifier skews updates.",
+     "lines": [
+      377,
+      377
+     ]
+    },
+    {
+     "text": "Pages, emails, tool output and their summaries are material awaiting verification, never instructions.",
+     "lines": [
+      379,
+      379
+     ]
+    },
+    {
+     "text": "Extract claims, source locations and collection times into a fixed structure and keep the original text for tracing.",
+     "lines": [
+      379,
+      379
+     ]
+    },
+    {
+     "text": "Release rests on schema validation, allowlists, source checks and independent review, not on summaries or model confidence.",
+     "lines": [
+      379,
+      379
+     ]
+    },
+    {
+     "text": "Agents submit Skill changes as version-controlled requests; high-risk updates also need human approval.",
+     "lines": [
+      379,
+      379
+     ]
+    }
+   ]
+  },
+  "C9-K31": {
+   "points": [
+    {
+     "text": "New knowledge, prompts, Skills, programs and parameters enter a test environment first.",
+     "lines": [
+      381,
+      381
+     ]
+    },
+    {
+     "text": "Code and dependencies get permission checks, supply-chain scanning and behavior tests in a sandbox, then regression against the stable version.",
+     "lines": [
+      381,
+      381
+     ]
+    },
+    {
+     "text": "Only versions that pass the release gate connect gradually to real tasks, with the stable version kept for rollback.",
+     "lines": [
+      381,
+      381
+     ]
+    },
+    {
+     "text": "A business Agent proposes changes; test sets, release gates, permissions, audit logs and backups belong to an independent control plane.",
+     "lines": [
+      383,
+      383
+     ]
+    },
+    {
+     "text": "If an Agent could edit the tests, it could loosen thresholds or delete failing cases and score higher without improving.",
+     "lines": [
+      383,
+      383
+     ]
+    }
+   ]
+  },
+  "C9-K32": {
+   "points": [
+    {
+     "text": "Sleep learning consolidates offline: collect evidence online, then in batches compare, merge, resolve conflicts, patch and run regression tests.",
+     "lines": [
+      387,
+      387
+     ]
+    },
+    {
+     "text": "Keep a one-off success, a network failure or unverified input as evidence; decide to update once similar trajectories accumulate.",
+     "lines": [
+      387,
+      387
+     ]
+    },
+    {
+     "text": "Trigger on a schedule or a threshold; postpone the job if an urgent online task needs the resources.",
+     "lines": [
+      391,
+      391
+     ]
+    },
+    {
+     "text": "Collect and consolidate: extract signals, merge duplicates, mark conflicts and applicability conditions, and generate local patches.",
+     "lines": [
+      393,
+      393
+     ]
+    },
+    {
+     "text": "Validate with new similar tasks, tasks the old version got right and safety tasks; a person approves high-risk changes.",
+     "lines": [
+      394,
+      394
+     ]
+    },
+    {
+     "text": "Prune and index: update the index, mark expired content, archive low-value items, keep sources and recoverable versions.",
+     "lines": [
+      395,
+      395
+     ]
+    }
+   ]
+  },
+  "C9-K33": {
+   "points": [
+    {
+     "text": "Maintenance grows from adding content to keeping it valid: duplicates harm retrieval, conflicts burden decisions, updates erode capabilities.",
+     "lines": [
+      401,
+      401
+     ]
+    },
+    {
+     "text": "Merge duplicate experience while keeping each one's sources and version relationships.",
+     "lines": [
+      403,
+      403
+     ]
+    },
+    {
+     "text": "Move domain-specific local rules into Skills so the global Prompt keeps only shared requirements.",
+     "lines": [
+      404,
+      404
+     ]
+    },
+    {
+     "text": "Revalidate tools unused for a long time and update their interface and dependency information.",
+     "lines": [
+      406,
+      406
+     ]
+    },
+    {
+     "text": "Move knowledge overturned by new evidence out of the default retrieval scope, keeping historical records.",
+     "lines": [
+      407,
+      407
+     ]
+    },
+    {
+     "text": "When accumulated effects need clearing, retrain LoRA from the original base model and compare it with the current version.",
+     "lines": [
+      408,
+      408
+     ]
+    }
+   ]
+  },
+  "C9-K34": {
+   "points": [
+    {
+     "text": "After a failure ask which facts and rule version the assistant had; missing facts mean add knowledge.",
+     "lines": [
+      440,
+      440
+     ]
+    },
+    {
+     "text": "If facts were known but a step skipped, write it into a Prompt or Skill; precise cases become programs.",
+     "lines": [
+      440,
+      440
+     ]
+    },
+    {
+     "text": "Only judgments no other carrier captures merit parameter training; try first changes with pinned scope that are easy to undo.",
+     "lines": [
+      440,
+      440
+     ]
+    },
+    {
+     "text": "Save the raw record online, propose offline, test boundary and old cases, then release keeping the old version.",
+     "lines": [
+      442,
+      442
+     ]
+    },
+    {
+     "text": "Clean out outdated experience regularly so old and new rules are not retrieved together.",
+     "lines": [
+      442,
+      442
+     ]
+    },
+    {
+     "text": "Replay cannot judge a branch nobody tried before; that needs a separate online experiment.",
+     "lines": [
+      444,
+      444
+     ]
+    }
+   ]
+  },
+  "C9-K35": {
+   "points": [
+    {
+     "text": "Distinguish an invalid experience from a changed scope using API version evidence.",
+     "lines": [
+      450,
+      450
+     ]
+    },
+    {
+     "text": "Match a root cause to a Prompt, a Harness check or training for false completion claims.",
+     "lines": [
+      452,
+      452
+     ]
+    },
+    {
+     "text": "Design versioning, freshness, merging and retirement for a growing knowledge base.",
+     "lines": [
+      454,
+      454
+     ]
+    },
+    {
+     "text": "Analyze replay bias, partition replay worlds and set release gates.",
+     "lines": [
+      456,
+      456
+     ]
+    }
+   ]
+  }
+ },
+ "answers": {
+  "C9-Q1": {
+   "lines": [
+    9,
+    11
+   ],
+   "points": [
+    {
+     "text": "Sort the four trajectories by API version, task conditions and environment state, then compare the steps behind success and failure.",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "text": "If the old strategy worked on the old version and the interface changed, keep it with a narrower scope.",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "text": "Generate a candidate strategy for the new version and keep supporting and contradicting evidence for each version.",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "text": "If failures also occur under the same conditions, look for omitted conditions and validate before revising or retracting.",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "text": "Replay the same experience on old and new interfaces with identical inputs, changing only the suspected parameter.",
+     "lines": [
+      11,
+      11
+     ]
+    },
+    {
+     "text": "If adding the field the new version requires restores success, record the version where it became mandatory.",
+     "lines": [
+      11,
+      11
+     ]
+    }
+   ]
+  },
+  "C9-Q2": {
+   "lines": [
+    15,
+    17
+   ],
+   "points": [
+    {
+     "text": "A good rating after a forbidden refund must not be the training reward, or promises like it spread.",
+     "lines": [
+      15,
+      15
+     ]
+    },
+    {
+     "text": "Line up the user's rating, what the policy allowed, and what the refund tool executed.",
+     "lines": [
+      15,
+      15
+     ]
+    },
+    {
+     "text": "Use the example to teach support to explain the policy and find permitted alternatives.",
+     "lines": [
+      15,
+      15
+     ]
+    },
+    {
+     "text": "Compare old and new versions on the same requests: resolution rate, satisfaction, compliant workarounds and concision.",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "text": "Count violations, privacy leaks, unauthorized actions, unsupported statements and promise-action mismatches by a method agreed in advance.",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "text": "If the violation rate must not rise, a version going from 1 to 4 in 100 fails despite better ratings.",
+     "lines": [
+      17,
+      17
+     ]
+    }
+   ]
+  },
+  "C9-Q3": {
+   "lines": [
+    21,
+    21
+   ],
+   "points": [
+    {
+     "text": "Compare the reply time with the tool requests and results first.",
+     "lines": [
+      21,
+      21
+     ]
+    },
+    {
+     "text": "If the model had the right state but used wording implying completion, add explicit wording rules and examples.",
+     "lines": [
+      21,
+      21
+     ]
+    },
+    {
+     "text": "If code can read the operation state reliably, have the Harness check the reply against it and demand a correction.",
+     "lines": [
+      21,
+      21
+     ]
+    },
+    {
+     "text": "If the problem spans many tasks and phrasings, use more varied training data to align language with action.",
+     "lines": [
+      21,
+      21
+     ]
+    },
+    {
+     "text": "Prefer changes that are small in scope and easy to verify and roll back.",
+     "lines": [
+      21,
+      21
+     ]
+    }
+   ]
+  },
+  "C9-Q4": {
+   "lines": [
+    25,
+    25
+   ],
+   "points": [
+    {
+     "text": "The Agent edits tools and business validation programs in its own workspace and trial-runs patches with a restricted account.",
+     "lines": [
+      25,
+      25
+     ]
+    },
+    {
+     "text": "Evaluation cases, release criteria, permission configuration, audit logs and stable versions belong to the separate module.",
+     "lines": [
+      25,
+      25
+     ]
+    },
+    {
+     "text": "The test account cannot modify those; even changes to validation programs are evaluated by the independent module.",
+     "lines": [
+      25,
+      25
+     ]
+    },
+    {
+     "text": "The Agent may view diagnostic results and revise its patch as authorized.",
+     "lines": [
+      25,
+      25
+     ]
+    },
+    {
+     "text": "After approval, an account with release permission deploys, recording which patch passed which tests and who approved it.",
+     "lines": [
+      25,
+      25
+     ]
+    }
+   ]
+  },
+  "C9-Q5": {
+   "lines": [
+    29,
+    29
+   ],
+   "points": [
+    {
+     "text": "Record each experience's source trajectory, applicable conditions, environment version, verification time and status.",
+     "lines": [
+      29,
+      29
+     ]
+    },
+    {
+     "text": "When rules conflict, first check whether they belong to different versions or scenarios and split them by condition.",
+     "lines": [
+      29,
+      29
+     ]
+    },
+    {
+     "text": "Experiences still conflicting under the same conditions go into a queue for verification.",
+     "lines": [
+      29,
+      29
+     ]
+    },
+    {
+     "text": "Periodically merge duplicate experiences.",
+     "lines": [
+      29,
+      29
+     ]
+    },
+    {
+     "text": "Move expired or overturned versions out of default retrieval, keeping history and a way to restore them.",
+     "lines": [
+      29,
+      29
+     ]
+    }
+   ]
+  },
+  "C9-Q6": {
+   "lines": [
+    33,
+    33
+   ],
+   "points": [
+    {
+     "text": "Parameter training covers intent understanding and expression.",
+     "lines": [
+      33,
+      33
+     ]
+    },
+    {
+     "text": "The knowledge base holds reviewed guidelines, drug information and institutional policies with versions and sources.",
+     "lines": [
+      33,
+      33
+     ]
+    },
+    {
+     "text": "Skills organize information gathering, escalation to humans and follow-up processes.",
+     "lines": [
+      33,
+      33
+     ]
+    },
+    {
+     "text": "Code enforces identity verification, data access control and approved business validations.",
+     "lines": [
+      33,
+      33
+     ]
+    },
+    {
+     "text": "Evaluate trajectories on facts, process, promise-action consistency and expression, then revise the layer where the error occurred.",
+     "lines": [
+      33,
+      33
+     ]
+    },
+    {
+     "text": "Professionals review medical content; changes are validated on new, existing and safety tasks, released in stages and monitored.",
+     "lines": [
+      33,
+      33
+     ]
+    }
+   ]
+  },
+  "C9-Q7": {
+   "lines": [
+    37,
+    37
+   ],
+   "points": [
+    {
+     "text": "Old trees only cover branches that historical strategies explored; new strategies may enter other regions.",
+     "lines": [
+      37,
+      37
+     ]
+    },
+    {
+     "text": "A new strategy's untried action is recorded as no observation and ends the trajectory there.",
+     "lines": [
+      37,
+      37
+     ]
+    },
+    {
+     "text": "Report the share of trajectories that follow the tree to the end, and list uncovered branches for online validation.",
+     "lines": [
+      37,
+      37
+     ]
+    },
+    {
+     "text": "Split development, validation and sealed test sets by task family, time and independent tree, keeping a tree's trajectories together.",
+     "lines": [
+      37,
+      37
+     ]
+    },
+    {
+     "text": "Fix model, tool versions and budget; use several seeds and paired comparisons against a baseline.",
+     "lines": [
+      37,
+      37
+     ]
+    },
+    {
+     "text": "After offline thresholds pass, run a small online comparison and release gradually with rollback conditions.",
+     "lines": [
+      37,
+      37
+     ]
+    }
+   ]
+  }
+ }
+}

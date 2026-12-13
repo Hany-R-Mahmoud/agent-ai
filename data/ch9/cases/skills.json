@@ -1,0 +1,141 @@
+{
+  "chapter": "ch9",
+  "family": "skills",
+  "cases": [
+    {
+      "id": "C9-S046-1",
+      "tag": "skills",
+      "rules": [
+        "C9-K27"
+      ],
+      "ask": "Which Skill loads, how does its body arrive, and which reference does it read next?",
+      "story": "An experience system keeps Skills for later tasks. Whether one loads depends on its stated conditions.",
+      "catalog": [
+        {
+          "name": "refund-policy",
+          "use": [
+            "answer_refund_policy",
+            "process_refund"
+          ],
+          "skip": [
+            "discuss_pricing"
+          ]
+        },
+        {
+          "name": "clarify-spec",
+          "use": [
+            "clarify_requirement"
+          ],
+          "skip": [
+            "fix_typo"
+          ]
+        },
+        {
+          "name": "browser-mail",
+          "use": [
+            "send_mail_workflow"
+          ],
+          "skip": [
+            "draft_mail_text"
+          ]
+        },
+        {
+          "name": "travel-prefs",
+          "use": [
+            "compare_quotes"
+          ],
+          "skip": [
+            "book_hotel"
+          ]
+        },
+        {
+          "name": "incident-notes",
+          "use": [
+            "write_postmortem"
+          ],
+          "skip": [
+            "triage_alert"
+          ]
+        },
+        {
+          "name": "style-guide",
+          "use": [
+            "write_article"
+          ],
+          "skip": [
+            "translate_text"
+          ]
+        }
+      ],
+      "taskIntent": "process_refund",
+      "userTypedSlashCommand": false
+    },
+    {
+      "id": "C9-S046-2",
+      "tag": "skills",
+      "rules": [
+        "C9-K27"
+      ],
+      "ask": "Which Skill loads, how does its body arrive, and which reference does it read next?",
+      "story": "A later task is a typo fix. The clarification Skill exists, but its conditions rule this task out.",
+      "catalog": [
+        {
+          "name": "clarify-spec",
+          "use": [
+            "clarify_requirement"
+          ],
+          "skip": [
+            "fix_typo"
+          ]
+        },
+        {
+          "name": "refund-policy",
+          "use": [
+            "process_refund"
+          ],
+          "skip": [
+            "discuss_pricing"
+          ]
+        },
+        {
+          "name": "code-review",
+          "use": [
+            "review_patch"
+          ],
+          "skip": [
+            "write_docs"
+          ]
+        },
+        {
+          "name": "release-notes",
+          "use": [
+            "write_release_notes"
+          ],
+          "skip": [
+            "fix_typo_in_notes"
+          ]
+        },
+        {
+          "name": "memory-tidy",
+          "use": [
+            "merge_notes"
+          ],
+          "skip": [
+            "delete_notes"
+          ]
+        },
+        {
+          "name": "plugin-check",
+          "use": [
+            "check_plugin_update"
+          ],
+          "skip": [
+            "write_article"
+          ]
+        }
+      ],
+      "taskIntent": "fix_typo",
+      "userTypedSlashCommand": false
+    }
+  ]
+}

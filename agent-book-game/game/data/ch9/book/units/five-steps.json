@@ -1,0 +1,77 @@
+{
+ "id": "five-steps",
+ "heading": "Five Steps from Records to Experience",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p>When reusing the extraction, clustering, and retrieval methods of Chapter 3, the positive and negative examples of the same lesson can be placed side by side. Did the two bookings use the same tool version? If one succeeded and one failed, was it because a step was skipped, or were the booking conditions different to begin with? Turning raw records into usable experience can be broken into five steps:</p>",
+   "lines": [
+    94,
+    94
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol><li>Preserve raw trajectories and environmental outcomes, pinning the task and tool versions.</li></ol>",
+   "lines": [
+    96,
+    96
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"2\"><li>Generate an analysis for each run, recording the task type, required capabilities, the strategy actually used, errors, and exceptions.</li></ol>",
+   "lines": [
+    97,
+    97
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"3\"><li>Aggregate by task family and list, for each lesson, the trajectories that support and contradict it.</li></ol>",
+   "lines": [
+    98,
+    98
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"4\"><li>Select the lessons with sufficient evidence and write them up as draft knowledge entries.</li></ol>",
+   "lines": [
+    99,
+    99
+   ]
+  },
+  {
+   "kind": "li",
+   "html": "<ol start=\"5\"><li>Test on new tasks that were not used in distillation, checking whether the recommended strategy improves later performance.</li></ol>",
+   "lines": [
+    100,
+    100
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>GAIA<sup class=\"fn\" data-fn=\"gaia-2023\"></sup> provides multistep problems involving search, web reading, file processing, and computation, while AWorld<sup class=\"fn\" data-fn=\"aworld-2025\"></sup> provides an environment for running Agents, calling tools, and recording trajectories. Combining the two, we can first use the answer or the environment state to label runs as successes, partial successes, or failures, and then compare paths within each task family. Successful records reveal practices worth trying again; failed records show in which situations a practice should not be followed. When a task was only partially completed, we can also check step by step which steps worked and where the problem began.</p>",
+   "lines": [
+    102,
+    102
+   ],
+   "notes": [
+    "gaia-2023",
+    "aworld-2025"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Reflexion<sup class=\"fn\" data-fn=\"reflexion-2023\"></sup> uses natural-language reflection to help subsequent attempts. When this approach is plugged into knowledge distillation, reflection can be used to propose causal hypotheses and draft lessons, environmental outcomes to verify them, cross-trajectory comparison to delimit the conditions under which they apply, and new tasks to check transfer. These four kinds of material jointly determine whether a lesson enters the formal knowledge base.</p>",
+   "lines": [
+    104,
+    104
+   ],
+   "notes": [
+    "reflexion-2023"
+   ]
+  }
+ ]
+}

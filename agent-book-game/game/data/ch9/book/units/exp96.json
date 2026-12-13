@@ -1,0 +1,33 @@
+{
+ "id": "exp96",
+ "heading": "Experiment 9-6: Self-Modification from Failures",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Experiment 9-6 ★★★: Triggering Agent Self-Modification from Failure Trajectories</strong></p>",
+   "lines": [
+    221,
+    221
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>For the problem of a tool being called repeatedly after it returns a non-retryable error, compare two fixes: a Prompt reminder and a programmatic retry policy. The modified program decides whether to retry, stop, or open a circuit breaker based on the error type, and is then checked against the target problem through failure-trajectory replay and for recovery ability through transient-fault tasks. When the error type and retry conditions can already be determined precisely, I tend to write this constraint into the program, so that every call follows the same rule and the model is spared the burden of repeatedly interpreting a prompt.</p>",
+   "lines": [
+    223,
+    223
+   ],
+   "quote": true
+  },
+  {
+   "kind": "p",
+   "html": "<p>The Agent responsible for the update submits its patch in an isolated version, and external tests and the release process decide whether to adopt it. The validators, acceptance cases, and stable version are protected by separate permissions, and the rollback record preserves the evidence of behavior before and after the change.</p>",
+   "lines": [
+    225,
+    225
+   ],
+   "quote": true
+  }
+ ]
+}

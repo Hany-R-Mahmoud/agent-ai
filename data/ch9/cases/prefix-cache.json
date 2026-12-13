@@ -1,0 +1,124 @@
+{
+  "chapter": "ch9",
+  "family": "prefix-cache",
+  "cases": [
+    {
+      "id": "C9-S035-1",
+      "tag": "prefix-cache",
+      "rules": [
+        "C9-K20"
+      ],
+      "ask": "The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?",
+      "story": "A plugin update gives one tool a new definition. The tool list sits right after the rules.",
+      "blockSize": 1,
+      "previous": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 1800
+        },
+        {
+          "id": "tools",
+          "version": 1,
+          "tokens": 2400
+        },
+        {
+          "id": "plugin-notes",
+          "version": 1,
+          "tokens": 600
+        },
+        {
+          "id": "history",
+          "version": 1,
+          "tokens": 2500
+        }
+      ],
+      "next": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 1800
+        },
+        {
+          "id": "tools",
+          "version": 2,
+          "tokens": 2400
+        },
+        {
+          "id": "plugin-notes",
+          "version": 1,
+          "tokens": 600
+        },
+        {
+          "id": "history",
+          "version": 1,
+          "tokens": 2500
+        },
+        {
+          "id": "user-3",
+          "version": 1,
+          "tokens": 50
+        }
+      ]
+    },
+    {
+      "id": "C9-S035-2",
+      "tag": "prefix-cache",
+      "rules": [
+        "C9-K20"
+      ],
+      "ask": "The previous request is cached. How many tokens of the new request can be reused, and how many must be recomputed?",
+      "story": "A plugin update rewrites its own prompt fragment, which sits after the tools and before the history.",
+      "blockSize": 1,
+      "previous": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "tools",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "plugin-notes",
+          "version": 1,
+          "tokens": 400
+        },
+        {
+          "id": "history",
+          "version": 1,
+          "tokens": 3000
+        }
+      ],
+      "next": [
+        {
+          "id": "system-rules",
+          "version": 1,
+          "tokens": 1500
+        },
+        {
+          "id": "tools",
+          "version": 1,
+          "tokens": 2000
+        },
+        {
+          "id": "plugin-notes",
+          "version": 2,
+          "tokens": 450
+        },
+        {
+          "id": "history",
+          "version": 1,
+          "tokens": 3000
+        },
+        {
+          "id": "user-4",
+          "version": 1,
+          "tokens": 80
+        }
+      ]
+    }
+  ]
+}

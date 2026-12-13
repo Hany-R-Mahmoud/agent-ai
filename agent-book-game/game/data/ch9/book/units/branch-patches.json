@@ -1,0 +1,55 @@
+{
+ "id": "branch-patches",
+ "heading": "Branches, Patches and New Tools",
+ "blocks": [
+  {
+   "kind": "p",
+   "html": "<p><strong>Modify code on a separate branch first.</strong> Create an isolated branch from the current stable version, have a Coding Agent generate a local patch, and run, in order, the static checks, unit tests, security checks, failure-trajectory replays, and old-task regressions relevant to the change before moving on to canary release. The running system continues to use the stable version and switches over only after the patch passes its checks.</p>",
+   "lines": [
+    211,
+    211
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>Git worktrees and Pull Requests can carry this process. A Skill guides the model to create an independent workspace, clarify the requirements, complete the implementation and tests, and explain in the PR the problem, the change, the scenarios that have been verified, and the remaining risks that whoever takes over will need to check. The Harness enforces project constraints, such as protecting <code>main</code>, checking required review status, and confirming before delivery that all release artifacts are present.</p>",
+   "lines": [
+    213,
+    213
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>To judge how a specific change affects the results, each change should come with a testable statement: the failure evidence, the inferred root cause, the components involved, the proposed patch, the errors it is meant to correct, the behavior that was already correct, and test cases verifying each of the last two. Agentic Harness Engineering organizes this information into three layers of observability—component, experience, and decision: components are stored as editable files, trajectories are distilled into evidence that can be inspected layer by layer, and the expected impact is declared before an edit and then tested against subsequent results.<sup class=\"fn\" data-fn=\"ahe-2026\"></sup></p>",
+   "lines": [
+    215,
+    215
+   ],
+   "notes": [
+    "ahe-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>When I ask a model to draft a modification, I also give it successful trajectories and previously rejected proposals. Self-Harness uses this information to narrow the search: the success records tell the model which practices were already right, and the history of attempts shows which changes have already failed.<sup class=\"fn\" data-fn=\"self-harness-2026\"></sup> Given only failure cases, the model may widen the scope of its changes and break behavior that was correct; without a record of rejected proposals, it may keep putting forward the same ineffective idea.</p>",
+   "lines": [
+    217,
+    217
+   ],
+   "notes": [
+    "self-harness-2026"
+   ]
+  },
+  {
+   "kind": "p",
+   "html": "<p>New tools can also come from this kind of need-driven update. One task in Alita<sup class=\"fn\" data-fn=\"alita-2025\"></sup> asks: in a YouTube 360 VR video narrated by the voice actor who played Gollum in <em>The Lord of the Rings</em>, what number is mentioned immediately after the dinosaurs first appear? The Agent realizes that it lacks the ability to read subtitles, searches for and tests <code>youtube-transcript-api</code>, wraps it as a subtitle tool, and arrives at <code>100000000</code>.</p>",
+   "lines": [
+    219,
+    219
+   ],
+   "notes": [
+    "alita-2025"
+   ]
+  }
+ ]
+}
