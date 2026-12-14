@@ -1,5 +1,6 @@
 // Screens: title, the room (hatch, desk, order rail), the leaflet sheet, the ruling slip, the lab card and the "soon" card.
 import { h, html } from './dom.js';
+import { mascot, pressed } from './mascot.js';
 import { t } from '../i18n.js';
 import { LAMPS } from '../game.js';
 import { plugins, drags } from './benches/index.js';
@@ -17,7 +18,6 @@ import { createStage } from './stage.js';
 import { authoredRules } from '../engine/authored.js';
 
 // Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
-const art = (file, width, height, cls) => h(`img.${cls}`, { src: `art/${file}`, width, height, alt: '' });
 // The book's footnotes, parsed once; a missing file leaves the notes out.
 export const loadNotes = (base) => fetchJson(`${base}book/footnotes.json`);
 const LETTER = { read: 'r', challenge: 'b', lab: 'l', question: 'q' };
@@ -55,15 +55,8 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   let actorAction = null;
   let actorPose = 'work';
   let poseHoldUntil = -1e6;
-  // Clerk nod on every press: 250 ms tilt that settles (art.css). Two keyframe names alternate so a press during a nod restarts it; the attribute clears after the nod so a later re-render does not replay it.
-  let nodSide = 'a';
-  let nodTimer = null;
-  const nod = () => {
-    nodSide = nodSide === 'a' ? 'b' : 'a';
-    root.dataset.nod = nodSide;
-    clearTimeout(nodTimer);
-    nodTimer = setTimeout(() => { delete root.dataset.nod; }, 300);
-  };
+  // Every press: the Clerk blinks and gives a small squash; a ruling holds a happy or surprised face (mascot.js).
+  const nod = () => pressed(root, game.state.phase === 'ruling' ? game.state.result : null);
   const stopAct = game.onAct((id, was, fromStep) => {
     const now = performance.now();
     nod();
@@ -265,7 +258,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     // The Clerk changes pose when answering a ruling (art.css).
     const mood = s.phase === 'ruling' ? (s.result.ok ? '.mood-win' : '.mood-wrong') : '';
     const nodes = [
-      h(`div.window${mood}`, null, h('img.clerk', { src: 'art/cast-clerk.webp', width: 900, height: 1200, alt: '', 'data-ga-art-actor': 'clerk' })),
+      h(`div.window${mood}`, null, mascot(root)),
       h('div.sill', null, h('div.pile')),
     ];
     if (bench) {
@@ -499,7 +492,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     return h('article.sheet.ruling', { 'aria-label': t('ruling.title') },
       h('header', null, h('span.leaf', null, t('ruling.title') + (s.nCases > 1 ? ` · ${t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases })}` : ''))),
       h('section.page', null,
-        h(`figure.clerkrule.mood-${r.ok ? 'win' : 'wrong'}`, { 'aria-hidden': 'true' }, art('cast-clerk.webp', 900, 1200, 'clerk')),
+        h(`figure.clerkrule.mood-${r.ok ? 'win' : 'wrong'}`, { 'aria-hidden': 'true' }, mascot(root, { actor: false })),
         h('h2', null, t(r.ok ? 'ruling.right' : 'ruling.wrong')),
         h('p.verdict', null, s.review ? t(r.ok ? 'review.right' : 'review.wrong') : r.ok ? `${t('ruling.stars', { n: r.stars })}${filing ? ` ${t('ruling.filed')}` : ''}` : `${t('ruling.burn', { n: s.lamps, total: LAMPS })} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
         resultLines.length ? h(`ul.effects${r.ok ? '.ok' : ''}`, null, ...resultLines.map((e) => h('li', null, e))) : null,
@@ -610,7 +603,6 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     stopAct();
     stopRender();
     clearTimeout(stampTimer);
-    clearTimeout(nodTimer);
     stage.destroy();
     reader?.dispose();
     delete window.__GA_LIFE__;

@@ -1,7 +1,7 @@
 // Offline cache. The VERSION and FILES between the markers are written by tools/build-sw.mjs: re-run it after any change to a listed file.
 // Cache-first for listed files of this origin only; lab links, other origins and unlisted URLs go to the network untouched. Never reads localStorage.
 /* build-sw:start */
-const VERSION = '573bd0aa7fdf';
+const VERSION = '46811825a493';
 const FILES = [
   'LICENSE-book.txt',
   'art.css',
@@ -63,6 +63,8 @@ const FILES = [
   'art/ch9-signaldesk.webp',
   'art/ch9-workshop.webp',
   'art/chapter-end.webp',
+  'art/clerk-directions.webp',
+  'art/clerk-reactions.webp',
   'art/icon-192.png',
   'art/icon-512.png',
   'art/icon-maskable-512.png',
@@ -916,6 +918,7 @@ const FILES = [
   'src/ui/hall.js',
   'src/ui/index-view.js',
   'src/ui/lab-card.js',
+  'src/ui/mascot.js',
   'src/ui/progress-view.js',
   'src/ui/question.js',
   'src/ui/reading.js',

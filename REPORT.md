@@ -446,3 +446,8 @@ Second closing round, 2026-12-13 (owner words: small slow motion only; Clerk mov
 - Closed by owner words: `anim` (no big or fast motion), D-19 (plain book hall).
 - Still failing: `world` (60% / 50% targets; phone reading sheets cover about 99%), `art` A8, A9, A17 (A17: "real input did not change game state" at informed-149, the same before the nod).
 - Checks: check 109/0, units 483/483, journeys j1 j7 j8 j9 j10 10/10, `readability` `i18n` `render` PASS, play replays ch1 and ch5 0 covered.
+
+Clerk mascot, 2026-12-14 (owner: use the page-mascot idea, koboyo.com/page-mascot, for the Clerk):
+- The Clerk is now two 3x3 sprite sheets redrawn from `cast-clerk.webp` (`art/clerk-directions.webp`, `art/clerk-reactions.webp`; drawn by Codex Astra with the page-mascot skill, native transparency, `mascot.py` verdict "ready").
+- `src/ui/mascot.js` (plain JS port of the skill's React component): her head turns toward the mouse on desktop; every press gives a blink and a 0.42 s squash (CSS keyframes, not `Element.animate`, which hangs `world`); a ruling holds a happy (right) or surprised (wrong) face; clicking her gives a happy face, four quick clicks a dizzy one. Reduced motion keeps the face changes and drops the squash. Sheets are set in `art.css` because the page CSP blocks style attributes. Replaces the 2.5° nod.
+- Checks: check 110/0, units 483/483, journeys 65/65, `render` `feel` (p95 28.0 ms) `assets` PASS; `art` unchanged (A8, A9; A17 "real input did not change game state" at informed-149). Browser look at 1280 and 390 by a Sonnet worker: no console errors, controls clear, badge off her face on phone.
