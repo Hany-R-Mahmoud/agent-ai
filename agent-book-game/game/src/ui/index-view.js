@@ -56,7 +56,7 @@ export function indexView(game, { onPick, onClose }) {
       h('span.imeta', null,
         h('span.kind', null, t(`index.kind.${KIND[x.type]}`)),
         x.family ? h('span.ifam', null, familyName(x.family)) : null,
-        h(`span.state.${st}`, null, t(`index.state.${st}`)),
+        h(`span.state.${st}`, null, t(here && st !== 'done' ? 'index.state.here' : `index.state.${st}`)),
         x.family && st !== 'soon' ? starRun(best) : null,
         reviews ? h('span.revn', null, t('index.reviews', { n: reviews })) : null),
     ];

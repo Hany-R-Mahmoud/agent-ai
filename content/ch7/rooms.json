@@ -7,7 +7,7 @@
       "C7-S001",
       "C7-S022"
     ],
-    "art": "ch7-taskbench.webp",
+    "art": "area-ch7.webp",
     "placeholder": false
   },
   {
@@ -18,7 +18,7 @@
       "C7-S023",
       "C7-S035"
     ],
-    "art": "ch7-judgebench.webp",
+    "art": "area-ch7.webp",
     "placeholder": false
   },
   {
@@ -29,7 +29,7 @@
       "C7-S036",
       "C7-S049"
     ],
-    "art": "ch7-faultdesk.webp",
+    "art": "area-ch7.webp",
     "placeholder": false
   },
   {
@@ -40,7 +40,7 @@
       "C7-S050",
       "C7-S068"
     ],
-    "art": "ch7-selectdesk.webp",
+    "art": "area-ch7.webp",
     "placeholder": false
   },
   {
@@ -51,7 +51,7 @@
       "C7-S069",
       "C7-S097"
     ],
-    "art": "ch7-loopyard.webp",
+    "art": "area-ch7.webp",
     "placeholder": false
   }
 ]

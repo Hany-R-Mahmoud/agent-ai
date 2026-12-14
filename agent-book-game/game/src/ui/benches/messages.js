@@ -363,12 +363,31 @@ export function drawParts(desk) {
   for (const [key, sel, side] of plan) {
     const el = first(sel);
     if (!el) continue;
-    const r = el.getBoundingClientRect();
+    // an above or below tag sits against the card's edge (the slip or the End slot), never over its text or border
+    const r = (side === 'above' || side === 'below' ? el.closest('.slip, .endspot') ?? el : el).getBoundingClientRect();
     const tag = h(`span.ptag.${side}.k-${key}`, null, t(`bench.part.${key}`));
     const x = r.left - ox;
     const y = r.top - oy;
-    Object.assign(tag.style, side === 'above' ? { left: `${x + r.width / 2}px`, top: `${y}px` } : side === 'below' ? { left: `${x + r.width / 2}px`, top: `${y + r.height}px` } : side === 'right' ? { left: `${x + r.width + 8}px`, top: `${y + r.height / 2}px` } : { left: `${x - 8}px`, top: `${y + r.height / 2}px` });
+    const cx = el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2 - ox; // the tag's pointer faces the part, not the card
+    Object.assign(tag.style, side === 'above' ? { left: `${cx}px`, top: `${y}px` } : side === 'below' ? { left: `${cx}px`, top: `${y + r.height}px` } : side === 'right' ? { left: `${x + r.width + 8}px`, top: `${y + r.height / 2}px` } : { left: `${x - 8}px`, top: `${y + r.height / 2}px` });
     layer.append(tag);
   }
   cap.append(layer);
+  // keep every tag inside the capsule and off the other tags: nudge it sideways
+  const inner = cap.getBoundingClientRect();
+  const done = [];
+  for (const tag of layer.children) {
+    const b = tag.getBoundingClientRect();
+    let dx = b.left < inner.left + 6 ? inner.left + 6 - b.left : b.right > inner.right - 6 ? inner.right - 6 - b.right : 0;
+    for (const o of done) {
+      const ob = o.getBoundingClientRect();
+      const L = b.left + dx;
+      const R = b.right + dx;
+      if (L < ob.right + 6 && R > ob.left - 6 && b.top < ob.bottom + 2 && b.bottom > ob.top - 2) {
+        dx = ob.right + 6 + (b.right - b.left) <= inner.right - 6 ? ob.right + 6 - b.left : ob.left - 6 - b.right;
+      }
+    }
+    if (dx) tag.style.left = `${parseFloat(tag.style.left) + dx}px`;
+    done.push(tag);
+  }
 }

@@ -229,6 +229,7 @@ try {
         if (!rec.shotAfterTaken) { rec.shotAfterTaken = true; await page.waitForTimeout(1200); await shot(`${rec.step}-after`); }
         if ((await proceed()) === 'roomEnd') {
           rec.roomEnd = (await page.locator('.opening h2').innerText()).trim();
+          await page.waitForTimeout(600); // the card pops in
           await shot(`roomend-${rec.step}`);
           await page.locator('.opening .pill.fwd').click();
           return snap();
@@ -334,6 +335,7 @@ try {
           const text = (await heading.count()) ? (await heading.innerText()).trim() : '';
           if (/complete/i.test(text)) {
             rec.roomEnd = text;
+            await page.waitForTimeout(600); // the card pops in
             await shot(`roomend-${last.step}`);
             await page.locator('.opening .pill.fwd').click();
             await page.locator('.opening .openleaf').first().waitFor({ timeout: 4000 }).catch(() => { rec.failure = 'no opening of the next room after Continue'; });

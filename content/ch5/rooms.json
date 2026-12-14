@@ -7,7 +7,7 @@
       "C5-S001",
       "C5-S016"
     ],
-    "art": "ch5-workbench.webp",
+    "art": "area-ch5.webp",
     "placeholder": false
   },
   {
@@ -18,7 +18,7 @@
       "C5-S017",
       "C5-S029"
     ],
-    "art": "ch5-toolbench.webp",
+    "art": "area-ch5.webp",
     "placeholder": false
   },
   {
@@ -29,7 +29,7 @@
       "C5-S030",
       "C5-S035"
     ],
-    "art": "ch5-vault.webp",
+    "art": "area-ch5.webp",
     "placeholder": false
   },
   {
@@ -40,7 +40,7 @@
       "C5-S036",
       "C5-S044"
     ],
-    "art": "ch5-calculator.webp",
+    "art": "area-ch5.webp",
     "placeholder": false
   },
   {
@@ -51,7 +51,7 @@
       "C5-S045",
       "C5-S059"
     ],
-    "art": "ch5-studio.webp",
+    "art": "area-ch5.webp",
     "placeholder": false
   },
   {
@@ -62,7 +62,7 @@
       "C5-S060",
       "C5-S085"
     ],
-    "art": "ch5-atelier.webp",
+    "art": "area-ch5.webp",
     "placeholder": false
   }
 ]

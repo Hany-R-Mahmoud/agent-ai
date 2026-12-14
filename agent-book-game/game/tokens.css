@@ -58,7 +58,6 @@
   --tap: 44px;
   --bar-h: 44px;
   --rail-h: 62px;
-  --hatch-h: 296px;
   --sheet-w: 720px;
   --read-w: 620px;
   --bw: 2px;
@@ -101,6 +100,5 @@
     --shadow-card: 4px 4px 0 0 var(--line-soft);
     --shadow-pink: 4px 4px 0 0 var(--pink);
     --shadow-violet: 4px 4px 0 0 var(--violet);
-    --hatch-h: 294px;
   }
 }

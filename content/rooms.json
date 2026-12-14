@@ -1,10 +1,10 @@
 [
  { "id": "entry", "nameKey": "room.entry", "steps": ["S001", "S002"], "art": "area-ch2.webp" },
- { "id": "api", "nameKey": "room.api", "steps": ["S003", "S011"], "art": "part-api.webp" },
- { "id": "cache", "nameKey": "room.cache", "steps": ["S012", "S028"], "art": "part-cache.webp" },
- { "id": "prompts", "nameKey": "room.prompts", "steps": ["S029", "S043"], "art": "part-prompts.webp" },
- { "id": "skills", "nameKey": "room.skills", "steps": ["S044", "S052"], "art": "part-skills.webp" },
- { "id": "status", "nameKey": "room.status", "steps": ["S053", "S061"], "art": "part-status.webp" },
- { "id": "compression", "nameKey": "room.compression", "steps": ["S062", "S073"], "art": "part-compression.webp" },
+ { "id": "api", "nameKey": "room.api", "steps": ["S003", "S011"], "art": "area-ch2.webp" },
+ { "id": "cache", "nameKey": "room.cache", "steps": ["S012", "S028"], "art": "area-ch2.webp" },
+ { "id": "prompts", "nameKey": "room.prompts", "steps": ["S029", "S043"], "art": "area-ch2.webp" },
+ { "id": "skills", "nameKey": "room.skills", "steps": ["S044", "S052"], "art": "area-ch2.webp" },
+ { "id": "status", "nameKey": "room.status", "steps": ["S053", "S061"], "art": "area-ch2.webp" },
+ { "id": "compression", "nameKey": "room.compression", "steps": ["S062", "S073"], "art": "area-ch2.webp" },
  { "id": "close", "nameKey": "room.close", "steps": ["S074", "S083"], "art": "chapter-end.webp" }
 ]

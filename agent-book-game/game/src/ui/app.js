@@ -42,6 +42,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   let openUi = null; // a room opening, when one is due
   let prevStep = game.state.step;
   let completedRoom = null;
+  let nextRoom = null; // the room after the one just finished, for the room-end card
   let save = readSave(); // read once per render: best, seals, reviews, answers
   const chapterId = /^data\/([^/]+)\/?$/.exec(chapter.base)?.[1];
 
@@ -73,6 +74,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
           && !next.done.includes(next.step) && !(next.seenRooms ?? []).includes(toRoom.id)
           && game.roomLit(fromRoom.id)) {
         completedRoom = fromRoom;
+        nextRoom = toRoom;
       }
     }
   });
@@ -187,10 +189,13 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     if (completedRoom) {
       const title = t('roomEnd.complete', { room: completedRoom.title ?? t(completedRoom.nameKey) });
       const heading = h('h2', { tabindex: -1 }, title);
+      const roomStars = [...new Set(steps.filter((x) => x.room === completedRoom.id && x.family).map((x) => x.family))].reduce((n, f) => n + (save.best[f] ?? 0), 0);
       root.replaceChildren(h('main.screen', null,
         h('header.bar.chapter-navigation', null, hallButton()),
         h('article.sheet.compact.opening.roomend', { 'aria-label': title },
           h('div.opentext', null, heading,
+            h('p.reStars', null, t('roomEnd.stars', { n: roomStars })),
+            nextRoom ? h('p.reNext', null, t('roomEnd.next', { room: nextRoom.title ?? t(nextRoom.nameKey) })) : null,
             h('div.cardrow', null,
               h('button.pill.fwd', { type: 'button', onclick: () => { completedRoom = null; render(); } }, t('roomOpen.continue')))))));
       heading.focus();
@@ -289,7 +294,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       h('span.where', null, roomName),
       fam ? h('span.famtag', null, h('span.fnm', null, familyName(fam)), h('span.slbl', null, t('bar.stars')), starRun(stars), seals ? h('span.sealchip', { 'aria-label': t('index.seals', { n: seals }) }, h('i.seal'), seals) : null) : null,
       s.review ? h('span.revtag', { title: t('review.note') }, t('review.tag')) : null,
-      h(`span.pts${full ? '.full' : ''}`, null, h('b', null, pts), h('span.u', null, t(pts === 1 ? 'points.unitOne' : 'points.unit'))),
+      h(`span.pts${full ? '.full' : ''}`, null, h('b', null, pts), h('span.u', null, t(pts === 1 ? 'points.unitOne' : 'points.unit')), h('span.us', { 'aria-hidden': 'true' }, t(pts === 1 ? 'points.shortOne' : 'points.short'))),
       h('div.hbtns', null,
         h('button.pill.pausebtn', { type: 'button', 'data-ga-ui': 'pause', 'aria-haspopup': 'dialog', onclick: () => game.setPaused(true) }, t('ui.pause')),
         h('button.pill.idxbtn', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }, t('index.open')),

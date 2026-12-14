@@ -7,7 +7,7 @@
    "C4-S001",
    "C4-S007"
   ],
-  "art": "ch4-shelf.webp",
+  "art": "area-ch4.webp",
   "placeholder": false
  },
  {
@@ -18,7 +18,7 @@
    "C4-S008",
    "C4-S022"
   ],
-  "art": "ch4-catalog.webp",
+  "art": "area-ch4.webp",
   "placeholder": false
  },
  {
@@ -29,7 +29,7 @@
    "C4-S023",
    "C4-S039"
   ],
-  "art": "ch4-workshop.webp",
+  "art": "area-ch4.webp",
   "placeholder": false
  },
  {
@@ -40,7 +40,7 @@
    "C4-S040",
    "C4-S053"
   ],
-  "art": "ch4-team.webp",
+  "art": "area-ch4.webp",
   "placeholder": false
  }
 ]

@@ -97,3 +97,24 @@
   .openart { aspect-ratio: 16 / 10; max-height: 30dvh; object-position: 50% 50%; margin: 10px 10px 0; width: calc(100% - 20px); }
   .sheet.compact.opening { top: calc(var(--bar-h) + 10px); bottom: auto; left: 10px; right: 10px; width: auto; max-height: calc(100dvh - var(--bar-h) - 20px); border-radius: var(--r-lg); border-bottom: var(--bw) solid var(--fg); box-shadow: var(--shadow-violet); }
 }
+
+/* visual v2, part 2 */
+/* room-end card: stars and the next room read as two quiet lines */
+.roomend .reStars { font-weight: 800; }
+.roomend .reNext { color: var(--fg-soft); font-weight: 700; }
+.roomend .opentext { gap: 4px; }
+.roomend .opentext .cardrow { margin-top: 8px; }
+
+/* points: "0 pts" on a phone, "0 points" elsewhere */
+.pts .us { display: none; }
+@media (max-width: 600px) {
+  .bar .pts .u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bar .pts .us { display: inline; }
+  .bar .where { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* "More below" has its own strip under the scrolling page; the page ends with room so no line sits under it */
+.morecue { padding: 6px 22px 8px; position: relative; z-index: 1; background: var(--bg); }
+
+/* message bench: room above and below the first capsule for the part tags */
+.capsule.intro { padding-top: 48px; padding-bottom: 60px; }

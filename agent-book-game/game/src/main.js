@@ -147,7 +147,8 @@ async function enterChapter(id) {
     }
     const firstRoom = data.chapter.rooms[0];
     const art = entry.openingArt?.replace(/^art\//, '');
-    const sameOpening = art === firstRoom.art;
+    // Chapter 2's first room is its area, so its opening is that room; every other chapter opens on a chapter card (all rooms share the chapter image since visual v2).
+    const sameOpening = entry.id === 'ch2' && art === firstRoom.art;
     const area = sameOpening ? firstRoom : {
       id: entry.id, art, title: entry.title, count: data.chapter.steps.length, placeholder: !art || firstRoom.placeholder,
       text: `${data.chapter.steps.length} steps in this chapter`,

@@ -41,7 +41,8 @@ test('Chapter 3 ships five rooms and the authored challenge sequence across six 
   assert.equal(entry.openingArt, 'art/area-ch3.webp');
   assert.equal(output('book/index.json').length, 25);
   assert.equal(output('rooms.json').length, 5);
-  assert.deepEqual(output('rooms.json'), rooms.map((room) => ({ ...room, placeholder: false })));
+  // visual v2: every room shows the chapter image instead of the room image named in the coverage map
+  assert.deepEqual(output('rooms.json'), rooms.map((room) => ({ ...room, art: 'area-ch3.webp', placeholder: false })));
   const counts = {};
   for (const step of output('steps.json').filter(({ type }) => type === 'challenge')) {
     counts[step.family] = (counts[step.family] ?? 0) + 1;

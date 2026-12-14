@@ -58,6 +58,7 @@ function tags(ctx, id) {
 }
 
 const intent = (id) => t(`sk.intent.${id}`);
+const wrapDots = (s) => String(s).split(/(?<=\.)/).flatMap((p, i) => (i ? [document.createElement('wbr'), p] : [p])); // IDs may break after a dot
 const spineVal = (v) => (v === null ? t('sk.val.pile') : v);
 const bodyVal = (v) => t(`sk.val.${keyOf(BODY, v)}`);
 const refVal = (v) => t(`sk.val.${keyOf(REF, v)}`);
@@ -126,7 +127,7 @@ function desk(game) {
   const tile = (i, id, cls, name, sub, action, aria, inside, extra = null) => {
     const live = held?.item === i;
     return h(`${live ? 'button' : 'div'}.sk-tile.${cls}${live ? '.live' : ''}${inside ? '.full' : ''}`, { type: live ? 'button' : null, 'data-sk': `t-${id}`, 'data-ga-action': live ? action : null, 'aria-label': live ? aria : null },
-      h('b.sk-tname', null, name), sub ? h('span.sk-tsub', null, sub) : null, extra, inside ? item(i, name) : null);
+      h('b.sk-tname', null, wrapDots(name)), sub ? h('span.sk-tsub', null, sub) : null, extra, inside ? item(i, name) : null);
   };
   const station = (i, ...targets) => h('section.sk-st', { 'aria-label': t(`sk.cap.${i}`) }, h('h3.sk-cap', null, t(`sk.cap.${i}`)),
     h('div.sk-row', null, floor(i), h('div.sk-targets', null, ...targets)));

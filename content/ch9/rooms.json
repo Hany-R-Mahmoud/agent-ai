@@ -7,7 +7,7 @@
       "C9-S001",
       "C9-S011"
     ],
-    "art": "ch9-signaldesk.webp",
+    "art": "area-ch9.webp",
     "placeholder": false
   },
   {
@@ -18,7 +18,7 @@
       "C9-S012",
       "C9-S022"
     ],
-    "art": "ch9-rulesdesk.webp",
+    "art": "area-ch9.webp",
     "placeholder": false
   },
   {
@@ -29,7 +29,7 @@
       "C9-S023",
       "C9-S041"
     ],
-    "art": "ch9-workshop.webp",
+    "art": "area-ch9.webp",
     "placeholder": false
   },
   {
@@ -40,7 +40,7 @@
       "C9-S042",
       "C9-S049"
     ],
-    "art": "ch9-loopyard.webp",
+    "art": "area-ch9.webp",
     "placeholder": false
   },
   {
@@ -51,7 +51,7 @@
       "C9-S050",
       "C9-S065"
     ],
-    "art": "ch9-gateroom.webp",
+    "art": "area-ch9.webp",
     "placeholder": false
   }
 ]

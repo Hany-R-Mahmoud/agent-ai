@@ -1440,35 +1440,163 @@
   ],
   "outside": [
     {
-      "path": "art/area-ch2.webp",
+      "path": "art/area-ch1.webp",
       "kind": "background",
       "size": {
-        "w": 1600,
-        "h": 1200
+        "w": 1200,
+        "h": 900
       },
-      "use": "room backdrop for \"entry\" (stage.js) and area opening card (chapter 2, room-open.js)",
+      "use": "chapter 1 opening card and every room opening in that chapter (room-open.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
-      "path": "art/cast-clerk.webp",
-      "kind": "sprite",
+      "path": "art/area-ch10.webp",
+      "kind": "background",
       "size": {
-        "w": 900,
-        "h": 1200
+        "w": 1200,
+        "h": 900
       },
-      "use": "the Clerk at the hatch",
+      "use": "chapter 10 opening card and every room opening in that chapter (room-open.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
+      }
+    },
+    {
+      "path": "art/area-ch2.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "chapter 2 opening card and every room opening in that chapter (room-open.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
+      }
+    },
+    {
+      "path": "art/area-ch3.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "chapter 3 opening card and every room opening in that chapter (room-open.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
+      }
+    },
+    {
+      "path": "art/area-ch4.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "chapter 4 opening card and every room opening in that chapter (room-open.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
+      }
+    },
+    {
+      "path": "art/area-ch5.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "chapter 5 opening card and every room opening in that chapter (room-open.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
+      }
+    },
+    {
+      "path": "art/area-ch6.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "chapter 6 opening card and every room opening in that chapter (room-open.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
+      }
+    },
+    {
+      "path": "art/area-ch7.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "chapter 7 opening card and every room opening in that chapter (room-open.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
+      }
+    },
+    {
+      "path": "art/area-ch8.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "chapter 8 opening card and every room opening in that chapter (room-open.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
+      }
+    },
+    {
+      "path": "art/area-ch9.webp",
+      "kind": "background",
+      "size": {
+        "w": 1200,
+        "h": 900
+      },
+      "use": "chapter 9 opening card and every room opening in that chapter (room-open.js)",
+      "source": {
+        "kind": "owner-authorized",
+        "license": "LicenseRef-Owner-Authorized",
+        "holder": "Project owner",
+        "scope": "private",
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -1478,13 +1606,13 @@
         "w": 1200,
         "h": 900
       },
-      "use": "room backdrop for \"close\" (stage.js), opening card (room-open.js), and chapter end screen (chapter-end.js)",
+      "use": "chapter-complete screen (chapter-end.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {
@@ -1536,131 +1664,19 @@
       }
     },
     {
-      "path": "art/key-art-tall.webp",
-      "kind": "background",
-      "size": {
-        "w": 1080,
-        "h": 1920
-      },
-      "use": "title screen, phone",
-      "source": {
-        "kind": "owner-authorized",
-        "license": "LicenseRef-Owner-Authorized",
-        "holder": "Project owner",
-        "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
-      }
-    },
-    {
       "path": "art/key-art.webp",
       "kind": "background",
       "size": {
-        "w": 1600,
-        "h": 1200
-      },
-      "use": "title screen, wide",
-      "source": {
-        "kind": "owner-authorized",
-        "license": "LicenseRef-Owner-Authorized",
-        "holder": "Project owner",
-        "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
-      }
-    },
-    {
-      "path": "art/part-api.webp",
-      "kind": "background",
-      "size": {
         "w": 1200,
         "h": 900
       },
-      "use": "room backdrop for \"api\" (stage.js) and opening card of part \"api\" (room-open.js)",
+      "use": "title screen art beside (desktop) or above (phone) the card (app.js)",
       "source": {
         "kind": "owner-authorized",
         "license": "LicenseRef-Owner-Authorized",
         "holder": "Project owner",
         "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
-      }
-    },
-    {
-      "path": "art/part-cache.webp",
-      "kind": "background",
-      "size": {
-        "w": 1200,
-        "h": 900
-      },
-      "use": "room backdrop for \"cache\" (stage.js) and opening card of part \"cache\" (room-open.js)",
-      "source": {
-        "kind": "owner-authorized",
-        "license": "LicenseRef-Owner-Authorized",
-        "holder": "Project owner",
-        "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
-      }
-    },
-    {
-      "path": "art/part-compression.webp",
-      "kind": "background",
-      "size": {
-        "w": 1200,
-        "h": 900
-      },
-      "use": "room backdrop for \"compression\" (stage.js) and opening card of part \"compression\" (room-open.js)",
-      "source": {
-        "kind": "owner-authorized",
-        "license": "LicenseRef-Owner-Authorized",
-        "holder": "Project owner",
-        "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
-      }
-    },
-    {
-      "path": "art/part-prompts.webp",
-      "kind": "background",
-      "size": {
-        "w": 1200,
-        "h": 900
-      },
-      "use": "room backdrop for \"prompts\" (stage.js) and opening card of part \"prompts\" (room-open.js)",
-      "source": {
-        "kind": "owner-authorized",
-        "license": "LicenseRef-Owner-Authorized",
-        "holder": "Project owner",
-        "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
-      }
-    },
-    {
-      "path": "art/part-skills.webp",
-      "kind": "background",
-      "size": {
-        "w": 1200,
-        "h": 900
-      },
-      "use": "room backdrop for \"skills\" (stage.js) and opening card of part \"skills\" (room-open.js)",
-      "source": {
-        "kind": "owner-authorized",
-        "license": "LicenseRef-Owner-Authorized",
-        "holder": "Project owner",
-        "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
-      }
-    },
-    {
-      "path": "art/part-status.webp",
-      "kind": "background",
-      "size": {
-        "w": 1200,
-        "h": 900
-      },
-      "use": "room backdrop for \"status\" (stage.js) and opening card of part \"status\" (room-open.js)",
-      "source": {
-        "kind": "owner-authorized",
-        "license": "LicenseRef-Owner-Authorized",
-        "holder": "Project owner",
-        "scope": "private",
-        "evidence": "Gate 4 feedback & THIRD_PARTY_NOTICES.md: generated via an AI agent by the project owner, delivered on 2026-12-11 and authorized as LicenseRef-Owner-Authorized (scope: private)"
+        "evidence": "Visual v2: drawn with an AI image tool by the project owner from docs/visual-assets-prompts-v2.md, delivered 2026-12-14 (clerks-hatch-v2-all-12.zip), converted to 1200x900 WebP; authorized as LicenseRef-Owner-Authorized (scope: private)"
       }
     },
     {

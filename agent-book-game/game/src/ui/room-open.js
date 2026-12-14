@@ -3,8 +3,7 @@
 import { h } from './dom.js';
 import { t } from '../i18n.js';
 
-// File sizes as delivered: the area image is 1600x1200, every part image 1200x900. CSS only fits them (object-fit), the files are never cropped.
-const SIZE = { 'area-ch2.webp': [1600, 1200] };
+// Every image is 1200x900 (visual v2). CSS only fits them (object-fit), the files are never cropped.
 
 // The room whose opening is due for game state `s`, or null. A `?step=` run, a resumed page and a finished step never get one.
 export function openingFor(chapter, s) {
@@ -18,7 +17,7 @@ export function roomOpening(chapter, room, onContinue, { focusHeading = false, a
   const go = (e) => { e?.stopPropagation?.(); onContinue(room.id); };
   const n = room.count ?? chapter.steps.filter((x) => x.room === room.id).length;
   const title = room.title ?? t(room.nameKey);
-  const [width, height] = SIZE[room.art] ?? [1200, 900];
+  const [width, height] = [1200, 900];
   const btn = h('button.openleaf', { type: 'button', 'data-primary': '', onclick: go }, t('roomOpen.continue'));
   const heading = h('h2', { tabindex: focusHeading ? -1 : null }, title);
   const el = h(`article.sheet.compact.opening${focusHeading && room.placeholder ? '.area-placeholder' : ''}`, { 'aria-label': title },

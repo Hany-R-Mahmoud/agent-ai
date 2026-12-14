@@ -21,29 +21,14 @@
 }
 
 .book-hall-list {
-  position: relative;
-  overflow: hidden;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   padding: 18px;
   list-style: none;
+  border: var(--bw) solid var(--fg);
   border-radius: var(--r-lg);
-  background: var(--bg) center / cover no-repeat;
-}
-
-.book-hall-list::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 253, 245, 0.64);
-  backdrop-filter: blur(2px) saturate(0.7);
-  pointer-events: none;
-}
-
-.book-hall-list > li {
-  position: relative;
-  z-index: 1;
+  background: var(--bg);
 }
 
 .book-hall-tile {
@@ -148,4 +133,6 @@ button.book-hall-tile:hover {
 
 @media (max-width: 600px) {
   .book-hall-list { grid-template-columns: minmax(0, 1fr); }
+  /* a fade at the foot of the viewport says the list goes on */
+  .book-hall::after { content: ""; display: block; position: sticky; bottom: calc(-1 * max(24px, env(safe-area-inset-bottom))); height: 36px; margin-top: 8px; background: linear-gradient(to bottom, transparent, var(--fg)); pointer-events: none; }
 }

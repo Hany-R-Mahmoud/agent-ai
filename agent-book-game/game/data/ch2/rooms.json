@@ -15,7 +15,7 @@
    "S003",
    "S011"
   ],
-  "art": "part-api.webp"
+  "art": "area-ch2.webp"
  },
  {
   "id": "cache",
@@ -24,7 +24,7 @@
    "S012",
    "S028"
   ],
-  "art": "part-cache.webp"
+  "art": "area-ch2.webp"
  },
  {
   "id": "prompts",
@@ -33,7 +33,7 @@
    "S029",
    "S043"
   ],
-  "art": "part-prompts.webp"
+  "art": "area-ch2.webp"
  },
  {
   "id": "skills",
@@ -42,7 +42,7 @@
    "S044",
    "S052"
   ],
-  "art": "part-skills.webp"
+  "art": "area-ch2.webp"
  },
  {
   "id": "status",
@@ -51,7 +51,7 @@
    "S053",
    "S061"
   ],
-  "art": "part-status.webp"
+  "art": "area-ch2.webp"
  },
  {
   "id": "compression",
@@ -60,7 +60,7 @@
    "S062",
    "S073"
   ],
-  "art": "part-compression.webp"
+  "art": "area-ch2.webp"
  },
  {
   "id": "close",

@@ -29,14 +29,11 @@
   .sheet.ruling .page > :not(.clerkrule) { animation: ruletext .25s ease .25s both; } /* the Clerk answers first, then the words */
 }
 /* lab: the Clerk's note and the tube fill the band beside the portrait */
-@media (min-width: 601px) { .hatch.lab .ticket.say { width: 380px; } }
 @media (max-width: 600px) {
   .cwin.mood-wrong::after, .cwin.mood-win::after { width: 34px; height: 34px; font-size: var(--fs-md); }
   .clerkrule { width: 84px; height: 104px; margin: 0 0 8px; }
   .clerkrule .clerk { width: 76px; height: 100px; }
   .clerkrule::after { width: 30px; height: 30px; font-size: var(--fs-base); }
-  .hatch.lab .tube { display: none; }
-  .hatch.lab .ticket.say { height: auto; max-height: 220px; font-size: var(--fs-sm); }
 }
 
 /* gentle motion: a panel eases in over .3 s; nothing loops (the lamp glow is in stage.js) */

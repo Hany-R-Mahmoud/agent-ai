@@ -7,7 +7,7 @@
       "C10-S001",
       "C10-S010"
     ],
-    "art": "ch10-contextdesk.webp",
+    "art": "area-ch10.webp",
     "placeholder": false
   },
   {
@@ -18,7 +18,7 @@
       "C10-S011",
       "C10-S017"
     ],
-    "art": "ch10-archive.webp",
+    "art": "area-ch10.webp",
     "placeholder": false
   },
   {
@@ -29,7 +29,7 @@
       "C10-S018",
       "C10-S025"
     ],
-    "art": "ch10-peerstudio.webp",
+    "art": "area-ch10.webp",
     "placeholder": false
   },
   {
@@ -40,7 +40,7 @@
       "C10-S026",
       "C10-S039"
     ],
-    "art": "ch10-managerhall.webp",
+    "art": "area-ch10.webp",
     "placeholder": false
   },
   {
@@ -51,7 +51,7 @@
       "C10-S040",
       "C10-S047"
     ],
-    "art": "ch10-meshpost.webp",
+    "art": "area-ch10.webp",
     "placeholder": false
   },
   {
@@ -62,7 +62,7 @@
       "C10-S048",
       "C10-S081"
     ],
-    "art": "ch10-faultdesk.webp",
+    "art": "area-ch10.webp",
     "placeholder": false
   }
 ]

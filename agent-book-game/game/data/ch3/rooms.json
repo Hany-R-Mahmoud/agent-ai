@@ -7,7 +7,7 @@
    "C3-S001",
    "C3-S015"
   ],
-  "art": "ch3-memory.webp",
+  "art": "area-ch3.webp",
   "placeholder": false
  },
  {
@@ -18,7 +18,7 @@
    "C3-S016",
    "C3-S018"
   ],
-  "art": "ch3-privacy.webp",
+  "art": "area-ch3.webp",
   "placeholder": false
  },
  {
@@ -29,7 +29,7 @@
    "C3-S019",
    "C3-S028"
   ],
-  "art": "ch3-retrieval.webp",
+  "art": "area-ch3.webp",
   "placeholder": false
  },
  {
@@ -40,7 +40,7 @@
    "C3-S029",
    "C3-S036"
   ],
-  "art": "ch3-library.webp",
+  "art": "area-ch3.webp",
   "placeholder": false
  },
  {
@@ -51,7 +51,7 @@
    "C3-S037",
    "C3-S058"
   ],
-  "art": "ch3-evidence.webp",
+  "art": "area-ch3.webp",
   "placeholder": false
  }
 ]
