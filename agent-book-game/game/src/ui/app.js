@@ -14,7 +14,6 @@ import { questionSheet } from './question.js';
 import { labCard } from './lab-card.js';
 import { creditsView } from './credits.js';
 import { chapterEnd } from './chapter-end.js';
-import { createStage } from './stage.js';
 import { authoredRules } from '../engine/authored.js';
 
 // Owner art, shown as delivered (decorative: the title and the Clerk's lines say what is on screen).
@@ -22,7 +21,7 @@ import { authoredRules } from '../engine/authored.js';
 export const loadNotes = (base) => fetchJson(`${base}book/footnotes.json`);
 const LETTER = { read: 'r', challenge: 'b', lab: 'l', question: 'q' };
 
-export function mount(root, game, { notes = {}, questions = [], labStars = {}, onHall, lastChapter = false } = {}) {
+export function mount(root, game, { notes = {}, questions = [], labStars = {}, onHall, lastChapter = false, openingArt = null } = {}) {
   const { chapter, readSave } = game;
   game.setQuestions(questions); // the thought questions (Spec 6a); the machine takes their related units from it
   const controller = new AbortController();
@@ -48,9 +47,6 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
 
   // Report Clerk reactions to the harness. The visible portrait changes pose only on a ruling.
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const phoneMedia = matchMedia('(max-width: 600px)');
-  const stage = createStage();
-  stage.warm(chapter.rooms.filter((r) => !r.placeholder).map((r) => `art/${r.art}`));
   let actorRev = 0;
   let actorAction = null;
   let actorPose = 'work';
@@ -82,7 +78,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   });
   window.__GA_LIFE__ = () => {
     const world = root.querySelector('[data-ga-world]');
-    const img = root.querySelector('.window .clerk');
+    const img = root.querySelector('.cwin .clerk');
     if (!world || !img || !img.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true })) return { actors: [] };
     const wr = world.getBoundingClientRect();
     const cr = img.getBoundingClientRect();
@@ -171,7 +167,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     if (signal.aborted) return;
     const s = game.state;
     const key = `${s.phase}:${s.step}`;
-    const benchScroll = key === lastKey ? root.querySelector('.work-desk')?.scrollTop : 0;
+    const benchScroll = key === lastKey ? root.querySelector('.deskwork')?.scrollTop : 0;
     if (s.step !== prevStep) {
       prevStep = s.step;
       completedRoom = null;
@@ -210,8 +206,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     }
     warm();
     root.replaceChildren(s.phase === 'title' ? titleView() : roomView(s));
-    if (benchScroll) root.querySelector('.work-desk')?.scrollTo(0, benchScroll);
-    stage.sync();
+    if (benchScroll) root.querySelector('.deskwork')?.scrollTo(0, benchScroll);
     reader?.layout();
     if (s.family) plugins[s.family].after?.(root, game);
     if (s.family && s.phase === 'bench') markDrag(root, drags[s.family]);
@@ -227,16 +222,16 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   }
 
   function titleView() {
-    const file = phoneMedia.matches ? 'art/key-art-tall.webp' : 'art/key-art.webp';
-    stage.setScene({ file, roomId: 'title', focalTop: 0.12 });
+    const file = 'art/key-art.webp'; // one image for both sizes, inside a frame beside (desktop) or above (phone) the card
     return h('main.screen.title', { 'data-ga-world': '', 'data-room': 'title', 'data-room-art': file },
-      stage.canvas,
       onHall ? h('header.bar.chapter-navigation', null, hallButton()) : null,
-      h('section.plate', null,
-        h('span.area', null, t('title.area')), h('span.eyebrow', { 'data-ga-copy': 'subtitle' }, t('subtitle')), h('h1', { 'data-ga-copy': 'title' }, t('title')), h('span.src', null, t('title.source')),
-        h('div.lampline', { 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div.lamp'))),
-        h('p.how', { 'data-ga-goal': '' }, t('title.how')),
-        h('button.go', { type: 'button', 'data-primary': '', 'data-ga-action': 'start', 'data-ga-prompt': 'start', 'data-ga-ui': 'start' }, t('title.go'))),
+      h('div.titlewrap', null,
+        h('figure.keyframe', { 'aria-hidden': 'true' }, h('img.keyimg', { src: file, alt: '' })),
+        h('section.plate', null,
+          h('span.area', null, t('title.area')), h('span.eyebrow', { 'data-ga-copy': 'subtitle' }, t('subtitle')), h('h1', { 'data-ga-copy': 'title' }, t('title')), h('span.src', null, t('title.source')),
+          h('div.lampline', { 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div.lamp'))),
+          h('p.how', { 'data-ga-goal': '' }, t('title.how')),
+          h('button.go', { type: 'button', 'data-primary': '', 'data-ga-action': 'start', 'data-ga-prompt': 'start', 'data-ga-ui': 'start' }, t('title.go')))),
       h('button.pill.credbtn', { type: 'button', 'data-credits': '', onclick: () => showCredits(true) }, t('credits.title')));
   }
 
@@ -247,35 +242,30 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     const hasTask = t(taskKey) !== taskKey;
     const rawAsk = c ? (plugins[s.family]?.ask?.(c) ?? c.ask) : '';
     const ask = c ? (authoredRules(c) && c.ask ? rawAsk : hasTask ? t(taskKey) : rawAsk.split(/(?<=[.?!]) /)[0]) : '';
-    return h('div.ticket', null,
+    return h('div.slipnote', null,
       h('small', null, h('span.cs', null, t('bench.customer'), s.nCases > 1 ? ' · ' : ''), s.nCases > 1 ? t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases }) : ''),
       ask, c.synthetic || c.Note ? h('span.eg', null, t('example.data')) : null);
   }
 
-  function hatch(s) {
+  function band(s) {
     const bench = s.phase === 'bench' || s.phase === 'ruling';
     const here = chapter.rooms.findIndex((r) => r.steps && steps.find((x) => x.step === s.step)?.room === r.id);
     // The Clerk changes pose when answering a ruling (art.css).
     const mood = s.phase === 'ruling' ? (s.result.ok ? '.mood-win' : '.mood-wrong') : '';
-    const nodes = [
-      h(`div.window${mood}`, null, mascot(root)),
-      h('div.sill', null, h('div.pile')),
-    ];
-    if (bench) {
-      nodes.push(
-        progress(s) ? h('p.pnote', null, progress(s)) : null,
-        h('div.pipe'), h('div.tube', { 'aria-hidden': 'true' }, h(`div.lamp${s.phase === 'ruling' && s.result.ok ? '' : '.dark'}`)),
-        h('span.lampcap.l2', null, t('bench.lampsHelp')),
-        h('div.lamps', { role: 'img', 'aria-label': `${t('bench.lamps')} ${s.lamps} / ${LAMPS}` }, ...Array.from({ length: LAMPS }, (_, i) => h(`div.lamp${i < s.lamps ? '' : '.dark'}`))),
-        s.stake ? h('span.coldmark', null, t('bench.cold')) : null); // the stake this bench opened with, not the mark a wrong commit just lit
-    }
-    // a lab has no capsule: the Clerk's note and the tube fill the band beside the portrait (desktop; a phone keeps the bare hatch)
-    if (s.phase === 'lab') {
-      const lab = game.labs.find((l) => l.id === steps.find((x) => x.step === s.step)?.lab);
-      nodes.push(h('div.ticket.say', null, t(lab?.url ? 'lab.note' : 'lab.nocode')), h('div.pipe'), h('div.tube', { 'aria-hidden': 'true' }, h('div.lamp')));
-    }
-    nodes.push(h('div.hallmap', { 'aria-hidden': 'true' }, h('span', null, t('bench.hall')), ...chapter.rooms.map((r, i) => h(`div.lamp${game.roomLit(r.id) ? '' : '.dark'}${i === here ? '.here' : ''}${sealsOfRoom(steps, save, r.id) ? '.sealed' : ''}`))));
-    return h(`section.hatch${bench ? '.work' : ''}${bench && progress(s) ? '.note' : ''}${s.phase === 'lab' ? '.lab' : ''}`, { 'aria-label': t('title.name') }, ...nodes);
+    const lab = s.phase === 'lab' ? game.labs.find((l) => l.id === steps.find((x) => x.step === s.step)?.lab) : null;
+    const note = bench ? progress(s) : null;
+    // one compact status band: the Clerk, the customer slip (or a lab's note), the lamps and the hall map
+    return h(`section.band${bench ? '.work' : ''}${s.phase === 'lab' ? '.lab' : ''}`, { 'aria-label': t('title.name') },
+      h(`div.cwin${mood}`, null, mascot(root)),
+      h('div.bmid', null,
+        bench ? customerSlip(s) : null,
+        s.phase === 'lab' ? h('div.slipnote.say', null, t(lab?.url ? 'lab.note' : 'lab.nocode')) : null,
+        note || (bench && s.stake) ? h('div.bnotes', null, note ? h('p.pnote', null, note) : null,
+          bench && s.stake ? h('span.bcold', null, t('bench.cold')) : null) : null), // the stake this bench opened with, not the mark a wrong commit just lit
+      h('div.bside', null,
+        bench ? h('div.blamps', { role: 'img', 'aria-label': `${t('bench.lamps')} ${s.lamps} / ${LAMPS}` }, ...Array.from({ length: LAMPS }, (_, i) => h(`div.lamp${i < s.lamps ? '' : '.dark'}`))) : null,
+        bench ? h('span.lampnote', null, t('bench.lampsHelp')) : null,
+        h('div.bmap', { 'aria-hidden': 'true' }, h('span', null, t('bench.hall')), ...chapter.rooms.map((r, i) => h(`div.lamp${game.roomLit(r.id) ? '' : '.dark'}${i === here ? '.here' : ''}${sealsOfRoom(steps, save, r.id) ? '.sealed' : ''}`)))));
   }
 
   // A bench of several capsules: the stars earned so far, and when the challenge point is given (all capsules checked), not per capsule.
@@ -345,23 +335,27 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     const st = steps.find((x) => x.step === s.step);
     const roomMeta = chapter.rooms.find((r) => r.id === st.room);
     const roomName = roomMeta.title ?? t(roomMeta.nameKey);
-    const roomArt = roomMeta.placeholder ? null : `art/${roomMeta.art}`;
-    stage.setScene({ file: roomArt, roomId: roomMeta.id, focalTop: 0.38 });
     const plug = plugins[s.family];
+    const due = openingFor(chapter, s);
+    // While a leaflet, question, index or opening sheet is open nothing but the bar and the rail is drawn behind it: a flat surround
+    const bare = !game.paused && (Boolean(due) || indexOpen || ((s.phase === 'read' || s.phase === 'question') && sheetOpen));
     let desk;
-    if (s.phase === 'bench' || s.phase === 'ruling') {
+    if (bare) desk = h('section.desk');
+    else if (s.phase === 'bench' || s.phase === 'ruling') {
       desk = plug.desk(game);
       desk.classList.add('work-desk');
-      desk.prepend(customerSlip(s));
+      // the work area scrolls on its own; the hint, Probe and Send stay in a footer above the step rail
+      const kids = [...desk.children];
+      const foot = kids.filter((el) => el.matches('.hint, .lever, .probeslip'));
+      desk.replaceChildren(h('div.deskwork', null, ...kids.filter((el) => !foot.includes(el))), h('div.deskfoot', null, ...foot));
     }
     else if (s.phase === 'lab' || s.phase === 'soon') desk = h('section.desk', null, card(s));
-    else desk = h('section.desk', null, h('div.capsule.empty'), !sheetOpen ? h('button.openleaf', { type: 'button', onclick: () => { sheetOpen = true; render(); } }, t(s.phase === 'question' ? 'question.open' : 'read.open', { step: st.step, title: st.heading })) : null);
+    else desk = h('section.desk', null, !sheetOpen ? h('button.openleaf', { type: 'button', onclick: () => { sheetOpen = true; render(); } }, t(s.phase === 'question' ? 'question.open' : 'read.open', { step: st.step, title: st.heading })) : null);
     const room = h('div.room', null,
       bar(s, st, roomName),
-      hatch(s), desk, rail(s));
-    const main = h('main.screen.bench', { 'data-ga-world': '', 'data-room': roomMeta.id, 'data-room-art': roomArt }, stage.canvas, room);
+      bare ? null : band(s), desk, rail(s));
+    const main = h('main.screen.bench', { 'data-ga-world': '', 'data-room': roomMeta.id }, room);
     let overlay = null;
-    const due = openingFor(chapter, s);
     if (game.paused) {
       overlay = h('article.sheet.compact.pausesheet', { 'aria-labelledby': 'pause-title' },
         h('header', null, h('h2#pause-title', null, t('ui.pausedTitle'))),
@@ -369,7 +363,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
           h('button.tab.next', { type: 'button', 'data-primary': '', 'data-ga-ui': 'resume', onclick: () => game.setPaused(false) }, t('ui.resume')),
           h('button.pill.resetbtn', { type: 'button', 'data-ga-ui': 'reset', onclick: () => { if (window.__GA__?.reset) window.__GA__.reset(s.seed); else game.reset(1); } }, t('ui.restart'))));
     } else if (due) {
-      openUi = roomOpening(chapter, due, (roomId) => { if (!game.act('continue')) { game.markRoomOpened(roomId); render(); } });
+      openUi = roomOpening(chapter, due, (roomId) => { if (!game.act('continue')) { game.markRoomOpened(roomId); render(); } }, { art: openingArt });
       // Continue is the one live action while the opening is up (game.legal says so); the first room's opening carries the title/goal context for first-screen checks
       const go = openUi.el.querySelector('.openleaf');
       go.dataset.gaAction = go.dataset.gaPrompt = 'continue';
@@ -424,7 +418,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       }
       main.classList.toggle('livebar', bar);
       main.classList.toggle('pausebar', !bar && (keepBar || Boolean(onHall)));
-      main.append(h('div.dim'), overlay);
+      main.append(bare ? null : h('div.dim'), overlay); // nothing to dim behind a bare surround
     }
     if (!s.saved) main.append(h('p.notsaved', { role: 'status' }, t('save.failed')));
     return main;
@@ -573,12 +567,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   // drags on every bench: ui/drag.js plays the same action ids as tap-pick then tap-drop (descriptors in benches/index.js)
   initDrag({ root, game, drags, signal, onDrag: () => { swallow = Date.now() + 60; } });
   addEventListener('resize', () => {
-    if (game.state.phase === 'title') {
-      const file = phoneMedia.matches ? 'art/key-art-tall.webp' : 'art/key-art.webp';
-      stage.setScene({ file, roomId: 'title', focalTop: 0.12 });
-      stage.sync();
-      return;
-    }
+    if (game.state.phase === 'title') return; // the title is laid out by CSS alone
     if (document.activeElement?.tagName !== 'TEXTAREA') render();
   }, { signal }); // a phone keyboard resizes the window: keep the typing
 
@@ -603,7 +592,6 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     stopAct();
     stopRender();
     clearTimeout(stampTimer);
-    stage.destroy();
     reader?.dispose();
     delete window.__GA_LIFE__;
     root.replaceChildren();

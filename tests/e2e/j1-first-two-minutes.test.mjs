@@ -105,7 +105,7 @@ test('J1 phone 390x844: book hall to the S007 ruling and a retry', { timeout: 12
   await ruling.waitFor({ state: 'detached' });
   await page.locator('.lever').waitFor();
   await assertFits(page, 'retry capsule');
-  assert.match(await page.locator('.hatch .lamps').getAttribute('aria-label'), /2 \/ 3/, 'a wrong Send burnt one lamp');
+  assert.match(await page.locator('.band .blamps').getAttribute('aria-label'), /2 \/ 3/, 'a wrong Send burnt one lamp');
   assert.deepEqual(errors, [], 'no console or page errors');
   console.log(`# J1 rule="${rule}" bookLines="${lines}" frames=${JSON.stringify(seenFrames)}`);
   await ctx.close();

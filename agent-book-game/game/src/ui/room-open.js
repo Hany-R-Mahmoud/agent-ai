@@ -13,7 +13,8 @@ export function openingFor(chapter, s) {
   return room && !(s.seenRooms ?? []).includes(room.id) ? room : null;
 }
 
-export function roomOpening(chapter, room, onContinue, { focusHeading = false } = {}) {
+// `art`: the picture to frame; rooms have none of their own, so a room opening shows the chapter's opening image (a path under the game folder).
+export function roomOpening(chapter, room, onContinue, { focusHeading = false, art = null } = {}) {
   const go = (e) => { e?.stopPropagation?.(); onContinue(room.id); };
   const n = room.count ?? chapter.steps.filter((x) => x.room === room.id).length;
   const title = room.title ?? t(room.nameKey);
@@ -22,8 +23,8 @@ export function roomOpening(chapter, room, onContinue, { focusHeading = false } 
   const heading = h('h2', { tabindex: focusHeading ? -1 : null }, title);
   const el = h(`article.sheet.compact.opening${focusHeading && room.placeholder ? '.area-placeholder' : ''}`, { 'aria-label': title },
     // The first room (the area opening) loads at once; later openings load lazily.
-    room.placeholder ? h('div.openart', { 'aria-hidden': 'true' })
-      : h('img.openart', { src: `art/${room.art}`, width, height, alt: title, loading: focusHeading || room === chapter.rooms[0] ? null : 'lazy' }),
+    room.placeholder && !art ? h('div.openart', { 'aria-hidden': 'true' })
+      : h('img.openart', { src: art ?? `art/${room.art}`, width, height, alt: title, loading: focusHeading || room === chapter.rooms[0] ? null : 'lazy' }),
     h('div.opentext', null,
       focusHeading && room.art === 'area-ch2.webp' ? h('div.opencopy', null,
         h('span.eyebrow', null, t('subtitle')), h('p.opencopy-t', null, t('title'))) : null,

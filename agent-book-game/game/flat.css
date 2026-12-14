@@ -1,0 +1,99 @@
+/* Visual v2, part 1 (2026-12-14): flat work screens. Pictures live only inside frames (title, chapter and room openings, chapter end).
+   Loaded last. The room's status band, the bench's work area and footer, the framed title and the framed opening image are defined here; values come from tokens.css. */
+:root { --band-h: 126px; }
+@media (max-width: 600px) { :root { --band-h: 100px; } }
+
+/* flat ground on every work screen */
+.screen, .screen .room { background: var(--bg); }
+.rail { background: var(--bg); border-top: var(--bw) solid var(--line-soft); }
+
+/* status band: the Clerk, the customer slip with its notes, the lamps and the hall map in one row */
+.band { flex: none; position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 18px; min-height: var(--band-h); padding: 6px 24px; border-bottom: var(--bw) solid var(--line-soft); }
+.cwin { position: relative; width: 112px; height: 112px; overflow: hidden; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+.cwin .clerk { position: absolute; }
+.bmid { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.slipnote { width: fit-content; max-width: 100%; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-leaf); box-shadow: var(--shadow-sm); padding: 3px 12px 4px; font-size: var(--fs-read); line-height: 1.2; }
+.slipnote small { display: block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-soft); line-height: 1.15; }
+.bnotes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.bnotes .pnote { margin: 0; }
+.bcold { background: var(--muted); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 0 12px; font-size: var(--fs-xs); font-weight: 700; }
+.bside { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.blamps { display: flex; gap: 6px; padding: 3px 8px; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-full); box-shadow: var(--shadow-sm); }
+.blamps .lamp { width: 32px; height: 32px; }
+.lampnote { font-size: var(--fs-xs); font-weight: 700; line-height: 1.15; text-align: right; }
+.bmap { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); font-weight: 700; background: var(--tag-scrim); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 2px 12px; box-shadow: var(--shadow-sm); }
+.bmap .lamp { width: 18px; height: 18px; box-shadow: none; }
+.bmap .lamp::after { display: none; }
+.bmap .here { background: var(--violet-deep); border-style: solid; box-shadow: 0 0 0 2px var(--violet-tint), 0 0 0 4px var(--fg); }
+.bmap .lamp.sealed::before { width: 10px; height: 10px; border-width: 2px; right: -6px; top: -6px; }
+.band:not(.work) .bmid:empty { display: none; }
+.band .slipnote .eg { margin-left: 8px; }
+@media (min-width: 900px) {
+  :root .slipnote small, :root .bcold, :root .lampnote, :root .bmap { font-size: var(--fs-read); }
+}
+@media (max-width: 899px) { .lampnote { display: none; } }
+@media (max-width: 600px) {
+  .band { grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 2px 10px; padding: 6px 8px; }
+  .cwin { grid-row: 1 / span 2; width: 76px; height: 76px; border-radius: var(--r-md); align-self: start; margin-top: 2px; }
+  .slipnote { font-size: var(--fs-sm); line-height: 1.12; padding: 1px 8px 2px; }
+  .slipnote small { font-size: 12px; letter-spacing: .02em; }
+  .bnotes { display: none; }
+  .bside { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+  .blamps { gap: 4px; padding: 2px 6px; }
+  .blamps .lamp { width: 22px; height: 22px; }
+  .bmap { padding: 3px 8px; gap: 6px; }
+  .bmap > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bmap .lamp { width: 12px; height: 12px; }
+  .band:not(.work) .bside { grid-column: 2; }
+}
+
+/* the work desk: the work area scrolls on its own; the hint, Probe and Send sit in a footer that stays above the step rail */
+.screen .desk.work-desk, .screen .desk.work-desk.sort-desk { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
+.deskwork { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 12px 36px 18px; }
+.deskwork > .capsule { max-height: none; margin-right: 8px; }
+.deskfoot { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding: 8px 36px 10px; background: var(--bg); border-top: var(--bw) solid var(--line-soft); }
+.deskfoot > .probeslip { grid-row: 1; grid-column: 1 / -1; position: static; width: auto; max-height: 120px; overflow-y: auto; margin: 0 0 8px; }
+.deskfoot > .hint { grid-row: 2; grid-column: 1; align-self: center; }
+.deskfoot > .lever { grid-row: 2; grid-column: 2; position: relative; align-self: center; width: auto; min-width: 128px; height: var(--tap); padding: 0 18px 0 62px; background: var(--violet-deep); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-pop); }
+.deskfoot > .lever:disabled { background: var(--muted); border-style: dashed; box-shadow: none; cursor: default; }
+.deskfoot > .lever:disabled .lbl { color: var(--fg-soft); }
+.deskfoot > .lever:disabled .slot-line { background: var(--fg-soft); }
+.deskfoot .lever .lever-art { position: absolute; left: 8px; top: 10px; width: 46px; height: 22px; border: 0; background: none; box-shadow: none; }
+.deskfoot .lever .slot-line { left: 2px; top: 7px; width: 42px; height: 9px; background: var(--on-accent); }
+.deskfoot .lever .ball { left: 0; top: 0; width: 22px; height: 22px; }
+.deskfoot .lever .lbl { position: static; padding: 0; color: var(--on-accent); background: none; border: 0; box-shadow: none; font: 800 var(--fs-md)/1 var(--font-head); }
+@media (max-width: 600px) {
+  .deskwork { padding: 8px 8px 12px; }
+  .deskwork > .capsule { margin-right: 0; }
+  .deskfoot { padding: 6px 8px 8px; gap: 0 8px; }
+  .deskfoot > .lever { min-width: 0; padding: 0 12px 0 56px; }
+  .deskfoot .lever .lbl { font-size: var(--fs-base); }
+  .deskfoot > .hint { font-size: var(--fs-sm); line-height: 1.15; padding: 3px 8px; }
+  .deskfoot > .probeslip { max-height: 96px; font-size: var(--fs-xs); }
+}
+
+/* the ruling sheet sits just under the band, so the Clerk's reaction stays in view */
+.livebar .sheet.ruling { left: 50%; right: auto; translate: -50% 0; width: min(640px, calc(100% - 24px)); min-width: 0; max-width: none; height: auto; top: calc(var(--bar-h) + var(--bw) + var(--band-h) + 8px); max-height: calc(100dvh - var(--bar-h) - var(--bw) - var(--band-h) - 16px); }
+@media (max-width: 600px) {
+  .livebar .sheet.ruling { left: 0; right: 0; translate: none; width: auto; top: calc(var(--bar-h) + var(--bw) + var(--band-h) + 4px); max-height: calc(100dvh - var(--bar-h) - var(--bw) - var(--band-h) - 4px); }
+}
+
+/* title: the art in a frame beside the card (desktop) or above it (phone), never behind it */
+.screen.title { display: flex; overflow-y: auto; padding: 56px 24px 24px; }
+.titlewrap { margin: auto; width: min(1160px, 100%); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 32px; }
+.keyframe { flex: 1 1 54%; min-width: 0; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--muted); border: var(--bw) solid var(--fg); border-radius: var(--r-lg); box-shadow: var(--shadow-violet); }
+.keyimg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.title .titlewrap > .plate { position: static; translate: none; left: auto; right: auto; top: auto; bottom: auto; flex: 1 1 46%; width: auto; min-width: 0; max-width: 560px; min-height: 0; padding: 18px 24px 20px; }
+@media (max-width: 800px) {
+  .titlewrap { flex-direction: column; gap: 16px; }
+  .keyframe { flex: none; width: 100%; max-height: 32dvh; }
+  .title .titlewrap > .plate { flex: none; width: 100%; max-width: none; padding: 12px 16px 14px; }
+}
+@media (max-width: 600px) { .screen.title { padding: 52px 12px 16px; } }
+
+/* openings: a framed image, 4:3 on a desktop, a 16:10 crop of the middle on a phone */
+.openart { margin: 14px 14px 0; width: calc(100% - 28px); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
+@media (max-width: 600px) {
+  .openart { aspect-ratio: 16 / 10; max-height: 30dvh; object-position: 50% 50%; margin: 10px 10px 0; width: calc(100% - 20px); }
+  .sheet.compact.opening { top: calc(var(--bar-h) + 10px); bottom: auto; left: 10px; right: 10px; width: auto; max-height: calc(100dvh - var(--bar-h) - 20px); border-radius: var(--r-lg); border-bottom: var(--bw) solid var(--fg); box-shadow: var(--shadow-violet); }
+}

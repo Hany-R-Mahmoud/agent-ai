@@ -7,13 +7,13 @@
 @media (max-height: 560px) { .openart { max-height: 36dvh; } }
 
 /* The Clerk's portrait is still. Rulings swap the pose, tint and symbol. */
-.window .clerk { transform-origin: 50% 100%; }
-.window.mood-wrong { background: var(--pink-tint); }
-.window.mood-win { background: var(--mint-tint); }
-.window.mood-wrong .clerk, .clerkrule.mood-wrong .clerk { transform: translateX(-4px) rotate(-4deg); }
-.window.mood-win .clerk, .clerkrule.mood-win .clerk { transform: translateY(-6px) scale(1.03); }
-.window.mood-wrong::after, .window.mood-win::after, .clerkrule::after { content: "!"; content: "!" / ""; position: absolute; z-index: 2; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: var(--bw) solid var(--fg); border-radius: 50%; background: var(--pink); color: var(--fg); box-shadow: var(--shadow-sm); font: 800 var(--fs-lg)/1 var(--font-head); }
-.window.mood-win::after, .clerkrule.mood-win::after { content: "\2605"; content: "\2605" / ""; background: var(--amber); }
+.cwin .clerk { transform-origin: 50% 100%; }
+.cwin.mood-wrong { background: var(--pink-tint); }
+.cwin.mood-win { background: var(--mint-tint); }
+.cwin.mood-wrong .clerk, .clerkrule.mood-wrong .clerk { transform: translateX(-4px) rotate(-4deg); }
+.cwin.mood-win .clerk, .clerkrule.mood-win .clerk { transform: translateY(-6px) scale(1.03); }
+.cwin.mood-wrong::after, .cwin.mood-win::after, .clerkrule::after { content: "!"; content: "!" / ""; position: absolute; z-index: 2; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: var(--bw) solid var(--fg); border-radius: 50%; background: var(--pink); color: var(--fg); box-shadow: var(--shadow-sm); font: 800 var(--fs-lg)/1 var(--font-head); }
+.cwin.mood-win::after, .clerkrule.mood-win::after { content: "\2605"; content: "\2605" / ""; background: var(--amber); }
 .clerkrule { position: relative; width: 128px; height: 150px; margin: 0 0 14px; overflow: hidden; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-pop); }
 .clerkrule.mood-wrong { background: var(--pink-tint); }
 .clerkrule.mood-win { background: var(--mint-tint); }
@@ -31,7 +31,7 @@
 /* lab: the Clerk's note and the tube fill the band beside the portrait */
 @media (min-width: 601px) { .hatch.lab .ticket.say { width: 380px; } }
 @media (max-width: 600px) {
-  .window.mood-wrong::after, .window.mood-win::after { width: 34px; height: 34px; font-size: var(--fs-md); }
+  .cwin.mood-wrong::after, .cwin.mood-win::after { width: 34px; height: 34px; font-size: var(--fs-md); }
   .clerkrule { width: 84px; height: 104px; margin: 0 0 8px; }
   .clerkrule .clerk { width: 76px; height: 100px; }
   .clerkrule::after { width: 30px; height: 30px; font-size: var(--fs-base); }
@@ -46,14 +46,14 @@
 }
 
 /* The Clerk mascot (mascot.js): two 3x3 sheets, a square head-and-shoulders crop; a press gives a 420 ms squash */
-:is(.window, .clerkrule) .clerk.mascot { display: block; height: auto; aspect-ratio: 1; cursor: pointer; }
+:is(.cwin, .clerkrule) .clerk.mascot { display: block; height: auto; aspect-ratio: 1; cursor: pointer; }
 /* the sheet cells keep a margin round the bust: fill the window's width and sink the faded shoulders under the sill */
-.window .clerk.mascot { left: 50%; right: auto; margin: 0; translate: -50% 0; width: auto; height: 108%; bottom: -12%; } /* sized by the window height so the bun keeps headroom in the wide desktop window; the faded shoulders sink under the sill */
+.cwin .clerk.mascot { left: 50%; right: auto; margin: 0; translate: -50% 0; width: auto; height: 108%; bottom: -12%; } /* sized by the window height so the bun keeps headroom in the wide desktop window; the faded shoulders sink under the sill */
 .clerkrule .clerk.mascot { width: 104%; bottom: -6%; }
 @media (max-width: 600px) {
   /* a small badge in the corner so it never sits on her face */
-  .window.mood-wrong::after, .window.mood-win::after, .clerkrule::after { top: 3px; right: 3px; width: 22px; height: 22px; font-size: var(--fs-sm); }
-  .window .clerk.mascot { width: 100%; height: auto; bottom: -6%; }
+  .cwin.mood-wrong::after, .cwin.mood-win::after, .clerkrule::after { top: 3px; right: 3px; width: 22px; height: 22px; font-size: var(--fs-sm); }
+  .cwin .clerk.mascot { width: 100%; height: auto; bottom: -6%; }
 }
 .mascot-squash { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 78%; }
 .mascot-layer { position: absolute; inset: 0; background-size: 300% 300%; background-repeat: no-repeat; }
