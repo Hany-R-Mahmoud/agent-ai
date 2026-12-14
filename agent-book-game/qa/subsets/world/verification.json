@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-13T13:27:35.101Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "world": {
+      "status": "FAIL",
+      "summary": "en: desktop: the game world fills 49% of the screen (median; need ≥ 60%); increase the visible world area; en: phone: the game world fills 19% of the screen (median; need ≥ 50%); increase the visible world area",
+      "details": {
+        "problems": [
+          "en: desktop: the game world fills 49% of the screen (median; need ≥ 60%); increase the visible world area",
+          "en: phone: the game world fills 19% of the screen (median; need ≥ 50%); increase the visible world area",
+          "en: 4 shots have under 45% world: s1001-t148-en-desktop, s1001-t003-en-phone, s1001-t010-en-phone",
+          "en: 5% of actions sit on things in the world (need ≥ 60%); the rest are buttons on panels or cards"
+        ],
+        "shots": [
+          {
+            "id": "s1001-t000-en-desktop",
+            "lang": "en",
+            "worldShare": 0.837,
+            "actions": 2,
+            "actionsInWorld": 0,
+            "words": 27
+          },
+          {
+            "id": "s1001-t003-en-desktop",
+            "lang": "en",
+            "worldShare": 0.604,
+            "actions": 4,
+            "actionsInWorld": 1,
+            "words": 195
+          },
+          {
+            "id": "s1001-t010-en-desktop",
+            "lang": "en",
+            "worldShare": 0.488,
+            "actions": 13,
+            "actionsInWorld": 1,
+            "words": 120
+          },
+          {
+            "id": "s1001-t148-en-desktop",
+            "lang": "en",
+            "worldShare": 0.391,
+            "actions": 11,
+            "actionsInWorld": 0,
+            "words": 187
+          },
+          {
+            "id": "s1001-t000-en-phone",
+            "lang": "en",
+            "worldShare": 0.637,
+            "actions": 2,
+            "actionsInWorld": 0,
+            "words": 22
+          },
+          {
+            "id": "s1001-t003-en-phone",
+            "lang": "en",
+            "worldShare": 0.191,
+            "actions": 4,
+            "actionsInWorld": 0,
+            "words": 168
+          },
+          {
+            "id": "s1001-t010-en-phone",
+            "lang": "en",
+            "worldShare": 0.268,
+            "actions": 13,
+            "actionsInWorld": 1,
+            "words": 70
+          },
+          {
+            "id": "s1001-t148-en-phone",
+            "lang": "en",
+            "worldShare": 0.128,
+            "actions": 11,
+            "actionsInWorld": 0,
+            "words": 108
+          }
+        ],
+        "thresholds": {
+          "minWorldDesktop": 0.6,
+          "minWorldPhone": 0.5,
+          "minWorldAny": 0.45,
+          "minActionsInWorld": 0.6,
+          "maxWordsMedian": 80,
+          "maxWordsAny": 140
+        },
+        "checks": {
+          "words": {
+            "status": "NOT_APPLICABLE",
+            "summary": "ga.json declares a text-driven mechanic"
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:c5f09a238197357c17ccc89b50e6316fe835740423b4ff2b6d66b168f46931d1",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:c5f09a238197357c17ccc89b50e6316fe835740423b4ff2b6d66b168f46931d1"
+  },
+  "reportFile": "qa/subsets/world/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

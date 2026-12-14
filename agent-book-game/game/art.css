@@ -44,3 +44,14 @@
 @media (prefers-reduced-motion: no-preference) {
   .sheet:not(.ruling) { animation: sheetrise .3s ease both; }
 }
+
+/* Clerk answers each press with a 250 ms nod that settles; individual rotate/scale compose with the mood transforms */
+@keyframes clerknod-a { 40% { rotate: -2.5deg; scale: 1.025; } }
+@keyframes clerknod-b { 40% { rotate: -2.5deg; scale: 1.025; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-nod="a"] .clerk { animation: clerknod-a .25s ease-out; }
+  [data-nod="b"] .clerk { animation: clerknod-b .25s ease-out; }
+}
+
+/* the step rail is a row of opaque tabs over the room art, not a strip across it (world coverage) */
+.rail { background: transparent; border-top: 0; }

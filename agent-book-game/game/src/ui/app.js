@@ -55,8 +55,18 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
   let actorAction = null;
   let actorPose = 'work';
   let poseHoldUntil = -1e6;
+  // Clerk nod on every press: 250 ms tilt that settles (art.css). Two keyframe names alternate so a press during a nod restarts it; the attribute clears after the nod so a later re-render does not replay it.
+  let nodSide = 'a';
+  let nodTimer = null;
+  const nod = () => {
+    nodSide = nodSide === 'a' ? 'b' : 'a';
+    root.dataset.nod = nodSide;
+    clearTimeout(nodTimer);
+    nodTimer = setTimeout(() => { delete root.dataset.nod; }, 300);
+  };
   const stopAct = game.onAct((id, was, fromStep) => {
     const now = performance.now();
+    nod();
     actorRev += 1;
     actorAction = id;
     if (game.state.phase === 'ruling' && game.state.result) actorPose = game.state.result.ok ? 'celebrate' : 'fail';
@@ -506,6 +516,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     actorAction = id;
     actorPose = actorPose === 'react' && now < poseHoldUntil ? 'work' : 'react';
     poseHoldUntil = now + 240;
+    nod();
   }
 
   function fileIt(btn) {
@@ -599,6 +610,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     stopAct();
     stopRender();
     clearTimeout(stampTimer);
+    clearTimeout(nodTimer);
     stage.destroy();
     reader?.dispose();
     delete window.__GA_LIFE__;

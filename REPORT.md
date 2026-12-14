@@ -439,3 +439,10 @@ Still failing, owner decision:
 - `art` A8 (idle motion in 3+ regions), A9 (empty-panel share), A17 (Clerk pose within 300 ms of input; U29 keeps the Clerk still).
 - `world` 22% desktop, 13% phone: reading sheets and ruling cards cover the screen; bench screens alone are about 40-55% and 15-31%.
 - Test-tool hangs recorded, no game change: `ux`, `dominance`, `groundTruth`.
+
+Second closing round, 2026-12-13 (owner words: small slow motion only; Clerk moves a little on every press; room art on 60% of the screen; plain book hall is fine):
+- Clerk nods on every press: 250 ms, 2.5° tilt and 2.5% scale that settles; no idle loop; off under reduced motion (`app.js`, `art.css`).
+- More room art on screen: lighter dim layer behind sheets (`tokens.css` `--dim` 0.82 to 0.45), see-through step rail (`art.css`). `world` desktop 22% to 49%, phone 13% to 19%.
+- Closed by owner words: `anim` (no big or fast motion), D-19 (plain book hall).
+- Still failing: `world` (60% / 50% targets; phone reading sheets cover about 99%), `art` A8, A9, A17 (A17: "real input did not change game state" at informed-149, the same before the nod).
+- Checks: check 109/0, units 483/483, journeys j1 j7 j8 j9 j10 10/10, `readability` `i18n` `render` PASS, play replays ch1 and ch5 0 covered.
