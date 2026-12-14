@@ -459,3 +459,4 @@ Visual v2, 2026-12-14 (owner: three independent reviews found the room art noisy
 - Checks: check 109/0, units 483/483, journeys 65/65, ch4 replay at 390x844 and 1280x800 with 0 covered, off-screen or overflow problems.
 - Still failing by owner decision, not run again: `world`, `render` and `anim` (backdrop and glow removed on purpose), `art` A8, A9, A17.
 - Known limit: on a phone the room name in the top bar is cut to a few letters next to the four buttons.
+- Clerk mascot redrawn in the flat style to match the title art (Gemini 4 Hydrogen with the page-mascot skill; `mascot.py` verdict "ready", shift 0.00 px, overlap 97.2%, left and right cells checked). Same 1080x1080 sheets and cell order, so no code change. Checks: check 109/0, journeys j1 j9 j10 4/4, ch1 bench replay at both sizes ok.
