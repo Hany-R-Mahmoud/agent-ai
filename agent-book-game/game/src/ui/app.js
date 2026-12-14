@@ -279,7 +279,9 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     : null);
 
   // Top bar: title, room name, the family tag on a bench (stars from `best`, brass seal count), the review mark, points, the index.
-  const hallButton = (onClick = onHall) => h('button.pill.hallbtn', { type: 'button', onclick: onClick }, t('hall.back'));
+  // on a phone a bar button shows its glyph only; the word stays in the DOM (visually hidden) and in aria-label
+  const barBtn = (cls, glyph, word, props) => h(`button.pill.${cls}`, { type: 'button', 'aria-label': word, ...props }, h('span.ico', { 'aria-hidden': 'true' }, glyph), h('span.blbl', null, word));
+  const hallButton = (onClick = onHall) => barBtn('hallbtn', '\u2302', t('hall.back'), { onclick: onClick });
   function bar(s, st, roomName) {
     const fam = st.family;
     const seals = fam ? save.seals[fam] ?? 0 : 0;
@@ -296,8 +298,8 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       s.review ? h('span.revtag', { title: t('review.note') }, t('review.tag')) : null,
       h(`span.pts${full ? '.full' : ''}`, null, h('b', null, pts), h('span.u', null, t(pts === 1 ? 'points.unitOne' : 'points.unit')), h('span.us', { 'aria-hidden': 'true' }, t(pts === 1 ? 'points.shortOne' : 'points.short'))),
       h('div.hbtns', null,
-        h('button.pill.pausebtn', { type: 'button', 'data-ga-ui': 'pause', 'aria-haspopup': 'dialog', onclick: () => game.setPaused(true) }, t('ui.pause')),
-        h('button.pill.idxbtn', { type: 'button', 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }, t('index.open')),
+        barBtn('pausebtn', '\u23F8\uFE0E', t('ui.pause'), { 'data-ga-ui': 'pause', 'aria-haspopup': 'dialog', onclick: () => game.setPaused(true) }),
+        barBtn('idxbtn', '\u2261', t('index.open'), { 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }),
         onHall ? hallButton() : null));
   }
 
@@ -324,7 +326,11 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     const prev = h('button.rail-nav.prev', { type: 'button', 'aria-label': t('rail.prev'), hidden: true }, '‹');
     const next = h('button.rail-nav.next', { type: 'button', 'aria-label': t('rail.nextSteps'), hidden: true }, '›');
     const all = h('button.tag.idx', { type: 'button', 'aria-label': t('index.title'), onclick: () => showIndex(true) }, h('b', null, '≡'), t('index.rail'));
-    return h('nav.rail', { 'aria-label': t('rail.label') }, prev, ...inRoom.map(tag), next, all);
+    // progress strip: the fill width comes from --done (0 to 1), set through CSSOM
+    const doneN = inRoom.filter((x) => s.done.includes(x.step)).length;
+    const railbar = h('span.railbar', { role: 'progressbar', 'aria-valuemin': '0', 'aria-valuenow': String(doneN), 'aria-valuemax': String(inRoom.length), 'aria-label': t('rail.progress') });
+    railbar.style.setProperty('--done', inRoom.length ? doneN / inRoom.length : 0);
+    return h('nav.rail', { 'aria-label': t('rail.label') }, railbar, prev, ...inRoom.map(tag), next, all);
   }
 
   // lab and soon steps show a card on the desk, so the rail stays usable
@@ -493,8 +499,8 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       h('section.page', null,
         h(`figure.clerkrule.mood-${r.ok ? 'win' : 'wrong'}`, { 'aria-hidden': 'true' }, mascot(root, { actor: false })),
         h('h2', null, t(r.ok ? 'ruling.right' : 'ruling.wrong')),
-        h('p.verdict', null, s.review ? t(r.ok ? 'review.right' : 'review.wrong') : r.ok ? `${t('ruling.stars', { n: r.stars })}${filing ? ` ${t('ruling.filed')}` : ''}` : `${t('ruling.burn', { n: s.lamps, total: LAMPS })} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
         resultLines.length ? h(`ul.effects${r.ok ? '.ok' : ''}`, null, ...resultLines.map((e) => h('li', null, e))) : null,
+        h('p.verdict', null, s.review ? t(r.ok ? 'review.right' : 'review.wrong') : r.ok ? `${t('ruling.stars', { n: r.stars })}${filing ? ` ${t('ruling.filed')}` : ''}` : `${t('ruling.burn', { n: s.lamps, total: LAMPS })} ${t('ruling.cold')}`, r.ruling.example ? h('span.eg', null, t('example.data')) : null),
         rules, book),
       h('footer.controls', null, bookBtn, h('button.tab.next.wide', { type: 'button', 'data-ga-action': 'continue' }, goLabel)));
   }

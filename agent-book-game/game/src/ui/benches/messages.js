@@ -20,7 +20,7 @@ const breakable = (name) => name.split('_').flatMap((p, i, a) => (i < a.length -
 let moved = false; // the first-capsule cue goes away for good after the player's first move
 let note = null; // the short line that says what the last move did (and how to undo it); a new capsule clears it
 let bump = null; // the tool slip (original index) whose ribbon now shares a hook with the one just moved; the next move clears it
-const keep = { id: null, top: 0, left: 0, focus: null, wired: false, ro: null };
+const keep = { id: null, top: 0, left: 0, focus: null, wired: false, ro: null, parts: null }; // parts: the player's own choice for the legend (null = automatic: on the first capsule until the first move)
 
 // build = {order: original slip indexes as sent, wires: {tool slip: call id}, pins: [original index, -1 = the end gap]}
 const init = (c) => { note = null; bump = null; keep.id = c.id; keep.top = 0; keep.left = 0; keep.focus = null; return { order: c.messages.map((_, i) => i), wires: {}, pins: [] }; };
@@ -183,7 +183,6 @@ export default {
     const redraw = () => {
       if (!desk.isConnected) return;
       drawRibbons(desk, game);
-      if (cap.classList.contains('intro')) drawParts(desk);
     };
     redraw();
     keep.ro?.disconnect();
@@ -253,6 +252,7 @@ function desk(game) {
   const pristine = !s.build.pins.length && !Object.keys(s.build.wires).length && order.every((o, i) => o === i);
   const defects = solve(c).defects;
   const first = intro && !moved && pristine && !c.synthetic && defects.length === 1 && defects[0].defect === 'missing_result';
+  const showKey = keep.parts ?? (intro && !moved);
   const end = h(`button.endspot${empty.length ? '.hole' : ''}`, { type: 'button', 'data-msg': 'end', 'data-drop': `slip:${len}`, 'data-ga-action': endAct, 'aria-pressed': pinned.has(-1), 'aria-label': `${t(pinned.has(-1) ? 'bench.unpin' : 'bench.pin')} · ${t('bench.end')}` },
     h('span.pinicon'), h('span.pinlbl', { 'aria-hidden': 'true' }, t('bench.pinLbl')),
     empty.length ? h('span.waits', null, ...empty.map((x) => idTag(c, x.id))) : null,
@@ -265,13 +265,29 @@ function desk(game) {
   const heldHint = held ? h('p.hint.held', null, t(`bench.held.${held.kind}`), h('button.putdown', { type: 'button', 'data-msg': 'cancel', 'data-ga-action': 'cancel' }, t(held.kind === 'ribbon' ? 'bench.cancelPick' : 'bench.cancel'))) : h('p.hint', { role: 'status' }, h('span.htxt', null, note ? `${note} ${t('bench.thenSend')}` : t(first ? 'bench.hint1' : 'bench.hint', { call: empty[0]?.name })), probeBtn);
   const slip = s.probe?.consequence ? h('div.probeslip', { role: 'status' }, h('small', null, t('bench.probeTitle')), h('ul', null, ...effects({ case: c, build: s.build }, s.probe.consequence).map((e) => h('li', null, e)))) : null;
   return h('section.desk', { 'aria-label': t('bench.customer') },
-    (() => { const cap = strip({ items, tail }); cap.classList.toggle('intro', intro); return cap; })(),
+    (() => { const cap = strip({ items, tail }); cap.prepend(h('div.partsrow', null, s.phase === 'bench' ? partsBtn(game, showKey) : null, partsKey(showKey))); return cap; })(), // the toggle sits on the capsule, so the footer stays one hint and Probe
     heldHint,
     slip,
     h('button.lever', { type: 'button', 'data-ga-action': 'send' },
       h('span.lever-art', { 'aria-hidden': 'true' }, h('span.slot-line'), h('span.ball')),
       h('span.lbl', null, t('bench.send'))));
 }
+
+// The legend of the five parts: a swatch like the real part, then its name. Hidden unless the first capsule is untouched or the player asks.
+const KEY_PARTS = ['slip', 'pin', 'hook', 'ribbon', 'gap'];
+const partsKey = (on) => h('div.parts-key', { id: 'parts-key', hidden: !on }, ...KEY_PARTS.map((k) => h('span', null, h(`i.k-${k}`, { 'aria-hidden': 'true' }), t(`bench.part.${k}`))));
+const partsBtn = (game, on) => h('button.putdown.partsbtn', {
+  type: 'button', 'aria-pressed': String(on), 'aria-controls': 'parts-key',
+  onclick: (e) => {
+    const btn = e.currentTarget;
+    const key = btn.closest('.desk')?.querySelector('.parts-key');
+    if (!key) return;
+    keep.parts = key.hidden;
+    key.hidden = !keep.parts;
+    btn.setAttribute('aria-pressed', String(keep.parts));
+    drawRibbons(btn.closest('.desk'), game); // the slips moved down or up
+  },
+}, t('bench.partsBtn'));
 
 // A tap on a control that has nothing to do yet answers in the hint line (never a dead control).
 const say = (el, text) => { const line = el.closest('.desk')?.querySelector('.hint .htxt'); if (line) line.textContent = text; };
@@ -339,55 +355,4 @@ export function drawRibbons(desk, game) {
     dot(svg, x1, y1, 9, c);
   }
   cap.append(svg);
-}
-
-// First capsule: small tags that point at each part the hint names (a slip tag, a pin ring, a hook, a ribbon end, the gap at the end).
-// side = where the tag sits against the part; the tag's pointer faces the part. Placed from live positions, like the ribbons.
-export function drawParts(desk) {
-  const cap = desk.querySelector('.capsule');
-  cap.querySelector('.parts')?.remove();
-  const box = cap.getBoundingClientRect();
-  const phone = matchMedia('(max-width: 600px)').matches;
-  const first = (sel) => cap.querySelector(sel);
-  const plan = [
-    ['slip', '.slip .grab', 'above'],
-    // wider screens: an assistant slip's ring sits beside its role chip; in the narrow slips it sits under the chip, so a tag above it would hide the chip
-    ['pin', phone ? '.slip .pinicon' : first('.slip.ast .pinicon') ? '.slip.ast .pinicon' : '.slip:nth-child(2) .pinicon', 'above'],
-    ['hook', 'button.hook .knob', phone ? 'above' : 'left'],
-    ['ribbon', 'button.ribbon .knob', phone ? 'below' : 'right'],
-    ['gap', '.slips .endspot', phone ? 'below' : 'above'],
-  ];
-  const layer = h('div.parts', { 'aria-hidden': 'true' });
-  const ox = box.left + cap.clientLeft - cap.scrollLeft;
-  const oy = box.top + cap.clientTop - cap.scrollTop;
-  for (const [key, sel, side] of plan) {
-    const el = first(sel);
-    if (!el) continue;
-    // an above or below tag sits against the card's edge (the slip or the End slot), never over its text or border
-    const r = (side === 'above' || side === 'below' ? el.closest('.slip, .endspot') ?? el : el).getBoundingClientRect();
-    const tag = h(`span.ptag.${side}.k-${key}`, null, t(`bench.part.${key}`));
-    const x = r.left - ox;
-    const y = r.top - oy;
-    const cx = el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2 - ox; // the tag's pointer faces the part, not the card
-    Object.assign(tag.style, side === 'above' ? { left: `${cx}px`, top: `${y}px` } : side === 'below' ? { left: `${cx}px`, top: `${y + r.height}px` } : side === 'right' ? { left: `${x + r.width + 8}px`, top: `${y + r.height / 2}px` } : { left: `${x - 8}px`, top: `${y + r.height / 2}px` });
-    layer.append(tag);
-  }
-  cap.append(layer);
-  // keep every tag inside the capsule and off the other tags: nudge it sideways
-  const inner = cap.getBoundingClientRect();
-  const done = [];
-  for (const tag of layer.children) {
-    const b = tag.getBoundingClientRect();
-    let dx = b.left < inner.left + 6 ? inner.left + 6 - b.left : b.right > inner.right - 6 ? inner.right - 6 - b.right : 0;
-    for (const o of done) {
-      const ob = o.getBoundingClientRect();
-      const L = b.left + dx;
-      const R = b.right + dx;
-      if (L < ob.right + 6 && R > ob.left - 6 && b.top < ob.bottom + 2 && b.bottom > ob.top - 2) {
-        dx = ob.right + 6 + (b.right - b.left) <= inner.right - 6 ? ob.right + 6 - b.left : ob.left - 6 - b.right;
-      }
-    }
-    if (dx) tag.style.left = `${parseFloat(tag.style.left) + dx}px`;
-    done.push(tag);
-  }
 }

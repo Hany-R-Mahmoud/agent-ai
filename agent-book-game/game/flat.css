@@ -105,16 +105,57 @@
 .roomend .opentext { gap: 4px; }
 .roomend .opentext .cardrow { margin-top: 8px; }
 
-/* points: "0 pts" on a phone, "0 points" elsewhere */
-.pts .us { display: none; }
+/* top bar (v3): wordmark, room name, family tag and points are quiet text; Pause, Index and Book hall stay real buttons.
+   On a phone: room name, "N pts", then three 44 px icon buttons in one row; the words stay in the DOM and in aria-label. */
+.bar h1 { margin: 0; flex: none; white-space: nowrap; font-size: var(--fs-md); letter-spacing: -.01em; color: var(--violet-deep); }
+.bar h1::after { content: "/"; margin-left: 10px; color: var(--fg-soft); font-weight: 600; }
+.bar .where { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-base); font-weight: 800; color: var(--fg); }
+.famtag, .revtag, .pts { display: inline-flex; align-items: center; flex: none; gap: 8px; color: var(--fg); font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; }
+.famtag .fnm { text-transform: capitalize; }
+.revtag { color: var(--fg-soft); text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.pts { gap: 6px; }
+.pts b { font: 800 var(--fs-base)/1.2 var(--font-head); }
+.pts.full b { box-shadow: 0 3px 0 var(--mint); }
+.pts .us, .bar .ico { display: none; }
+.idxbtn, .pausebtn { flex: none; padding: 0 14px; font-size: var(--fs-xs); }
+.bar .hallbtn { white-space: nowrap; }
 @media (max-width: 600px) {
-  .bar .pts .u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bar { padding: 0 8px; gap: 4px; }
+  .bar h1, .bar .famtag, .bar .pts .u, .bar .blbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
   .bar .pts .us { display: inline; }
-  .bar .where { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .ico { display: inline; font: 800 var(--fs-lg)/1 var(--font-head); }
+  .bar .hbtns { gap: 4px; }
+  .bar .hbtns .pill { width: var(--tap); padding: 0; display: grid; place-items: center; }
+  .bar.chapter-navigation .hallbtn { width: var(--tap); }
 }
 
 /* "More below" has its own strip under the scrolling page; the page ends with room so no line sits under it */
 .morecue { padding: 6px 22px 8px; position: relative; z-index: 1; background: var(--bg); }
 
-/* message bench: room above and below the first capsule for the part tags */
-.capsule.intro { padding-top: 48px; padding-bottom: 60px; }
+/* message bench: one-line legend of the five parts, inside the capsule above the slips */
+.partsrow { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.partsrow .partsbtn { flex: none; padding: 0 12px; font-size: var(--fs-xs); }
+.parts-key { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; padding: 4px 10px; background: var(--white); border: var(--bw) solid var(--line-soft); border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 700; line-height: 1.2; }
+.parts-key[hidden] { display: none; }
+.parts-key span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.parts-key i { flex: none; display: block; width: 16px; height: 16px; box-sizing: border-box; }
+.parts-key .k-slip { width: 26px; height: 14px; border: var(--bw) solid var(--fg); border-radius: var(--r-full); background: var(--violet); }
+.parts-key .k-pin { border-radius: 50%; border: var(--bw) dashed var(--fg); background: var(--white); }
+.parts-key .k-hook { border-radius: 50%; border: 3px solid var(--fg); background: var(--amber); }
+.parts-key .k-ribbon { border-radius: 50%; border: 3px solid var(--fg); background: var(--pink); }
+.parts-key .k-gap { width: 24px; height: 14px; border: var(--bw) dashed var(--fg); border-radius: var(--r-sm); background: var(--white); }
+.partsbtn[aria-pressed="true"] { background: var(--mint); }
+@media (min-width: 601px) { .slips { height: auto; min-height: 204px; } }
+
+/* step rail (v3): a 4 px strip shows how many steps of the room are done; sheets stop above the rail instead of running under it */
+:root { --rail-gap: 6px; }
+@media (max-width: 600px) { :root { --rail-h: 52px; } }
+@media (max-width: 600px) and (max-height: 680px) { :root { --rail-h: 50px; } }
+.rail { position: relative; }
+.railbar { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--line-soft); pointer-events: none; }
+.railbar::after { content: ""; display: block; height: 100%; width: calc(var(--done, 0) * 100%); background: var(--violet-deep); }
+main.screen .sheet:is(.kp, .book, .qsheet, .index) { top: calc(var(--bar-h) + var(--bw) + 6px); bottom: calc(var(--rail-h) + var(--rail-gap)); height: auto; max-height: none; border-radius: var(--r-lg); border-bottom: var(--bw) solid var(--fg); box-shadow: var(--shadow-violet); }
+.livebar .sheet.ruling { max-height: calc(100dvh - var(--bar-h) - var(--bw) - var(--band-h) - var(--rail-h) - 8px - var(--rail-gap)); }
+@media (max-width: 600px) {
+  .livebar .sheet.ruling { max-height: calc(100dvh - var(--bar-h) - var(--bw) - var(--band-h) - var(--rail-h) - 4px - var(--rail-gap)); }
+}

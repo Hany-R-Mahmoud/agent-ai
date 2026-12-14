@@ -460,3 +460,12 @@ Visual v2, 2026-12-14 (owner: three independent reviews found the room art noisy
 - Still failing by owner decision, not run again: `world`, `render` and `anim` (backdrop and glow removed on purpose), `art` A8, A9, A17.
 - Known limit: on a phone the room name in the top bar is cut to a few letters next to the four buttons.
 - Clerk mascot redrawn in the flat style to match the title art (Gemini 4 Hydrogen with the page-mascot skill; `mascot.py` verdict "ready", shift 0.00 px, overlap 97.2%, left and right cells checked). Same 1080x1080 sheets and cell order, so no code change. Checks: check 109/0, journeys j1 j9 j10 4/4, ch1 bench replay at both sizes ok.
+
+Visual v3, 2026-12-15 (owner: finish what the review left half done or optional, with three planners agreeing on how):
+- Plans written apart by Sonnet 5.5, GPT-6.2 Sol and Gemini 4 Hydrogen (`docs/reviews/v3-plan-*.md`); where they differed the two-of-three view was built (`docs/reviews/v3-plan-summary.md`). Owner chose to skip per-chapter colour and room icons, as the vote said.
+- Top bar: status as quiet text, the room name takes the free width; on a phone one row with 44 px icon buttons, so names like "Async Task Desk" show whole.
+- Clerk shoulders end in a hard cut that sits on the window edge; face positions unchanged.
+- Message bench: floating part tags replaced by a one-line legend on the first capsule until the first move, with a "Name the parts" button on the capsule to bring it back.
+- Ruling card: verdict, then what was wrong or right, then penalty or stars, then the rule; words unchanged.
+- Step rail: chips kept, a 4 px room progress strip on top, and overlay sheets stop above the rail.
+- Checks: check 109/0, units 483/483, journeys 65/65, ch4 and ch6 replays at both sizes with 0 covered, off-screen or overflow.

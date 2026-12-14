@@ -11,7 +11,7 @@
 .cwin.mood-wrong { background: var(--pink-tint); }
 .cwin.mood-win { background: var(--mint-tint); }
 .cwin.mood-wrong .clerk, .clerkrule.mood-wrong .clerk { transform: translateX(-4px) rotate(-4deg); }
-.cwin.mood-win .clerk, .clerkrule.mood-win .clerk { transform: translateY(-6px) scale(1.03); }
+.cwin.mood-win .clerk, .clerkrule.mood-win .clerk { transform: scale(1.03); }
 .cwin.mood-wrong::after, .cwin.mood-win::after, .clerkrule::after { content: "!"; content: "!" / ""; position: absolute; z-index: 2; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: var(--bw) solid var(--fg); border-radius: 50%; background: var(--pink); color: var(--fg); box-shadow: var(--shadow-sm); font: 800 var(--fs-lg)/1 var(--font-head); }
 .cwin.mood-win::after, .clerkrule.mood-win::after { content: "\2605"; content: "\2605" / ""; background: var(--amber); }
 .clerkrule { position: relative; width: 128px; height: 150px; margin: 0 0 14px; overflow: hidden; background: var(--white); border: var(--bw) solid var(--fg); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-pop); }
@@ -21,8 +21,8 @@
 .clerkrule::after { top: 6px; right: 6px; width: 38px; height: 38px; font-size: var(--fs-md); }
 .sheet.ruling .page { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-content: start; }
 .sheet.ruling .page > * { grid-column: 1 / -1; }
-.sheet.ruling .page > h2, .sheet.ruling .page > .verdict { grid-column: 1; }
-.sheet.ruling .page > .clerkrule { grid-column: 2; grid-row: 1 / span 2; }
+.sheet.ruling .page > h2 { grid-column: 1; align-self: center; }
+.sheet.ruling .page > .clerkrule { grid-column: 2; grid-row: 1; margin: 0; }
 @keyframes ruletext { from { opacity: 0; translate: 0 6px; } }
 @media (prefers-reduced-motion: no-preference) {
   .title .go { animation: target-pulse 1s ease-in-out infinite; } /* box-shadow only (style.css), so the click target never moves */
@@ -45,12 +45,14 @@
 /* The Clerk mascot (mascot.js): two 3x3 sheets, a square head-and-shoulders crop; a press gives a 420 ms squash */
 :is(.cwin, .clerkrule) .clerk.mascot { display: block; height: auto; aspect-ratio: 1; cursor: pointer; }
 /* the sheet cells keep a margin round the bust: fill the window's width and sink the faded shoulders under the sill */
-.cwin .clerk.mascot { left: 50%; right: auto; margin: 0; translate: -50% 0; width: auto; height: 108%; bottom: -12%; } /* sized by the window height so the bun keeps headroom in the wide desktop window; the faded shoulders sink under the sill */
-.clerkrule .clerk.mascot { width: 104%; bottom: -6%; }
+.cwin .clerk.mascot { left: 50%; right: auto; margin: 0; translate: -50% 0; width: auto; height: 108%; bottom: -15.5%; } /* sized by the window height so the bun keeps headroom in the wide desktop window; the faded shoulders sink under the sill */
+.clerkrule .clerk.mascot { width: 104%; bottom: -13%; }
+/* the sheets end in a hard cut 14.4% above their bottom edge: seat it on the frame's bottom edge; a tilt sinks it a little further so no corner lifts off */
+.cwin.mood-wrong .clerk.mascot, .clerkrule.mood-wrong .clerk.mascot { margin-bottom: -5px; }
 @media (max-width: 600px) {
   /* a small badge in the corner so it never sits on her face */
   .cwin.mood-wrong::after, .cwin.mood-win::after, .clerkrule::after { top: 3px; right: 3px; width: 22px; height: 22px; font-size: var(--fs-sm); }
-  .cwin .clerk.mascot { width: 100%; height: auto; bottom: -6%; }
+  .cwin .clerk.mascot { width: 100%; height: auto; bottom: -14.4%; }
 }
 .mascot-squash { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 78%; }
 .mascot-layer { position: absolute; inset: 0; background-size: 300% 300%; background-repeat: no-repeat; }
