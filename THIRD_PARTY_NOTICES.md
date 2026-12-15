@@ -38,7 +38,7 @@ This workspace is currently prepared for **private review/staging** (`scope: pri
 - **Plus Jakarta Sans** (`agent-book-game/game/fonts/OFL-PlusJakartaSans.txt`): SIL Open Font License 1.1 (`@fontsource/plus-jakarta-sans` v5.3.1).
 - **Temml** (`agent-book-game/game/fonts/temml/LICENSE`): MIT License (Ron Kok, `temml` v0.14.1, MathML font/CSS).
 
-The landing page serves Latin WOFF2 files locally from `agent-book-game/game/landing/fonts/`.
+The landing page and game share local Latin WOFF2 files in `agent-book-game/game/fonts/`.
 
 - **IM Fell English**, regular and italic, from `@fontsource/im-fell-english` 5.3.1. The SIL Open Font License 1.1 is included in `OFL-IM-Fell-English.txt`.
 - **Special Elite**, regular, from `@fontsource/special-elite` 5.3.1. Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. The Apache License 2.0 is included in `Apache-2.0-Special-Elite.txt`.

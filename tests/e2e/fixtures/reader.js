@@ -10,7 +10,7 @@ const [unit, notes, en] = await Promise.all([get(`data/ch2/book/units/${q.get('u
 // strings the pager needs that i18n/en.json may not have yet (listed in docs/worker-notes/pager.md)
 setStrings({ 'read.code': 'Code', 'read.table': 'Table', 'read.formula': 'Formula', 'read.frame': 'Scrolling text', 'read.zoom': 'Open full size: {caption}', 'read.notes': 'Notes', 'read.note': 'Note {n}', ...en });
 
-await Promise.all(['500 17px "Plus Jakarta Sans"', '700 17px "Plus Jakarta Sans"', '800 20px Outfit'].map((f) => document.fonts.load(f))); // the game has its fonts before the sheet opens
+await Promise.all(['500 17px "Plus Jakarta Sans"', '700 17px "Plus Jakarta Sans"', 'italic 400 20px "IM Fell English"', '400 14px "Special Elite"'].map((f) => document.fonts.load(f))); // the game has its fonts before the sheet opens
 
 const s = { phase: 'read', step: q.get('step') ?? 'S001', view: 'full', page: Number(q.get('page') ?? 0), pages: 1, block: Number(q.get('block') ?? 0), done: false };
 const subs = new Set();

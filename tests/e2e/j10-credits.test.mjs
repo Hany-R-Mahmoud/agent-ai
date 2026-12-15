@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5465;
-const BASE = `http://127.0.0.1:${PORT}/`;
+const BASE = `http://127.0.0.1:${PORT}/play.html`;
 const SIZES = [
   { name: 'phone 390x844', opts: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
   { name: 'desktop 1280x800', opts: { viewport: { width: 1280, height: 800 } } },

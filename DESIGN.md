@@ -4,9 +4,10 @@ The game turns the book's context-engineering examples into physical tasks at a 
 
 ## Visual language
 
-- Warm paper `#FFFDF5` and slate ink `#1E293B` set the base palette. Violet indicates a primary action. Amber, mint and pink distinguish objects and outcomes alongside labels and shapes.
-- Outfit is used for headings and Plus Jakarta Sans for body text. The browser uses system monospace for counters and code.
-- Strong outlines, rounded paper cards and colored offset shadows separate the tools from the illustrated room. The white reading and ruling sheets sit above a slate backdrop at 82% opacity. Room illustrations remain distinct and are supplied by the owner.
+- The comic, book hall and rooms share warm paper `#EFE8DA`, ink `#0B0A09` and ochre `#A07B41` rules. The lamp’s red `#711A11` marks Send and the main action on each sheet.
+- Large headings use italic IM Fell English. Chapter titles use the regular face. Special Elite marks labels and counters. Book pages keep Plus Jakarta Sans at the existing sizes, with system monospace for code.
+- Cream cards and pale reading sheets have fine ink borders, small corners and hard offset shadows. Paper mats frame the owner’s full-colour illustrations. The Clerk keeps the original expressions.
+- Message slips keep their role words and shapes. System uses mint, user uses amber, assistant uses deep violet and tool uses rose. The assistant label uses cream. The other labels use ink.
 
 ## Layout and feedback
 

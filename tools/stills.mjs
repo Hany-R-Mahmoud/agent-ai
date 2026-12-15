@@ -1,5 +1,5 @@
 // Stills of six screens at two sizes. Usage: node tools/stills.mjs <out-folder> [port]
-// Serves agent-book-game/ on 127.0.0.1:<port> (default 5412), opens game/index.html?hook=1, jumps with window.__abg.jump(step), writes
+// Serves agent-book-game/ on 127.0.0.1:<port> (default 5412), opens game/play.html?hook=1, jumps with window.__abg.jump(step), writes
 // style-<title|reading|reading-s002|bench|ruling|lab>-<w>x<h>-en.png (device scale 1, locale en): title, S001 key points, S002 leaflet,
 // S007 bench, S007 ruling, S011 lab card. Stops its server, prints one line per file.
 // It also writes style-reading-s002-full, style-reading-s008-full (the pager's full text, S008's long code frame) and the S009 run-loop
@@ -98,7 +98,7 @@ try {
       console.log(lines.at(-1));
     };
     const open = async () => {
-      await page.goto(`http://127.0.0.1:${port}/game/index.html?hook=1`);
+      await page.goto(`http://127.0.0.1:${port}/game/play.html?hook=1`);
       await page.waitForFunction(() => window.__abg && window.__GA__);
     };
     const jump = async (step) => {
@@ -909,7 +909,7 @@ try {
     await page.locator('.sheet .tab.back').click(); // Book: the full text
     await settle(page);
     if (extra) await save('reading-full');
-    note(`${w}x${h} fonts: outfit=${await page.evaluate(() => document.fonts.check('800 20px Outfit'))} jakarta=${await page.evaluate(() => document.fonts.check('500 17px "Plus Jakarta Sans"'))}`);
+    note(`${w}x${h} fonts: fell=${await page.evaluate(() => document.fonts.check('italic 400 20px "IM Fell English"'))} jakarta=${await page.evaluate(() => document.fonts.check('500 17px "Plus Jakarta Sans"'))}`);
     note(`${w}x${h} reading chars on first line of first block: ${await page.evaluate(() => {
       const p = document.querySelector('.sheet .page .block');
       const n = p?.firstChild?.nodeType === 3 ? p.firstChild : p?.querySelector('*')?.firstChild;

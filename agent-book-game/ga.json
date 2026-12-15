@@ -21,7 +21,7 @@
   "engine": "plain",
   "genre": "Room Management",
   "workflow": "management-sim",
-  "entry": "game/index.html",
+  "entry": "game/play.html",
   "domain": "How an agent harness assembles the message list for each model call: roles, tool-call ids, results, and what the model reads.",
   "minutes": 10,
   "viewport": {
@@ -31,16 +31,16 @@
   "look": {
     "dimension": "2.5d",
     "style": "paper-cut",
-    "stylisation": "Playful Geometric: flat sticker-like cut-outs on a cream page, slate outlines, hard offset shadows, violet, pink, amber and mint accents, circles and dot grids.",
+    "stylisation": "Ink on warm paper with ochre rules, a red Send lever, hard offset shadows and muted colours for the four message roles.",
     "palette": [
-      "#FFFDF5",
-      "#1E293B",
-      "#8B5CF6",
-      "#7C3AED",
-      "#F472B6",
-      "#FBBF24",
-      "#34D399",
-      "#FFFFFF"
+      "#EFE8DA",
+      "#0B0A09",
+      "#A07B41",
+      "#711A11",
+      "#D990A2",
+      "#DFB65F",
+      "#82BCA4",
+      "#604576"
     ],
     "camera": "A lamplit hatch and a long desk seen from the Dispatcher's chair, slips laid flat in the capsule.",
     "conceit": "The Night Exchange"

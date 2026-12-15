@@ -12,7 +12,7 @@ import { BOOK_SAVE, CH2, enterCh2, playFirstBench, seedLegacy, readToEnd } from 
 
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5470;
-const URL_PLAIN = `http://127.0.0.1:${PORT}/`;
+const URL_PLAIN = `http://127.0.0.1:${PORT}/play.html`;
 const SIZES = [
   { name: 'phone 390x844', touch: true, opts: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
   { name: 'desktop 1280x800', touch: false, opts: { viewport: { width: 1280, height: 800 } } },
@@ -65,6 +65,12 @@ for (const size of SIZES) {
       const res = await page.reload();
       assert.ok(res.fromServiceWorker(), 'the page itself came from the service worker');
       await page.locator(CH2).waitFor();
+
+      const landing = await page.goto(new URL('./', URL_PLAIN).href);
+      assert.ok(landing.fromServiceWorker(), 'the comic opens offline at the site root');
+      await tap(page.locator('nav .play'));
+      await page.locator(CH2).waitFor();
+      assert.equal(page.url(), URL_PLAIN, 'Play returns to the installed game entry');
 
       // play: start, six reading steps, then the S007 bench with the answer-key build
       await enterCh2(page, tap);

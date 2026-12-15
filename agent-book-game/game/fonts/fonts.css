@@ -1,3 +1,21 @@
+/* Shared display faces. See OFL-IM-Fell-English.txt and Apache-2.0-Special-Elite.txt. */
+@font-face {
+  font-family: "IM Fell English";
+  src: url(./im-fell-english-latin-400-normal.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "IM Fell English";
+  font-style: italic;
+  src: url(./im-fell-english-latin-400-italic.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Special Elite";
+  src: url(./special-elite-latin-400-normal.woff2) format("woff2");
+  font-display: swap;
+}
+
 /* Bundled fonts (SIL OFL 1.1, see OFL-*.txt). Source: @fontsource 5.3.1, latin subset, normal style. No network URLs. */
 
 @font-face {

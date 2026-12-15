@@ -4,8 +4,17 @@
 @media (max-width: 600px) { :root { --band-h: 100px; } }
 
 /* flat ground on every work screen */
-.screen, .screen .room { background: var(--bg); }
+.screen, .screen .room { background: var(--grain), var(--bg); }
 .rail { background: var(--bg); border-top: var(--bw) solid var(--line-soft); }
+
+/* Paper frames and the short stamped labels shared with the comic. */
+.keyframe, .sheet .openart { padding: 5px; background: var(--cream); }
+.pill, .openleaf, .tab, .go, .leaf, .eyebrow, .kplabel { border-radius: var(--r-sm); }
+.leaf, .eyebrow, .kplabel, .count, .tag .n, .tag b, .slipnote small, .rule h3, .famtag, .pts,
+.go, .openleaf, .tab, .pill { font-family: var(--font-label); font-weight: 400; }
+.go, .openleaf, .tab.next, .tag.next { background: var(--action); color: var(--on-accent); }
+.rule h3 { color: var(--action); }
+.rule { box-shadow: 4px 4px var(--ochre); }
 
 /* status band: the Clerk, the customer slip with its notes, the lamps and the hall map in one row */
 .band { flex: none; position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 18px; min-height: var(--band-h); padding: 6px 24px; border-bottom: var(--bw) solid var(--line-soft); }
@@ -33,7 +42,8 @@
 }
 @media (max-width: 899px) { .lampnote { display: none; } }
 @media (max-width: 600px) {
-  .band { grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 2px 10px; padding: 6px 8px; }
+  /* Leave space for the Clerk's sideways reaction and squash at the left edge. */
+  .band { grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 2px 6px; padding: 6px 8px 6px 12px; }
   .cwin { grid-row: 1 / span 2; width: 76px; height: 76px; border-radius: var(--r-md); align-self: start; margin-top: 2px; }
   .slipnote { font-size: var(--fs-sm); line-height: 1.12; padding: 1px 8px 2px; }
   .slipnote small { font-size: 12px; letter-spacing: .02em; }
@@ -54,14 +64,14 @@
 .deskfoot { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding: 8px 36px 10px; background: var(--bg); border-top: var(--bw) solid var(--line-soft); }
 .deskfoot > .probeslip { grid-row: 1; grid-column: 1 / -1; position: static; width: auto; max-height: 120px; overflow-y: auto; margin: 0 0 8px; }
 .deskfoot > .hint { grid-row: 2; grid-column: 1; align-self: center; }
-.deskfoot > .lever { grid-row: 2; grid-column: 2; position: relative; align-self: center; width: auto; min-width: 128px; height: var(--tap); padding: 0 18px 0 62px; background: var(--violet-deep); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-pop); }
+.deskfoot > .lever { grid-row: 2; grid-column: 2; position: relative; align-self: center; width: auto; min-width: 128px; height: var(--tap); padding: 0 18px 0 62px; background: var(--action); border: var(--bw) solid var(--fg); border-radius: var(--r-md); box-shadow: var(--shadow-pop); }
 .deskfoot > .lever:disabled { background: var(--muted); border-style: dashed; box-shadow: none; cursor: default; }
 .deskfoot > .lever:disabled .lbl { color: var(--fg-soft); }
 .deskfoot > .lever:disabled .slot-line { background: var(--fg-soft); }
 .deskfoot .lever .lever-art { position: absolute; left: 8px; top: 10px; width: 46px; height: 22px; border: 0; background: none; box-shadow: none; }
 .deskfoot .lever .slot-line { left: 2px; top: 7px; width: 42px; height: 9px; background: var(--on-accent); }
 .deskfoot .lever .ball { left: 0; top: 0; width: 22px; height: 22px; }
-.deskfoot .lever .lbl { position: static; padding: 0; color: var(--on-accent); background: none; border: 0; box-shadow: none; font: 800 var(--fs-md)/1 var(--font-head); }
+.deskfoot .lever .lbl { position: static; padding: 3px 0 0; color: var(--on-accent); background: none; border: 0; box-shadow: none; font: 400 var(--fs-md)/1 var(--font-label); }
 @media (max-width: 600px) {
   .deskwork { padding: 8px 8px 12px; }
   .deskwork > .capsule { margin-right: 0; }
@@ -107,14 +117,14 @@
 
 /* top bar (v3): wordmark, room name, family tag and points are quiet text; Pause, Index and Book hall stay real buttons.
    On a phone: room name, "N pts", then three 44 px icon buttons in one row; the words stay in the DOM and in aria-label. */
-.bar h1 { margin: 0; flex: none; white-space: nowrap; font-size: var(--fs-md); letter-spacing: -.01em; color: var(--violet-deep); }
+.bar h1 { margin: 0; flex: none; white-space: nowrap; font-size: var(--fs-md); letter-spacing: -.01em; color: var(--action); }
 .bar h1::after { content: "/"; margin-left: 10px; color: var(--fg-soft); font-weight: 600; }
 .bar .where { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-base); font-weight: 800; color: var(--fg); }
 .famtag, .revtag, .pts { display: inline-flex; align-items: center; flex: none; gap: 8px; color: var(--fg); font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; }
 .famtag .fnm { text-transform: capitalize; }
 .revtag { color: var(--fg-soft); text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 .pts { gap: 6px; }
-.pts b { font: 800 var(--fs-base)/1.2 var(--font-head); }
+.pts b { font: 400 var(--fs-base)/1.2 var(--font-label); }
 .pts.full b { box-shadow: 0 3px 0 var(--mint); }
 .pts .us, .bar .ico { display: none; }
 .idxbtn, .pausebtn { flex: none; padding: 0 14px; font-size: var(--fs-xs); }
@@ -126,7 +136,7 @@
   .bar .ico { display: inline; font: 800 var(--fs-lg)/1 var(--font-head); }
   .bar .hbtns { gap: 4px; }
   .bar .hbtns .pill { width: var(--tap); padding: 0; display: grid; place-items: center; }
-  .bar.chapter-navigation .hallbtn { width: var(--tap); }
+  .bar.chapter-navigation .hallbtn { width: max-content; }
 }
 
 /* "More below" has its own strip under the scrolling page; the page ends with room so no line sits under it */
@@ -153,7 +163,7 @@
 @media (max-width: 600px) and (max-height: 680px) { :root { --rail-h: 50px; } }
 .rail { position: relative; }
 .railbar { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--line-soft); pointer-events: none; }
-.railbar::after { content: ""; display: block; height: 100%; width: calc(var(--done, 0) * 100%); background: var(--violet-deep); }
+.railbar::after { content: ""; display: block; height: 100%; width: calc(var(--done, 0) * 100%); background: var(--ochre); }
 main.screen .sheet:is(.kp, .book, .qsheet, .index) { top: calc(var(--bar-h) + var(--bw) + 6px); bottom: calc(var(--rail-h) + var(--rail-gap)); height: auto; max-height: none; border-radius: var(--r-lg); border-bottom: var(--bw) solid var(--fg); box-shadow: var(--shadow-violet); }
 .livebar .sheet.ruling { max-height: calc(100dvh - var(--bar-h) - var(--bw) - var(--band-h) - var(--rail-h) - 8px - var(--rail-gap)); }
 @media (max-width: 600px) {

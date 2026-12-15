@@ -105,6 +105,8 @@ Game harness: game-anything 7c16186727f937c0a5867d16f800a1b27e39d1a5
 
 ## Next
 
+- 2026-12-15 — Landing page and game styling verified on `landing-page`. The lead can review and commit. See [routes, visual decisions and checks](docs/worker-notes/landing-harmony.md).
+
 Chapter 1 run (execution prompt: `prompts/library/collections/ai-agent-book-games/02-agent-book-ch1/execution-prompt.md`, PKG = that folder). The Chapter 2 run's `## Next` moved word for word to `docs/progress-archive.md`; nothing from it is resumed.
 
 - [x] Stage A: PKG data accepted 2026-12-12 (`check_ch01.py` 19/19 match; 5 rooms, 40 steps, 9 challenges; new family `sort-bins`, reason in `PKG/STAGE-A-REPORT.md`; one fix round on sort-bins). PKG files are untracked in the portfolio repo; not committed by this run.

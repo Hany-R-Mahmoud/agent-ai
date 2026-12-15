@@ -9,7 +9,7 @@ For browser, image and fresh-session instructions, use your row in `integrations
 
 ## This build
 
-The playable package is `agent-book-game/`, with the browser entry at `agent-book-game/game/index.html`. It uses English and local progress storage. It has no database.
+The playable package is `agent-book-game/`, with the browser entry at `agent-book-game/game/play.html` and the landing page at `agent-book-game/game/index.html`. It uses English and local progress storage. It has no database.
 
 Run workspace commands from the repository root. After editing content or cases, run `node tools/build-data.mjs`. After changing playable files, run `node tools/build-sw.mjs` then `node tools/check.mjs`. Run affected tests during repair rounds. Run the release-candidate journeys serially with `node --test --test-concurrency=1 tests/e2e/*.test.mjs` because some journeys share local ports.
 

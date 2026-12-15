@@ -226,7 +226,7 @@
   "credits.licenceAria": "Apache License 2.0, full text",
   "credits.licenceFile": "Open the licence file",
   "credits.licenceFail": "The licence text could not be loaded. Open the file instead.",
-  "credits.fonts": "Fonts: Outfit and Plus Jakarta Sans, under the SIL Open Font License 1.1.",
+  "credits.fonts": "IM Fell English, Outfit and Plus Jakarta Sans use the SIL Open Font License 1.1. Special Elite uses the Apache License 2.0.",
   "credits.ofl": "{name} licence",
   "credits.figuresHead": "Figures",
   "credits.figuresLine": "Chapter {n}: {count} figures. {credit}",

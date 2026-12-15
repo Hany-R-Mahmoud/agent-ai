@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5464;
-const BASE = `http://127.0.0.1:${PORT}/`;
+const BASE = `http://127.0.0.1:${PORT}/play.html`;
 import { BOOK_SAVE, enterCh2, seedLegacy } from './fixtures/book-hall.mjs';
 const SIZES = { phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }, desktop: { viewport: { width: 1280, height: 800 } } };
 const json = (p) => JSON.parse(readFileSync(path.join(WT, p), 'utf8'));

@@ -58,4 +58,4 @@ const server = http.createServer(async (req, res) => {
     send(404, { 'content-type': 'text/plain' }, 'not found');
   }
 });
-server.listen(port, '127.0.0.1', () => console.log(`serving ${root} with vercel.json headers on http://127.0.0.1:${port}/`));
+server.listen(port, '127.0.0.1', () => console.log(`serving ${root} with vercel.json headers on http://127.0.0.1:${port}/ (game at /play.html)`));

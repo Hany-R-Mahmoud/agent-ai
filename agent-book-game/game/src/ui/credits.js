@@ -54,6 +54,8 @@ export function creditsView({ onClose, chapterId }) {
         h('section.crfonts', null,
           h('p', null, t('credits.fonts')),
           h('div.crrow', null,
+            h('a.pill', { href: 'fonts/OFL-IM-Fell-English.txt', ...out }, t('credits.ofl', { name: 'IM Fell English' })),
+            h('a.pill', { href: 'fonts/Apache-2.0-Special-Elite.txt', ...out }, t('credits.ofl', { name: 'Special Elite' })),
             h('a.pill', { href: 'fonts/OFL-Outfit.txt', ...out }, t('credits.ofl', { name: 'Outfit' })),
             h('a.pill', { href: 'fonts/OFL-PlusJakartaSans.txt', ...out }, t('credits.ofl', { name: 'Plus Jakarta Sans' })))),
         h('p', null, t('credits.engine')))));

@@ -7,7 +7,7 @@
 .sheet.book .tab { bottom: calc(8px + env(safe-area-inset-bottom)); }
 .sheet.book .count { white-space: nowrap; }
 .pbar { display: inline-flex; width: 52px; height: 10px; border: var(--bw) solid var(--fg); border-radius: var(--r-full); background: var(--white); overflow: hidden; }
-.pbar-fill { display: block; height: 100%; background: var(--violet-deep); }
+.pbar-fill { display: block; height: 100%; background: var(--ochre); }
 @media (min-width: 601px) {
   .livebar .sheet.book.fit, .sheet.book.fit { top: calc(var(--bar-h) + var(--bw) + 16px + env(safe-area-inset-top)); }
 }

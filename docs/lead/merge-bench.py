@@ -1,5 +1,5 @@
 """Resolve the usual bench-merge conflicts by keeping both sides (ours first).
-Usage: merge-bench.py <build folder>. Handles en.json, ch2-key-points.json, benches/index.js, index.html, stills.mjs
+Usage: merge-bench.py <build folder>. Handles en.json, ch2-key-points.json, benches/index.js, play.html, stills.mjs
 and any other file with conflict blocks (keep both). Validates JSON files after."""
 import json
 import re
@@ -48,7 +48,7 @@ for f in files:
     text = pat.sub(lambda m: resolve(f, m.group(1), m.group(2)), text)
     if f.endswith('benches/index.js'):
         text = rebuild_registry(text)
-    if f.endswith('index.html'):
+    if f.endswith('play.html'):
         text = ''.join(l for l in text.splitlines(True) if 'art/slots.css' not in l)  # removed by slice-look
     open(p, 'w', encoding='utf-8').write(text)
     msg = ''

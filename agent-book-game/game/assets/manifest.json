@@ -1361,6 +1361,39 @@
   ],
   "reuse": [
     {
+      "path": "fonts/im-fell-english-latin-400-normal.woff2",
+      "licenseFile": "fonts/OFL-IM-Fell-English.txt",
+      "version": "5.3.1",
+      "source": {
+        "kind": "reuse",
+        "author": "Google Inc.",
+        "url": "https://www.npmjs.com/package/@fontsource/im-fell-english",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "fonts/im-fell-english-latin-400-italic.woff2",
+      "licenseFile": "fonts/OFL-IM-Fell-English.txt",
+      "version": "5.3.1",
+      "source": {
+        "kind": "reuse",
+        "author": "Google Inc.",
+        "url": "https://www.npmjs.com/package/@fontsource/im-fell-english",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "fonts/special-elite-latin-400-normal.woff2",
+      "licenseFile": "fonts/Apache-2.0-Special-Elite.txt",
+      "version": "5.3.1",
+      "source": {
+        "kind": "reuse",
+        "author": "Brian J. Bonislawsky DBA Astigmatic (AOETI)",
+        "url": "https://www.npmjs.com/package/@fontsource/special-elite",
+        "license": "Apache-2.0"
+      }
+    },
+    {
       "path": "fonts/outfit-latin-700-normal.woff2",
       "licenseFile": "fonts/OFL-Outfit.txt",
       "version": "5.3.1",

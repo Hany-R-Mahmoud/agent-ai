@@ -1,37 +1,41 @@
-/* The Clerk's Hatch: design tokens (Playful Geometric on cream). Every colour, type size, border, radius, shadow and motion value lives here; style.css and the bench stylesheets only use var(--...). */
+/* The Clerk's Hatch: design tokens (ink on paper). Every colour, type size, border, radius, shadow and motion value lives here; style.css and the bench stylesheets only use var(--...). */
 :root {
   /* colour: base */
-  --bg: #FFFDF5;
-  --white: #FFFFFF;
-  --fg: #1E293B;
-  --fg-soft: #475569;
-  --muted: #F1F5F9;
-  --line-soft: #E2E8F0;
-  --dim: #1E293B73;
-  --tray: #FFFDF5;
-  --white-scrim: #FFFFFF;
-  --tag-scrim: #FFFDF5;
+  --bg: #EFE8DA;
+  --white: #FFF9ED;
+  --fg: #0B0A09;
+  --fg-soft: #504639;
+  --muted: #E5DCCB;
+  --line-soft: #C1AE8F;
+  --dim: #0B0A0973;
+  --ochre: #A07B41;
+  --action: #711A11;
+  --cream: #F6ECD6;
+  --grain: radial-gradient(#4832140D .7px, transparent 1px) 0 0 / 3px 3px;
+  --tray: var(--cream);
+  --white-scrim: var(--white);
+  --tag-scrim: var(--bg);
 
-  /* colour: the four confetti hues, plus a darker violet for text-bearing fills (white on it is 5.7:1; white on --violet is 4.2:1) */
-  --violet: #8B5CF6;
-  --violet-deep: #7C3AED;
-  --pink: #F472B6;
-  --amber: #FBBF24;
-  --mint: #34D399;
-  --on-accent: #FFFFFF;
+  /* Four object hues. Use cream text on deep violet and ink on the lighter fills. */
+  --violet: #AE98BF;
+  --violet-deep: #604576;
+  --pink: #D990A2;
+  --amber: #DFB65F;
+  --mint: #82BCA4;
+  --on-accent: var(--cream);
 
-  /* colour: light tints for fills that carry slate text, and dot colours for patterns */
-  --violet-tint: #EDE9FE;
-  --pink-tint: #FCE7F3;
-  --amber-tint: #FEF3C7;
-  --mint-tint: #D1FAE5;
-  --violet-scrim: #EDE9FE;
-  --pink-scrim: #FCE7F3;
-  --amber-scrim: #FEF3C7;
-  --mint-scrim: #D1FAE5;
-  --muted-scrim: #F1F5F9;
-  --dot-violet: #C4B5FD;
-  --dot-slate: #CBD5E1;
+  /* Light tints for fills that carry ink text, and dot colours for patterns. */
+  --violet-tint: #E8DFEC;
+  --pink-tint: #F6DFE2;
+  --amber-tint: #F7E8BE;
+  --mint-tint: #D9EBDD;
+  --violet-scrim: var(--violet-tint);
+  --pink-scrim: var(--pink-tint);
+  --amber-scrim: var(--amber-tint);
+  --mint-scrim: var(--mint-tint);
+  --muted-scrim: var(--muted);
+  --dot-violet: #C8B9CD;
+  --dot-slate: #D3C5AE;
 
   /* message roles: system, user, assistant, tool (each also carries its role word) */
   --role-sys: var(--mint);   --role-sys-tint: var(--mint-tint);   --role-sys-on: var(--fg);
@@ -40,7 +44,8 @@
   --role-tol: var(--pink);   --role-tol-tint: var(--pink-tint);   --role-tol-on: var(--fg);
 
   /* type */
-  --font-head: "Outfit", system-ui, sans-serif;
+  --font-head: "IM Fell English", Georgia, serif;
+  --font-label: "Special Elite", "Courier New", monospace;
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --fs-xs: 14px;
@@ -63,27 +68,27 @@
   --bw: 2px;
 
   /* radius */
-  --r-sm: 8px;
-  --r-md: 16px;
-  --r-lg: 24px;
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 6px;
   --r-full: 9999px;
-  --r-leaf: 16px 16px 16px 0;
+  --r-leaf: 6px 6px 6px 0;
 
   /* hard offset shadows: no blur */
   --shadow-sm: 2px 2px 0 0 var(--fg);
   --shadow-pop: 4px 4px 0 0 var(--fg);
   --shadow-hover: 6px 6px 0 0 var(--fg);
   --shadow-press: 2px 2px 0 0 var(--fg);
-  --shadow-card: 8px 8px 0 0 var(--line-soft);
-  --shadow-pink: 8px 8px 0 0 var(--pink);
-  --shadow-violet: 8px 8px 0 0 var(--violet);
-  --shadow-focus: 4px 4px 0 0 var(--violet-deep);
+  --shadow-card: 4px 4px 0 #0B0A0938;
+  --shadow-pink: var(--shadow-pop);
+  --shadow-violet: var(--shadow-pop);
+  --shadow-focus: 0 0 0 5px var(--cream);
 
   /* patterns (decoration only) */
   --dots-size: 22px 22px;
   --dots: radial-gradient(circle, var(--dot-slate) 1.5px, transparent 1.6px);
   --dots-violet: radial-gradient(circle, var(--dot-violet) 1.5px, transparent 1.6px);
-  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23F472B6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23A07B41' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
   --squiggle-size: 24px 8px;
 
   /* motion (used only under prefers-reduced-motion: no-preference) */
@@ -97,8 +102,5 @@
   :root {
     --shadow-pop: 3px 3px 0 0 var(--fg);
     --shadow-hover: 4px 4px 0 0 var(--fg);
-    --shadow-card: 4px 4px 0 0 var(--line-soft);
-    --shadow-pink: 4px 4px 0 0 var(--pink);
-    --shadow-violet: 4px 4px 0 0 var(--violet);
   }
 }

@@ -3,7 +3,7 @@
   overflow-y: auto;
   padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
     max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  background: var(--fg);
+  background: var(--grain), var(--bg);
 }
 
 .book-hall > * {
@@ -14,51 +14,48 @@
 .book-hall h1 {
   width: fit-content;
   margin: 0 auto 20px;
-  padding: 4px 22px;
-  border-radius: var(--r-full);
-  background: var(--bg);
-  font-size: var(--fs-2xl);
+  text-align: center;
+  font-size: clamp(var(--fs-2xl), 5vw, var(--fs-4xl));
 }
 
 .book-hall-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  padding: 18px;
+  padding: 20px 0;
   list-style: none;
-  border: var(--bw) solid var(--fg);
-  border-radius: var(--r-lg);
-  background: var(--bg);
+  border-block: 4px double var(--fg);
 }
 
 .book-hall-tile {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  scroll-margin-block: 8px;
+  gap: 12px;
   width: 100%;
   height: 100%;
   min-height: var(--tap);
-  padding: 12px;
+  padding: 16px;
   text-align: left;
   overflow-wrap: anywhere;
   border: var(--bw) solid var(--fg);
   border-radius: var(--r-md);
-  background: var(--bg);
-  box-shadow: var(--shadow-pop);
+  background: var(--muted);
+  box-shadow: var(--shadow-card);
 }
 
 button.book-hall-tile {
-  background: var(--violet-deep);
-  color: var(--on-accent);
+  background: var(--cream);
 }
 
 button.book-hall-tile:hover {
-  background: var(--violet-tint);
-  color: var(--fg);
+  background: var(--white);
+  box-shadow: 5px 5px var(--ochre);
 }
 
-.book-hall-name { font: 800 var(--fs-md)/1.15 var(--font-head); }
-.book-hall-number, .book-hall-label { font-size: var(--fs-xs); }
+.book-hall-name { font: 400 var(--fs-lg)/1.1 var(--font-head); }
+.book-hall-number, .book-hall-label { font: 400 var(--fs-sm)/1.25 var(--font-label); }
+.book-hall-number { color: var(--action); padding-bottom: 6px; border-bottom: var(--bw) solid var(--ochre); }
 .book-hall-label { display: flex; align-items: center; gap: 8px; margin-top: auto; }
 
 .book-hall-lock {
@@ -134,5 +131,5 @@ button.book-hall-tile:hover {
 @media (max-width: 600px) {
   .book-hall-list { grid-template-columns: minmax(0, 1fr); }
   /* a fade at the foot of the viewport says the list goes on */
-  .book-hall::after { content: ""; display: block; position: sticky; bottom: calc(-1 * max(24px, env(safe-area-inset-bottom))); height: 36px; margin-top: 8px; background: linear-gradient(to bottom, transparent, var(--fg)); pointer-events: none; }
+  .book-hall::after { content: ""; display: block; position: sticky; bottom: calc(-1 * max(24px, env(safe-area-inset-bottom))); height: 36px; margin-top: 8px; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
 }

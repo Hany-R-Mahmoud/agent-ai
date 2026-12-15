@@ -13,7 +13,7 @@ Read first (Grep `-n` for the part you need, then Read with offset and limit; no
 - `WT/agent-book-game/game/tokens.css`; case data `WT/agent-book-game/game/data/ch2/cases/<FAMILY>.json`; your K rules in `WT/agent-book-game/game/data/ch2/rules.json` and `WT/agent-book-game/design/knowledge.json`.
 
 Files you own:
-- `agent-book-game/game/src/ui/benches/<FAMILY>.js` and `<FAMILY>.css` (new; one `<link>` line in `game/index.html` after the last bench `<link>`);
+- `agent-book-game/game/src/ui/benches/<FAMILY>.js` and `<FAMILY>.css` (new; one `<link>` line in `game/play.html` after the last bench `<link>`);
 - one import and one entry in `benches/index.js`;
 - `game/i18n/en.json`: new keys with your family's own prefix only;
 - `content/ch2-key-points.json`: the `rules` entries for your K rules (3–6 bullets each, each bullet tied to its book lines, no new claims, at most 20 words); run `node WT/tools/check-key-points.mjs` → 0 problems. Don't run `tools/build-data.mjs` (the lead regenerates at merge);

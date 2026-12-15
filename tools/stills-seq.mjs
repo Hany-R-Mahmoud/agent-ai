@@ -37,7 +37,7 @@ try {
     const errors = [];
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(e.message));
-    const url = `http://127.0.0.1:${port}/game/index.html?hook=1`;
+    const url = `http://127.0.0.1:${port}/game/play.html?hook=1`;
     const load = async (save) => {
       await page.goto(url);
       await page.evaluate((s) => (s ? localStorage.setItem('agent-book-game:v1', JSON.stringify(s)) : localStorage.clear()), save);

@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 import { BOOK_SAVE, CH2, enterCh2, seedLegacy } from './fixtures/book-hall.mjs';
 
 const PORT = 5467;
-const BASE = `http://127.0.0.1:${PORT}/`;
+const BASE = `http://127.0.0.1:${PORT}/play.html`;
 const SHOTS = '/private/tmp/codex-debug-screenshots/ch1-b5/';
 const json = (file) => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const { chapters } = json('../../agent-book-game/game/data/chapters.json');

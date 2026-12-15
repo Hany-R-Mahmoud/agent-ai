@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 
 const WT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 5464;
-const BASE = `http://127.0.0.1:${PORT}/`;
+const BASE = `http://127.0.0.1:${PORT}/play.html`;
 import { BOOK_SAVE as SAVE, CH2, seedLegacy, readToEnd } from './fixtures/book-hall.mjs';
 let server;
 let browser;

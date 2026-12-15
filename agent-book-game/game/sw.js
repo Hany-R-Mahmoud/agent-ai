@@ -1,7 +1,7 @@
 // Offline cache. The VERSION and FILES between the markers are written by tools/build-sw.mjs: re-run it after any change to a listed file.
 // Cache-first for listed files of this origin only; lab links, other origins and unlisted URLs go to the network untouched. Never reads localStorage.
 /* build-sw:start */
-const VERSION = 'f83f7b8d7db6';
+const VERSION = '8cfe9d0c67a6';
 const FILES = [
   'LICENSE-book.txt',
   'art.css',
@@ -733,15 +733,20 @@ const FILES = [
   'drag.css',
   'end.css',
   'flat.css',
+  'fonts/Apache-2.0-Special-Elite.txt',
+  'fonts/OFL-IM-Fell-English.txt',
   'fonts/OFL-Outfit.txt',
   'fonts/OFL-PlusJakartaSans.txt',
   'fonts/fonts.css',
+  'fonts/im-fell-english-latin-400-italic.woff2',
+  'fonts/im-fell-english-latin-400-normal.woff2',
   'fonts/outfit-latin-700-normal.woff2',
   'fonts/outfit-latin-800-normal.woff2',
   'fonts/plus-jakarta-sans-latin-400-normal.woff2',
   'fonts/plus-jakarta-sans-latin-500-normal.woff2',
   'fonts/plus-jakarta-sans-latin-600-normal.woff2',
   'fonts/plus-jakarta-sans-latin-700-normal.woff2',
+  'fonts/special-elite-latin-400-normal.woff2',
   'fonts/temml/LICENSE',
   'fonts/temml/Temml-Local.css',
   'fonts/temml/Temml.woff2',
@@ -749,8 +754,17 @@ const FILES = [
   'i18n/en.json',
   'index.html',
   'lab.css',
+  'landing/img/inset-boot.webp',
+  'landing/img/inset-hand.webp',
+  'landing/img/panel-face.webp',
+  'landing/img/panel-steps.webp',
+  'landing/img/panel-walk.webp',
+  'landing/img/rise.webp',
+  'landing/landing.css',
+  'landing/landing.js',
   'manifest.webmanifest',
   'offline.css',
+  'play.html',
   'question.css',
   'src/book/pager.js',
   'src/engine/authored.js',

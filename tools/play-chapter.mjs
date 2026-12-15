@@ -25,7 +25,7 @@ const only = opt('--only', null); // one step id, for repair rounds
 const sizes = opt('--sizes', '390x844,1280x800').split(',').map((s) => s.split('x').map(Number));
 const out = path.resolve(opt('--out', `/private/tmp/codex-debug-screenshots/${chapter}-build/`));
 const port = Number(opt('--port', 5493));
-const base = `http://127.0.0.1:${port}/?chapter=${chapter}&hook=1`;
+const base = `http://127.0.0.1:${port}/play.html?chapter=${chapter}&hook=1`;
 const dataDir = path.join(root, 'agent-book-game/game/data', chapter);
 const steps = JSON.parse(readFileSync(path.join(dataDir, 'steps.json'), 'utf8'));
 const rooms = JSON.parse(readFileSync(path.join(dataDir, 'rooms.json'), 'utf8'));
@@ -239,7 +239,7 @@ try {
     };
 
     // 1. the hall and the way in
-    await page.goto(`http://127.0.0.1:${port}/`);
+    await page.goto(`http://127.0.0.1:${port}/play.html`);
     await page.locator('.book-hall-tile').first().waitFor();
     await shot('hall');
     await page.goto(base);
@@ -285,7 +285,7 @@ try {
       try {
         const before = steps.slice(0, steps.indexOf(last)).filter((x) => x.required).map((x) => x.step);
         await page.evaluate(([key, value]) => localStorage.setItem(key, value), ['agent-book-game:v2', JSON.stringify({ v: 2, chapters: { [chapter]: { v: 1, done: before, best: {}, answers: {}, at: { step: last.step, block: 0 }, reads: {}, reviews: {}, labs: [], seals: {} } } })]);
-        await page.goto(`http://127.0.0.1:${port}/?ga=1`); // the real hall and save; ?ga=1 only adds window.__GA__ once the chapter is entered
+        await page.goto(`http://127.0.0.1:${port}/play.html?ga=1`); // the real hall and save; ?ga=1 only adds window.__GA__ once the chapter is entered
         await page.locator(`[data-hall-chapter="${chapter}"]`).click();
         const go = page.getByRole('button', { name: 'Go anyway', exact: true });
         const leaf = page.locator('.opening .openleaf');
