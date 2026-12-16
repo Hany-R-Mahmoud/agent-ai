@@ -11,8 +11,8 @@ const game = path.join(root, 'agent-book-game/game');
 const en = JSON.parse(fs.readFileSync(path.join(game, 'i18n/en.json'), 'utf8'));
 
 test('the statement of changes is the locked sentence', () => {
-  assert.equal(en['credits.changes'], 'Chapter 2 text, figures and reference answers are shown unchanged, split into pages. Challenges, cases and rulings are new material based on the chapter.');
-  assert.equal(en['credits.changes.ch1'], 'Chapter 1 text, figures and reference answers are shown unchanged, split into pages. Challenges, cases and rulings are new material based on the chapter.');
+  assert.equal(en['credits.changes'], 'Chapter 2 text, figures and reference answers keep their original wording, split into pages, with footnotes and maths set for the web. Figure 2-7 was converted to WebP and resized. Key points are short summaries written from the chapter. Challenges, cases and rulings are new material based on the chapter.');
+  assert.equal(en['credits.changes.ch1'], 'Chapter 1 text, figures and reference answers keep their original wording, split into pages, with footnotes and maths set for the web. Key points are short summaries written from the chapter. Challenges, cases and rulings are new material based on the chapter.');
   assert.equal(en['credits.title'], 'Credits');
   assert.equal(en['chapter.more'], 'More chapters come later.');
   assert.equal(en['credits.licensed'], 'Licensed under the Apache License 2.0');

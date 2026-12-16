@@ -13,7 +13,8 @@ The owner-delivered artwork and landing images are held by the project owner, al
   - `agent-book-game/game/data/ch2/book/` & `questions.json`: Chapter 2 Markdown text and reference answers split/parsed into paged reading units and question answers with footnote/math markup cleaned for local static rendering.
   - `agent-book-game/game/assets/book/fig2-1.svg` .. `fig2-6.svg`, `fig2-8.svg` .. `fig2-17.svg` (16 files): copied unchanged from upstream Chapter 2 figures.
   - `agent-book-game/game/assets/book/fig2-7.webp` (1 file): converted and resized (`1600×2636`) from the upstream Chapter 2 figure (see `docs/worker-notes/book-build.md`).
-  - Per Gate 4 owner authorization (`agent-book-game/requirements.json` R19 and `docs/gate4-feedback.md`), `agent-book-game/game/assets/manifest.json` tracks all 17 files under `LicenseRef-Owner-Authorized` (`holder: "Project owner"`, `scope: "public"`) while preserving upstream Apache-2.0 attribution and source pointers here and in `credits.js`.
+  - `agent-book-game/game/assets/manifest.json` records every book figure (all chapters) as reused material: `kind: "reuse"`, `license: "Apache-2.0"`, `author: "Bojie Li"`, with the pinned source URL. The project owner holds no rights in these figures.
+  - Key points are short summaries written from each chapter. Challenges, cases and rulings are new material based on the chapters. The playable Credits screen states these changes for each chapter.
 
 ### Chapter 1 and Chapter 3 figures (`Apache-2.0`)
 

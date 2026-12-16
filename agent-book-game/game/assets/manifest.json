@@ -7,11 +7,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -19,11 +19,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -31,11 +31,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -43,11 +43,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -55,11 +55,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -67,11 +67,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -79,11 +79,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -91,11 +91,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -103,11 +103,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -115,11 +115,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -127,11 +127,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -139,11 +139,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -151,11 +151,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -163,11 +163,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -175,11 +175,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch3-c1-integrate.md: Bojie Li's Chapter 3 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -187,11 +187,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 4 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -199,11 +199,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 4 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -211,11 +211,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 4 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -223,11 +223,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 4 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -235,11 +235,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -247,11 +247,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -259,11 +259,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -271,11 +271,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -283,11 +283,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -295,11 +295,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -307,11 +307,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/ch1-stage-a-writer.md: Bojie Li's Chapter 1 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -319,11 +319,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -331,11 +331,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -343,11 +343,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -355,11 +355,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -367,11 +367,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -379,11 +379,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -391,11 +391,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: converted and resized (1600x2636) from Bojie Li's Chapter 2 book figure (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -403,11 +403,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -415,11 +415,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -427,11 +427,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -439,11 +439,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -451,11 +451,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -463,11 +463,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -475,11 +475,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -487,11 +487,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -499,11 +499,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -511,11 +511,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/worker-notes/book-build.md & THIRD_PARTY_NOTICES.md: copied unchanged from Bojie Li's Chapter 2 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); shipped under LicenseRef-Owner-Authorized, scope public (Gate 4 feedback)"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -523,11 +523,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -535,11 +535,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -547,11 +547,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -559,11 +559,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -571,11 +571,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -583,11 +583,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -595,11 +595,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -607,11 +607,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -619,11 +619,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -631,11 +631,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -643,11 +643,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 5 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -655,11 +655,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -667,11 +667,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -679,11 +679,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -691,11 +691,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -703,11 +703,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -715,11 +715,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -727,11 +727,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -739,11 +739,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -751,11 +751,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -763,11 +763,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -775,11 +775,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -787,11 +787,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -799,11 +799,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -811,11 +811,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -823,11 +823,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 6 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -835,11 +835,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 7 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -847,11 +847,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 7 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -859,11 +859,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 7 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -871,11 +871,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 7 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -883,11 +883,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 7 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -895,11 +895,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 7 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -907,11 +907,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 7 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -919,11 +919,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 7 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -931,11 +931,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 7 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -943,11 +943,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 7 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -955,11 +955,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -967,11 +967,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -979,11 +979,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -991,11 +991,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1003,11 +1003,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1015,11 +1015,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1027,11 +1027,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1039,11 +1039,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1051,11 +1051,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1063,11 +1063,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1075,11 +1075,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1087,11 +1087,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1099,11 +1099,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1111,11 +1111,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1123,11 +1123,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1135,11 +1135,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1147,11 +1147,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1159,11 +1159,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 8 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1171,11 +1171,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 9 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1183,11 +1183,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 9 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1195,11 +1195,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 9 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1207,11 +1207,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 9 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1219,11 +1219,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 9 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1231,11 +1231,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1243,11 +1243,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1255,11 +1255,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1267,11 +1267,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1279,11 +1279,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1291,11 +1291,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1303,11 +1303,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1315,11 +1315,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1327,11 +1327,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1339,11 +1339,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     },
     {
@@ -1351,11 +1351,11 @@
       "kind": "reference",
       "use": "book figure in the reading view (reading.js)",
       "source": {
-        "kind": "owner-authorized",
+        "kind": "reuse",
         "license": "Apache-2.0",
-        "holder": "Project owner",
-        "scope": "public",
-        "evidence": "docs/briefs/book-stage-cd.md: Bojie Li's Chapter 10 book figures (Apache-2.0, commit 2531d2b58129fb6d625ddcb6f924e068b8fcd076, LICENSE-book.txt); tracked under LicenseRef-Owner-Authorized, scope public"
+        "author": "Bojie Li",
+        "url": "https://github.com/bojieli/ai-agent-book/tree/2531d2b58129fb6d625ddcb6f924e068b8fcd076",
+        "evidence": "AI Agent book figure by Bojie Li, copied from the pinned commit; full licence in LICENSE-book.txt, notice in THIRD_PARTY_NOTICES.md section 1"
       }
     }
   ],
