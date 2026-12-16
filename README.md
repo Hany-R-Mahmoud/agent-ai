@@ -214,9 +214,10 @@ docs/                   plans, reviews, worker notes and README images
 
 ## Credits and licences
 
+- **Game code:** [MIT License](LICENSE). This covers the game's own code and the challenges, cases and rulings written for it, not the book, the artwork or the fonts below.
 - **Book text, figures and reference answers:** *AI Agent* by Bojie Li, [Apache License 2.0](agent-book-game/game/LICENSE-book.txt), from [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book) at commit `2531d2b`.
 - **Artwork and illustrations:** made by the project owner with an AI image tool. All rights reserved; used in this game with the owner's permission. They are not licensed for reuse elsewhere.
 - **Landing page comic layout:** adapted from Inkwell Scroll Comic by Kedhareswer Naidu, MIT License.
 - **Fonts:** IM Fell English, Plus Jakarta Sans and Outfit (SIL Open Font License 1.1), Special Elite (Apache License 2.0). **Maths:** Temml (MIT).
 
-Full notices are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The game code itself does not have a licence file yet.
+Full notices are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
