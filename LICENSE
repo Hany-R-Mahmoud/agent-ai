@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope: this licence covers the game's own code and the content written for
-the game (challenges, cases and rulings). It does not cover:
-
-- the AI Agent book text, figures and reference answers by Bojie Li, which
-  keep their Apache License 2.0 (agent-book-game/game/LICENSE-book.txt);
-- the artwork, illustrations, icons and screenshots, which are held by the
-  project owner with all rights reserved;
-- the fonts and Temml, which keep their own licences.
-
-See THIRD_PARTY_NOTICES.md for the full notices.

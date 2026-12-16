@@ -1,5 +1,7 @@
 # Third-Party and Owner Asset Notices
 
+The MIT License in `LICENSE` covers the game's own code and the content written for the game (challenges, cases and rulings). It does not cover the book text, figures and reference answers (Apache-2.0, section 1), the artwork, illustrations, icons and screenshots (owner, all rights reserved, section 2), or the fonts and Temml (their own licences, section 3).
+
 The owner-delivered artwork and landing images are held by the project owner, all rights reserved, and used in this game with the owner's permission (`scope: public` in `agent-book-game/game/assets/manifest.json` under `LicenseRef-Owner-Authorized`). That permission covers this game only; it is not a licence to reuse the artwork elsewhere. The book text and figures keep their upstream Apache-2.0 licence (section 1) and the fonts keep theirs (section 3).
 
 ## 1. Book Text, Reference Answers, and Chapter 2 Figures (`Apache-2.0`)
