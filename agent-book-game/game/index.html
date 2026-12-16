@@ -3,10 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self'">
   <title>The Clerk's Hatch | AI Agent Book Game</title>
   <meta name="description" content="Learn how AI agents work in a game based on Bojie Li’s open AI Agent book. Read a passage, sort the mail and get a ruling from the clerk.">
-  <link rel="icon" href="art/icon-192.png">
+  <meta name="theme-color" content="#0B0A09">
+  <link rel="canonical" href="https://agent-book-game.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Clerk's Hatch | AI Agent Book Game">
+  <meta property="og:description" content="Learn how AI agents work in a game based on Bojie Li’s open AI Agent book. Read a passage, sort the mail and get a ruling from the clerk.">
+  <meta property="og:url" content="https://agent-book-game.vercel.app/">
+  <meta property="og:image" content="https://agent-book-game.vercel.app/art/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Clerk's Hatch: a free browser game for the AI Agent book.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Clerk's Hatch | AI Agent Book Game">
+  <meta name="twitter:description" content="Learn how AI agents work in a game based on Bojie Li’s open AI Agent book. Read a passage, sort the mail and get a ruling from the clerk.">
+  <meta name="twitter:image" content="https://agent-book-game.vercel.app/art/social.png">
+  <meta name="twitter:image:alt" content="The Clerk's Hatch: a free browser game for the AI Agent book.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="art/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="art/apple-touch-icon.png">
+  <link rel="preload" href="fonts/im-fell-english-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/special-elite-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "The Clerk's Hatch",
+    "description": "Learn how AI agents work in a game based on Bojie Li’s open AI Agent book. Read a passage, sort the mail and get a ruling from the clerk.",
+    "url": "https://agent-book-game.vercel.app/",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "genre": ["Educational game", "Puzzle"],
+    "isBasedOn": {
+      "@type": "Book",
+      "name": "AI Agent",
+      "author": { "@type": "Person", "name": "Bojie Li" },
+      "url": "https://github.com/bojieli/ai-agent-book",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  }
+  </script>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="landing/landing.css">
   <script src="landing/landing.js" defer></script>
@@ -16,24 +55,24 @@
   <main>
     <div class="track">
       <div class="stage">
-        <nav aria-label="Game">
+        <nav aria-label="Play">
           <span class="counter" aria-hidden="true">Ch. I / III</span>
           <a class="play" href="play.html">Play free</a>
         </nav>
 
         <div class="panel walk">
           <div class="frame">
-            <img class="agent" src="landing/img/panel-walk.webp" width="1536" height="1024" alt="An agent carries a stack of slips across a vast underground mail hall.">
+            <img class="agent" src="landing/img/panel-walk.webp" srcset="landing/img/panel-walk-768.webp 768w, landing/img/panel-walk.webp 1536w" sizes="(max-width: 980px) 100vw, 980px" fetchpriority="high" width="1536" height="1024" alt="An agent carries a stack of slips across a vast underground mail hall.">
             <h1>The Clerk's Hatch</h1>
           </div>
           <p class="caption">Your first shift as an AI agent. Empty context. A whole pile of mail.</p>
-          <img class="inset slip" src="landing/img/inset-hand.webp" width="400" height="414" alt="A hand holds up a stamped paper slip.">
+          <img class="inset slip" src="landing/img/inset-hand.webp" fetchpriority="low" decoding="async" width="400" height="414" alt="A hand holds up a stamped paper slip.">
           <p class="caption">You take the first slip up to the counter.</p>
         </div>
 
         <div class="panel face">
           <div class="frame">
-            <img class="clerk" src="landing/img/panel-face.webp" width="1024" height="1536" alt="The clerk in an ochre scarf smiles through a brass hatch.">
+            <img class="clerk" src="landing/img/panel-face.webp" srcset="landing/img/panel-face-768.webp 768w, landing/img/panel-face.webp 1024w" sizes="(max-width: 510px) 100vw, 510px" fetchpriority="low" decoding="async" width="1024" height="1536" alt="The clerk in an ochre scarf smiles through a brass hatch.">
           </div>
           <p class="caption">The clerk leans in from the side. “First day?”</p>
           <p class="caption">“This game teaches Bojie Li’s open AI Agent book. Ten chapters, one room at a time.”</p>
@@ -42,14 +81,14 @@
         <div class="panel steps">
           <div class="frame">
             <div class="camera">
-              <img src="landing/img/panel-steps.webp" width="1536" height="1024" alt="Steps lead to a brass hatch with a single red Send lamp.">
+              <img src="landing/img/panel-steps.webp" srcset="landing/img/panel-steps-768.webp 768w, landing/img/panel-steps.webp 1536w" sizes="(max-width: 980px) 100vw, 980px" fetchpriority="low" decoding="async" width="1536" height="1024" alt="Steps lead to a brass hatch with a single red Send lamp.">
               <div class="sky">
-                <img class="clock" src="landing/img/rise.webp" width="512" height="512" alt="A station clock rises above the hatch.">
+                <img class="clock" src="landing/img/rise.webp" fetchpriority="low" decoding="async" width="512" height="512" alt="A station clock rises above the hatch.">
               </div>
             </div>
           </div>
           <p class="caption">“Read a page. Sort the slips. Pull Send and I’ll give you a ruling.”</p>
-          <img class="inset lever" src="landing/img/inset-boot.webp" width="400" height="414" alt="A hand pulls the brass Send lever.">
+          <img class="inset lever" src="landing/img/inset-boot.webp" fetchpriority="low" decoding="async" width="400" height="414" alt="A hand pulls the brass Send lever.">
           <p class="caption">Now all you can see is the red Send lamp.</p>
         </div>
 
@@ -76,17 +115,18 @@
     <section id="chapters" tabindex="-1">
       <h2>The ten chapters</h2>
       <ol>
-        <li><a href="play.html">Getting Started with AI Agents</a></li>
-        <li><a href="play.html">Context Engineering</a></li>
-        <li><a href="play.html">User Memory and Knowledge Base</a></li>
-        <li><a href="play.html">Tools</a></li>
-        <li><a href="play.html">Coding Agents and General-Purpose Agents</a></li>
-        <li><a href="play.html">Interaction: Expanding the Observation and Action Spaces</a></li>
-        <li><a href="play.html">Evaluating Agents</a></li>
-        <li><a href="play.html">Model Post-Training</a></li>
-        <li><a href="play.html">Continual Evolution of Agents</a></li>
-        <li><a href="play.html">Multi-Agent Collaboration</a></li>
+        <li>Getting Started with AI Agents</li>
+        <li>Context Engineering</li>
+        <li>User Memory and Knowledge Base</li>
+        <li>Tools</li>
+        <li>Coding Agents and General-Purpose Agents</li>
+        <li>Interaction: Expanding the Observation and Action Spaces</li>
+        <li>Evaluating Agents</li>
+        <li>Model Post-Training</li>
+        <li>Continual Evolution of Agents</li>
+        <li>Multi-Agent Collaboration</li>
       </ol>
+      <a class="play" href="play.html">Play free</a>
     </section>
     <section class="book">
       <h2>The book</h2>

@@ -50,7 +50,7 @@ nav {
   box-shadow: var(--shadow);
   text-decoration: none;
 }
-.play:hover, #chapters a:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px var(--ochre); }
+.play:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px var(--ochre); }
 img { display: block; width: 100%; height: auto; }
 .panel {
   position: relative;
@@ -124,8 +124,9 @@ h1 {
   overflow: hidden;
   perspective: 1400px;
 }
-.moving nav { position: relative; z-index: 5; }
-.moving .counter { display: block; letter-spacing: .06em; }
+.moving nav { position: relative; z-index: 5; justify-content: space-between; }
+.moving .done .counter, .moving .done nav .play { display: none; }
+.moving .counter { display: block; letter-spacing: .03em; font-size: .75rem; white-space: nowrap; }
 .moving .hint {
   display: block;
   position: absolute;
@@ -220,28 +221,26 @@ ol {
 }
 li { counter-increment: item; }
 .routine { grid-template-columns: repeat(4, 1fr); }
-.routine li, #chapters a {
+.routine li, #chapters li {
   border: var(--edge);
   padding: 20px;
   box-shadow: var(--shadow);
   background: var(--cream);
 }
-.routine li::before, #chapters a::before {
+.routine li::before, #chapters li::before {
   content: counter(item, decimal-leading-zero);
   font: 1rem "Special Elite", monospace;
   color: var(--red);
 }
 h3 { margin: 12px 0; font-size: 2.125rem; }
-#chapters a {
+#chapters li {
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 100%;
-  color: var(--ink);
-  text-decoration: none;
   font: 1.375rem/1.2 var(--serif);
 }
-#chapters a::before { border-right: 2px solid var(--ochre); padding-right: 14px; }
+#chapters .play { margin-top: 32px; font: 1rem "Special Elite", "Courier New", monospace; color: var(--cream); }
+#chapters li::before { border-right: 2px solid var(--ochre); padding-right: 14px; }
 .book p { margin-top: 16px; }
 footer { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding-block: 28px; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -252,5 +251,5 @@ footer small { margin-left: auto; }
 }
 @media (max-width: 680px) {
   ol, .routine { grid-template-columns: 1fr; }
-  .routine li, #chapters a { padding: 16px; }
+  .routine li, #chapters li { padding: 16px; }
 }

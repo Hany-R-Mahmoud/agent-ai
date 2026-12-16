@@ -25,7 +25,7 @@ function offer(waiting) {
 export function registerOffline() {
   const q = new URLSearchParams(location.search);
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol) || q.has('hook') || q.has('step')) return;
-  navigator.serviceWorker.register('sw.js').then((reg) => {
+  const start = () => navigator.serviceWorker.register('sw.js').then((reg) => {
     const check = () => { if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting); }; // no controller = first install: nothing to update
     check();
     reg.addEventListener('updatefound', () => {
@@ -33,4 +33,8 @@ export function registerOffline() {
       next?.addEventListener('statechange', () => { if (next.state === 'installed') check(); });
     });
   }).catch(() => {}); // the game plays online without the worker
+  // the 7 MB precache waits for the page load and an idle moment, so it never competes with boot
+  const idle = () => (window.requestIdleCallback ? requestIdleCallback(start) : setTimeout(start, 2000));
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
 }

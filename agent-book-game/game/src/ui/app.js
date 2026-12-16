@@ -429,7 +429,8 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       }
       main.classList.toggle('livebar', bar);
       main.classList.toggle('pausebar', !bar && (keepBar || Boolean(onHall)));
-      main.append(bare ? null : h('div.dim'), overlay); // nothing to dim behind a bare surround
+      if (!bare) main.append(h('div.dim')); // nothing to dim behind a bare surround (append(null) would print the word "null")
+      main.append(overlay);
     }
     if (!s.saved) main.append(h('p.notsaved', { role: 'status' }, t('save.failed')));
     return main;

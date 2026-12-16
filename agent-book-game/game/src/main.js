@@ -146,12 +146,13 @@ async function enterChapter(id) {
       return;
     }
     const firstRoom = data.chapter.rooms[0];
+    const requiredN = data.chapter.steps.filter((x) => x.required).length; // same count as the hall card
     const art = entry.openingArt?.replace(/^art\//, '');
     // Chapter 2's first room is its area, so its opening is that room; every other chapter opens on a chapter card (all rooms share the chapter image since visual v2).
     const sameOpening = entry.id === 'ch2' && art === firstRoom.art;
     const area = sameOpening ? firstRoom : {
-      id: entry.id, art, title: entry.title, count: data.chapter.steps.length, placeholder: !art || firstRoom.placeholder,
-      text: `${data.chapter.steps.length} steps in this chapter`,
+      id: entry.id, art, title: entry.title, count: requiredN, placeholder: !art || firstRoom.placeholder,
+      text: `${requiredN} steps in this chapter`,
     };
     const opening = roomOpening(data.chapter, area, () => {
       const game = createGame(data);
@@ -174,7 +175,7 @@ async function enterChapter(id) {
     activeChapter = id;
     leaveHall();
     root.replaceChildren(h('main.screen', null,
-      h('header.bar.chapter-navigation', null, h('button.pill.hallbtn', { type: 'button', onclick: returnToHall }, t('hall.back'))),
+      h('header.bar.chapter-navigation', null, h('h1', null, t('title.name')), h('button.pill.hallbtn', { type: 'button', onclick: returnToHall }, t('hall.back'))),
       opening.el));
     opening.focus();
   } catch (error) {

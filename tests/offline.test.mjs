@@ -66,7 +66,7 @@ test('play.html links the manifest, theme colour, touch icon, offline.css after 
   const page = read('play.html');
   assert.match(page, /<link rel="manifest" href="manifest\.webmanifest">/);
   assert.match(page, /<meta name="theme-color" content="#0B0A09">/);
-  assert.match(page, /<link rel="apple-touch-icon" href="art\/icon-192\.png">/);
+  assert.match(page, /<link rel="apple-touch-icon" href="art\/apple-touch-icon\.png">/);
   const links = [...page.matchAll(/<link [^>]*>/g)].map((m) => m[0]);
   const hrefs = links.map((l) => /href="([^"]+)"/.exec(l)[1]);
   assert.deepEqual(hrefs.slice(-2), ['drag.css', 'flat.css']);

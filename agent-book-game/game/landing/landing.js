@@ -1,4 +1,7 @@
 // Scroll choreography adapted from Inkwell Scroll Comic by Kedhareswer Naidu (MIT).
+// An installed app goes straight to the game.
+if (matchMedia('(display-mode: standalone)').matches) location.replace('play.html');
+
 const find = selector => document.querySelector(selector);
 const track = find('.track');
 const stage = find('.stage');
@@ -108,11 +111,10 @@ function draw(p, intro) {
   const far = Math.hypot(width / 2, Math.max(cy, height - cy)) + 2;
   const radius = mix(lamp.radius * scale * zoom, far, flood);
   ending.style.clipPath = `circle(${p < .88 ? 0 : radius}px at 50% ${cy}px)`;
-  ending.style.visibility = p < .88 ? 'hidden' : 'visible';
   const reveal = out(span(p, .94, .99));
-  ending.firstElementChild.style.visibility = reveal ? 'visible' : 'hidden';
   ending.firstElementChild.style.opacity = reveal;
   ending.firstElementChild.style.transform = `translateY(${24 * (1 - reveal)}px)`;
+  stage.classList.toggle('done', flood === 1);
   counter.style.color = flood === 1 ? 'var(--cream)' : '';
   counter.style.background = flood > 0 && flood < 1 ? 'var(--paper)' : '';
   const chapter = p < .38 ? 'I' : p < .6 ? 'II' : 'III';
@@ -157,10 +159,18 @@ function setup() {
     cancelAnimationFrame(frameId);
     window.removeEventListener('scroll', scroll);
     window.removeEventListener('resize', resize);
+    stage.classList.remove('done');
     track.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));
     track.querySelectorAll('.typing').forEach(el => el.classList.remove('typing'));
   }
 }
+
+// The ending stays in the tab order; bring it into view when it takes focus.
+ending.addEventListener('focusin', () => {
+  if (!motion.matches) return;
+  stage.scrollTop = stage.scrollLeft = 0;
+  window.scrollTo(0, scrollY + track.getBoundingClientRect().top + distance);
+});
 
 motion.addEventListener('change', setup);
 setup();

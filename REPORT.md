@@ -469,3 +469,12 @@ Visual v3, 2026-12-15 (owner: finish what the review left half done or optional,
 - Ruling card: verdict, then what was wrong or right, then penalty or stars, then the rule; words unchanged.
 - Step rail: chips kept, a 4 px room progress strip on top, and overlay sheets stop above the rail.
 - Checks: check 109/0, units 483/483, journeys 65/65, ch4 and ch6 replays at both sizes with 0 covered, off-screen or overflow.
+
+## Pre-publish review and fixes, 2026-12-16
+
+- Five reviews (SEO, security, PWA, performance, tester) in `docs/reviews/prepublish-*.md`; decisions per finding in `docs/reviews/prepublish-judge.md`; three workers fixed them (`docs/briefs/prepublish-fixes.md`).
+- Assumed public URL `https://agent-book-game.vercel.app` in canonical, Open Graph, JSON-LD, robots, sitemap and llms.txt. Replace that one string when the real domain is chosen.
+- Checks: check 110/0, units 484/484, journeys 65/65, offline 6/6, transfer 15/15.
+- Skipped by decision: git history rewrite (email, local paths in docs), bundling the 95 game modules, inline CSS (CSP), JSON minify, 320 px ruling padding.
+- Verify subset after fixes: onboarding and readability pass. Not passing, known result: `i18n` (the harness injects a script tag that the page CSP blocks), `copy` (one sentence over 25 words from the book's Chapter 2 key points, kept verbatim), `spec` (needs an independent `npx ga session review agent-book-game --host manual` run; prompt prepared in `agent-book-game/qa/sessions/`).
+- Post-deploy checks: HSTS header, `sitemap.xml` content type, standalone redirect for old installs, real-device install.

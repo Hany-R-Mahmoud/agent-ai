@@ -1,7 +1,9 @@
 {
   "name": "The Clerk's Hatch",
   "short_name": "Clerk's Hatch",
-  "description": "Pack each night request so the Clerk behind the hatch has what he needs and the least to re-read.",
+  "description": "Learn how AI agents work in a game based on Bojie Li’s open AI Agent book. Read a passage, sort the mail and get a ruling from the clerk.",
+  "lang": "en",
+  "categories": ["games", "education"],
   "id": "./",
   "start_url": "./play.html",
   "scope": "./",

@@ -40,12 +40,17 @@ test('vercel.json: static output, no build, Git deploys only from main, security
     git: { deploymentEnabled: { '*': false, main: true } },
   });
   const by = Object.fromEntries(headers.map((h) => [h.source, Object.fromEntries(h.headers.map((x) => [x.key, x.value]))]));
-  assert.deepEqual(Object.keys(by), ['/(.*)', '/(.*)\\.json', '/(.*)\\.webmanifest']);
+  const media = '/(art|landing/img|assets)/(.*)\\.(png|jpg|jpeg|webp|svg|ico|gif|avif)';
+  assert.deepEqual(Object.keys(by), ['/(.*)', '/fonts/(.*)', media, '/(.*)\\.json', '/(.*)\\.webmanifest']);
   const all = by['/(.*)'];
   assert.match(all['Content-Security-Policy'], /^default-src 'self'; /);
+  assert.match(all['Content-Security-Policy'], /frame-ancestors 'none'/);
   assert.ok(!/unsafe-|https?:/.test(all['Content-Security-Policy']));
   assert.equal(all['X-Content-Type-Options'], 'nosniff');
   assert.equal(all['Referrer-Policy'], 'no-referrer');
+  assert.equal(all['X-Frame-Options'], 'DENY');
+  assert.match(by['/fonts/(.*)']['Cache-Control'], /max-age=31536000/);
+  assert.match(by[media]['Cache-Control'], /max-age=604800/);
   assert.equal(by['/(.*)\\.json']['Content-Type'], 'application/json; charset=utf-8');
   assert.equal(by['/(.*)\\.webmanifest']['Content-Type'], 'application/manifest+json; charset=utf-8');
 });

@@ -1,6 +1,6 @@
 # Third-Party and Owner Asset Notices
 
-This workspace is currently prepared for **private review/staging** (`scope: private` in `agent-book-game/game/assets/manifest.json` under `LicenseRef-Owner-Authorized`); it does not grant public redistribution rights for owner-delivered artwork.
+The owner-delivered artwork and landing images are held by the project owner, all rights reserved, and used in this game with the owner's permission (`scope: public` in `agent-book-game/game/assets/manifest.json` under `LicenseRef-Owner-Authorized`). That permission covers this game only; it is not a licence to reuse the artwork elsewhere. The book text and figures keep their upstream Apache-2.0 licence (section 1) and the fonts keep theirs (section 3).
 
 ## 1. Book Text, Reference Answers, and Chapter 2 Figures (`Apache-2.0`)
 
@@ -11,7 +11,7 @@ This workspace is currently prepared for **private review/staging** (`scope: pri
   - `agent-book-game/game/data/ch2/book/` & `questions.json`: Chapter 2 Markdown text and reference answers split/parsed into paged reading units and question answers with footnote/math markup cleaned for local static rendering.
   - `agent-book-game/game/assets/book/fig2-1.svg` .. `fig2-6.svg`, `fig2-8.svg` .. `fig2-17.svg` (16 files): copied unchanged from upstream Chapter 2 figures.
   - `agent-book-game/game/assets/book/fig2-7.webp` (1 file): converted and resized (`1600×2636`) from the upstream Chapter 2 figure (see `docs/worker-notes/book-build.md`).
-  - Per Gate 4 owner authorization (`agent-book-game/requirements.json` R19 and `docs/gate4-feedback.md`), `agent-book-game/game/assets/manifest.json` tracks all 17 files under `LicenseRef-Owner-Authorized` (`holder: "Project owner"`, `scope: "private"`) while preserving upstream Apache-2.0 attribution and source pointers here and in `credits.js`.
+  - Per Gate 4 owner authorization (`agent-book-game/requirements.json` R19 and `docs/gate4-feedback.md`), `agent-book-game/game/assets/manifest.json` tracks all 17 files under `LicenseRef-Owner-Authorized` (`holder: "Project owner"`, `scope: "public"`) while preserving upstream Apache-2.0 attribution and source pointers here and in `credits.js`.
 
 ### Chapter 1 and Chapter 3 figures (`Apache-2.0`)
 
@@ -29,8 +29,9 @@ This workspace is currently prepared for **private review/staging** (`scope: pri
 
 ## 2. Owner-Delivered Game Artwork (`LicenseRef-Owner-Authorized`)
 
-- **Files**: All 15 files in `agent-book-game/game/art/` (`area-ch2.webp`, `cast-clerk.webp`, `chapter-end.webp`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `key-art.webp`, `key-art-tall.webp`, `part-api.webp`, `part-cache.webp`, `part-compression.webp`, `part-prompts.webp`, `part-skills.webp`, `part-status.webp`, `social.png`).
-- **Provenance**: Generated via an AI agent by the project owner, delivered on `2026-12-11`, and kept as delivered under `LicenseRef-Owner-Authorized` (`scope: "private"`).
+- **Files**: the room and key art in `agent-book-game/game/art/` (`area-ch1.webp` .. `area-ch10.webp`, `chapter-end.webp`, `clerk-directions.webp`, `clerk-reactions.webp`, `key-art.webp`) and the landing images in `agent-book-game/game/landing/img/`.
+- **Provenance**: Drawn with an AI image tool by the project owner and delivered on `2026-12-11` and `2026-12-14`. The owner holds all rights; the game uses them with the owner's permission (`LicenseRef-Owner-Authorized`, `scope: "public"`).
+- **Made from the landing images (2026-12-16, no new generation)**: `art/icon-192.png`, `art/icon-512.png`, `art/icon-maskable-512.png`, `art/apple-touch-icon.png` and `favicon.ico` crop the clerk's face from `landing/img/panel-face.webp`. `art/social.png` (1200x630) sets the title in IM Fell English beside `landing/img/panel-walk.webp`. The owner's rights apply to them as well.
 
 ## 3. Fonts and Typesetting
 

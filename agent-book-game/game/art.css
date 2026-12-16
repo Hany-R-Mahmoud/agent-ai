@@ -39,7 +39,7 @@
 /* gentle motion: a panel eases in over .3 s; nothing loops (the lamp glow is in stage.js) */
 @keyframes sheetrise { from { opacity: 0; } } /* fade only: a slide would push bottom-pinned sheets past the viewport */
 @media (prefers-reduced-motion: no-preference) {
-  .sheet:not(.ruling) { animation: sheetrise .3s ease both; }
+  .sheet:not(.ruling):not(.opening) { animation: sheetrise .3s ease both; }
 }
 
 /* The Clerk mascot (mascot.js): two 3x3 sheets, a square head-and-shoulders crop; a press gives a 420 ms squash */

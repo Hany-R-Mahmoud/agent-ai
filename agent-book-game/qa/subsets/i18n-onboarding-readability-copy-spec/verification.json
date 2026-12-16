@@ -1,0 +1,421 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-16T08:23:04.088Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "i18n": {
+      "status": "FAIL",
+      "summary": "seed 1001: HTTP 200: page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-mrklWZJNb6WJc9+8r2xuozbyKzXrIZWEFB+EPJojIJQ='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.; console: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-mrklWZJNb6WJc9+8r2xuozbyKzXrIZWEFB+EPJojIJQ='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+      "details": {
+        "problems": [
+          "seed 1001: HTTP 200: page.addScriptTag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-mrklWZJNb6WJc9+8r2xuozbyKzXrIZWEFB+EPJojIJQ='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.; console: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-mrklWZJNb6WJc9+8r2xuozbyKzXrIZWEFB+EPJojIJQ='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        ],
+        "samples": {},
+        "diagnostics": {
+          "untranslated": [],
+          "glossary": {
+            "file": null,
+            "findings": []
+          },
+          "reading": {
+            "en": {
+              "units": "words",
+              "longest": 22,
+              "sentenceLimit": 25,
+              "metric": "estimated Flesch–Kincaid grade",
+              "densityLimit": 9,
+              "maxScore": 8.8,
+              "findings": []
+            }
+          }
+        },
+        "profiles": {
+          "desktop": {
+            "status": "NOT_RUN",
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            }
+          },
+          "phone": {
+            "status": "NOT_RUN",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            }
+          }
+        }
+      }
+    },
+    "onboarding": {
+      "status": "PASS",
+      "summary": "shipped locales show the goal and first prompt, then confirm the action and show the next prompt",
+      "details": {
+        "n": 2,
+        "busy": 1,
+        "firstMinute": [
+          {
+            "lang": "en",
+            "goals": [
+              {
+                "key": "",
+                "text": "2 steps in this room"
+              }
+            ],
+            "prompts": [
+              {
+                "key": "continue",
+                "text": "Continue",
+                "nearAction": true
+              }
+            ],
+            "confirmed": {
+              "key": "continue",
+              "text": "Context Engineering",
+              "ms": 9000
+            },
+            "next": {
+              "key": "full",
+              "text": "Book",
+              "nearAction": true,
+              "ms": 9000
+            }
+          }
+        ],
+        "problems": [],
+        "unavailable": []
+      }
+    },
+    "readability": {
+      "status": "PASS",
+      "summary": "31 text elements readable (canvas text not checked)",
+      "details": {
+        "small": [],
+        "lowContrast": [],
+        "offscreen": [],
+        "skippedOverImages": 2,
+        "occlusions": {
+          "opening": [],
+          "afterActions": []
+        }
+      }
+    },
+    "copy": {
+      "status": "FAIL",
+      "summary": "en: sentence exceeds 25 words: \"Chapter 1 compared context to an Agent's \"current field of view for decision-making\": every judgment the model makes rests on the information it receives at that moment\"",
+      "details": {
+        "problems": [
+          "en: sentence exceeds 25 words: \"Chapter 1 compared context to an Agent's \"current field of view for decision-making\": every judgment the model makes rests on the information it receives at that moment\"",
+          "en: sentence reads above the plain-language limit: \"Chapter 1 compared context to an Agent's \"current field of view for decision-making\": every judgment the model makes rests on the information it receives at that moment\""
+        ],
+        "unavailable": [],
+        "locales": {
+          "en": {
+            "lines": 1458,
+            "sampledFrames": 128,
+            "maxSentence": 27,
+            "estimatedLongestLineSeconds": 27.666666666666668,
+            "readingMetric": "estimated Flesch–Kincaid grade",
+            "maxReadingScore": 18.2,
+            "knownTermCounts": {},
+            "jargonDensity": 0,
+            "unexplained": {}
+          }
+        }
+      }
+    },
+    "spec": {
+      "status": "FAIL",
+      "summary": "0 built, 0 missing, 0 broken, 45 not assessed of 45; R1 not assessed (review belongs to an older playable build)",
+      "details": {
+        "rows": [
+          {
+            "id": "R1",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R2",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R3",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R4",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R5",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R6",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R7",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R8",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R9",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R10",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R11",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R12",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R13",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R14",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R15",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R16",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R17",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R18",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R19",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R20",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R21",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R22",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R23",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R24",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R25",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R26",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R27",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R28",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R29",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R30",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R31",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R32",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R33",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R34",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R35",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R36",
+            "kind": "visual",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R37",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R38",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R39",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R40",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R41",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R42",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R43",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R44",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          },
+          {
+            "id": "R45",
+            "kind": "play",
+            "status": "not_assessed",
+            "note": "review belongs to an older playable build"
+          }
+        ],
+        "reviewer": "claude-sonnet-5-5 review-2 worker (fresh session, did not build)"
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:23a49a626526555d09c76014ed219c8a6fffc5f24df8e2e4e6cf29f0bf8a03c4",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:23a49a626526555d09c76014ed219c8a6fffc5f24df8e2e4e6cf29f0bf8a03c4"
+  },
+  "reportFile": "qa/subsets/i18n-onboarding-readability-copy-spec/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

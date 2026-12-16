@@ -1,10 +1,11 @@
 // Offline cache. The VERSION and FILES between the markers are written by tools/build-sw.mjs: re-run it after any change to a listed file.
-// Cache-first for listed files of this origin only; lab links, other origins and unlisted URLs go to the network untouched. Never reads localStorage.
+// Cache-first for listed files of this origin only (page navigations go network-first, cache when offline); lab links, other origins and unlisted URLs go to the network untouched. Never reads localStorage.
 /* build-sw:start */
-const VERSION = '8cfe9d0c67a6';
+const VERSION = '948b272e44c6';
 const FILES = [
   'LICENSE-book.txt',
   'art.css',
+  'art/apple-touch-icon.png',
   'art/area-ch1.webp',
   'art/area-ch10.webp',
   'art/area-ch2.webp',
@@ -756,8 +757,11 @@ const FILES = [
   'lab.css',
   'landing/img/inset-boot.webp',
   'landing/img/inset-hand.webp',
+  'landing/img/panel-face-768.webp',
   'landing/img/panel-face.webp',
+  'landing/img/panel-steps-768.webp',
   'landing/img/panel-steps.webp',
+  'landing/img/panel-walk-768.webp',
   'landing/img/panel-walk.webp',
   'landing/img/rise.webp',
   'landing/landing.css',
@@ -916,5 +920,8 @@ self.addEventListener('fetch', (e) => {
   if (u.origin !== location.origin) return;
   const key = u.origin + (u.pathname === ROOT ? `${ROOT}index.html` : u.pathname);
   if (!LISTED.has(key)) return;
-  e.respondWith(caches.open(CACHE).then((c) => c.match(key)).then((hit) => hit ?? fetch(request)));
+  const cached = () => caches.open(CACHE).then((c) => c.match(key));
+  // pages: network first so a new landing page shows at once; the cached page only when offline
+  if (request.mode === 'navigate') e.respondWith(fetch(request).catch(() => cached().then((hit) => hit ?? Response.error())));
+  else e.respondWith(cached().then((hit) => hit ?? fetch(request)));
 });

@@ -48,12 +48,15 @@ const chapterShaped = (p) => p && typeof p === 'object' && !Array.isArray(p) && 
 const shaped = (p) => p?.v === 1 && chapterShaped(p);
 const bookShaped = (p) => p?.v === 2 && mapOf(p.chapters, chapterShaped) && Object.keys(p.chapters).every(isChapterId);
 
+const MAX_CODE = 64 * 1024;
+
 // Objects come out with no prototype, so a `__proto__` key in a pasted code is plain data.
 const bare = (_, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.assign(Object.create(null), v) : v);
 
 // {ok: true, data} or {ok: false, error: 'prefix' | 'encoding' | 'checksum' | 'shape'}
 function decodePayload(text, prefix, validate) {
   if (!text.startsWith(prefix)) return { ok: false, error: 'prefix' };
+  if (text.length > MAX_CODE) return { ok: false, error: 'encoding' }; // refuse huge pastes before any parsing
   const rest = text.slice(prefix.length);
   const cut = rest.lastIndexOf('-'); // base64url may hold "-", so the checksum is what follows the last one
   const body = rest.slice(0, cut);

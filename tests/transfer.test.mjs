@@ -49,6 +49,10 @@ test('the rejected codes change nothing and say why', () => {
   for (const code of key.rejects) assert.equal(decode(code).ok, false);
 });
 
+test('a pasted code over 64 KiB is rejected before parsing', () => {
+  assert.deepEqual(decode(`AB1-${'A'.repeat(64 * 1024)}-00000000`), { ok: false, error: 'encoding' });
+});
+
 test('spaces and line breaks around the code are trimmed', () => {
   assert.equal(decode(`  ${key.samples[0].code}\n`).ok, true);
 });

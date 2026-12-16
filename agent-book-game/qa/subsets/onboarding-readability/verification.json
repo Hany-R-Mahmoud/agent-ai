@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "game": "agent-book-game",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-16T08:21:47.658Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "onboarding": {
+      "status": "FAIL",
+      "summary": "en: show an explicit goal line [data-ga-goal] on the first screen in this language",
+      "details": {
+        "n": 2,
+        "busy": 1,
+        "firstMinute": [
+          {
+            "lang": "en",
+            "goals": [],
+            "prompts": []
+          }
+        ],
+        "problems": [
+          "en: show an explicit goal line [data-ga-goal] on the first screen in this language",
+          "en: show one visible prompt [data-ga-prompt=\"continue\"] and a readable label at that clickable action",
+          "en: click \"continue\" must change game state and show [data-ga-confirmed=\"continue\"] within 60 s in this language",
+          "en: replace the first prompt with a prompt for the next clickable, labelled action alongside the confirmation within 60 s in this language"
+        ],
+        "unavailable": []
+      }
+    },
+    "readability": {
+      "status": "PASS",
+      "summary": "31 text elements readable (canvas text not checked)",
+      "details": {
+        "small": [],
+        "lowContrast": [],
+        "offscreen": [],
+        "skippedOverImages": 2,
+        "occlusions": {
+          "opening": [],
+          "afterActions": []
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:9c06a93cf5d457c767f753c4ae642313d85861a37d44b9b7118e378eb1aa056e",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:9c06a93cf5d457c767f753c4ae642313d85861a37d44b9b7118e378eb1aa056e"
+  },
+  "reportFile": "qa/subsets/onboarding-readability/verification.json",
+  "savedFullReport": "qa/verification.json"
+}
