@@ -1,4 +1,4 @@
-/* The Clerk's Hatch: design tokens (ink on paper). Every colour, type size, border, radius, shadow and motion value lives here; style.css and the bench stylesheets only use var(--...). */
+/* Agent-AI: design tokens (ink on paper). Every colour, type size, border, radius, shadow and motion value lives here; style.css and the bench stylesheets only use var(--...). */
 :root {
   /* colour: base */
   --bg: #EFE8DA;

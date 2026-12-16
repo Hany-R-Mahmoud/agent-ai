@@ -1,6 +1,6 @@
 {
-  "name": "The Clerk's Hatch",
-  "short_name": "Clerk's Hatch",
+  "name": "Agent-AI",
+  "short_name": "Agent-AI",
   "description": "Learn how AI agents work in a game based on Bojie Li’s open AI Agent book. Read a passage, sort the mail and get a ruling from the clerk.",
   "lang": "en",
   "categories": ["games", "education"],

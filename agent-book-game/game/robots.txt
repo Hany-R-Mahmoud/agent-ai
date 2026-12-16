@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://agent-book-game.hrm-agents.workers.dev/sitemap.xml
+Sitemap: https://agent-ai.hrm-agents.workers.dev/sitemap.xml

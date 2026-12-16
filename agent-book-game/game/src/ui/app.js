@@ -248,7 +248,10 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     const rawAsk = c ? (plugins[s.family]?.ask?.(c) ?? c.ask) : '';
     const ask = c ? (authoredRules(c) && c.ask ? rawAsk : hasTask ? t(taskKey) : rawAsk.split(/(?<=[.?!]) /)[0]) : '';
     return h('div.slipnote', null,
-      h('small', null, h('span.cs', null, t('bench.customer'), s.nCases > 1 ? ' · ' : ''), s.nCases > 1 ? t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases }) : ''),
+      h('small', null, h('span.cs', null, t('bench.customer'), s.nCases > 1 ? ' · ' : ''), s.nCases > 1
+        ? h('span.capnum', null, h('span.sr', null, t('bench.capsule', { n: s.caseIdx + 1, total: s.nCases })),
+          h('span.cdots', { 'aria-hidden': 'true' }, ...Array.from({ length: s.nCases }, (_, i) => h(`i${i === s.caseIdx ? '.on' : ''}`))),
+          h('span', { 'aria-hidden': 'true' }, `${s.caseIdx + 1} / ${s.nCases}`)) : ''),
       ask, c.synthetic || c.Note ? h('span.eg', null, t('example.data')) : null);
   }
 
@@ -286,6 +289,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     const fam = st.family;
     const seals = fam ? save.seals[fam] ?? 0 : 0;
     const full = chapterComplete(steps, s.done);
+    const chNo = /ch(\d+)/.exec(chapter.base ?? '')?.[1];
     // the machine files a bench (points, best) when its last ruling is closed; the header shows that state already while the ruling is open
     const filing = fam && !s.review && s.phase === 'ruling' && s.result.ok && s.caseIdx + 1 >= s.nCases && !s.done.includes(s.step);
     const pts = pointsOf(game, save) + (filing ? 1 : 0);
@@ -293,12 +297,11 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
     const stars = Math.max(save.best[fam] ?? 0, filing ? Math.min(...s.caseStars) : 0);
     return h('header.bar', null,
       h('h1', null, t('title.name')),
-      h('span.where', null, roomName),
+      h('span.where', null, chNo ? h('span.chn', null, t('bar.chapter', { n: chNo }), h('i.sep', { 'aria-hidden': 'true' }, '\u203A')) : null, roomName),
       fam ? h('span.famtag', null, h('span.fnm', null, familyName(fam)), h('span.slbl', null, t('bar.stars')), starRun(stars), seals ? h('span.sealchip', { 'aria-label': t('index.seals', { n: seals }) }, h('i.seal'), seals) : null) : null,
       s.review ? h('span.revtag', { title: t('review.note') }, t('review.tag')) : null,
       h(`span.pts${full ? '.full' : ''}`, null, h('b', null, pts), h('span.u', null, t(pts === 1 ? 'points.unitOne' : 'points.unit')), h('span.us', { 'aria-hidden': 'true' }, t(pts === 1 ? 'points.shortOne' : 'points.short'))),
       h('div.hbtns', null,
-        barBtn('pausebtn', '\u23F8\uFE0E', t('ui.pause'), { 'data-ga-ui': 'pause', 'aria-haspopup': 'dialog', onclick: () => game.setPaused(true) }),
         barBtn('idxbtn', '\u2261', t('index.open'), { 'aria-haspopup': 'dialog', onclick: () => showIndex(true) }),
         onHall ? hallButton() : null));
   }
@@ -321,7 +324,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
         'aria-label': t('rail.aria', { n: i + 1, m: inRoom.length, name, state: t(`rail.${st}`) }),
         title: name,
         'data-ga-action': st !== 'later' && !here ? `open:${x.step}` : null,
-      }, h('b', null, t(`rail.${LETTER[x.type]}`)), h('span.n', null, i + 1));
+      }, h('span.n', null, i + 1));
     };
     const prev = h('button.rail-nav.prev', { type: 'button', 'aria-label': t('rail.prev'), hidden: true }, '‹');
     const next = h('button.rail-nav.next', { type: 'button', 'aria-label': t('rail.nextSteps'), hidden: true }, '›');
@@ -340,6 +343,25 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       return labCard(game, st, labStars);
     }
     return h('div.stepcard', null, h('small', null, st.step), h('h2', null, st.heading), h('p', null, t('seq.soon'))); // a finished chapter shows the chapter-complete scene instead (chapter-end.js)
+  }
+
+  // the last button of a leaflet names the step that follows it
+  function nextLabel(st) {
+    const nxt = steps[steps.findIndex((x) => x.step === st.step) + 1];
+    if (!nxt || nxt.room !== st.room) return t('read.toEnd');
+    return t({ challenge: 'read.toBench', read: 'read.toRead', question: 'read.toQuestion', lab: 'read.toLab' }[nxt.type] ?? 'read.toEnd');
+  }
+
+  // Restart sits in the index sheet, behind one confirm step
+  function restartRow(s) {
+    const box = h('span.restart');
+    const ask = () => box.replaceChildren(
+      h('span.rq', null, t('index.restartAsk')),
+      h('button.pill.pbtn.resetbtn', { type: 'button', 'data-ga-ui': 'reset', onclick: () => { if (window.__GA__?.reset) window.__GA__.reset(s.seed); else game.reset(1); } }, t('index.restartYes')),
+      h('button.pill.pbtn', { type: 'button', onclick: idle }, t('index.restartNo')));
+    const idle = () => box.replaceChildren(h('button.pill.pbtn', { type: 'button', onclick: ask }, t('ui.restart')));
+    idle();
+    return box;
   }
 
   function roomView(s) {
@@ -367,13 +389,7 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       bare ? null : band(s), desk, rail(s));
     const main = h('main.screen.bench', { 'data-ga-world': '', 'data-room': roomMeta.id }, room);
     let overlay = null;
-    if (game.paused) {
-      overlay = h('article.sheet.compact.pausesheet', { 'aria-labelledby': 'pause-title' },
-        h('header', null, h('h2#pause-title', null, t('ui.pausedTitle'))),
-        h('div.pauseacts', null,
-          h('button.tab.next', { type: 'button', 'data-primary': '', 'data-ga-ui': 'resume', onclick: () => game.setPaused(false) }, t('ui.resume')),
-          h('button.pill.resetbtn', { type: 'button', 'data-ga-ui': 'reset', onclick: () => { if (window.__GA__?.reset) window.__GA__.reset(s.seed); else game.reset(1); } }, t('ui.restart'))));
-    } else if (due) {
+    if (due) {
       openUi = roomOpening(chapter, due, (roomId) => { if (!game.act('continue')) { game.markRoomOpened(roomId); render(); } }, { art: openingArt });
       // Continue is the one live action while the opening is up (game.legal says so); the first room's opening carries the title/goal context for first-screen checks
       const go = openUi.el.querySelector('.openleaf');
@@ -389,20 +405,14 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       overlay = openUi.el;
     } else if (indexOpen) {
       indexUi = indexView(game, { onClose: () => showIndex(false), onPick: (id) => { indexOpen = false; game.openStep(id); render(); } });
-      indexUi.el.querySelector('.pacts')?.append(h('button.pill.pbtn', { type: 'button', 'data-credits': '', onclick: () => showCredits(true) }, t('credits.title')));
+      indexUi.el.querySelector('.pacts')?.append(restartRow(s), h('button.pill.pbtn', { type: 'button', 'data-credits': '', onclick: () => showCredits(true) }, t('credits.title')));
       overlay = indexUi.el;
     } else if (s.phase === 'read' && sheetOpen) {
       const unit = units.get(st.unit);
       if (!unit) load(st.unit).then(() => { if (game.state.step === st.step) render(); }).catch(() => {});
       else {
-        reader = readingSheet(game, unit, { room: roomName, points: chapter.keyPoints.units[unit.id]?.points, jump: jumpLine, jumpTo, jumpText, notes, onClose: () => { sheetOpen = false; render(); } });
+        reader = readingSheet(game, unit, { next: nextLabel(st), room: roomName, points: chapter.keyPoints.units[unit.id]?.points, jump: jumpLine, jumpTo, jumpText, notes, onClose: () => { sheetOpen = false; render(); } });
         jumpLine = jumpTo = jumpText = null;
-        // the leaflets before the first bench: say how many are left before the player's first move
-        const lead = steps.findIndex((x) => x.type === 'challenge');
-        const first = steps.slice(0, lead < 0 ? 0 : lead).filter((x) => x.type === 'read');
-        const k = first.findIndex((x) => x.step === st.step);
-        const inRoom = steps.filter((x) => x.room === st.room); // the room card counts these
-        if (k >= 0) reader.el.querySelector(':scope > header')?.after(h('p.before', null, t('read.before', { k: inRoom.findIndex((x) => x.step === st.step) + 1, m: inRoom.length, n: k + 1, total: first.length })));
         overlay = reader.el;
       }
     } else if (s.phase === 'question' && sheetOpen) {
@@ -572,7 +582,6 @@ export function mount(root, game, { notes = {}, questions = [], labStars = {}, o
       else if (s.held) game.act('cancel');
       else if (reader?.el?.isConnected) return;
       else if (!openUi && (s.phase === 'question' || (s.phase === 'read' && !reader)) && sheetOpen) { sheetOpen = false; render(); }
-      else if (!s.finished) { e.preventDefault(); game.setPaused(true); }
     } else if (s.phase === 'read' && !reader && sheetOpen && s.view === 'full' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) game.act(e.key === 'ArrowRight' ? 'next' : 'back');
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.live) { e.preventDefault(); game.act(e.target.dataset.gaAction); }
   }, { signal });

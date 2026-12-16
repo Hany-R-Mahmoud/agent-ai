@@ -704,7 +704,7 @@ try {
       await page.evaluate(() => window.__abg.finishAll());
       await settle(page);
       await save('end-complete');
-      await page.getByRole('button', { name: 'Index' }).click(T);
+      await page.getByRole('button', { name: 'Rooms' }).click(T);
       await save('end-index');
     };
     if (process.argv.includes('--only=end')) { await endStills(); await ctx.close(); continue; }

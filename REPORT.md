@@ -478,3 +478,7 @@ Visual v3, 2026-12-15 (owner: finish what the review left half done or optional,
 - Skipped by decision: git history rewrite (email, local paths in docs), bundling the 95 game modules, inline CSS (CSP), JSON minify, 320 px ruling padding.
 - Verify subset after fixes: onboarding and readability pass. Not passing, known result: `i18n` (the harness injects a script tag that the page CSP blocks), `copy` (one sentence over 25 words from the book's Chapter 2 key points, kept verbatim), `spec` (needs an independent `npx ga session review agent-book-game --host manual` run; prompt prepared in `agent-book-game/qa/sessions/`).
 - Post-deploy checks: HSTS header, `sitemap.xml` content type, standalone redirect for old installs, real-device install.
+
+## Rename to Agent-AI, 2026-12-16
+
+- The product name is now Agent-AI (titles, manifest, JSON-LD, llms.txt, share card, design notes). Public URL: `https://agent-ai.hrm-agents.workers.dev`; the Worker and the GitHub repo must be renamed to `agent-ai` outside this repo. Internal ids (package folder, `ga.json` id, save key) are unchanged.

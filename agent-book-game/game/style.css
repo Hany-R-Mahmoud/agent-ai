@@ -1,4 +1,4 @@
-/* The Clerk's Hatch. Ink on paper. Values come from tokens.css only: no raw colours here. */
+/* Agent-AI. Ink on paper. Values come from tokens.css only: no raw colours here. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-weight: 500; font-size: var(--fs-base); }
 .math-tight { margin-left: -.1667em; }
@@ -151,6 +151,7 @@ svg.over .rb-dot { fill: var(--amber); stroke: var(--fg); stroke-width: 2; }
 .leaf { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); background: var(--amber); border: var(--bw) solid var(--fg); border-radius: var(--r-full); padding: 2px 14px; }
 .close { width: var(--tap); height: var(--tap); border: var(--bw) solid var(--fg); border-radius: 50%; background: var(--white); font: 800 var(--fs-lg)/1 var(--font-head); box-shadow: var(--shadow-sm); position: relative; z-index: 1; }
 .sheet .page { flex: 1; min-height: 0; padding: 12px 44px 0 40px; overflow: hidden; touch-action: pan-y; }
+.sheet.ruling { overflow: visible; } /* the page scrolls inside; a hidden sheet made the checker count scrolled-away lines as clipped */
 .sheet.ruling .page { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 20px; }
 .page.probe { position: absolute; left: 0; right: 0; top: 0; height: auto; flex: none; visibility: hidden; pointer-events: none; }
 .page h2 { font-size: var(--fs-2xl); line-height: 1.1; letter-spacing: -.02em; padding-bottom: 18px; margin-bottom: 14px; background: var(--squiggle) repeat-x left bottom / var(--squiggle-size); }
@@ -448,7 +449,6 @@ button.irow:hover { background: var(--violet-tint); }
 
 /* slice-fix: first-play slice. Picked ribbon and hook targets, readable ribbon end labels, the compact phone board, the probe slip clear of the hall map and lever, title line, leaflet count */
 .plate .how { max-width: 34ch; font-size: var(--fs-read); font-weight: 600; line-height: 1.35; color: var(--fg); }
-.sheet > p.before { flex: none; padding: 2px 24px 0 22px; font-size: var(--fs-sm); font-weight: 600; color: var(--fg-soft); }
 .rid, .call .id { color: var(--fg); font-weight: 700; overflow-wrap: anywhere; }
 .rid { display: block; }
 .ribbon[data-held] .knob { width: 32px; height: 32px; background: var(--violet-deep); outline: 3px solid var(--fg); outline-offset: 3px; }
@@ -585,7 +585,7 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
 
 /* fix-look-b: no text under 18 px on a desktop screen (the readability check reads 1080p); phone sizes stay as set above */
 @media (min-width: 900px) {
-  :root .bar .where, :root .famtag, :root .revtag, :root .pts, :root .pts b, :root .idxbtn, :root .slbl, :root .leaf, :root .kplabel, :root .kphint, :root .sheet > p.before, :root .tab, :root .pill, :root .hallmap, :root .ticket small, :root .pnote, :root .lampcap, :root .coldmark, :root .eg, :root .tag, :root .tag b, :root .tag .n, :root .stepcard small, :root .labcard .lrate, :root .legend, :root .imeta .kind, :root .imeta .state, :root .rcount, :root .revn, :root .hint, :root .hint .putdown, :root .probeslip, :root .probeslip small, :root .eyebrow { font-size: var(--fs-read); }
+  :root .bar .where, :root .famtag, :root .revtag, :root .pts, :root .pts b, :root .idxbtn, :root .slbl, :root .leaf, :root .kplabel, :root .kphint, :root .tab, :root .pill, :root .hallmap, :root .ticket small, :root .pnote, :root .lampcap, :root .coldmark, :root .eg, :root .tag, :root .tag b, :root .tag .n, :root .stepcard small, :root .labcard .lrate, :root .legend, :root .imeta .kind, :root .imeta .state, :root .rcount, :root .revn, :root .hint, :root .hint .putdown, :root .probeslip, :root .probeslip small, :root .eyebrow { font-size: var(--fs-read); }
   :root .tag { width: 72px; height: 52px; letter-spacing: -.01em; }
   :root .rail { gap: 8px; }
   :root .tag.idx { width: auto; }
@@ -694,11 +694,6 @@ svg.over .rb-fill.c3 { stroke: var(--fg-soft); } svg.over .rb-dot.c3 { fill: var
 }
 
 /* flow controls & pause overlay */
-.sheet.pausesheet { width: min(380px, calc(100% - 24px)); padding-bottom: 24px; }
-.sheet.pausesheet > header { justify-content: center; padding: 8px 20px; border-bottom: var(--bw) solid var(--line-soft); }
-.sheet.pausesheet h2 { font-size: var(--fs-xl); line-height: 1.1; }
-.pauseacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 20px 24px 0; }
-.pauseacts .tab { position: static; min-width: 128px; padding: 0 18px; }
 .opencopy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .opencopy-t { font: 800 var(--fs-base)/1.2 var(--font-head); color: var(--fg); }
 @media (min-width: 900px) {

@@ -58,7 +58,7 @@
 }
 
 /* the work desk: the work area scrolls on its own; the hint, Probe and Send sit in a footer that stays above the step rail */
-.screen .desk.work-desk, .screen .desk.work-desk.sort-desk { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
+.screen .desk.work-desk, .screen .desk.work-desk.sort-desk { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; padding: 0; overflow: visible; } /* .deskwork scrolls inside; a hidden desk made the checker count scrolled-away lines as clipped */
 .deskwork { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 12px 36px 18px; }
 .deskwork > .capsule { max-height: none; margin-right: 8px; }
 .deskfoot { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding: 8px 36px 10px; background: var(--bg); border-top: var(--bw) solid var(--line-soft); }
@@ -117,8 +117,9 @@
 
 /* top bar (v3): wordmark, room name, family tag and points are quiet text; Pause, Index and Book hall stay real buttons.
    On a phone: room name, "N pts", then three 44 px icon buttons in one row; the words stay in the DOM and in aria-label. */
-.bar h1 { margin: 0; flex: none; white-space: nowrap; font-size: var(--fs-md); letter-spacing: -.01em; color: var(--action); }
-.bar h1::after { content: "/"; margin-left: 10px; color: var(--fg-soft); font-weight: 600; }
+.sr, .bar h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; margin: 0; }
+.bar .where .chn { color: var(--fg-soft); font-weight: 700; }
+.bar .where .sep { font-style: normal; padding: 0 8px; color: var(--ochre); }
 .bar .where { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-base); font-weight: 800; color: var(--fg); }
 .famtag, .revtag, .pts { display: inline-flex; align-items: center; flex: none; gap: 8px; color: var(--fg); font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; }
 .famtag .fnm { text-transform: capitalize; }
@@ -126,14 +127,16 @@
 .pts { gap: 6px; }
 .pts b { font: 400 var(--fs-base)/1.2 var(--font-label); }
 .pts.full b { box-shadow: 0 3px 0 var(--mint); }
-.pts .us, .bar .ico { display: none; }
-.idxbtn, .pausebtn { flex: none; padding: 0 14px; font-size: var(--fs-xs); }
+.pts .us { display: none; }
+.bar .pill { display: inline-flex; align-items: center; gap: 6px; }
+.bar .ico { font: 800 var(--fs-md)/1 var(--font-head); }
+.idxbtn { flex: none; padding: 0 14px; font-size: var(--fs-xs); }
 .bar .hallbtn { white-space: nowrap; }
 @media (max-width: 600px) {
   .bar { padding: 0 8px; gap: 4px; }
-  .bar h1, .bar .famtag, .bar .pts .u, .bar .blbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
+  .bar .where .chn, .bar .famtag, .bar .famtag *, .bar .pts .u, .bar .blbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
   .bar .pts .us { display: inline; }
-  .bar .ico { display: inline; font: 800 var(--fs-lg)/1 var(--font-head); }
+  .bar .ico { font: 800 var(--fs-lg)/1 var(--font-head); }
   .bar .hbtns { gap: 4px; }
   .bar .hbtns .pill { width: var(--tap); padding: 0; display: grid; place-items: center; }
   .bar.chapter-navigation .hallbtn { width: max-content; }
@@ -169,3 +172,29 @@ main.screen .sheet:is(.kp, .book, .qsheet, .index) { top: calc(var(--bar-h) + va
 @media (max-width: 600px) {
   .livebar .sheet.ruling { max-height: calc(100dvh - var(--bar-h) - var(--bw) - var(--band-h) - var(--rail-h) - 4px - var(--rail-gap)); }
 }
+
+/* position labels (v4): one counter per level */
+.tag .n { font: 800 var(--fs-md)/1 var(--font-head); }
+.capnum { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+.cdots { display: inline-flex; gap: 5px; }
+.cdots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--fg); }
+.cdots i.on { background: var(--fg); }
+
+/* room goal screen: the room map. Desktop shows the numbered list, a phone shows one wrapping line. */
+.rmap { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.rmap li { display: grid; grid-template-columns: 26px 92px 1fr; align-items: center; gap: 8px; }
+.rmap .rn { width: 24px; height: 24px; border: 2px solid var(--fg); border-radius: 50%; display: grid; place-items: center; font: 400 var(--fs-xs)/1 var(--font-label); background: var(--bg); }
+.rmap .rk { font: 800 var(--fs-md)/1.1 var(--font-head); }
+.rmap .rd { font: 400 var(--fs-sm)/1.3 var(--font-label); color: var(--fg-soft); }
+.rline { display: none; flex-wrap: wrap; align-items: center; gap: 6px; font: 400 var(--fs-sm)/1.2 var(--font-label); }
+.rline .rs { border: 2px solid var(--fg); border-radius: var(--r-sm); padding: 4px 8px; background: var(--bg); }
+.rline .ra { color: var(--ochre); }
+@media (max-width: 600px) { .rmap { display: none; } .rline { display: flex; margin-top: 2px; } }
+
+/* restart, inside the index sheet */
+.restart { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.restart .rq { font-size: var(--fs-sm); font-weight: 700; }
+:root .rail .tag .n { font: 400 var(--fs-lg)/1 var(--font-label); }
+/* a room with many kind changes scrolls its map inside the card; the card itself scrolls on a short screen */
+.sheet.opening { overflow-y: auto; }
+.rmap { max-height: 190px; overflow-y: auto; padding-right: 4px; }

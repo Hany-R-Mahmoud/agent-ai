@@ -1,4 +1,4 @@
-# The Clerk's Hatch
+# Agent-AI
 
 The game turns the book's context-engineering examples into physical tasks at a clerk's counter. Players read a leaflet, work with slips, ribbons, dials or cards, and pull Send. The clerk's ruling makes the result and the source rule visible before play moves on.
 

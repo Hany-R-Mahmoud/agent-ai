@@ -11,7 +11,7 @@ const seen = new WeakMap(); // game -> { id, block, key }
 const FRAME = { code: 'read.code', table: 'read.table', math: 'read.formula' }; // kinds that scroll sideways inside their own block
 const ZOOM = 'img[role="button"]';
 
-export function readingSheet(game, unit, { room, points, jump = null, jumpTo = null, jumpText = null, notes = {}, onClose }) {
+export function readingSheet(game, unit, { room, points, jump = null, jumpTo = null, jumpText = null, notes = {}, next = null, onClose }) {
   const isFull = game.state.view === 'full' || !points?.length;
   const sheet = h(`article.sheet${isFull ? '.book' : '.kp'}`, { 'aria-label': t('read.leaflet', { step: game.state.step, room }) });
   const head = h('header', null,
@@ -249,7 +249,7 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpTo = n
       h('button.tab.back', { type: 'button', 'data-ga-action': 'full', 'aria-label': t('kp.full'), 'data-ga-prompt': !doneOk && s.step === 'S001' && !s.done.includes('S001') ? 'full' : null }, t('kp.book')),
       // R4: Done is offered once the full text's last page was reached; before that the same slot opens the book
       doneOk
-        ? h('button.tab.next', { type: 'button', 'data-ga-action': 'done', 'data-ga-prompt': s.step === 'S001' && !s.done.includes('S001') ? 'done' : null }, t('read.done'))
+        ? h('button.tab.next', { type: 'button', 'data-ga-action': 'done', 'data-ga-prompt': s.step === 'S001' && !s.done.includes('S001') ? 'done' : null }, next ?? t('read.done'))
         : h('button.tab.next', { type: 'button', onclick: () => game.act('full') }, t('read.next'))); // no data-ga-action: the Book tab owns `full`
   }
 
@@ -272,7 +272,7 @@ export function readingSheet(game, unit, { room, points, jump = null, jumpTo = n
       h('div.count', null,
         pages.length <= 5 ? h('span.ticks', { 'aria-hidden': 'true' }, ...pages.map((_, i) => h(`i${i === idx ? '.on' : ''}`))) : pbar,
         h('span', null, t('read.page', { n: idx + 1, total: pages.length }))),
-      h('button.tab.next', { type: 'button', 'data-ga-action': last ? 'done' : 'next' }, t(last ? 'read.done' : 'read.next')));
+      h('button.tab.next', { type: 'button', 'data-ga-action': last ? 'done' : 'next' }, last ? next ?? t('read.done') : t('read.next')));
     if (!laidOut) return; // the unmeasured first paint is not a page the reader saw
     if (last) game.markEnd?.(true); // R4: the last page was on screen, so Done on the sheet may count
     cur = pg.first;

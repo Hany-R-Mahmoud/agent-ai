@@ -112,7 +112,7 @@ test('J11 top bar Book hall returns from a phone reading to the chapter tile', a
   await page.locator(OPENING).tap();
   await page.locator('.sheet.kp').waitFor();
   assert.equal(await page.evaluate(() => history.length), originalLength + 1);
-  await page.locator('.bar').getByRole('button', { name: 'Book hall', exact: true }).tap();
+  await page.locator('.bar').getByRole('button', { name: 'Book', exact: true }).tap();
   await tile.waitFor();
   assert.ok(await tile.evaluate((el) => el === document.activeElement));
 });
@@ -145,7 +145,7 @@ test('J11 completed Chapter 1 returns to the hall and Chapter 2 enters directly'
   assert.match(await page.locator(CH1).innerText(), /Done/);
   await page.locator(CH1).click();
   await page.locator(OPENING).click();
-  const back = page.getByRole('button', { name: 'Book hall', exact: true });
+  const back = page.getByRole('button', { name: 'Book', exact: true });
   await back.click();
   await page.locator(CH2).waitFor();
   assert.match(await page.locator(CH1).innerText(), /Done/);

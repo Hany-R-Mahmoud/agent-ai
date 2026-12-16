@@ -1,0 +1,39 @@
+# Brief: rename to Agent-AI, and clearer position labels and header
+
+Owner decisions, 2026-12-16:
+1. The product name becomes **Agent-AI** everywhere players see it: landing page title, browser tabs, phone home-screen name, share card, JSON-LD, llms.txt, docs that name the product. "The Clerk's Hatch" goes away as a title. The clerk stays as a character inside the game ("the Clerk", "the hatch" as a place are fine).
+2. The public URL becomes `https://agent-ai.hrm-agents.workers.dev` (Cloudflare Workers; it is `https://agent-book-game.hrm-agents.workers.dev` today).
+3. No timers anywhere. The Pause button goes.
+4. Step rail chips show numbers only, no letters.
+5. One position counter per level, as in the approved mock-up `/private/tmp/claude-502/-Users-hanyramadan-new-era-ops-apexyard-portfolio-workspace-published-agent-book-game/aa23abf8-6125-49ba-9e67-e2083dd561b6/scratchpad/mock/template.html` (open it to see the target): top bar `Ch. N › Room name` (phone: room name only); the step rail is the only step counter; leaflets show dots plus `1 / 2` beside the Next button; the last leaflet's button says what comes next; the room goal screen shows a room map (desktop: numbered list; phone: one line `Read 2 → Work 3 → Ruling → Question`). No time estimate on the goal screen.
+
+## Where you work
+- Repo root: `/Users/hanyramadan/new era/ops/apexyard-portfolio/workspace/published/agent-book-game`, branch `agent-ai-ux` (checked out). Do not switch branch. Do not commit.
+- Hosting is Cloudflare Workers static assets: headers in `agent-book-game/game/_headers`, config `wrangler.jsonc`. `vercel.json` also exists; keep it in step if you touch headers (you should not need to).
+- Do NOT change internal ids: the package folder `agent-book-game/`, the `ga.json` `id`, the local storage key (`agent-book-game:v2`; changing it would wipe players' saves), test names, tool paths.
+- Book text in `data/*/book/` stays verbatim. Leave untracked `assets/*.png` alone. Do not edit `docs/briefs/`, `docs/reviews/`, `docs/worker-notes/` history files except your own notes file.
+- Rules: CSP blocks inline `style` attributes, `<style>` elements and inline scripts (JSON-LD is fine); use classes or CSSOM; no `Element.animate()`; no constant `requestAnimationFrame`; reduced motion kept; touch targets at least 44 px. Shell: no `cd`, absolute paths, one simple command at a time; never `pkill`/`killall`; do not use port 8777.
+- Browser checks: `node tools/serve-headers.mjs <your port>` in the background, `agent-browser` with your own session (run `agent-browser skills get core` first), close it and stop your own PID at the end. Screenshots only under `/private/tmp/codex-debug-screenshots/<worker>/`, deleted when done.
+- Do not run `tools/build-sw.mjs`, the full unit suite or the journeys; the lead runs them after both workers finish. Run focused tests for your files.
+- Report (final message, under 250 words): files changed, each task done or not, focused checks, anything the other worker or the lead must do.
+
+## WA: rename everywhere except the game UI strings (port 8801, session `claude-agentai-wa`)
+Owns: `agent-book-game/game/index.html`, `landing/`, `play.html`, `manifest.webmanifest`, `llms.txt`, `robots.txt`, `sitemap.xml`, `_headers` (only if a name appears), `wrangler.jsonc`, `agent-book-game/ga.json` (`title` only), `agent-book-game/env-card.md`, `agent-book-game/game/art/social.png`, `DESIGN.md`, `AGENTS.md`, `README` files if any, `THIRD_PARTY_NOTICES.md`, `REPORT.md` (one new line under a new dated heading), `PROGRESS.md` (`## Next` line), `tokens.css` and `style.css` comments only.
+- Replace the product title "The Clerk's Hatch" (both apostrophe forms) with "Agent-AI" in those files. Titles: `Agent-AI | Learn AI agents in a browser game` (or similar, under 60 characters). Manifest `name` "Agent-AI", `short_name` "Agent-AI".
+- Landing comic: the inked title in panel one becomes "Agent-AI"; check it still fits the sky area at 390 and 1280 (the title is HTML text sized by `landing.js`). Captions that say the old name: reword in plain words.
+- Replace every `agent-book-game.hrm-agents.workers.dev` with `agent-ai.hrm-agents.workers.dev` (`rg -l "hrm-agents.workers.dev"`). In `wrangler.jsonc` set `"name": "agent-ai"` and add a comment that the Worker must be renamed to `agent-ai` in the Cloudflare dashboard before this deploys.
+- GitHub links: the repo will be renamed to `Hany-R-Mahmoud/agent-ai`; update links to `https://github.com/Hany-R-Mahmoud/agent-ai` (GitHub redirects the old one).
+- `art/social.png`: remake it with the new title. A working PIL script from the last round is at `/private/tmp/claude-502/-Users-hanyramadan-new-era-ops-apexyard-portfolio-workspace-published-agent-book-game/aa23abf8-6125-49ba-9e67-e2083dd561b6/scratchpad/art.py`; copy it next to itself with a new name, change only the title text, run it, look at the result. Do not touch the icons.
+- Do not edit `i18n/en.json` (WB owns it and renames strings there).
+- Check: `rg -n "Clerk.s Hatch"` over your files returns nothing; `node tools/check.mjs`; `node --test tests/credits.test.mjs tests/offline.test.mjs` (update an assertion only if it pins the old name or URL, and say so); landing at 390 and 1280 looks right.
+
+## WB: game screens and UI strings (port 8802, session `claude-agentai-wb`)
+Owns: `agent-book-game/game/src/` (all JS), the game CSS files (`agent-book-game/game/*.css` except `tokens.css`/`style.css` comment lines WA may touch; you may change rules in them), `agent-book-game/game/i18n/en.json`, tests that pin the UI you change (`tests/`, `tests/e2e/`).
+1. **Rename strings**: in `en.json` replace "The Clerk's Hatch" with "Agent-AI" (both apostrophe forms); keep "the Clerk" as the character.
+2. **Remove Pause**: drop the pause button from the top bar and the pause sheet. Move "Restart" (the reset action, keep `data-ga-ui="reset"`) into the room index sheet (≡) as "Restart this room" or the existing restart wording, with a confirm step if the current reset has none. Keep `game.setPaused` and `game.paused` in `game.js` and the GA adapter working (the harness reads them); just no UI for it. Look for tests and `ga.json` entries that expect `data-ga-ui="pause"` and adjust them; note it in your report.
+3. **Header**: two buttons only. Desktop: ≡ with the label "Rooms" and ⌂ with "Book" (icon plus text). Phone: icons only with `aria-label`, at least 44 px. Breadcrumb `Ch. N › Room name` on desktop, room name only on phone (full name, ellipsis only if it truly cannot fit).
+4. **Step rail**: chips show the number only; keep the kind in `aria-label` and title. Keep the current chip marked, the progress strip and paging.
+5. **Position labels**: remove the `read.before` line (and its key). On a leaflet, show dots plus `n / total` beside the Next button. On the last leaflet of a reading step, the button names the next thing (for example "Start the bench →" when a bench follows; pick wording from the next step's kind). In the bench, the capsule counter becomes dots plus `n / total` (keep a screen-reader text like "Capsule 2 of 3").
+6. **Room goal screen** (room opening, `roomOpen.*` keys): add the room map built from the room's real steps: group consecutive steps by kind and show counts. Desktop: numbered list, one line per group (kind word in the heading font, short detail in the label font). Phone (narrow width): one line `Read 2 → Work 3 → Ruling → Question` that wraps cleanly. No time estimate. Keep `[data-ga-goal]` on the goal line.
+7. Keep the step count consistent with the hall (required steps).
+- Check: `node tools/check.mjs`; the unit test files that cover the files you changed; in the browser at 390x844 and 1280x800: hall, a room goal screen, a two-leaflet reading step (dots, last-button wording), a bench (capsule dots), the index sheet with Restart; no console errors; no horizontal scroll.

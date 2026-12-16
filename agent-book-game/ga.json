@@ -1,6 +1,6 @@
 {
   "id": "agent-book-game",
-  "title": "The Clerk's Hatch",
+  "title": "Agent-AI",
   "version": "0.1.0",
   "claims": {
     "knowledge": true,
@@ -76,7 +76,7 @@
   "runCard": {
     "copy": {
       "en": {
-        "title": "The Clerk's Hatch",
+        "title": "Agent-AI",
         "description": "Pack each night request so the Clerk behind the hatch has what he needs and the least to re-read.",
         "success": "Capsules accepted",
         "policies": {
@@ -118,7 +118,7 @@
   "firstlook": {
     "en": {
       "about": [
-        "The Clerk's Hatch",
+        "Agent-AI",
         "The Sorting Hall",
         "Night Exchange"
       ],

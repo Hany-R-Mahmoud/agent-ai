@@ -2,7 +2,7 @@
   "version": 1,
   "game": "agent-book-game",
   "gameVersion": "0.1.0",
-  "at": "2026-12-12T22:24:59.629Z",
+  "at": "2026-12-16T11:18:04.166Z",
   "scope": "subset",
   "status": "PASS",
   "suites": {
@@ -219,11 +219,11 @@
     }
   },
   "profile": "default",
-  "buildDigest": "sha256:f51a714dbc991c1ff12c817b19d0bb6ef2ebcd1b50a1437343bd8e58c92a98e4",
+  "buildDigest": "sha256:aac1b27658a5e3d56760b4a1204e39324cdb6ad00e4168846af8b72128537dec",
   "evidenceSet": {
     "id": "browser",
     "version": 2,
-    "buildDigest": "sha256:f51a714dbc991c1ff12c817b19d0bb6ef2ebcd1b50a1437343bd8e58c92a98e4"
+    "buildDigest": "sha256:aac1b27658a5e3d56760b4a1204e39324cdb6ad00e4168846af8b72128537dec"
   },
   "reportFile": "qa/subsets/i18n/verification.json",
   "savedFullReport": "qa/verification.json"

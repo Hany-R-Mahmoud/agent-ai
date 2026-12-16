@@ -2,8 +2,9 @@
 // Headers live in agent-book-game/game/_headers, the "/" rewrite in agent-book-game/game/_redirects.
 // The Workers Builds project sets SKIP_DEPENDENCY_INSTALL=1: the root package.json points at a local
 // tarball that is not in Git, and the site needs no install.
+// The Worker must be renamed to `agent-ai` in the Cloudflare dashboard before this deploys.
 {
-  "name": "agent-book-game",
+  "name": "agent-ai",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./agent-book-game/game",
