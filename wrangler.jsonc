@@ -1,5 +1,7 @@
 // Cloudflare Workers static assets: serves agent-book-game/game as is (no build step).
-// Headers live in agent-book-game/game/_headers.
+// Headers live in agent-book-game/game/_headers, the "/" rewrite in agent-book-game/game/_redirects.
+// The Workers Builds project sets SKIP_DEPENDENCY_INSTALL=1: the root package.json points at a local
+// tarball that is not in Git, and the site needs no install.
 {
   "name": "agent-book-game",
   "compatibility_date": "2026-12-01",
@@ -8,7 +10,7 @@
     // "none" keeps /play.html and /index.html as real URLs. The default would 307 them to /play and /,
     // which breaks the service worker precache (it stores play.html and index.html by name).
     "html_handling": "none",
-    // With "none", "/" has no file of its own; this serves index.html for "/" and other page requests.
-    "not_found_handling": "single-page-application"
+    // Missing files get a plain 404, so a missing image or data file is never answered with a page.
+    "not_found_handling": "none"
   }
 }

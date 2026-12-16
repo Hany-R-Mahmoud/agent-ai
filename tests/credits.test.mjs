@@ -58,7 +58,7 @@ test('vercel.json: static output, no build, Git deploys only from main, security
 // Cloudflare Workers static assets: the same output folder and headers as vercel.json, in wrangler.jsonc and _headers.
 test('wrangler.jsonc and _headers: same output, real .html URLs, same security and cache headers', () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
-  assert.deepEqual(cfg.assets, { directory: './agent-book-game/game', html_handling: 'none', not_found_handling: 'single-page-application' });
+  assert.deepEqual(cfg.assets, { directory: './agent-book-game/game', html_handling: 'none', not_found_handling: 'none' });
   const text = fs.readFileSync(path.join(game, '_headers'), 'utf8');
   const rules = {};
   let cur;
@@ -71,6 +71,7 @@ test('wrangler.jsonc and _headers: same output, real .html URLs, same security a
   assert.equal(rules['/fonts/*']['Cache-Control'], vercel[1].headers[0].value);
   for (const p of ['/art/*', '/landing/img/*', '/assets/book/*']) assert.equal(rules[p]['Cache-Control'], vercel[2].headers[0].value, p);
   assert.ok(!Object.values(rules).some((h) => 'Content-Type' in h), 'Content-Type would be joined with the default, not replace it');
+  assert.equal(fs.readFileSync(path.join(game, '_redirects'), 'utf8'), '/ /index.html 200\n');
 });
 
 test('every credits.* and chapter.* key the new screens use is defined', () => {

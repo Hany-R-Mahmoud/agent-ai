@@ -42,7 +42,7 @@ const server = http.createServer(async (req, res) => {
   };
   if (pathname === null || pathname.includes('\0')) return send(400, { 'content-type': 'text/plain' }, 'bad request');
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, { 'content-type': 'text/plain', allow: 'GET, HEAD' }, 'method not allowed');
-  if (['/_headers', '/.assetsignore'].includes(pathname)) return send(404, { 'content-type': 'text/plain' }, 'not found'); // Cloudflare does not serve these
+  if (['/_headers', '/_redirects', '/.assetsignore'].includes(pathname)) return send(404, { 'content-type': 'text/plain' }, 'not found'); // Cloudflare does not serve these
   let file = path.join(root, pathname);
   if (file !== root && !file.startsWith(root + path.sep)) return send(403, { 'content-type': 'text/plain' }, 'forbidden');
   try {
