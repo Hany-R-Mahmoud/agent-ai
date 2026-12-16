@@ -5,7 +5,7 @@
   "lang": "en",
   "categories": ["games", "education"],
   "id": "./",
-  "start_url": "./play.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

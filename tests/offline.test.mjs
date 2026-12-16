@@ -52,7 +52,7 @@ test('the manifest names the game, is standalone, relative, and its icons exist'
   assert.ok(m.short_name);
   assert.equal(m.display, 'standalone');
   assert.equal(m.id, './');
-  assert.equal(m.start_url, './play.html');
+  assert.equal(m.start_url, './');
   assert.equal(m.scope, './');
   assert.equal(m.background_color, '#EFE8DA');
   assert.equal(m.theme_color, '#0B0A09');

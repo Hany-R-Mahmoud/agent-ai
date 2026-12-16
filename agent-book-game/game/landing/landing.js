@@ -1,6 +1,4 @@
 // Scroll choreography adapted from Inkwell Scroll Comic by Kedhareswer Naidu (MIT).
-// An installed app goes straight to the game.
-if (matchMedia('(display-mode: standalone)').matches) location.replace('play.html');
 
 const find = selector => document.querySelector(selector);
 const track = find('.track');
