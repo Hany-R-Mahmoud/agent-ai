@@ -80,3 +80,12 @@ test('play.html links the manifest, theme colour, touch icon, offline.css after 
 test('the update string is the locked "Update"', () => {
   assert.equal(JSON.parse(read('i18n/en.json'))['update.ready'], 'Update');
 });
+
+// Chrome shows its install prompt only with a registered worker, and the installed app opens on the landing page.
+test('the landing page registers the same worker as the game', () => {
+  const landing = fs.readFileSync(path.join(game, 'landing/landing.js'), 'utf8');
+  const notice = fs.readFileSync(path.join(game, 'src/ui/update-notice.js'), 'utf8');
+  assert.match(landing, /navigator\.serviceWorker\.register\('sw\.js'\)/);
+  assert.match(notice, /navigator\.serviceWorker\.register\('sw\.js'\)/);
+  assert.match(fs.readFileSync(path.join(game, 'index.html'), 'utf8'), /<script src="landing\/landing\.js" defer><\/script>/);
+});

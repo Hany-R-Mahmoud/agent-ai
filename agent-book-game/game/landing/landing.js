@@ -172,3 +172,13 @@ ending.addEventListener('focusin', () => {
 
 motion.addEventListener('change', setup);
 setup();
+
+// The same worker play.html registers (scope /). Chrome shows its install prompt only once a worker is registered,
+// and the installed app now opens here. The Update notice stays in the game; a waiting worker just waits.
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  const register = () => navigator.serviceWorker.register('sw.js').catch(() => {}); // the page works without it
+  // the 7 MB precache waits for the page load and an idle moment, so it never competes with the scroll comic
+  const idle = () => (window.requestIdleCallback ? requestIdleCallback(register) : setTimeout(register, 2000));
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
+}
