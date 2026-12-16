@@ -2,8 +2,8 @@
 
 > A free browser game that teaches Bojie Li's open AI Agent book: read a passage, sort the mail, get a ruling from the clerk.
 
-- [Landing page](https://agent-book-game.vercel.app/): what the game is and the ten chapters
-- [Play the game](https://agent-book-game.vercel.app/play.html): free, in the browser, no sign-up
+- [Landing page](https://agent-book-game.hrm-agents.workers.dev/): what the game is and the ten chapters
+- [Play the game](https://agent-book-game.hrm-agents.workers.dev/play.html): free, in the browser, no sign-up
 - [The book: AI Agent by Bojie Li](https://github.com/bojieli/ai-agent-book): Apache-2.0
 - [Game source code](https://github.com/Hany-R-Mahmoud/agent-book-game)
 

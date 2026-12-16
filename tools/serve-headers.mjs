@@ -1,14 +1,13 @@
-// Static server for the CSP and header checks: serves vercel.json `outputDirectory` and applies its `headers`.
+// Static server for the CSP and header checks: serves agent-book-game/game and applies its _headers file, as Cloudflare Workers static assets do.
 // Usage: node tools/serve-headers.mjs <port>   (no dependencies; stop it by its PID)
-// shortcut: `source` supports literals, \x escapes, (regex) groups and :name params with * + ? modifiers (path-to-regexp style, as Vercel reads them); not has/missing, rewrites or redirects. Upgrade if vercel.json starts using them.
+// shortcut: _headers patterns support literals, one * splat and :name placeholders; not ! detach lines, host patterns or _redirects. Upgrade if _headers starts using them.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cfg = JSON.parse(fs.readFileSync(path.join(repo, 'vercel.json'), 'utf8'));
-const root = path.resolve(repo, cfg.outputDirectory);
+const root = path.resolve(repo, 'agent-book-game/game');
 const port = Number(process.argv[2]);
 if (!Number.isInteger(port) || port < 1 || port > 65535) { console.error('usage: node tools/serve-headers.mjs <port>'); process.exit(1); }
 
@@ -18,36 +17,32 @@ const MIME = {
   '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
 };
 
-// path-to-regexp subset: a "/" right before a param or group is its prefix, so "/:p*" also matches "/" and "/(.*)" matches "/" + anything.
-function toRegExp(source) {
-  const esc = (c) => (c === '/' ? c : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const out = [];
-  for (let i = 0; i < source.length;) {
-    const m = /^(:\w+)?(\((?:\\.|[^)\\])*\))?/.exec(source.slice(i));
-    if (m[0]) {
-      i += m[0].length;
-      const mod = /^[*+?]/.exec(source.slice(i))?.[0] ?? '';
-      i += mod.length;
-      const prefix = out.at(-1) === '/' ? out.pop() : '';
-      const p = `(?:${m[2] ? m[2].slice(1, -1) : '[^/#?]+?'})`;
-      out.push(mod === '*' ? `(?:${prefix}${p}(?:/${p})*)?` : mod === '+' ? `${prefix}${p}(?:/${p})*` : mod === '?' ? `(?:${prefix}${p})?` : prefix + p);
-    } else if (source[i] === '\\') { out.push(esc(source[i + 1])); i += 2; }
-    else out.push(esc(source[i++]));
+// _headers: an unindented line is a path pattern, indented "Key: value" lines are its headers.
+function parseHeaders(text) {
+  const rules = [];
+  for (const line of text.split('\n')) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    if (!/^\s/.test(line)) { rules.push({ pattern: line.trim(), headers: [] }); continue; }
+    const i = line.indexOf(':');
+    rules.at(-1).headers.push({ key: line.slice(0, i).trim(), value: line.slice(i + 1).trim() });
   }
-  return new RegExp(`^${out.join('')}/?$`);
+  return rules;
 }
-const rules = (cfg.headers ?? []).map((r) => ({ re: toRegExp(r.source), headers: r.headers }));
+const toRegExp = (p) => new RegExp('^' + p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace('*', '.*').replace(/:[A-Za-z]\w*/g, '[^/]+') + '$');
+const rules = parseHeaders(fs.readFileSync(path.join(root, '_headers'), 'utf8')).map((r) => ({ re: toRegExp(r.pattern), headers: r.headers }));
 
 const server = http.createServer(async (req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch { pathname = null; }
   const send = (status, headers, body) => {
-    for (const r of rules) if (r.re.test(pathname ?? '/')) for (const { key, value } of r.headers) headers[key.toLowerCase()] = value; // later rules win, as on Vercel
+    const base = new Set(Object.keys(headers)); // defaults the rules may replace
+    for (const r of rules) if (r.re.test(pathname ?? '/')) for (const { key, value } of r.headers) { const k = key.toLowerCase(); headers[k] = k in headers && !base.has(k) ? `${headers[k]}, ${value}` : value; } // a header set twice is joined with a comma, as on Cloudflare
     res.writeHead(status, headers);
     res.end(req.method === 'HEAD' ? undefined : body);
   };
   if (pathname === null || pathname.includes('\0')) return send(400, { 'content-type': 'text/plain' }, 'bad request');
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, { 'content-type': 'text/plain', allow: 'GET, HEAD' }, 'method not allowed');
+  if (['/_headers', '/.assetsignore'].includes(pathname)) return send(404, { 'content-type': 'text/plain' }, 'not found'); // Cloudflare does not serve these
   let file = path.join(root, pathname);
   if (file !== root && !file.startsWith(root + path.sep)) return send(403, { 'content-type': 'text/plain' }, 'forbidden');
   try {
@@ -58,4 +53,4 @@ const server = http.createServer(async (req, res) => {
     send(404, { 'content-type': 'text/plain' }, 'not found');
   }
 });
-server.listen(port, '127.0.0.1', () => console.log(`serving ${root} with vercel.json headers on http://127.0.0.1:${port}/ (game at /play.html)`));
+server.listen(port, '127.0.0.1', () => console.log(`serving ${root} with _headers on http://127.0.0.1:${port}/ (game at /play.html)`));
