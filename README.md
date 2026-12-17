@@ -1,6 +1,6 @@
 # Agent-AI
 
-**Learn how AI agents work by playing through Bojie Li's open *AI Agent* book.**
+**Learn how AI agents work by playing through the open-source book *AI Agent* by Bojie Li.**
 
 Agent-AI is a free browser game. You are a new clerk at an underground mail exchange, on your first shift as an AI agent. Each room takes one idea from the book, such as how a context window is built, how tool calls pair with their results, or how prompt caching saves money. You read the passage, sort the mail on your desk, pull **Send**, and the clerk gives you a ruling that shows what was right, what was wrong and where the book explains it.
 

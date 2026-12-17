@@ -115,8 +115,8 @@ function draw(p, intro) {
   stage.classList.toggle('done', flood === 1);
   counter.style.color = flood === 1 ? 'var(--cream)' : '';
   counter.style.background = flood > 0 && flood < 1 ? 'var(--paper)' : '';
-  const chapter = p < .38 ? 'I' : p < .6 ? 'II' : 'III';
-  counter.textContent = `Ch. ${chapter} / III`;
+  const introPart = p < .38 ? 1 : p < .6 ? 2 : 3;
+  counter.textContent = `Intro ${introPart} of 3`;
   hint.style.opacity = span(intro, .78, 1) * (1 - span(p, .01, .05));
   captions.forEach((type, i) => type(Math.max(span(p, ...beats[i]), i === 0 ? span(intro, .5, 1) : 0)));
 }
