@@ -1,1 +1,1 @@
-{"name":"ga-workspace","private":true,"dependencies":{"game-anything":"file:.ga-tmp/install/11526ec8203596a8f18abd16753afd1e436225680621f601af1f6d046ee502f0.tgz"},"devDependencies":{"markdown-it":"15.0.3","temml":"0.14.1"}}
+{"name":"ga-workspace","private":true,"dependencies":{"game-anything":"file:.ga-tmp/install/f503935114e5d662810b794dce36033f35dc2904d80b7ddc131524c8b323c3ef.tgz"},"devDependencies":{"markdown-it":"15.0.3","temml":"0.14.1"}}
